@@ -8,7 +8,7 @@ import {
   escapeHtmlAttr,
   extractSpaAssetTags
 } from './doc-prerender-template';
-import { DOC_REDIRECTS } from '../src/utils/docRedirects';
+import { DOC_REDIRECTS, SITE_REDIRECTS } from '../src/utils/docRedirects';
 import { loadDocTextBundles } from './doc-text-loader';
 import {
   cleanDocumentDisplayTitle,
@@ -1183,6 +1183,28 @@ buildMidtermDocRoutes();
 // Fails loudly (throws) if a from-slug collides with a real prerendered
 // page or a target is not a real page — a redirect must never shadow
 // real content or point at a 404.
+// Shared target rule for both redirect maps: a /doc/ target must be a
+// prerendered doc page; any other target must be the home page or a
+// known site route. Throws on any misconfiguration.
+function validateRedirectTarget(targetPath: string, fromLabel: string, includedSlugs: Set<string>): void {
+  if (targetPath.startsWith('/doc/')) {
+    const targetSlug = targetPath.replace(/^\/doc\//, '').replace(/\/+$/, '');
+    if (!includedSlugs.has(targetSlug)) {
+      throw new Error(
+        `redirect: target "${targetPath}" for "${fromLabel}" is not a prerendered doc page.`
+      );
+    }
+  } else {
+    const isSiteRoute =
+      targetPath === '/' || ROUTES.some((r) => `/${r.path}` === targetPath);
+    if (!isSiteRoute) {
+      throw new Error(
+        `redirect: target "${targetPath}" for "${fromLabel}" is not a known site route.`
+      );
+    }
+  }
+}
+
 function buildDocRedirectRoutes(distPath: string, includedSlugs: Set<string>): number {
   let written = 0;
   for (const [fromSlug, targetPath] of Object.entries(DOC_REDIRECTS)) {
@@ -1191,22 +1213,7 @@ function buildDocRedirectRoutes(distPath: string, includedSlugs: Set<string>): n
         `doc redirect: phantom slug "${fromSlug}" collides with a real prerendered doc page — refusing to shadow real content.`
       );
     }
-    if (targetPath.startsWith('/doc/')) {
-      const targetSlug = targetPath.replace(/^\/doc\//, '').replace(/\/+$/, '');
-      if (!includedSlugs.has(targetSlug)) {
-        throw new Error(
-          `doc redirect: target "${targetPath}" for "${fromSlug}" is not a prerendered doc page.`
-        );
-      }
-    } else {
-      const isSiteRoute =
-        targetPath === '/' || ROUTES.some((r) => `/${r.path}` === targetPath);
-      if (!isSiteRoute) {
-        throw new Error(
-          `doc redirect: target "${targetPath}" for "${fromSlug}" is not a known site route.`
-        );
-      }
-    }
+    validateRedirectTarget(targetPath, fromSlug, includedSlugs);
     const html = buildDocRedirectPage(fromSlug, targetPath);
     const outDir = path.join(distPath, 'doc', fromSlug);
     fs.mkdirSync(outDir, { recursive: true });
@@ -1214,6 +1221,37 @@ function buildDocRedirectRoutes(distPath: string, includedSlugs: Set<string>): n
     written++;
   }
   console.log(`🔀 Doc redirects: ${written} phantom redirect pages written.`);
+  return written;
+}
+
+// Non-/doc/ phantom-URL redirects (src/utils/docRedirects.ts
+// SITE_REDIRECTS). Emits one static instant-redirect page per phantom
+// path at dist/<from-path>/index.html. Same fail-loud rules as the doc
+// redirects: a from-path must never collide with a real site route, and
+// a target must be a real page. Redirects are deliberately NOT added to
+// any sitemap (they are not content).
+function buildSiteRedirectRoutes(distPath: string, includedSlugs: Set<string>): number {
+  let written = 0;
+  for (const [fromPath, targetPath] of Object.entries(SITE_REDIRECTS)) {
+    const cleanFrom = `/${fromPath.replace(/^\/+/, '').replace(/\/+$/, '')}`;
+    if (cleanFrom === '/' || cleanFrom.startsWith('/doc/')) {
+      throw new Error(
+        `site redirect: from-path "${fromPath}" must be a non-/doc/ site path — /doc/ slugs belong in DOC_REDIRECTS.`
+      );
+    }
+    if (ROUTES.some((r) => `/${r.path}` === cleanFrom)) {
+      throw new Error(
+        `site redirect: from-path "${fromPath}" collides with a real site route — refusing to shadow real content.`
+      );
+    }
+    validateRedirectTarget(targetPath, fromPath, includedSlugs);
+    const html = buildDocRedirectPage(cleanFrom, targetPath);
+    const outDir = path.join(distPath, cleanFrom.replace(/^\/+/, ''));
+    fs.mkdirSync(outDir, { recursive: true });
+    fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
+    written++;
+  }
+  console.log(`🔀 Site redirects: ${written} phantom redirect pages written.`);
   return written;
 }
 
@@ -1341,13 +1379,16 @@ function buildDocRoutes(
   );
 
   // Phantom-URL redirects (src/utils/docRedirects.ts): slugs Google
-  // remembers that have NO file in the archive. GitHub Pages cannot do
-  // server-side 301s, so each gets a static instant-redirect page at
-  // dist/doc/<phantom-slug>/index.html. Fails loudly on any
-  // misconfiguration — a redirect must never shadow a real page, and a
-  // target must be a real page. Redirects are deliberately NOT added to
-  // sitemap-docs.xml (they are not content).
+  // remembers that have NO file in the archive, plus non-/doc/ phantom
+  // paths (root-level legacy URLs, /q/ URLs, /auth/*, /subjects).
+  // GitHub Pages cannot do server-side 301s, so each gets a static
+  // instant-redirect page at dist/doc/<phantom-slug>/index.html (doc
+  // slugs) or dist/<from-path>/index.html (site paths). Fails loudly on
+  // any misconfiguration — a redirect must never shadow a real page, and
+  // a target must be a real page. Redirects are deliberately NOT added
+  // to sitemap-docs.xml (they are not content).
   const redirectCount = buildDocRedirectRoutes(distPath, includedSlugs);
+  const siteRedirectCount = buildSiteRedirectRoutes(distPath, includedSlugs);
 
   fs.writeFileSync(
     path.join(distPath, 'doc-text-coverage.json'),
