@@ -1,4 +1,5 @@
 import { jsPDF } from 'jspdf';
+import type { MidtermMcqItem, MidtermSubjectiveItem } from '../types/midterm';
 
 export interface SimulatorData {
   courseCode: string;
@@ -345,4 +346,246 @@ export function generatePassingReportPDF(data: SimulatorData): void {
   // Save PDF
   const filename = `VU_${data.courseCode}_Official_Exam_Passing_Report.pdf`;
   doc.save(filename);
+}
+
+export interface MidtermNotesInput {
+  dataKey: string;
+  courseCode: string;
+  courseTitle: string;
+  headerTitle: string;
+  subtitle: string;
+  kind: 'mcqs' | 'subjective';
+  topicFilter: string | null;
+  mcqs?: MidtermMcqItem[];
+  subjective?: MidtermSubjectiveItem[];
+}
+
+// jsPDF's built-in helvetica only covers WinAnsi Latin-1, so map the
+// punctuation our data actually contains to ASCII equivalents. The words
+// themselves are never changed — only the glyph used to draw them.
+const PDF_TEXT_REPLACEMENTS: Array<[RegExp, string]> = [
+  [/[\u2018\u2019]/g, "'"],
+  [/[\u201C\u201D]/g, '"'],
+  [/[\u2013\u2014]/g, '-'],
+  [/\u2026/g, '...'],
+  [/\u2022/g, '-'],
+  [/\u00D7/g, 'x'],
+  [/\u00F7/g, '/'],
+  [/\u00B1/g, '+/-'],
+  [/\u2264/g, '<='],
+  [/\u2265/g, '>='],
+  [/\u2192/g, '->'],
+  [/\u00B2/g, '2'],
+  [/\u00B3/g, '3'],
+  [/\u00B0/g, 'deg'],
+  [/\u25A0/g, '#'],
+  [/\u00A0/g, ' ']
+];
+
+function pdfSafeText(value: string): string {
+  let out = value;
+  for (const [pattern, replacement] of PDF_TEXT_REPLACEMENTS) {
+    out = out.replace(pattern, replacement);
+  }
+  // Drop any remaining non-WinAnsi character rather than printing a blank box.
+  return out.replace(/[^\x20-\x7E\xA0-\xFF]/g, '');
+}
+
+const MCQ_LETTERS = ['a', 'b', 'c', 'd', 'e', 'f'];
+
+// The Mihora Tech "M" mark, rasterized at runtime from the site's own
+// /logo-white.svg (jsPDF cannot embed SVG). Crops just the M geometry
+// (x 140–460, y 90–430 of the 600×600 viewBox) — the wordmark below it is
+// drawn as PDF text instead. Cached after the first load; any failure
+// returns null and the header falls back to text only — the download must
+// never fail because of the logo.
+let logoMarkCache: string | null | undefined;
+async function loadLogoMark(): Promise<string | null> {
+  if (logoMarkCache !== undefined) return logoMarkCache;
+  try {
+    const res = await fetch('/logo-white.svg');
+    if (!res.ok) throw new Error('logo fetch failed');
+    const svgText = (await res.text()).replace('width="100%" height="100%"', 'width="600" height="600"');
+    const blob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    try {
+      const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => reject(new Error('logo image failed'));
+        image.src = url;
+      });
+      const canvas = document.createElement('canvas');
+      canvas.width = 320;
+      canvas.height = 340;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('no canvas');
+      ctx.drawImage(img, 140, 90, 320, 340, 0, 0, 320, 340);
+      logoMarkCache = canvas.toDataURL('image/png');
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  } catch {
+    logoMarkCache = null;
+  }
+  return logoMarkCache;
+}
+
+/**
+ * Build the midterm notes as a PDF and download it straight to the visitor's
+ * PC (doc.save triggers a plain file download). This replaced window.print(),
+ * which opened the Windows print dialog instead of giving the visitor a file.
+ * Questions and answers are rendered verbatim from the data — only the layout
+ * and the correct-answer marker are presentation.
+ * Branded like a proper file: navy header with the Mihora Tech M mark +
+ * wordmark, a slim branded strip on continuation pages, and a footer with
+ * page numbers.
+ */
+export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise<void> {
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const pageHeight = doc.internal.pageSize.getHeight();
+  const margin = 14;
+  const contentWidth = pageWidth - margin * 2;
+  const bottomLimit = pageHeight - 16;
+  let pageNumber = 1;
+  let currentY = 0;
+  const logoMark = await loadLogoMark();
+
+  const drawFooter = () => {
+    doc.setDrawColor(226, 232, 240);
+    doc.setLineWidth(0.3);
+    doc.line(margin, pageHeight - 12, pageWidth - margin, pageHeight - 12);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.5);
+    doc.setTextColor(148, 163, 184);
+    doc.text('MIHORA TECH  ·  study.mihora.tech', margin, pageHeight - 8);
+    doc.text(`Page ${pageNumber}`, pageWidth - margin, pageHeight - 8, { align: 'right' });
+  };
+
+  // Slim branded strip on continuation pages.
+  const drawPageHeader = () => {
+    doc.setFillColor(11, 25, 44);
+    doc.rect(0, 0, pageWidth, 11, 'F');
+    if (logoMark) doc.addImage(logoMark, 'PNG', margin, 2, 7, 7.5);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9);
+    doc.setTextColor(255, 255, 255);
+    doc.text('MIHORA TECH', logoMark ? margin + 9 : margin, 7.5);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(147, 197, 253);
+    doc.text(input.courseCode, pageWidth - margin, 7.5, { align: 'right' });
+    currentY = 17;
+  };
+
+  const newPage = () => {
+    doc.addPage();
+    pageNumber += 1;
+    drawPageHeader();
+    drawFooter();
+  };
+
+  const writeLines = (lines: string[], lineHeight = 5) => {
+    for (const line of lines) {
+      if (currentY + lineHeight > bottomLimit) newPage();
+      doc.text(line, margin, currentY);
+      currentY += lineHeight;
+    }
+  };
+
+  const writeWrapped = (text: string, lineHeight = 5) => {
+    writeLines(doc.splitTextToSize(pdfSafeText(text), contentWidth), lineHeight);
+  };
+
+  // First-page header: navy band with the Mihora Tech M mark + wordmark,
+  // then the notes title block below it.
+  doc.setFillColor(11, 25, 44);
+  doc.rect(0, 0, pageWidth, 34, 'F');
+  const markSize = 17;
+  if (logoMark) doc.addImage(logoMark, 'PNG', margin, 8.5, markSize, markSize * (340 / 320));
+  const wordX = logoMark ? margin + markSize + 5 : margin;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(15);
+  doc.setTextColor(255, 255, 255);
+  doc.text('MIHORA TECH', wordX, 17);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8.5);
+  doc.setTextColor(147, 197, 253);
+  doc.text('Virtual University of Pakistan  ·  Midterm Study Notes', wordX, 23);
+  doc.setTextColor(203, 213, 225);
+  doc.text('study.mihora.tech', wordX, 28.5);
+  // Blue + gold accent lines under the band, matching the site's report style.
+  doc.setFillColor(37, 99, 235);
+  doc.rect(0, 34, pageWidth, 1, 'F');
+  doc.setFillColor(217, 119, 6);
+  doc.rect(pageWidth * 0.7, 34, pageWidth * 0.3, 1, 'F');
+  currentY = 42;
+  drawFooter();
+
+  // Notes title block
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(14);
+  doc.setTextColor(11, 25, 44);
+  writeWrapped(input.headerTitle, 6);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(10);
+  doc.setTextColor(51, 65, 85);
+  writeWrapped(`${input.courseCode} - ${input.courseTitle}`, 5);
+  currentY += 1;
+
+  // Subtitle + count
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+  doc.setTextColor(71, 85, 105);
+  writeWrapped(input.subtitle, 4.5);
+  const items = input.kind === 'mcqs' ? input.mcqs ?? [] : input.subjective ?? [];
+  const countLine = `${items.length} ${input.kind === 'mcqs' ? 'multiple-choice questions' : 'solved subjective questions'}${input.topicFilter ? ` - Topic: ${input.topicFilter}` : ''}`;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9);
+  doc.setTextColor(30, 64, 175);
+  writeWrapped(countLine, 4.5);
+  currentY += 3;
+
+  if (input.kind === 'mcqs') {
+    for (const item of input.mcqs ?? []) {
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.setTextColor(15, 23, 42);
+      writeWrapped(`Q${item.number}. [${item.topic}] ${item.question}`, 5);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      doc.setTextColor(51, 65, 85);
+      item.options.forEach((option, idx) => {
+        writeWrapped(`${MCQ_LETTERS[idx] ?? String(idx + 1)}) ${option}`, 4.8);
+      });
+      if (item.correctIndex !== null && item.options[item.correctIndex] !== undefined) {
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9.5);
+        doc.setTextColor(30, 64, 175);
+        writeWrapped(`Correct answer: ${MCQ_LETTERS[item.correctIndex]}) ${item.options[item.correctIndex]}`, 4.8);
+      }
+      currentY += 2.5;
+    }
+  } else {
+    for (const item of input.subjective ?? []) {
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.setTextColor(15, 23, 42);
+      const marks = item.marks ? ` (${item.marks})` : '';
+      writeWrapped(`Q${item.number}. [${item.topic}] ${item.question}${marks}`, 5);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9.5);
+      doc.setTextColor(30, 64, 175);
+      writeWrapped('Answer:', 4.8);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      doc.setTextColor(51, 65, 85);
+      const answer = item.answer.trim() ? item.answer : 'Answer not available for this question yet.';
+      writeWrapped(answer, 4.8);
+      currentY += 2.5;
+    }
+  }
+
+  doc.save(`${input.dataKey}.pdf`);
 }
