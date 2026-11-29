@@ -15,7 +15,6 @@ import {
   Layers,
   ListChecks,
   Loader2,
-  Printer,
   RefreshCw,
   RotateCcw,
   Search,
@@ -84,6 +83,8 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
   const [mobileRailOpen, setMobileRailOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
+  const [downloadingPdf, setDownloadingPdf] = useState<boolean>(false);
+  const [pdfError, setPdfError] = useState<string | null>(null);
 
   useEffect(() => {
     setSelectedTopic('ALL');
@@ -193,6 +194,34 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
     }
   };
 
+  // Download Notes (.pdf) — builds the notes as a PDF and downloads it
+  // straight to the visitor's PC. This replaced window.print(), which
+  // opened the Windows print dialog instead of giving the visitor a file.
+  // jsPDF is loaded lazily here so it stays out of the main bundle.
+  const handleDownloadNotesPdf = async () => {
+    if (!entry || !docData || downloadingPdf) return;
+    setPdfError(null);
+    setDownloadingPdf(true);
+    try {
+      const { generateMidtermNotesPDF } = await import('../utils/pdfGenerator');
+      await generateMidtermNotesPDF({
+        dataKey: entry.dataKey,
+        courseCode: entry.courseCode,
+        courseTitle: entry.courseTitle,
+        headerTitle: docData.headerTitle,
+        subtitle: docData.subtitle,
+        kind: entry.kind,
+        topicFilter: selectedTopic === 'ALL' ? null : selectedTopic,
+        mcqs: entry.kind === 'mcqs' ? filteredMcqs : undefined,
+        subjective: entry.kind === 'mcqs' ? undefined : filteredSubjective
+      });
+    } catch {
+      setPdfError('PDF download failed. Please try again.');
+    } finally {
+      setDownloadingPdf(false);
+    }
+  };
+
   if (!entry) {
     return (
       <NotFoundPage
@@ -209,6 +238,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
   }
 
   const isMcq = entry.kind === 'mcqs';
+  const notesCount = isMcq ? filteredMcqs.length : filteredSubjective.length;
   const topicsList = docData?.topics?.length ? docData.topics : entry.topics;
 
   return (
@@ -301,11 +331,12 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
 
             <button
               type="button"
-              onClick={() => window.print()}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 text-xs font-semibold transition-colors cursor-pointer"
+              onClick={handleDownloadNotesPdf}
+              disabled={!docData || downloadingPdf || notesCount === 0}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <Printer className="w-3.5 h-3.5" />
-              <span>Print Notes</span>
+              {downloadingPdf ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
+              <span>{downloadingPdf ? 'Preparing PDF…' : 'Download Notes (.pdf)'}</span>
             </button>
 
             <a
@@ -320,6 +351,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
               <span>All {entry.courseCode} Files</span>
             </a>
           </div>
+          {pdfError && <p className="text-xs text-rose-300 pt-2">{pdfError}</p>}
         </div>
       </header>
 
