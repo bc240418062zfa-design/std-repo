@@ -610,36 +610,92 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
   // COVER PAGE — a full navy cover so the file opens like a premium
   // publication, not a printout. No header/footer chrome on the cover; the
   // notes themselves start on page 2 with the usual band + title card.
-  doc.setFillColor(11, 25, 44);
-  doc.rect(0, 0, pageWidth, pageHeight, 'F');
+  // A vertical navy gradient, faked with thin horizontal bands (jsPDF has
+  // no gradient fill): deep navy at the top, a touch lighter toward the
+  // bottom so the page feels lit rather than flat.
+  const GRADIENT_BANDS = 24;
+  const bandHeight = pageHeight / GRADIENT_BANDS;
+  for (let i = 0; i < GRADIENT_BANDS; i++) {
+    const t = i / (GRADIENT_BANDS - 1);
+    doc.setFillColor(
+      Math.round(11 + (26 - 11) * t),
+      Math.round(25 + (43 - 25) * t),
+      Math.round(44 + (71 - 44) * t)
+    );
+    doc.rect(0, i * bandHeight, pageWidth, bandHeight + 0.2, 'F');
+  }
+  // Decorative geometry, drawn under the frame: two thin gold rings
+  // drifting off the top-right corner and a dotted arc rising from the
+  // bottom-left.
+  doc.setDrawColor(217, 119, 6);
+  doc.setLineWidth(0.6);
+  doc.circle(pageWidth + 12, 6, 40, 'D');
+  doc.setDrawColor(120, 105, 70);
+  doc.setLineWidth(0.35);
+  doc.circle(pageWidth + 12, 6, 52, 'D');
+  // Dotted arc, bottom-left: dots on a circle centred on the corner itself.
+  doc.setFillColor(217, 119, 6);
+  for (let a = -85; a <= -31; a += 9) {
+    const rad = (a * Math.PI) / 180;
+    const dx = 10 + 55 * Math.cos(rad);
+    const dy = 297 + 55 * Math.sin(rad);
+    doc.circle(dx, dy, 0.8, 'F');
+  }
+  // Double frame: outer gold, inner hairline slate.
   doc.setDrawColor(217, 119, 6);
   doc.setLineWidth(0.5);
   doc.rect(10, 10, pageWidth - 20, pageHeight - 20, 'D');
-  const coverLogoSize = 52;
+  doc.setDrawColor(100, 116, 139);
+  doc.setLineWidth(0.25);
+  doc.rect(13.5, 13.5, pageWidth - 27, pageHeight - 27, 'D');
+  const coverLogoSize = 58;
   if (realLogo) {
-    doc.addImage(realLogo, 'PNG', (pageWidth - coverLogoSize) / 2, 42, coverLogoSize, coverLogoSize);
+    doc.addImage(realLogo, 'PNG', (pageWidth - coverLogoSize) / 2, 34, coverLogoSize, coverLogoSize);
   } else {
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(24);
     doc.setTextColor(255, 255, 255);
-    doc.text('MIHORA TECH', pageWidth / 2, 72, { align: 'center' });
+    doc.text('MIHORA TECH', pageWidth / 2, 68, { align: 'center' });
   }
   // Gold rule under the logo.
   doc.setFillColor(217, 119, 6);
-  doc.rect((pageWidth - 40) / 2, 106, 40, 1, 'F');
+  doc.rect((pageWidth - 40) / 2, 102, 40, 1, 'F');
+  // Tracked-out eyebrow, then the course code as the hero — huge and
+  // white — with the course title in gold beneath it.
+  const drawTracked = (text: string, y: number, size: number, tracking: number) => {
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(size);
+    doc.setTextColor(252, 211, 77);
+    const chars = [...text];
+    const widths = chars.map((c) => doc.getTextWidth(c));
+    const total = widths.reduce((a, b) => a + b, 0) + tracking * (chars.length - 1);
+    let x = (pageWidth - total) / 2;
+    for (let i = 0; i < chars.length; i++) {
+      doc.text(chars[i], x, y);
+      x += widths[i] + tracking;
+    }
+  };
+  drawTracked('MIDTERM STUDY NOTES', 118, 10, 1.4);
+  // Hero course code; shrink only if a code is unusually long.
+  let heroSize = 38;
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(22);
-  doc.setTextColor(255, 255, 255);
-  doc.text('Midterm Study Notes', pageWidth / 2, 122, { align: 'center' });
-  let coverY = 134;
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(13);
-  doc.setTextColor(252, 211, 77);
-  for (const line of doc.splitTextToSize(pdfSafeText(`${input.courseCode}  —  ${input.courseTitle}`), contentWidth - 20)) {
-    doc.text(line, pageWidth / 2, coverY, { align: 'center' });
-    coverY += 6;
+  doc.setFontSize(heroSize);
+  const heroWidth = doc.getTextWidth(input.courseCode);
+  if (heroWidth > contentWidth - 20) {
+    heroSize = Math.max(26, Math.floor((heroSize * (contentWidth - 20)) / heroWidth));
+    doc.setFontSize(heroSize);
   }
-  coverY += 4;
+  doc.setTextColor(255, 255, 255);
+  doc.text(input.courseCode, pageWidth / 2, 140, { align: 'center' });
+  let coverY = 152;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(14);
+  doc.setTextColor(252, 211, 77);
+  for (const line of doc.splitTextToSize(pdfSafeText(input.courseTitle), contentWidth - 30)) {
+    doc.text(line, pageWidth / 2, coverY, { align: 'center' });
+    coverY += 6.5;
+  }
+  coverY += 5;
   // "Solved Past Papers · Midterm" pill under the course line.
   const badgeText = 'Solved Past Papers · Midterm';
   doc.setFont('helvetica', 'bold');
@@ -660,13 +716,17 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
     doc.text(line, pageWidth / 2, coverY, { align: 'center' });
     coverY += 5.5;
   }
-  coverY += 6;
+  coverY += 10;
+  // A slim gold hairline sets the count block apart, like a chapter mark.
+  doc.setFillColor(217, 119, 6);
+  doc.rect((pageWidth - 40) / 2, coverY, 40, 0.5, 'F');
+  coverY += 16;
   // The question count as a large gold figure, with the label beneath it.
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(22);
+  doc.setFontSize(30);
   doc.setTextColor(252, 211, 77);
   doc.text(String(items.length), pageWidth / 2, coverY, { align: 'center' });
-  coverY += 8;
+  coverY += 9;
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
   doc.setTextColor(147, 197, 253);
@@ -679,19 +739,27 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
     doc.text(pdfSafeText(`Topic: ${input.topicFilter}`), pageWidth / 2, coverY, { align: 'center' });
     coverY += 6;
   }
-  coverY += 2;
+  // One inviting line under the count, then the quiet bottom block.
+  doc.setFont('helvetica', 'italic');
+  doc.setFontSize(10.5);
+  doc.setTextColor(203, 213, 225);
+  doc.text(pdfSafeText('Solved past papers — ready to revise.'), pageWidth / 2, coverY, { align: 'center' });
+  // Bottom block, fixed positions so it always sits cleanly above the frame.
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9);
+  doc.setFontSize(8.5);
   doc.setTextColor(148, 163, 184);
-  doc.text(`Generated on ${generatedDate}`, pageWidth / 2, coverY, { align: 'center' });
-  coverY += 12;
+  doc.text(`Generated on ${generatedDate}`, pageWidth / 2, 242, { align: 'center' });
+  // Thin gold divider above the links.
+  doc.setFillColor(217, 119, 6);
+  doc.rect((pageWidth - 40) / 2, 250, 40, 0.6, 'F');
   // Centered clickable links on the cover.
+  let coverLinkY = 259;
   const coverLink = (text: string, url: string) => {
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10);
     const linkWidth = doc.getTextWidth(text);
-    drawLink(text, (pageWidth - linkWidth) / 2, coverY, url, 10, true);
-    coverY += 7;
+    drawLink(text, (pageWidth - linkWidth) / 2, coverLinkY, url, 10, true);
+    coverLinkY += 7;
   };
   coverLink(SITE_LABEL, SITE_URL);
   coverLink('WhatsApp Channel', WHATSAPP_CHANNEL_URL);
