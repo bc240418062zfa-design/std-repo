@@ -172,7 +172,7 @@ export const MidtermPrepHubPage: React.FC<MidtermPrepHubPageProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search ACC311, CS201, Auditing, OOP..."
-              className="w-full pl-11 pr-10 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-blue-700 focus:outline-none text-sm text-slate-900 font-medium transition-colors"
+              className="w-full pl-11 pr-10 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-blue-700 focus:outline-none text-base sm:text-sm text-slate-900 font-medium transition-colors"
               aria-label="Search Midterm Prep 2026 courses and topics"
             />
             {searchQuery && (

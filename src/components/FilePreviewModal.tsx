@@ -15,13 +15,18 @@ import {
   Loader2,
   ExternalLink,
   ShieldCheck,
-  FileCode
+  FileCode,
+  RefreshCw
 } from 'lucide-react';
 
 interface FilePreviewModalProps {
   resource: Resource | null;
   onClose: () => void;
   onOpenDedicatedPage?: (slug: string) => void;
+  /** Fallback download path (App handleDownload) when the preview
+      resolution has no Drive ID — the error card's Download button
+      must never be dead. */
+  onDownloadResource?: (resource: Resource) => void;
 }
 
 // Base64 runtime decoding prevents build-time constant folding into leak patterns
@@ -50,13 +55,15 @@ function createDirectDownloadUrl(driveId: string): string {
 export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
   resource,
   onClose,
-  onOpenDedicatedPage
+  onOpenDedicatedPage,
+  onDownloadResource
 }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [resolvedData, setResolvedData] = useState<ResolvedResource | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [retryNonce, setRetryNonce] = useState(0);
   const modalRef = useRef<HTMLDivElement>(null);
 
   // Close on Escape key
@@ -131,7 +138,7 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
       } catch (err: any) {
         console.error('File preview resolution error:', err);
         if (isMounted) {
-          setError(err.message || 'Unable to open document preview.');
+          setError('Unable to open document preview.');
           setLoading(false);
         }
       }
@@ -142,7 +149,7 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
     return () => {
       isMounted = false;
     };
-  }, [resource]);
+  }, [resource, retryNonce]);
 
   const handleDownload = () => {
     if (!resource) return;
@@ -157,6 +164,12 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
+      return;
+    }
+    // No Drive ID resolved (error state): fall back to the app-level
+    // download flow instead of a dead button.
+    if (onDownloadResource) {
+      onDownloadResource(resource);
     }
   };
 
@@ -299,7 +312,7 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
                   whileTap={{ scale: 0.9 }}
                   type="button"
                   onClick={onClose}
-                  className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                  className="p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                   aria-label="Close document viewer"
                 >
                   <X className="w-5 h-5" />
@@ -348,7 +361,7 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
                       This document format can be opened directly on your device or in Google Docs.
                     </p>
                   </div>
-                  <div className="flex items-center gap-3 pt-2">
+                  <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                     <motion.button
                       whileHover={{ y: -1 }}
                       whileTap={{ scale: 0.96 }}
@@ -358,6 +371,16 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
                     >
                       <Download className="w-4 h-4" />
                       <span>Download Document</span>
+                    </motion.button>
+                    <motion.button
+                      whileHover={{ y: -1 }}
+                      whileTap={{ scale: 0.96 }}
+                      type="button"
+                      onClick={() => setRetryNonce((n) => n + 1)}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-[#DDD6C8] hover:bg-[#F3EFE6] text-slate-800 font-bold text-xs cursor-pointer transition-colors"
+                    >
+                      <RefreshCw className="w-4 h-4" />
+                      <span>Try preview again</span>
                     </motion.button>
                     {driveViewUrl && (
                       <motion.a

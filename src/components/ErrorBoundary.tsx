@@ -30,7 +30,32 @@ export class ErrorBoundary extends Component<Props, State> {
     console.error('Uncaught error in application:', error, errorInfo);
   }
 
+  private isChunkLoadError(): boolean {
+    const message = this.state.error?.message || '';
+    return (
+      message.includes('Failed to fetch dynamically imported module') ||
+      message.includes('Loading chunk')
+    );
+  }
+
   private handleRetry = () => {
+    // A failed lazy chunk usually means the tab predates a deploy: the
+    // old hashed chunk is gone from the server. Reload once per session
+    // so the browser fetches fresh HTML + chunk hashes — same
+    // sessionStorage flag pattern as shardResolver's stale-bundle
+    // recovery, so this can never loop. If the reload does not help,
+    // the flag is already set and the soft retry below runs instead.
+    if (this.isChunkLoadError()) {
+      try {
+        if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('mihora-chunk-reload') !== '1') {
+          sessionStorage.setItem('mihora-chunk-reload', '1');
+          window.location.reload();
+          return;
+        }
+      } catch {
+        // Storage unavailable — fall through to the soft retry.
+      }
+    }
     this.setState({ hasError: false, error: null });
   };
 
@@ -69,7 +94,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0B1526] hover:bg-blue-700 text-white text-sm font-bold transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
-                <span>Try again</span>
+                <span>{this.isChunkLoadError() ? 'Reload page' : 'Try again'}</span>
               </button>
               <button
                 type="button"

@@ -84,7 +84,7 @@ export const CoursesBrowser: React.FC<CoursesBrowserProps> = ({
                 whileTap={{ scale: 0.92 }}
                 transition={{ duration: 0.18 }}
                 onClick={onClose}
-                className="relative z-10 text-slate-300 hover:text-white hover:bg-white/10 p-2 rounded-xl transition-colors cursor-pointer"
+                className="relative z-10 text-slate-300 hover:text-white hover:bg-white/10 p-2.5 min-h-[44px] min-w-[44px] rounded-xl transition-colors cursor-pointer"
                 aria-label="Close course directory"
               >
                 <X className="w-5 h-5" />
@@ -100,12 +100,12 @@ export const CoursesBrowser: React.FC<CoursesBrowserProps> = ({
                   value={courseSearch}
                   onChange={(e) => setCourseSearch(e.target.value)}
                   placeholder="Search CS302, Digital Logic, Calculus..."
-                  className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-[#FAF8F4] border border-[#DDD6C8] focus:border-blue-700 focus:outline-none rounded-xl text-slate-900 placeholder-slate-400"
+                  className="w-full pl-9 pr-4 py-2 text-base sm:text-sm bg-[#FAF8F4] border border-[#DDD6C8] focus:border-blue-700 focus:outline-none rounded-xl text-slate-900 placeholder-slate-400"
                 />
               </div>
 
               {/* Faculty Filter Tabs */}
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs">
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs max-sm:[mask-image:linear-gradient(to_right,#000_88%,transparent)] max-sm:[-webkit-mask-image:linear-gradient(to_right,#000_88%,transparent)]">
                 {faculties.map((fac) => {
                   const isActive = selectedFaculty === fac;
                   return (
@@ -114,7 +114,7 @@ export const CoursesBrowser: React.FC<CoursesBrowserProps> = ({
                       type="button"
                       whileTap={{ scale: 0.96 }}
                       onClick={() => setSelectedFaculty(fac)}
-                      className={`relative px-3 py-1.5 rounded-lg font-medium whitespace-nowrap transition-colors cursor-pointer border ${
+                      className={`relative px-3 py-2 min-h-[44px] inline-flex items-center rounded-lg font-medium whitespace-nowrap transition-colors cursor-pointer border ${
                         isActive
                           ? 'bg-[#0D1B2A] border-[#0D1B2A] text-white'
                           : 'bg-[#FAF8F4] border-[#E5E0D5] text-slate-700 hover:border-slate-400'

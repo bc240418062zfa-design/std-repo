@@ -1052,7 +1052,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                     setCurrentIndex(0);
                   }}
                   placeholder={`Search ${activeSet.courseCode}...`}
-                  className="celestial-input h-9 w-full pl-8 pr-3 text-xs rounded-xl text-slate-900"
+                  className="celestial-input h-9 w-full pl-8 pr-3 text-base sm:text-sm rounded-xl text-slate-900"
                   aria-label="Search questions"
                 />
               </div>
@@ -1250,7 +1250,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                               type="button"
                               onClick={() => handleToggleBookmark(currentQuestion.id)}
                               aria-pressed={isBookmarked}
-                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                                 isBookmarked
                                   ? 'bg-amber-50 border-amber-300 text-amber-800'
                                   : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-600'
@@ -1489,7 +1489,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                             type="button"
                             onClick={() => setCurrentIndex(idx)}
                             title={`Question ${idx + 1} (Paper #${q.num})`}
-                            className={`relative h-9 rounded-lg border text-xs font-mono tabular-nums transition-colors cursor-pointer ${btnStyle}`}
+                            className={`relative h-11 sm:h-9 rounded-lg border text-xs font-mono tabular-nums transition-colors cursor-pointer ${btnStyle}`}
                           >
                             {idx + 1}
                             {isBookmarked && (
@@ -1630,7 +1630,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                           type="button"
                           onClick={() => handleToggleExamFlag(examActiveQuestion.id)}
                           aria-pressed={examFlagged.has(examActiveQuestion.id)}
-                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer ${
+                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold border cursor-pointer ${
                             examFlagged.has(examActiveQuestion.id)
                               ? 'bg-amber-50 border-amber-300 text-amber-800'
                               : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-600'

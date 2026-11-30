@@ -536,7 +536,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
               value={courseSearchQuery}
               onChange={(e) => setCourseSearchQuery(e.target.value)}
               placeholder="Search CS201, MTH302, Management..."
-              className="w-full pl-9 pr-4 py-2.5 text-xs font-medium rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-blue-600 text-slate-900 bg-white"
+              className="w-full pl-9 pr-4 py-2.5 text-base sm:text-sm font-medium rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-blue-600 text-slate-900 bg-white"
             />
           </div>
 
@@ -582,7 +582,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
             type="button"
             shimmer={false}
             onClick={() => onSelectCourse(selectedCourse.code)}
-            className="text-xs font-bold text-[#0D1B2A] hover:text-blue-700 flex items-center gap-1 cursor-pointer transition-colors bg-white px-3.5 py-2 rounded-xl border border-[#DDD6C8] shadow-2xs whitespace-nowrap"
+            className="text-xs font-bold text-[#0D1B2A] hover:text-blue-700 flex items-center gap-1 cursor-pointer transition-colors bg-white px-3.5 py-2 min-h-[44px] rounded-xl border border-[#DDD6C8] shadow-2xs whitespace-nowrap"
           >
             <BookOpen className="w-3.5 h-3.5" />
             <span>Open Study Files</span>
@@ -762,7 +762,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                   max={quizMarks.total}
                   value={quizMarks.obtained}
                   onChange={(e) => setQuizMarks({ ...quizMarks, obtained: Math.max(0, Number(e.target.value)) })}
-                  className="w-full px-3 py-2 text-sm font-bold rounded-xl celestial-input text-[#0D1B2A]"
+                  className="w-full px-3 py-2 text-base sm:text-sm font-bold rounded-xl celestial-input text-[#0D1B2A]"
                 />
               </div>
               <div>
@@ -772,7 +772,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                   min="1"
                   value={quizMarks.total}
                   onChange={(e) => setQuizMarks({ ...quizMarks, total: Math.max(1, Number(e.target.value)) })}
-                  className="w-full px-3 py-2 text-sm font-bold rounded-xl celestial-input text-[#0D1B2A]"
+                  className="w-full px-3 py-2 text-base sm:text-sm font-bold rounded-xl celestial-input text-[#0D1B2A]"
                 />
               </div>
             </div>
@@ -799,7 +799,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                   max={assignMarks.total}
                   value={assignMarks.obtained}
                   onChange={(e) => setAssignMarks({ ...assignMarks, obtained: Math.max(0, Number(e.target.value)) })}
-                  className="w-full px-3 py-2 text-sm font-bold rounded-xl celestial-input text-[#0D1B2A]"
+                  className="w-full px-3 py-2 text-base sm:text-sm font-bold rounded-xl celestial-input text-[#0D1B2A]"
                 />
               </div>
               <div>
@@ -809,7 +809,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                   min="1"
                   value={assignMarks.total}
                   onChange={(e) => setAssignMarks({ ...assignMarks, total: Math.max(1, Number(e.target.value)) })}
-                  className="w-full px-3 py-2 text-sm font-bold rounded-xl celestial-input text-[#0D1B2A]"
+                  className="w-full px-3 py-2 text-base sm:text-sm font-bold rounded-xl celestial-input text-[#0D1B2A]"
                 />
               </div>
             </div>
@@ -837,7 +837,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                   disabled={activeWeights.gdb === 0}
                   value={activeWeights.gdb === 0 ? 0 : gdbMarks.obtained}
                   onChange={(e) => setGdbMarks({ ...gdbMarks, obtained: Math.max(0, Number(e.target.value)) })}
-                  className="w-full px-3 py-2 text-sm font-bold rounded-xl celestial-input text-[#0D1B2A] disabled:bg-[#F3EFE6]"
+                  className="w-full px-3 py-2 text-base sm:text-sm font-bold rounded-xl celestial-input text-[#0D1B2A] disabled:bg-[#F3EFE6]"
                 />
               </div>
               <div>
@@ -848,7 +848,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                   disabled={activeWeights.gdb === 0}
                   value={activeWeights.gdb === 0 ? 0 : gdbMarks.total}
                   onChange={(e) => setGdbMarks({ ...gdbMarks, total: Math.max(1, Number(e.target.value)) })}
-                  className="w-full px-3 py-2 text-sm font-bold rounded-xl celestial-input text-[#0D1B2A] disabled:bg-[#F3EFE6]"
+                  className="w-full px-3 py-2 text-base sm:text-sm font-bold rounded-xl celestial-input text-[#0D1B2A] disabled:bg-[#F3EFE6]"
                 />
               </div>
             </div>
@@ -875,7 +875,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                   max={midMarks.total}
                   value={midMarks.obtained}
                   onChange={(e) => setMidMarks({ ...midMarks, obtained: Math.max(0, Number(e.target.value)) })}
-                  className="w-full px-3 py-2 text-sm font-bold rounded-xl celestial-input text-[#0D1B2A]"
+                  className="w-full px-3 py-2 text-base sm:text-sm font-bold rounded-xl celestial-input text-[#0D1B2A]"
                 />
               </div>
               <div>
@@ -885,7 +885,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                   min="1"
                   value={midMarks.total}
                   onChange={(e) => setMidMarks({ ...midMarks, total: Math.max(1, Number(e.target.value)) })}
-                  className="w-full px-3 py-2 text-sm font-bold rounded-xl celestial-input text-[#0D1B2A]"
+                  className="w-full px-3 py-2 text-base sm:text-sm font-bold rounded-xl celestial-input text-[#0D1B2A]"
                 />
               </div>
             </div>
@@ -1125,7 +1125,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
             <button
               type="button"
               onClick={() => onSelectCourse(selectedCourse.code)}
-              className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 text-xs font-bold transition-colors cursor-pointer shadow-2xs whitespace-nowrap"
+              className="px-4 py-2 min-h-[44px] rounded-xl bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 text-xs font-bold transition-colors cursor-pointer shadow-2xs whitespace-nowrap"
             >
               Study Past Papers for {selectedCourse.code}
             </button>

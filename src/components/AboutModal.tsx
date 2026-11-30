@@ -21,7 +21,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-2 rounded-lg transition-colors cursor-pointer"
+          className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-2.5 min-h-[44px] min-w-[44px] rounded-lg transition-colors cursor-pointer"
           aria-label="Close modal"
         >
           <X className="w-5 h-5" />
@@ -50,7 +50,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
 
         {/* Security Architecture Highlights */}
         <div className="space-y-3 text-xs">
-          <h3 className="font-bold text-slate-800 uppercase tracking-wider text-[11px]">
+          <h3 className="font-bold text-slate-800 uppercase tracking-wider text-xs">
             Security & Privacy Architecture
           </h3>
 
@@ -60,7 +60,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
                 <Lock className="w-3.5 h-3.5" />
                 <span>Zero Data Exposure</span>
               </div>
-              <p className="text-slate-500 leading-relaxed text-[11px]">
+              <p className="text-slate-500 leading-relaxed text-xs">
                 The public website contains zero Google Drive links, folder IDs, or credentials. Only opaque RLH identifiers exist client-side.
               </p>
             </div>
@@ -70,7 +70,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>Two-Stage Signed Relay</span>
               </div>
-              <p className="text-slate-500 leading-relaxed text-[11px]">
+              <p className="text-slate-500 leading-relaxed text-xs">
                 Downloads resolve through <code className="font-mono text-slate-700">dl.study.mihora.tech</code> via short-lived HMAC signed tokens with one-time nonce consumption.
               </p>
             </div>
@@ -80,7 +80,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
                 <Database className="w-3.5 h-3.5" />
                 <span>Encrypted Sharding</span>
               </div>
-              <p className="text-slate-500 leading-relaxed text-[11px]">
+              <p className="text-slate-500 leading-relaxed text-xs">
                 Server-side mappings are encrypted using AES-256-GCM. Decryption keys remain strictly isolated on the serverless edge.
               </p>
             </div>
@@ -90,7 +90,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
                 <Globe className="w-3.5 h-3.5" />
                 <span>Direct Media Stream</span>
               </div>
-              <p className="text-slate-500 leading-relaxed text-[11px]">
+              <p className="text-slate-500 leading-relaxed text-xs">
                 Files are streamed directly without 302/307 redirects to Google Drive, ensuring high security and privacy.
               </p>
             </div>
