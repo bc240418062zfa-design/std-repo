@@ -573,6 +573,34 @@ export const SITE_REDIRECTS: Readonly<Record<string, string>> = {
   '/mcqs/mgt-2-png/': '/doc/mgt-2-png',
   '/mcqs/question013-jpg-10/': '/doc/question013-jpg-10',
   '/mcqs/cs411-grand-quiz-solved-spring-2021-by-riz-mughal-pdf-3/': '/doc/cs411-grand-quiz-solved-spring-2021-by-riz-mughal-pdf-3',
+  // Batch 19 addendum (30 Nov 2026): GSC examples rotated (watchdog
+  // run 128) to the legacy WordPress /wp-content/uploads/2025/11/
+  // class again — 11 fresh 404 examples + 2 5xx suffix-gap examples.
+  // All 13 are '.pdf'-suffixed forms (batch-11 extension convention,
+  // keys carry NO trailing slash) mapping 1:1 to exact /doc/
+  // counterparts (live 200, real H1, present in sitemap-docs.xml).
+  // The 2 5xx slugs (isl202..., edu406...) already had extensionless
+  // keys from batch 16 / root-level keys from batch 12 — these add
+  // only the exact '.pdf'-suffixed URL forms. eng518-handouts-pdf-2
+  // verified live 200 at /doc/eng518-handouts-pdf-2 (H1 "ENG518
+  // Handouts.pdf") — a real 1:1 counterpart, not a guess. SKIPPED
+  // deliberately: cs408midtermsubjectivewithreferencesolvedbyumairsaulat-doc,
+  // mgt-2-png, question013-jpg-10 — their suffixed forms are already
+  // live via batch 11 and their GSC display may truncate the
+  // extension, so the exact suffixed URLs are ambiguous; left alone.
+  '/wp-content/uploads/2025/11/bt102-midterm-mcqs-pdf-2.pdf': '/doc/bt102-midterm-mcqs-pdf-2',
+  '/wp-content/uploads/2025/11/bio303-final-term-pdf.pdf': '/doc/bio303-final-term-pdf',
+  '/wp-content/uploads/2025/11/eng528-viva-questions-pdf.pdf': '/doc/eng528-viva-questions-pdf',
+  '/wp-content/uploads/2025/11/zoo301-current-mids-subj-by-kainat-alvi-pdf.pdf': '/doc/zoo301-current-mids-subj-by-kainat-alvi-pdf',
+  '/wp-content/uploads/2025/11/bio505t-quiz-2-finalterm-fall-2024-by-muhammad-zaman-pdf.pdf': '/doc/bio505t-quiz-2-finalterm-fall-2024-by-muhammad-zaman-pdf',
+  '/wp-content/uploads/2025/11/bt102-current-final-2023-prepared-by-asra-03166424535-pdf-2.pdf': '/doc/bt102-current-final-2023-prepared-by-asra-03166424535-pdf-2',
+  '/wp-content/uploads/2025/11/eng515-midterm-short-notes-by-pin2-and-muhammad-mas-all-rounder-pdf.pdf': '/doc/eng515-midterm-short-notes-by-pin2-and-muhammad-mas-all-rounder-pdf',
+  '/wp-content/uploads/2025/11/cs101-final-solved-mcq-2-pdf-2.pdf': '/doc/cs101-final-solved-mcq-2-pdf-2',
+  '/wp-content/uploads/2025/11/eng510-short-handouts-midterm-file-2-compiled-by-sir-zahid-pdf.pdf': '/doc/eng510-short-handouts-midterm-file-2-compiled-by-sir-zahid-pdf',
+  '/wp-content/uploads/2025/11/eng511-final-term-updated-pdf.pdf': '/doc/eng511-final-term-updated-pdf',
+  '/wp-content/uploads/2025/11/eng518-handouts-pdf-2.pdf': '/doc/eng518-handouts-pdf-2',
+  '/wp-content/uploads/2025/11/isl202-quiz-4-2023-final-term-preparation-1-1-pdf.pdf': '/doc/isl202-quiz-4-2023-final-term-preparation-1-1-pdf',
+  '/wp-content/uploads/2025/11/edu406-solved-finalterm-subjective-preparion-by-sir-nauman-malik-pdf.pdf': '/doc/edu406-solved-finalterm-subjective-preparion-by-sir-nauman-malik-pdf',
 };
 
 export function getDocRedirectTarget(slug: string): string | null {
