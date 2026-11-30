@@ -229,7 +229,23 @@ export const DOC_REDIRECTS: Readonly<Record<string, string>> = {
   'math-11-notes/chapter-4-quadratic-equations': '/midterm-prep',
   'math-11-notes/chapter-6-basic-statistics': '/midterm-prep',
   'math-11-notes/chapter-7-introduction-to-trigonometry': '/midterm-prep',
-  'math-11-notes/chapter-8-projection-of-a-side-of-a-triangle': '/midterm-prep'
+  'math-11-notes/chapter-8-projection-of-a-side-of-a-triangle': '/midterm-prep',
+  // Batch 20 /doc/ forms (30 Nov 2026): the SAME 9 slugs as the
+  // batch-20 SITE entries below, as /doc/ slugs. GSC's actual 404
+  // examples are the /doc/ forms (all 10 examples in the watchdog's
+  // GSC read are https://study.mihora.tech/doc/... URLs) — the root
+  // forms alone would leave the /doc/ forms 404. Same targets as the
+  // SITE entries. NOT included: cs411-...-pdf-3, which is a real page
+  // (live 200).
+  'cs411-grand-quiz-solved-spring-2021-by-riz-mughal-pdf-4': '/doc/cs411-grand-quiz-solved-spring-2021-by-riz-mughal-pdf',
+  'cs615-grand-quiz-fall-2021-by-naaz-ishaq-pdf': '/doc/cs615-grand-quiz-solved-2020-pdf',
+  'cs615-grand-quiz-fall-2021-by-naaz-ishaq-pdf-1': '/doc/cs615-grand-quiz-solved-2020-pdf',
+  'cs607-grand-quiz-mcqs-solved-spring-2021-by-riz-mughal-pdf': '/doc/cs607-grand-quiz-spring-2021-solved-by-riz-mughal-pdf',
+  'cs607-grand-quiz-mcqs-solved-spring-2021-by-riz-mughal-pdf-1': '/doc/cs607-grand-quiz-spring-2021-solved-by-riz-mughal-pdf',
+  'cs601-final-terms-solved-papers-pdf': '/past-papers',
+  'cs601-final-terms-solved-papers-pdf-1': '/past-papers',
+  'isl202-midterm-papers-2022-3-pdf': '/doc/isl202-midterm-2022-pdf',
+  'acc501-mid-term-papers-2023-pdf': '/doc/acc501-mid-term-preparation-file-pdf'
 };
 
 // Non-/doc/ phantom paths (full from-paths, leading slash). Same rules
@@ -601,6 +617,23 @@ export const SITE_REDIRECTS: Readonly<Record<string, string>> = {
   '/wp-content/uploads/2025/11/eng518-handouts-pdf-2.pdf': '/doc/eng518-handouts-pdf-2',
   '/wp-content/uploads/2025/11/isl202-quiz-4-2023-final-term-preparation-1-1-pdf.pdf': '/doc/isl202-quiz-4-2023-final-term-preparation-1-1-pdf',
   '/wp-content/uploads/2025/11/edu406-solved-finalterm-subjective-preparion-by-sir-nauman-malik-pdf.pdf': '/doc/edu406-solved-finalterm-subjective-preparion-by-sir-nauman-malik-pdf',
+  // Batch 20 addendum (30 Nov 2026): GSC examples rotated (watchdog
+  // run 135) to 9 fresh root-level phantom URLs — all live 404.
+  // Closest genuine targets verified in sitemap-docs.xml and live
+  // 200; hub fallback (/past-papers) only where no genuine match
+  // exists. #8 maps to /doc/isl202-midterm-2022-pdf (same course +
+  // year, the base 2022 paper) rather than the hub, since a real
+  // counterpart exists. The cs601 pair carries no year/author
+  // signal, so the hub is the honest fallback there.
+  '/cs411-grand-quiz-solved-spring-2021-by-riz-mughal-pdf-4': '/doc/cs411-grand-quiz-solved-spring-2021-by-riz-mughal-pdf',
+  '/cs615-grand-quiz-fall-2021-by-naaz-ishaq-pdf': '/doc/cs615-grand-quiz-solved-2020-pdf',
+  '/cs615-grand-quiz-fall-2021-by-naaz-ishaq-pdf-1': '/doc/cs615-grand-quiz-solved-2020-pdf',
+  '/cs607-grand-quiz-mcqs-solved-spring-2021-by-riz-mughal-pdf': '/doc/cs607-grand-quiz-spring-2021-solved-by-riz-mughal-pdf',
+  '/cs607-grand-quiz-mcqs-solved-spring-2021-by-riz-mughal-pdf-1': '/doc/cs607-grand-quiz-spring-2021-solved-by-riz-mughal-pdf',
+  '/cs601-final-terms-solved-papers-pdf': '/past-papers',
+  '/cs601-final-terms-solved-papers-pdf-1': '/past-papers',
+  '/isl202-midterm-papers-2022-3-pdf': '/doc/isl202-midterm-2022-pdf',
+  '/acc501-mid-term-papers-2023-pdf': '/doc/acc501-mid-term-preparation-file-pdf',
 };
 
 export function getDocRedirectTarget(slug: string): string | null {
