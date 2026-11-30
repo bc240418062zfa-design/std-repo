@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Archive, CheckSquare, Square } from 'lucide-react';
+import { X, Archive, CheckSquare, Square, AlertCircle, RefreshCw } from 'lucide-react';
 import { EASE_OUT_EXPO } from './MotionPrimitives';
 
 interface MultiDownloadBarProps {
@@ -10,6 +10,11 @@ interface MultiDownloadBarProps {
   onSelectAllVisible: () => void;
   onDownloadZip: () => void;
   isDownloadingZip?: boolean;
+  /** Batch-download outcome: total failure offers a retry, partial
+      failure reports how many of N files started. */
+  zipError?: { message: string; canRetry: boolean } | null;
+  onRetryZip?: () => void;
+  onDismissZipError?: () => void;
 }
 
 export const MultiDownloadBar: React.FC<MultiDownloadBarProps> = ({
@@ -18,7 +23,10 @@ export const MultiDownloadBar: React.FC<MultiDownloadBarProps> = ({
   onClear,
   onSelectAllVisible,
   onDownloadZip,
-  isDownloadingZip = false
+  isDownloadingZip = false,
+  zipError = null,
+  onRetryZip,
+  onDismissZipError
 }) => {
   const isAllSelected = selectedCount >= totalVisible && totalVisible > 0;
 
@@ -32,6 +40,37 @@ export const MultiDownloadBar: React.FC<MultiDownloadBarProps> = ({
           transition={{ type: 'spring', stiffness: 360, damping: 28 }}
           className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-2xl"
         >
+          {/* Batch download error — sits right above the action bar */}
+          {zipError && (
+            <div className="mb-2 bg-white border border-red-200 rounded-2xl shadow-[0_24px_54px_-12px_rgba(13,27,42,0.35)] p-3.5 flex items-start gap-3">
+              <div className="w-8 h-8 rounded-lg bg-red-50 border border-red-200 text-red-600 flex items-center justify-center shrink-0">
+                <AlertCircle className="w-4 h-4" />
+              </div>
+              <p className="flex-1 text-xs font-semibold text-slate-900 leading-relaxed pt-1.5">
+                {zipError.message}
+              </p>
+              {zipError.canRetry && onRetryZip && (
+                <button
+                  type="button"
+                  onClick={onRetryZip}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#0B1526] hover:bg-blue-700 text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                  <span>Try again</span>
+                </button>
+              )}
+              {onDismissZipError && (
+                <button
+                  type="button"
+                  onClick={onDismissZipError}
+                  className="p-2 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
+                  aria-label="Dismiss download error"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+          )}
           <div className="bg-[#0D1B2A] border border-white/15 rounded-2xl shadow-[0_24px_54px_-12px_rgba(13,27,42,0.55)] p-3.5 sm:p-4 text-white flex flex-col sm:flex-row items-center justify-between gap-3">
             {/* Selection Count Info */}
             <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
@@ -88,7 +127,7 @@ export const MultiDownloadBar: React.FC<MultiDownloadBarProps> = ({
                 type="button"
                 disabled={isDownloadingZip}
                 onClick={onDownloadZip}
-                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold rounded-lg bg-blue-700 hover:bg-blue-600 text-white transition-colors cursor-pointer shadow-sm disabled:opacity-50"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[44px] text-xs sm:text-sm font-bold rounded-lg bg-blue-700 hover:bg-blue-600 text-white transition-colors cursor-pointer shadow-sm disabled:opacity-50"
               >
                 <Archive className="w-4 h-4" />
                 <span>
@@ -101,7 +140,7 @@ export const MultiDownloadBar: React.FC<MultiDownloadBarProps> = ({
                 whileTap={{ scale: 0.9 }}
                 type="button"
                 onClick={onClear}
-                className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+                className="p-2.5 min-h-[44px] min-w-[44px] text-slate-400 hover:text-white rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
                 aria-label="Clear selection"
                 title="Clear selection"
               >

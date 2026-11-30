@@ -60,7 +60,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                 whileTap={{ scale: 0.9 }}
                 type="button"
                 onClick={onClose}
-                className="text-slate-300 hover:text-white hover:bg-white/10 p-1.5 rounded-lg transition-colors cursor-pointer"
+                className="text-slate-300 hover:text-white hover:bg-white/10 p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg transition-colors cursor-pointer"
                 aria-label="Close dialog"
               >
                 <X className="w-4 h-4" />
@@ -130,8 +130,22 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                       className="p-3 bg-emerald-50 rounded-xl text-emerald-800 text-xs font-medium flex items-center justify-center gap-2 border border-emerald-200"
                     >
                       <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                      <span>Download started successfully!</span>
+                      <span>Your download should start shortly — check your Downloads folder.</span>
                     </motion.div>
+                    {session.downloadUrl && (
+                      <p className="text-xs text-slate-600 leading-relaxed">
+                        If it didn&rsquo;t start,{' '}
+                        <a
+                          href={session.downloadUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-bold text-blue-700 hover:underline"
+                        >
+                          click here
+                        </a>{' '}
+                        to download it directly.
+                      </p>
+                    )}
                     <motion.button
                       whileHover={{ y: -1 }}
                       whileTap={{ scale: 0.97 }}

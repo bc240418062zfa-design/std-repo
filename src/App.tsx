@@ -75,6 +75,7 @@ import {
   GraduationCap,
   Flame,
   Loader2,
+  WifiOff,
   Zap
 } from 'lucide-react';
 
@@ -302,7 +303,26 @@ export default function App() {
   const [downloadSession, setDownloadSession] = useState<DownloadSession | null>(null);
   const [isDownloadingZip, setIsDownloadingZip] = useState(false);
   const [previewResource, setPreviewResource] = useState<Resource | null>(null);
+  // Batch-download outcome: null = no error to show. Total failure gets a
+  // retry; partial failure reports how many of N files actually started.
+  const [zipError, setZipError] = useState<{ message: string; canRetry: boolean } | null>(null);
+  // Connectivity: banner appears/disappears automatically with the
+  // browser's online/offline events.
+  const [isOffline, setIsOffline] = useState<boolean>(
+    () => typeof navigator !== 'undefined' && !navigator.onLine
+  );
   const [showAllCoursesFooter, setShowAllCoursesFooter] = useState(false);
+
+  useEffect(() => {
+    const goOffline = () => setIsOffline(true);
+    const goOnline = () => setIsOffline(false);
+    window.addEventListener('offline', goOffline);
+    window.addEventListener('online', goOnline);
+    return () => {
+      window.removeEventListener('offline', goOffline);
+      window.removeEventListener('online', goOnline);
+    };
+  }, []);
 
   const searchResultsRef = useRef<HTMLDivElement>(null);
 
@@ -707,6 +727,7 @@ export default function App() {
   const handleDownloadZip = async () => {
     if (selectedRLHs.size === 0) return;
     setIsDownloadingZip(true);
+    setZipError(null);
 
     try {
       const rlhArray = Array.from(selectedRLHs);
@@ -736,18 +757,37 @@ export default function App() {
         triggerFileStream(downloadUrl);
       } else {
         // Static GitHub Pages fallback: sequential trigger of selected downloads
+        let started = 0;
+        let failed = 0;
         for (const rlh of rlhArray) {
           try {
             const resolved = await resolveResourceLocally(rlh);
             triggerFileStream(resolved.directDownloadUrl);
+            started += 1;
             await new Promise((r) => setTimeout(r, 600));
           } catch (e) {
             console.warn('Could not resolve item in batch:', rlh, e);
+            failed += 1;
           }
+        }
+        if (started === 0) {
+          setZipError({
+            message: "Couldn't start the batch download — try again or download files one by one.",
+            canRetry: true
+          });
+        } else if (failed > 0) {
+          setZipError({
+            message: `Started ${started} of ${rlhArray.length} files — ${failed} couldn't be resolved. Download the rest one by one.`,
+            canRetry: false
+          });
         }
       }
     } catch (err) {
       console.error('Batch download failed:', err);
+      setZipError({
+        message: "Couldn't start the batch download — try again or download files one by one.",
+        canRetry: true
+      });
     } finally {
       setIsDownloadingZip(false);
     }
@@ -1203,6 +1243,22 @@ export default function App() {
           onNavigate={(p) => handleNavigate(p as AppPage)}
           selectedCount={selectedRLHs.size}
         />
+
+        {/* Offline banner — appears/disappears automatically with connectivity */}
+        {isOffline && (
+          <div
+            role="status"
+            className="relative z-30 bg-amber-50 border-b border-amber-200 text-amber-900"
+          >
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-center gap-2 text-xs font-semibold text-center">
+              <WifiOff className="w-4 h-4 shrink-0" />
+              <span>
+                You&rsquo;re offline — check your connection. Downloads and previews
+                will work again once you&rsquo;re back online.
+              </span>
+            </div>
+          </div>
+        )}
 
         {/* Contextual Accessible Breadcrumb Rail */}
         <BreadcrumbBar
@@ -2282,6 +2338,9 @@ export default function App() {
           onSelectAllVisible={handleSelectAllVisible}
           onDownloadZip={handleDownloadZip}
           isDownloadingZip={isDownloadingZip}
+          zipError={zipError}
+          onRetryZip={handleDownloadZip}
+          onDismissZipError={() => setZipError(null)}
         />
 
         {/* Two-Stage Download Status Dialog */}
@@ -2315,10 +2374,11 @@ export default function App() {
           resource={previewResource}
           onClose={() => setPreviewResource(null)}
           onOpenDedicatedPage={handleOpenDocSlug}
+          onDownloadResource={handleDownload}
         />
 
         {/* Clean Institutional Celestial Footer */}
-        <footer className="relative bg-studio-stage text-white border-t border-slate-800 mt-20 pt-14 pb-12 overflow-hidden">
+        <footer className={`relative bg-studio-stage text-white border-t border-slate-800 mt-20 pt-14 ${selectedRLHs.size > 0 ? 'pb-36 sm:pb-28' : 'pb-12'} overflow-hidden`}>
           <CelestialStarfield density={0.45} interactive={false} />
           <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-sky-400/50 to-transparent" aria-hidden="true" />
           <div className="absolute inset-0 bg-academic-grid opacity-30 pointer-events-none" />
@@ -2660,7 +2720,7 @@ export default function App() {
                   whileTap={{ scale: 0.96 }}
                   type="button"
                   onClick={() => setShowAllCoursesFooter(!showAllCoursesFooter)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white text-xs font-medium border border-slate-700 transition-colors cursor-pointer self-start sm:self-auto shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white text-xs font-medium border border-slate-700 transition-colors cursor-pointer self-start sm:self-auto shrink-0"
                 >
                   <span>{showAllCoursesFooter ? `Collapse ${courses.length} Courses` : `Browse All ${courses.length} Courses`}</span>
                   {showAllCoursesFooter ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}

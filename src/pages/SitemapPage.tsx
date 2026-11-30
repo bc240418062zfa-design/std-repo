@@ -356,7 +356,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
               value={sitemapSearch}
               onChange={(e) => setSitemapSearch(e.target.value)}
               placeholder="Filter courses..."
-              className="w-full px-3.5 py-2 text-xs rounded-xl bg-white border border-[#DDD6C8] focus:border-blue-700 focus:outline-none text-slate-900"
+              className="w-full px-3.5 py-2 text-base sm:text-sm rounded-xl bg-white border border-[#DDD6C8] focus:border-blue-700 focus:outline-none text-slate-900"
             />
           </div>
         </ScrollReveal>

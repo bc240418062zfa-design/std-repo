@@ -610,7 +610,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                   setPreviewWanted(true);
                   setReloadNonce((n) => n + 1);
                 }}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-[#DDD6C8] text-slate-700 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-lg bg-white hover:bg-slate-100 border border-[#DDD6C8] text-slate-700 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
                 title="Reload document preview"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
@@ -620,7 +620,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
               <button
                 type="button"
                 onClick={() => setIsFullscreen((v) => !v)}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-[#DDD6C8] text-slate-700 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-lg bg-white hover:bg-slate-100 border border-[#DDD6C8] text-slate-700 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
                 title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen Reader'}
               >
                 {isFullscreen ? (
@@ -640,7 +640,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                 <button
                   type="button"
                   onClick={handleDirectDownloadClick}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Save File</span>
@@ -704,6 +704,17 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                   >
                     <Download className="w-4 h-4" />
                     <span>Download File</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPreviewWanted(true);
+                      setReloadNonce((n) => n + 1);
+                    }}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-[#DDD6C8] hover:bg-[#F3EFE6] text-slate-800 text-xs font-bold transition-colors cursor-pointer"
+                  >
+                    <RefreshCw className="w-4 h-4" />
+                    <span>Try preview again</span>
                   </button>
                   {driveViewUrl && (
                     <a

@@ -124,7 +124,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
       })
       .catch((err) => {
         if (!active) return;
-        setError((err as Error).message || 'Unable to load midterm study bank.');
+        setError('Unable to load midterm study bank.');
         setLoading(false);
       });
 
@@ -492,7 +492,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Filter questions in this file..."
-                className="w-full pl-9 pr-8 py-2.5 min-h-[44px] rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-blue-700 focus:outline-none text-sm text-slate-900"
+                className="w-full pl-9 pr-8 py-2.5 min-h-[44px] rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-blue-700 focus:outline-none text-base sm:text-sm text-slate-900"
                 aria-label="Filter questions inside this midterm file"
               />
               {searchQuery && (

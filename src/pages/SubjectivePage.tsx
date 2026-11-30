@@ -785,7 +785,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                   onChange={(e) => setCourseFinderQuery(e.target.value)}
                   placeholder="Find CS101, MGT501, STA301..."
                   aria-label={`Search all ${coursesData.length} VU courses`}
-                  className="celestial-input h-10 w-full pl-10 pr-4 rounded-xl text-xs sm:text-sm text-slate-900"
+                  className="celestial-input h-10 w-full pl-10 pr-4 rounded-xl text-base sm:text-sm text-slate-900"
                 />
               </div>
             </div>
@@ -1020,7 +1020,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                     setCurrentIndex(0);
                   }}
                   placeholder={`Search ${activeSet.courseCode}...`}
-                  className="celestial-input h-9 w-full pl-8 pr-3 text-xs rounded-xl text-slate-900"
+                  className="celestial-input h-9 w-full pl-8 pr-3 text-base sm:text-sm rounded-xl text-slate-900"
                   aria-label="Search subjective questions"
                 />
               </div>
@@ -1448,7 +1448,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                             type="button"
                             onClick={() => setCurrentIndex(idx)}
                             title={`Q${idx + 1} (${q.marks} Marks)`}
-                            className={`relative h-9 rounded-lg border text-xs font-mono tabular-nums transition-colors cursor-pointer ${btnStyle}`}
+                            className={`relative h-11 sm:h-9 rounded-lg border text-xs font-mono tabular-nums transition-colors cursor-pointer ${btnStyle}`}
                           >
                             {idx + 1}
                             {isSaved && (

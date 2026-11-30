@@ -288,7 +288,7 @@ export const Hero: React.FC<HeroProps> = ({
                   }}
                   onFocus={() => setShowSuggestions(true)}
                   placeholder={ROTATING_HINTS[hintIndex]}
-                  className="w-full py-2.5 px-1 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:outline-none bg-transparent font-medium"
+                  className="w-full py-2.5 px-1 text-base text-slate-900 placeholder-slate-400 focus:outline-none bg-transparent font-medium"
                   aria-label="Search academic study resources"
                 />
 
@@ -302,7 +302,7 @@ export const Hero: React.FC<HeroProps> = ({
                         onQueryChange('');
                         inputRef.current?.focus();
                       }}
-                      className="p-2 text-slate-400 hover:text-slate-700 rounded-xl hover:bg-slate-100 transition-colors cursor-pointer"
+                      className="p-2 min-h-[44px] min-w-[44px] text-slate-400 hover:text-slate-700 rounded-xl hover:bg-slate-100 transition-colors cursor-pointer"
                       aria-label="Clear search"
                     >
                       <X className="w-4 h-4" />
@@ -317,7 +317,7 @@ export const Hero: React.FC<HeroProps> = ({
                     magnetic
                     shimmer
                     type="submit"
-                    className="group inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap shadow-sm shadow-blue-600/25"
+                    className="group inline-flex items-center gap-1.5 px-5 py-3 min-h-[44px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap shadow-sm shadow-blue-600/25"
                   >
                     <span>Search</span>
                     <ArrowRight className="w-3.5 h-3.5 hidden sm:inline transition-transform duration-200 group-hover:translate-x-1" />
@@ -429,7 +429,7 @@ export const Hero: React.FC<HeroProps> = ({
                   whileTap={{ scale: 0.95 }}
                   type="button"
                   onClick={() => onCategoryClick(cat.query)}
-                  className="btn-shimmer inline-flex items-center px-3.5 py-2 text-xs font-medium rounded-xl glass-panel-dark hover:bg-slate-800/95 hover:border-sky-400/40 text-slate-200 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                  className="btn-shimmer inline-flex items-center px-3.5 py-2.5 min-h-[44px] text-xs font-medium rounded-xl glass-panel-dark hover:bg-slate-800/95 hover:border-sky-400/40 text-slate-200 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
                 >
                   {cat.label}
                 </motion.button>

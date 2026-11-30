@@ -205,7 +205,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
                   whileHover={{ y: -1 }}
                   whileTap={{ scale: 0.96 }}
                   onClick={() => handleSelectCourse(c)}
-                  className={`relative px-2.5 py-1 rounded-lg text-xs font-mono font-bold transition-colors cursor-pointer border ${
+                  className={`relative px-3 py-2 min-h-[44px] rounded-lg text-xs font-mono font-bold transition-colors cursor-pointer border ${
                     isSelected
                       ? 'bg-[#0D1B2A] border-[#0D1B2A] text-white'
                       : 'bg-[#FAF8F4] hover:bg-[#F3EFE6] border-[#E5E0D5] text-slate-700'
@@ -228,7 +228,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
               value={courseSearch}
               onChange={(e) => setCourseSearch(e.target.value)}
               placeholder="Filter CS101, MTH, English..."
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-[#FAF8F4] border border-[#DDD6C8] focus:border-blue-700 focus:outline-none text-slate-900"
+              className="w-full pl-9 pr-3 py-2 text-base sm:text-sm rounded-xl bg-[#FAF8F4] border border-[#DDD6C8] focus:border-blue-700 focus:outline-none text-slate-900"
             />
           </div>
 
