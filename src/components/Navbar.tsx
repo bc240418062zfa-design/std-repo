@@ -403,7 +403,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold tabular-nums"
               >
                 <Download className="w-3.5 h-3.5 text-amber-700" />
-                <span>{selectedCount} Selected</span>
+                <span>{selectedCount}<span className="hidden sm:inline"> Selected</span></span>
               </motion.div>
             )}
           </AnimatePresence>
@@ -424,11 +424,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             whileTap={{ scale: 0.94 }}
             type="button"
             onClick={() => setMobileMenuOpen(true)}
-            className="xl:hidden flex items-center gap-2 px-3 py-2 min-h-[44px] rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 transition-colors cursor-pointer"
+            className="xl:hidden flex items-center gap-2 px-2 sm:px-3 py-2 min-h-[44px] rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 transition-colors cursor-pointer"
             aria-label="Open navigation menu"
           >
             <Menu className="w-5 h-5 text-slate-700" />
-            <span className="text-xs font-semibold">Menu</span>
+            <span className="text-xs font-semibold hidden sm:inline">Menu</span>
           </motion.button>
         </div>
       </div>

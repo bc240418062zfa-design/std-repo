@@ -1545,7 +1545,7 @@ export default function App() {
               <main
                 ref={searchResultsRef}
                 id="catalog"
-                className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 w-full scroll-mt-16"
+                className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 w-full scroll-mt-[66px]"
               >
                 {/* Filter Control Surface */}
                 <FilterBar
