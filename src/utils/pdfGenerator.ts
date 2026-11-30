@@ -464,6 +464,9 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
   let currentY = 0;
   const realLogo = await loadRealLogo();
   const generatedDate = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  // Placeholder the footer prints as "Page N of M" — jsPDF replaces it with
+  // the real total just before saving (see putTotalPages at the end).
+  const TOTAL_PAGES = '{total_pages}';
 
   // A clickable link: blue text + a thin underline, exactly like the web.
   const drawLink = (text: string, x: number, y: number, url: string, size = 9, bold = false) => {
@@ -486,7 +489,7 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
     doc.textWithLink(SITE_LABEL, margin, pageHeight - 8, { url: SITE_URL });
     doc.textWithLink('WhatsApp Channel', pageWidth / 2, pageHeight - 8, { url: WHATSAPP_CHANNEL_URL, align: 'center' });
     doc.setTextColor(100, 116, 139);
-    doc.text(`Page ${pageNumber}`, pageWidth - margin, pageHeight - 8, { align: 'right' });
+    doc.text(`Page ${pageNumber} of ${TOTAL_PAGES}`, pageWidth - margin, pageHeight - 8, { align: 'right' });
   };
 
   // Slim branded strip on continuation pages.
@@ -520,6 +523,79 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
   };
 
 
+  const items = input.kind === 'mcqs' ? input.mcqs ?? [] : input.subjective ?? [];
+  const countLine = `${items.length} ${input.kind === 'mcqs' ? 'multiple-choice questions' : 'solved subjective questions'}${input.topicFilter ? `  ·  Topic: ${input.topicFilter}` : ''}`;
+
+  // COVER PAGE — a full navy cover so the file opens like a premium
+  // publication, not a printout. No header/footer chrome on the cover; the
+  // notes themselves start on page 2 with the usual band + title card.
+  doc.setFillColor(11, 25, 44);
+  doc.rect(0, 0, pageWidth, pageHeight, 'F');
+  doc.setDrawColor(217, 119, 6);
+  doc.setLineWidth(0.5);
+  doc.rect(10, 10, pageWidth - 20, pageHeight - 20, 'D');
+  const coverLogoSize = 52;
+  if (realLogo) {
+    doc.addImage(realLogo, 'PNG', (pageWidth - coverLogoSize) / 2, 42, coverLogoSize, coverLogoSize);
+  } else {
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(24);
+    doc.setTextColor(255, 255, 255);
+    doc.text('MIHORA TECH', pageWidth / 2, 72, { align: 'center' });
+  }
+  // Gold rule under the logo.
+  doc.setFillColor(217, 119, 6);
+  doc.rect((pageWidth - 40) / 2, 106, 40, 1, 'F');
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(22);
+  doc.setTextColor(255, 255, 255);
+  doc.text('Midterm Study Notes', pageWidth / 2, 122, { align: 'center' });
+  let coverY = 134;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(13);
+  doc.setTextColor(252, 211, 77);
+  for (const line of doc.splitTextToSize(pdfSafeText(`${input.courseCode}  —  ${input.courseTitle}`), contentWidth - 20)) {
+    doc.text(line, pageWidth / 2, coverY, { align: 'center' });
+    coverY += 6;
+  }
+  coverY += 4;
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(11);
+  doc.setTextColor(203, 213, 225);
+  for (const line of doc.splitTextToSize(pdfSafeText(input.subtitle), contentWidth - 30)) {
+    doc.text(line, pageWidth / 2, coverY, { align: 'center' });
+    coverY += 5.5;
+  }
+  coverY += 6;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11);
+  doc.setTextColor(147, 197, 253);
+  doc.text(pdfSafeText(countLine), pageWidth / 2, coverY, { align: 'center' });
+  coverY += 8;
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+  doc.setTextColor(148, 163, 184);
+  doc.text(`Generated on ${generatedDate}`, pageWidth / 2, coverY, { align: 'center' });
+  coverY += 12;
+  // Centered clickable links on the cover.
+  const coverLink = (text: string, url: string) => {
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    const linkWidth = doc.getTextWidth(text);
+    drawLink(text, (pageWidth - linkWidth) / 2, coverY, url, 10, true);
+    coverY += 7;
+  };
+  coverLink(SITE_LABEL, SITE_URL);
+  coverLink('WhatsApp Channel', WHATSAPP_CHANNEL_URL);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8);
+  doc.setTextColor(100, 116, 139);
+  doc.text('MIHORA TECH', pageWidth / 2, 282, { align: 'center' });
+
+  // Notes start on page 2.
+  doc.addPage();
+  pageNumber = 2;
+
   // First-page header: navy band with the REAL Mihora Tech logo (full artwork
   // — M mark + constellation + MIHORA / TECH wordmark), the tagline, and the
   // clickable website link beside it. No separate text wordmark: the logo
@@ -551,8 +627,6 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
   drawFooter();
 
   // Notes title block — a card with a blue accent bar.
-  const items = input.kind === 'mcqs' ? input.mcqs ?? [] : input.subjective ?? [];
-  const countLine = `${items.length} ${input.kind === 'mcqs' ? 'multiple-choice questions' : 'solved subjective questions'}${input.topicFilter ? `  ·  Topic: ${input.topicFilter}` : ''}`;
   const pageUrl = input.pageUrl ?? SITE_URL;
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(14);
@@ -621,6 +695,9 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
   doc.setDrawColor(37, 99, 235);
   doc.setLineWidth(0.6);
   doc.line(margin, currentY, pageWidth - margin, currentY);
+  // Short gold segment over the blue rule, matching the header accent.
+  doc.setFillColor(217, 119, 6);
+  doc.rect(margin, currentY - 0.5, 30, 1, 'F');
   currentY += 5;
 
   // A small navy chip with the question number, drawn before the question text.
@@ -641,7 +718,7 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
       // Measure the whole block first so a question never splits across pages.
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(10);
-      const qLines = countLines(`[${item.topic}] ${item.question}`, contentWidth - 16);
+      const qLines = countLines(item.question, contentWidth - 16);
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9.5);
       let optLines = 0;
@@ -659,7 +736,7 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(10);
       doc.setTextColor(15, 23, 42);
-      for (const line of doc.splitTextToSize(pdfSafeText(`[${item.topic}] ${item.question}`), contentWidth - (textX - margin))) {
+      for (const line of doc.splitTextToSize(pdfSafeText(item.question), contentWidth - (textX - margin))) {
         if (currentY + 5 > bottomLimit) newPage();
         doc.text(line, textX, currentY);
         currentY += 5;
@@ -698,7 +775,7 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(10);
       const marks = item.marks ? ` (${item.marks})` : '';
-      const qLines = countLines(`[${item.topic}] ${item.question}${marks}`, contentWidth - 16);
+      const qLines = countLines(`${item.question}${marks}`, contentWidth - 16);
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9.5);
       const answer = item.answer.trim() ? item.answer : 'Answer not available for this question yet.';
@@ -709,7 +786,7 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(10);
       doc.setTextColor(15, 23, 42);
-      for (const line of doc.splitTextToSize(pdfSafeText(`[${item.topic}] ${item.question}${marks}`), contentWidth - (textX - margin))) {
+      for (const line of doc.splitTextToSize(pdfSafeText(`${item.question}${marks}`), contentWidth - (textX - margin))) {
         if (currentY + 5 > bottomLimit) newPage();
         doc.text(line, textX, currentY);
         currentY += 5;
@@ -776,5 +853,7 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
   }
   currentY = stayCardY + stayCardHeight + 4;
 
+  // Fill in the real total in every "Page N of M" footer, then save.
+  doc.putTotalPages(TOTAL_PAGES);
   doc.save(`${input.dataKey}.pdf`);
 }
