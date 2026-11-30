@@ -96,7 +96,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.36, ease: EASE_OUT_EXPO }}
-      className="surface-frosted border border-slate-200/90 rounded-2xl sticky top-16 z-20 shadow-[0_12px_28px_-14px_rgba(15,23,42,0.14)]"
+      className="surface-frosted border border-slate-200/90 rounded-2xl sticky top-[66px] z-20 shadow-[0_12px_28px_-14px_rgba(15,23,42,0.14)]"
     >
       <div className="py-3 px-4 sm:px-5">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">

@@ -290,7 +290,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
 
           {/* Action Toolbar — one horizontally scrollable row on phones
               (was 3 wrapped rows of 44px buttons = ~140px of hero height) */}
-          <div className="flex flex-nowrap sm:flex-wrap items-center gap-2.5 pt-1 overflow-x-auto sm:overflow-visible -mx-1 px-1 sm:mx-0 sm:px-0">
+          <div className="flex flex-nowrap sm:flex-wrap items-center gap-2.5 pt-1 overflow-x-auto sm:overflow-visible -mx-1 px-1 sm:mx-0 sm:px-0 max-sm:[mask-image:linear-gradient(to_right,#000_88%,transparent)] max-sm:[-webkit-mask-image:linear-gradient(to_right,#000_88%,transparent)]">
             {siblingEntry && (
               <a
                 href={`/midterm-prep/${siblingEntry.filename}`}

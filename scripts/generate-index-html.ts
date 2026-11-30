@@ -238,23 +238,15 @@ const fullHtml = `<!doctype html>
   <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
     <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
     <div id="root">
-      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
-        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
-          <a href="/" style="font-weight: 800; color: #001738; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
-          <div style="display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.95rem; font-weight: 600;">
-            <a href="/courses" style="color: #475569; text-decoration: none;">Courses (${courses.length})</a>
-            <a href="/midterm-prep" style="color: #b45309; text-decoration: none; font-weight: 700;">Midterm Prep 2026 (664)</a>
-            <a href="/mcqs" style="color: #475569; text-decoration: none;">MCQs</a>
-            <a href="/subjective" style="color: #475569; text-decoration: none;">Subjective</a>
-            <a href="/vu-handouts-pdf" style="color: #475569; text-decoration: none;">Handouts PDF</a>
-            <a href="/gpa-calculator" style="color: #475569; text-decoration: none;">GPA Calculator</a>
-            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">VU Assignment Solution 2026</a>
-            <a href="/past-papers" style="color: #475569; text-decoration: none;">Past Papers</a>
-            <a href="/handbook" style="color: #475569; text-decoration: none;">VU Handbook</a>
-            <a href="/simulator" style="color: #475569; text-decoration: none;">Passing Simulator</a>
-            <a href="/sitemap" style="color: #475569; text-decoration: none;">Sitemap</a>
-          </div>
+      <header style="position: sticky; top: 0; z-index: 40; background: #ffffff; border-bottom: 1px solid #e2e8f0; height: 66px;">
+        <nav style="max-width: 1200px; margin: 0 auto; height: 64px; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; font-family: sans-serif;">
+          <a href="/" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; white-space: nowrap;">
+            <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#1E3A8A"/><path d="M17 44V22L32 34L47 22V44" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="19" r="3.5" fill="#D97706"/></svg>
+            <span style="line-height: 1;"><span style="display: block; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; color: #0f172a;">MIHORA <span style="color: #1d4ed8;">VU</span></span><span style="display: block; font-size: 9.5px; font-weight: 600; letter-spacing: 0.16em; color: #64748b; margin-top: 2px;">STUDY LIBRARY</span></span>
+          </a>
+          <span style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; min-height: 44px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff; color: #1e293b; font-size: 12px; font-weight: 600;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>Menu</span>
         </nav>
+        <div style="height: 2px; background: linear-gradient(to right, #1d4ed8, #0ea5e9, #f59e0b);"></div>
       </header>
 
       <main style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">

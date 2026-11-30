@@ -64,11 +64,19 @@ export interface SlimDocPageContext {
 
 const BASE_URL = 'https://study.mihora.tech';
 
-// Minimal inline CSS (~700 B): system font stack, 800px column, link colour.
+// Minimal inline CSS (~1.3 KB): system font stack, 800px column, link colour.
+// The header is a single-row sticky shell matching the React Navbar
+// (white, 64px row + 2px gradient bar = 66px) so the page does not reflow
+// when React replaces it on load — no wrapping link list.
 const SLIM_CSS =
   'body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0f172a;background:#fff;line-height:1.6}' +
-  'a{color:#1d4ed8}header{background:#0d1b2a;padding:.9rem 1rem}header nav{max-width:800px;margin:0 auto;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center}' +
-  'header a{color:#fff;text-decoration:none;font-weight:700;font-size:.9rem}header a:first-child{font-size:1rem}' +
+  'a{color:#1d4ed8}header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid #e2e8f0;height:66px}' +
+  'header nav{max-width:800px;margin:0 auto;height:64px;padding:0 1rem;display:flex;justify-content:space-between;align-items:center}' +
+  'header a.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}' +
+  'header a.brand .wm{line-height:1}header a.brand .wm b{display:block;font-weight:800;font-size:17px;letter-spacing:-.02em;color:#0f172a}' +
+  'header a.brand .wm b em{font-style:normal;color:#1d4ed8}header a.brand .wm small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.16em;color:#64748b;margin-top:2px}' +
+  'header .menu-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;min-height:44px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;color:#1e293b;font-size:12px;font-weight:600}' +
+  'header .pbar{height:2px;background:linear-gradient(to right,#1d4ed8,#0ea5e9,#f59e0b)}' +
   'main{max-width:800px;margin:0 auto;padding:1.5rem 1rem 3rem}h1{font-size:1.5rem;line-height:1.3;overflow-wrap:break-word}' +
   'h2{font-size:1.15rem;margin-top:2rem}h3{font-size:1rem;margin:.9rem 0 .2rem}p{margin:.6rem 0}' +
   'dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;font-size:.92rem}dt{color:#64748b}dd{margin:0}' +
@@ -220,7 +228,7 @@ gtag('config', 'G-87JTN1PLDL');
 </head>
 <body>
 <div id="root">
-<header><nav><a href="/">MIHORA VU STUDY LIBRARY</a><a href="/courses">Courses</a><a href="/midterm-prep">Midterm Prep 2026</a><a href="/past-papers">Past Papers</a></nav></header>
+<header><nav><a href="/" class="brand"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#1E3A8A"/><path d="M17 44V22L32 34L47 22V44" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="19" r="3.5" fill="#D97706"/></svg><span class="wm"><b>MIHORA <em>VU</em></b><small>STUDY LIBRARY</small></span></a><span class="menu-btn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>Menu</span></nav><div class="pbar"></div></header>
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/courses">Courses</a> › <a href="/courses/${esc(courseLower)}">${esc(code)}</a> › ${esc(enriched.displayName)}</nav>
 <main>
 <h1>${esc(enriched.displayName)}</h1>
