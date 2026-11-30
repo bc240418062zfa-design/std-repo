@@ -356,6 +356,7 @@ export interface MidtermNotesInput {
   subtitle: string;
   kind: 'mcqs' | 'subjective';
   topicFilter: string | null;
+  pageUrl?: string;
   mcqs?: MidtermMcqItem[];
   subjective?: MidtermSubjectiveItem[];
 }
@@ -393,15 +394,24 @@ function pdfSafeText(value: string): string {
 
 const MCQ_LETTERS = ['a', 'b', 'c', 'd', 'e', 'f'];
 
-// The Mihora Tech "M" mark, rasterized at runtime from the site's own
-// /logo-white.svg (jsPDF cannot embed SVG). Crops just the M geometry
-// (x 140–460, y 90–430 of the 600×600 viewBox) — the wordmark below it is
-// drawn as PDF text instead. Cached after the first load; any failure
+// Links printed on every midterm-notes PDF. The website link, the WhatsApp
+// channel link and the WhatsApp number are all clickable in the PDF —
+// jsPDF textWithLink makes them open in the reader's browser / WhatsApp.
+const SITE_URL = 'https://study.mihora.tech';
+const SITE_LABEL = 'study.mihora.tech';
+const WHATSAPP_CHANNEL_URL = 'https://whatsapp.com/channel/0029Vb83G6IDJ6GttVZeEA3A';
+const WHATSAPP_NUMBER_DISPLAY = '+92 329 7115355';
+const WHATSAPP_CHAT_URL = 'https://wa.me/923297115355';
+
+// The REAL Mihora Tech logo, rasterized at runtime from the site's own
+// /logo-white.svg (jsPDF cannot embed SVG). The FULL 600×600 artwork is used
+// — the 3D "M" mark, the constellation and the MIHORA / TECH wordmark —
+// never a crop, never a redraw. Cached after the first load; any failure
 // returns null and the header falls back to text only — the download must
 // never fail because of the logo.
-let logoMarkCache: string | null | undefined;
-async function loadLogoMark(): Promise<string | null> {
-  if (logoMarkCache !== undefined) return logoMarkCache;
+let realLogoCache: string | null | undefined;
+async function loadRealLogo(): Promise<string | null> {
+  if (realLogoCache !== undefined) return realLogoCache;
   try {
     const res = await fetch('/logo-white.svg');
     if (!res.ok) throw new Error('logo fetch failed');
@@ -416,19 +426,19 @@ async function loadLogoMark(): Promise<string | null> {
         image.src = url;
       });
       const canvas = document.createElement('canvas');
-      canvas.width = 320;
-      canvas.height = 340;
+      canvas.width = 600;
+      canvas.height = 600;
       const ctx = canvas.getContext('2d');
       if (!ctx) throw new Error('no canvas');
-      ctx.drawImage(img, 140, 90, 320, 340, 0, 0, 320, 340);
-      logoMarkCache = canvas.toDataURL('image/png');
+      ctx.drawImage(img, 0, 0, 600, 600);
+      realLogoCache = canvas.toDataURL('image/png');
     } finally {
       URL.revokeObjectURL(url);
     }
   } catch {
-    logoMarkCache = null;
+    realLogoCache = null;
   }
-  return logoMarkCache;
+  return realLogoCache;
 }
 
 /**
@@ -437,9 +447,11 @@ async function loadLogoMark(): Promise<string | null> {
  * which opened the Windows print dialog instead of giving the visitor a file.
  * Questions and answers are rendered verbatim from the data — only the layout
  * and the correct-answer marker are presentation.
- * Branded like a proper file: navy header with the Mihora Tech M mark +
- * wordmark, a slim branded strip on continuation pages, and a footer with
- * page numbers.
+ *
+ * A proper branded file: the real Mihora Tech logo in the header, clickable
+ * links to the website and the WhatsApp channel, the WhatsApp number in the
+ * Stay Connected card, question chips, a highlighted correct answer, shaded
+ * answer boxes, and a footer with page numbers on every page.
  */
 export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise<void> {
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
@@ -450,7 +462,19 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
   const bottomLimit = pageHeight - 16;
   let pageNumber = 1;
   let currentY = 0;
-  const logoMark = await loadLogoMark();
+  const realLogo = await loadRealLogo();
+  const generatedDate = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+
+  // A clickable link: blue text + a thin underline, exactly like the web.
+  const drawLink = (text: string, x: number, y: number, url: string, size = 9, bold = false) => {
+    doc.setFont('helvetica', bold ? 'bold' : 'normal');
+    doc.setFontSize(size);
+    doc.setTextColor(147, 197, 253);
+    doc.textWithLink(text, x, y, { url });
+    doc.setDrawColor(147, 197, 253);
+    doc.setLineWidth(0.2);
+    doc.line(x, y + 0.8, x + doc.getTextWidth(text), y + 0.8);
+  };
 
   const drawFooter = () => {
     doc.setDrawColor(226, 232, 240);
@@ -458,8 +482,10 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
     doc.line(margin, pageHeight - 12, pageWidth - margin, pageHeight - 12);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7.5);
-    doc.setTextColor(148, 163, 184);
-    doc.text('MIHORA TECH  ·  study.mihora.tech', margin, pageHeight - 8);
+    doc.setTextColor(100, 116, 139);
+    doc.textWithLink(SITE_LABEL, margin, pageHeight - 8, { url: SITE_URL });
+    doc.textWithLink('WhatsApp Channel', pageWidth / 2, pageHeight - 8, { url: WHATSAPP_CHANNEL_URL, align: 'center' });
+    doc.setTextColor(100, 116, 139);
     doc.text(`Page ${pageNumber}`, pageWidth - margin, pageHeight - 8, { align: 'right' });
   };
 
@@ -467,11 +493,10 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
   const drawPageHeader = () => {
     doc.setFillColor(11, 25, 44);
     doc.rect(0, 0, pageWidth, 11, 'F');
-    if (logoMark) doc.addImage(logoMark, 'PNG', margin, 2, 7, 7.5);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(9);
     doc.setTextColor(255, 255, 255);
-    doc.text('MIHORA TECH', logoMark ? margin + 9 : margin, 7.5);
+    doc.text('MIHORA TECH', margin, 7.5);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8);
     doc.setTextColor(147, 197, 253);
@@ -486,84 +511,185 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
     drawFooter();
   };
 
-  const writeLines = (lines: string[], lineHeight = 5) => {
-    for (const line of lines) {
-      if (currentY + lineHeight > bottomLimit) newPage();
-      doc.text(line, margin, currentY);
-      currentY += lineHeight;
-    }
+  // How many wrapped lines a string needs at the current font, without drawing.
+  const countLines = (text: string, width: number) =>
+    doc.splitTextToSize(pdfSafeText(text), width).length;
+
+  const ensureSpace = (height: number) => {
+    if (currentY + height > bottomLimit) newPage();
   };
 
-  const writeWrapped = (text: string, lineHeight = 5) => {
-    writeLines(doc.splitTextToSize(pdfSafeText(text), contentWidth), lineHeight);
-  };
 
-  // First-page header: navy band with the Mihora Tech M mark + wordmark,
-  // then the notes title block below it.
+  // First-page header: navy band with the REAL Mihora Tech logo (full artwork
+  // — M mark + constellation + MIHORA / TECH wordmark), the tagline, and the
+  // clickable website link beside it. No separate text wordmark: the logo
+  // already carries it.
   doc.setFillColor(11, 25, 44);
-  doc.rect(0, 0, pageWidth, 34, 'F');
-  const markSize = 17;
-  if (logoMark) doc.addImage(logoMark, 'PNG', margin, 8.5, markSize, markSize * (340 / 320));
-  const wordX = logoMark ? margin + markSize + 5 : margin;
+  doc.rect(0, 0, pageWidth, 40, 'F');
+  const logoSize = 28;
+  if (realLogo) doc.addImage(realLogo, 'PNG', margin, 6, logoSize, logoSize);
+  const headTextX = realLogo ? margin + logoSize + 6 : margin;
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(15);
+  doc.setFontSize(11);
   doc.setTextColor(255, 255, 255);
-  doc.text('MIHORA TECH', wordX, 17);
+  doc.text('Virtual University of Pakistan', headTextX, 15);
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.5);
-  doc.setTextColor(147, 197, 253);
-  doc.text('Virtual University of Pakistan  ·  Midterm Study Notes', wordX, 23);
+  doc.setFontSize(9.5);
   doc.setTextColor(203, 213, 225);
-  doc.text('study.mihora.tech', wordX, 28.5);
+  doc.text('Midterm Study Notes  ·  Solved Past Papers', headTextX, 21.5);
+  drawLink(SITE_LABEL, headTextX, 28, SITE_URL, 9, true);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8);
+  doc.setTextColor(148, 163, 184);
+  doc.text(`Generated on ${generatedDate}`, headTextX, 34);
   // Blue + gold accent lines under the band, matching the site's report style.
   doc.setFillColor(37, 99, 235);
-  doc.rect(0, 34, pageWidth, 1, 'F');
+  doc.rect(0, 40, pageWidth, 1, 'F');
   doc.setFillColor(217, 119, 6);
-  doc.rect(pageWidth * 0.7, 34, pageWidth * 0.3, 1, 'F');
-  currentY = 42;
+  doc.rect(pageWidth * 0.7, 40, pageWidth * 0.3, 1, 'F');
+  currentY = 48;
   drawFooter();
 
-  // Notes title block
+  // Notes title block — a card with a blue accent bar.
+  const items = input.kind === 'mcqs' ? input.mcqs ?? [] : input.subjective ?? [];
+  const countLine = `${items.length} ${input.kind === 'mcqs' ? 'multiple-choice questions' : 'solved subjective questions'}${input.topicFilter ? `  ·  Topic: ${input.topicFilter}` : ''}`;
+  const pageUrl = input.pageUrl ?? SITE_URL;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(14);
+  const titleLines = doc.splitTextToSize(pdfSafeText(input.headerTitle), contentWidth - 14);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(10);
+  const courseLines = doc.splitTextToSize(pdfSafeText(`${input.courseCode}  —  ${input.courseTitle}`), contentWidth - 14);
+  doc.setFontSize(9);
+  const subtitleLines = doc.splitTextToSize(pdfSafeText(input.subtitle), contentWidth - 14);
+  const cardHeight =
+    5 + titleLines.length * 6 + 1 + courseLines.length * 5 + 1 + subtitleLines.length * 4.5 + 1 + 4.5 + 1 + 4.5 + 5;
+  ensureSpace(cardHeight + 4);
+  const cardY = currentY;
+  doc.setFillColor(248, 250, 252);
+  doc.setDrawColor(226, 232, 240);
+  doc.roundedRect(margin, cardY, contentWidth, cardHeight, 2, 2, 'FD');
+  doc.setFillColor(37, 99, 235);
+  doc.rect(margin, cardY, 3, cardHeight, 'F');
+  let ty = cardY + 8;
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(14);
   doc.setTextColor(11, 25, 44);
-  writeWrapped(input.headerTitle, 6);
+  for (const line of titleLines) {
+    doc.text(line, margin + 7, ty);
+    ty += 6;
+  }
+  ty += 1;
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10);
   doc.setTextColor(51, 65, 85);
-  writeWrapped(`${input.courseCode} - ${input.courseTitle}`, 5);
-  currentY += 1;
-
-  // Subtitle + count
-  doc.setFont('helvetica', 'normal');
+  for (const line of courseLines) {
+    doc.text(line, margin + 7, ty);
+    ty += 5;
+  }
+  ty += 1;
   doc.setFontSize(9);
   doc.setTextColor(71, 85, 105);
-  writeWrapped(input.subtitle, 4.5);
-  const items = input.kind === 'mcqs' ? input.mcqs ?? [] : input.subjective ?? [];
-  const countLine = `${items.length} ${input.kind === 'mcqs' ? 'multiple-choice questions' : 'solved subjective questions'}${input.topicFilter ? ` - Topic: ${input.topicFilter}` : ''}`;
+  for (const line of subtitleLines) {
+    doc.text(line, margin + 7, ty);
+    ty += 4.5;
+  }
+  ty += 1;
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9);
   doc.setTextColor(30, 64, 175);
-  writeWrapped(countLine, 4.5);
-  currentY += 3;
+  doc.text(pdfSafeText(countLine), margin + 7, ty);
+  ty += 5.5;
+  // The page these notes came from — a clickable link that opens the website.
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8.5);
+  doc.setTextColor(100, 116, 139);
+  const sourceLabel = 'View this page online:  ';
+  doc.text(sourceLabel, margin + 7, ty);
+  const linkX = margin + 7 + doc.getTextWidth(sourceLabel);
+  drawLink(pageUrl, linkX, ty, pageUrl, 8.5);
+  currentY = cardY + cardHeight + 5;
+
+  // Section heading for the questions.
+  const sectionTitle = input.kind === 'mcqs' ? 'Multiple Choice Questions' : 'Subjective Questions';
+  ensureSpace(10);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(12);
+  doc.setTextColor(11, 25, 44);
+  doc.text(sectionTitle, margin, currentY);
+  currentY += 2;
+  doc.setDrawColor(37, 99, 235);
+  doc.setLineWidth(0.6);
+  doc.line(margin, currentY, pageWidth - margin, currentY);
+  currentY += 5;
+
+  // A small navy chip with the question number, drawn before the question text.
+  const drawQuestionChip = (number: number) => {
+    const label = `Q${number}`;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.5);
+    const chipWidth = doc.getTextWidth(label) + 4;
+    doc.setFillColor(11, 25, 44);
+    doc.roundedRect(margin, currentY - 3.8, chipWidth, 5.5, 1.5, 1.5, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.text(label, margin + 2, currentY + 0.2);
+    return chipWidth + 3;
+  };
 
   if (input.kind === 'mcqs') {
     for (const item of input.mcqs ?? []) {
+      // Measure the whole block first so a question never splits across pages.
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      const qLines = countLines(`[${item.topic}] ${item.question}`, contentWidth - 16);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      let optLines = 0;
+      item.options.forEach((option, idx) => {
+        optLines += countLines(`${MCQ_LETTERS[idx] ?? String(idx + 1)}) ${option}`, contentWidth - 16);
+      });
+      let correctLines = 0;
+      if (item.correctIndex !== null && item.options[item.correctIndex] !== undefined) {
+        doc.setFont('helvetica', 'bold');
+        correctLines = countLines(`Correct answer: ${MCQ_LETTERS[item.correctIndex]}) ${item.options[item.correctIndex]}`, contentWidth - 6);
+      }
+      ensureSpace(qLines * 5 + optLines * 4.8 + (correctLines ? correctLines * 4.8 + 3 : 0) + 2.5);
+
+      const textX = margin + drawQuestionChip(item.number);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(10);
       doc.setTextColor(15, 23, 42);
-      writeWrapped(`Q${item.number}. [${item.topic}] ${item.question}`, 5);
+      for (const line of doc.splitTextToSize(pdfSafeText(`[${item.topic}] ${item.question}`), contentWidth - (textX - margin))) {
+        if (currentY + 5 > bottomLimit) newPage();
+        doc.text(line, textX, currentY);
+        currentY += 5;
+      }
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9.5);
       doc.setTextColor(51, 65, 85);
       item.options.forEach((option, idx) => {
-        writeWrapped(`${MCQ_LETTERS[idx] ?? String(idx + 1)}) ${option}`, 4.8);
+        for (const line of doc.splitTextToSize(pdfSafeText(`${MCQ_LETTERS[idx] ?? String(idx + 1)}) ${option}`), contentWidth - (textX - margin))) {
+          if (currentY + 4.8 > bottomLimit) newPage();
+          doc.text(line, textX, currentY);
+          currentY += 4.8;
+        }
       });
-      if (item.correctIndex !== null && item.options[item.correctIndex] !== undefined) {
+      if (correctLines > 0 && item.correctIndex !== null && item.options[item.correctIndex] !== undefined) {
+        // Highlighted correct answer on a soft green band.
+        const bandHeight = correctLines * 4.8 + 2;
+        doc.setFillColor(220, 252, 231);
+        doc.roundedRect(margin, currentY - 1, contentWidth, bandHeight, 1.5, 1.5, 'F');
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(9.5);
-        doc.setTextColor(30, 64, 175);
-        writeWrapped(`Correct answer: ${MCQ_LETTERS[item.correctIndex]}) ${item.options[item.correctIndex]}`, 4.8);
+        doc.setTextColor(21, 101, 52);
+        for (const line of doc.splitTextToSize(
+          pdfSafeText(`Correct answer: ${MCQ_LETTERS[item.correctIndex]}) ${item.options[item.correctIndex]}`),
+          contentWidth - 6
+        )) {
+          doc.text(line, margin + 3, currentY + 3.2);
+          currentY += 4.8;
+        }
+        currentY += 2;
       }
       currentY += 2.5;
     }
@@ -571,21 +697,84 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
     for (const item of input.subjective ?? []) {
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(10);
-      doc.setTextColor(15, 23, 42);
       const marks = item.marks ? ` (${item.marks})` : '';
-      writeWrapped(`Q${item.number}. [${item.topic}] ${item.question}${marks}`, 5);
+      const qLines = countLines(`[${item.topic}] ${item.question}${marks}`, contentWidth - 16);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      const answer = item.answer.trim() ? item.answer : 'Answer not available for this question yet.';
+      const answerLines = doc.splitTextToSize(pdfSafeText(answer), contentWidth - 6);
+      ensureSpace(qLines * 5 + 4.8 + (answerLines.length * 4.8 + 4) + 2.5);
+
+      const textX = margin + drawQuestionChip(item.number);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.setTextColor(15, 23, 42);
+      for (const line of doc.splitTextToSize(pdfSafeText(`[${item.topic}] ${item.question}${marks}`), contentWidth - (textX - margin))) {
+        if (currentY + 5 > bottomLimit) newPage();
+        doc.text(line, textX, currentY);
+        currentY += 5;
+      }
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(9.5);
       doc.setTextColor(30, 64, 175);
-      writeWrapped('Answer:', 4.8);
+      doc.text('Answer:', textX, currentY);
+      currentY += 4.8;
+      // The answer sits in a shaded box.
+      const boxHeight = answerLines.length * 4.8 + 4;
+      doc.setFillColor(248, 250, 252);
+      doc.setDrawColor(226, 232, 240);
+      doc.roundedRect(margin, currentY - 1, contentWidth, boxHeight, 1.5, 1.5, 'FD');
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9.5);
       doc.setTextColor(51, 65, 85);
-      const answer = item.answer.trim() ? item.answer : 'Answer not available for this question yet.';
-      writeWrapped(answer, 4.8);
-      currentY += 2.5;
+      let ay = currentY + 3.2;
+      for (const line of answerLines) {
+        doc.text(line, margin + 3, ay);
+        ay += 4.8;
+      }
+      currentY += boxHeight + 2.5;
     }
   }
+
+  // Stay Connected — the closing card with the website, the WhatsApp channel
+  // and the WhatsApp number. The number sits in special text: bold, gold,
+  // and clickable straight into a WhatsApp chat.
+  const stayCardHeight = 38;
+  ensureSpace(stayCardHeight + 4);
+  const stayCardY = currentY;
+  doc.setFillColor(11, 25, 44);
+  doc.setDrawColor(217, 119, 6);
+  doc.setLineWidth(0.5);
+  doc.roundedRect(margin, stayCardY, contentWidth, stayCardHeight, 2, 2, 'FD');
+  doc.setFillColor(217, 119, 6);
+  doc.rect(margin, stayCardY, contentWidth, 1.2, 'F');
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(11);
+  doc.setTextColor(255, 255, 255);
+  doc.text('STAY CONNECTED', margin + 6, stayCardY + 8);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9.5);
+  const contactLines: Array<{ label: string; value: string; url: string; valueBold?: boolean; valueColor?: [number, number, number] }> = [
+    { label: 'Website:', value: SITE_LABEL, url: SITE_URL },
+    { label: 'WhatsApp Channel:', value: 'Join the MIHORA TECH channel', url: WHATSAPP_CHANNEL_URL },
+    { label: 'WhatsApp:', value: WHATSAPP_NUMBER_DISPLAY, url: WHATSAPP_CHAT_URL, valueBold: true, valueColor: [252, 211, 77] }
+  ];
+  let cy = stayCardY + 16;
+  for (const row of contactLines) {
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9.5);
+    doc.setTextColor(203, 213, 225);
+    doc.text(row.label, margin + 6, cy);
+    const valueX = margin + 6 + doc.getTextWidth(row.label) + 3;
+    doc.setFont('helvetica', row.valueBold ? 'bold' : 'normal');
+    doc.setTextColor(...(row.valueColor ?? [147, 197, 253]));
+    doc.textWithLink(row.value, valueX, cy, { url: row.url });
+    doc.setDrawColor(...(row.valueColor ?? [147, 197, 253]));
+    doc.setLineWidth(0.2);
+    doc.line(valueX, cy + 0.8, valueX + doc.getTextWidth(row.value), cy + 0.8);
+    cy += 7;
+  }
+  currentY = stayCardY + stayCardHeight + 4;
 
   doc.save(`${input.dataKey}.pdf`);
 }

@@ -212,6 +212,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
         subtitle: docData.subtitle,
         kind: entry.kind,
         topicFilter: selectedTopic === 'ALL' ? null : selectedTopic,
+        pageUrl: window.location.href,
         mcqs: entry.kind === 'mcqs' ? filteredMcqs : undefined,
         subjective: entry.kind === 'mcqs' ? undefined : filteredSubjective
       });

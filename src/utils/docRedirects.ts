@@ -153,7 +153,83 @@ export const DOC_REDIRECTS: Readonly<Record<string, string>> = {
   // CS201 assignment 2: zero CS201 assignment files in the archive —
   // the assignment-solutions hub (same precedent as the ACC501
   // assignment phantom in batch 2 addendum).
-  'cs201-assignment-2-solution-spring-2020-pdf': '/vu-assignment-solution-2026'
+  'cs201-assignment-2-solution-spring-2020-pdf': '/vu-assignment-solution-2026',
+  // Batch 13 addendum (30 Nov 2026): 14 NEW GSC 404/5xx examples, rotated in
+  // during watchdog run 104 — fresh /doc/ slugs in legacy WordPress
+  // hyphenated style. Each re-verified live 404 + 0 occurrences in the
+  // 28,328-file archive before mapping; every target is live 200.
+  // MTH242 does not exist in the catalog and has zero files in the
+  // archive, so both MTH242 phantoms fall back to the midterm hub.
+  // MGT501 / MGT402 are in the catalog but have no midterm / handouts
+  // file, so those fall back to their course pages.
+  // mcqs-for-subject-mathematics: no single course — the MCQs bank hub.
+  'mcqs-for-subject-mathematics': '/mcqs',
+  // MTH242 quiz 6: no MTH242 course or file exists — midterm hub.
+  'quiz-6-mth-242': '/midterm-prep',
+  // MTH301 mid-term solved paper: the only MTH301 midterm paper file.
+  'mth-301-mid-term-solved-paper': '/doc/mth301-midterm-subjective-paper-vusolutionpoint-com-pdf',
+  // MGT502 mid-term paper: solved MGT502 midterm file 1 (closer than the
+  // suggested quiz file — a midterm paper, not a quiz).
+  'mgt-502-mid-term-paper': '/doc/mgt502-midterm-file-1-solved-by-team-hadi-pdf',
+  // MGT501 mid-term paper: no MGT501 midterm file exists — course page.
+  'mgt-501-mid-term-paper': '/courses/mgt501',
+  // ENG501 mid-term paper: solved ENG501 midterm file 1.
+  'eng-501-mid-term-paper': '/doc/eng501-midterm-file-1-solved-by-team-hadi-pdf',
+  // CS201 mid-term paper: solved CS201 midterm file 1.
+  'cs-201-mid-term-paper': '/doc/cs201-midterm-file-1-solved-by-team-hadi-pdf',
+  // STA301 mid-term paper: solved STA301 midterm file 1.
+  'sta-301-mid-term-paper': '/doc/sta301-midterm-file-1-solved-by-team-hadi-pdf',
+  // MTH242 final-term solved paper: no MTH242 course or file — midterm hub.
+  'mth-242-final-term-solved-paper': '/midterm-prep',
+  // STA301 final-term solved paper: solved STA301 final-term file 1.
+  'sta-301-final-term-solved-paper': '/doc/sta301-final-term-file-1-solved-by-team-hadi-pdf',
+  // ENG503 lecture handouts: the only ENG503 handouts file in the archive.
+  'eng-503-lecture-handouts': '/doc/eng503-handouts-by-ms-pdf',
+  // MGT211 mid-term solved papers: solved MGT211 midterm file 1.
+  'mgt-211-mid-term-solved-papers': '/doc/mgt211-midterm-file-1-solved-by-team-hadi-1-pdf',
+  // MGT402 lecture handouts: no MGT402 handouts file exists — course page.
+  'mgt-402-lecture-handouts': '/courses/mgt402',
+  // ACC501 mid-term solved papers: ACC501 midterm solved mega file
+  // (same target used for ACC501 phantoms in batches 1–2).
+  'acc-501-mid-term-solved-papers': '/doc/acc501-midterm-solved-mcqs-mega-file-with-reference-by-shahzad-pdf',
+  // Batch 18 addendum (30 Nov 2026): GSC examples rotated (watchdog
+  // run 126) to a NEW school-level chapter-notes class — /doc/
+  // <subject>-notes/chapter-N-<topic> URLs (10 fresh 404 examples +
+  // 8 5xx examples). All 18 verified live 404. Archive check: ZERO
+  // hits in sitemap-docs.xml for chemistry-notes, physics-notes,
+  // biology-notes, pak-studies-notes, english-notes and math-11-notes,
+  // and 0 hits for every chapter topic (electrochemistry,
+  // circular-motion, biological-molecules, partial-fractions,
+  // number-systems, quadratic-equations, trigonometry, matrices,
+  // determinants, fundamentals-of-chemistry, historical-background,
+  // geography-of-pakistan, economy-of-pakistan, prose, poetry). The
+  // 27 "chapter-" hits in the archive are all VU course files (CS302,
+  // CS401, CS601, ECO401, ISL201, PAK301, ZOO101) — unrelated. These
+  // are Class-11 school chapter notes; the site is a VU-only bank
+  // with no school-level course, file or hub, so per the batch-13
+  // MTH242 precedent (no course / no file -> /midterm-prep) all 18
+  // map to /midterm-prep, the study-materials hub. Keys carry the
+  // nested <subject>-notes/chapter-N-<topic> path (no trailing slash),
+  // matching the exact GSC URL form; the prerender emits them as
+  // dist/doc/<subject>-notes/chapter-N-<topic>/index.html.
+  'chemistry-notes/chapter-7-electrochemistry': '/midterm-prep',
+  'physics-notes/chapter-5-circular-motion-and-gravitation': '/midterm-prep',
+  'biology-notes/chapter-2-biological-molecules': '/midterm-prep',
+  'pak-studies-notes/chapter-2-historical-background-of-pakistan': '/midterm-prep',
+  'pak-studies-notes/chapter-5-history-and-culture-of-islam': '/midterm-prep',
+  'pak-studies-notes/chapter-8-economy-of-pakistan': '/midterm-prep',
+  'chemistry-notes/chapter-1-fundamentals-of-chemistry': '/midterm-prep',
+  'pak-studies-notes/chapter-7-geography-of-pakistan': '/midterm-prep',
+  'english-notes/chapter-4-prose': '/midterm-prep',
+  'english-notes/chapter-5-poetry': '/midterm-prep',
+  'math-11-notes/chapter-5-partial-fractions': '/midterm-prep',
+  'math-11-notes/chapter-1-number-systems': '/midterm-prep',
+  'math-11-notes/chapter-2-sets-functions-and-groups': '/midterm-prep',
+  'math-11-notes/chapter-3-matrices-and-determinants': '/midterm-prep',
+  'math-11-notes/chapter-4-quadratic-equations': '/midterm-prep',
+  'math-11-notes/chapter-6-basic-statistics': '/midterm-prep',
+  'math-11-notes/chapter-7-introduction-to-trigonometry': '/midterm-prep',
+  'math-11-notes/chapter-8-projection-of-a-side-of-a-triangle': '/midterm-prep'
 };
 
 // Non-/doc/ phantom paths (full from-paths, leading slash). Same rules
@@ -357,7 +433,146 @@ export const SITE_REDIRECTS: Readonly<Record<string, string>> = {
   '/wp-content/uploads/2025/11/cs411-grand-quiz-solved-spring-2021-by-riz-mughal-pdf-3.pdf': '/doc/cs411-grand-quiz-solved-spring-2021-by-riz-mughal-pdf-3',
   '/wp-content/uploads/2025/11/bt401-mega-file-for-mid-term-2022-pdf.pdf': '/doc/bt401-mega-file-for-mid-term-2022-pdf',
   '/wp-content/uploads/2025/11/eng502-handouts-final-reviewed-pdf.pdf': '/doc/eng502-handouts-final-reviewed-pdf',
-  '/wp-content/uploads/2025/11/eng511-quizzes-for-finals-1-pdf.pdf': '/doc/eng511-quizzes-for-finals-1-pdf'
+  '/wp-content/uploads/2025/11/eng511-quizzes-for-finals-1-pdf.pdf': '/doc/eng511-quizzes-for-finals-1-pdf',
+  // Batch 12 addendum (30 Nov 2026): the run-41 5xx set (10 slugs) as
+  // ROOT-level URLs from GSC 5xx examples (watchdog run 102) — no
+  // prefix. All 10 re-verified live 404 at root level + live 200 with
+  // a real H1 under /doc/ + present in the 28,328-file archive before
+  // mapping; each maps 1:1 to its /doc/ <same-slug> page (their
+  // /download/, /view-pdf/ and /wp-content/ variants were already
+  // mapped in batches 7, 9 and 11; the root-level form was not).
+  // This is the same 10-slug set as batch 7's 5xx set minus
+  // eng503-treasure-pdf, which did not appear in the run-102 rotation;
+  // its root-level form remains unmapped until GSC shows it.
+  '/edu201-midterm-exam-pdf/': '/doc/edu201-midterm-exam-pdf',
+  '/eco401-final-term-papers-06-pdf/': '/doc/eco401-final-term-papers-06-pdf',
+  '/cs408midtermsubjectivewithreferencesolvedbyumairsaulat-doc/': '/doc/cs408midtermsubjectivewithreferencesolvedbyumairsaulat-doc',
+  '/mgt-2-png/': '/doc/mgt-2-png',
+  '/question013-jpg-10/': '/doc/question013-jpg-10',
+  '/cs201-handwritten-short-notes-vuanswer-com-handwritten-pdf/': '/doc/cs201-handwritten-short-notes-vuanswer-com-handwritten-pdf',
+  '/cs411-grand-quiz-solved-spring-2021-by-riz-mughal-pdf-3/': '/doc/cs411-grand-quiz-solved-spring-2021-by-riz-mughal-pdf-3',
+  '/bt401-mega-file-for-mid-term-2022-pdf/': '/doc/bt401-mega-file-for-mid-term-2022-pdf',
+  '/eng502-handouts-final-reviewed-pdf/': '/doc/eng502-handouts-final-reviewed-pdf',
+  '/eng511-quizzes-for-finals-1-pdf/': '/doc/eng511-quizzes-for-finals-1-pdf',
+  '/eng503-treasure-pdf/': '/doc/eng503-treasure-pdf',
+  // Batch 14 addendum (30 Nov 2026): GSC examples rotated (watchdog
+  // run 106) to two NEW classes — Next.js leftovers in 404 and legacy
+  // /assets/images/ paths in 5xx. All sources re-verified live 404 +
+  // 0 prior occurrences before mapping.
+  // (a) Next.js/AI-Studio artefacts: the static GitHub Pages site has
+  // no auth endpoint and no _next/image optimizer, so both map to the
+  // homepage. ONE '/_next/image/' entry covers all 9 query variants
+  // (GitHub Pages resolves /_next/image?url=... to the emitted
+  // _next/image/index.html, ignoring the query string). The source
+  // image itself (/images/ai-mindmaps.png) is also gone, so it maps
+  // to '/' too (batch-11 extension convention: no trailing slash).
+  '/api/auth/session/': '/',
+  '/_next/image/': '/',
+  '/images/ai-mindmaps.png': '/',
+  // (b) /assets/images/<slug>/ legacy thumbnail paths (5xx set, 11):
+  // only eng503-treasure-pdf exists in the 28,328-file archive.
+  // eng401 is in the catalog but has zero files -> its course page.
+  // eng402-407 are NOT in the catalog and have zero files -> the
+  // midterm hub (same pattern as batch 13's MTH242). eng501/502
+  // "notes" -> the literal short-notes files; eng502-treasure ->
+  // the only ENG502 treasure file in the archive.
+  '/assets/images/eng401-notes-pdf/': '/courses/eng401',
+  '/assets/images/eng402-notes-pdf/': '/midterm-prep',
+  '/assets/images/eng403-notes-pdf/': '/midterm-prep',
+  '/assets/images/eng404-notes-pdf/': '/midterm-prep',
+  '/assets/images/eng405-notes-pdf/': '/midterm-prep',
+  '/assets/images/eng406-notes-pdf/': '/midterm-prep',
+  '/assets/images/eng407-notes-pdf/': '/midterm-prep',
+  '/assets/images/eng501-notes-pdf/': '/doc/eng501-short-notes-vuanswer-com-pdf',
+  '/assets/images/eng502-notes-pdf/': '/doc/eng502-short-notes-vuanswer-com-pdf',
+  '/assets/images/eng502-treasure-pdf/': '/doc/eng502-treasure-for-final-term-pdf',
+  '/assets/images/eng503-treasure-pdf/': '/doc/eng503-treasure-pdf',
+  // Batch 15 addendum (30 Nov 2026): GSC examples rotated (watchdog
+  // run 109) to a NEW /file/<slug>/ prefix class — 10 fresh 404
+  // examples + 8 5xx examples (same slugs as run 108's /doc/
+  // rotation, now with the /file/ prefix). Same pattern as the
+  // /download/ (batch 7) and /view-pdf/ (batch 9) prefix classes:
+  // explicit entries, not a client-side rule, so GitHub Pages emits
+  // a real page returning HTTP 200 + meta refresh 0 + canonical.
+  // All 19 sources re-verified live 404 + 0 prior occurrences.
+  // Every slug has an exact 1:1 /doc/ counterpart (live 200, real
+  // H1, present in sitemap-docs.xml) — no closest-match judgement
+  // needed. NOTE: the parent brief said 18, but the run-109 log
+  // shows an 11th 404 slug (eng518-handouts-pdf-2, Pending-tab #10
+  // variant), so 19 are mapped here.
+  '/file/bt102-midterm-mcqs-pdf-2/': '/doc/bt102-midterm-mcqs-pdf-2',
+  '/file/bio303-final-term-pdf/': '/doc/bio303-final-term-pdf',
+  '/file/eng528-viva-questions-pdf/': '/doc/eng528-viva-questions-pdf',
+  '/file/zoo301-current-mids-subj-by-kainat-alvi-pdf/': '/doc/zoo301-current-mids-subj-by-kainat-alvi-pdf',
+  '/file/bio505t-quiz-2-finalterm-fall-2024-by-muhammad-zaman-pdf/': '/doc/bio505t-quiz-2-finalterm-fall-2024-by-muhammad-zaman-pdf',
+  '/file/bt102-current-final-2023-prepared-by-asra-03166424535-pdf-2/': '/doc/bt102-current-final-2023-prepared-by-asra-03166424535-pdf-2',
+  '/file/eng515-midterm-short-notes-by-pin2-and-muhammad-mas-all-rounder-pdf/': '/doc/eng515-midterm-short-notes-by-pin2-and-muhammad-mas-all-rounder-pdf',
+  '/file/cs101-final-solved-mcq-2-pdf-2/': '/doc/cs101-final-solved-mcq-2-pdf-2',
+  '/file/eng510-short-handouts-midterm-file-2-compiled-by-sir-zahid-pdf/': '/doc/eng510-short-handouts-midterm-file-2-compiled-by-sir-zahid-pdf',
+  '/file/eng511-final-term-updated-pdf/': '/doc/eng511-final-term-updated-pdf',
+  '/file/eng518-handouts-pdf-2/': '/doc/eng518-handouts-pdf-2',
+  '/file/isl202-quiz-4-2023-final-term-preparation-1-1-pdf/': '/doc/isl202-quiz-4-2023-final-term-preparation-1-1-pdf',
+  '/file/edu406-solved-finalterm-subjective-preparion-by-sir-nauman-malik-pdf/': '/doc/edu406-solved-finalterm-subjective-preparion-by-sir-nauman-malik-pdf',
+  '/file/edu201-midterm-exam-pdf/': '/doc/edu201-midterm-exam-pdf',
+  '/file/eco401-final-term-papers-06-pdf/': '/doc/eco401-final-term-papers-06-pdf',
+  '/file/cs408midtermsubjectivewithreferencesolvedbyumairsaulat-doc/': '/doc/cs408midtermsubjectivewithreferencesolvedbyumairsaulat-doc',
+  '/file/mgt-2-png/': '/doc/mgt-2-png',
+  '/file/question013-jpg-10/': '/doc/question013-jpg-10',
+  '/file/cs411-grand-quiz-solved-spring-2021-by-riz-mughal-pdf-3/': '/doc/cs411-grand-quiz-solved-spring-2021-by-riz-mughal-pdf-3',
+  // Batch 16 addendum (30 Nov 2026): GSC examples rotated (watchdog
+  // run 112). (a) 8 BARE-slug /wp-content/uploads/2025/11/ variants
+  // (5xx set, same 8 slugs as run 108's /doc/ rotation) — batch 11
+  // mapped only the extension-suffixed forms (e.g. .../edu201-
+  // midterm-exam-pdf.pdf); these map 1:1 to the same /doc/ targets.
+  // Keys carry NO trailing slash, matching the batch-11 extension
+  // convention and the exact GSC URL form. (b) /category/quiz/others/
+  // — NEW WordPress category-archive class; maps to /mcqs, the
+  // site's quiz/MCQ hub (same hub-mapping precedent as batch 1's
+  // /q/ URLs → /courses). (c) SKIPPED: 9 numbered PDFs
+  // /wp-content/uploads/2025/11/{1-1,1-2,1-3,2-1,2-2,2-3,3-1,3-2,
+  // 3-3}.pdf — all live 404, but 0 in sitemap-docs.xml and no course
+  // or content signal; any target would be a guess. Map only if a
+  // real counterpart surfaces in a later GSC example set.
+  '/wp-content/uploads/2025/11/isl202-quiz-4-2023-final-term-preparation-1-1-pdf': '/doc/isl202-quiz-4-2023-final-term-preparation-1-1-pdf',
+  '/wp-content/uploads/2025/11/edu406-solved-finalterm-subjective-preparion-by-sir-nauman-malik-pdf': '/doc/edu406-solved-finalterm-subjective-preparion-by-sir-nauman-malik-pdf',
+  '/wp-content/uploads/2025/11/edu201-midterm-exam-pdf': '/doc/edu201-midterm-exam-pdf',
+  '/wp-content/uploads/2025/11/eco401-final-term-papers-06-pdf': '/doc/eco401-final-term-papers-06-pdf',
+  '/wp-content/uploads/2025/11/cs408midtermsubjectivewithreferencesolvedbyumairsaulat-doc': '/doc/cs408midtermsubjectivewithreferencesolvedbyumairsaulat-doc',
+  '/wp-content/uploads/2025/11/mgt-2-png': '/doc/mgt-2-png',
+  '/wp-content/uploads/2025/11/question013-jpg-10': '/doc/question013-jpg-10',
+  '/wp-content/uploads/2025/11/cs411-grand-quiz-solved-spring-2021-by-riz-mughal-pdf-3': '/doc/cs411-grand-quiz-solved-spring-2021-by-riz-mughal-pdf-3',
+  '/category/quiz/others/': '/mcqs',
+  // Batch 17 addendum (30 Nov 2026): GSC examples rotated (watchdog
+  // run 120) to a NEW /mcqs/<slug>/ prefix class — 10 fresh 404
+  // examples + 8 5xx examples. The 18 slugs are the same as batch
+  // 15's /file/ class except eng518-handouts-pdf-2, which did not
+  // appear in this rotation. NOTE: /mcqs/<setId> IS a real route
+  // system (12 verified MCQ sets, e.g. cs201-midterm, prerendered
+  // at dist/mcqs/<id>/), but NONE of these 18 slugs matches a set
+  // id or its aliases (exact, <slug>-midterm, -final -> -finalterm)
+  // — all 18 return live 404 at /mcqs/<slug> while their /doc/
+  // counterparts are 200. Every slug has an exact 1:1 /doc/
+  // counterpart (live 200, real H1, present in sitemap-docs.xml) —
+  // no closest-match judgement needed. Same prefix-class approach
+  // as batches 7/9/15: explicit entries, not a client-side rule.
+  '/mcqs/bt102-midterm-mcqs-pdf-2/': '/doc/bt102-midterm-mcqs-pdf-2',
+  '/mcqs/bio303-final-term-pdf/': '/doc/bio303-final-term-pdf',
+  '/mcqs/eng528-viva-questions-pdf/': '/doc/eng528-viva-questions-pdf',
+  '/mcqs/zoo301-current-mids-subj-by-kainat-alvi-pdf/': '/doc/zoo301-current-mids-subj-by-kainat-alvi-pdf',
+  '/mcqs/bio505t-quiz-2-finalterm-fall-2024-by-muhammad-zaman-pdf/': '/doc/bio505t-quiz-2-finalterm-fall-2024-by-muhammad-zaman-pdf',
+  '/mcqs/bt102-current-final-2023-prepared-by-asra-03166424535-pdf-2/': '/doc/bt102-current-final-2023-prepared-by-asra-03166424535-pdf-2',
+  '/mcqs/eng515-midterm-short-notes-by-pin2-and-muhammad-mas-all-rounder-pdf/': '/doc/eng515-midterm-short-notes-by-pin2-and-muhammad-mas-all-rounder-pdf',
+  '/mcqs/cs101-final-solved-mcq-2-pdf-2/': '/doc/cs101-final-solved-mcq-2-pdf-2',
+  '/mcqs/eng510-short-handouts-midterm-file-2-compiled-by-sir-zahid-pdf/': '/doc/eng510-short-handouts-midterm-file-2-compiled-by-sir-zahid-pdf',
+  '/mcqs/eng511-final-term-updated-pdf/': '/doc/eng511-final-term-updated-pdf',
+  '/mcqs/isl202-quiz-4-2023-final-term-preparation-1-1-pdf/': '/doc/isl202-quiz-4-2023-final-term-preparation-1-1-pdf',
+  '/mcqs/edu406-solved-finalterm-subjective-preparion-by-sir-nauman-malik-pdf/': '/doc/edu406-solved-finalterm-subjective-preparion-by-sir-nauman-malik-pdf',
+  '/mcqs/edu201-midterm-exam-pdf/': '/doc/edu201-midterm-exam-pdf',
+  '/mcqs/eco401-final-term-papers-06-pdf/': '/doc/eco401-final-term-papers-06-pdf',
+  '/mcqs/cs408midtermsubjectivewithreferencesolvedbyumairsaulat-doc/': '/doc/cs408midtermsubjectivewithreferencesolvedbyumairsaulat-doc',
+  '/mcqs/mgt-2-png/': '/doc/mgt-2-png',
+  '/mcqs/question013-jpg-10/': '/doc/question013-jpg-10',
+  '/mcqs/cs411-grand-quiz-solved-spring-2021-by-riz-mughal-pdf-3/': '/doc/cs411-grand-quiz-solved-spring-2021-by-riz-mughal-pdf-3',
 };
 
 export function getDocRedirectTarget(slug: string): string | null {
