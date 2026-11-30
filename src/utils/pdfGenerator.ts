@@ -442,6 +442,49 @@ async function loadRealLogo(): Promise<string | null> {
 }
 
 /**
+ * A proper reading serif (Source Serif 4, regular + bold) for the question
+ * and answer text, fetched at generation time from the Google Fonts CDN.
+ * The TTF files are CORS-open (Access-Control-Allow-Origin: *) and ~190 KB
+ * per weight, verified 30 Nov 2026. The bytes are cached after the first
+ * load; registration on each jsPDF document happens in
+ * generateMidtermNotesPDF. On ANY failure this returns null and the PDF
+ * falls back silently to helvetica — the download must never fail because
+ * of the font.
+ */
+const SERIF_FONT_URLS = {
+  normal: 'https://fonts.gstatic.com/s/sourceserif4/v15/vEFy2_tTDB4M7-auWDN0ahZJW3IX2ih5nk3AucvUHf6OAVIJmeUDygwjihdqrhw.ttf',
+  bold: 'https://fonts.gstatic.com/s/sourceserif4/v15/vEFy2_tTDB4M7-auWDN0ahZJW3IX2ih5nk3AucvUHf6OAVIJmeUDygwjivBtrhw.ttf'
+};
+
+let serifFontDataCache: { normal: string; bold: string } | null | undefined;
+async function loadReadingFontData(): Promise<{ normal: string; bold: string } | null> {
+  if (serifFontDataCache !== undefined) return serifFontDataCache;
+  try {
+    const toBase64 = async (res: Response): Promise<string> => {
+      const bytes = new Uint8Array(await res.arrayBuffer());
+      let binary = '';
+      const CHUNK = 0x8000;
+      for (let i = 0; i < bytes.length; i += CHUNK) {
+        binary += String.fromCharCode.apply(null, Array.from(bytes.subarray(i, i + CHUNK)));
+      }
+      return btoa(binary);
+    };
+    const [normalRes, boldRes] = await Promise.all([fetch(SERIF_FONT_URLS.normal), fetch(SERIF_FONT_URLS.bold)]);
+    if (!normalRes.ok || !boldRes.ok) throw new Error('font fetch failed');
+    serifFontDataCache = { normal: await toBase64(normalRes), bold: await toBase64(boldRes) };
+  } catch {
+    serifFontDataCache = null;
+  }
+  return serifFontDataCache;
+}
+
+// A stalled font fetch must never hang the download: give up after 8s and
+// let this PDF fall back to helvetica (the bytes may still land in the cache
+// for the next download).
+function withFontTimeout<T>(promise: Promise<T>, ms: number): Promise<T | null> {
+  return Promise.race([promise, new Promise<null>((resolve) => setTimeout(() => resolve(null), ms))]);
+}
+/**
  * Build the midterm notes as a PDF and download it straight to the visitor's
  * PC (doc.save triggers a plain file download). This replaced window.print(),
  * which opened the Windows print dialog instead of giving the visitor a file.
@@ -452,6 +495,11 @@ async function loadRealLogo(): Promise<string | null> {
  * links to the website and the WhatsApp channel, the WhatsApp number in the
  * Stay Connected card, question chips, a highlighted correct answer, shaded
  * answer boxes, and a footer with page numbers on every page.
+ *
+ * Reading typography: question and answer text is set in the Source Serif 4
+ * reading font at ~1.5 leading when it loads (helvetica fallback otherwise),
+ * with a hairline rule between questions and the correct answer on a green
+ * band with a bold label.
  */
 export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise<void> {
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
@@ -462,7 +510,40 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
   const bottomLimit = pageHeight - 16;
   let pageNumber = 1;
   let currentY = 0;
-  const realLogo = await loadRealLogo();
+  // Logo and reading font load in parallel; either may fail without
+  // affecting the other or the download.
+  const [realLogo, serifFonts] = await Promise.all([
+    loadRealLogo(),
+    withFontTimeout(loadReadingFontData(), 8000)
+  ]);
+  // Register the reading serif on this document only when both weights
+  // loaded cleanly — any failure falls back silently to helvetica.
+  let bodyFontLoaded = false;
+  if (serifFonts) {
+    try {
+      doc.addFileToVFS('SourceSerif4-Regular.ttf', serifFonts.normal);
+      doc.addFileToVFS('SourceSerif4-Bold.ttf', serifFonts.bold);
+      doc.addFont('SourceSerif4-Regular.ttf', 'SourceSerif', 'normal');
+      doc.addFont('SourceSerif4-Bold.ttf', 'SourceSerif', 'bold');
+      bodyFontLoaded = true;
+    } catch {
+      bodyFontLoaded = false;
+    }
+  }
+  // Question and answer text: the reading serif when it loaded, helvetica
+  // otherwise. Headings, cover, chips and footer always stay helvetica.
+  const bodyFont = (style: 'normal' | 'bold') => {
+    if (bodyFontLoaded) doc.setFont('SourceSerif', style);
+    else doc.setFont('helvetica', style);
+  };
+  // Reading typography: ~1.5 leading (10.5pt questions on a 5.6mm line,
+  // 10pt body on a 5.3mm line), and a clear gap between questions — the
+  // hairline separator sits in the middle of it.
+  const Q_FONT_SIZE = 10.5;
+  const Q_LINE = 5.6;
+  const BODY_FONT_SIZE = 10;
+  const BODY_LINE = 5.3;
+  const Q_GAP = 4.5;
   const generatedDate = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
   // Placeholder the footer prints as "Page N of M" — jsPDF replaces it with
   // the real total just before saving (see putTotalPages at the end).
@@ -559,6 +640,19 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
     coverY += 6;
   }
   coverY += 4;
+  // "Solved Past Papers · Midterm" pill under the course line.
+  const badgeText = 'Solved Past Papers · Midterm';
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9);
+  const badgeWidth = doc.getTextWidth(pdfSafeText(badgeText)) + 12;
+  const badgeX = (pageWidth - badgeWidth) / 2;
+  doc.setFillColor(30, 41, 59);
+  doc.setDrawColor(217, 119, 6);
+  doc.setLineWidth(0.4);
+  doc.roundedRect(badgeX, coverY, badgeWidth, 7, 3.5, 3.5, 'FD');
+  doc.setTextColor(252, 211, 77);
+  doc.text(pdfSafeText(badgeText), pageWidth / 2, coverY + 4.8, { align: 'center' });
+  coverY += 7 + 6;
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(11);
   doc.setTextColor(203, 213, 225);
@@ -567,11 +661,25 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
     coverY += 5.5;
   }
   coverY += 6;
+  // The question count as a large gold figure, with the label beneath it.
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(22);
+  doc.setTextColor(252, 211, 77);
+  doc.text(String(items.length), pageWidth / 2, coverY, { align: 'center' });
+  coverY += 8;
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
   doc.setTextColor(147, 197, 253);
-  doc.text(pdfSafeText(countLine), pageWidth / 2, coverY, { align: 'center' });
-  coverY += 8;
+  doc.text(pdfSafeText(input.kind === 'mcqs' ? 'multiple-choice questions' : 'solved subjective questions'), pageWidth / 2, coverY, { align: 'center' });
+  coverY += 6;
+  if (input.topicFilter) {
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(148, 163, 184);
+    doc.text(pdfSafeText(`Topic: ${input.topicFilter}`), pageWidth / 2, coverY, { align: 'center' });
+    coverY += 6;
+  }
+  coverY += 2;
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
   doc.setTextColor(148, 163, 184);
@@ -684,6 +792,17 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
   drawLink(pageUrl, linkX, ty, pageUrl, 8.5);
   currentY = cardY + cardHeight + 5;
 
+  // One small line for first-time readers (MCQs only): how to spot the
+  // correct answer.
+  if (input.kind === 'mcqs' && items.length > 0) {
+    ensureSpace(7);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(100, 116, 139);
+    doc.text('Correct answers are shown on a green band.', margin, currentY);
+    currentY += 6;
+  }
+
   // Section heading for the questions.
   const sectionTitle = input.kind === 'mcqs' ? 'Multiple Choice Questions' : 'Subjective Questions';
   ensureSpace(10);
@@ -714,102 +833,139 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
   };
 
   if (input.kind === 'mcqs') {
-    for (const item of input.mcqs ?? []) {
+    for (const [idx, item] of (input.mcqs ?? []).entries()) {
       // Measure the whole block first so a question never splits across pages.
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(10);
+      bodyFont('bold');
+      doc.setFontSize(Q_FONT_SIZE);
       const qLines = countLines(item.question, contentWidth - 16);
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9.5);
+      bodyFont('normal');
+      doc.setFontSize(BODY_FONT_SIZE);
       let optLines = 0;
-      item.options.forEach((option, idx) => {
-        optLines += countLines(`${MCQ_LETTERS[idx] ?? String(idx + 1)}) ${option}`, contentWidth - 16);
+      item.options.forEach((option, optIdx) => {
+        optLines += countLines(`${MCQ_LETTERS[optIdx] ?? String(optIdx + 1)}) ${option}`, contentWidth - 16);
       });
       let correctLines = 0;
+      let correctPrefix = '';
+      let correctText = '';
       if (item.correctIndex !== null && item.options[item.correctIndex] !== undefined) {
-        doc.setFont('helvetica', 'bold');
-        correctLines = countLines(`Correct answer: ${MCQ_LETTERS[item.correctIndex]}) ${item.options[item.correctIndex]}`, contentWidth - 6);
+        bodyFont('bold');
+        correctPrefix = `Correct answer: ${MCQ_LETTERS[item.correctIndex]}) `;
+        correctText = item.options[item.correctIndex];
+        correctLines = countLines(correctPrefix + correctText, contentWidth - 6);
       }
-      ensureSpace(qLines * 5 + optLines * 4.8 + (correctLines ? correctLines * 4.8 + 3 : 0) + 2.5);
+      const pageBefore = pageNumber;
+      ensureSpace(qLines * Q_LINE + optLines * BODY_LINE + (correctLines ? correctLines * BODY_LINE + 3.5 : 0) + Q_GAP);
+      // Hairline separator between questions, in the middle of the gap —
+      // only when this question continues on the same page as the previous
+      // one, never at the top of a new page.
+      if (idx > 0 && pageNumber === pageBefore) {
+        doc.setDrawColor(226, 232, 240);
+        doc.setLineWidth(0.25);
+        doc.line(margin, currentY - Q_GAP / 2, pageWidth - margin, currentY - Q_GAP / 2);
+      }
 
       const textX = margin + drawQuestionChip(item.number);
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(10);
+      bodyFont('bold');
+      doc.setFontSize(Q_FONT_SIZE);
       doc.setTextColor(15, 23, 42);
       for (const line of doc.splitTextToSize(pdfSafeText(item.question), contentWidth - (textX - margin))) {
-        if (currentY + 5 > bottomLimit) newPage();
+        if (currentY + Q_LINE > bottomLimit) newPage();
         doc.text(line, textX, currentY);
-        currentY += 5;
+        currentY += Q_LINE;
       }
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9.5);
+      bodyFont('normal');
+      doc.setFontSize(BODY_FONT_SIZE);
       doc.setTextColor(51, 65, 85);
-      item.options.forEach((option, idx) => {
-        for (const line of doc.splitTextToSize(pdfSafeText(`${MCQ_LETTERS[idx] ?? String(idx + 1)}) ${option}`), contentWidth - (textX - margin))) {
-          if (currentY + 4.8 > bottomLimit) newPage();
+      item.options.forEach((option, optIdx) => {
+        for (const line of doc.splitTextToSize(pdfSafeText(`${MCQ_LETTERS[optIdx] ?? String(optIdx + 1)}) ${option}`), contentWidth - (textX - margin))) {
+          if (currentY + BODY_LINE > bottomLimit) newPage();
           doc.text(line, textX, currentY);
-          currentY += 4.8;
+          currentY += BODY_LINE;
         }
       });
       if (correctLines > 0 && item.correctIndex !== null && item.options[item.correctIndex] !== undefined) {
-        // Highlighted correct answer on a soft green band.
-        const bandHeight = correctLines * 4.8 + 2;
+        // Highlighted correct answer on a soft green band, with a thin
+        // darker-green left border. The "Correct answer:" label and the
+        // option letter are bold; the answer text itself is regular weight
+        // so it reads easily.
+        const bandHeight = correctLines * BODY_LINE + 2;
         doc.setFillColor(220, 252, 231);
         doc.roundedRect(margin, currentY - 1, contentWidth, bandHeight, 1.5, 1.5, 'F');
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(9.5);
-        doc.setTextColor(21, 101, 52);
-        for (const line of doc.splitTextToSize(
-          pdfSafeText(`Correct answer: ${MCQ_LETTERS[item.correctIndex]}) ${item.options[item.correctIndex]}`),
-          contentWidth - 6
-        )) {
-          doc.text(line, margin + 3, currentY + 3.2);
-          currentY += 4.8;
-        }
-        currentY += 2;
+        doc.setFillColor(34, 197, 94);
+        doc.rect(margin, currentY - 1 + 1.5, 1, bandHeight - 3, 'F');
+        const fullLines = doc.splitTextToSize(pdfSafeText(correctPrefix + correctText), contentWidth - 6);
+        let lineY = currentY + 3.2;
+        fullLines.forEach((line: string, lineIdx: number) => {
+          if (lineIdx === 0) {
+            bodyFont('bold');
+            doc.setFontSize(BODY_FONT_SIZE);
+            const prefixWidth = doc.getTextWidth(pdfSafeText(correctPrefix));
+            doc.setTextColor(21, 101, 52);
+            doc.text(pdfSafeText(correctPrefix), margin + 3, lineY);
+            bodyFont('normal');
+            doc.setFontSize(BODY_FONT_SIZE);
+            doc.setTextColor(21, 101, 52);
+            doc.text(line.slice(correctPrefix.length), margin + 3 + prefixWidth, lineY);
+          } else {
+            bodyFont('normal');
+            doc.setFontSize(BODY_FONT_SIZE);
+            doc.setTextColor(21, 101, 52);
+            doc.text(line, margin + 3, lineY);
+          }
+          lineY += BODY_LINE;
+        });
+        currentY += correctLines * BODY_LINE + 2;
       }
-      currentY += 2.5;
+      currentY += Q_GAP;
     }
   } else {
-    for (const item of input.subjective ?? []) {
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(10);
+    for (const [idx, item] of (input.subjective ?? []).entries()) {
+      bodyFont('bold');
+      doc.setFontSize(Q_FONT_SIZE);
       const marks = item.marks ? ` (${item.marks})` : '';
       const qLines = countLines(`${item.question}${marks}`, contentWidth - 16);
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9.5);
+      bodyFont('normal');
+      doc.setFontSize(BODY_FONT_SIZE);
       const answer = item.answer.trim() ? item.answer : 'Answer not available for this question yet.';
       const answerLines = doc.splitTextToSize(pdfSafeText(answer), contentWidth - 6);
-      ensureSpace(qLines * 5 + 4.8 + (answerLines.length * 4.8 + 4) + 2.5);
+      const pageBefore = pageNumber;
+      ensureSpace(qLines * Q_LINE + BODY_LINE + (answerLines.length * BODY_LINE + 4) + Q_GAP);
+      // Hairline separator between questions — only when this question
+      // continues on the same page as the previous one.
+      if (idx > 0 && pageNumber === pageBefore) {
+        doc.setDrawColor(226, 232, 240);
+        doc.setLineWidth(0.25);
+        doc.line(margin, currentY - Q_GAP / 2, pageWidth - margin, currentY - Q_GAP / 2);
+      }
 
       const textX = margin + drawQuestionChip(item.number);
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(10);
+      bodyFont('bold');
+      doc.setFontSize(Q_FONT_SIZE);
       doc.setTextColor(15, 23, 42);
       for (const line of doc.splitTextToSize(pdfSafeText(`${item.question}${marks}`), contentWidth - (textX - margin))) {
-        if (currentY + 5 > bottomLimit) newPage();
+        if (currentY + Q_LINE > bottomLimit) newPage();
         doc.text(line, textX, currentY);
-        currentY += 5;
+        currentY += Q_LINE;
       }
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(9.5);
+      doc.setFontSize(BODY_FONT_SIZE);
       doc.setTextColor(30, 64, 175);
       doc.text('Answer:', textX, currentY);
-      currentY += 4.8;
+      currentY += BODY_LINE;
       // The answer sits in a shaded box.
-      const boxHeight = answerLines.length * 4.8 + 4;
+      const boxHeight = answerLines.length * BODY_LINE + 4;
       doc.setFillColor(248, 250, 252);
       doc.setDrawColor(226, 232, 240);
       doc.roundedRect(margin, currentY - 1, contentWidth, boxHeight, 1.5, 1.5, 'FD');
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9.5);
+      bodyFont('normal');
+      doc.setFontSize(BODY_FONT_SIZE);
       doc.setTextColor(51, 65, 85);
       let ay = currentY + 3.2;
       for (const line of answerLines) {
         doc.text(line, margin + 3, ay);
-        ay += 4.8;
+        ay += BODY_LINE;
       }
-      currentY += boxHeight + 2.5;
+      currentY += boxHeight + Q_GAP;
     }
   }
 
