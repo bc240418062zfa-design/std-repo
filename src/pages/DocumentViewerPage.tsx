@@ -8,7 +8,7 @@ import {
   getRelatedDocEntries
 } from '../utils/docSlug';
 import { readPrerenderedDocData } from '../utils/docSlugBase';
-import { getDocRedirectTarget } from '../utils/docRedirects';
+import { resolveLegacyTarget } from '../utils/phantomFallback';
 import { NotFoundPage } from './NotFoundPage';
 import type { DocSlugEntry } from '../utils/docSlugBase';
 import { enrichDocumentMetadata, EnrichedDocMetadata } from '../utils/docEnricher';
@@ -141,14 +141,21 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
   const resource = matchedEntry?.resource || null;
   const canonicalSlug = matchedEntry?.slug || requestedSlug.toLowerCase();
 
-  // Phantom-URL fallback (src/utils/docRedirects.ts): a slug Google
-  // remembers that has no file in the archive redirects to the closest
-  // genuine page. The prerendered static redirect page normally handles
-  // this before the SPA boots; this covers in-app navigation to a
-  // phantom slug (stale link inside the app). Only fires when the slug
-  // matches nothing in the archive, so real pages are never redirected.
+  // Phantom-URL fallback (src/utils/phantomFallback.ts): a slug Google
+  // remembers that has no file in the archive resolves to the closest
+  // genuine page — exact map hit, WordPress -N duplicate of a mapped
+  // or real slug, or a confident fuzzy match on course + tokens. The
+  // prerendered static redirect page normally handles this before the
+  // SPA boots; this covers in-app navigation to a phantom slug (stale
+  // link inside the app) and variants the build has not generated a
+  // file for. Only fires when the slug matches nothing in the archive,
+  // so real pages are never redirected. No hub fallback here — an
+  // unknown doc slug keeps its branded doc-not-found card.
   const redirectTarget = useMemo(
-    () => (!matchedEntry ? getDocRedirectTarget(requestedSlug) : null),
+    () =>
+      !matchedEntry
+        ? resolveLegacyTarget(`/doc/${requestedSlug}`, { allowHubFallback: false })
+        : null,
     [matchedEntry, requestedSlug]
   );
   useEffect(() => {

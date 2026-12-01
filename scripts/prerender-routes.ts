@@ -9,6 +9,7 @@ import {
   extractSpaAssetTags
 } from './doc-prerender-template';
 import { DOC_REDIRECTS, SITE_REDIRECTS } from '../src/utils/docRedirects';
+import { expandRedirectVariants, expandTargetVariants } from './redirect-variants';
 import { loadDocTextBundles } from './doc-text-loader';
 import {
   cleanDocumentDisplayTitle,
@@ -1220,8 +1221,41 @@ function buildDocRedirectRoutes(distPath: string, includedSlugs: Set<string>): n
     fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
     written++;
   }
+  // WordPress numbered variants (scripts/redirect-variants.ts): every
+  // mapped phantom slug also covers its -1..-9 duplicate forms, so the
+  // next GSC rotation of a known base is already a real page. Unlike
+  // explicit entries, a variant that collides with a real doc page is
+  // SKIPPED, not an error — a duplicate number that turns out to be a
+  // real file must never shadow it. Target variants (the -1..-9 forms
+  // of each /doc/ target) are included too — Google enumerates the
+  // duplicates of real bases as well (cs411-...-pdf-5 is the next
+  // rotation after batch 20's -4).
+  let variantWritten = 0;
+  let variantSkipped = 0;
+  const variantPaths = new Set<string>();
+  for (const variant of [...expandRedirectVariants(), ...expandTargetVariants()]) {
+    if (variant.kind !== 'doc') continue;
+    if (variantPaths.has(variant.from)) {
+      variantSkipped++;
+      continue;
+    }
+    variantPaths.add(variant.from);
+    if (includedSlugs.has(variant.from)) {
+      variantSkipped++;
+      continue;
+    }
+    validateRedirectTarget(variant.target, variant.from, includedSlugs);
+    const html = buildDocRedirectPage(variant.from, variant.target);
+    const outDir = path.join(distPath, 'doc', variant.from);
+    fs.mkdirSync(outDir, { recursive: true });
+    fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
+    variantWritten++;
+  }
   console.log(`🔀 Doc redirects: ${written} phantom redirect pages written.`);
-  return written;
+  console.log(
+    `🔀 Doc redirect variants: ${variantWritten} written, ${variantSkipped} skipped (real page).`
+  );
+  return written + variantWritten;
 }
 
 // Non-/doc/ phantom-URL redirects (src/utils/docRedirects.ts
@@ -1251,8 +1285,49 @@ function buildSiteRedirectRoutes(distPath: string, includedSlugs: Set<string>): 
     fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
     written++;
   }
+  // WordPress numbered variants (scripts/redirect-variants.ts): same
+  // -1..-9 coverage as the doc variants above. A variant is SKIPPED
+  // (not an error) when it would collide with a real site route or a
+  // real MCQ set page — variants must never shadow real content.
+  const mcqSetIds = new Set(mcqSets.map((s) => s.id));
+  let variantWritten = 0;
+  let variantSkipped = 0;
+  const variantPaths = new Set<string>();
+  for (const variant of [...expandRedirectVariants(), ...expandTargetVariants()]) {
+    if (variant.kind !== 'site') continue;
+    const cleanFrom = `/${variant.from.replace(/^\/+/, '').replace(/\/+$/, '')}`;
+    if (variantPaths.has(cleanFrom)) {
+      variantSkipped++;
+      continue;
+    }
+    variantPaths.add(cleanFrom);
+    if (cleanFrom === '/' || cleanFrom.startsWith('/doc/')) {
+      variantSkipped++;
+      continue;
+    }
+    if (ROUTES.some((r) => `/${r.path}` === cleanFrom)) {
+      variantSkipped++;
+      continue;
+    }
+    if (cleanFrom.startsWith('/mcqs/')) {
+      const slug = cleanFrom.replace(/^\/mcqs\//, '');
+      if (mcqSetIds.has(slug)) {
+        variantSkipped++;
+        continue;
+      }
+    }
+    validateRedirectTarget(variant.target, variant.from, includedSlugs);
+    const html = buildDocRedirectPage(cleanFrom, variant.target);
+    const outDir = path.join(distPath, cleanFrom.replace(/^\/+/, ''));
+    fs.mkdirSync(outDir, { recursive: true });
+    fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
+    variantWritten++;
+  }
   console.log(`🔀 Site redirects: ${written} phantom redirect pages written.`);
-  return written;
+  console.log(
+    `🔀 Site redirect variants: ${variantWritten} written, ${variantSkipped} skipped (real route or set).`
+  );
+  return written + variantWritten;
 }
 
 // Slim /doc/* prerender (DESIGN §4.3). Doc pages are written directly to
