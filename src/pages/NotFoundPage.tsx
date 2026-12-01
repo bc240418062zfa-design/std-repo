@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   BookOpen,
@@ -9,6 +9,7 @@ import {
   ListChecks,
   Search
 } from 'lucide-react';
+import { deriveSearchQuery, resolveLegacyTarget } from '../utils/phantomFallback';
 
 interface NotFoundPageProps {
   /** The path the visitor tried to open, shown back to them (e.g. "/psy101-notes"). */
@@ -36,7 +37,30 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
   onSelectCourse,
   onSearch
 }) => {
-  const [searchInput, setSearchInput] = useState('');
+  // Smart 404 fallback (src/utils/phantomFallback.ts): a legacy paper
+  // URL — a WordPress duplicate name, a rotated phantom the batches
+  // have not mapped yet, a typo of a real paper — resolves to the
+  // closest genuine page instead of this dead end. Only fires when a
+  // target resolves; genuinely unknown paths keep this branded 404.
+  // NOTE for Google: this is for users only — GitHub Pages still
+  // returns HTTP 404 for the unknown path itself, so only the
+  // generated redirect files clear GSC's 404 list.
+  const redirectTarget = useMemo(
+    () => (requestedPath ? resolveLegacyTarget(requestedPath) : null),
+    [requestedPath]
+  );
+  useEffect(() => {
+    if (redirectTarget) {
+      window.location.replace(redirectTarget);
+    }
+  }, [redirectTarget]);
+
+  // When nothing resolves, prefill the search box with the course +
+  // keywords parsed out of the requested path, so the visitor sees
+  // the closest papers immediately instead of a blank search.
+  const [searchInput, setSearchInput] = useState(() =>
+    requestedPath && !redirectTarget ? deriveSearchQuery(requestedPath) : ''
+  );
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
