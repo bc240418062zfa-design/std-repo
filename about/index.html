@@ -1,13 +1,33 @@
 <!doctype html>
 <html lang="en-PK">
   <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/about" />
     <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-87JTN1PLDL');
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/midterm-prep/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/midterm-prep) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -54,7 +74,6 @@
     <meta name="theme-color" content="#001738" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
-    <link rel="canonical" href="https://study.mihora.tech/about" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -141,7 +160,7 @@
   ]
 }
     </script>
-    <script type="module" crossorigin src="/assets/index-C39DLINB.js"></script>
+    <script type="module" crossorigin src="/assets/index-w40zPfwl.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
     <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
     <link rel="stylesheet" crossorigin href="/assets/index-DnUIesno.css">
