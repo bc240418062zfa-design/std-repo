@@ -10,6 +10,7 @@ import {
   Search
 } from 'lucide-react';
 import { deriveSearchQuery, resolveLegacyTarget } from '../utils/phantomFallback';
+import { trackFormSubmit, trackSearch } from '../utils/analytics';
 
 interface NotFoundPageProps {
   /** The path the visitor tried to open, shown back to them (e.g. "/psy101-notes"). */
@@ -64,8 +65,14 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    // JS-handled submit: enhanced measurement never records form_submit
+    // for it (see src/utils/analytics.ts).
+    trackFormSubmit('not-found-search');
     const q = searchInput.trim();
-    if (q) onSearch(q);
+    if (q) {
+      trackSearch(q);
+      onSearch(q);
+    }
   };
 
   return (

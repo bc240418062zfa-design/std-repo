@@ -12,6 +12,7 @@ import {
   Flame
 } from 'lucide-react';
 import { Course } from '../types';
+import { trackFormSubmit, trackSearch } from '../utils/analytics';
 import { mcqSets } from '../data/mcqs';
 import { subjectiveSets } from '../data/subjective';
 import {
@@ -143,6 +144,11 @@ export const Hero: React.FC<HeroProps> = ({
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setShowSuggestions(false);
+    // The search is handled in JS, so enhanced measurement never records
+    // form_submit / view_search_results for it (96 starts, 0 submits in
+    // 28 days). Send both explicitly — see src/utils/analytics.ts.
+    trackFormSubmit('hero-search');
+    trackSearch(query);
     onSearchSubmit?.();
   };
 
