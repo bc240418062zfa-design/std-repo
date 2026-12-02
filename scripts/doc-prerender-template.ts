@@ -197,20 +197,37 @@ export function buildSlimDocPage(entry: DocSlugEntry, ctx: SlimDocPageContext): 
   return `<!doctype html>
 <html lang="en-PK">
 <head>
+<!-- Canonical FIRST: the gtag config below reads it, so the initial
+     page_view is recorded at the canonical path (see note there). -->
+<link rel="canonical" href="${esc(canonical)}">
 <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'G-87JTN1PLDL');
+// Record the first page_view at this page's prerendered canonical path,
+// not at the raw served URL. GitHub Pages serves /doc/ pages at the
+// slashed URL (/doc/<slug>/) while the SPA's manual page_view
+// (seoManager) uses the canonical (/doc/<slug>) — the same content was
+// splitting across two Analytics rows. The 404 shell's canonical is '/'
+// while its real URL is the missing page, so the override is skipped
+// there — bad URLs must stay visible in Analytics.
+(function () {
+  var canon = document.querySelector('link[rel="canonical"]');
+  var canonPath = null;
+  try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+  var locPath = window.location.pathname;
+  var cfg = {};
+  if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+  gtag('config', 'G-87JTN1PLDL', cfg);
+})();
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<link rel="canonical" href="${esc(canonical)}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY">
 <meta property="og:title" content="${esc(title)}">
