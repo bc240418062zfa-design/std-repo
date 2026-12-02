@@ -1,5 +1,19 @@
 import midtermIndexData from '../data/midterm-prep-index.json';
+import pastPapersIndexData from '../data/doc-past-papers-by-course.json';
 import { MidtermDocPayload, MidtermPrepIndexEntry } from '../types/midterm';
+
+/** One prerendered /doc/ past-paper page for a course. Slugs come from
+ *  scripts/gen-doc-past-papers-index.ts, built from the same slug index
+ *  the /doc/ pages use — every slug here is a real /doc/<slug> page. */
+export interface PastPaperDocLink {
+  slug: string;
+  title: string;
+}
+
+const pastPapersByCourse = pastPapersIndexData as Record<
+  string,
+  PastPaperDocLink[]
+>;
 
 const entries = midtermIndexData as MidtermPrepIndexEntry[];
 
@@ -106,6 +120,17 @@ export function findMidtermEntryBySlug(rawSlugOrPath: string): MidtermPrepIndexE
 export function getMidtermDocsForCourse(courseCode: string): MidtermPrepIndexEntry[] {
   if (!courseCode) return [];
   return entriesByCourse.get(courseCode.toUpperCase()) || [];
+}
+
+/**
+ * Top /doc/ past-paper pages for a course (up to 6, past papers first),
+ * for internal linking from the high-traffic midterm pages into the
+ * 28,328-page /doc/ archive. Returns [] for courses with no /doc/
+ * entries (44 of the 332 midterm courses) — callers render nothing then.
+ */
+export function getPastPaperDocLinks(courseCode: string): PastPaperDocLink[] {
+  if (!courseCode) return [];
+  return pastPapersByCourse[courseCode.toUpperCase()] || [];
 }
 
 export function getMidtermSiblingEntry(entry: MidtermPrepIndexEntry): MidtermPrepIndexEntry | null {

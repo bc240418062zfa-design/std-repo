@@ -29,6 +29,7 @@ import {
   findMidtermEntryBySlug,
   getMidtermCoursePrefixNeighbors,
   getMidtermSiblingEntry,
+  getPastPaperDocLinks,
   readInlineSsrMidtermDoc
 } from '../utils/midtermPrep';
 
@@ -59,6 +60,12 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
   );
   const neighborEntries = useMemo(
     () => (entry ? getMidtermCoursePrefixNeighbors(entry, 8) : []),
+    [entry]
+  );
+  // Direct links into the /doc/ archive for this course (up to 6 past
+  // papers, [] for the 44 midterm courses with no /doc/ entries).
+  const pastPaperLinks = useMemo(
+    () => (entry ? getPastPaperDocLinks(entry.courseCode) : []),
     [entry]
   );
 
@@ -939,6 +946,51 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                     <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-700 group-hover:translate-x-0.5 transition-all shrink-0" />
                   </a>
                 ))}
+              </div>
+            </section>
+          )}
+          {/* Past Papers for this course — direct links into the /doc/
+              archive. Plain hrefs (no SPA interception) so the links are
+              real crawlable anchors and work with JS off. */}
+          {pastPaperLinks.length > 0 && (
+            <section className="pt-4 space-y-3">
+              <h2 className="text-lg font-bold text-slate-950">
+                Past Papers for {entry.courseCode}
+              </h2>
+              <p className="-mt-1 text-xs text-slate-600 leading-relaxed">
+                Solved past papers and study files for {entry.courseTitle} from the study library.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {pastPaperLinks.map((doc) => (
+                  <a
+                    key={doc.slug}
+                    href={`/doc/${doc.slug}`}
+                    className="group p-4 rounded-xl bg-white border border-slate-200 hover:border-blue-400 transition-colors flex items-center justify-between gap-3"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-[11px] font-mono font-semibold text-blue-700 tabular-nums">
+                        {entry.courseCode} · Document Page
+                      </div>
+                      <div className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-blue-700 leading-snug mt-0.5">
+                        {doc.title}
+                      </div>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-700 group-hover:translate-x-0.5 transition-all shrink-0" />
+                  </a>
+                ))}
+              </div>
+              <div className="pt-1">
+                <a
+                  href={`/courses/${entry.courseCode.toLowerCase()}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onSelectCourse(entry.courseCode);
+                  }}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-900"
+                >
+                  <span>View all {entry.courseCode} files</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
               </div>
             </section>
           )}

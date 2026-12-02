@@ -13,7 +13,8 @@ import {
 } from 'lucide-react';
 import {
   getAllMidtermPrepEntries,
-  getMidtermCoursesGrouped
+  getMidtermCoursesGrouped,
+  getPastPaperDocLinks
 } from '../utils/midtermPrep';
 import { CelestialPageHeader } from '../components/CelestialBackdrop';
 import {
@@ -309,7 +310,11 @@ export const MidtermPrepHubPage: React.FC<MidtermPrepHubPageProps> = ({
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {visibleCourses.map((course) => (
+          {visibleCourses.map((course) => {
+            // Top /doc/ past-paper for this course (undefined for the 44
+            // midterm courses with no /doc/ entries — no link then).
+            const topPastPaper = getPastPaperDocLinks(course.courseCode)[0];
+            return (
             <article
               key={course.courseCode}
               className="celestial-top-glint card-celestial rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between gap-4"
@@ -380,7 +385,18 @@ export const MidtermPrepHubPage: React.FC<MidtermPrepHubPageProps> = ({
                   </a>
                 )}
 
-                <div className="pt-1 flex items-center justify-end">
+                <div className="pt-1 flex items-center justify-between gap-2">
+                  {topPastPaper ? (
+                    <a
+                      href={`/doc/${topPastPaper.slug}`}
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-700 hover:text-blue-900 transition-colors"
+                    >
+                      <FileText className="w-3 h-3" />
+                      <span>Past papers</span>
+                    </a>
+                  ) : (
+                    <span />
+                  )}
                   <a
                     href={`/courses/${course.courseCode.toLowerCase()}`}
                     onClick={(e) => {
@@ -395,7 +411,8 @@ export const MidtermPrepHubPage: React.FC<MidtermPrepHubPageProps> = ({
                 </div>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       )}
 
