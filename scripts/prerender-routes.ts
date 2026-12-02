@@ -20,7 +20,8 @@ import {
   getAllMidtermPrepEntries,
   getMidtermCoursesGrouped,
   getMidtermDocsForCourse,
-  getMidtermSiblingEntry
+  getMidtermSiblingEntry,
+  getPastPaperDocLinks
 } from '../src/utils/midtermPrep';
 
 interface RouteSEO {
@@ -123,16 +124,22 @@ const ROUTES: RouteSEO[] = [
           Read complete solved Midterm Important MCQs (verified answer keys) and Midterm Important Subjective Q&amp;As directly on-page across ${groupedMidtermCourses.length} Virtual University courses.
         </p>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; margin-top: 2rem;">
-          ${groupedMidtermCourses.map((c) => `
+          ${groupedMidtermCourses.map((c) => {
+            // Top /doc/ past-paper for this course (undefined for the 44
+            // midterm courses with no /doc/ entries — no link then).
+            const topPastPaper = getPastPaperDocLinks(c.courseCode)[0];
+            return `
             <div style="padding: 1.15rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
               <div style="font-family: monospace; font-weight: 800; color: #0f172a; font-size: 1rem;">${escapeHtmlAttr(c.courseCode)} – ${escapeHtmlAttr(c.courseTitle)}</div>
               <div style="color: #64748b; font-size: 0.8rem; margin: 0.25rem 0 0.75rem;">${escapeHtmlAttr(c.faculty)}</div>
               <div style="display: flex; flex-direction: column; gap: 0.4rem;">
                 ${c.mcqsEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(c.mcqsEntry.filename)}" style="color: #1d4ed8; font-weight: 700; text-decoration: none; font-size: 0.88rem;">${escapeHtmlAttr(c.mcqsEntry.filename)} (${c.mcqsEntry.itemCount} MCQs)</a>` : ''}
                 ${c.subjectiveEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(c.subjectiveEntry.filename)}" style="color: #b45309; font-weight: 700; text-decoration: none; font-size: 0.88rem;">${escapeHtmlAttr(c.subjectiveEntry.filename)} (${c.subjectiveEntry.itemCount} Q&amp;As)</a>` : ''}
+                ${topPastPaper ? `<a href="/doc/${escapeHtmlAttr(topPastPaper.slug)}" style="color: #047857; font-weight: 700; text-decoration: none; font-size: 0.88rem;">Past papers for ${escapeHtmlAttr(c.courseCode)} &rarr;</a>` : ''}
               </div>
             </div>
-          `).join('')}
+          `;
+          }).join('')}
         </div>
       </div>
     `
@@ -1073,6 +1080,26 @@ function buildMidtermDocRoutes(): void {
       .filter((e) => e.courseCode !== entry.courseCode)
       .sort((a, b) => a.filename.localeCompare(b.filename))
       .slice(0, 4);
+    // Direct links into the /doc/ archive for this course (up to 6 past
+    // papers, past papers first). Empty for the 44 midterm courses with
+    // no /doc/ entries — no block is rendered then.
+    const pastPaperDocs = getPastPaperDocLinks(entry.courseCode);
+    const pastPapersHtml =
+      pastPaperDocs.length > 0
+        ? `
+        <nav aria-label="Past papers for ${escapeHtmlAttr(entry.courseCode)}" style="margin-top: 1rem; padding: 1rem 1.25rem; background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px;">
+          <div style="font-weight: 800; color: #0f172a; font-size: 0.95rem;">Past Papers for ${escapeHtmlAttr(entry.courseCode)} – ${escapeHtmlAttr(entry.courseTitle)}</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.92rem; margin-top: 0.5rem;">
+            ${pastPaperDocs
+              .map(
+                (d) =>
+                  `<a href="/doc/${escapeHtmlAttr(d.slug)}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(d.title)}</a>`
+              )
+              .join('')}
+          </div>
+          <div style="margin-top: 0.6rem; font-size: 0.92rem;"><a href="/courses/${courseLower}" style="color: #1d4ed8; font-weight: 700;">View all ${escapeHtmlAttr(entry.courseCode)} files &rarr;</a></div>
+        </nav>`
+        : '';
     const packNavHtml = `
         <nav aria-label="More midterm packs" style="margin-top: 1rem; padding: 1rem 1.25rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;">
           <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.92rem;">
@@ -1101,6 +1128,7 @@ function buildMidtermDocRoutes(): void {
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">${escapeHtmlAttr(entry.faculty)} • Read every solved MCQ with its verified answer key directly on this page. Free, no login required.</p>
         <p style="margin-top: 0.75rem;"><a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">All 664 Midterm Packs</a> · <a href="/courses/${courseLower}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} Course Page</a>${sibling ? ` · <a href="/midterm-prep/${escapeHtmlAttr(sibling.filename)}" style="color: #b45309; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} Subjective Pack (${sibling.itemCount} Q&As)</a>` : ''}</p>
         ${packNavHtml}
+        ${pastPapersHtml}
         <ol style="color: #334155; line-height: 1.7; margin-top: 1.5rem; padding-left: 1.25rem;">
           ${mcqs.map((q) => `
           <li style="margin-bottom: 1rem;">
@@ -1120,6 +1148,7 @@ function buildMidtermDocRoutes(): void {
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">${escapeHtmlAttr(entry.faculty)} • Read every solved subjective question with its model answer directly on this page. Free, no login required.</p>
         <p style="margin-top: 0.75rem;"><a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">All 664 Midterm Packs</a> · <a href="/courses/${courseLower}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} Course Page</a>${sibling ? ` · <a href="/midterm-prep/${escapeHtmlAttr(sibling.filename)}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} MCQ Pack (${sibling.itemCount} MCQs)</a>` : ''}</p>
         ${packNavHtml}
+        ${pastPapersHtml}
         <ol style="color: #334155; line-height: 1.7; margin-top: 1.5rem; padding-left: 1.25rem;">
           ${subs.map((q) => `
           <li style="margin-bottom: 1.25rem;">
