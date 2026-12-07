@@ -154,16 +154,16 @@ export function syncRouteSeo({
     });
   } else if (page === 'midterm-prep') {
     canonicalPath = '/midterm-prep';
-    title = 'VU Midterm Prep 2026 – 664 Solved MCQs & Subjective Banks';
+    title = 'VU Midterm Past Papers 2026 – 664 Solved MCQs & Subjective';
     desc =
-      'Complete Virtual University Midterm Preparation 2026 hub covering 332 subjects (664 verified packs): read full Objective Important MCQs with answer keys and Solved Subjective Q&As directly online.';
+      'VU midterm past papers 2026: 664 solved packs across 332 courses — verified MCQs with answer keys and subjective Q&As, free to read directly online, no login.';
     keywords =
       'vu midterm preparation 2026, vu midterm important mcqs, vu midterm important subjective solved, vu midterm solved question banks, acc311 midterm mcqs, cs101 midterm mcqs, cs201 midterm solved, mihora vu';
     breadcrumbs.push({ name: 'Midterm Prep 2026', item: `${BASE_URL}/midterm-prep` });
     graphNodes.push({
       '@type': 'CollectionPage',
       '@id': `${BASE_URL}/midterm-prep#collection`,
-      name: 'VU Midterm Prep 2026 – 664 Solved Question Banks',
+      name: 'VU Midterm Past Papers 2026 – 664 Solved Question Banks',
       description: desc,
       numberOfItems: 664
     });
@@ -280,7 +280,9 @@ export function syncRouteSeo({
       breadcrumbs.push({ name: 'VU MCQs Bank', item: `${BASE_URL}/vu-mcqs-bank` });
     } else {
       title = `Interactive VU Exam MCQs & Subject Practice Studios`;
-      desc = `Practice ${totalMcqQuestions.toLocaleString()} verified Virtual University Live Mid-Term & Final-Term MCQs online with timed mock exams and rapid flash-sheets.`;
+      // Must match the prerendered description in scripts/prerender-routes.ts
+      // exactly — the runtime overwrites the meta description on hydration.
+      desc = 'VU MCQ practice and timed mock quizzes for Midterm and Final-Term courses: CS201, CS301, CS304, CS403, CS504, CS601, ENG101, ENG201, MGT301, MGT501, PAK301.';
       keywords = 'vu mcqs bank, vu live mids mcqs, vu online quiz practice, vu midterm solved mcqs, vu final term mcqs';
       canonicalPath = '/mcqs';
       breadcrumbs.push({ name: 'Interactive MCQs', item: `${BASE_URL}/mcqs` });
@@ -320,8 +322,11 @@ export function syncRouteSeo({
       canonicalPath = '/vu-subjective-solved';
       breadcrumbs.push({ name: 'VU Subjective Solved', item: `${BASE_URL}/vu-subjective-solved` });
     } else {
-      title = `VU Subjective Fast-Learning Studio | MIHORA VU`;
-      desc = `Master Virtual University 2, 3, and 5-mark subjective questions using 10-second memory hooks, examiner rubrics, cram sheets, and all ${courses.length} subject hubs.`;
+      title = `VU Solved Subjective Questions – 2, 3 & 5 Marks | MIHORA VU`;
+      // Must match the prerendered description in scripts/prerender-routes.ts
+      // exactly (6 subject studios in src/data/subjective/index) — the
+      // runtime overwrites the meta description on hydration.
+      desc = 'Master VU 2, 3 and 5-mark subjective questions with flash-recall cards, 10-second memory hooks and cram sheets across 6 subject studios.';
       canonicalPath = '/subjective';
       breadcrumbs.push({ name: 'Subjective Fast-Learning', item: `${BASE_URL}/subjective` });
       graphNodes.push({
@@ -333,12 +338,12 @@ export function syncRouteSeo({
     }
   } else if (page === 'past-papers') {
     title = 'VU Solved Past Papers – Midterm & Final Term';
-    desc = 'Explore real Virtual University midterm & final-term student exam reviews, repeated subjective questions, and Moaaz/Waqar Siddhu solved archives across all 412 courses.';
+    desc = 'VU solved past papers 2026: Moaaz & Waqar Siddhu midterm and final term papers, repeat MCQs and subjective solutions for all 455 courses, free to download.';
     canonicalPath = '/past-papers';
     breadcrumbs.push({ name: 'Past Papers', item: `${BASE_URL}/past-papers` });
   } else if (page === 'assignment-guide') {
     title = 'VU Assignment Solution 2026 – All Courses Solved';
-    desc = 'Download verified 2026 VU assignment templates, Dev-C++ boilerplate, GDB word-count rubrics, 24-hour grace period guide, and Turnitin <19% originality checklist.';
+    desc = 'VU assignment solution 2026: verified Assignment 1 & 2 solutions, GDB and quiz files for all 455 courses — free on MIHORA VU, Turnitin-safe under 19%.';
     canonicalPath = '/vu-assignment-solution-2026';
     breadcrumbs.push(
       { name: 'VU Handbook', item: `${BASE_URL}/handbook` },
@@ -346,7 +351,7 @@ export function syncRouteSeo({
     );
   } else if (page === 'handbook') {
     title = 'VU Student Handbook 2026 – FAQs, Rules & Grading';
-    desc = 'Official Virtual University Student Handbook guide: Master the 20% Two-Half rule, paper rechecking (PKR 500), merit & need-based scholarships, A+ to F grading scheme, datesheet booking, CGPA probation, and paper rescheduling (PKR 2,000).';
+    desc = 'Virtual University Student Handbook 2026: 33 Q&As on the 20% passing rule, paper rechecking (PKR 500), grading, scholarships, datesheet & rescheduling.';
     keywords = 'vu student handbook, handbook vu edu pk guide, virtual university student handbook, vu 20 percent passing rule, vu paper rechecking fee 500, vu merit scholarship cgpa, vu grading scale, vu paper reschedule fee';
     canonicalPath = '/handbook';
     breadcrumbs.push({ name: 'VU Handbook', item: `${BASE_URL}/handbook` });

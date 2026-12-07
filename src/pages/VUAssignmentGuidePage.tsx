@@ -113,6 +113,11 @@ int main() {
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
             Official MIHORA VU guide for scoring full marks in Virtual University assignments. Master the 24-hour grace period, Turnitin plagiarism limits (&lt; 19%), MathType equation pasting, and download study files for all {allCourses.length} courses.
           </p>
+          <div className="rounded-xl border border-sky-400/40 bg-sky-400/10 px-4 py-3">
+            <p className="text-sky-100 text-sm sm:text-base leading-relaxed">
+              <strong className="text-white">Coming soon:</strong> Assignment solutions will be published here as soon as the exams finish — check back after exams.
+            </p>
+          </div>
         </div>
       </ScrollReveal>
 

@@ -1,5 +1,7 @@
 import fs from 'fs';
 import path from 'path';
+import { mcqSets } from '../src/data/mcqs/index';
+import { subjectiveSets } from '../src/data/subjective/index';
 
 interface Course {
   code: string;
@@ -11,29 +13,10 @@ interface Course {
 const coursesPath = path.resolve('src/data/courses.json');
 const courses: Course[] = JSON.parse(fs.readFileSync(coursesPath, 'utf-8'));
 
-const faculties: Record<string, Course[]> = {};
-courses.forEach(c => {
-  faculties[c.faculty] = faculties[c.faculty] || [];
-  faculties[c.faculty].push(c);
-});
-
-let coursesCatalogHtml = '';
-for (const [fac, list] of Object.entries(faculties)) {
-  coursesCatalogHtml += `
-    <div style="margin-bottom: 1.5rem;">
-      <h3 style="font-size: 1.15rem; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.25rem;">
-        ${fac} (${list.length} Courses)
-      </h3>
-      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-        ${list.map(c => `
-          <a href="/courses/${c.code.toLowerCase()}" style="display: inline-block; padding: 0.35rem 0.65rem; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.85rem; color: #0066ff; text-decoration: none; font-weight: 600;">
-            <strong>${c.code}</strong> – ${c.title}
-          </a>
-        `).join('')}
-      </div>
-    </div>
-  `;
-}
+// Hero counts (same data Hero.tsx renders client-side).
+const totalMcqQuestions = mcqSets.reduce((s, x) => s + x.questions.length, 0);
+const totalSubjectiveQuestions = subjectiveSets.reduce((s, x) => s + x.questions.length, 0);
+const TOTAL_RESOURCES = 28328;
 
 const TOP_FEATURED = [
   'CS101', 'CS201', 'CS301', 'CS302', 'CS401', 'CS402', 'CS403', 'CS501', 'CS502', 'CS504',
@@ -126,12 +109,18 @@ const fullHtml = `<!doctype html>
 
     <!-- Technical Webmaster & Indexing Directives -->
     <meta name="theme-color" content="#001738" />
+    <style>@media (max-width: 760px){.shell-nav-links{display:none !important;}}</style>
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
 
     <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
     <script type="application/ld+json" id="mihora-site-jsonld">
@@ -258,7 +247,7 @@ const fullHtml = `<!doctype html>
     <noscript>
     <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
       <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
-      <h1 style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</h1>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
       <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
       <p style="margin: 0; font-size: 14px; line-height: 2;">
         <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
@@ -279,17 +268,83 @@ const fullHtml = `<!doctype html>
             <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#1E3A8A"/><path d="M17 44V22L32 34L47 22V44" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="19" r="3.5" fill="#D97706"/></svg>
             <span style="line-height: 1;"><span style="display: block; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; color: #0f172a;">MIHORA <span style="color: #1d4ed8;">VU</span></span><span style="display: block; font-size: 9.5px; font-weight: 600; letter-spacing: 0.16em; color: #64748b; margin-top: 2px;">STUDY LIBRARY</span></span>
           </a>
+          <span class="shell-nav-links" style="display: inline-flex; align-items: center; gap: 1.1rem; font-size: 13px; font-weight: 600;">
+            <a href="/midterm-prep" style="color: #1d4ed8; text-decoration: none; white-space: nowrap;">Midterm Prep</a>
+            <a href="/mcqs" style="color: #475569; text-decoration: none; white-space: nowrap;">MCQs</a>
+            <a href="/subjective" style="color: #475569; text-decoration: none; white-space: nowrap;">Subjective</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; white-space: nowrap;">Past Papers</a>
+            <a href="/courses" style="color: #475569; text-decoration: none; white-space: nowrap;">Courses</a>
+            <a href="/vu-assignment-solution-2026" style="color: #475569; text-decoration: none; white-space: nowrap;">Assignments</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; white-space: nowrap;">Handbook</a>
+          </span>
           <span style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; min-height: 44px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff; color: #1e293b; font-size: 12px; font-weight: 600;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>Menu</span>
         </nav>
         <div style="height: 2px; background: linear-gradient(to right, #1d4ed8, #0ea5e9, #f59e0b);"></div>
       </header>
 
       <main style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p style="font-size: 0.85rem; font-weight: 700; letter-spacing: 0.12em; color: #1d4ed8; margin-bottom: 0.5rem;">
+          VIRTUAL UNIVERSITY ACADEMIC STUDIO &middot; ${courses.length} COURSES &middot; ${TOTAL_RESOURCES.toLocaleString()} VERIFIED DOCUMENTS
+        </p>
         <h1 style="font-size: 2.35rem; font-weight: 900; color: #0f172a; margin-bottom: 0.75rem; line-height: 1.2;">
-          MIHORA VU – Virtual University Assignment Solutions 2026, Solved Past Papers &amp; All ${courses.length}+ Courses
+          Solved Past Papers, Handouts &amp; Interactive Exam Practice
         </h1>
         <p style="font-size: 1.15rem; color: #475569; max-width: 850px; line-height: 1.6;">
           Official MIHORA TECH academic repository offering 28,328+ verified study documents for all ${courses.length}+ Virtual University of Pakistan courses. Access <strong>VU Assignment Solution 2026 (Latest Session)</strong>, Moaaz &amp; Waqar Siddhu solved midterm &amp; final papers, lecture handouts, and quizzes with 100% direct high-speed links.
+        </p>
+        <p style="font-size: 1rem; color: #475569; max-width: 850px; line-height: 1.6; margin-top: 0.75rem;">
+          Instant downloads for Virtual University solved papers (Moaaz &amp; Waqar Siddhu), official handouts, 2026 assignment guides, and interactive subject MCQ quizzes.
+        </p>
+
+        <!-- Hero quick collections (prerendered from Hero.tsx — real links for crawlers) -->
+        <div style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.65rem;">
+          <a href="/vu-assignment-solution-2026" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Assignments 2026</a>
+          <a href="/past-papers" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Moaaz Papers</a>
+          <a href="/past-papers" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Waqar Siddhu</a>
+          <a href="/midterm-prep" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Midterms</a>
+          <a href="/past-papers" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Final Term</a>
+          <a href="/vu-handouts-pdf" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Handouts</a>
+        </div>
+
+        <!-- Hero studio dock (prerendered from Hero.tsx) -->
+        <div style="margin-top: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
+          <div style="padding: 1.25rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">
+            <p style="font-size: 0.8rem; font-weight: 700; color: #0284c7;">${totalMcqQuestions.toLocaleString()} MCQs</p>
+            <h2 style="font-size: 1.15rem; font-weight: 800; color: #0f172a; margin-top: 0.35rem;"><a href="/mcqs" style="color: #0f172a; text-decoration: none;">Interactive MCQ Studio</a></h2>
+            <p style="color: #475569; line-height: 1.6; font-size: 0.95rem; margin-top: 0.35rem;">Practice ${mcqSets.length} verified subject banks with 45s timed mock exams and rapid flash-sheets.</p>
+          </div>
+          <div style="padding: 1.25rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">
+            <p style="font-size: 0.8rem; font-weight: 700; color: #b45309;">${totalSubjectiveQuestions.toLocaleString()} Q&amp;As</p>
+            <h2 style="font-size: 1.15rem; font-weight: 800; color: #0f172a; margin-top: 0.35rem;"><a href="/subjective" style="color: #0f172a; text-decoration: none;">Subjective Fast-Learning</a></h2>
+            <p style="color: #475569; line-height: 1.6; font-size: 0.95rem; margin-top: 0.35rem;">Master 2, 3 &amp; 5-mark prompts via 10-second memory hooks, cram sheets, and marking keys.</p>
+          </div>
+          <div style="padding: 1.25rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">
+            <p style="font-size: 0.8rem; font-weight: 700; color: #059669;">Moaaz &amp; Waqar &middot; ${courses.length} Courses</p>
+            <h2 style="font-size: 1.15rem; font-weight: 800; color: #0f172a; margin-top: 0.35rem;"><a href="/past-papers" style="color: #0f172a; text-decoration: none;">Solved Past Paper Bank</a></h2>
+            <p style="color: #475569; line-height: 1.6; font-size: 0.95rem; margin-top: 0.35rem;">Verified student exam memories, repeat MCQs &amp; subjective solutions.</p>
+          </div>
+          <div style="padding: 1.25rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">
+            <p style="font-size: 0.8rem; font-weight: 700; color: #0d9488;">20% Two-Half Rule</p>
+            <h2 style="font-size: 1.15rem; font-weight: 800; color: #0f172a; margin-top: 0.35rem;"><a href="/simulator" style="color: #0f172a; text-decoration: none;">Passing Marks Simulator</a></h2>
+            <p style="color: #475569; line-height: 1.6; font-size: 0.95rem; margin-top: 0.35rem;">Compute exact Final-Term scores required to pass or hit target GPA.</p>
+          </div>
+        </div>
+
+        <!-- Hero course strip (prerendered marquee from Hero.tsx) -->
+        <p style="margin-top: 1.5rem; font-size: 0.95rem; color: #475569; line-height: 2;">
+          <strong style="color: #0f172a;">Top courses:</strong>
+          <a href="/courses/cs101" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">CS101 – Intro to Computing</a> &middot;
+          <a href="/courses/cs201" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">CS201 – Intro to Programming</a> &middot;
+          <a href="/courses/cs301" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">CS301 – Data Structures</a> &middot;
+          <a href="/courses/cs304" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">CS304 – Object Oriented Prog</a> &middot;
+          <a href="/courses/cs403" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">CS403 – Database Systems</a> &middot;
+          <a href="/courses/cs504" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">CS504 – Software Engineering</a> &middot;
+          <a href="/courses/cs601" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">CS601 – Data Communication</a> &middot;
+          <a href="/courses/mth101" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">MTH101 – Calculus &amp; Geometry</a> &middot;
+          <a href="/courses/mth202" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">MTH202 – Discrete Mathematics</a> &middot;
+          <a href="/courses/eng201" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">ENG201 – Technical Writing</a> &middot;
+          <a href="/courses/mgt101" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">MGT101 – Financial Accounting</a> &middot;
+          <a href="/courses/pak301" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">PAK301 – Pakistan Studies</a>
         </p>
 
         <!-- Dedicated Section 1: VU Assignment Solution 2026 -->
@@ -318,19 +373,9 @@ const fullHtml = `<!doctype html>
           <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
             ${featuredHtml}
           </div>
-        </section>
-
-        <!-- Dedicated Section 3: Comprehensive Directory of ALL ${courses.length} VU Courses -->
-        <section style="margin-top: 3rem;">
-          <h2 style="font-size: 1.65rem; font-weight: 900; color: #0f172a; margin-bottom: 0.5rem;">
-            Complete Directory of All ${courses.length} Virtual University Courses &amp; Codes
-          </h2>
-          <p style="color: #64748b; font-size: 1rem; line-height: 1.6; margin-bottom: 1.5rem;">
-            Browse the complete curriculum of all ${courses.length} accredited courses across 27 faculties of Virtual University of Pakistan. Every course includes verified lecture handouts, Moaaz &amp; Waqar Siddhu solved papers, and 2026 assignment solution templates.
+          <p style="margin-top: 1rem;">
+            <a href="/courses" style="color: #1d4ed8; font-weight: 700; text-decoration: none;">See the complete directory of all ${courses.length} Virtual University courses &amp; codes &rarr;</a>
           </p>
-          <div>
-            ${coursesCatalogHtml}
-          </div>
         </section>
 
         <!-- Dedicated Section 4: Academic Policies & Simulator -->
