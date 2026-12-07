@@ -46,6 +46,8 @@ const SubjectivePage = lazy(() => import('./pages/SubjectivePage').then((m) => (
 const DocumentViewerPage = lazy(() => import('./pages/DocumentViewerPage').then((m) => ({ default: m.DocumentViewerPage })));
 const MidtermPrepHubPage = lazy(() => import('./pages/MidtermPrepHubPage').then((m) => ({ default: m.MidtermPrepHubPage })));
 const MidtermDocPage = lazy(() => import('./pages/MidtermDocPage').then((m) => ({ default: m.MidtermDocPage })));
+const StudyGuidePage = lazy(() => import('./pages/StudyGuidePage').then((m) => ({ default: m.StudyGuidePage })));
+const StudyGuidesHubPage = lazy(() => import('./pages/StudyGuidesHubPage').then((m) => ({ default: m.StudyGuidesHubPage })));
 // The library card pulls the doc-slug index (and with it the catalog
 // chunk) — lazy so the home shell paints before the cards arrive.
 const ResourceCard = lazy(() => import('./components/ResourceCard').then((m) => ({ default: m.ResourceCard })));
@@ -106,6 +108,8 @@ export type AppPage =
   | 'doc'
   | 'midterm-prep'
   | 'midterm-doc'
+  | 'study-guide'
+  | 'study-guides'
   | 'simulator' 
   | 'handbook' 
   | 'gpa-calculator' 
@@ -127,6 +131,8 @@ const pagePathMap: Record<AppPage, string> = {
   doc: '/doc',
   'midterm-prep': '/midterm-prep',
   'midterm-doc': '/midterm-prep',
+  'study-guide': '/study-guide',
+  'study-guides': '/study-guides',
   simulator: '/simulator',
   handbook: '/handbook',
   'gpa-calculator': '/gpa-calculator',
@@ -150,6 +156,8 @@ function getPageFromPath(): AppPage {
   if (pathname.startsWith('/midterm-prep/')) return 'midterm-doc';
   if (pathname === '/midterm-prep' || pathname === '/midterm-prep-2026') return 'midterm-prep';
   if (pathname.startsWith('/doc/')) return 'doc';
+  if (pathname === '/study-guides') return 'study-guides';
+  if (pathname.startsWith('/study-guide/')) return 'study-guide';
   if (pathname === '/courses' || pathname === '/vu-course-list' || pathname === '/course-list') return 'courses';
   if (pathname.startsWith('/courses/')) {
     // A /courses/<code> deep link is only a real page when the code
@@ -261,6 +269,15 @@ function getSubjectiveSetIdFromPath(): string | null {
   return byCourse ? byCourse.id : null;
 }
 
+function getStudyGuideCodeFromPath(): string | null {
+  if (typeof window === 'undefined') return null;
+  const pathname = window.location.pathname.toLowerCase().replace(/\/$/, '') || '/';
+  const parts = pathname.split('/').filter(Boolean);
+  if (parts.length < 2) return null;
+  if (parts[0] !== 'study-guide') return null;
+  return parts[1];
+}
+
 export default function App() {
   const [currentPage, setCurrentPage] = useState<AppPage>(getPageFromPath);
   const [currentPathname, setCurrentPathname] = useState<string>(() =>
@@ -276,6 +293,12 @@ export default function App() {
   const [selectedMidtermSlug, setSelectedMidtermSlug] = useState<string | null>(() =>
     typeof window !== 'undefined' ? extractMidtermSlugFromPath(window.location.pathname) : null
   );
+  const [selectedStudyGuideCode, setSelectedStudyGuideCode] = useState<string | null>(() =>
+    typeof window !== 'undefined' ? getStudyGuideCodeFromPath() : null
+  );
+  // Timestamp of the last client-side navigation — guide pages fire their
+  // GA4 page_view only for SPA navigations (see studyGuideSeo.ts).
+  const [lastSpaNavAt, setLastSpaNavAt] = useState<number>(0);
   const [examStudioTab, setExamStudioTab] = useState<'mcqs' | 'subjective'>('mcqs');
   const [pastPapersCourse, setPastPapersCourse] = useState<string>('CS101');
 
@@ -354,6 +377,7 @@ export default function App() {
       setSelectedSubjectiveSetId(getSubjectiveSetIdFromPath());
       setSelectedDocSlug(extractDocSlugFromPath(nextPath));
       setSelectedMidtermSlug(extractMidtermSlugFromPath(nextPath));
+      setSelectedStudyGuideCode(getStudyGuideCodeFromPath());
       if (cleanPath === '/vu-handouts-pdf') {
         setFilters((prev) => ({ ...prev, course: '', type: 'HANDOUT' }));
       }
@@ -437,6 +461,7 @@ export default function App() {
     }
     const targetPath = customPath || pagePathMap[page] || '/';
     setCurrentPathname(targetPath);
+    setLastSpaNavAt(Date.now());
     if (window.location.pathname !== targetPath) {
       window.history.pushState(null, '', targetPath);
     }
@@ -537,6 +562,29 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenStudyGuide = (code: string) => {
+    const cleanCode = code.replace(/^\/?study-guide\//i, '').replace(/\/+$/g, '').toLowerCase();
+    setSelectedStudyGuideCode(cleanCode);
+    setCurrentPage('study-guide');
+    const targetPath = `/study-guide/${cleanCode}`;
+    setCurrentPathname(targetPath);
+    setLastSpaNavAt(Date.now());
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState(null, '', targetPath);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenStudyGuidesHub = () => {
+    setCurrentPage('study-guides');
+    setCurrentPathname('/study-guides');
+    setLastSpaNavAt(Date.now());
+    if (window.location.pathname !== '/study-guides') {
+      window.history.pushState(null, '', '/study-guides');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   // The doc entry lookup needs the catalog chunk (docSlug imports it
   // statically), so it loads lazily and only for /doc/ routes — the
   // viewer itself is a lazy page, so the chunk arrives with it.
@@ -576,6 +624,11 @@ export default function App() {
   // HTML already carries correct meta, so the runtime sync can wait
   // for the chunk.
   useEffect(() => {
+    // Study-guide pages own their SEO (src/utils/studyGuideSeo.ts) —
+    // syncRouteSeo has no branch for them and would overwrite the
+    // prerendered meta with homepage defaults, and record guide views
+    // as "/" in GA4. App.tsx only owns the guard; seoManager is untouched.
+    if (currentPage === 'study-guide' || currentPage === 'study-guides') return;
     const activeMcqSet = selectedMcqSetId
       ? mcqSets.find((s) => s.id === selectedMcqSetId) || null
       : null;
@@ -2168,9 +2221,51 @@ export default function App() {
 
         {/* 2A. Page: Midterm Prep 2026 Hub (/midterm-prep) */}
         {currentPage === 'midterm-prep' && (
-          <MidtermPrepHubPage
+          <>
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+              <a
+                href="/study-guides"
+                onClick={(e) => { e.preventDefault(); handleOpenStudyGuidesHub(); }}
+                className="inline-flex items-center gap-2 px-4 py-2.5 bg-blue-700 text-white font-bold rounded-xl text-sm shadow-sm hover:bg-blue-800"
+              >
+                <BookOpen className="w-4 h-4" /> 387 Midterm Study Guides — one per subject →
+              </a>
+            </div>
+            <MidtermPrepHubPage
+              onOpenMidtermDoc={handleOpenMidtermDoc}
+              onSelectCourse={handleSelectCourse}
+            />
+          </>
+        )}
+
+        {/* 2A-1. Page: Midterm Study Guide (/study-guide/<code>) */}
+        {currentPage === 'study-guide' && selectedStudyGuideCode && (
+          <StudyGuidePage
+            code={selectedStudyGuideCode}
+            courses={courses}
+            spaNavAt={lastSpaNavAt}
+            onOpenStudyGuide={handleOpenStudyGuide}
+            onOpenStudyGuidesHub={handleOpenStudyGuidesHub}
             onOpenMidtermDoc={handleOpenMidtermDoc}
+            onOpenDocSlug={handleOpenDocSlug}
             onSelectCourse={handleSelectCourse}
+            onNavigate={(p) => handleNavigate(p as AppPage)}
+            onSearch={(q) => {
+              setQuery(q);
+              handleNavigate('home');
+              setTimeout(() => {
+                scrollToSearch();
+              }, 120);
+            }}
+          />
+        )}
+
+        {/* 2A-1b. Page: Study Guides Hub (/study-guides) */}
+        {currentPage === 'study-guides' && (
+          <StudyGuidesHubPage
+            spaNavAt={lastSpaNavAt}
+            onOpenStudyGuide={handleOpenStudyGuide}
+            onOpenMidtermPrep={() => handleNavigate('midterm-prep')}
           />
         )}
 
@@ -2491,6 +2586,18 @@ export default function App() {
                       className="hover:text-white transition-colors font-semibold text-amber-300"
                     >
                       Midterm Prep 2026 (664 Packs)
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/study-guides"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleOpenStudyGuidesHub();
+                      }}
+                      className="hover:text-white transition-colors font-medium text-sky-300"
+                    >
+                      Midterm Study Guides (387 Subjects)
                     </a>
                   </li>
                   <li>

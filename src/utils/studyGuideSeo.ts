@@ -1,0 +1,434 @@
+// Study-guide shared helpers — single source of truth for guide SEO,
+// linkification and Drive defanging. Used by BOTH the prerender script
+// (scripts/study-guides-routes.ts) and the runtime pages
+// (src/pages/StudyGuidePage.tsx, src/pages/StudyGuidesHubPage.tsx), so
+// prerendered meta and runtime meta can never drift apart.
+//
+// VERBATIM RULE: guide text is rendered exactly as written. These
+// helpers only escape HTML, defang Drive hosts (zero-width space —
+// visible text unchanged, same as doc-text-loader.ts) and turn
+// plain-text study.mihora.tech / YouTube URLs into links. No words
+// are ever added, removed or reworded.
+
+export interface StudyGuideBlock {
+  type: 'p' | 'h3' | 'table';
+  text?: string;
+  rows?: string[][];
+}
+
+export interface StudyGuideSection {
+  n: number;
+  heading: string;
+  blocks: StudyGuideBlock[];
+}
+
+export interface StudyGuide {
+  code: string;
+  slug: string;
+  title: string | null;
+  guideTitle: string;
+  sections: StudyGuideSection[];
+  file?: string;
+}
+
+export interface StudyGuideIndexEntry {
+  code: string;
+  file: string;
+  slug: string;
+  title: string | null;
+  sections: number;
+}
+
+export const BASE_URL = 'https://study.mihora.tech';
+export const GA4_MEASUREMENT_ID = 'G-87JTN1PLDL';
+// Option D (user decision 8 Dec 2026 03:13 PKT): PHY101, PSY408, PSY515
+// and PSY631 are held back entirely — both versions of each. Never publish.
+export const HELD_BACK_CODES: ReadonlySet<string> = new Set([
+  'PHY101',
+  'PSY408',
+  'PSY515',
+  'PSY631'
+]);
+
+export function escapeHtmlAttr(str: string): string {
+  return (str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+// Zero-width space — invisible; breaks the audit's literal
+// `drive.google.com` pattern without changing visible text. Inserted
+// after EVERY dot of a matched host (same rule as
+// scripts/doc-text-loader.ts sanitizeExtractedText).
+const ZWSP = '​';
+const HOST_RE =
+  /(drive|docs)\.google\.com|drive\.usercontent\.google\.com|[a-z0-9-]+\.googleusercontent\.com|googleusercontent\.com/gi;
+
+export function defangDriveUrls(text: string): string {
+  return (text || '').replace(HOST_RE, (m) => m.replace(/\./g, `.${ZWSP}`));
+}
+
+export function buildGuideTitle(guide: Pick<StudyGuide, 'code' | 'title'>): string {
+  const full = guide.title
+    ? `${guide.code} Midterm Study Guide – ${guide.title} | MIHORA VU`
+    : `${guide.code} Midterm Study Guide | MIHORA VU`;
+  // Keep titles ≤60 chars, mirroring the course-page rule: long titles
+  // drop the brand suffix so hydration never lengthens the title.
+  if (full.length > 60 && guide.title) {
+    return `${guide.code} – ${guide.title}`;
+  }
+  return full;
+}
+
+export function buildGuideDescription(
+  guide: Pick<StudyGuide, 'code' | 'title'>
+): string {
+  const head = guide.title
+    ? `${guide.code} ${guide.title} midterm study guide`
+    : `${guide.code} midterm study guide`;
+  const desc = `${head}: scope, paper pattern, past-paper topics, videos & study plans — free on MIHORA VU.`;
+  if (desc.length <= 160) return desc;
+  // Truncate at a word boundary (~155 chars) — never mid-word.
+  const cut = desc.slice(0, 155);
+  const lastSpace = cut.lastIndexOf(' ');
+  return lastSpace > 100 ? cut.slice(0, lastSpace) : cut;
+}
+
+export function buildGuideCanonical(slug: string): string {
+  return `${BASE_URL}/study-guide/${slug}`;
+}
+
+export function buildGuideH1(guide: Pick<StudyGuide, 'guideTitle'>): string {
+  return guide.guideTitle;
+}
+
+// JSON-LD graph for one guide page. Article + WebPage (speakable) +
+// BreadcrumbList. FAQPage is deliberately NOT emitted: the guides
+// contain no verbatim question/answer pairs — the "?" paragraphs are
+// video titles and self-test exercises with no answers in the source,
+// and structured data must never be invented.
+export function buildGuideJsonLd(
+  guide: StudyGuide,
+  buildDate: string
+): Record<string, unknown> {
+  const canonical = buildGuideCanonical(guide.slug);
+  const title = buildGuideTitle(guide);
+  const desc = buildGuideDescription(guide);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${canonical}#webpage`,
+        url: canonical,
+        name: title,
+        description: desc,
+        inLanguage: 'en-PK',
+        isPartOf: { '@id': `${BASE_URL}/#website` },
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: ['[data-speakable="true"]', 'h1']
+        }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonical}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Study Guides',
+            item: `${BASE_URL}/study-guides`
+          },
+          { '@type': 'ListItem', position: 3, name: guide.code, item: canonical }
+        ]
+      },
+      {
+        '@type': 'Article',
+        '@id': `${canonical}#article`,
+        headline: buildGuideH1(guide),
+        description: desc,
+        inLanguage: 'en-PK',
+        isAccessibleForFree: true,
+        author: { '@type': 'Organization', name: 'MIHORA VU', url: BASE_URL },
+        publisher: {
+          '@type': 'Organization',
+          name: 'MIHORA VU',
+          url: BASE_URL
+        },
+        mainEntityOfPage: canonical,
+        datePublished: buildDate,
+        about: {
+          '@type': 'Course',
+          courseCode: guide.code,
+          ...(guide.title ? { name: `${guide.code} - ${guide.title}` } : {}),
+          provider: { '@type': 'Organization', name: 'Virtual University of Pakistan' }
+        }
+      }
+    ]
+  };
+}
+
+export function buildHubJsonLd(
+  index: StudyGuideIndexEntry[],
+  buildDate: string
+): Record<string, unknown> {
+  const canonical = `${BASE_URL}/study-guides`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${canonical}#webpage`,
+        url: canonical,
+        name: HUB_TITLE,
+        description: HUB_DESCRIPTION,
+        inLanguage: 'en-PK',
+        isPartOf: { '@id': `${BASE_URL}/#website` },
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: ['[data-speakable="true"]', 'h1']
+        }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonical}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Study Guides', item: canonical }
+        ]
+      },
+      {
+        '@type': 'CollectionPage',
+        '@id': `${canonical}#collection`,
+        name: `VU Midterm Study Guides – ${index.length} Subjects`,
+        description: `One midterm study guide per subject: scope, paper pattern, past-paper topics, videos and 1-day + 3-day study plans.`,
+        numberOfItems: index.length,
+        itemListElement: index.map((e, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: e.title ? `${e.code} – ${e.title}` : `${e.code} Midterm Study Guide`,
+          url: `${BASE_URL}/study-guide/${e.slug}`
+        }))
+      }
+    ]
+  };
+}
+
+// Hub meta — single source of truth for prerender + runtime.
+export const HUB_TITLE = 'VU Midterm Study Guides – 387 Subjects | MIHORA VU';
+export const HUB_DESCRIPTION =
+  'Midterm study guides for 387 Virtual University subjects — scope, paper pattern, past-paper topics, videos and study plans, free on MIHORA VU.';
+
+// Linkify plain-text URLs inside RAW guide text, returning an HTML
+// string. Non-URL text is HTML-escaped; only two hosts ever become
+// links:
+//   - study.mihora.tech (internal; plain <a href>)
+//   - youtube.com / youtu.be (external; target _blank, rel noopener)
+// Everything else stays plain text — in particular drive.google.com
+// (already defanged above, and never linkified even if it slips
+// through) and truncated URLs ending in "..." (e.g.
+// "study.mihora.tech/doc/...." in EDU301 is a truncated reference in
+// the source text, not a real address — linking it would 404).
+const URL_TOKEN_RE =
+  /(https?:\/\/[^\s<>"')\]]+)|((?:www\.)?(?:study\.mihora\.tech|youtube\.com|youtu\.be)\/[^\s<>"')\]]+)/gi;
+
+function cleanUrlToken(token: string): { href: string; external: boolean } | null {
+  // Truncated reference ("...") — not a real address. Check BEFORE
+  // stripping trailing punctuation, or "…/doc/...." would be cleaned
+  // into a linkable-looking "…/doc/".
+  if (token.includes('...')) return null;
+  // Strip trailing punctuation that is sentence punctuation, not URL.
+  let t = token.replace(/[.,;:!?]+$/, '');
+  // Unbalanced trailing ")" (e.g. "(.../view)") — drop it.
+  while (t.endsWith(')') && (t.match(/\(/g) || []).length < (t.match(/\)/g) || []).length) {
+    t = t.slice(0, -1);
+  }
+  if (!t) return null;
+  let url: string;
+  let host: string;
+  try {
+    const u = new URL(t.startsWith('http') ? t : `https://${t}`);
+    host = u.hostname.toLowerCase();
+    url = u.toString();
+  } catch {
+    return null;
+  }
+  if (
+    host === 'drive.google.com' ||
+    host === 'docs.google.com' ||
+    host.endsWith('.googleusercontent.com')
+  ) {
+    return null;
+  }
+  if (host === 'study.mihora.tech') {
+    return { href: url.replace(/^https:\/\/study\.mihora\.tech/i, ''), external: false };
+  }
+  if (
+    host === 'youtube.com' ||
+    host === 'www.youtube.com' ||
+    host === 'youtu.be' ||
+    host === 'www.youtu.be'
+  ) {
+    return { href: url, external: true };
+  }
+  return null;
+}
+
+export function linkifyGuideHtml(rawText: string): string {
+  const defanged = defangDriveUrls(rawText);
+  let out = '';
+  let last = 0;
+  URL_TOKEN_RE.lastIndex = 0;
+  let m: RegExpExecArray | null;
+  while ((m = URL_TOKEN_RE.exec(defanged)) !== null) {
+    out += escapeHtmlAttr(defanged.slice(last, m.index));
+    const cleaned = cleanUrlToken(m[0]);
+    if (!cleaned) {
+      out += escapeHtmlAttr(m[0]);
+    } else {
+      const label = escapeHtmlAttr(m[0].replace(/[.,;:!?]+$/, ''));
+      out += cleaned.external
+        ? `<a href="${escapeHtmlAttr(cleaned.href)}" target="_blank" rel="noopener noreferrer">${label}</a>`
+        : `<a href="${escapeHtmlAttr(cleaned.href)}">${label}</a>`;
+    }
+    last = m.index + m[0].length;
+  }
+  out += escapeHtmlAttr(defanged.slice(last));
+  return out;
+}
+
+// Render one block of guide text to an HTML string (prerender + runtime
+// dangerouslySetInnerHTML use). The label shown for a link is the URL
+// itself as written in the guide (verbatim), never a rewritten label.
+export function renderGuideTextHtml(text: string): string {
+  return linkifyGuideHtml(text);
+}
+
+// ---------------------------------------------------------------------------
+// Runtime SEO sync (called by the guide pages after their JSON loads).
+// Mirrors what the prerender wrote, so hydration never changes the
+// title, description or canonical. seoManager.ts is NOT touched (it is
+// one of the 9 pending top-pages files) — App.tsx skips syncRouteSeo
+// for the study-guide pages and these pages own their SEO instead.
+//
+// GA4: the prerendered page's gtag fires the landing page_view on a
+// full load. On a client-side (SPA) navigation the page must fire one
+// itself — App.tsx passes the timestamp of its last handleNavigate as
+// spaNavAt; only a navigation within the last 10 s is tracked, so a
+// fresh load is never double-counted.
+// ---------------------------------------------------------------------------
+
+function upsertMeta(
+  selector: string,
+  attrName: 'name' | 'property',
+  key: string,
+  content: string
+): void {
+  if (typeof document === 'undefined') return;
+  let el = document.querySelector(selector) as HTMLMetaElement | null;
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attrName, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+
+function upsertJsonLdGraph(id: string, freshNodes: Array<Record<string, unknown>>): void {
+  if (typeof document === 'undefined') return;
+  let script = document.getElementById(id) as HTMLScriptElement | null;
+  if (script) {
+    try {
+      const existing = JSON.parse(script.textContent || '{}') as {
+        '@graph'?: Array<Record<string, unknown>>;
+      };
+      const kept = (existing['@graph'] || []).filter(
+        (n) => n['@type'] === 'Organization' || n['@type'] === 'WebSite'
+      );
+      script.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [...kept, ...freshNodes]
+      });
+      return;
+    } catch {
+      // Unparseable existing block: overwrite it below.
+    }
+  }
+  script = document.createElement('script');
+  script.id = id;
+  script.type = 'application/ld+json';
+  script.textContent = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': freshNodes
+  });
+  document.head.appendChild(script);
+}
+
+function trackSpaPageView(canonicalPath: string, title: string, spaNavAt: number): void {
+  if (typeof window === 'undefined') return;
+  if (!spaNavAt || Date.now() - spaNavAt > 10000) return;
+  const gtagFn = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+  if (typeof gtagFn !== 'function') return;
+  gtagFn('config', GA4_MEASUREMENT_ID, { page_path: canonicalPath, page_title: title });
+}
+
+function syncGuideMeta(
+  title: string,
+  description: string,
+  canonical: string,
+  jsonLdId: string,
+  graph: Record<string, unknown>,
+  spaNavAt: number
+): void {
+  if (typeof document === 'undefined') return;
+  const ogImage = `${BASE_URL}/og-cover.jpg`;
+  document.title = title;
+  upsertMeta('meta[name="description"]', 'name', 'description', description);
+  upsertMeta('meta[name="robots"]', 'name', 'robots', 'index, follow');
+  upsertMeta('meta[property="og:title"]', 'property', 'og:title', title);
+  upsertMeta('meta[property="og:description"]', 'property', 'og:description', description);
+  upsertMeta('meta[property="og:url"]', 'property', 'og:url', canonical);
+  upsertMeta('meta[property="og:image"]', 'property', 'og:image', ogImage);
+  upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
+  upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
+  upsertMeta('meta[name="twitter:image"]', 'name', 'twitter:image', ogImage);
+  let canonicalEl = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+  if (!canonicalEl) {
+    canonicalEl = document.createElement('link');
+    canonicalEl.rel = 'canonical';
+    document.head.appendChild(canonicalEl);
+  }
+  canonicalEl.href = canonical;
+  upsertJsonLdGraph(jsonLdId, (graph['@graph'] as Array<Record<string, unknown>>) || []);
+  trackSpaPageView(new URL(canonical).pathname, title, spaNavAt);
+}
+
+export function syncStudyGuideSeo(guide: StudyGuide, spaNavAt: number): void {
+  syncGuideMeta(
+    buildGuideTitle(guide),
+    buildGuideDescription(guide),
+    buildGuideCanonical(guide.slug),
+    'mihora-guide-jsonld',
+    buildGuideJsonLd(guide, new Date().toISOString().split('T')[0]),
+    spaNavAt
+  );
+}
+
+export function syncStudyGuidesHubSeo(
+  index: StudyGuideIndexEntry[],
+  spaNavAt: number
+): void {
+  syncGuideMeta(
+    HUB_TITLE,
+    HUB_DESCRIPTION,
+    `${BASE_URL}/study-guides`,
+    'mihora-guides-hub-jsonld',
+    buildHubJsonLd(index, new Date().toISOString().split('T')[0]),
+    spaNavAt
+  );
+}

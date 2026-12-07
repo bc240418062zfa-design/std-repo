@@ -121,6 +121,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'home', label: 'Library', href: '/' },
     { id: 'courses', label: 'Courses', href: '/courses' },
     { id: 'midterm-prep', label: 'Midterm Prep', href: '/midterm-prep' },
+  { id: 'study-guides', label: 'Study Guides', href: '/study-guides' },
     { id: 'mcqs', label: 'MCQs', href: '/mcqs' },
     { id: 'subjective', label: 'Subjective', href: '/subjective' },
     { id: 'past-papers', label: 'Past Papers', href: '/past-papers' }
@@ -198,7 +199,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           {primaryLinks.map((link) => {
             const active =
               currentPage === link.id ||
-              (link.id === 'midterm-prep' && currentPage === 'midterm-doc');
+              (link.id === 'midterm-prep' && currentPage === 'midterm-doc') ||
+              (link.id === 'study-guides' && currentPage === 'study-guide');
             return (
               <motion.a
                 key={link.id}
