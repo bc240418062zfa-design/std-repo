@@ -1,0 +1,2711 @@
+[
+ {
+  "code": "ACC311",
+  "file": "ACC311",
+  "slug": "acc311",
+  "title": "Fundamentals of Auditing",
+  "sections": 8
+ },
+ {
+  "code": "ACC501",
+  "file": "ACC501",
+  "slug": "acc501",
+  "title": "Business Finance",
+  "sections": 8
+ },
+ {
+  "code": "BIF101",
+  "file": "BIF101",
+  "slug": "bif101",
+  "title": "Introduction to Bioinformatics",
+  "sections": 8
+ },
+ {
+  "code": "BIF401",
+  "file": "BIF401",
+  "slug": "bif401",
+  "title": "Bioinformatics I",
+  "sections": 8
+ },
+ {
+  "code": "BIF402",
+  "file": "BIF402",
+  "slug": "bif402",
+  "title": "Ethical and Legal Issues in Bioinformatics",
+  "sections": 8
+ },
+ {
+  "code": "BIF501",
+  "file": "BIF501",
+  "slug": "bif501",
+  "title": "Bioinformatics II",
+  "sections": 8
+ },
+ {
+  "code": "BIF601",
+  "file": "BIF601",
+  "slug": "bif601",
+  "title": "Bioinformatics Computing I",
+  "sections": 8
+ },
+ {
+  "code": "BIF602",
+  "file": "BIF602",
+  "slug": "bif602",
+  "title": "Bioinformatics Computing II",
+  "sections": 8
+ },
+ {
+  "code": "BIF604",
+  "file": "BIF604",
+  "slug": "bif604",
+  "title": "Special Topics in Bioinformatics",
+  "sections": 8
+ },
+ {
+  "code": "BIO101",
+  "file": "BIO101",
+  "slug": "bio101",
+  "title": "Basic Biology",
+  "sections": 8
+ },
+ {
+  "code": "BIO102",
+  "file": "BIO102",
+  "slug": "bio102",
+  "title": "Basic II-Chemistry",
+  "sections": 8
+ },
+ {
+  "code": "BIO201",
+  "file": "BIO201",
+  "slug": "bio201",
+  "title": "Cell Biology",
+  "sections": 8
+ },
+ {
+  "code": "BIO202",
+  "file": "BIO202",
+  "slug": "bio202",
+  "title": "Biochemistry-I",
+  "sections": 8
+ },
+ {
+  "code": "BIO203",
+  "file": "BIO203",
+  "slug": "bio203",
+  "title": "Methods in Molecular Biology",
+  "sections": 8
+ },
+ {
+  "code": "BIO204",
+  "file": "BIO204",
+  "slug": "bio204",
+  "title": "Principles of Biochemical Engineering",
+  "sections": 8
+ },
+ {
+  "code": "BIO301",
+  "file": "BIO301",
+  "slug": "bio301",
+  "title": "Essentials of Genetics",
+  "sections": 8
+ },
+ {
+  "code": "BIO302",
+  "file": "BIO302",
+  "slug": "bio302",
+  "title": "Molecular Biology",
+  "sections": 8
+ },
+ {
+  "code": "BIO303",
+  "file": "BIO303",
+  "slug": "bio303",
+  "title": "Biochemistry – II",
+  "sections": 8
+ },
+ {
+  "code": "BIO401",
+  "file": "BIO401",
+  "slug": "bio401",
+  "title": "Biostatistics",
+  "sections": 8
+ },
+ {
+  "code": "BIO502",
+  "file": "BIO502",
+  "slug": "bio502",
+  "title": "Genomics",
+  "sections": 8
+ },
+ {
+  "code": "BIO503",
+  "file": "BIO503",
+  "slug": "bio503",
+  "title": "Biological Physics",
+  "sections": 8
+ },
+ {
+  "code": "BIO504",
+  "file": "BIO504",
+  "slug": "bio504",
+  "title": "Biochemistry-I",
+  "sections": 8
+ },
+ {
+  "code": "BIO505",
+  "file": "BIO505",
+  "slug": "bio505",
+  "title": "Essentials of Genetics",
+  "sections": 8
+ },
+ {
+  "code": "BIO506",
+  "file": "BIO506",
+  "slug": "bio506",
+  "title": "Biochemistry II",
+  "sections": 8
+ },
+ {
+  "code": "BIO731",
+  "file": "BIO731",
+  "slug": "bio731",
+  "title": "Advanced Molecular Biology",
+  "sections": 8
+ },
+ {
+  "code": "BNK601",
+  "file": "BNK601",
+  "slug": "bnk601",
+  "title": "Banking Laws and Practices",
+  "sections": 8
+ },
+ {
+  "code": "BNK603",
+  "file": "BNK603",
+  "slug": "bnk603",
+  "title": "Consumer Banking",
+  "sections": 9
+ },
+ {
+  "code": "BNK604",
+  "file": "BNK604",
+  "slug": "bnk604",
+  "title": "Management of Financial Institutions",
+  "sections": 9
+ },
+ {
+  "code": "BNK610",
+  "file": "BNK610",
+  "slug": "bnk610",
+  "title": "Islamic Banking Practices",
+  "sections": 9
+ },
+ {
+  "code": "BT101",
+  "file": "BT101",
+  "slug": "bt101",
+  "title": "Ecology, Biodiversity & Evolution (UNVERIFIED working title)",
+  "sections": 8
+ },
+ {
+  "code": "BT102",
+  "file": "BT102",
+  "slug": "bt102",
+  "title": "Microbiology",
+  "sections": 8
+ },
+ {
+  "code": "BT201",
+  "file": "BT201",
+  "slug": "bt201",
+  "title": "Ecology, Biodiversity and Evolution II",
+  "sections": 8
+ },
+ {
+  "code": "BT301",
+  "file": "BT301",
+  "slug": "bt301",
+  "title": "Introduction to Biotechnology",
+  "sections": 8
+ },
+ {
+  "code": "BT302",
+  "file": "BT302",
+  "slug": "bt302",
+  "title": "Immunology",
+  "sections": 8
+ },
+ {
+  "code": "BT401",
+  "file": "BT401",
+  "slug": "bt401",
+  "title": "Genetic Resources & Conservation",
+  "sections": 9
+ },
+ {
+  "code": "BT402",
+  "file": "BT402",
+  "slug": "bt402",
+  "title": "Fermentation Technology",
+  "sections": 9
+ },
+ {
+  "code": "BT403",
+  "file": "BT403",
+  "slug": "bt403",
+  "title": "Agricultural Biotechnology",
+  "sections": 9
+ },
+ {
+  "code": "BT404",
+  "file": "BT404",
+  "slug": "bt404",
+  "title": "Food Biotechnology",
+  "sections": 8
+ },
+ {
+  "code": "BT405",
+  "file": "BT405",
+  "slug": "bt405",
+  "title": "Nano Biotechnology",
+  "sections": 8
+ },
+ {
+  "code": "BT406",
+  "file": "BT406",
+  "slug": "bt406",
+  "title": "Research Methodology & Skill Enhancement",
+  "sections": 9
+ },
+ {
+  "code": "BT501",
+  "file": "BT501",
+  "slug": "bt501",
+  "title": "Health Biotechnology",
+  "sections": 9
+ },
+ {
+  "code": "BT503",
+  "file": "BT503",
+  "slug": "bt503",
+  "title": "Environment Biotechnology",
+  "sections": 9
+ },
+ {
+  "code": "BT504",
+  "file": "BT504",
+  "slug": "bt504",
+  "title": "Genomics and Proteomics",
+  "sections": 9
+ },
+ {
+  "code": "BT505",
+  "file": "BT505",
+  "slug": "bt505",
+  "title": "Biosensors",
+  "sections": 9
+ },
+ {
+  "code": "BT511",
+  "file": "BT511",
+  "slug": "bt511",
+  "title": "Introduction to Biotechnology (Practical)",
+  "sections": 9
+ },
+ {
+  "code": "BT512",
+  "file": "BT512",
+  "slug": "bt512",
+  "title": "Microbial Biotechnology",
+  "sections": 8
+ },
+ {
+  "code": "BT513",
+  "file": "BT513",
+  "slug": "bt513",
+  "title": "Principles of Biochemical Engineering",
+  "sections": 9
+ },
+ {
+  "code": "BT514",
+  "file": "BT514",
+  "slug": "bt514",
+  "title": "Enzyme Technology",
+  "sections": 9
+ },
+ {
+  "code": "BT601",
+  "file": "BT601",
+  "slug": "bt601",
+  "title": "Virology",
+  "sections": 8
+ },
+ {
+  "code": "BT602",
+  "file": "BT602",
+  "slug": "bt602",
+  "title": "Seminar II [Title UNVERIFIED]",
+  "sections": 9
+ },
+ {
+  "code": "BT603",
+  "file": "BT603",
+  "slug": "bt603",
+  "title": "Fermentation Technology",
+  "sections": 9
+ },
+ {
+  "code": "BT605",
+  "file": "BT605",
+  "slug": "bt605",
+  "title": "Biosafety & Bioethics",
+  "sections": 9
+ },
+ {
+  "code": "BT611",
+  "file": "BT611",
+  "slug": "bt611",
+  "title": "Food Biotechnology",
+  "sections": 9
+ },
+ {
+  "code": "BT612",
+  "file": "BT612",
+  "slug": "bt612",
+  "title": "Fermentation Technology",
+  "sections": 9
+ },
+ {
+  "code": "BT613",
+  "file": "BT613",
+  "slug": "bt613",
+  "title": "Agriculture Biotechnology",
+  "sections": 9
+ },
+ {
+  "code": "BT614",
+  "file": "BT614",
+  "slug": "bt614",
+  "title": "[Title UNVERIFIED]",
+  "sections": 9
+ },
+ {
+  "code": "BT732",
+  "file": "BT732",
+  "slug": "bt732",
+  "title": "Genetics and Genomics",
+  "sections": 9
+ },
+ {
+  "code": "BT734",
+  "file": "BT734",
+  "slug": "bt734",
+  "title": "Research Methods in Biotechnology",
+  "sections": 9
+ },
+ {
+  "code": "BT735",
+  "file": "BT735",
+  "slug": "bt735",
+  "title": "Advances in Fermentation Technology",
+  "sections": 9
+ },
+ {
+  "code": "CHE201",
+  "file": "CHE201",
+  "slug": "che201",
+  "title": "Physical Chemistry",
+  "sections": 8
+ },
+ {
+  "code": "CHE301",
+  "file": "CHE301",
+  "slug": "che301",
+  "title": "Analytical Chemistry & Instrumentation",
+  "sections": 8
+ },
+ {
+  "code": "CS001",
+  "file": "CS001",
+  "slug": "cs001",
+  "title": "VU-Computer Proficiency License",
+  "sections": 8
+ },
+ {
+  "code": "CS101",
+  "file": "CS101",
+  "slug": "cs101",
+  "title": "Introduction to Computing",
+  "sections": 8
+ },
+ {
+  "code": "CS201",
+  "file": "CS201",
+  "slug": "cs201",
+  "title": "Introduction to Programming",
+  "sections": 8
+ },
+ {
+  "code": "CS202",
+  "file": "CS202",
+  "slug": "cs202",
+  "title": "Fundamentals of Front End Development",
+  "sections": 8
+ },
+ {
+  "code": "CS204",
+  "file": "CS204",
+  "slug": "cs204",
+  "title": "Cyber Law",
+  "sections": 8
+ },
+ {
+  "code": "CS205",
+  "file": "CS205",
+  "slug": "cs205",
+  "title": "Information Security",
+  "sections": 8
+ },
+ {
+  "code": "CS206",
+  "file": "CS206",
+  "slug": "cs206",
+  "title": "Introduction to Network Design & Analysis",
+  "sections": 8
+ },
+ {
+  "code": "CS301",
+  "file": "CS301",
+  "slug": "cs301",
+  "title": "Data Structures",
+  "sections": 8
+ },
+ {
+  "code": "CS302",
+  "file": "CS302",
+  "slug": "cs302",
+  "title": "Digital Logic Design",
+  "sections": 8
+ },
+ {
+  "code": "CS304",
+  "file": "CS304",
+  "slug": "cs304",
+  "title": "Object Oriented Programming",
+  "sections": 8
+ },
+ {
+  "code": "CS310",
+  "file": "CS310",
+  "slug": "cs310",
+  "title": "Open Source Web Application Development (PHP, PERL, CGI, Mysql)",
+  "sections": 8
+ },
+ {
+  "code": "CS311",
+  "file": "CS311",
+  "slug": "cs311",
+  "title": "Introduction to Web Services Development",
+  "sections": 8
+ },
+ {
+  "code": "CS312",
+  "file": "CS312",
+  "slug": "cs312",
+  "title": "Database Modeling and Design",
+  "sections": 8
+ },
+ {
+  "code": "CS314",
+  "file": "CS314",
+  "slug": "cs314",
+  "title": "Introduction to Cellular Networks",
+  "sections": 8
+ },
+ {
+  "code": "CS315",
+  "file": "CS315",
+  "slug": "cs315",
+  "title": "Network Security",
+  "sections": 8
+ },
+ {
+  "code": "CS401",
+  "file": "CS401",
+  "slug": "cs401",
+  "title": "Computer Architecture and Assembly Language Programming",
+  "sections": 8
+ },
+ {
+  "code": "CS402",
+  "file": "CS402",
+  "slug": "cs402",
+  "title": "Theory of Automata",
+  "sections": 8
+ },
+ {
+  "code": "CS403",
+  "file": "CS403",
+  "slug": "cs403",
+  "title": "Database Management Systems",
+  "sections": 8
+ },
+ {
+  "code": "CS405",
+  "file": "CS405",
+  "slug": "cs405",
+  "title": "Database Programming using Oracle 11g",
+  "sections": 8
+ },
+ {
+  "code": "CS407",
+  "file": "CS407",
+  "slug": "cs407",
+  "title": "Routing and Switching",
+  "sections": 8
+ },
+ {
+  "code": "CS408",
+  "file": "CS408",
+  "slug": "cs408",
+  "title": "Human Computer Interaction",
+  "sections": 8
+ },
+ {
+  "code": "CS409",
+  "file": "CS409",
+  "slug": "cs409",
+  "title": "Introduction to Database Administration",
+  "sections": 8
+ },
+ {
+  "code": "CS410",
+  "file": "CS410",
+  "slug": "cs410",
+  "title": "Visual Programming",
+  "sections": 8
+ },
+ {
+  "code": "CS411",
+  "file": "CS411",
+  "slug": "cs411",
+  "title": "Visual Programming",
+  "sections": 8
+ },
+ {
+  "code": "CS420",
+  "file": "CS420",
+  "slug": "cs420",
+  "title": "Web Development for Portable Devices",
+  "sections": 8
+ },
+ {
+  "code": "CS432",
+  "file": "CS432",
+  "slug": "cs432",
+  "title": "Network Modeling and Simulation",
+  "sections": 8
+ },
+ {
+  "code": "CS435",
+  "file": "CS435",
+  "slug": "cs435",
+  "title": "Cloud Computing",
+  "sections": 8
+ },
+ {
+  "code": "CS501",
+  "file": "CS501",
+  "slug": "cs501",
+  "title": "Advance Computer Architecture",
+  "sections": 8
+ },
+ {
+  "code": "CS502",
+  "file": "CS502",
+  "slug": "cs502",
+  "title": "Fundamentals of Algorithms",
+  "sections": 8
+ },
+ {
+  "code": "CS504",
+  "file": "CS504",
+  "slug": "cs504",
+  "title": "Software Engineering - I",
+  "sections": 8
+ },
+ {
+  "code": "CS505",
+  "file": "CS505",
+  "slug": "cs505",
+  "title": "Virtual Systems and Services",
+  "sections": 8
+ },
+ {
+  "code": "CS506",
+  "file": "CS506",
+  "slug": "cs506",
+  "title": "Web Design and Development",
+  "sections": 8
+ },
+ {
+  "code": "CS507",
+  "file": "CS507",
+  "slug": "cs507",
+  "title": "Information Systems",
+  "sections": 8
+ },
+ {
+  "code": "CS508",
+  "file": "CS508",
+  "slug": "cs508",
+  "title": "Modern Programming Languages",
+  "sections": 8
+ },
+ {
+  "code": "CS510",
+  "file": "CS510",
+  "slug": "cs510",
+  "title": "Software Requirements and Specifications",
+  "sections": 8
+ },
+ {
+  "code": "CS511",
+  "file": "CS511",
+  "slug": "cs511",
+  "title": "Web Engineering",
+  "sections": 8
+ },
+ {
+  "code": "CS521",
+  "file": "CS521",
+  "slug": "cs521",
+  "title": "Web Systems and Technologies",
+  "sections": 8
+ },
+ {
+  "code": "CS601",
+  "file": "CS601",
+  "slug": "cs601",
+  "title": "Data Communication",
+  "sections": 8
+ },
+ {
+  "code": "CS602",
+  "file": "CS602",
+  "slug": "cs602",
+  "title": "Computer Graphics",
+  "sections": 8
+ },
+ {
+  "code": "CS603",
+  "file": "CS603",
+  "slug": "cs603",
+  "title": "Software Architecture and Design",
+  "sections": 8
+ },
+ {
+  "code": "CS604",
+  "file": "CS604",
+  "slug": "cs604",
+  "title": "Operating Systems",
+  "sections": 8
+ },
+ {
+  "code": "CS605",
+  "file": "CS605",
+  "slug": "cs605",
+  "title": "Software Engineering - II",
+  "sections": 8
+ },
+ {
+  "code": "CS606",
+  "file": "CS606",
+  "slug": "cs606",
+  "title": "Compiler Construction",
+  "sections": 8
+ },
+ {
+  "code": "CS607",
+  "file": "CS607",
+  "slug": "cs607",
+  "title": "Artificial Intelligence",
+  "sections": 8
+ },
+ {
+  "code": "CS608",
+  "file": "CS608",
+  "slug": "cs608",
+  "title": "Software Verification and Validation (title UNVERIFIED)",
+  "sections": 8
+ },
+ {
+  "code": "CS609",
+  "file": "CS609",
+  "slug": "cs609",
+  "title": "System Programming",
+  "sections": 8
+ },
+ {
+  "code": "CS610",
+  "file": "CS610",
+  "slug": "cs610",
+  "title": "Computer Networks",
+  "sections": 9
+ },
+ {
+  "code": "CS611",
+  "file": "CS611",
+  "slug": "cs611",
+  "title": "Software Quality Engineering",
+  "sections": 9
+ },
+ {
+  "code": "CS614",
+  "file": "CS614",
+  "slug": "cs614",
+  "title": "Data Warehousing",
+  "sections": 8
+ },
+ {
+  "code": "CS615",
+  "file": "CS615",
+  "slug": "cs615",
+  "title": "Software Project Management",
+  "sections": 8
+ },
+ {
+  "code": "CS619",
+  "file": "CS619",
+  "slug": "cs619",
+  "title": "Final Project",
+  "sections": 8
+ },
+ {
+  "code": "CS621",
+  "file": "CS621",
+  "slug": "cs621",
+  "title": "Parallel and Distributed Computing",
+  "sections": 8
+ },
+ {
+  "code": "CS625",
+  "file": "CS625",
+  "slug": "cs625",
+  "title": "Professional Practices (title UNVERIFIED)",
+  "sections": 9
+ },
+ {
+  "code": "CS627",
+  "file": "CS627",
+  "slug": "cs627",
+  "title": "Cyber Security",
+  "sections": 9
+ },
+ {
+  "code": "CS636",
+  "file": "CS636",
+  "slug": "cs636",
+  "title": "Formal Methods",
+  "sections": 8
+ },
+ {
+  "code": "CS708",
+  "file": "CS708",
+  "slug": "cs708",
+  "title": "Software Requirement Engineering",
+  "sections": 9
+ },
+ {
+  "code": "CS713",
+  "file": "CS713",
+  "slug": "cs713",
+  "title": "Object Oriented DBMS",
+  "sections": 8
+ },
+ {
+  "code": "CS718",
+  "file": "CS718",
+  "slug": "cs718",
+  "title": "Wireless Networks",
+  "sections": 9
+ },
+ {
+  "code": "ECE101",
+  "file": "ECE101",
+  "slug": "ece101",
+  "title": "Introduction to Early Childhood Education",
+  "sections": 8
+ },
+ {
+  "code": "ECO401",
+  "file": "ECO401",
+  "slug": "eco401",
+  "title": "Economics",
+  "sections": 8
+ },
+ {
+  "code": "ECO402",
+  "file": "ECO402",
+  "slug": "eco402",
+  "title": "Microeconomics",
+  "sections": 8
+ },
+ {
+  "code": "ECO403",
+  "file": "ECO403",
+  "slug": "eco403",
+  "title": "Macroeconomics",
+  "sections": 8
+ },
+ {
+  "code": "ECO404",
+  "file": "ECO404",
+  "slug": "eco404",
+  "title": "Managerial Economics",
+  "sections": 8
+ },
+ {
+  "code": "ECO406",
+  "file": "ECO406",
+  "slug": "eco406",
+  "title": "Mathematical Economics",
+  "sections": 8
+ },
+ {
+  "code": "ECO501",
+  "file": "ECO501",
+  "slug": "eco501",
+  "title": "Development Economics",
+  "sections": 8
+ },
+ {
+  "code": "ECO601",
+  "file": "ECO601",
+  "slug": "eco601",
+  "title": "Business Econometrics",
+  "sections": 8
+ },
+ {
+  "code": "ECO603",
+  "file": "ECO603",
+  "slug": "eco603",
+  "title": "International Economics",
+  "sections": 8
+ },
+ {
+  "code": "ECO606",
+  "file": "ECO606",
+  "slug": "eco606",
+  "title": "Mathematical Economics I",
+  "sections": 8
+ },
+ {
+  "code": "ECO607",
+  "file": "ECO607",
+  "slug": "eco607",
+  "title": "Mathematical Economics II",
+  "sections": 8
+ },
+ {
+  "code": "ECO610",
+  "file": "ECO610",
+  "slug": "eco610",
+  "title": "Issues in the Economy of Pakistan",
+  "sections": 9
+ },
+ {
+  "code": "EDU101",
+  "file": "EDU101",
+  "slug": "edu101",
+  "title": "Foundations of Education",
+  "sections": 8
+ },
+ {
+  "code": "EDU201",
+  "file": "EDU201",
+  "slug": "edu201",
+  "title": "Learning Theories",
+  "sections": 8
+ },
+ {
+  "code": "EDU205",
+  "file": "EDU205",
+  "slug": "edu205",
+  "title": "Effective Classroom Management",
+  "sections": 8
+ },
+ {
+  "code": "EDU301",
+  "file": "EDU301",
+  "slug": "edu301",
+  "title": "General Methods of Teaching",
+  "sections": 9
+ },
+ {
+  "code": "EDU302",
+  "file": "EDU302",
+  "slug": "edu302",
+  "title": "Human Development and Learning",
+  "sections": 8
+ },
+ {
+  "code": "EDU303",
+  "file": "EDU303",
+  "slug": "edu303",
+  "title": "Child Development",
+  "sections": 8
+ },
+ {
+  "code": "EDU304",
+  "file": "EDU304",
+  "slug": "edu304",
+  "title": "Introduction to Guidance and Counseling",
+  "sections": 8
+ },
+ {
+  "code": "EDU305",
+  "file": "EDU305",
+  "slug": "edu305",
+  "title": "Classroom Management",
+  "sections": 9
+ },
+ {
+  "code": "EDU306",
+  "file": "EDU306",
+  "slug": "edu306",
+  "title": "Teaching of Social Studies and Islamiat in Early Years of Education",
+  "sections": 8
+ },
+ {
+  "code": "EDU401",
+  "file": "EDU401",
+  "slug": "edu401",
+  "title": "Contemporary Issues and Trends in Education",
+  "sections": 8
+ },
+ {
+  "code": "EDU402",
+  "file": "EDU402",
+  "slug": "edu402",
+  "title": "Curriculum Development",
+  "sections": 8
+ },
+ {
+  "code": "EDU403",
+  "file": "EDU403",
+  "slug": "edu403",
+  "title": "Art, Crafts and Calligraphy",
+  "sections": 8
+ },
+ {
+  "code": "EDU404",
+  "file": "EDU404",
+  "slug": "edu404",
+  "title": "Classroom Testing and Assessment",
+  "sections": 8
+ },
+ {
+  "code": "EDU405",
+  "file": "EDU405",
+  "slug": "edu405",
+  "title": "Classroom Assessment",
+  "sections": 8
+ },
+ {
+  "code": "EDU406",
+  "file": "EDU406",
+  "slug": "edu406",
+  "title": "Critical Thinking and Reflective Practice",
+  "sections": 9
+ },
+ {
+  "code": "EDU407",
+  "file": "EDU407",
+  "slug": "edu407",
+  "title": "Research Methods in Education",
+  "sections": 8
+ },
+ {
+  "code": "EDU408",
+  "file": "EDU408",
+  "slug": "edu408",
+  "title": "Educational Statistics",
+  "sections": 8
+ },
+ {
+  "code": "EDU409",
+  "file": "EDU409",
+  "slug": "edu409",
+  "title": "Teaching of Literacy and Language",
+  "sections": 8
+ },
+ {
+  "code": "EDU410",
+  "file": "EDU410",
+  "slug": "edu410",
+  "title": "Teaching of Literacy Skills",
+  "sections": 8
+ },
+ {
+  "code": "EDU411",
+  "file": "EDU411",
+  "slug": "edu411",
+  "title": "Teaching of Urdu",
+  "sections": 8
+ },
+ {
+  "code": "EDU412",
+  "file": "EDU412",
+  "slug": "edu412",
+  "title": "Title UNVERIFIED",
+  "sections": 8
+ },
+ {
+  "code": "EDU413",
+  "file": "EDU413",
+  "slug": "edu413",
+  "title": null,
+  "sections": 8
+ },
+ {
+  "code": "EDU414",
+  "file": "EDU414",
+  "slug": "edu414",
+  "title": "Title UNVERIFIED",
+  "sections": 8
+ },
+ {
+  "code": "EDU415",
+  "file": "EDU415",
+  "slug": "edu415",
+  "title": "Official Title Unverified",
+  "sections": 8
+ },
+ {
+  "code": "EDU416",
+  "file": "EDU416",
+  "slug": "edu416",
+  "title": null,
+  "sections": 8
+ },
+ {
+  "code": "EDU417",
+  "file": "EDU417",
+  "slug": "edu417",
+  "title": "Official Title Not Verified",
+  "sections": 8
+ },
+ {
+  "code": "EDU418",
+  "file": "EDU418",
+  "slug": "edu418",
+  "title": "Title UNVERIFIED",
+  "sections": 8
+ },
+ {
+  "code": "EDU419",
+  "file": "EDU419",
+  "slug": "edu419",
+  "title": "Title UNVERIFIED",
+  "sections": 8
+ },
+ {
+  "code": "EDU420",
+  "file": "EDU420",
+  "slug": "edu420",
+  "title": "Title UNVERIFIED",
+  "sections": 8
+ },
+ {
+  "code": "EDU421",
+  "file": "EDU421",
+  "slug": "edu421",
+  "title": "Title UNVERIFIED",
+  "sections": 8
+ },
+ {
+  "code": "EDU422",
+  "file": "EDU422",
+  "slug": "edu422",
+  "title": null,
+  "sections": 8
+ },
+ {
+  "code": "EDU423",
+  "file": "EDU423",
+  "slug": "edu423",
+  "title": "Title UNVERIFIED",
+  "sections": 8
+ },
+ {
+  "code": "EDU424",
+  "file": "EDU424",
+  "slug": "edu424",
+  "title": null,
+  "sections": 8
+ },
+ {
+  "code": "EDU430",
+  "file": "EDU430",
+  "slug": "edu430",
+  "title": "ICT in Education",
+  "sections": 8
+ },
+ {
+  "code": "EDU431",
+  "file": "EDU431",
+  "slug": "edu431",
+  "title": "Test Development and Evaluation",
+  "sections": 8
+ },
+ {
+  "code": "EDU433",
+  "file": "EDU433",
+  "slug": "edu433",
+  "title": "Professionalism in Teaching",
+  "sections": 8
+ },
+ {
+  "code": "EDU501",
+  "file": "EDU501",
+  "slug": "edu501",
+  "title": "School, Community and Teacher",
+  "sections": 8
+ },
+ {
+  "code": "EDU505",
+  "file": "EDU505",
+  "slug": "edu505",
+  "title": "Education Development in Pakistan",
+  "sections": 9
+ },
+ {
+  "code": "EDU510",
+  "file": "EDU510",
+  "slug": "edu510",
+  "title": "Teaching of Mathematics",
+  "sections": 8
+ },
+ {
+  "code": "EDU512",
+  "file": "EDU512",
+  "slug": "edu512",
+  "title": "Teaching of Islamic Studies",
+  "sections": 8
+ },
+ {
+  "code": "EDU514",
+  "file": "EDU514",
+  "slug": "edu514",
+  "title": "Teaching of Social Studies",
+  "sections": 8
+ },
+ {
+  "code": "EDU515",
+  "file": "EDU515",
+  "slug": "edu515",
+  "title": "Teaching of Geography",
+  "sections": 8
+ },
+ {
+  "code": "EDU516",
+  "file": "EDU516",
+  "slug": "edu516",
+  "title": "Teaching of English",
+  "sections": 8
+ },
+ {
+  "code": "EDU601",
+  "file": "EDU601",
+  "slug": "edu601",
+  "title": "Philosophy of Education",
+  "sections": 8
+ },
+ {
+  "code": "EDU602",
+  "file": "EDU602",
+  "slug": "edu602",
+  "title": "Educational Leadership and Management",
+  "sections": 8
+ },
+ {
+  "code": "EDU604",
+  "file": "EDU604",
+  "slug": "edu604",
+  "title": "Comparative Education",
+  "sections": 8
+ },
+ {
+  "code": "EDU630",
+  "file": "EDU630",
+  "slug": "edu630",
+  "title": "Research Project",
+  "sections": 8
+ },
+ {
+  "code": "EDU654",
+  "file": "EDU654",
+  "slug": "edu654",
+  "title": "Addressing problems of learning through technology and pedagogy",
+  "sections": 8
+ },
+ {
+  "code": "EDU702",
+  "file": "EDU702",
+  "slug": "edu702",
+  "title": null,
+  "sections": 8
+ },
+ {
+  "code": "EDU705",
+  "file": "EDU705",
+  "slug": "edu705",
+  "title": "Writing for Research",
+  "sections": 8
+ },
+ {
+  "code": "EDUA305",
+  "file": "EDUA305",
+  "slug": "edua305",
+  "title": "Classroom Management for Young Learners",
+  "sections": 8
+ },
+ {
+  "code": "EDUA403",
+  "file": "EDUA403",
+  "slug": "edua403",
+  "title": "Teaching of Arts, Crafts & Calligraphy",
+  "sections": 8
+ },
+ {
+  "code": "EDUA405",
+  "file": "EDUA405",
+  "slug": "edua405",
+  "title": "Assessment and Evaluation in Early Years of Education",
+  "sections": 8
+ },
+ {
+  "code": "EDUA516",
+  "file": "EDUA516",
+  "slug": "edua516",
+  "title": "Teaching of English in Early Childhood",
+  "sections": 8
+ },
+ {
+  "code": "EDUA630",
+  "file": "EDUA630",
+  "slug": "edua630",
+  "title": "Research Project",
+  "sections": 8
+ },
+ {
+  "code": "ENG001",
+  "file": "ENG001",
+  "slug": "eng001",
+  "title": "Elementary English",
+  "sections": 8
+ },
+ {
+  "code": "ENG101",
+  "file": "ENG101",
+  "slug": "eng101",
+  "title": "English Comprehension",
+  "sections": 8
+ },
+ {
+  "code": "ENG201",
+  "file": "ENG201",
+  "slug": "eng201",
+  "title": "Business and Technical English Writing",
+  "sections": 8
+ },
+ {
+  "code": "ENG301",
+  "file": "ENG301",
+  "slug": "eng301",
+  "title": "Business Communication",
+  "sections": 8
+ },
+ {
+  "code": "ENG501",
+  "file": "ENG501",
+  "slug": "eng501",
+  "title": "History of English Language",
+  "sections": 8
+ },
+ {
+  "code": "ENG502",
+  "file": "ENG502",
+  "slug": "eng502",
+  "title": "Introduction to Linguistics",
+  "sections": 8
+ },
+ {
+  "code": "ENG503",
+  "file": "ENG503",
+  "slug": "eng503",
+  "title": "Introduction to English Language Teaching",
+  "sections": 8
+ },
+ {
+  "code": "ENG504",
+  "file": "ENG504",
+  "slug": "eng504",
+  "title": "Second Language Acquisition",
+  "sections": 8
+ },
+ {
+  "code": "ENG505",
+  "file": "ENG505",
+  "slug": "eng505",
+  "title": "Language Learning Theories",
+  "sections": 8
+ },
+ {
+  "code": "ENG506",
+  "file": "ENG506",
+  "slug": "eng506",
+  "title": "World Englishes",
+  "sections": 8
+ },
+ {
+  "code": "ENG507",
+  "file": "ENG507",
+  "slug": "eng507",
+  "title": "Phonetics and Phonology",
+  "sections": 8
+ },
+ {
+  "code": "ENG508",
+  "file": "ENG508",
+  "slug": "eng508",
+  "title": "Semantics and Pragmatics",
+  "sections": 8
+ },
+ {
+  "code": "ENG509",
+  "file": "ENG509",
+  "slug": "eng509",
+  "title": "Morphology and Syntax",
+  "sections": 8
+ },
+ {
+  "code": "ENG510",
+  "file": "ENG510",
+  "slug": "eng510",
+  "title": "Sociolinguistics",
+  "sections": 8
+ },
+ {
+  "code": "ENG511",
+  "file": "ENG511",
+  "slug": "eng511",
+  "title": "Psycholinguistics",
+  "sections": 8
+ },
+ {
+  "code": "ENG512",
+  "file": "ENG512",
+  "slug": "eng512",
+  "title": "Bilingualism",
+  "sections": 8
+ },
+ {
+  "code": "ENG513",
+  "file": "ENG513",
+  "slug": "eng513",
+  "title": "Language Teaching Methods",
+  "sections": 8
+ },
+ {
+  "code": "ENG514",
+  "file": "ENG514",
+  "slug": "eng514",
+  "title": "Teaching of Listening and Speaking Skills",
+  "sections": 8
+ },
+ {
+  "code": "ENG515",
+  "file": "ENG515",
+  "slug": "eng515",
+  "title": "Teaching of Reading and Writing Skills",
+  "sections": 8
+ },
+ {
+  "code": "ENG516",
+  "file": "ENG516",
+  "slug": "eng516",
+  "title": "Teaching Business Communication",
+  "sections": 8
+ },
+ {
+  "code": "ENG517",
+  "file": "ENG517",
+  "slug": "eng517",
+  "title": "Computer Assisted Language Learning",
+  "sections": 8
+ },
+ {
+  "code": "ENG518",
+  "file": "ENG518",
+  "slug": "eng518",
+  "title": "Research Methodology in ELT",
+  "sections": 8
+ },
+ {
+  "code": "ENG519",
+  "file": "ENG519",
+  "slug": "eng519",
+  "title": "Curriculum Design",
+  "sections": 8
+ },
+ {
+  "code": "ENG520",
+  "file": "ENG520",
+  "slug": "eng520",
+  "title": "Testing and Assessment",
+  "sections": 8
+ },
+ {
+  "code": "ENG521",
+  "file": "ENG521",
+  "slug": "eng521",
+  "title": "Language Classroom Management",
+  "sections": 8
+ },
+ {
+  "code": "ENG522",
+  "file": "ENG522",
+  "slug": "eng522",
+  "title": "Applied Linguistics (UNVERIFIED working title)",
+  "sections": 8
+ },
+ {
+  "code": "ENG523",
+  "file": "ENG523",
+  "slug": "eng523",
+  "title": "Discourse Analysis",
+  "sections": 8
+ },
+ {
+  "code": "ENG524",
+  "file": "ENG524",
+  "slug": "eng524",
+  "title": "Critical Discourse Analysis",
+  "sections": 8
+ },
+ {
+  "code": "ENG525",
+  "file": "ENG525",
+  "slug": "eng525",
+  "title": "Teaching of Grammar",
+  "sections": 8
+ },
+ {
+  "code": "ENG526",
+  "file": "ENG526",
+  "slug": "eng526",
+  "title": "Language Planning & Policy",
+  "sections": 8
+ },
+ {
+  "code": "ENG527",
+  "file": "ENG527",
+  "slug": "eng527",
+  "title": "Language and Gender",
+  "sections": 8
+ },
+ {
+  "code": "ENG529",
+  "file": "ENG529",
+  "slug": "eng529",
+  "title": "Technology in Language Teaching",
+  "sections": 8
+ },
+ {
+  "code": "ETH100",
+  "file": "ETH100",
+  "slug": "eth100",
+  "title": "Effective Citizenship",
+  "sections": 8
+ },
+ {
+  "code": "ETH201",
+  "file": "ETH201",
+  "slug": "eth201",
+  "title": "Ethics (for Non-Muslims) (title↔code pairing UNVERIFIED)",
+  "sections": 8
+ },
+ {
+  "code": "FIN611",
+  "file": "FIN611",
+  "slug": "fin611",
+  "title": "Advanced Financial Accounting",
+  "sections": 9
+ },
+ {
+  "code": "FIN621",
+  "file": "FIN621",
+  "slug": "fin621",
+  "title": "Financial Statement Analysis",
+  "sections": 9
+ },
+ {
+  "code": "FIN622",
+  "file": "FIN622",
+  "slug": "fin622",
+  "title": "Corporate Finance",
+  "sections": 9
+ },
+ {
+  "code": "FIN623",
+  "file": "FIN623",
+  "slug": "fin623",
+  "title": "Taxation Management",
+  "sections": 9
+ },
+ {
+  "code": "FIN624",
+  "file": "FIN624",
+  "slug": "fin624",
+  "title": "Islamic Banking & Finance",
+  "sections": 9
+ },
+ {
+  "code": "FIN625",
+  "file": "FIN625",
+  "slug": "fin625",
+  "title": "Credit & Risk Management",
+  "sections": 9
+ },
+ {
+  "code": "FIN630",
+  "file": "FIN630",
+  "slug": "fin630",
+  "title": "Investment Analysis & Portfolio Management",
+  "sections": 9
+ },
+ {
+  "code": "FIN722",
+  "file": "FIN722",
+  "slug": "fin722",
+  "title": "Advanced Corporate Finance (UNVERIFIED working title)",
+  "sections": 8
+ },
+ {
+  "code": "GSC101",
+  "file": "GSC101",
+  "slug": "gsc101",
+  "title": "General Science",
+  "sections": 8
+ },
+ {
+  "code": "HRM613",
+  "file": "HRM613",
+  "slug": "hrm613",
+  "title": "Performance Management",
+  "sections": 9
+ },
+ {
+  "code": "HRM617",
+  "file": "HRM617",
+  "slug": "hrm617",
+  "title": "Training and Development",
+  "sections": 8
+ },
+ {
+  "code": "HRM624",
+  "file": "HRM624",
+  "slug": "hrm624",
+  "title": "Conflict Management",
+  "sections": 8
+ },
+ {
+  "code": "HRM627",
+  "file": "HRM627",
+  "slug": "hrm627",
+  "title": "Human Resource Development",
+  "sections": 8
+ },
+ {
+  "code": "ISL201",
+  "file": "ISL201",
+  "slug": "isl201",
+  "title": "Islamic Studies",
+  "sections": 8
+ },
+ {
+  "code": "ISL202",
+  "file": "ISL202",
+  "slug": "isl202",
+  "title": "Islamic Studies",
+  "sections": 8
+ },
+ {
+  "code": "IT430",
+  "file": "IT430",
+  "slug": "it430",
+  "title": "E-Commerce",
+  "sections": 8
+ },
+ {
+  "code": "IT601",
+  "file": "IT601",
+  "slug": "it601",
+  "title": "System and Network Administration",
+  "sections": 8
+ },
+ {
+  "code": "IT602",
+  "file": "IT602",
+  "slug": "it602",
+  "title": "Information Technology Infrastructure",
+  "sections": 8
+ },
+ {
+  "code": "MB501",
+  "file": "MB501",
+  "slug": "mb501",
+  "title": "Cell Biology (Practical)",
+  "sections": 8
+ },
+ {
+  "code": "MB502",
+  "file": "MB502",
+  "slug": "mb502",
+  "title": "Molecular Biology",
+  "sections": 8
+ },
+ {
+  "code": "MB504",
+  "file": "MB504",
+  "slug": "mb504",
+  "title": "Methods in Molecular Biology",
+  "sections": 8
+ },
+ {
+  "code": "MCD401",
+  "file": "MCD401",
+  "slug": "mcd401",
+  "title": "Camera basics, principles and practices",
+  "sections": 8
+ },
+ {
+  "code": "MCD403",
+  "file": "MCD403",
+  "slug": "mcd403",
+  "title": "Music Production",
+  "sections": 8
+ },
+ {
+  "code": "MCM101",
+  "file": "MCM101",
+  "slug": "mcm101",
+  "title": "Introduction to Mass Communication",
+  "sections": 8
+ },
+ {
+  "code": "MCM301",
+  "file": "MCM301",
+  "slug": "mcm301",
+  "title": "Communication Skills",
+  "sections": 8
+ },
+ {
+  "code": "MCM304",
+  "file": "MCM304",
+  "slug": "mcm304",
+  "title": "Mass Media in Pakistan",
+  "sections": 8
+ },
+ {
+  "code": "MCM310",
+  "file": "MCM310",
+  "slug": "mcm310",
+  "title": "Journalistic Writing",
+  "sections": 8
+ },
+ {
+  "code": "MCM311",
+  "file": "MCM311",
+  "slug": "mcm311",
+  "title": "Reporting and Sub-Editing",
+  "sections": 8
+ },
+ {
+  "code": "MCM401",
+  "file": "MCM401",
+  "slug": "mcm401",
+  "title": "Fundamentals of Public Relations",
+  "sections": 8
+ },
+ {
+  "code": "MCM404",
+  "file": "MCM404",
+  "slug": "mcm404",
+  "title": "Globalization of Media",
+  "sections": 8
+ },
+ {
+  "code": "MCM411",
+  "file": "MCM411",
+  "slug": "mcm411",
+  "title": "Introduction to Broadcasting",
+  "sections": 8
+ },
+ {
+  "code": "MCM431",
+  "file": "MCM431",
+  "slug": "mcm431",
+  "title": "Development Communication",
+  "sections": 8
+ },
+ {
+  "code": "MCM501",
+  "file": "MCM501",
+  "slug": "mcm501",
+  "title": "Advertising for Print and Electronic Media",
+  "sections": 8
+ },
+ {
+  "code": "MCM511",
+  "file": "MCM511",
+  "slug": "mcm511",
+  "title": "Theories of Communication",
+  "sections": 8
+ },
+ {
+  "code": "MCM514",
+  "file": "MCM514",
+  "slug": "mcm514",
+  "title": "Feature & Column Writing",
+  "sections": 8
+ },
+ {
+  "code": "MCM517",
+  "file": "MCM517",
+  "slug": "mcm517",
+  "title": "Online Journalism",
+  "sections": 8
+ },
+ {
+  "code": "MCM520",
+  "file": "MCM520",
+  "slug": "mcm520",
+  "title": "Contemporary Mass Media",
+  "sections": 8
+ },
+ {
+  "code": "MCM531",
+  "file": "MCM531",
+  "slug": "mcm531",
+  "title": "Community Journalism",
+  "sections": 8
+ },
+ {
+  "code": "MCM601",
+  "file": "MCM601",
+  "slug": "mcm601",
+  "title": "Media Management",
+  "sections": 8
+ },
+ {
+  "code": "MCM604",
+  "file": "MCM604",
+  "slug": "mcm604",
+  "title": "International Communication",
+  "sections": 8
+ },
+ {
+  "code": "MCM610",
+  "file": "MCM610",
+  "slug": "mcm610",
+  "title": "Mass Communication Law & Ethics",
+  "sections": 8
+ },
+ {
+  "code": "MGMT614",
+  "file": "MGMT614",
+  "slug": "mgmt614",
+  "title": "Supply Chain Management",
+  "sections": 8
+ },
+ {
+  "code": "MGMT615",
+  "file": "MGMT615",
+  "slug": "mgmt615",
+  "title": "Transportation & Logistics Management",
+  "sections": 8
+ },
+ {
+  "code": "MGMT617",
+  "file": "MGMT617",
+  "slug": "mgmt617",
+  "title": "Production Planning and Inventory Control",
+  "sections": 8
+ },
+ {
+  "code": "MGMT622",
+  "file": "MGMT622",
+  "slug": "mgmt622",
+  "title": "Management Skills",
+  "sections": 8
+ },
+ {
+  "code": "MGMT623",
+  "file": "MGMT623",
+  "slug": "mgmt623",
+  "title": "Leadership & Team Management",
+  "sections": 8
+ },
+ {
+  "code": "MGMT625",
+  "file": "MGMT625",
+  "slug": "mgmt625",
+  "title": "Change Management",
+  "sections": 8
+ },
+ {
+  "code": "MGMT627",
+  "file": "MGMT627",
+  "slug": "mgmt627",
+  "title": "Project Management",
+  "sections": 8
+ },
+ {
+  "code": "MGMT628",
+  "file": "MGMT628",
+  "slug": "mgmt628",
+  "title": "Organizational Development",
+  "sections": 8
+ },
+ {
+  "code": "MGMT630",
+  "file": "MGMT630",
+  "slug": "mgmt630",
+  "title": "Knowledge Management",
+  "sections": 8
+ },
+ {
+  "code": "MGMT631",
+  "file": "MGMT631",
+  "slug": "mgmt631",
+  "title": "Enterprise Resource Planning",
+  "sections": 8
+ },
+ {
+  "code": "MGT101",
+  "file": "MGT101",
+  "slug": "mgt101",
+  "title": "Financial Accounting",
+  "sections": 9
+ },
+ {
+  "code": "MGT111",
+  "file": "MGT111",
+  "slug": "mgt111",
+  "title": "Introduction to Public Administration",
+  "sections": 8
+ },
+ {
+  "code": "MGT211",
+  "file": "MGT211",
+  "slug": "mgt211",
+  "title": "Introduction to Business",
+  "sections": 8
+ },
+ {
+  "code": "MGT301",
+  "file": "MGT301",
+  "slug": "mgt301",
+  "title": "Principles of Marketing",
+  "sections": 8
+ },
+ {
+  "code": "MGT402",
+  "file": "MGT402",
+  "slug": "mgt402",
+  "title": "Cost & Management Accounting",
+  "sections": 8
+ },
+ {
+  "code": "MGT411",
+  "file": "MGT411",
+  "slug": "mgt411",
+  "title": "Money & Banking",
+  "sections": 8
+ },
+ {
+  "code": "MGT501",
+  "file": "MGT501",
+  "slug": "mgt501",
+  "title": "Human Resource Management",
+  "sections": 8
+ },
+ {
+  "code": "MGT502",
+  "file": "MGT502",
+  "slug": "mgt502",
+  "title": "Organizational Behaviour",
+  "sections": 8
+ },
+ {
+  "code": "MGT503",
+  "file": "MGT503",
+  "slug": "mgt503",
+  "title": "Principles of Management",
+  "sections": 8
+ },
+ {
+  "code": "MGT510",
+  "file": "MGT510",
+  "slug": "mgt510",
+  "title": "Total Quality Management",
+  "sections": 8
+ },
+ {
+  "code": "MGT602",
+  "file": "MGT602",
+  "slug": "mgt602",
+  "title": "Entrepreneurship",
+  "sections": 9
+ },
+ {
+  "code": "MGT604",
+  "file": "MGT604",
+  "slug": "mgt604",
+  "title": "Management of Financial Institutions",
+  "sections": 9
+ },
+ {
+  "code": "MGT610",
+  "file": "MGT610",
+  "slug": "mgt610",
+  "title": "Business Ethics",
+  "sections": 8
+ },
+ {
+  "code": "MGT611",
+  "file": "MGT611",
+  "slug": "mgt611",
+  "title": "Business & Labor Law",
+  "sections": 8
+ },
+ {
+  "code": "MGTE630",
+  "file": "MGTE630",
+  "slug": "mgte630",
+  "title": "Knowledge Management",
+  "sections": 8
+ },
+ {
+  "code": "MIC501",
+  "file": "MIC501",
+  "slug": "mic501",
+  "title": "Microbiology",
+  "sections": 8
+ },
+ {
+  "code": "MKT501",
+  "file": "MKT501",
+  "slug": "mkt501",
+  "title": "Marketing Management",
+  "sections": 8
+ },
+ {
+  "code": "MKT530",
+  "file": "MKT530",
+  "slug": "mkt530",
+  "title": "Consumer Behaviour",
+  "sections": 8
+ },
+ {
+  "code": "MKT610",
+  "file": "MKT610",
+  "slug": "mkt610",
+  "title": "Customer Relationship Management (CRM)",
+  "sections": 8
+ },
+ {
+  "code": "MKT621",
+  "file": "MKT621",
+  "slug": "mkt621",
+  "title": "Advertising and Promotion",
+  "sections": 8
+ },
+ {
+  "code": "MKT630",
+  "file": "MKT630",
+  "slug": "mkt630",
+  "title": "International Marketing",
+  "sections": 8
+ },
+ {
+  "code": "MTH001",
+  "file": "MTH001",
+  "slug": "mth001",
+  "title": "Elementary Mathematics",
+  "sections": 8
+ },
+ {
+  "code": "MTH100",
+  "file": "MTH100",
+  "slug": "mth100",
+  "title": "General Mathematics",
+  "sections": 8
+ },
+ {
+  "code": "MTH101",
+  "file": "MTH101",
+  "slug": "mth101",
+  "title": "Calculus And Analytical Geometry",
+  "sections": 8
+ },
+ {
+  "code": "MTH104",
+  "file": "MTH104",
+  "slug": "mth104",
+  "title": "Sets and Logic",
+  "sections": 8
+ },
+ {
+  "code": "MTH202",
+  "file": "MTH202",
+  "slug": "mth202",
+  "title": "Discrete Mathematics",
+  "sections": 8
+ },
+ {
+  "code": "MTH301",
+  "file": "MTH301",
+  "slug": "mth301",
+  "title": "Calculus II",
+  "sections": 8
+ },
+ {
+  "code": "MTH401",
+  "file": "MTH401",
+  "slug": "mth401",
+  "title": "Differential Equations",
+  "sections": 8
+ },
+ {
+  "code": "MTH501",
+  "file": "MTH501",
+  "slug": "mth501",
+  "title": "Linear Algebra",
+  "sections": 8
+ },
+ {
+  "code": "MTH601",
+  "file": "MTH601",
+  "slug": "mth601",
+  "title": "Operations Research",
+  "sections": 8
+ },
+ {
+  "code": "MTH603",
+  "file": "MTH603",
+  "slug": "mth603",
+  "title": "Numerical Analysis",
+  "sections": 8
+ },
+ {
+  "code": "MTH622",
+  "file": "MTH622",
+  "slug": "mth622",
+  "title": "Vectors and Classical Mechanics",
+  "sections": 8
+ },
+ {
+  "code": "MTH631",
+  "file": "MTH631",
+  "slug": "mth631",
+  "title": "Real Analysis II",
+  "sections": 8
+ },
+ {
+  "code": "MTH632",
+  "file": "MTH632",
+  "slug": "mth632",
+  "title": "Complex Analysis and Differential Geometry",
+  "sections": 8
+ },
+ {
+  "code": "MTH634",
+  "file": "MTH634",
+  "slug": "mth634",
+  "title": "Topology",
+  "sections": 8
+ },
+ {
+  "code": "MTH641",
+  "file": "MTH641",
+  "slug": "mth641",
+  "title": "Functional Analysis",
+  "sections": 8
+ },
+ {
+  "code": "MTH644",
+  "file": "MTH644",
+  "slug": "mth644",
+  "title": "Measure Theory",
+  "sections": 8
+ },
+ {
+  "code": "MTH645",
+  "file": "MTH645",
+  "slug": "mth645",
+  "title": "Fuzzy Logic and Applications",
+  "sections": 8
+ },
+ {
+  "code": "MTH646",
+  "file": "MTH646",
+  "slug": "mth646",
+  "title": "Partial Differential Equations",
+  "sections": 8
+ },
+ {
+  "code": "MTH647",
+  "file": "MTH647",
+  "slug": "mth647",
+  "title": "Methods in Mathematical Physics",
+  "sections": 8
+ },
+ {
+  "code": "PAK301",
+  "file": "PAK301",
+  "slug": "pak301",
+  "title": "Pakistan Studies",
+  "sections": 8
+ },
+ {
+  "code": "PAK302",
+  "file": "PAK302",
+  "slug": "pak302",
+  "title": "Pakistan Studies",
+  "sections": 8
+ },
+ {
+  "code": "PAK522",
+  "file": "PAK522",
+  "slug": "pak522",
+  "title": "Ideology and Constitution of Pakistan",
+  "sections": 8
+ },
+ {
+  "code": "PHY301",
+  "file": "PHY301",
+  "slug": "phy301",
+  "title": "Circuit Theory",
+  "sections": 8
+ },
+ {
+  "code": "PSY101",
+  "file": "PSY101",
+  "slug": "psy101",
+  "title": "Introduction to Psychology",
+  "sections": 8
+ },
+ {
+  "code": "PSY401",
+  "file": "PSY401",
+  "slug": "psy401",
+  "title": "Clinical Psychology",
+  "sections": 8
+ },
+ {
+  "code": "PSY402",
+  "file": "PSY402",
+  "slug": "psy402",
+  "title": "Experimental Psychology",
+  "sections": 8
+ },
+ {
+  "code": "PSY403",
+  "file": "PSY403",
+  "slug": "psy403",
+  "title": "Social Psychology",
+  "sections": 8
+ },
+ {
+  "code": "PSY404",
+  "file": "PSY404",
+  "slug": "psy404",
+  "title": "Abnormal Psychology",
+  "sections": 8
+ },
+ {
+  "code": "PSY405",
+  "file": "PSY405",
+  "slug": "psy405",
+  "title": "Personality Psychology",
+  "sections": 8
+ },
+ {
+  "code": "PSY406",
+  "file": "PSY406",
+  "slug": "psy406",
+  "title": "Educational Psychology",
+  "sections": 8
+ },
+ {
+  "code": "PSY407",
+  "file": "PSY407",
+  "slug": "psy407",
+  "title": "Sport Psychology",
+  "sections": 8
+ },
+ {
+  "code": "PSY502",
+  "file": "PSY502",
+  "slug": "psy502",
+  "title": "History and Systems of Psychology",
+  "sections": 8
+ },
+ {
+  "code": "PSY504",
+  "file": "PSY504",
+  "slug": "psy504",
+  "title": "Cognitive Psychology",
+  "sections": 8
+ },
+ {
+  "code": "PSY505",
+  "file": "PSY505",
+  "slug": "psy505",
+  "title": "Developmental Psychology",
+  "sections": 8
+ },
+ {
+  "code": "PSY510",
+  "file": "PSY510",
+  "slug": "psy510",
+  "title": "Organizational Psychology",
+  "sections": 8
+ },
+ {
+  "code": "PSY511",
+  "file": "PSY511",
+  "slug": "psy511",
+  "title": "Environmental Psychology",
+  "sections": 8
+ },
+ {
+  "code": "PSY512",
+  "file": "PSY512",
+  "slug": "psy512",
+  "title": "Gender Issues in Psychology",
+  "sections": 8
+ },
+ {
+  "code": "PSY513",
+  "file": "PSY513",
+  "slug": "psy513",
+  "title": "Forensic Psychology",
+  "sections": 8
+ },
+ {
+  "code": "PSY516",
+  "file": "PSY516",
+  "slug": "psy516",
+  "title": "Statistics in Psychology",
+  "sections": 8
+ },
+ {
+  "code": "PSY610",
+  "file": "PSY610",
+  "slug": "psy610",
+  "title": "Neurological Bases of Behavior",
+  "sections": 8
+ },
+ {
+  "code": "PSY611",
+  "file": "PSY611",
+  "slug": "psy611",
+  "title": "Ethical Issues in Psychology",
+  "sections": 8
+ },
+ {
+  "code": "PSY632",
+  "file": "PSY632",
+  "slug": "psy632",
+  "title": "Theory & Practice of Counseling",
+  "sections": 8
+ },
+ {
+  "code": "PSYP631",
+  "file": "PSYP631",
+  "slug": "psyp631",
+  "title": "Psychological Testing and Measurements",
+  "sections": 8
+ },
+ {
+  "code": "SOC101",
+  "file": "SOC101",
+  "slug": "soc101",
+  "title": "Introduction to Sociology",
+  "sections": 8
+ },
+ {
+  "code": "SOC201",
+  "file": "SOC201",
+  "slug": "soc201",
+  "title": "Social Statistics",
+  "sections": 8
+ },
+ {
+  "code": "SOC301",
+  "file": "SOC301",
+  "slug": "soc301",
+  "title": "Introduction to Social Work",
+  "sections": 8
+ },
+ {
+  "code": "SOC302",
+  "file": "SOC302",
+  "slug": "soc302",
+  "title": "Sociological Theories",
+  "sections": 8
+ },
+ {
+  "code": "SOC401",
+  "file": "SOC401",
+  "slug": "soc401",
+  "title": "Cultural Anthropology",
+  "sections": 8
+ },
+ {
+  "code": "SOC402",
+  "file": "SOC402",
+  "slug": "soc402",
+  "title": "Sociological Perspectives",
+  "sections": 8
+ },
+ {
+  "code": "SOC403",
+  "file": "SOC403",
+  "slug": "soc403",
+  "title": "Gender Studies",
+  "sections": 8
+ },
+ {
+  "code": "SOC404",
+  "file": "SOC404",
+  "slug": "soc404",
+  "title": "Pakistani Society and Culture",
+  "sections": 8
+ },
+ {
+  "code": "SOC601",
+  "file": "SOC601",
+  "slug": "soc601",
+  "title": "Social Policy and Governance",
+  "sections": 8
+ },
+ {
+  "code": "SOC602",
+  "file": "SOC602",
+  "slug": "soc602",
+  "title": "Sociology of Education",
+  "sections": 8
+ },
+ {
+  "code": "SOC605",
+  "file": "SOC605",
+  "slug": "soc605",
+  "title": "Population Dynamics",
+  "sections": 8
+ },
+ {
+  "code": "SOC608",
+  "file": "SOC608",
+  "slug": "soc608",
+  "title": "Sociology of Health",
+  "sections": 8
+ },
+ {
+  "code": "SOC609",
+  "file": "SOC609",
+  "slug": "soc609",
+  "title": "Qualitative Research Methods",
+  "sections": 8
+ },
+ {
+  "code": "SOC610",
+  "file": "SOC610",
+  "slug": "soc610",
+  "title": "Electronic Media & Virtual Community",
+  "sections": 8
+ },
+ {
+  "code": "STA100",
+  "file": "STA100",
+  "slug": "sta100",
+  "title": "General Mathematics and Biostatistics",
+  "sections": 8
+ },
+ {
+  "code": "STA301",
+  "file": "STA301",
+  "slug": "sta301",
+  "title": "Statistics and Probability",
+  "sections": 8
+ },
+ {
+  "code": "STA304",
+  "file": "STA304",
+  "slug": "sta304",
+  "title": "Applied Statistics",
+  "sections": 8
+ },
+ {
+  "code": "STA404",
+  "file": "STA404",
+  "slug": "sta404",
+  "title": "Regression & Correlation Analysis",
+  "sections": 8
+ },
+ {
+  "code": "STA406",
+  "file": "STA406",
+  "slug": "sta406",
+  "title": "Statistical Inference",
+  "sections": 8
+ },
+ {
+  "code": "STA408",
+  "file": "STA408",
+  "slug": "sta408",
+  "title": "Design and Analysis of Experiments",
+  "sections": 8
+ },
+ {
+  "code": "STA630",
+  "file": "STA630",
+  "slug": "sta630",
+  "title": "Research Methods",
+  "sections": 8
+ },
+ {
+  "code": "STA631",
+  "file": "STA631",
+  "slug": "sta631",
+  "title": "Inferential Statistics",
+  "sections": 8
+ },
+ {
+  "code": "STA632",
+  "file": "STA632",
+  "slug": "sta632",
+  "title": "Sampling Techniques",
+  "sections": 8
+ },
+ {
+  "code": "STA641",
+  "file": "STA641",
+  "slug": "sta641",
+  "title": "Statistical Packages and its Applications",
+  "sections": 8
+ },
+ {
+  "code": "STA642",
+  "file": "STA642",
+  "slug": "sta642",
+  "title": "Probability Distributions",
+  "sections": 8
+ },
+ {
+  "code": "STA730",
+  "file": "STA730",
+  "slug": "sta730",
+  "title": "Advance Research Methods",
+  "sections": 8
+ },
+ {
+  "code": "STAT404",
+  "file": "STAT404",
+  "slug": "stat404",
+  "title": "Regression and Correlation",
+  "sections": 8
+ },
+ {
+  "code": "STAT408",
+  "file": "STAT408",
+  "slug": "stat408",
+  "title": "Statistical Computing",
+  "sections": 8
+ },
+ {
+  "code": "STAT730",
+  "file": "STAT730",
+  "slug": "stat730",
+  "title": "Advanced Biostatistics",
+  "sections": 8
+ },
+ {
+  "code": "URD101",
+  "file": "URD101",
+  "slug": "urd101",
+  "title": "Urdu",
+  "sections": 8
+ },
+ {
+  "code": "ZOO101",
+  "file": "ZOO101",
+  "slug": "zoo101",
+  "title": "Biological Techniques",
+  "sections": 8
+ },
+ {
+  "code": "ZOO102",
+  "file": "ZOO102",
+  "slug": "zoo102",
+  "title": "Principles of Animal Life II (UNVERIFIED)",
+  "sections": 8
+ },
+ {
+  "code": "ZOO301",
+  "file": "ZOO301",
+  "slug": "zoo301",
+  "title": "Animal Form & Function-I",
+  "sections": 8
+ },
+ {
+  "code": "ZOO302",
+  "file": "ZOO302",
+  "slug": "zoo302",
+  "title": "Animal Form & Function-II",
+  "sections": 8
+ },
+ {
+  "code": "ZOO403",
+  "file": "ZOO403",
+  "slug": "zoo403",
+  "title": "Animal Behaviour",
+  "sections": 8
+ },
+ {
+  "code": "ZOO501",
+  "file": "ZOO501",
+  "slug": "zoo501",
+  "title": "Developmental Biology",
+  "sections": 8
+ },
+ {
+  "code": "ZOO502",
+  "file": "ZOO502",
+  "slug": "zoo502",
+  "title": "Animal Physiology and Behavior",
+  "sections": 8
+ },
+ {
+  "code": "ZOO503",
+  "file": "ZOO503",
+  "slug": "zoo503",
+  "title": "Zoogeography and Paleontology",
+  "sections": 8
+ },
+ {
+  "code": "ZOO504",
+  "file": "ZOO504",
+  "slug": "zoo504",
+  "title": "Wildlife",
+  "sections": 8
+ },
+ {
+  "code": "ZOO505",
+  "file": "ZOO505",
+  "slug": "zoo505",
+  "title": "Cell and Molecular Biology",
+  "sections": 8
+ },
+ {
+  "code": "ZOO506",
+  "file": "ZOO506",
+  "slug": "zoo506",
+  "title": "Endocrinology",
+  "sections": 8
+ },
+ {
+  "code": "ZOO507",
+  "file": "ZOO507",
+  "slug": "zoo507",
+  "title": "Principles of Animal Ecology",
+  "sections": 8
+ },
+ {
+  "code": "ZOO510",
+  "file": "ZOO510",
+  "slug": "zoo510",
+  "title": "Economic Zoology",
+  "sections": 8
+ },
+ {
+  "code": "ZOO511",
+  "file": "ZOO511",
+  "slug": "zoo511",
+  "title": "Principles of Systematics",
+  "sections": 8
+ },
+ {
+  "code": "ZOO512",
+  "file": "ZOO512",
+  "slug": "zoo512",
+  "title": "Animal Diversity: Invertebrates",
+  "sections": 8
+ },
+ {
+  "code": "ZOO513",
+  "file": "ZOO513",
+  "slug": "zoo513",
+  "title": "Animal Diversity: Chordates",
+  "sections": 8
+ },
+ {
+  "code": "ZOO516",
+  "file": "ZOO516",
+  "slug": "zoo516",
+  "title": "Animal Form & Function-I",
+  "sections": 8
+ },
+ {
+  "code": "ZOO517",
+  "file": "ZOO517",
+  "slug": "zoo517",
+  "title": "Animal Form & Function-II",
+  "sections": 8
+ },
+ {
+  "code": "ZOO518",
+  "file": "ZOO518",
+  "slug": "zoo518",
+  "title": "Applied Entomology and Pest Management",
+  "sections": 8
+ },
+ {
+  "code": "ZOO519",
+  "file": "ZOO519",
+  "slug": "zoo519",
+  "title": "Physiology",
+  "sections": 8
+ },
+ {
+  "code": "ZOO603",
+  "file": "ZOO603",
+  "slug": "zoo603",
+  "title": "Fish Biology",
+  "sections": 8
+ },
+ {
+  "code": "ZOO630",
+  "file": "ZOO630",
+  "slug": "zoo630",
+  "title": "Research Methods in Biology (Theory)",
+  "sections": 8
+ }
+]
