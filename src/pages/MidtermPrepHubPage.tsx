@@ -128,7 +128,7 @@ export const MidtermPrepHubPage: React.FC<MidtermPrepHubPageProps> = ({
         badgeText={`${stats.totalCourses} Courses · ${stats.totalFiles} Special Packs`}
         title={
           <>
-            VU Midterm Prep 2026{' '}
+            VU Midterm Past Papers 2026{' '}
             <span className="text-amber-300">
               Complete MCQs &amp; Subjective Hub
             </span>

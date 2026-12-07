@@ -970,7 +970,7 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
         }
         description={
           <>
-            Everything a Virtual University student normally needs to know: <strong className="text-white">{TOP_VU_FAQS.length} most important student FAQs</strong>, verified examination rules, the <strong className="text-white">20% Two-Half passing rule</strong>, missed paper rescheduling (PKR 2,000 policy), CGPA probation limits, and assignment grace periods.
+            This VU student handbook has everything a Virtual University student normally needs to know: <strong className="text-white">{TOP_VU_FAQS.length} most important student FAQs</strong>, verified examination rules, the <strong className="text-white">20% Two-Half passing rule</strong>, missed paper rescheduling (PKR 2,000 policy), CGPA probation limits, and assignment grace periods.
           </>
         }
       >

@@ -106,23 +106,24 @@ const ROUTES: RouteSEO[] = [
   // 0. Dedicated Midterm Prep 2026 Hub (All 332 Courses / 664 Special Packs)
   {
     path: 'midterm-prep',
-    title: 'VU Midterm Prep 2026 – 664 Solved MCQs & Subjective Banks',
-    description: 'Complete Virtual University Midterm Preparation 2026 hub covering 332 subjects (664 verified packs): read full Objective Important MCQs with verified answer keys and Solved Subjective Q&As directly online.',
+    title: 'VU Midterm Past Papers 2026 – 664 Solved MCQs & Subjective',
+    description: 'VU midterm past papers 2026: 664 solved packs across 332 courses — verified MCQs with answer keys and subjective Q&As, free to read directly online, no login.',
     canonical: 'https://study.mihora.tech/midterm-prep',
     keywords: 'vu midterm preparation 2026, vu midterm important mcqs, vu midterm important subjective solved, vu midterm question banks, acc311 midterm mcqs, cs101 midterm mcqs, cs201 midterm solved, mihora vu',
     extraJsonLd: {
       "@type": "CollectionPage",
       "@id": "https://study.mihora.tech/midterm-prep#collection",
-      "name": "VU Midterm Prep 2026 – 664 Solved Question Banks",
+      "name": "VU Midterm Past Papers 2026 – 664 Solved Question Banks",
       "description": "Complete extracted Objective MCQs and Solved Subjective Q&A banks across 332 Virtual University courses.",
       "numberOfItems": allMidtermEntries.length
     },
     preRenderedHtml: `
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">VU Midterm Prep 2026 – Complete Solved MCQs &amp; Subjective Question Banks (664 Packs)</h1>
+        <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">VU Midterm Past Papers 2026 – Solved MCQs &amp; Subjective Question Banks (664 Packs)</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
           Read complete solved Midterm Important MCQs (verified answer keys) and Midterm Important Subjective Q&amp;As directly on-page across ${groupedMidtermCourses.length} Virtual University courses.
         </p>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Midterm question banks by course — ${groupedMidtermCourses.length} courses, 664 packs</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; margin-top: 2rem;">
           ${groupedMidtermCourses.map((c) => {
             // Top /doc/ past-paper for this course (undefined for the 44
@@ -176,6 +177,7 @@ const ROUTES: RouteSEO[] = [
         <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
           Browse all ${allCoursesList.length} accredited undergraduate, graduate, and associate degree courses of Virtual University of Pakistan. Select any course to access verified midterm past papers, final term solved files, Moaaz &amp; Waqar Siddhu MCQs, updated handouts, and <strong>VU Assignment Solution 2026 (Latest)</strong>.
         </p>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Course directory — all ${allCoursesList.length} courses</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 2rem;">
           ${allCoursesList.map(c => `
             <div style="padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
@@ -202,7 +204,7 @@ const ROUTES: RouteSEO[] = [
   {
     path: 'vu-assignment-solution-2026',
     title: 'VU Assignment Solution 2026 – All Courses Solved',
-    description: `Download verified Virtual University Assignment Solution 2026 (Latest Spring & Fall Semesters), GDB solutions, quiz files, and Turnitin plagiarism-free templates (<19%) for CS101, CS201, MTH101, MGT101, and all ${allCoursesList.length} courses on MIHORA VU.`,
+    description: `VU assignment solution 2026: verified Assignment 1 & 2 solutions, GDB and quiz files for all ${allCoursesList.length} courses — free on MIHORA VU, Turnitin-safe under 19%.`,
     canonical: 'https://study.mihora.tech/vu-assignment-solution-2026',
     keywords: 'mihora vu, vu assignment solution 2026, vu assignment solution latest, vu assignment 1 solution 2026, vu assignment 2 solution 2026, vu gdb solution 2026, vu quiz solution 2026, vu solved assignments 2026, cs101 assignment solution 2026, cs201 assignment solution 2026, mth101 assignment solution 2026, cs301 assignment solution 2026, cs504 assignment solution 2026, mgt101 assignment solution 2026, vu assignment grace period 24 hours, turnitin plagiarism vu',
     extraJsonLd: {
@@ -251,6 +253,11 @@ const ROUTES: RouteSEO[] = [
         <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
           Official MIHORA VU educational portal for Virtual University students: Complete collection of verified <strong>VU Assignment Solutions 2026</strong>, Assignment 1 &amp; 2 solved files, Graded Discussion Boards (GDB), and Quizzes. Built with Turnitin plagiarism defense guidance (&lt; 19% similarity limit) and 24-hour grace period instructions.
         </p>
+        <div style="margin-top: 1.25rem; padding: 1rem 1.25rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px;">
+          <p style="color: #1e40af; font-size: 1rem; line-height: 1.6; margin: 0;">
+            <strong>Coming soon:</strong> Assignment solutions will be published here as soon as the exams finish — check back after exams.
+          </p>
+        </div>
         <p style="margin-top: 0.75rem; color: #475569; font-size: 0.95rem;">
           Formatting help: <a href="/assignment-guide" style="color: #0066ff; font-weight: 700;">VU Assignment &amp; GDB Formatting Guide – Turnitin &lt;19%, MathType, Dev-C++ commenting</a>
         </p>
@@ -292,7 +299,7 @@ const ROUTES: RouteSEO[] = [
   {
     path: 'assignment-guide',
     title: 'VU Assignment & GDB Formatting Guide | MIHORA VU',
-    description: `VU assignment solution 2026 guide: 24-hour grace period rules, Turnitin 19% similarity limits, MathType formula pasting, Dev-C++ code formatting, and GDB rubrics for all ${allCoursesList.length} courses.`,
+    description: `VU assignment solution 2026: verified Assignment 1 & 2 solutions, GDB and quiz files for all ${allCoursesList.length} courses — free on MIHORA VU, Turnitin-safe under 19%.`,
     canonical: 'https://study.mihora.tech/assignment-guide',
     keywords: 'vu assignment solution 2026, vu assignment grace period, vu turnitin plagiarism rules, vu math type equations word, vu dev c plus plus assignment, vu gdb format, mihora vu',
     preRenderedHtml: `
@@ -310,7 +317,7 @@ const ROUTES: RouteSEO[] = [
   {
     path: 'past-papers',
     title: 'VU Solved Past Papers – Midterm & Final Term',
-    description: `Download verified Virtual University solved past papers: Moaaz & Waqar Siddhu midterm and final term papers, repeat MCQs, subjective question banks for all ${allCoursesList.length} courses on MIHORA VU.`,
+    description: `VU solved past papers 2026: Moaaz & Waqar Siddhu midterm and final term papers, repeat MCQs and subjective solutions for all ${allCoursesList.length} courses, free to download.`,
     canonical: 'https://study.mihora.tech/past-papers',
     keywords: 'mihora vu, vu past papers, vu solved past papers, moaaz past papers, waqar siddhu past papers, vu midterm solved papers, vu final term solved papers, vu mcqs, virtual university solved papers',
     extraJsonLd: {
@@ -325,6 +332,15 @@ const ROUTES: RouteSEO[] = [
         <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
           Direct high-speed download for over 28,328+ Virtual University past exam files. Verified Moaaz midterm solved papers, Waqar Siddhu final term objective MCQs, subjective solutions, and grand quiz files for all ${allCoursesList.length} courses.
         </p>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Moaaz midterm solved papers</h2>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          Verified Moaaz midterm solved papers with repeat MCQs and subjective solutions — start from the <a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">Midterm Prep 2026 hub</a>, or pick a course below.
+        </p>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Waqar Siddhu final term papers</h2>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          Waqar Siddhu final term objective MCQs, subjective solutions, and grand quiz files — browse by course below, or practise the <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">interactive MCQs</a>.
+        </p>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Browse past papers by course</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 2rem;">
           ${allCoursesList.filter((c) => c.fileCount > 0).slice(0, 50).map(c => `
             <div style="padding: 1rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
@@ -345,7 +361,7 @@ const ROUTES: RouteSEO[] = [
   {
     path: 'mcqs',
     title: 'Interactive VU Exam MCQs & Subject Practice Studios',
-    description: 'Dedicated interactive MCQ practice pages and timed mock quizzes for Virtual University Midterm and Final-Term courses including CS201, CS301, CS304, CS403, CS504, CS601, ENG101, ENG201, MGT301, MGT501, and PAK301.',
+    description: 'VU MCQ practice and timed mock quizzes for Midterm and Final-Term courses: CS201, CS301, CS304, CS403, CS504, CS601, ENG101, ENG201, MGT301, MGT501, PAK301.',
     canonical: 'https://study.mihora.tech/mcqs',
     keywords: 'mihora vu, vu interactive mcqs, eng101 midterm mcqs, eng201 midterm mcqs, mgt301 midterm mcqs, mgt501 midterm mcqs, pak301 midterm mcqs, cs201 midterm mcqs, cs301 midterm mcqs, cs304 midterm mcqs, cs403 midterm mcqs, cs504 midterm mcqs, cs601 midterm mcqs, virtual university online quiz practice',
     preRenderedHtml: `
@@ -357,6 +373,7 @@ const ROUTES: RouteSEO[] = [
         <p style="margin-top: 0.75rem; color: #475569; font-size: 0.95rem;">
           Also: <a href="/live-mids-mcqs" style="color: #1d4ed8; font-weight: 700;">VU Live Mids MCQs – current midterm quiz bank</a> · <a href="/vu-mcqs-bank" style="color: #1d4ed8; font-weight: 700;">VU MCQs Bank – full library MCQ &amp; quiz file collection</a> · <a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">Midterm Prep 2026 – 664 solved packs</a>
         </p>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">MCQ practice studios by subject</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
           ${mcqSets.map(s => `
             <div style="padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
@@ -376,19 +393,20 @@ const ROUTES: RouteSEO[] = [
   // 2E. Subjective Fast-Learning Studio Directory
   {
     path: 'subjective',
-    title: 'VU Subjective Fast-Learning Studio | MIHORA VU',
-    description: `Master VU 2, 3, and 5-mark subjective exam questions using flash-recall cards, 10-second memory hooks, rapid cram sheets, and all ${allCoursesList.length} subject hubs on MIHORA VU.`,
+    title: 'VU Solved Subjective Questions – 2, 3 & 5 Marks | MIHORA VU',
+    description: `Master VU 2, 3 and 5-mark subjective questions with flash-recall cards, 10-second memory hooks and cram sheets across ${subjectiveSets.length} subject studios.`,
     canonical: 'https://study.mihora.tech/subjective',
     keywords: 'mihora vu, vu subjective questions, vu short questions 2 marks, vu long questions 5 marks, cs201 subjective, cs301 subjective, cs403 subjective, eng201 subjective, mgt301 subjective, pak301 subjective, vu fast learning',
     preRenderedHtml: `
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2.25rem; font-weight: 800; color: #0f172a;">VU Subjective Fast-Learning Studio</h1>
+        <h1 style="font-size: 2.25rem; font-weight: 800; color: #0f172a;">VU Solved Subjective Questions – 2, 3 &amp; 5 Marks</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
           Active-recall flash decks, 10-second memory hooks, examiner key points, and rapid cram sheets for 2, 3, and 5-mark Virtual University subjective exams.
         </p>
         <p style="margin-top: 0.75rem; color: #475569; font-size: 0.95rem;">
           Also: <a href="/vu-subjective-solved" style="color: #1d4ed8; font-weight: 700;">Solved VU Subjective Questions (2, 3 &amp; 5 Marks) – complete solved subjective archive</a> · <a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">Midterm Prep 2026 – 664 solved packs</a>
         </p>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Subjective studios by course</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
           ${subjectiveSets.map(s => `
             <div style="padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
@@ -401,6 +419,10 @@ const ROUTES: RouteSEO[] = [
             </div>
           `).join('')}
         </div>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2.5rem;">How the fast-learning studio works</h2>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          Open any studio above for its flash-recall deck: every question carries a 10-second memory hook, examiner key points, and a rapid cram sheet, so 2, 3, and 5-mark answers stay ready for the exam hall.
+        </p>
       </div>
     `
   },
@@ -424,6 +446,7 @@ const ROUTES: RouteSEO[] = [
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
           Practice high-frequency repeated Midterm and Final-Term MCQs with 45-second timed mock exams, instant answer explanations, and quick revision sheets. Plus browse ${typeCounts.MCQFILE.toLocaleString()} Mega MCQ files and ${typeCounts.QUIZ.toLocaleString()} quiz compilations across all ${allCoursesList.length} VU courses.
         </p>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">MCQ banks by subject</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
           ${mcqSets.map(s => `
             <div style="padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
@@ -467,6 +490,7 @@ const ROUTES: RouteSEO[] = [
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
           Rapidly revise live quiz dumps, current midterm memory files, and verified Midterm MCQ banks across ${allCoursesList.length} Virtual University courses.
         </p>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Live midterm MCQ banks by subject</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
           ${mcqSets.map(s => `
             <div style="padding: 1.25rem; border: 1px solid #bae6fd; border-radius: 12px; background: #ffffff;">
@@ -502,6 +526,7 @@ const ROUTES: RouteSEO[] = [
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
           Download complete official VU lecture handouts PDF, highlighted exam-focused short notes, and reference textbooks free with zero login across all ${allCoursesList.length} accredited subjects.
         </p>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Handouts by course — top 40 courses</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
           ${TOP_COURSES.map(c => `
             <div style="padding: 1rem; border: 1px solid #d1fae5; border-radius: 12px; background: #ffffff;">
@@ -537,6 +562,7 @@ const ROUTES: RouteSEO[] = [
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
           High-yield Virtual University subjective exam answers structured by 2, 3, and 5-mark rubrics, 10-second memory hooks, and printable cram sheets.
         </p>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Solved subjective sets by subject</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
           ${subjectiveSets.map(s => `
             <div style="padding: 1.25rem; border: 1px solid #fde68a; border-radius: 12px; background: #ffffff;">
@@ -557,7 +583,7 @@ const ROUTES: RouteSEO[] = [
   {
     path: 'handbook',
     title: 'VU Student Handbook 2026 – FAQs, Rules & Grading',
-    description: 'Official VU Student Handbook: 33 authentic Q&As covering the 20% two-half rule, paper rechecking (PKR 500), merit/need scholarships, grading scheme (A+ to F), datesheet booking, CGPA probation, and paper rescheduling (PKR 2,000).',
+    description: 'Virtual University Student Handbook 2026: 33 Q&As on the 20% passing rule, paper rechecking (PKR 500), grading, scholarships, datesheet & rescheduling.',
     canonical: 'https://study.mihora.tech/handbook',
     keywords: 'mihora vu, vu student handbook, handbook vu edu pk guide, virtual university student handbook, VU 20 percent rule, vu passing rules, vu paper rechecking fee 500, vu merit scholarship cgpa, vu grading scheme, vu date sheet schedule, vu academic probation, vu fee installment, vu paper reschedule fee',
     extraJsonLd: {
@@ -634,7 +660,7 @@ const ROUTES: RouteSEO[] = [
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
         <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">Virtual University Academic Handbook &amp; 33 Essential Student FAQs (2026)</h1>
         <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
-          Authoritative academic policies of Virtual University of Pakistan: The 20% Two-Half evaluation rule, paper rechecking (PKR 500), merit &amp; need-based scholarships, official A+ to F grading scheme, Zero Semester &amp; credit transfer rules, 24-hour assignment grace period, fee installments, and missed paper rescheduling (PKR 2,000).
+          This VU student handbook covers the authoritative academic policies of Virtual University of Pakistan: The 20% Two-Half evaluation rule, paper rechecking (PKR 500), merit &amp; need-based scholarships, official A+ to F grading scheme, Zero Semester &amp; credit transfer rules, 24-hour assignment grace period, fee installments, and missed paper rescheduling (PKR 2,000).
         </p>
         <p style="margin-top: 0.75rem; color: #475569; font-size: 0.95rem;">
           Related guides: <a href="/datesheet-guide" style="color: #1d4ed8; font-weight: 700;">VU Datesheet Maker &amp; Seat Booking Guide 2026</a> · <a href="/cs619-guide" style="color: #1d4ed8; font-weight: 700;">CS619 Final Year Project (FYP) Guide</a> · <a href="/vu-assignment-solution-2026" style="color: #1d4ed8; font-weight: 700;">VU Assignment Solution 2026</a>
@@ -1747,14 +1773,36 @@ export function prerenderAllRoutes() {
       <main>
         ${route.preRenderedHtml}
       </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/midterm-prep" style="color: #cbd5e1; text-decoration: none;">Midterm Prep 2026</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; ${new Date().getFullYear()} MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
     `;
 
     // NOTE: replacer function (not a string) so `$` in question text cannot be
     // interpreted as a replacement pattern (e.g. `$&`).
+    // The match must span the WHOLE #root block: the old non-greedy pattern
+    // stopped at the first </div> (inside the header), leaving the homepage's
+    // <main> — generic H1 + all homepage sections — duplicated into every
+    // hub page. Anchored to the SPA-mount comment that closes #root.
+    const beforeRootReplace = pageHtml;
     pageHtml = pageHtml.replace(
-      /<div id="root">[\s\S]*?<\/div>/i,
+      /<div id="root">[\s\S]*<\/div>(?=\s*<!-- Client-side SPA Application Mount -->)/i,
       () => `<div id="root">${semanticContent}</div>`
     );
+    if (pageHtml === beforeRootReplace) {
+      throw new Error(`#root shell replacement failed for route ${route.path}: base template anchor not found`);
+    }
 
     // Ensure absolute asset URLs for deep routes (e.g. /courses/cs101)
     pageHtml = pageHtml
