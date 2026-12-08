@@ -1,6 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'motion/react';
 import { MihoraLogo } from './MihoraLogo';
+import { ThemeToggle } from './ThemeToggle';
+import { useTheme } from '../utils/theme';
 import {
   BookOpen,
   ShieldCheck,
@@ -46,6 +48,10 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [moreDropdownOpen, setMoreDropdownOpen] = useState(false);
   const [toolsDropdownOpen, setToolsDropdownOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  // Theme state drives the logo variant (dark text on the light header,
+  // white text on the dark header) and the toggle in Zone 3.
+  const [theme] = useTheme();
+  const isDark = theme === 'dark';
   const dropdownRef = useRef<HTMLDivElement>(null);
   const toolsDropdownRef = useRef<HTMLDivElement>(null);
 
@@ -174,13 +180,13 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full transition-all duration-300 border-b bg-white ${
+      className={`surface-header sticky top-0 z-40 w-full transition-all duration-300 border-b bg-white ${
         scrolled
           ? 'border-slate-200/90 shadow-[0_6px_30px_-12px_rgba(15,23,42,0.12)]'
           : 'border-slate-200/80'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 xl:gap-6">
+      <div className="max-w-7xl xl:max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-4 h-16 flex items-center justify-between gap-3 xl:gap-4">
         {/* Zone 1: Brand Wordmark */}
         <motion.a
           href="/"
@@ -191,11 +197,11 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="focus-visible:ring-2 focus-visible:ring-blue-600 rounded-lg whitespace-nowrap shrink-0"
           aria-label="Mihora Study Library Home"
         >
-          <MihoraLogo variant="dark" size="sm" />
+          <MihoraLogo variant={isDark ? 'white' : 'dark'} size="sm" />
         </motion.a>
 
         {/* Zone 2: Fluid Animated Navigation Links */}
-        <nav className="hidden xl:flex items-center gap-3 xl:gap-4" aria-label="Primary Navigation">
+        <nav className="hidden xl:flex items-center gap-2 xl:gap-3" aria-label="Primary Navigation">
           {primaryLinks.map((link) => {
             const active =
               currentPage === link.id ||
@@ -208,7 +214,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={(e) => handleNavClick(link.id, e)}
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.96 }}
-                className={`relative py-2 px-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`relative py-2 px-0.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active ? 'text-slate-950 font-semibold' : 'text-slate-600 hover:text-slate-950'
                 }`}
               >
@@ -234,7 +240,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setToolsDropdownOpen(!toolsDropdownOpen);
                 setMoreDropdownOpen(false);
               }}
-              className={`relative py-2 px-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1 ${
+              className={`relative py-2 px-0.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1 ${
                 isToolsActive ? 'text-slate-950 font-semibold' : 'text-slate-600 hover:text-slate-950'
               }`}
               aria-expanded={toolsDropdownOpen}
@@ -299,7 +305,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setMoreDropdownOpen(!moreDropdownOpen);
                 setToolsDropdownOpen(false);
               }}
-              className={`relative py-2 px-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1 ${
+              className={`relative py-2 px-0.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1 ${
                 isMoreActive ? 'text-slate-950 font-semibold' : 'text-slate-600 hover:text-slate-950'
               }`}
               aria-expanded={moreDropdownOpen}
@@ -393,8 +399,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </nav>
 
-        {/* Zone 3: Single Primary Action & Mobile Menu Button */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Theme Toggle, Single Primary Action & Mobile Menu Button */}
+        <div className="flex items-center gap-2 shrink-0">
           <AnimatePresence>
             {selectedCount > 0 && (
               <motion.div
@@ -410,13 +416,17 @@ export const Navbar: React.FC<NavbarProps> = ({
             )}
           </AnimatePresence>
 
+          {/* Fun animated sun/moon theme toggle — visible on desktop
+              and phone; 44px tall for a thumb-friendly tap target. */}
+          <ThemeToggle />
+
           <motion.a
             whileHover={{ y: -2, scale: 1.02 }}
             whileTap={{ scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 420, damping: 24 }}
             href="/vu-assignment-solution-2026"
             onClick={(e) => handleNavClick('assignment-guide', e)}
-            className="btn-shimmer group hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0B1526] hover:bg-blue-700 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+            className="btn-shimmer group hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#0B1526] hover:bg-blue-700 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
           >
             <span>Assignments 2026</span>
             <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -468,7 +478,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="relative w-[92vw] max-w-sm bg-white h-full shadow-2xl flex flex-col z-10 border-l border-slate-200"
             >
               <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
-                <MihoraLogo variant="dark" size="sm" />
+                <MihoraLogo variant={isDark ? 'white' : 'dark'} size="sm" />
                 <motion.button
                   whileTap={{ scale: 0.9, rotate: 90 }}
                   type="button"

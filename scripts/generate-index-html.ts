@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { THEME_INIT_SCRIPT } from '../src/utils/theme';
 import { mcqSets } from '../src/data/mcqs/index';
 import { subjectiveSets } from '../src/data/subjective/index';
 
@@ -109,7 +110,41 @@ const fullHtml = `<!doctype html>
 
     <!-- Technical Webmaster & Indexing Directives -->
     <meta name="theme-color" content="#001738" />
-    <style>@media (max-width: 760px){.shell-nav-links{display:none !important;}}</style>
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>${THEME_INIT_SCRIPT}</script>
+    <style>
+      @media (max-width: 760px){.shell-nav-links{display:none !important;}}
+      /* Dark theme for the static shell (pre-hydration / no-JS). The shell
+         uses inline styles, so overrides need !important. The React tree
+         is themed by src/index.css; these rules only paint the shell. */
+      html.dark #root > header.shell-header{background:#0A1328 !important;border-color:#1E293B !important;}
+      html.dark .shell-header .shell-nav-links a{color:#9AA8BF !important;}
+      html.dark .shell-header .shell-nav-links a:first-child{color:#7AA7F0 !important;}
+      html.dark .shell-header nav > a > span > span:first-child{color:#F1F5F9 !important;}
+      html.dark .shell-header nav > a > span > span:first-child > span{color:#7AA7F0 !important;}
+      html.dark .shell-header nav > a > span > span:last-child{color:#8B9AB2 !important;}
+      html.dark .shell-header nav > span:last-child{background:#0F1B2E !important;border-color:#24344D !important;color:#D5DEEB !important;}
+      html.dark .shell-header nav > span:last-child svg *{stroke:#D5DEEB !important;}
+      html.dark #root > main > p:first-of-type{color:#7AA7F0 !important;}
+      html.dark #root > main > h1{color:#F1F5F9 !important;}
+      html.dark #root > main p[style*="color: #475569"]{color:#9AA8BF !important;}
+      html.dark #root > main a{color:#7AA7F0 !important;}
+      html.dark #root > main h2 a{color:#F1F5F9 !important;}
+      html.dark #root > main h3{color:#60A5FA !important;}
+      html.dark #root > main p strong{color:#E8EEF7 !important;}
+      html.dark #root > main [style*="background: #ffffff"]{background:#0F1B2E !important;border-color:#1E293B !important;}
+      html.dark #root > main section[style*="background: #f0fdf4"]{background:#0F1B2E !important;border-color:rgba(16,185,129,0.35) !important;}
+      html.dark #root > main section[style*="background: #f0fdf4"] h2{color:#6EE7B7 !important;}
+      html.dark #root > main section[style*="background: #f0fdf4"] p{color:#B9C5D8 !important;}
+      html.dark #root > main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{background:rgba(16,185,129,0.16) !important;color:#6EE7B7 !important;}
+      html.dark #root > main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#FFFFFF !important;}
+      html.dark #root > main section[style*="background: #eff6ff"]{background:#0F1B2E !important;border-color:rgba(59,130,246,0.35) !important;}
+      html.dark #root > main section[style*="background: #eff6ff"] h2{color:#93C5FD !important;}
+      html.dark #root > main section[style*="background: #eff6ff"] ul{color:#B9C5D8 !important;}
+      html.dark #root > main section h2{color:#F1F5F9 !important;}
+      html.dark #root > footer p:last-child{color:#8B9AB2 !important;}
+    </style>
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
@@ -262,7 +297,7 @@ const fullHtml = `<!doctype html>
     </noscript>
     <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
     <div id="root">
-      <header style="position: sticky; top: 0; z-index: 40; background: #ffffff; border-bottom: 1px solid #e2e8f0; height: 66px;">
+      <header class="shell-header" style="position: sticky; top: 0; z-index: 40; background: #ffffff; border-bottom: 1px solid #e2e8f0; height: 66px;">
         <nav style="max-width: 1200px; margin: 0 auto; height: 64px; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; font-family: sans-serif;">
           <a href="/" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; white-space: nowrap;">
             <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#1E3A8A"/><path d="M17 44V22L32 34L47 22V44" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="19" r="3.5" fill="#D97706"/></svg>

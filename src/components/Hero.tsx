@@ -271,7 +271,7 @@ export const Hero: React.FC<HeroProps> = ({
             className="max-w-3xl mx-auto relative"
           >
             <div className="p-[1px] rounded-[17px] bg-gradient-to-r from-sky-400/45 via-slate-300/30 to-amber-300/45 shadow-[0_24px_60px_-14px_rgba(2,6,23,0.75)] transition-all duration-200 focus-within:from-sky-400 focus-within:via-blue-500 focus-within:to-amber-400 focus-within:shadow-[0_24px_68px_-12px_rgba(29,78,216,0.45)]">
-              <div className="bg-white rounded-2xl overflow-hidden">
+              <div className="bg-white dark:ring-1 dark:ring-white/10 rounded-2xl overflow-hidden">
               <form
                 onSubmit={handleFormSubmit}
                 className="flex items-center p-1.5 sm:p-2 gap-2"

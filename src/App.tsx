@@ -275,7 +275,9 @@ function getStudyGuideCodeFromPath(): string | null {
   const parts = pathname.split('/').filter(Boolean);
   if (parts.length < 2) return null;
   if (parts[0] !== 'study-guide') return null;
-  return parts[1];
+  // Canonical guide URLs are UPPERCASE codes (the prerender emits
+  // dist/study-guide/<CODE>/ and GitHub Pages is case-sensitive).
+  return parts[1].toUpperCase();
 }
 
 export default function App() {
@@ -563,7 +565,11 @@ export default function App() {
   };
 
   const handleOpenStudyGuide = (code: string) => {
-    const cleanCode = code.replace(/^\/?study-guide\//i, '').replace(/\/+$/g, '').toLowerCase();
+    // Canonical guide URLs are UPPERCASE codes (the prerender emits
+    // dist/study-guide/<CODE>/ and GitHub Pages is case-sensitive), so
+    // SPA navigation must push the uppercase form — a lowercase URL
+    // would 404 on refresh.
+    const cleanCode = code.replace(/^\/?study-guide\//i, '').replace(/\/+$/g, '').toUpperCase();
     setSelectedStudyGuideCode(cleanCode);
     setCurrentPage('study-guide');
     const targetPath = `/study-guide/${cleanCode}`;
@@ -1467,7 +1473,7 @@ export default function App() {
                           <button
                             type="button"
                             onClick={() => handleSelectMcqSet(null)}
-                            className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-sky-50 text-slate-950 text-xs font-bold flex items-center justify-between transition-colors cursor-pointer"
+                            className="surface-inverse w-full py-2.5 px-4 rounded-xl bg-white hover:bg-sky-50 text-slate-950 text-xs font-bold flex items-center justify-between transition-colors cursor-pointer"
                           >
                             <span>Browse Full MCQ Studio Directory</span>
                             <ArrowRight className="w-4 h-4 text-blue-700" />
@@ -1703,7 +1709,7 @@ export default function App() {
                           }}
                           className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-colors ${
                             m.kind === 'mcqs'
-                              ? 'bg-white hover:bg-sky-50 text-slate-950'
+                              ? 'surface-inverse bg-white hover:bg-sky-50 text-slate-950'
                               : 'bg-amber-400 hover:bg-amber-300 text-slate-950'
                           }`}
                         >
@@ -2177,7 +2183,7 @@ export default function App() {
                         shimmer
                         type="button"
                         onClick={() => handleNavigate('courses')}
-                        className="group px-6 py-3 rounded-xl bg-white hover:bg-sky-50 text-slate-950 font-bold text-xs sm:text-sm transition-colors cursor-pointer inline-flex items-center gap-2 whitespace-nowrap shadow-sm"
+                        className="surface-inverse group px-6 py-3 rounded-xl bg-white hover:bg-sky-50 text-slate-950 font-bold text-xs sm:text-sm transition-colors cursor-pointer inline-flex items-center gap-2 whitespace-nowrap shadow-sm"
                       >
                         <span>Explore {courses.length} Courses</span>
                         <ChevronRight className="w-4 h-4 text-blue-700 transition-transform duration-150 group-hover:translate-x-1" />
@@ -2228,7 +2234,7 @@ export default function App() {
                 onClick={(e) => { e.preventDefault(); handleOpenStudyGuidesHub(); }}
                 className="inline-flex items-center gap-2 px-4 py-2.5 bg-blue-700 text-white font-bold rounded-xl text-sm shadow-sm hover:bg-blue-800"
               >
-                <BookOpen className="w-4 h-4" /> 387 Midterm Study Guides — one per subject →
+                <BookOpen className="w-4 h-4" /> 391 Midterm Study Guides — one per subject →
               </a>
             </div>
             <MidtermPrepHubPage
@@ -2597,7 +2603,7 @@ export default function App() {
                       }}
                       className="hover:text-white transition-colors font-medium text-sky-300"
                     >
-                      Midterm Study Guides (387 Subjects)
+                      Midterm Study Guides (391 Subjects)
                     </a>
                   </li>
                   <li>
@@ -2814,10 +2820,10 @@ export default function App() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <div className="text-xs font-semibold text-slate-200 uppercase tracking-wider flex items-center gap-2">
-                    <BookOpen className="w-4 h-4 text-slate-400" />
+                    <BookOpen className="w-4 h-4 text-slate-300" />
                     <span>All {courses.length} Courses Quick Index</span>
                   </div>
-                  <div className="text-xs text-slate-400 mt-0.5">
+                  <div className="text-xs text-slate-300 mt-0.5">
                     Jump directly to verified solved past papers, handouts, and assignment templates for any course code.
                   </div>
                 </div>
@@ -2860,7 +2866,7 @@ export default function App() {
                             <div className="font-mono font-semibold text-amber-300 text-[11px]">
                               {c.code}
                             </div>
-                            <div className="text-[11px] text-slate-400 line-clamp-1">
+                            <div className="text-[11px] text-slate-300 line-clamp-1">
                               {c.title}
                             </div>
                           </motion.a>
@@ -2872,11 +2878,11 @@ export default function App() {
               </AnimatePresence>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 pt-4 border-t border-slate-800">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300 pt-4 border-t border-slate-800">
               <div>
                 &copy; {new Date().getFullYear()} MIHORA TECH. Free Academic Resource Initiative.
               </div>
-              <div className="text-xs text-slate-400 text-center sm:text-right">
+              <div className="text-xs text-slate-300 text-center sm:text-right">
                 study.mihora.tech · <a href="https://www.mihora.tech" target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-white hover:underline">www.mihora.tech</a>
               </div>
             </div>

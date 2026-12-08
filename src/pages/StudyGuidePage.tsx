@@ -153,8 +153,8 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
     return (
       <NotFoundPage
         title="Midterm Study Guide Not Found"
-        message={`We couldn't find a midterm study guide for "${code.toUpperCase()}". Browse all 387 published study guides in the Study Guides hub.`}
-        requestedPath={`/study-guide/${code.toLowerCase()}`}
+        message={`We couldn't find a midterm study guide for "${code.toUpperCase()}". Browse all 391 published study guides in the Study Guides hub.`}
+        requestedPath={`/study-guide/${code.toUpperCase()}`}
         onNavigateHome={() => onNavigate('home')}
         onOpenMidtermPrep={() => onNavigate('midterm-prep')}
         onNavigate={onNavigate}
@@ -259,7 +259,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
               <a
                 href={`/midterm-prep/${mcqsPack.filename}`}
                 onClick={(e) => { e.preventDefault(); onOpenMidtermDoc(mcqsPack.filename); }}
-                className="inline-block px-4 py-2.5 bg-blue-700 text-white font-bold rounded-lg text-sm"
+                className="inline-block px-4 py-2.5 bg-blue-700 text-white font-bold rounded-lg text-sm break-words max-w-full"
               >
                 {mcqsPack.filename} ({mcqsPack.itemCount} MCQs)
               </a>
@@ -268,7 +268,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
               <a
                 href={`/midterm-prep/${subjPack.filename}`}
                 onClick={(e) => { e.preventDefault(); onOpenMidtermDoc(subjPack.filename); }}
-                className="inline-block px-4 py-2.5 bg-amber-700 text-white font-bold rounded-lg text-sm"
+                className="inline-block px-4 py-2.5 bg-amber-700 text-white font-bold rounded-lg text-sm break-words max-w-full"
               >
                 {subjPack.filename} ({subjPack.itemCount} Q&amp;As)
               </a>
@@ -301,7 +301,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
             onClick={(e) => { e.preventDefault(); onOpenStudyGuidesHub(); }}
             className="text-blue-700 font-semibold hover:underline"
           >
-            All 387 study guides
+            All 391 study guides
           </a>
         </p>
       </section>
