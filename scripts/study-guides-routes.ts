@@ -39,6 +39,9 @@ import {
   buildGuideJsonLd,
   buildGuideTitle,
   buildHubJsonLd,
+  classifyGuideSection,
+  guideAtAGlance,
+  guideDeptPrefix,
   renderGuideTextHtml
 } from '../src/utils/studyGuideSeo';
 
@@ -100,7 +103,57 @@ const GUIDE_CSS =
   'html.dark main.prerender-shell section.related{background:#0F1B2E;border-color:#1E293B}' +
   'html.dark main.prerender-shell th{background:#0F1B2E}html.dark main.prerender-shell th,html.dark main.prerender-shell td{border-color:#1E293B}' +
   'html.dark footer.prerender-shell{border-color:#1E293B;color:#8B9AB2}' +
-  'html.dark nav.breadcrumb.prerender-shell{color:#8B9AB2}';
+  'html.dark nav.breadcrumb.prerender-shell{color:#8B9AB2}' +
+  // Student-clarity rework (9 Dec 2026): at-a-glance jump nav, section
+  // cards + eyebrows, hub hero / steps / stats. Every rule is scoped
+  // under main.prerender-shell (never a bare element rule) and has a
+  // matching html.dark rule, mirroring the React tree's Tailwind
+  // classes so both renders look the same in light and dark.
+  'main.prerender-shell section{scroll-margin-top:84px}' +
+  'main.prerender-shell .glance-card{margin-top:1.5rem;padding:1.25rem;border:1px solid #e2e8f0;border-radius:16px;background:#f8fafc}' +
+  'main.prerender-shell .glance-card p.glance-title{font-weight:800;color:#0f172a;margin:0 0 .25rem}' +
+  'main.prerender-shell .glance-card p.glance-cap{color:#475569;font-size:.92rem;margin:0}' +
+  'main.prerender-shell .glance-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}' +
+  'main.prerender-shell a.glance-chip{display:inline-block;padding:.45rem .8rem;border:1px solid #cbd5e1;border-radius:9999px;background:#fff;color:#334155;font-size:.88rem;font-weight:700;text-decoration:none}' +
+  'main.prerender-shell .sec-card{border:1px solid #e2e8f0;border-radius:16px;padding:1.25rem;margin-top:2rem;background:#fff}' +
+  'main.prerender-shell .sec-card h2{margin-top:.4rem}' +
+  'main.prerender-shell .sec-card-scope{border-color:#bfdbfe;background:#eff6ff}' +
+  'main.prerender-shell .sec-card-videos{border-color:#e2e8f0;background:#f0f9ff}' +
+  'main.prerender-shell .sec-card-plans{border-color:#fde68a;background:#fffbeb}' +
+  'main.prerender-shell .sec-card-gaps{border-color:#e2e8f0;background:#f8fafc}' +
+  'main.prerender-shell .sec-eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .4rem}' +
+  'main.prerender-shell .sec-eyebrow-scope{color:#1d4ed8}' +
+  'main.prerender-shell .sec-eyebrow-videos{color:#0369a1}' +
+  'main.prerender-shell .sec-eyebrow-plans{color:#b45309}' +
+  'main.prerender-shell .sec-eyebrow-muted{color:#64748b}' +
+  'main.prerender-shell .hub-hero{border:1px solid #e2e8f0;border-radius:24px;background:linear-gradient(135deg,#eff6ff,#eef2ff 55%,#f0f9ff);padding:1.75rem 1.5rem}' +
+  'main.prerender-shell .hub-eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1d4ed8;margin:0 0 .5rem}' +
+  'main.prerender-shell .hub-stats{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}' +
+  'main.prerender-shell .hub-stat{display:inline-block;padding:.4rem .8rem;border:1px solid #e2e8f0;border-radius:9999px;background:#fff;color:#334155;font-size:.88rem;font-weight:700}' +
+  'main.prerender-shell .hub-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1.5rem}' +
+  'main.prerender-shell .hub-step{padding:1rem;border:1px solid #e2e8f0;border-radius:12px;background:#fff}' +
+  'main.prerender-shell .hub-step p{color:#475569;font-size:.92rem;margin:.3rem 0 0}' +
+  'main.prerender-shell .hub-step p:first-child{color:#0f172a;font-weight:700;margin:0}' +
+  'main.prerender-shell .hub-step .step-n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:9999px;background:#1d4ed8;color:#fff;font-size:.75rem;font-weight:800;margin-right:.4rem}' +
+  'html.dark main.prerender-shell .glance-card{background:#0A1328;border-color:#1E293B}' +
+  'html.dark main.prerender-shell .glance-card p.glance-title{color:#E8EEF7}' +
+  'html.dark main.prerender-shell .glance-card p.glance-cap{color:#9AA8BF}' +
+  'html.dark main.prerender-shell a.glance-chip{background:#0F1B2E;border-color:#334155;color:#B9C5D8}' +
+  'html.dark main.prerender-shell .sec-card{background:#0F1B2E;border-color:#1E293B}' +
+  'html.dark main.prerender-shell .sec-card-scope{background:rgba(29,78,216,0.12);border-color:rgba(59,130,246,0.35)}' +
+  'html.dark main.prerender-shell .sec-card-videos{background:rgba(14,165,233,0.10);border-color:#1E293B}' +
+  'html.dark main.prerender-shell .sec-card-plans{background:rgba(217,119,6,0.10);border-color:rgba(217,119,6,0.35)}' +
+  'html.dark main.prerender-shell .sec-card-gaps{background:#0A1328;border-color:#1E293B}' +
+  'html.dark main.prerender-shell .sec-eyebrow-scope{color:#7AA7F0}' +
+  'html.dark main.prerender-shell .sec-eyebrow-videos{color:#38BDF8}' +
+  'html.dark main.prerender-shell .sec-eyebrow-plans{color:#FBBF24}' +
+  'html.dark main.prerender-shell .sec-eyebrow-muted{color:#8B9AB2}' +
+  'html.dark main.prerender-shell .hub-hero{background:linear-gradient(135deg,#132242,#132242 55%,#0A1328);border-color:#1E293B}' +
+  'html.dark main.prerender-shell .hub-eyebrow{color:#7AA7F0}' +
+  'html.dark main.prerender-shell .hub-stat{background:#0F1B2E;border-color:#1E293B;color:#B9C5D8}' +
+  'html.dark main.prerender-shell .hub-step{background:#0F1B2E;border-color:#1E293B}' +
+  'html.dark main.prerender-shell .hub-step p{color:#9AA8BF}' +
+  'html.dark main.prerender-shell .hub-step p:first-child{color:#E8EEF7}';
 
 const GTAG_HEAD = `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}"></script>
 <script>
@@ -228,9 +281,31 @@ function renderGuideBody(
         // Leading intro paragraphs before §1 — no heading, verbatim order.
         return blocksHtml;
       }
-      return `<section><h2>${sec.n}. ${esc(sec.heading)}</h2>${blocksHtml}</section>`;
+      const meta = classifyGuideSection(sec.n, sec.heading);
+      const eyebrowClass =
+        meta.kind === 'scope'
+          ? 'sec-eyebrow-scope'
+          : meta.kind === 'videos'
+            ? 'sec-eyebrow-videos'
+            : meta.kind === 'plans'
+              ? 'sec-eyebrow-plans'
+              : 'sec-eyebrow-muted';
+      const eyebrowHtml = meta.eyebrow
+        ? `<p class="sec-eyebrow ${eyebrowClass}">${esc(meta.eyebrow)}</p>`
+        : '';
+      return `<section id="guide-sec-${sec.n}" class="sec-card sec-card-${meta.kind}">${eyebrowHtml}<h2>${sec.n}. ${esc(sec.heading)}</h2>${blocksHtml}</section>`;
     })
     .join('');
+
+  // "At a glance" jump nav — same targets as the React page, from the
+  // guide's own section headings.
+  const glance = guideAtAGlance(guide.sections);
+  const glanceHtml =
+    glance.length > 0
+      ? `<div class="glance-card"><p class="glance-title">How to use this guide</p><p class="glance-cap">Jump to what you need:</p><div class="glance-chips">${glance
+          .map((t) => `<a class="glance-chip" href="#${t.id}">${esc(t.label)}</a>`)
+          .join('')}</div></div>`
+      : '';
 
   const packsHtml =
     mcqsPack || subjPack
@@ -241,9 +316,10 @@ function renderGuideBody(
       : '';
 
   return `<nav class="breadcrumb prerender-shell" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/study-guides">Study Guides</a> › ${esc(guide.code)}</nav>
-<main class="prerender-shell">
+<main class="prerender-shell" id="top">
 <h1>${esc(buildGuideH1(guide))}</h1>
 <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">${esc(guide.code)}${guide.title ? ` – ${esc(guide.title)}` : ''} midterm study guide — scope, paper pattern, past-paper topics, videos and study plans, free on MIHORA VU.</p>
+${glanceHtml}
 ${sectionsHtml}
 <section class="related">
 <h2 style="margin-top: 0;">More ${esc(guide.code)} midterm prep</h2>
@@ -256,6 +332,7 @@ ${hasCoursePage ? `<a href="/courses/${courseLower}">${esc(guide.code)} course p
 ${prev ? `<a href="/study-guide/${esc(prev.slug)}">&larr; ${esc(prev.code)}${prev.title ? ` – ${esc(prev.title)}` : ''}</a>` : '<span></span>'}
 ${next ? `<a href="/study-guide/${esc(next.slug)}">${esc(next.code)}${next.title ? ` – ${esc(next.title)}` : ''} &rarr;</a>` : '<span></span>'}
 </nav>
+<p style="text-align: center; margin-top: 2rem; font-size: .92rem;"><a href="#top">↑ Back to top</a></p>
 </main>`;
 }
 
@@ -289,7 +366,7 @@ function buildHubPage(index: StudyGuideIndexEntry[], ctx: Ctx): string {
       (e) =>
         `<div style="padding: 1rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
           <a href="/study-guide/${esc(e.slug)}" style="text-decoration: none; font-weight: 700; color: #1d4ed8; font-size: 1.05rem;">${esc(e.code)}${e.title ? ` – ${esc(e.title)}` : ''}</a>
-          <div style="color: #64748b; font-size: 0.85rem; margin-top: 0.25rem;">Midterm Study Guide</div>
+          <div style="color: #64748b; font-size: 0.85rem; margin-top: 0.25rem;">${esc(guideDeptPrefix(e.code))} · ${e.sections} sections · Midterm Study Guide</div>
         </div>`
     )
     .join('');
@@ -302,8 +379,17 @@ ${NOSCRIPT}
 ${HEADER}
 <nav class="breadcrumb prerender-shell" aria-label="Breadcrumb"><a href="/">Home</a> › Study Guides</nav>
 <main class="prerender-shell">
+<div class="hub-hero">
+<p class="hub-eyebrow">MIHORA VU · Midterm Prep</p>
 <h1>VU Midterm Study Guides – ${index.length} Subjects</h1>
 <p data-speakable="true" style="color: #475569; font-size: 1.05rem; line-height: 1.6;">One midterm study guide per subject: scope, paper pattern, past-paper topics, videos and 1-day + 3-day study plans — free on MIHORA VU. Pick your course below, or start from the <a href="/midterm-prep">Midterm Prep 2026 hub</a> for solved MCQ &amp; subjective question banks.</p>
+<div class="hub-stats"><span class="hub-stat">${index.length} subjects</span><span class="hub-stat">1 guide per subject</span><span class="hub-stat">Free on MIHORA VU</span></div>
+</div>
+<div class="hub-steps">
+<div class="hub-step"><p><span class="step-n">1</span>Pick your course</p><p>Search or browse below and open your guide.</p></div>
+<div class="hub-step"><p><span class="step-n">2</span>Read the paper pattern</p><p>Start with the scope and paper pattern section — know the exam before you study.</p></div>
+<div class="hub-step"><p><span class="step-n">3</span>Follow the study plan</p><p>Use the 1-day and 3-day plans inside each guide to finish on time.</p></div>
+</div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
 ${cards}
 </div>

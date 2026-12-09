@@ -313,6 +313,94 @@ export function renderGuideTextHtml(text: string): string {
 }
 
 // ---------------------------------------------------------------------------
+// Student-clarity helpers (beauty + instant-clarity rework, 9 Dec 2026).
+// A section's KIND is classified from the guide's OWN heading — the
+// eyebrow label and card treatment only PRESENT the guide's structure
+// (jump nav, visual hierarchy). No guide words are added, removed or
+// reworded; the eyebrow is UI chrome, like the existing "More midterm
+// prep" heading. Shared by the React pages and the prerender script so
+// both renders can never drift apart.
+// ---------------------------------------------------------------------------
+
+export type GuideSectionKind =
+  | 'intro'
+  | 'scope'
+  | 'topics'
+  | 'docs'
+  | 'videos'
+  | 'plans'
+  | 'gaps'
+  | 'other';
+
+export interface GuideSectionKindMeta {
+  kind: GuideSectionKind;
+  /** Short UI eyebrow shown above the section heading (null = none). */
+  eyebrow: string | null;
+}
+
+export function classifyGuideSection(
+  n: number,
+  heading: string
+): GuideSectionKindMeta {
+  if (n === 0) return { kind: 'intro', eyebrow: null };
+  const h = (heading || '').toLowerCase();
+  if (h.includes('scope') || h.includes('paper pattern')) {
+    return { kind: 'scope', eyebrow: 'Start here · Paper pattern' };
+  }
+  if (h.includes('study plan')) {
+    return { kind: 'plans', eyebrow: 'Your study plan' };
+  }
+  if (h.includes('honest gap')) {
+    return { kind: 'gaps', eyebrow: 'Honest note' };
+  }
+  // Videos BEFORE subjective/objective: "Subjective videos" is a
+  // videos section, not a documents section.
+  if (h.includes('video')) {
+    return { kind: 'videos', eyebrow: 'Watch & learn' };
+  }
+  if (h.includes('subjective') || h.includes('objective')) {
+    return { kind: 'docs', eyebrow: 'Study material' };
+  }
+  if (h.includes('topic') || h.includes('ranked')) {
+    return { kind: 'topics', eyebrow: 'Topics that matter' };
+  }
+  return { kind: 'other', eyebrow: null };
+}
+
+export interface GuideJumpTarget {
+  id: string;
+  label: string;
+  kind: GuideSectionKind;
+}
+
+// "At a glance" jump targets for a guide page, in reading order:
+// paper pattern -> top topics -> study plan -> videos. Only kinds the
+// guide actually has are included.
+export function guideAtAGlance(sections: StudyGuideSection[]): GuideJumpTarget[] {
+  const want: Array<{ kind: GuideSectionKind; label: string }> = [
+    { kind: 'scope', label: 'Paper pattern' },
+    { kind: 'topics', label: 'Top topics' },
+    { kind: 'plans', label: 'Study plan' },
+    { kind: 'videos', label: 'Videos' }
+  ];
+  const out: GuideJumpTarget[] = [];
+  for (const w of want) {
+    const sec = sections.find(
+      (s) => s.n !== 0 && classifyGuideSection(s.n, s.heading).kind === w.kind
+    );
+    if (sec) out.push({ id: `guide-sec-${sec.n}`, label: w.label, kind: w.kind });
+  }
+  return out;
+}
+
+// Department prefix of a course code ("CS101" -> "CS") — used for the
+// hub's department filter chips. Derived from the code, never invented.
+export function guideDeptPrefix(code: string): string {
+  const m = (code || '').match(/^[A-Za-z]+/);
+  return m ? m[0].toUpperCase() : '';
+}
+
+// ---------------------------------------------------------------------------
 // Runtime SEO sync (called by the guide pages after their JSON loads).
 // Mirrors what the prerender wrote, so hydration never changes the
 // title, description or canonical. seoManager.ts is NOT touched (it is

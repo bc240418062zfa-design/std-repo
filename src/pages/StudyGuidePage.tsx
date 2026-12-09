@@ -1,15 +1,55 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, Loader2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, CalendarCheck, Compass, FileText, Info, ListChecks, Loader2, PlayCircle } from 'lucide-react';
 import { Course } from '../types';
 import { NotFoundPage } from './NotFoundPage';
 import { getMidtermDocsForCourse } from '../utils/midtermPrep';
 import {
   StudyGuide,
   StudyGuideIndexEntry,
+  GuideSectionKind,
   buildGuideH1,
+  classifyGuideSection,
+  guideAtAGlance,
   renderGuideTextHtml,
   syncStudyGuideSeo
 } from '../utils/studyGuideSeo';
+
+// Visual treatment per section kind — standard utilities only, so the
+// dark-theme shim in index.css maps them (never add dark: classes on
+// shimmed properties). Eyebrow + card only PRESENT the guide's own
+// structure; no guide words change.
+const KIND_CARD: Record<GuideSectionKind, string> = {
+  intro: '',
+  scope: 'border-blue-200 bg-blue-50',
+  topics: 'border-slate-200 bg-white',
+  docs: 'border-slate-200 bg-white',
+  videos: 'border-slate-200 bg-sky-50',
+  plans: 'border-amber-200 bg-amber-50',
+  gaps: 'border-slate-200 bg-slate-50',
+  other: 'border-slate-200 bg-white'
+};
+
+const KIND_EYEBROW_COLOR: Record<GuideSectionKind, string> = {
+  intro: '',
+  scope: 'text-blue-700',
+  topics: 'text-slate-500',
+  docs: 'text-slate-500',
+  videos: 'text-sky-700',
+  plans: 'text-amber-700',
+  gaps: 'text-slate-500',
+  other: ''
+};
+
+const KIND_ICON: Record<GuideSectionKind, React.ComponentType<{ className?: string }>> = {
+  intro: BookOpen,
+  scope: Compass,
+  topics: ListChecks,
+  docs: FileText,
+  videos: PlayCircle,
+  plans: CalendarCheck,
+  gaps: Info,
+  other: BookOpen
+};
 
 interface StudyGuidePageProps {
   /** Lowercase course slug from the URL, e.g. "acc311". */
@@ -102,6 +142,13 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
     };
   }, [index, guide]);
 
+  // "At a glance" jump targets — paper pattern, top topics, study plan,
+  // videos — derived from the guide's own section headings.
+  const glance = useMemo(
+    () => (guide ? guideAtAGlance(guide.sections) : []),
+    [guide]
+  );
+
   // SPA navigation for in-guide links (plain <a href> inside the
   // verbatim guide text): route internally instead of a full reload.
   // Links the page has no handler for fall through to the browser.
@@ -168,6 +215,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
 
   return (
     <div
+      id="top"
       className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10"
       onClick={handleContentClick}
     >
@@ -188,10 +236,45 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
         pattern, past-paper topics, videos and study plans, free on MIHORA VU.
       </p>
 
-      {guide.sections.map((sec) => (
-        <section key={sec.n} className="mt-8">
+      {glance.length > 0 && (
+        <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+          <p className="text-sm font-bold text-slate-900">How to use this guide</p>
+          <p className="mt-1 text-sm text-slate-600">Jump to what you need:</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {glance.map((t) => {
+              const JumpIcon = KIND_ICON[t.kind];
+              return (
+                <a
+                  key={t.id}
+                  href={`#${t.id}`}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-700"
+                >
+                  <JumpIcon className="w-4 h-4" />
+                  {t.label}
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {guide.sections.map((sec) => {
+        const meta = classifyGuideSection(sec.n, sec.heading);
+        const SectionIcon = KIND_ICON[meta.kind];
+        return (
+        <section
+          key={sec.n}
+          id={sec.n !== 0 ? `guide-sec-${sec.n}` : undefined}
+          className={sec.n !== 0 ? `mt-8 scroll-mt-24 rounded-2xl border p-5 sm:p-6 ${KIND_CARD[meta.kind]}` : 'mt-8'}
+        >
+          {sec.n !== 0 && meta.eyebrow && (
+            <p className={`flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider ${KIND_EYEBROW_COLOR[meta.kind]}`}>
+              <SectionIcon className="w-4 h-4" />
+              {meta.eyebrow}
+            </p>
+          )}
           {sec.n !== 0 && (
-            <h2 className="text-xl font-bold text-slate-900">
+            <h2 className={`text-xl font-bold text-slate-900 ${meta.eyebrow ? 'mt-1.5' : ''}`}>
               {sec.n}. {sec.heading}
             </h2>
           )}
@@ -246,7 +329,8 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
             );
           })}
         </section>
-      ))}
+        );
+      })}
 
       <section className="mt-10 p-5 bg-slate-50 border border-slate-200 rounded-2xl">
         <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
@@ -330,6 +414,12 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
           </a>
         )}
       </nav>
+
+      <p className="mt-8 text-center text-sm">
+        <a href="#top" className="text-blue-700 font-semibold hover:underline">
+          ↑ Back to top
+        </a>
+      </p>
     </div>
   );
 };
