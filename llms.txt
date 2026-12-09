@@ -50,6 +50,6 @@
 - [Midterm Prep 2026 Sitemap](https://study.mihora.tech/sitemap-midterm.xml): Complete index of 664 full-text Objective MCQs and Solved Subjective Midterm Prep pages.
 - [Documents XML Sitemap](https://study.mihora.tech/sitemap-docs.xml): Complete index of 28,328 dedicated /doc/<slug> document reader & download pages.
 
-## Midterm Study Guides — 387 Subjects
+## Midterm Study Guides — 391 Subjects
 - [VU Midterm Study Guides Hub](https://study.mihora.tech/study-guides): One midterm study guide per subject — scope, paper pattern, past-paper topics, videos and 1-day + 3-day study plans.
-- [Study Guides Sitemap](https://study.mihora.tech/sitemap-study-guides.xml): Complete index of all 387 guide pages.
+- [Study Guides Sitemap](https://study.mihora.tech/sitemap-study-guides.xml): Complete index of all 391 guide pages.
