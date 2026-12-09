@@ -42,7 +42,8 @@ import {
   classifyGuideSection,
   guideAtAGlance,
   guideDeptPrefix,
-  renderGuideTextHtml
+  renderGuideTextHtml,
+  visibleGuideSections
 } from '../src/utils/studyGuideSeo';
 
 const EXPECTED_COUNT = 391;
@@ -120,7 +121,6 @@ const GUIDE_CSS =
   'main.prerender-shell .sec-card-scope{border-color:#bfdbfe;background:#eff6ff}' +
   'main.prerender-shell .sec-card-videos{border-color:#e2e8f0;background:#f0f9ff}' +
   'main.prerender-shell .sec-card-plans{border-color:#fde68a;background:#fffbeb}' +
-  'main.prerender-shell .sec-card-gaps{border-color:#e2e8f0;background:#f8fafc}' +
   'main.prerender-shell .sec-eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .4rem}' +
   'main.prerender-shell .sec-eyebrow-scope{color:#1d4ed8}' +
   'main.prerender-shell .sec-eyebrow-videos{color:#0369a1}' +
@@ -143,7 +143,6 @@ const GUIDE_CSS =
   'html.dark main.prerender-shell .sec-card-scope{background:rgba(29,78,216,0.12);border-color:rgba(59,130,246,0.35)}' +
   'html.dark main.prerender-shell .sec-card-videos{background:rgba(14,165,233,0.10);border-color:#1E293B}' +
   'html.dark main.prerender-shell .sec-card-plans{background:rgba(217,119,6,0.10);border-color:rgba(217,119,6,0.35)}' +
-  'html.dark main.prerender-shell .sec-card-gaps{background:#0A1328;border-color:#1E293B}' +
   'html.dark main.prerender-shell .sec-eyebrow-scope{color:#7AA7F0}' +
   'html.dark main.prerender-shell .sec-eyebrow-videos{color:#38BDF8}' +
   'html.dark main.prerender-shell .sec-eyebrow-plans{color:#FBBF24}' +
@@ -252,7 +251,12 @@ function renderGuideBody(
   const subjPack = packs.find((p) => p.kind === 'subjective');
 
   let firstPara = true;
-  const sectionsHtml = guide.sections
+  // Show less (9 Dec 2026, user order): "Honest gaps" hidden, empty
+  // sections skipped — same visibleGuideSections() filter as the React
+  // page, so prerendered HTML and the hydrated page show the same
+  // sections.
+  const visibleSections = visibleGuideSections(guide.sections);
+  const sectionsHtml = visibleSections
     .map((sec) => {
       const blocksHtml = sec.blocks
         .map((b) => {
@@ -298,8 +302,8 @@ function renderGuideBody(
     .join('');
 
   // "At a glance" jump nav — same targets as the React page, from the
-  // guide's own section headings.
-  const glance = guideAtAGlance(guide.sections);
+  // guide's own section headings (visible sections only).
+  const glance = guideAtAGlance(visibleSections);
   const glanceHtml =
     glance.length > 0
       ? `<div class="glance-card"><p class="glance-title">How to use this guide</p><p class="glance-cap">Jump to what you need:</p><div class="glance-chips">${glance

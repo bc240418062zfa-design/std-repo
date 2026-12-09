@@ -11,13 +11,18 @@ import {
   classifyGuideSection,
   guideAtAGlance,
   renderGuideTextHtml,
-  syncStudyGuideSeo
+  syncStudyGuideSeo,
+  visibleGuideSections
 } from '../utils/studyGuideSeo';
 
 // Visual treatment per section kind — standard utilities only, so the
 // dark-theme shim in index.css maps them (never add dark: classes on
 // shimmed properties). Eyebrow + card only PRESENT the guide's own
 // structure; no guide words change.
+// The 'gaps' entries below are classified but never rendered:
+// visibleGuideSections() hides the "Honest gaps" section from display
+// (9 Dec 2026, user order — show less), so these keys only satisfy the
+// Record<GuideSectionKind, ...> type.
 const KIND_CARD: Record<GuideSectionKind, string> = {
   intro: '',
   scope: 'border-blue-200 bg-blue-50',
@@ -142,11 +147,20 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
     };
   }, [index, guide]);
 
-  // "At a glance" jump targets — paper pattern, top topics, study plan,
-  // videos — derived from the guide's own section headings.
-  const glance = useMemo(
-    () => (guide ? guideAtAGlance(guide.sections) : []),
+  // Sections actually shown: "Honest gaps" hidden, empty sections
+  // skipped (show less, 9 Dec 2026). Single source of truth shared
+  // with the prerender script — both renders show the same sections.
+  const visibleSections = useMemo(
+    () => (guide ? visibleGuideSections(guide.sections) : []),
     [guide]
+  );
+
+  // "At a glance" jump targets — paper pattern, top topics, study plan,
+  // videos — derived from the guide's own section headings (visible
+  // sections only; gaps was never a jump target).
+  const glance = useMemo(
+    () => guideAtAGlance(visibleSections),
+    [visibleSections]
   );
 
   // SPA navigation for in-guide links (plain <a href> inside the
@@ -258,7 +272,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
         </div>
       )}
 
-      {guide.sections.map((sec) => {
+      {visibleSections.map((sec) => {
         const meta = classifyGuideSection(sec.n, sec.heading);
         const SectionIcon = KIND_ICON[meta.kind];
         return (

@@ -401,6 +401,49 @@ export function guideDeptPrefix(code: string): string {
 }
 
 // ---------------------------------------------------------------------------
+// Show-LESS rework (9 Dec 2026, user order): guide pages show LESS.
+// The "Honest gaps" section is research bookkeeping (what the parser
+// could not verify), not study material — it is hidden from display in
+// BOTH renders. Guide JSONs are untouched: display only, no words
+// changed, no data deleted. Sections that would render empty are also
+// skipped (an empty card is clutter, not content).
+// ---------------------------------------------------------------------------
+
+/** True when a section is the "Honest gaps" bookkeeping section. */
+export function isHiddenGuideSection(n: number, heading: string): boolean {
+  return classifyGuideSection(n, heading).kind === 'gaps';
+}
+
+/** True when a section has no renderable content at all. */
+export function isEmptyGuideSection(sec: StudyGuideSection): boolean {
+  const blocks = sec.blocks || [];
+  if (blocks.length === 0) return true;
+  return blocks.every((b) => {
+    if (b.type === 'table') {
+      const rows = b.rows || [];
+      return (
+        rows.length === 0 ||
+        rows.every((r) => r.every((c) => !(c || '').trim()))
+      );
+    }
+    return !(b.text || '').trim();
+  });
+}
+
+/**
+ * Sections actually shown on a guide page, verbatim order: gaps hidden,
+ * empty sections skipped. Single source of truth for the React page and
+ * the prerender script so both renders can never drift apart.
+ */
+export function visibleGuideSections(
+  sections: StudyGuideSection[]
+): StudyGuideSection[] {
+  return (sections || []).filter(
+    (s) => !isHiddenGuideSection(s.n, s.heading) && !isEmptyGuideSection(s)
+  );
+}
+
+// ---------------------------------------------------------------------------
 // Runtime SEO sync (called by the guide pages after their JSON loads).
 // Mirrors what the prerender wrote, so hydration never changes the
 // title, description or canonical. seoManager.ts is NOT touched (it is
