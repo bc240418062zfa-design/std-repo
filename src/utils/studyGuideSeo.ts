@@ -41,14 +41,13 @@ export interface StudyGuideIndexEntry {
 
 export const BASE_URL = 'https://study.mihora.tech';
 export const GA4_MEASUREMENT_ID = 'G-87JTN1PLDL';
-// Option D (user decision 8 Dec 2026 03:13 PKT): PHY101, PSY408, PSY515
-// and PSY631 are held back entirely — both versions of each. Never publish.
-export const HELD_BACK_CODES: ReadonlySet<string> = new Set([
-  'PHY101',
-  'PSY408',
-  'PSY515',
-  'PSY631'
-]);
+// Formerly held-back codes (option D, user decision 8 Dec 2026 03:13
+// PKT): PHY101, PSY408, PSY515 and PSY631. The user delegated the
+// choice on 8 Dec 2026 ~15:24 PKT and all four are now PUBLISHED
+// (PHY101 v2, PSY408 v2, PSY515 v1, PSY631 v1), so the set is empty.
+// Kept as a guard: the prerender fails loudly if a listed code ever
+// leaks back into _index.json.
+export const HELD_BACK_CODES: ReadonlySet<string> = new Set([]);
 
 export function escapeHtmlAttr(str: string): string {
   return (str || '')
@@ -220,9 +219,9 @@ export function buildHubJsonLd(
 }
 
 // Hub meta — single source of truth for prerender + runtime.
-export const HUB_TITLE = 'VU Midterm Study Guides – 387 Subjects | MIHORA VU';
+export const HUB_TITLE = 'VU Midterm Study Guides – 391 Subjects | MIHORA VU';
 export const HUB_DESCRIPTION =
-  'Midterm study guides for 387 Virtual University subjects — scope, paper pattern, past-paper topics, videos and study plans, free on MIHORA VU.';
+  'Midterm study guides for 391 Virtual University subjects — scope, paper pattern, past-paper topics, videos and study plans, free on MIHORA VU.';
 
 // Linkify plain-text URLs inside RAW guide text, returning an HTML
 // string. Non-URL text is HTML-escaped; only two hosts ever become
@@ -292,9 +291,13 @@ export function linkifyGuideHtml(rawText: string): string {
       out += escapeHtmlAttr(m[0]);
     } else {
       const label = escapeHtmlAttr(m[0].replace(/[.,;:!?]+$/, ''));
+      // class="guide-link": bare <a> tags lose their blue colour after
+      // hydration (Tailwind preflight `a{color:inherit}` overrides the
+      // prerender's bare `a` rule), so in-text links must carry their
+      // own class to stay visibly blue + underlined in both renders.
       out += cleaned.external
-        ? `<a href="${escapeHtmlAttr(cleaned.href)}" target="_blank" rel="noopener noreferrer">${label}</a>`
-        : `<a href="${escapeHtmlAttr(cleaned.href)}">${label}</a>`;
+        ? `<a class="guide-link" href="${escapeHtmlAttr(cleaned.href)}" target="_blank" rel="noopener noreferrer">${label}</a>`
+        : `<a class="guide-link" href="${escapeHtmlAttr(cleaned.href)}">${label}</a>`;
     }
     last = m.index + m[0].length;
   }

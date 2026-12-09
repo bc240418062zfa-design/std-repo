@@ -1,7 +1,9 @@
-// Study-guides prerender (option D — 387 guides).
+// Study-guides prerender (391 guides — the 4 formerly held-back codes
+// PHY101, PSY408, PSY515, PSY631 were published 8 Dec 2026 by user
+// delegation: PHY101 v2, PSY408 v2, PSY515 v1, PSY631 v1).
 //
 // Runs AFTER scripts/prerender-routes.ts in the build chain (see
-// package.json). Reads the 387 per-subject JSONs from
+// package.json). Reads the 391 per-subject JSONs from
 // public/study-guides/ and writes one slim prerendered HTML page per
 // guide at dist/study-guide/<code>/index.html plus the hub at
 // dist/study-guides/index.html — same slim-template approach as the
@@ -14,13 +16,14 @@
 // this script re-applies the patch every run), and appends a
 // study-guides section to llms.txt / llms-full.txt (GEO context).
 //
-// FAILS LOUDLY on any count mismatch: exactly 387 guides, 387 unique
-// codes, zero held-back codes (PHY101, PSY408, PSY515, PSY631) anywhere
-// in routes, sitemap or hub. A silent short build must never look
-// like success.
+// FAILS LOUDLY on any count mismatch: exactly 391 guides, 391 unique
+// codes, no held-back codes (the former held-back set is empty — see
+// HELD_BACK_CODES in src/utils/studyGuideSeo.ts) anywhere in routes,
+// sitemap or hub. A silent short build must never look like success.
 import fs from 'fs';
 import path from 'path';
 import { extractSpaAssetTags, escapeHtmlAttr } from './doc-prerender-template';
+import { THEME_INIT_SCRIPT } from '../src/utils/theme';
 import { getMidtermDocsForCourse } from '../src/utils/midtermPrep';
 import {
   BASE_URL,
@@ -39,7 +42,7 @@ import {
   renderGuideTextHtml
 } from '../src/utils/studyGuideSeo';
 
-const EXPECTED_COUNT = 387;
+const EXPECTED_COUNT = 391;
 const BUILD_DATE = new Date().toISOString().split('T')[0];
 const GUIDES_DIR = path.resolve('public/study-guides');
 const DIST = path.resolve('dist');
@@ -49,28 +52,55 @@ function safeJson(value: unknown): string {
   return JSON.stringify(value).replace(/</g, '\\u003c');
 }
 
-// Minimal inline CSS (~1.6 KB): system font stack, 800px column, link
+// Minimal inline CSS (~2.1 KB): system font stack, 800px column, link
 // colour, table styles. Header matches the slim /doc/* template (single
 // row, 66px) so the page does not reflow when React replaces it.
+//
+// SCOPING RULE (readability fix, 8 Dec 2026): every rule is scoped
+// under .prerender-shell (a class carried ONLY by the static shell
+// elements React replaces on hydration). The old bare `a{color:#1d4ed8}`
+// rule was unlayered, so it beat every Tailwind text colour on EVERY
+// link on the page — white button text rendered blue on blue/orange
+// backgrounds (invisible), footer links rendered royal blue on dark
+// navy, the header pill rendered blue-on-navy. Bare element rules
+// must never leak into the hydrated React tree.
+// Dark shell rules (html.dark ...) keep the static shell dark before
+// hydration; the React tree is themed by src/index.css.
 const GUIDE_CSS =
   'body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0f172a;background:#fff;line-height:1.6}' +
-  'a{color:#1d4ed8}header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid #e2e8f0;height:66px}' +
-  'header nav{max-width:800px;margin:0 auto;height:64px;padding:0 1rem;display:flex;justify-content:space-between;align-items:center}' +
-  'header a.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}' +
-  'header a.brand .wm{line-height:1}header a.brand .wm b{display:block;font-weight:800;font-size:17px;letter-spacing:-.02em;color:#0f172a}' +
-  'header a.brand .wm b em{font-style:normal;color:#1d4ed8}header a.brand .wm small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.16em;color:#64748b;margin-top:2px}' +
-  'header .menu-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;min-height:44px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;color:#1e293b;font-size:12px;font-weight:600}' +
-  'header .nav-links{display:inline-flex;gap:14px;align-items:center}' +
-  'header .nav-links a{color:#475569;text-decoration:none;font-weight:600;font-size:13px;white-space:nowrap}' +
-  '@media (max-width:760px){header .nav-links{display:none}}' +
-  'header .pbar{height:2px;background:linear-gradient(to right,#1d4ed8,#0ea5e9,#f59e0b)}' +
-  'main{max-width:800px;margin:0 auto;padding:1.5rem 1rem 3rem}h1{font-size:1.5rem;line-height:1.3;overflow-wrap:break-word}' +
-  'h2{font-size:1.15rem;margin-top:2rem}h3{font-size:1rem;margin:.9rem 0 .2rem}p{margin:.6rem 0}' +
-  'table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}th,td{border:1px solid #e2e8f0;padding:.45rem .6rem;text-align:left}th{background:#f8fafc}' +
-  'ol,ul{padding-left:1.25rem}li{margin:.35rem 0}footer{border-top:1px solid #e2e8f0;padding:1rem;text-align:center;font-size:.85rem;color:#64748b}' +
-  'nav.breadcrumb{max-width:800px;margin:0 auto;padding:.7rem 1rem 0;font-size:.85rem;color:#64748b}' +
-  'section.related{margin-top:2rem;padding:1rem 1.25rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px}' +
-  'nav.prevnext{display:flex;justify-content:space-between;gap:1rem;margin-top:2rem;font-size:.92rem}';
+  '.guide-link{color:#1d4ed8;text-decoration:underline;font-weight:600}' +
+  'nav.breadcrumb a{color:#1d4ed8;text-decoration:underline}' +
+  'main.prerender-shell p a{color:#1d4ed8;text-decoration:underline}' +
+  'section.related p a{color:#1d4ed8;text-decoration:underline;font-weight:600}' +
+  'nav.prevnext a{color:#1d4ed8;text-decoration:underline;font-weight:700}' +
+  'header.prerender-shell{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid #e2e8f0;height:66px}' +
+  'header.prerender-shell nav{max-width:800px;margin:0 auto;height:64px;padding:0 1rem;display:flex;justify-content:space-between;align-items:center}' +
+  'header.prerender-shell a.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}' +
+  'header.prerender-shell a.brand .wm{line-height:1}header.prerender-shell a.brand .wm b{display:block;font-weight:800;font-size:17px;letter-spacing:-.02em;color:#0f172a}' +
+  'header.prerender-shell a.brand .wm b em{font-style:normal;color:#1d4ed8}header.prerender-shell a.brand .wm small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.16em;color:#64748b;margin-top:2px}' +
+  'header.prerender-shell .menu-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;min-height:44px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;color:#1e293b;font-size:12px;font-weight:600}' +
+  'header.prerender-shell .nav-links{display:inline-flex;gap:14px;align-items:center}' +
+  'header.prerender-shell .nav-links a{color:#475569;text-decoration:none;font-weight:600;font-size:13px;white-space:nowrap}' +
+  '@media (max-width:760px){header.prerender-shell .nav-links{display:none}}' +
+  'header.prerender-shell .pbar{height:2px;background:linear-gradient(to right,#1d4ed8,#0ea5e9,#f59e0b)}' +
+  'main.prerender-shell{max-width:800px;margin:0 auto;padding:1.5rem 1rem 3rem}main.prerender-shell h1{font-size:1.5rem;line-height:1.3;overflow-wrap:break-word}' +
+  'main.prerender-shell h2{font-size:1.15rem;margin-top:2rem}main.prerender-shell h3{font-size:1rem;margin:.9rem 0 .2rem}main.prerender-shell p{margin:.6rem 0}' +
+  'main.prerender-shell table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}main.prerender-shell th,main.prerender-shell td{border:1px solid #e2e8f0;padding:.45rem .6rem;text-align:left}main.prerender-shell th{background:#f8fafc}' +
+  'main.prerender-shell ol,main.prerender-shell ul{padding-left:1.25rem}main.prerender-shell li{margin:.35rem 0}footer.prerender-shell{border-top:1px solid #e2e8f0;padding:1rem;text-align:center;font-size:.85rem;color:#64748b}' +
+  'footer.prerender-shell a{color:#1d4ed8}nav.breadcrumb.prerender-shell{max-width:800px;margin:0 auto;padding:.7rem 1rem 0;font-size:.85rem;color:#64748b}' +
+  'main.prerender-shell section.related{margin-top:2rem;padding:1rem 1.25rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px}' +
+  'main.prerender-shell nav.prevnext{display:flex;justify-content:space-between;gap:1rem;margin-top:2rem;font-size:.92rem}' +
+  'html.dark body{background:#070D1A;color:#DCE5F2}' +
+  'html.dark header.prerender-shell{background:#0A1328;border-color:#1E293B}' +
+  'html.dark header.prerender-shell .nav-links a{color:#9AA8BF}' +
+  'html.dark header.prerender-shell a.brand .wm b{color:#F1F5F9}' +
+  'html.dark header.prerender-shell a.brand .wm small{color:#8B9AB2}' +
+  'html.dark header.prerender-shell .menu-btn{background:#0F1B2E;border-color:#24344D;color:#D5DEEB}' +
+  'html.dark .guide-link,html.dark nav.breadcrumb a,html.dark main.prerender-shell p a,html.dark section.related p a,html.dark nav.prevnext a,html.dark footer.prerender-shell a{color:#7AA7F0}' +
+  'html.dark main.prerender-shell section.related{background:#0F1B2E;border-color:#1E293B}' +
+  'html.dark main.prerender-shell th{background:#0F1B2E}html.dark main.prerender-shell th,html.dark main.prerender-shell td{border-color:#1E293B}' +
+  'html.dark footer.prerender-shell{border-color:#1E293B;color:#8B9AB2}' +
+  'html.dark nav.breadcrumb.prerender-shell{color:#8B9AB2}';
 
 const GTAG_HEAD = `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}"></script>
 <script>
@@ -105,9 +135,9 @@ const NOSCRIPT = `<noscript>
 </div>
 </noscript>`;
 
-const HEADER = `<header><nav><a href="/" class="brand"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#1E3A8A"/><path d="M17 44V22L32 34L47 22V44" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="19" r="3.5" fill="#D97706"/></svg><span class="wm"><b>MIHORA <em>VU</em></b><small>STUDY LIBRARY</small></span></a><span class="nav-links"><a href="/midterm-prep">Midterm Prep</a><a href="/study-guides">Study Guides</a><a href="/mcqs">MCQs</a><a href="/subjective">Subjective</a><a href="/past-papers">Past Papers</a><a href="/courses">Courses</a></span><span class="menu-btn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>Menu</span></nav><div class="pbar"></div></header>`;
+const HEADER = `<header class="prerender-shell"><nav><a href="/" class="brand"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#1E3A8A"/><path d="M17 44V22L32 34L47 22V44" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="19" r="3.5" fill="#D97706"/></svg><span class="wm"><b>MIHORA <em>VU</em></b><small>STUDY LIBRARY</small></span></a><span class="nav-links"><a href="/midterm-prep">Midterm Prep</a><a href="/study-guides">Study Guides</a><a href="/mcqs">MCQs</a><a href="/subjective">Subjective</a><a href="/past-papers">Past Papers</a><a href="/courses">Courses</a></span><span class="menu-btn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>Menu</span></nav><div class="pbar"></div></header>`;
 
-const FOOTER = `<footer><p>© MIHORA TECH · <a href="/about">About</a> · <a href="/disclaimer">Disclaimer</a> · <a href="/security">Privacy</a></p></footer>`;
+const FOOTER = `<footer class="prerender-shell"><p>© MIHORA TECH · <a href="/about">About</a> · <a href="/disclaimer">Disclaimer</a> · <a href="/security">Privacy</a></p></footer>`;
 
 interface Ctx {
   siteWideJsonLdNodes: Array<Record<string, unknown>>;
@@ -142,6 +172,9 @@ ${GTAG_HEAD}
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="theme-color" content="#001738">
+<!-- Theme init (dark mode): applies the saved/system theme before first
+     paint so there is no flash of the wrong theme. -->
+<script>${THEME_INIT_SCRIPT}</script>
 <style>${GUIDE_CSS}</style>
 <link rel="stylesheet" crossorigin href="${esc(ctx.spaAssets.css)}">
 <script type="application/ld+json" id="${jsonLdId}">${safeJson({
@@ -202,13 +235,13 @@ function renderGuideBody(
   const packsHtml =
     mcqsPack || subjPack
       ? `<div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem;">
-        ${mcqsPack ? `<a href="/midterm-prep/${esc(mcqsPack.filename)}" style="display: inline-block; padding: 0.65rem 1rem; background: #1d4ed8; color: #ffffff; font-weight: 700; text-decoration: none; border-radius: 8px; font-size: 0.88rem;">${esc(mcqsPack.filename)} (${mcqsPack.itemCount} MCQs)</a>` : ''}
-        ${subjPack ? `<a href="/midterm-prep/${esc(subjPack.filename)}" style="display: inline-block; padding: 0.65rem 1rem; background: #b45309; color: #ffffff; font-weight: 700; text-decoration: none; border-radius: 8px; font-size: 0.88rem;">${esc(subjPack.filename)} (${subjPack.itemCount} Q&amp;As)</a>` : ''}
+        ${mcqsPack ? `<a href="/midterm-prep/${esc(mcqsPack.filename)}" style="display: inline-block; padding: 0.65rem 1rem; background: #1d4ed8; color: #ffffff; font-weight: 700; text-decoration: none; border-radius: 8px; font-size: 0.88rem; overflow-wrap: break-word; max-width: 100%;">${esc(mcqsPack.filename)} (${mcqsPack.itemCount} MCQs)</a>` : ''}
+        ${subjPack ? `<a href="/midterm-prep/${esc(subjPack.filename)}" style="display: inline-block; padding: 0.65rem 1rem; background: #b45309; color: #ffffff; font-weight: 700; text-decoration: none; border-radius: 8px; font-size: 0.88rem; overflow-wrap: break-word; max-width: 100%;">${esc(subjPack.filename)} (${subjPack.itemCount} Q&amp;As)</a>` : ''}
       </div>`
       : '';
 
-  return `<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/study-guides">Study Guides</a> › ${esc(guide.code)}</nav>
-<main>
+  return `<nav class="breadcrumb prerender-shell" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/study-guides">Study Guides</a> › ${esc(guide.code)}</nav>
+<main class="prerender-shell">
 <h1>${esc(buildGuideH1(guide))}</h1>
 <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">${esc(guide.code)}${guide.title ? ` – ${esc(guide.title)}` : ''} midterm study guide — scope, paper pattern, past-paper topics, videos and study plans, free on MIHORA VU.</p>
 ${sectionsHtml}
@@ -216,7 +249,7 @@ ${sectionsHtml}
 <h2 style="margin-top: 0;">More ${esc(guide.code)} midterm prep</h2>
 ${packsHtml}
 <p style="margin-top: 0.75rem;">
-${hasCoursePage ? `<a href="/courses/${courseLower}">${esc(guide.code)} course page &rarr;</a> · ` : ''}<a href="/midterm-prep">${esc(guide.code)} midterm packs</a> · <a href="/study-guides">All 387 study guides</a>
+${hasCoursePage ? `<a href="/courses/${courseLower}">${esc(guide.code)} course page &rarr;</a> · ` : ''}<a href="/midterm-prep">${esc(guide.code)} midterm packs</a> · <a href="/study-guides">All 391 study guides</a>
 </p>
 </section>
 <nav class="prevnext" aria-label="More study guides">
@@ -267,8 +300,8 @@ ${head(HUB_TITLE, HUB_DESCRIPTION, canonical, jsonLd, 'mihora-guides-hub-jsonld'
 ${NOSCRIPT}
 <div id="root">
 ${HEADER}
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › Study Guides</nav>
-<main>
+<nav class="breadcrumb prerender-shell" aria-label="Breadcrumb"><a href="/">Home</a> › Study Guides</nav>
+<main class="prerender-shell">
 <h1>VU Midterm Study Guides – ${index.length} Subjects</h1>
 <p data-speakable="true" style="color: #475569; font-size: 1.05rem; line-height: 1.6;">One midterm study guide per subject: scope, paper pattern, past-paper topics, videos and 1-day + 3-day study plans — free on MIHORA VU. Pick your course below, or start from the <a href="/midterm-prep">Midterm Prep 2026 hub</a> for solved MCQ &amp; subjective question banks.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
@@ -304,7 +337,7 @@ function patchFileBoth(relPath: string, patch: (s: string) => string, label: str
 }
 
 export function prerenderStudyGuides(): void {
-  console.log('📚 Study-guides prerender: loading 387 guides…');
+  console.log('📚 Study-guides prerender: loading 391 guides…');
   if (!fs.existsSync(DIST)) {
     throw new Error('study-guides prerender: dist/ not found — run vite build + prerender-routes.ts first.');
   }
@@ -395,7 +428,7 @@ export function prerenderStudyGuides(): void {
   fs.mkdirSync(hubDir, { recursive: true });
   fs.writeFileSync(path.join(hubDir, 'index.html'), hubHtml, 'utf-8');
 
-  // Sitemap for the 387 guide pages (hub lives in sitemap-main.xml).
+  // Sitemap for the 391 guide pages (hub lives in sitemap-main.xml).
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -431,8 +464,17 @@ ${sorted
   }, 'study-guides hub URL');
 
   // GEO context: append a study-guides section to llms.txt /
-  // llms-full.txt (both regenerated by prerender-routes.ts each build;
-  // the marker makes the append idempotent).
+  // llms-full.txt (both regenerated by prerender-routes.ts each build).
+  // The section is REPLACED when present (count or slugs may have
+  // changed since the last build — append-only would go stale), else
+  // appended. The guides block always runs to EOF in both files.
+  const upsertGuidesSection = (s: string, marker: string, section: string): string => {
+    const i = s.indexOf(marker);
+    if (i === -1) return s + section;
+    // Text before the marker already ends with a blank line, so drop
+    // the section's leading newline when replacing.
+    return s.slice(0, i) + section.replace(/^\n/, '');
+  };
   const llmsSection = `\n## Midterm Study Guides — ${EXPECTED_COUNT} Subjects\n- [VU Midterm Study Guides Hub](https://study.mihora.tech/study-guides): One midterm study guide per subject — scope, paper pattern, past-paper topics, videos and 1-day + 3-day study plans.\n- [Study Guides Sitemap](https://study.mihora.tech/sitemap-study-guides.xml): Complete index of all ${EXPECTED_COUNT} guide pages.\n`;
   const llmsFullSection =
     llmsSection +
@@ -443,14 +485,14 @@ ${sorted
       )
       .join('\n')}\n`;
   patchFileBoth('llms.txt', (s) =>
-    s.includes('## Midterm Study Guides') ? s : s + llmsSection
+    upsertGuidesSection(s, '## Midterm Study Guides', llmsSection)
   , 'study-guides llms.txt section');
   patchFileBoth('llms-full.txt', (s) =>
-    s.includes('## Midterm Study Guides') ? s : s + llmsFullSection
+    upsertGuidesSection(s, '## Midterm Study Guides', llmsFullSection)
   , 'study-guides llms-full.txt section');
 
   console.log(
-    `📚 Study-guides prerender: ${written} guide pages + hub written to dist/ (held back: ${[...HELD_BACK_CODES].join(', ')}). ${withPacks} guides link to midterm packs.`
+    `📚 Study-guides prerender: ${written} guide pages + hub written to dist/. ${withPacks} guides link to midterm packs.`
   );
   console.log(
     `🗺️ sitemap-study-guides.xml written (${EXPECTED_COUNT} URLs) + sitemap index patched in dist/ and public/.`

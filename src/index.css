@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/* Dark theme — class-based variant (Tailwind v4). The `dark` class on
+   <html> (set by the <head> init script before first paint, toggled by
+   ThemeToggle, persisted in localStorage) activates every dark rule in
+   this file. Light theme is untouched: all dark rules live under
+   `html.dark` / `.dark` selectors. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Phase 2 type scale: body copy was 12px almost everywhere (text-xs),
    which is why the site read as a wall of tiny grey text. Tailwind v4
    theme tokens — xs 12→13px, sm 14→15px, base line-height relaxed.
@@ -163,6 +170,23 @@
   border-color: #1D4ED8;
   box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
   outline: none;
+}
+
+/* In-text links inside verbatim guide bodies (emitted by
+   linkifyGuideHtml in src/utils/studyGuideSeo.ts). Bare <a> tags lose
+   their blue colour after hydration — Tailwind preflight
+   `a{color:inherit}` overrides the prerender's bare `a` rule — so
+   guide links carry their own class to stay visibly blue + underlined
+   in both renders. Dark-mode colour lives with the dark theme rules
+   below (.dark .guide-link). */
+.guide-link {
+  color: #1D4ED8;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.guide-link:hover {
+  color: #1E40AF;
 }
 
 /* Multi-layered editorial card elevation */
@@ -369,4 +393,294 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
+}
+
+/* ==========================================================================
+   DARK THEME — premium STUDY MODE (8 Dec 2026)
+   --------------------------------------------------------------------------
+   Architecture (read before touching):
+   - Everything here is UNLAYERED on purpose. The prerendered pages carry
+     unlayered inline <style> blocks, and unlayered author CSS beats
+     layered Tailwind utilities regardless of specificity — so the dark
+     rules must be unlayered too, or the prerender CSS would win.
+   - The utility shim maps every light surface/text/border utility to its
+     dark value under `.dark`. It is the theming engine for the whole
+     site: pages need no per-file dark: classes for standard utilities.
+   - Explicit Tailwind `dark:` classes are used ONLY for properties the
+     shim does not map (toggle gradients/glow, rings, shadows) — a
+     `dark:` class on a shimmed property would tie with the shim and
+     lose on source order, so never add one.
+   - Semantic classes (.surface-header, .surface-inverse) cover the few
+     elements whose dark value must differ from the shim map; they are
+     defined AFTER the shim so they win ties.
+   - Light theme is untouched: no rule here applies without .dark.
+   Palette: canvas #070D1A, surfaces #0A1328 / #0F1B2E / #132242,
+   borders #1E293B, text #E8EEF7 / #B9C5D8 / #8B9AB2, amber kept warm.
+   ========================================================================== */
+
+/* Dark palette tokens */
+:root {
+  --dark-canvas: #070D1A;
+  --dark-surface-1: #0A1328;
+  --dark-surface-2: #0F1B2E;
+  --dark-surface-3: #132242;
+  --dark-border: #1E293B;
+  --dark-border-strong: #24344D;
+  --dark-text-1: #E8EEF7;
+  --dark-text-2: #B9C5D8;
+  --dark-text-3: #8B9AB2;
+  --dark-link: #7AA7F0;
+}
+
+/* Base: canvas, text, native controls */
+html.dark {
+  background-color: var(--dark-canvas);
+  color: var(--dark-text-1);
+  color-scheme: dark;
+}
+html.dark body {
+  background-color: var(--dark-canvas);
+  color: var(--dark-text-1);
+}
+html.dark :focus-visible {
+  outline-color: #60A5FA;
+}
+html.dark ::selection {
+  background: rgba(96, 165, 250, 0.35);
+  color: #F1F5F9;
+}
+
+/* Smooth theme flip: briefly animate colour changes (background /
+   border / text only — transforms and opacity are untouched, so
+   motion animations are unaffected). Removed after 350ms by theme.ts. */
+html.theme-transition,
+html.theme-transition * {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 250ms;
+  transition-timing-function: ease;
+}
+
+/* Dark scrollbars */
+html.dark ::-webkit-scrollbar-track {
+  background: #0A1328;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #24344D;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* --- Utility shim: light utility -> dark value (whole-site engine) --- */
+.dark .bg-white { background-color: #0F1B2E; }
+.dark .bg-white\/95 { background-color: rgba(15, 27, 46, 0.95); }
+.dark .bg-white\/90 { background-color: rgba(15, 27, 46, 0.90); }
+.dark .bg-white\/92 { background-color: rgba(15, 27, 46, 0.92); }
+.dark .bg-white\/85 { background-color: rgba(15, 27, 46, 0.85); }
+.dark .bg-slate-50 { background-color: #0A1328; }
+.dark .bg-slate-100 { background-color: #132242; }
+.dark .bg-slate-200 { background-color: #1E293B; }
+.dark .bg-slate-300 { background-color: #334155; }
+.dark .bg-slate-400 { background-color: #475569; }
+.dark .bg-\[\#FAF8F4\] { background-color: #0F1B2E; }
+.dark .bg-\[\#F3EFE6\] { background-color: #132242; }
+.dark .bg-\[\#EAE4D7\] { background-color: #16233A; }
+.dark .bg-\[\#F7F9FC\] { background-color: #0A1328; }
+.dark .bg-amber-50 { background-color: rgba(217, 119, 6, 0.10); }
+.dark .bg-amber-100 { background-color: rgba(217, 119, 6, 0.16); }
+.dark .bg-sky-50 { background-color: rgba(14, 165, 233, 0.10); }
+.dark .bg-sky-100 { background-color: rgba(14, 165, 233, 0.16); }
+.dark .bg-blue-50 { background-color: rgba(29, 78, 216, 0.12); }
+.dark .bg-blue-100 { background-color: rgba(29, 78, 216, 0.18); }
+.dark .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.10); }
+.dark .bg-emerald-100 { background-color: rgba(16, 185, 129, 0.16); }
+.dark .bg-green-50 { background-color: rgba(22, 163, 74, 0.10); }
+.dark .bg-rose-50 { background-color: rgba(225, 29, 72, 0.10); }
+.dark .bg-rose-100 { background-color: rgba(225, 29, 72, 0.16); }
+.dark .bg-red-50 { background-color: rgba(220, 38, 38, 0.10); }
+.dark .bg-red-100 { background-color: rgba(220, 38, 38, 0.16); }
+.dark .bg-indigo-50 { background-color: rgba(99, 102, 241, 0.10); }
+.dark .bg-teal-50 { background-color: rgba(13, 148, 136, 0.10); }
+.dark .bg-orange-50 { background-color: rgba(234, 88, 12, 0.10); }
+.dark .bg-purple-50 { background-color: rgba(147, 51, 234, 0.10); }
+.dark .bg-yellow-50 { background-color: rgba(202, 138, 4, 0.10); }
+.dark .bg-cyan-50 { background-color: rgba(8, 145, 178, 0.10); }
+.dark .hover\:bg-slate-50:hover { background-color: #132242; }
+.dark .hover\:bg-slate-100:hover { background-color: #1B2C47; }
+.dark .hover\:bg-slate-200:hover { background-color: #24344D; }
+.dark .hover\:bg-blue-50:hover { background-color: rgba(29, 78, 216, 0.16); }
+.dark .hover\:bg-sky-50:hover { background-color: rgba(14, 165, 233, 0.16); }
+.dark .hover\:bg-amber-50:hover { background-color: rgba(217, 119, 6, 0.14); }
+.dark .hover\:bg-rose-50:hover { background-color: rgba(225, 29, 72, 0.14); }
+.dark .hover\:bg-\[\#F3EFE6\]:hover { background-color: #1B2C47; }
+.dark .text-slate-950 { color: #F1F5F9; }
+.dark .text-slate-900 { color: #E8EEF7; }
+.dark .text-slate-800 { color: #D5DEEB; }
+.dark .text-slate-700 { color: #B9C5D8; }
+.dark .text-slate-600 { color: #9AA8BF; }
+.dark .text-slate-500 { color: #8B9AB2; }
+.dark .text-slate-400 { color: #71809A; }
+.dark .text-\[\#0D1B2A\] { color: #E8EEF7; }
+.dark .text-\[\#050B18\] { color: #E8EEF7; }
+.dark .text-blue-700 { color: #7AA7F0; }
+.dark .text-blue-600 { color: #60A5FA; }
+.dark .text-blue-800 { color: #93C5FD; }
+.dark .text-blue-900 { color: #BFDBFE; }
+.dark .text-amber-700 { color: #FBBF24; }
+.dark .text-amber-800 { color: #FCD34D; }
+.dark .text-amber-900 { color: #FDE68A; }
+.dark .text-amber-600 { color: #F59E0B; }
+.dark .text-emerald-700 { color: #34D399; }
+.dark .text-emerald-800 { color: #6EE7B7; }
+.dark .text-emerald-600 { color: #34D399; }
+.dark .text-sky-700 { color: #38BDF8; }
+.dark .text-sky-600 { color: #38BDF8; }
+.dark .text-rose-700 { color: #FB7185; }
+.dark .text-rose-600 { color: #FB7185; }
+.dark .text-red-600 { color: #F87171; }
+.dark .text-red-700 { color: #FCA5A5; }
+.dark .text-green-700 { color: #4ADE80; }
+.dark .text-indigo-700 { color: #A5B4FC; }
+.dark .text-teal-700 { color: #2DD4BF; }
+.dark .text-orange-700 { color: #FB923C; }
+.dark .text-purple-700 { color: #C084FC; }
+.dark .text-cyan-700 { color: #22D3EE; }
+.dark .border-slate-200 { border-color: #1E293B; }
+.dark .border-slate-100 { border-color: #16233A; }
+.dark .border-slate-300 { border-color: #334155; }
+.dark .border-\[\#E5E0D5\] { border-color: #1E293B; }
+.dark .border-\[\#DDD6C8\] { border-color: #24344D; }
+.dark .border-\[\#F0ECE3\] { border-color: #1E293B; }
+.dark .border-\[\#EFECE4\] { border-color: #1E293B; }
+.dark .border-blue-200 { border-color: rgba(59, 130, 246, 0.35); }
+.dark .border-blue-300 { border-color: rgba(59, 130, 246, 0.45); }
+.dark .border-amber-200 { border-color: rgba(217, 119, 6, 0.35); }
+.dark .border-emerald-200 { border-color: rgba(16, 185, 129, 0.35); }
+.dark .border-emerald-300 { border-color: rgba(16, 185, 129, 0.45); }
+.dark .border-rose-200 { border-color: rgba(225, 29, 72, 0.35); }
+.dark .border-red-200 { border-color: rgba(220, 38, 38, 0.35); }
+.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #16233A; }
+.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #1E293B; }
+.dark .divide-\[\#E5E0D5\] > :not([hidden]) ~ :not([hidden]) { border-color: #1E293B; }
+.dark .divide-\[\#EFECE4\] > :not([hidden]) ~ :not([hidden]) { border-color: #1E293B; }
+.dark .placeholder-slate-400::placeholder { color: #5B6B82; }
+.dark .placeholder-slate-500::placeholder { color: #66748C; }
+.dark .from-blue-50 { --tw-gradient-from: #132242; }
+.dark .via-indigo-50 { --tw-gradient-via: #132242; }
+.dark .to-sky-50 { --tw-gradient-to: #0A1328; }
+
+/* --- Semantic overrides (defined AFTER the shim so they win ties) --- */
+/* Sticky header: a touch darker than cards, so it reads as a bar. */
+.surface-header {
+  background: #FFFFFF;
+}
+.dark .surface-header {
+  background: #0A1328;
+}
+/* Buttons that must stay white in dark mode because they sit on an
+   already-dark panel (hero, midterm banner). Applied as a class in
+   App.tsx; without it the shim would turn them navy-on-navy. */
+.dark .surface-inverse {
+  background: #FFFFFF;
+  color: #0B1526;
+}
+.dark .surface-inverse:hover {
+  background: #F0F9FF;
+}
+
+/* --- Shared component classes in dark mode --- */
+.dark .surface-frosted {
+  background: #0F1B2E;
+  box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.55);
+}
+.dark .card-celestial {
+  background: #0F1B2E;
+  border-color: rgba(148, 163, 184, 0.16);
+  box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.4);
+}
+.dark .card-celestial:hover {
+  border-color: rgba(96, 165, 250, 0.45);
+  box-shadow:
+    0 16px 32px -14px rgba(0, 0, 0, 0.55),
+    0 4px 12px -4px rgba(96, 165, 250, 0.10);
+}
+.dark .card-elevated:hover {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 8px 22px -6px rgba(0, 0, 0, 0.5);
+}
+.dark .celestial-input {
+  background: #0B1526;
+  border-color: rgba(148, 163, 184, 0.28);
+  color: #E8EEF7;
+}
+.dark .celestial-input:focus {
+  background: #0F1B2E;
+  border-color: #60A5FA;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.18);
+}
+.dark .bg-celestial-canvas {
+  background-color: #070D1A;
+  background-image:
+    radial-gradient(560px 300px at 18% -6%, rgba(14, 165, 233, 0.05), transparent 65%),
+    radial-gradient(560px 320px at 84% -4%, rgba(245, 158, 11, 0.04), transparent 68%);
+}
+.dark .bg-dot-matrix {
+  background-image: radial-gradient(rgba(226, 232, 240, 0.06) 1px, transparent 1.5px);
+}
+.dark .bg-star-dust {
+  background-image: radial-gradient(rgba(226, 232, 240, 0.04) 1px, transparent 1px);
+}
+.dark .bg-academic-grid {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+}
+.dark .celestial-bezel {
+  background: linear-gradient(
+    135deg,
+    rgba(51, 65, 85, 0.9) 0%,
+    rgba(56, 189, 248, 0.22) 50%,
+    rgba(51, 65, 85, 0.9) 100%
+  );
+}
+/* In-text guide links (light: #1D4ED8). Beats the prerender's unlayered
+   .guide-link rule by specificity (.dark adds a class). */
+.dark .guide-link {
+  color: #7AA7F0;
+}
+.dark .guide-link:hover {
+  color: #93C5FD;
+}
+
+/* --- Theme toggle animation --- */
+.theme-toggle-icon {
+  transition:
+    opacity 250ms ease,
+    transform 300ms ease;
+}
+.theme-toggle-stars span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background: #FDE68A;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+.dark .theme-toggle-stars span {
+  opacity: 1;
+  animation: theme-twinkle 2.2s ease-in-out infinite;
+}
+@keyframes theme-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
 }
