@@ -497,6 +497,19 @@ html.dark ::-webkit-scrollbar-thumb:hover {
 .dark .bg-green-50 { background-color: rgba(22, 163, 74, 0.10); }
 .dark .bg-rose-50 { background-color: rgba(225, 29, 72, 0.10); }
 .dark .bg-rose-100 { background-color: rgba(225, 29, 72, 0.16); }
+/* MCQ readability fix (9 Dec 2026): option rows use opacity variants
+   (bg-slate-50/80, bg-emerald-50/90, …) that the shim above never
+   mapped, so in dark mode they kept their LIGHT background while the
+   shimmed text turned light — light-on-light, unreadable. These map
+   each variant to its base dark value (same convention as bg-white/95
+   above). Without them, unselected MCQ options wash out in dark mode
+   in both the Study and Self-Test views. */
+.dark .bg-slate-50\/40 { background-color: rgba(10, 19, 40, 0.40); }
+.dark .bg-slate-50\/50 { background-color: rgba(10, 19, 40, 0.50); }
+.dark .bg-slate-50\/70 { background-color: rgba(10, 19, 40, 0.70); }
+.dark .bg-slate-50\/80 { background-color: rgba(10, 19, 40, 0.80); }
+.dark .bg-emerald-50\/90 { background-color: rgba(16, 185, 129, 0.10); }
+.dark .bg-rose-50\/90 { background-color: rgba(225, 29, 72, 0.10); }
 .dark .bg-red-50 { background-color: rgba(220, 38, 38, 0.10); }
 .dark .bg-red-100 { background-color: rgba(220, 38, 38, 0.16); }
 .dark .bg-indigo-50 { background-color: rgba(99, 102, 241, 0.10); }
@@ -513,6 +526,10 @@ html.dark ::-webkit-scrollbar-thumb:hover {
 .dark .hover\:bg-amber-50:hover { background-color: rgba(217, 119, 6, 0.14); }
 .dark .hover\:bg-rose-50:hover { background-color: rgba(225, 29, 72, 0.14); }
 .dark .hover\:bg-\[\#F3EFE6\]:hover { background-color: #1B2C47; }
+/* MCQ readability fix (9 Dec 2026): hover opacity variants on option
+   rows — same unmapped-variant gap as the backgrounds above. */
+.dark .hover\:bg-blue-50\/30:hover { background-color: rgba(29, 78, 216, 0.16); }
+.dark .hover\:bg-blue-50\/60:hover { background-color: rgba(29, 78, 216, 0.16); }
 .dark .text-slate-950 { color: #F1F5F9; }
 .dark .text-slate-900 { color: #E8EEF7; }
 .dark .text-slate-800 { color: #D5DEEB; }
@@ -545,6 +562,21 @@ html.dark ::-webkit-scrollbar-thumb:hover {
 .dark .text-orange-700 { color: #FB923C; }
 .dark .text-purple-700 { color: #C084FC; }
 .dark .text-cyan-700 { color: #22D3EE; }
+/* MCQ readability fix (9 Dec 2026): the -950/-900 "ink" text colours
+   on option rows (correct = emerald-950, wrong pick = rose-950/900,
+   feedback = emerald-900, exam chosen = blue-950, exam submit box =
+   amber-950, retry link = rose-800) were never mapped, so in dark mode
+   they stayed near-black on the shimmed dark tinted row — dark-on-dark,
+   unreadable. Each maps to the light end of its own scale, matching the
+   neighbouring shimmed entries (e.g. text-emerald-800 -> #6EE7B7). */
+.dark .text-emerald-950 { color: #6EE7B7; }
+.dark .text-emerald-900 { color: #A7F3D0; }
+.dark .text-rose-950 { color: #FDA4AF; }
+.dark .text-rose-900 { color: #FDA4AF; }
+.dark .text-rose-800 { color: #FB7185; }
+.dark .text-blue-950 { color: #BFDBFE; }
+.dark .text-amber-950 { color: #FEF3C7; }
+.dark .hover\:text-rose-950:hover { color: #FDA4AF; }
 .dark .border-slate-200 { border-color: #1E293B; }
 .dark .border-slate-100 { border-color: #16233A; }
 .dark .border-slate-300 { border-color: #334155; }
@@ -559,6 +591,23 @@ html.dark ::-webkit-scrollbar-thumb:hover {
 .dark .border-emerald-300 { border-color: rgba(16, 185, 129, 0.45); }
 .dark .border-rose-200 { border-color: rgba(225, 29, 72, 0.35); }
 .dark .border-red-200 { border-color: rgba(220, 38, 38, 0.35); }
+/* MCQ readability fix (9 Dec 2026): border variants on option rows
+   (opacity variants, -400/-500 strengths, blue-700 chosen row, hover
+   borders) were never mapped, so in dark mode they kept light values
+   that clashed with the shimmed dark row. Values follow the existing
+   scale in this block (stronger number = stronger tint). */
+.dark .border-slate-200\/70 { border-color: #1E293B; }
+.dark .border-slate-200\/80 { border-color: #1E293B; }
+.dark .border-slate-200\/90 { border-color: #1E293B; }
+.dark .border-emerald-400 { border-color: rgba(16, 185, 129, 0.55); }
+.dark .border-emerald-500 { border-color: rgba(16, 185, 129, 0.65); }
+.dark .border-rose-300 { border-color: rgba(225, 29, 72, 0.45); }
+.dark .border-rose-400 { border-color: rgba(225, 29, 72, 0.55); }
+.dark .border-rose-500 { border-color: rgba(225, 29, 72, 0.65); }
+.dark .border-blue-700 { border-color: rgba(59, 130, 246, 0.65); }
+.dark .hover\:border-blue-300:hover { border-color: rgba(59, 130, 246, 0.45); }
+.dark .hover\:border-blue-500:hover { border-color: rgba(59, 130, 246, 0.65); }
+.dark .hover\:border-blue-700:hover { border-color: rgba(59, 130, 246, 0.65); }
 .dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #16233A; }
 .dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #1E293B; }
 .dark .divide-\[\#E5E0D5\] > :not([hidden]) ~ :not([hidden]) { border-color: #1E293B; }
