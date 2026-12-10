@@ -75,9 +75,9 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
       spotlight: 'rgba(29, 78, 216, 0.08)'
     },
     {
-      id: 'midterm-prep',
-      title: `Midterm Prep 2026 Hub (${midtermPackCount.toLocaleString()} Packs)`,
-      description: `Complete extracted Objective Important MCQs (midterm & finalterm) & Solved Subjective Q&As across ${midtermCourseCount} VU subjects.`,
+      id: 'prep-hub',
+      title: `Prep Hub (${midtermPackCount.toLocaleString()} Packs)`,
+      description: `Complete extracted Objective Important MCQs (midterm & finalterm) & Solved Subjective Q&As across ${midtermCourseCount} VU subjects — midterm and finalterm packs listed separately.`,
       icon: GraduationCap,
       iconBg: 'bg-blue-50 text-blue-700',
       hoverBorder: 'hover:border-blue-700',
@@ -293,7 +293,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#E5E0D5] hover:border-blue-700 hover:text-blue-700 text-slate-700 font-mono transition-colors"
           >
-            <span>Midterm Prep 2026 (665 URLs)</span>
+            <span>Prep Hub ({midtermPackCount.toLocaleString()} URLs)</span>
             <ExternalLink className="w-3 h-3 text-slate-400" />
           </motion.a>
           <motion.a

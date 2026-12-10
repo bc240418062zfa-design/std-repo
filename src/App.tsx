@@ -44,7 +44,7 @@ const PastPapersPage = lazy(() => import('./pages/PastPapersPage').then((m) => (
 const MCQsPage = lazy(() => import('./pages/MCQsPage').then((m) => ({ default: m.MCQsPage })));
 const SubjectivePage = lazy(() => import('./pages/SubjectivePage').then((m) => ({ default: m.SubjectivePage })));
 const DocumentViewerPage = lazy(() => import('./pages/DocumentViewerPage').then((m) => ({ default: m.DocumentViewerPage })));
-const MidtermPrepHubPage = lazy(() => import('./pages/MidtermPrepHubPage').then((m) => ({ default: m.MidtermPrepHubPage })));
+const PrepHubPage = lazy(() => import('./pages/PrepHubPage').then((m) => ({ default: m.PrepHubPage })));
 const MidtermDocPage = lazy(() => import('./pages/MidtermDocPage').then((m) => ({ default: m.MidtermDocPage })));
 const StudyGuidePage = lazy(() => import('./pages/StudyGuidePage').then((m) => ({ default: m.StudyGuidePage })));
 const StudyGuidesHubPage = lazy(() => import('./pages/StudyGuidesHubPage').then((m) => ({ default: m.StudyGuidesHubPage })));
@@ -108,7 +108,7 @@ export type AppPage =
   | 'home' 
   | 'courses' 
   | 'doc'
-  | 'midterm-prep'
+  | 'prep-hub'
   | 'midterm-doc'
   | 'study-guide'
   | 'study-guides'
@@ -131,7 +131,7 @@ const pagePathMap: Record<AppPage, string> = {
   home: '/',
   courses: '/courses',
   doc: '/doc',
-  'midterm-prep': '/midterm-prep',
+  'prep-hub': '/prep-hub',
   'midterm-doc': '/midterm-prep',
   'study-guide': '/study-guide',
   'study-guides': '/study-guides',
@@ -156,7 +156,11 @@ function getPageFromPath(): AppPage {
   if (typeof window === 'undefined') return 'home';
   const pathname = window.location.pathname.toLowerCase().replace(/\/$/, '') || '/';
   if (pathname.startsWith('/midterm-prep/')) return 'midterm-doc';
-  if (pathname === '/midterm-prep' || pathname === '/midterm-prep-2026') return 'midterm-prep';
+  if (pathname === '/prep-hub') return 'prep-hub';
+  // Old hub URL (and its 2026 alias): the hub moved to /prep-hub —
+  // the page renders the new hub; the address bar is corrected to
+  // /prep-hub/ by the mount effect and the popstate handler below.
+  if (pathname === '/midterm-prep' || pathname === '/midterm-prep-2026') return 'prep-hub';
   if (pathname.startsWith('/doc/')) return 'doc';
   if (pathname === '/study-guides') return 'study-guides';
   if (pathname.startsWith('/study-guide/')) return 'study-guide';
@@ -376,6 +380,12 @@ export default function App() {
       const nextPath = window.location.pathname;
       const cleanPath = nextPath.toLowerCase().replace(/\/$/, '') || '/';
       setCurrentPathname(nextPath);
+      // Old hub URL: the hub moved to /prep-hub — keep the address bar
+      // honest when the user lands on (or goes back to) /midterm-prep.
+      if (cleanPath === '/midterm-prep' || cleanPath === '/midterm-prep-2026') {
+        window.history.replaceState(null, '', '/prep-hub/');
+        setCurrentPathname('/prep-hub/');
+      }
       setCurrentPage(getPageFromPath());
       setSelectedMcqSetId(getMcqSetIdFromPath());
       setSelectedSubjectiveSetId(getSubjectiveSetIdFromPath());
@@ -398,6 +408,13 @@ export default function App() {
   useEffect(() => {
     try {
       const pathname = window.location.pathname.toLowerCase().replace(/\/$/, '');
+      // Old hub URL: same /prep-hub address-bar fix as the popstate
+      // handler (the prerendered redirect page covers direct visits;
+      // this covers the SPA shell).
+      if (pathname === '/midterm-prep' || pathname === '/midterm-prep-2026') {
+        window.history.replaceState(null, '', '/prep-hub/');
+        setCurrentPathname('/prep-hub/');
+      }
       if (pathname === '/vu-handouts-pdf') {
         setFilters((prev) => ({ ...prev, type: 'HANDOUT' }));
         setCurrentPage('home');
@@ -983,9 +1000,9 @@ export default function App() {
       };
     }
 
-    if (currentPage === 'midterm-prep') {
+    if (currentPage === 'prep-hub') {
       return {
-        items: [homeCrumb, { label: `Midterm Prep 2026 (${getAllMidtermPrepEntries().length.toLocaleString()} Packs)` }],
+        items: [homeCrumb, { label: `Prep Hub (${getAllMidtermPrepEntries().length.toLocaleString()} Packs)` }],
         actionLabel: 'Passing Simulator',
         actionHref: '/simulator',
         onAction: () => handleNavigate('simulator')
@@ -998,9 +1015,9 @@ export default function App() {
           items: [
             homeCrumb,
             {
-              label: 'Midterm Prep 2026',
-              href: '/midterm-prep',
-              onClick: () => handleNavigate('midterm-prep')
+              label: 'Prep Hub',
+              href: '/prep-hub',
+              onClick: () => handleNavigate('prep-hub')
             },
             {
               label: activeMidtermEntry.courseCode,
@@ -1009,24 +1026,24 @@ export default function App() {
             },
             { label: activeMidtermEntry.filename }
           ],
-          actionLabel: `All ${getAllMidtermPrepEntries().length.toLocaleString()} Midterm Packs`,
-          actionHref: '/midterm-prep',
-          onAction: () => handleNavigate('midterm-prep')
+          actionLabel: `All ${getAllMidtermPrepEntries().length.toLocaleString()} Prep Packs`,
+          actionHref: '/prep-hub',
+          onAction: () => handleNavigate('prep-hub')
         };
       }
       return {
         items: [
           homeCrumb,
           {
-            label: 'Midterm Prep 2026',
-            href: '/midterm-prep',
-            onClick: () => handleNavigate('midterm-prep')
+            label: 'Prep Hub',
+            href: '/prep-hub',
+            onClick: () => handleNavigate('prep-hub')
           },
           { label: 'Document Preview' }
         ],
-        actionLabel: 'Midterm Prep 2026',
-        actionHref: '/midterm-prep',
-        onAction: () => handleNavigate('midterm-prep')
+        actionLabel: 'Prep Hub',
+        actionHref: '/prep-hub',
+        onAction: () => handleNavigate('prep-hub')
       };
     }
 
@@ -2024,15 +2041,15 @@ export default function App() {
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {[
                       {
-                        kicker: `MIDTERM PREP 2026 · ${getAllMidtermPrepEntries().length.toLocaleString()} PACKS`,
-                        title: 'Midterm Prep 2026 Complete Hub',
+                        kicker: `PREP HUB 2026 · ${getAllMidtermPrepEntries().length.toLocaleString()} PACKS`,
+                        title: 'Prep Hub — Midterm & Finalterm Complete',
                         stat: `${getMidtermCoursesGrouped().length} Courses · Complete MCQs & Solved Subjective`,
-                        desc: `Read complete extracted Objective Important MCQs (verified answer keys) and Solved Subjective Q&As directly online across ${getMidtermCoursesGrouped().length} VU subjects.`,
-                        cta: 'Open Midterm Prep 2026',
-                        href: '/midterm-prep',
+                        desc: `Read complete extracted Objective Important MCQs (verified answer keys) and Solved Subjective Q&As directly online across ${getMidtermCoursesGrouped().length} VU subjects — midterm and finalterm packs listed separately.`,
+                        cta: 'Open Prep Hub',
+                        href: '/prep-hub',
                         icon: <GraduationCap className="w-5 h-5 text-blue-700" />,
                         iconBg: 'bg-blue-50 border-blue-200/70',
-                        onClick: () => handleNavigate('midterm-prep')
+                        onClick: () => handleNavigate('prep-hub')
                       },
                       {
                         kicker: 'OBJECTIVE MCQS BANK',
@@ -2227,8 +2244,8 @@ export default function App() {
           <CoursesPage courses={courses} onSelectCourse={handleSelectCourse} />
         )}
 
-        {/* 2A. Page: Midterm Prep 2026 Hub (/midterm-prep) */}
-        {currentPage === 'midterm-prep' && (
+        {/* 2A. Page: VU Prep Hub (/prep-hub) — replaces the old /midterm-prep hub */}
+        {currentPage === 'prep-hub' && (
           <>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
               <a
@@ -2239,7 +2256,7 @@ export default function App() {
                 <BookOpen className="w-4 h-4" /> 391 Midterm Study Guides — one per subject →
               </a>
             </div>
-            <MidtermPrepHubPage
+            <PrepHubPage
               onOpenMidtermDoc={handleOpenMidtermDoc}
               onSelectCourse={handleSelectCourse}
             />
@@ -2273,7 +2290,7 @@ export default function App() {
           <StudyGuidesHubPage
             spaNavAt={lastSpaNavAt}
             onOpenStudyGuide={handleOpenStudyGuide}
-            onOpenMidtermPrep={() => handleNavigate('midterm-prep')}
+            onOpenMidtermPrep={() => handleNavigate('prep-hub')}
           />
         )}
 
@@ -2282,7 +2299,7 @@ export default function App() {
           <MidtermDocPage
             requestedSlug={selectedMidtermSlug}
             onOpenMidtermDoc={handleOpenMidtermDoc}
-            onOpenMidtermHub={() => handleNavigate('midterm-prep')}
+            onOpenMidtermHub={() => handleNavigate('prep-hub')}
             onSelectCourse={handleSelectCourse}
             onNavigate={(p) => handleNavigate(p as AppPage)}
             onSearch={(q) => {
@@ -2424,7 +2441,7 @@ export default function App() {
           <NotFoundPage
             requestedPath={currentPathname}
             onNavigateHome={() => handleNavigate('home')}
-            onOpenMidtermPrep={() => handleNavigate('midterm-prep')}
+            onOpenMidtermPrep={() => handleNavigate('prep-hub')}
             onNavigate={(p) => handleNavigate(p as AppPage)}
             onSelectCourse={handleSelectCourse}
             onSearch={handleLibrarySearch}
@@ -2586,14 +2603,14 @@ export default function App() {
                 <ul className="space-y-2 text-slate-300">
                   <li>
                     <a
-                      href="/midterm-prep"
+                      href="/prep-hub"
                       onClick={(e) => {
                         e.preventDefault();
-                        handleNavigate('midterm-prep');
+                        handleNavigate('prep-hub');
                       }}
                       className="hover:text-white transition-colors font-semibold text-amber-300"
                     >
-                      Midterm Prep 2026 ({getAllMidtermPrepEntries().length.toLocaleString()} Packs)
+                      Prep Hub ({getAllMidtermPrepEntries().length.toLocaleString()} Packs)
                     </a>
                   </li>
                   <li>

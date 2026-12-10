@@ -127,7 +127,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const primaryLinks = [
     { id: 'home', label: 'Library', href: '/' },
     { id: 'courses', label: 'Courses', href: '/courses' },
-    { id: 'midterm-prep', label: 'Midterm Prep', href: '/midterm-prep' },
+    { id: 'prep-hub', label: 'Prep Hub', href: '/prep-hub' },
   { id: 'study-guides', label: 'Study Guides', href: '/study-guides' },
     { id: 'mcqs', label: 'MCQs', href: '/mcqs' },
     { id: 'subjective', label: 'Subjective', href: '/subjective' },
@@ -206,7 +206,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {primaryLinks.map((link) => {
             const active =
               currentPage === link.id ||
-              (link.id === 'midterm-prep' && currentPage === 'midterm-doc') ||
+              (link.id === 'prep-hub' && currentPage === 'midterm-doc') ||
               (link.id === 'study-guides' && currentPage === 'study-guide');
             return (
               <motion.a
@@ -526,17 +526,17 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </a>
 
                   <a
-                    href="/midterm-prep"
-                    onClick={(e) => handleNavClick('midterm-prep', e)}
+                    href="/prep-hub"
+                    onClick={(e) => handleNavClick('prep-hub', e)}
                     className={`w-full min-h-[44px] px-3 py-2.5 rounded-lg text-sm font-medium flex items-center justify-between transition-colors ${
-                      currentPage === 'midterm-prep' || currentPage === 'midterm-doc'
+                      currentPage === 'prep-hub' || currentPage === 'midterm-doc'
                         ? 'bg-slate-100 text-slate-950 font-semibold'
                         : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     <span className="flex items-center gap-3">
                       <GraduationCap className="w-4 h-4 text-blue-700" />
-                      <span>Midterm Prep 2026</span>
+                      <span>Prep Hub</span>
                     </span>
                     <span className="text-xs font-mono text-blue-700 tabular-nums">{getAllMidtermPrepEntries().length.toLocaleString()} Packs</span>
                   </a>

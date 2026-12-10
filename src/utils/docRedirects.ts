@@ -10,7 +10,7 @@
 //     same material where identifiable),
 //   - the course page where the course exists but no matching file does,
 //   - the topical hub (/past-papers, /vu-handouts-pdf, /courses,
-//     /midterm-prep) where no course file exists at all.
+//     /prep-hub) where no course file exists at all.
 //
 // DOC_REDIRECTS keys are /doc/ slugs; SITE_REDIRECTS keys are full
 // from-paths for everything else (root-level legacy URLs, /q/ URLs,
@@ -50,11 +50,11 @@ export const DOC_REDIRECTS: Readonly<Record<string, string>> = {
   'bt301-mega-file-for-final-term-2022-pdf': '/doc/bt301-final-term-file-by-asmat-khan-naizi-pdf',
   // Run 45: no "arsh-mughal" slugs anywhere; no CIT303 files or course.
   'cs101-mid-term-solved-papers-mega-file-by-arsh-mughal-pdf-2': '/doc/cs101-solved-mcqs-mega-file-for-mid-term-papers-with-115-pages-www-vuhelpinghands-blogspot-c-pdf',
-  'cit303-lecture-5-lecture-6-lecture-7-part-2-mcqs-ppt': '/midterm-prep',
+  'cit303-lecture-5-lecture-6-lecture-7-part-2-mcqs-ppt': '/prep-hub',
   // Run 50: ACC501 assignment mega-files; the dated jpg has no match.
   'acc501-mid-term-solved-papers-mega-file-docx': '/doc/acc501-midterm-solved-mcqs-mega-file-with-reference-by-shahzad-pdf',
   'acc501-final-term-solved-papers-mega-file-docx': '/doc/acc501-final-term-file-1-solved-by-hadi-pdf',
-  '2016-07-07-07-36-05-jpg': '/midterm-prep',
+  '2016-07-07-07-36-05-jpg': '/prep-hub',
   // Run 52: MGT613 has a course page but zero files — course page hub.
   'cs201-short-questions-important-short-questions-1': '/doc/cs201-final-term-short-notes-1-pdf',
   'pak301-final-terms-solved-papers-for-final-term-pdf': '/doc/pak301-solved-final-term-papers-docx',
@@ -165,7 +165,7 @@ export const DOC_REDIRECTS: Readonly<Record<string, string>> = {
   // mcqs-for-subject-mathematics: no single course — the MCQs bank hub.
   'mcqs-for-subject-mathematics': '/mcqs',
   // MTH242 quiz 6: no MTH242 course or file exists — midterm hub.
-  'quiz-6-mth-242': '/midterm-prep',
+  'quiz-6-mth-242': '/prep-hub',
   // MTH301 mid-term solved paper: the only MTH301 midterm paper file.
   'mth-301-mid-term-solved-paper': '/doc/mth301-midterm-subjective-paper-vusolutionpoint-com-pdf',
   // MGT502 mid-term paper: solved MGT502 midterm file 1 (closer than the
@@ -180,7 +180,7 @@ export const DOC_REDIRECTS: Readonly<Record<string, string>> = {
   // STA301 mid-term paper: solved STA301 midterm file 1.
   'sta-301-mid-term-paper': '/doc/sta301-midterm-file-1-solved-by-team-hadi-pdf',
   // MTH242 final-term solved paper: no MTH242 course or file — midterm hub.
-  'mth-242-final-term-solved-paper': '/midterm-prep',
+  'mth-242-final-term-solved-paper': '/prep-hub',
   // STA301 final-term solved paper: solved STA301 final-term file 1.
   'sta-301-final-term-solved-paper': '/doc/sta301-final-term-file-1-solved-by-team-hadi-pdf',
   // ENG503 lecture handouts: the only ENG503 handouts file in the archive.
@@ -212,24 +212,24 @@ export const DOC_REDIRECTS: Readonly<Record<string, string>> = {
   // nested <subject>-notes/chapter-N-<topic> path (no trailing slash),
   // matching the exact GSC URL form; the prerender emits them as
   // dist/doc/<subject>-notes/chapter-N-<topic>/index.html.
-  'chemistry-notes/chapter-7-electrochemistry': '/midterm-prep',
-  'physics-notes/chapter-5-circular-motion-and-gravitation': '/midterm-prep',
-  'biology-notes/chapter-2-biological-molecules': '/midterm-prep',
-  'pak-studies-notes/chapter-2-historical-background-of-pakistan': '/midterm-prep',
-  'pak-studies-notes/chapter-5-history-and-culture-of-islam': '/midterm-prep',
-  'pak-studies-notes/chapter-8-economy-of-pakistan': '/midterm-prep',
-  'chemistry-notes/chapter-1-fundamentals-of-chemistry': '/midterm-prep',
-  'pak-studies-notes/chapter-7-geography-of-pakistan': '/midterm-prep',
-  'english-notes/chapter-4-prose': '/midterm-prep',
-  'english-notes/chapter-5-poetry': '/midterm-prep',
-  'math-11-notes/chapter-5-partial-fractions': '/midterm-prep',
-  'math-11-notes/chapter-1-number-systems': '/midterm-prep',
-  'math-11-notes/chapter-2-sets-functions-and-groups': '/midterm-prep',
-  'math-11-notes/chapter-3-matrices-and-determinants': '/midterm-prep',
-  'math-11-notes/chapter-4-quadratic-equations': '/midterm-prep',
-  'math-11-notes/chapter-6-basic-statistics': '/midterm-prep',
-  'math-11-notes/chapter-7-introduction-to-trigonometry': '/midterm-prep',
-  'math-11-notes/chapter-8-projection-of-a-side-of-a-triangle': '/midterm-prep',
+  'chemistry-notes/chapter-7-electrochemistry': '/prep-hub',
+  'physics-notes/chapter-5-circular-motion-and-gravitation': '/prep-hub',
+  'biology-notes/chapter-2-biological-molecules': '/prep-hub',
+  'pak-studies-notes/chapter-2-historical-background-of-pakistan': '/prep-hub',
+  'pak-studies-notes/chapter-5-history-and-culture-of-islam': '/prep-hub',
+  'pak-studies-notes/chapter-8-economy-of-pakistan': '/prep-hub',
+  'chemistry-notes/chapter-1-fundamentals-of-chemistry': '/prep-hub',
+  'pak-studies-notes/chapter-7-geography-of-pakistan': '/prep-hub',
+  'english-notes/chapter-4-prose': '/prep-hub',
+  'english-notes/chapter-5-poetry': '/prep-hub',
+  'math-11-notes/chapter-5-partial-fractions': '/prep-hub',
+  'math-11-notes/chapter-1-number-systems': '/prep-hub',
+  'math-11-notes/chapter-2-sets-functions-and-groups': '/prep-hub',
+  'math-11-notes/chapter-3-matrices-and-determinants': '/prep-hub',
+  'math-11-notes/chapter-4-quadratic-equations': '/prep-hub',
+  'math-11-notes/chapter-6-basic-statistics': '/prep-hub',
+  'math-11-notes/chapter-7-introduction-to-trigonometry': '/prep-hub',
+  'math-11-notes/chapter-8-projection-of-a-side-of-a-triangle': '/prep-hub',
   // Batch 20 /doc/ forms (30 Nov 2026): the SAME 9 slugs as the
   // batch-20 SITE entries below, as /doc/ slugs. GSC's actual 404
   // examples are the /doc/ forms (all 10 examples in the watchdog's
@@ -253,12 +253,12 @@ export const DOC_REDIRECTS: Readonly<Record<string, string>> = {
 export const SITE_REDIRECTS: Readonly<Record<string, string>> = {
   // Run 35: root-level legacy ECO201 lecture PDFs. ECO201 has no files
   // in the archive and no course page — the study hub is the fallback.
-  '/eco-201-lecture-06-pdf': '/midterm-prep',
-  '/eco-201-lecture-07-pdf': '/midterm-prep',
-  '/eco-201-lecture-08-pdf': '/midterm-prep',
-  '/eco-201-lecture-09-pdf': '/midterm-prep',
-  '/eco-201-lecture-10-pdf': '/midterm-prep',
-  '/eco-201-lecture-11-pdf': '/midterm-prep',
+  '/eco-201-lecture-06-pdf': '/prep-hub',
+  '/eco-201-lecture-07-pdf': '/prep-hub',
+  '/eco-201-lecture-08-pdf': '/prep-hub',
+  '/eco-201-lecture-09-pdf': '/prep-hub',
+  '/eco-201-lecture-10-pdf': '/prep-hub',
+  '/eco-201-lecture-11-pdf': '/prep-hub',
   // Run 44: /q/ fundamentals pages from the forked-template era. No
   // such routes or sitemap entries exist; the courses catalog is the
   // closest subject index.
@@ -358,7 +358,7 @@ export const SITE_REDIRECTS: Readonly<Record<string, string>> = {
   '/phy101-final-term-solved-papers-pdf/': '/doc/phy101-final-term-solved-papers-pdf',
   // VU knowledge base: no such page or course — the study hub fallback
   // (same precedent as the ECO201 root-level phantoms).
-  '/vu-knowledge-base-pdf/': '/midterm-prep',
+  '/vu-knowledge-base-pdf/': '/prep-hub',
   // ENG101 handwritten notes: no handwritten file exists — the
   // ENG101 final-term notes file is the closest notes file.
   '/eng101-handwritten-notes-pdf/': '/doc/eng101-final-term-notes-pdf',
@@ -493,12 +493,12 @@ export const SITE_REDIRECTS: Readonly<Record<string, string>> = {
   // "notes" -> the literal short-notes files; eng502-treasure ->
   // the only ENG502 treasure file in the archive.
   '/assets/images/eng401-notes-pdf/': '/courses/eng401',
-  '/assets/images/eng402-notes-pdf/': '/midterm-prep',
-  '/assets/images/eng403-notes-pdf/': '/midterm-prep',
-  '/assets/images/eng404-notes-pdf/': '/midterm-prep',
-  '/assets/images/eng405-notes-pdf/': '/midterm-prep',
-  '/assets/images/eng406-notes-pdf/': '/midterm-prep',
-  '/assets/images/eng407-notes-pdf/': '/midterm-prep',
+  '/assets/images/eng402-notes-pdf/': '/prep-hub',
+  '/assets/images/eng403-notes-pdf/': '/prep-hub',
+  '/assets/images/eng404-notes-pdf/': '/prep-hub',
+  '/assets/images/eng405-notes-pdf/': '/prep-hub',
+  '/assets/images/eng406-notes-pdf/': '/prep-hub',
+  '/assets/images/eng407-notes-pdf/': '/prep-hub',
   '/assets/images/eng501-notes-pdf/': '/doc/eng501-short-notes-vuanswer-com-pdf',
   '/assets/images/eng502-notes-pdf/': '/doc/eng502-short-notes-vuanswer-com-pdf',
   '/assets/images/eng502-treasure-pdf/': '/doc/eng502-treasure-for-final-term-pdf',
@@ -634,6 +634,10 @@ export const SITE_REDIRECTS: Readonly<Record<string, string>> = {
   '/cs601-final-terms-solved-papers-pdf-1': '/past-papers',
   '/isl202-midterm-papers-2022-3-pdf': '/doc/isl202-midterm-2022-pdf',
   '/acc501-mid-term-papers-2023-pdf': '/doc/acc501-mid-term-preparation-file-pdf',
+  // Prep Hub move (11 Dec 2026): the old /midterm-prep hub is replaced
+  // by the new /prep-hub. The old hub URL redirects here; the individual
+  // pack pages (/midterm-prep/<CODE>-...-MCQs.pdf) are untouched.
+  '/midterm-prep': '/prep-hub',
 };
 
 export function getDocRedirectTarget(slug: string): string | null {

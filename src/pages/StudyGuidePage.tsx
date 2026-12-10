@@ -217,7 +217,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
         message={`We couldn't find a midterm study guide for "${code.toUpperCase()}". Browse all 391 published study guides in the Study Guides hub.`}
         requestedPath={`/study-guide/${code.toUpperCase()}`}
         onNavigateHome={() => onNavigate('home')}
-        onOpenMidtermPrep={() => onNavigate('midterm-prep')}
+        onOpenMidtermPrep={() => onNavigate('prep-hub')}
         onNavigate={onNavigate}
         onSelectCourse={onSelectCourse}
         onSearch={(q) => (onSearch ? onSearch(q) : onNavigate('home'))}
@@ -387,8 +387,8 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
             </>
           )}
           <a
-            href="/midterm-prep"
-            onClick={(e) => { e.preventDefault(); onNavigate('midterm-prep'); }}
+            href="/prep-hub"
+            onClick={(e) => { e.preventDefault(); onNavigate('prep-hub'); }}
             className="text-blue-700 font-semibold hover:underline"
           >
             {guide.code} midterm packs

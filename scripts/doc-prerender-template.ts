@@ -284,7 +284,7 @@ gtag('js', new Date());
   <p style="margin: 0; font-size: 14px; line-height: 2;">
     <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
     &nbsp;&middot;&nbsp;
-    <a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">Midterm Prep Hub</a>
+    <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
     &nbsp;&middot;&nbsp;
     <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
     &nbsp;&middot;&nbsp;
@@ -293,7 +293,7 @@ gtag('js', new Date());
 </div>
 </noscript>
 <div id="root">
-<header class="prerender-shell"><nav><a href="/" class="brand"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#1E3A8A"/><path d="M17 44V22L32 34L47 22V44" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="19" r="3.5" fill="#D97706"/></svg><span class="wm"><b>MIHORA <em>VU</em></b><small>STUDY LIBRARY</small></span></a><span class="nav-links"><a href="/midterm-prep">Midterm Prep</a><a href="/mcqs">MCQs</a><a href="/subjective">Subjective</a><a href="/past-papers">Past Papers</a><a href="/courses">Courses</a></span><span class="menu-btn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>Menu</span></nav><div class="pbar"></div></header>
+<header class="prerender-shell"><nav><a href="/" class="brand"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#1E3A8A"/><path d="M17 44V22L32 34L47 22V44" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="19" r="3.5" fill="#D97706"/></svg><span class="wm"><b>MIHORA <em>VU</em></b><small>STUDY LIBRARY</small></span></a><span class="nav-links"><a href="/prep-hub">Prep Hub</a><a href="/mcqs">MCQs</a><a href="/subjective">Subjective</a><a href="/past-papers">Past Papers</a><a href="/courses">Courses</a></span><span class="menu-btn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>Menu</span></nav><div class="pbar"></div></header>
 <nav class="breadcrumb prerender-shell" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/courses">Courses</a> › <a href="/courses/${esc(courseLower)}">${esc(code)}</a> › ${esc(enriched.displayName)}</nav>
 <main class="prerender-shell">
 <h1>${esc(enriched.displayName)}</h1>
@@ -305,7 +305,7 @@ gtag('js', new Date());
 ${textHtml}
 ${prevNextHtml}
 ${relatedHtml}
-<p><a href="/courses/${esc(courseLower)}">All ${esc(code)} files</a> · <a href="/midterm-prep">Midterm Prep 2026</a> · <a href="/vu-mcqs-bank">MCQs Bank</a></p>
+<p><a href="/courses/${esc(courseLower)}">All ${esc(code)} files</a> · <a href="/prep-hub">Prep Hub</a> · <a href="/vu-mcqs-bank">MCQs Bank</a></p>
 </main>
 <footer class="prerender-shell"><p>© MIHORA TECH · <a href="/about">About</a> · <a href="/disclaimer">Disclaimer</a> · <a href="/security">Privacy</a></p></footer>
 </div>

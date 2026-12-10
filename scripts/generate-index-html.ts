@@ -50,8 +50,8 @@ const fullHtml = `<!doctype html>
       gtag('js', new Date());
       // Record the first page_view at this page's prerendered canonical
       // path, not at the raw served URL. GitHub Pages serves directory
-      // pages at the slashed URL (/midterm-prep/) while the SPA's manual
-      // page_view (seoManager) uses the canonical (/midterm-prep) — the
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
       // same content was splitting across two Analytics rows (same for
       // ?_rsc= and case variants, which the canonical also strips). The
       // 404 shell's canonical is '/' while its real URL is the missing
@@ -287,7 +287,7 @@ const fullHtml = `<!doctype html>
       <p style="margin: 0; font-size: 14px; line-height: 2;">
         <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
         &nbsp;&middot;&nbsp;
-        <a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">Midterm Prep Hub</a>
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
         &nbsp;&middot;&nbsp;
         <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
         &nbsp;&middot;&nbsp;
@@ -304,7 +304,7 @@ const fullHtml = `<!doctype html>
             <span style="line-height: 1;"><span style="display: block; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; color: #0f172a;">MIHORA <span style="color: #1d4ed8;">VU</span></span><span style="display: block; font-size: 9.5px; font-weight: 600; letter-spacing: 0.16em; color: #64748b; margin-top: 2px;">STUDY LIBRARY</span></span>
           </a>
           <span class="shell-nav-links" style="display: inline-flex; align-items: center; gap: 1.1rem; font-size: 13px; font-weight: 600;">
-            <a href="/midterm-prep" style="color: #1d4ed8; text-decoration: none; white-space: nowrap;">Midterm Prep</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; white-space: nowrap;">Prep Hub</a>
             <a href="/mcqs" style="color: #475569; text-decoration: none; white-space: nowrap;">MCQs</a>
             <a href="/subjective" style="color: #475569; text-decoration: none; white-space: nowrap;">Subjective</a>
             <a href="/past-papers" style="color: #475569; text-decoration: none; white-space: nowrap;">Past Papers</a>
@@ -336,7 +336,7 @@ const fullHtml = `<!doctype html>
           <a href="/vu-assignment-solution-2026" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Assignments 2026</a>
           <a href="/past-papers" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Moaaz Papers</a>
           <a href="/past-papers" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Waqar Siddhu</a>
-          <a href="/midterm-prep" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Midterms</a>
+          <a href="/prep-hub" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Midterms</a>
           <a href="/past-papers" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Final Term</a>
           <a href="/vu-handouts-pdf" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Handouts</a>
         </div>
@@ -479,7 +479,7 @@ const fullHtml = `<!doctype html>
       <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
         <p style="font-size: 0.9rem; color: #cbd5e1;">
           <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> ·
-          <a href="/midterm-prep" style="color: #cbd5e1; text-decoration: none;">Midterm Prep 2026</a> ·
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> ·
           <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> ·
           <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> ·
           <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> ·
