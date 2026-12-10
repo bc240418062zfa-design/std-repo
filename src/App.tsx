@@ -61,6 +61,8 @@ import type { DocSlugEntry } from './utils/docSlugBase';
 import {
   extractMidtermSlugFromPath,
   findMidtermEntryBySlug,
+  getAllMidtermPrepEntries,
+  getMidtermCoursesGrouped,
   getMidtermDocsForCourse
 } from './utils/midtermPrep';
 import {
@@ -983,7 +985,7 @@ export default function App() {
 
     if (currentPage === 'midterm-prep') {
       return {
-        items: [homeCrumb, { label: 'Midterm Prep 2026 (664 Packs)' }],
+        items: [homeCrumb, { label: `Midterm Prep 2026 (${getAllMidtermPrepEntries().length.toLocaleString()} Packs)` }],
         actionLabel: 'Passing Simulator',
         actionHref: '/simulator',
         onAction: () => handleNavigate('simulator')
@@ -1007,7 +1009,7 @@ export default function App() {
             },
             { label: activeMidtermEntry.filename }
           ],
-          actionLabel: 'All 664 Midterm Packs',
+          actionLabel: `All ${getAllMidtermPrepEntries().length.toLocaleString()} Midterm Packs`,
           actionHref: '/midterm-prep',
           onAction: () => handleNavigate('midterm-prep')
         };
@@ -2022,10 +2024,10 @@ export default function App() {
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {[
                       {
-                        kicker: 'MIDTERM PREP 2026 · 664 PACKS',
+                        kicker: `MIDTERM PREP 2026 · ${getAllMidtermPrepEntries().length.toLocaleString()} PACKS`,
                         title: 'Midterm Prep 2026 Complete Hub',
-                        stat: '332 Courses · Complete MCQs & Solved Subjective',
-                        desc: 'Read complete extracted Objective Important MCQs (verified answer keys) and Solved Subjective Q&As directly online across 332 VU subjects.',
+                        stat: `${getMidtermCoursesGrouped().length} Courses · Complete MCQs & Solved Subjective`,
+                        desc: `Read complete extracted Objective Important MCQs (verified answer keys) and Solved Subjective Q&As directly online across ${getMidtermCoursesGrouped().length} VU subjects.`,
                         cta: 'Open Midterm Prep 2026',
                         href: '/midterm-prep',
                         icon: <GraduationCap className="w-5 h-5 text-blue-700" />,
@@ -2591,7 +2593,7 @@ export default function App() {
                       }}
                       className="hover:text-white transition-colors font-semibold text-amber-300"
                     >
-                      Midterm Prep 2026 (664 Packs)
+                      Midterm Prep 2026 ({getAllMidtermPrepEntries().length.toLocaleString()} Packs)
                     </a>
                   </li>
                   <li>

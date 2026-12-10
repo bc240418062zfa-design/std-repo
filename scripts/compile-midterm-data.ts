@@ -159,11 +159,38 @@ export function compileMidtermData() {
       '  </url>'
     );
   }
+
+  // Packs with no Drive link (new midterm packs for new courses, and all
+  // finalterm packs) never appear in clientRecords — append them from the
+  // prep index so a regeneration does not silently drop them from the
+  // sitemap.
+  const driveFilenames = new Set(clientRecords.map((r) => r.filename.toLowerCase()));
+  let extraSitemapUrls = 0;
+  try {
+    const prepIndex = JSON.parse(
+      fs.readFileSync(path.resolve('src/data/midterm-prep-index.json'), 'utf-8')
+    ) as Array<{ filename: string }>;
+    for (const e of prepIndex) {
+      if (driveFilenames.has(e.filename.toLowerCase())) continue;
+      const pageUrl = `https://study.mihora.tech/midterm-prep/${encodeURIComponent(e.filename)}`;
+      sitemapLines.push(
+        '  <url>',
+        `    <loc>${pageUrl}</loc>`,
+        '    <lastmod>2026-12-10</lastmod>',
+        '    <changefreq>monthly</changefreq>',
+        '    <priority>0.85</priority>',
+        '  </url>'
+      );
+      extraSitemapUrls++;
+    }
+  } catch {
+    console.warn('Could not load midterm-prep-index.json for extra sitemap entries; continuing with Drive-linked records only.');
+  }
   sitemapLines.push('</urlset>');
 
   const sitemapOutPath = path.resolve('public/sitemap-midterm.xml');
   fs.writeFileSync(sitemapOutPath, sitemapLines.join('\n'), 'utf-8');
-  console.log(`Generated sitemap at ${sitemapOutPath} with ${clientRecords.length + 1} URLs.`);
+  console.log(`Generated sitemap at ${sitemapOutPath} with ${clientRecords.length + 1 + extraSitemapUrls} URLs.`);
 }
 
 compileMidtermData();

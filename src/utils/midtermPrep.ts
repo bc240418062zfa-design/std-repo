@@ -42,6 +42,7 @@ export function getMidtermCoursesGrouped(): Array<{
   faculty: string;
   mcqsEntry?: MidtermPrepIndexEntry;
   subjectiveEntry?: MidtermPrepIndexEntry;
+  finaltermEntry?: MidtermPrepIndexEntry;
   topics: string[];
 }> {
   const result: Array<{
@@ -50,13 +51,15 @@ export function getMidtermCoursesGrouped(): Array<{
     faculty: string;
     mcqsEntry?: MidtermPrepIndexEntry;
     subjectiveEntry?: MidtermPrepIndexEntry;
+    finaltermEntry?: MidtermPrepIndexEntry;
     topics: string[];
   }> = [];
 
   for (const [courseCode, list] of entriesByCourse.entries()) {
-    const mcqsEntry = list.find((e) => e.kind === 'mcqs');
+    const mcqsEntry = list.find((e) => e.kind === 'mcqs' && e.term !== 'finalterm');
     const subjectiveEntry = list.find((e) => e.kind === 'subjective');
-    const primary = mcqsEntry || subjectiveEntry!;
+    const finaltermEntry = list.find((e) => e.kind === 'mcqs' && e.term === 'finalterm');
+    const primary = mcqsEntry || subjectiveEntry || finaltermEntry!;
     const topicSet = new Set<string>([
       ...(mcqsEntry?.topics || []),
       ...(subjectiveEntry?.topics || [])
@@ -68,6 +71,7 @@ export function getMidtermCoursesGrouped(): Array<{
       faculty: primary.faculty,
       mcqsEntry,
       subjectiveEntry,
+      finaltermEntry,
       topics: Array.from(topicSet)
     });
   }
@@ -135,6 +139,12 @@ export function getPastPaperDocLinks(courseCode: string): PastPaperDocLink[] {
 
 export function getMidtermSiblingEntry(entry: MidtermPrepIndexEntry): MidtermPrepIndexEntry | null {
   const list = entriesByCourse.get(entry.courseCode.toUpperCase()) || [];
+  // A finalterm pack's natural sibling is the same course's midterm MCQ
+  // pack (same kind, other term); every other pack keeps the old rule
+  // (first pack of a different kind — the subjective pack).
+  if (entry.term === 'finalterm') {
+    return list.find((item) => item.kind === 'mcqs' && item.term !== 'finalterm') || list.find((item) => item.kind !== entry.kind) || null;
+  }
   return list.find((item) => item.kind !== entry.kind) || null;
 }
 

@@ -27,6 +27,7 @@ import { MidtermDocPayload } from '../types/midterm';
 import { NotFoundPage } from './NotFoundPage';
 import {
   findMidtermEntryBySlug,
+  getAllMidtermPrepEntries,
   getMidtermCoursePrefixNeighbors,
   getMidtermSiblingEntry,
   getPastPaperDocLinks,
@@ -218,6 +219,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
         headerTitle: docData.headerTitle,
         subtitle: docData.subtitle,
         kind: entry.kind,
+        term: entry.term,
         topicFilter: selectedTopic === 'ALL' ? null : selectedTopic,
         pageUrl: window.location.href,
         mcqs: entry.kind === 'mcqs' ? filteredMcqs : undefined,
@@ -234,7 +236,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
     return (
       <NotFoundPage
         title="Midterm Preparation File Not Found"
-        message={`We couldn't locate a midterm preparation file matching "${requestedSlug}". Browse all 664 solved objective & subjective packs in the Midterm Prep 2026 Hub.`}
+        message={`We couldn't locate a midterm preparation file matching "${requestedSlug}". Browse all ${getAllMidtermPrepEntries().length.toLocaleString()} solved objective & subjective packs in the Midterm Prep 2026 Hub.`}
         requestedPath={`/midterm-prep/${requestedSlug}`}
         onNavigateHome={() => onNavigate('home')}
         onOpenMidtermPrep={onOpenMidtermHub}
@@ -271,8 +273,8 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
             </a>
 
             <div className="text-[12px] font-mono font-semibold text-amber-300 uppercase tracking-wider tabular-nums">
-              {entry.courseCode} · {isMcq ? 'OBJECTIVE MCQS BANK' : 'SOLVED SUBJECTIVE Q&AS'} · {entry.itemCount}{' '}
-              {isMcq ? 'QUESTIONS' : 'SOLVED Q&AS'} · {entry.pageCount} PAGES
+              {entry.courseCode} · {entry.term === 'finalterm' ? 'FINALTERM MCQS BANK' : isMcq ? 'OBJECTIVE MCQS BANK' : 'SOLVED SUBJECTIVE Q&AS'} · {entry.itemCount}{' '}
+              {isMcq ? 'QUESTIONS' : 'SOLVED Q&AS'}{entry.pageCount > 0 ? ` · ${entry.pageCount} PAGES` : ''}
             </div>
           </div>
 
@@ -284,7 +286,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
             >
               {entry.courseCode} — {entry.courseTitle}:{' '}
               <span className={isMcq ? 'text-sky-300' : 'text-amber-300'}>
-                {isMcq ? 'Midterm Important MCQs' : 'Midterm Important Subjective (Solved)'}
+                {entry.term === 'finalterm' ? 'Finalterm Important MCQs' : isMcq ? 'Midterm Important MCQs' : 'Midterm Important Subjective (Solved)'}
               </span>
             </h1>
             <p className="text-sm text-slate-300 max-w-3xl leading-relaxed">
@@ -313,7 +315,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                   <FileText className="w-4 h-4 text-amber-700" />
                 )}
                 <span>
-                  Switch to {siblingEntry.kind === 'mcqs' ? `Important MCQs (${siblingEntry.itemCount})` : `Solved Subjective (${siblingEntry.itemCount})`}
+                  Switch to {siblingEntry.kind === 'mcqs' ? `${siblingEntry.term === 'finalterm' ? 'Finalterm' : 'Midterm'} Important MCQs (${siblingEntry.itemCount})` : `Solved Subjective (${siblingEntry.itemCount})`}
                 </span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>
@@ -937,7 +939,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                   >
                     <div className="min-w-0">
                       <div className="text-[12px] font-mono font-semibold text-blue-700 tabular-nums">
-                        {n.courseCode} · {n.kind === 'mcqs' ? 'MCQs' : 'Subjective'} · {n.itemCount} Qs
+                        {n.courseCode} · {n.term === 'finalterm' ? 'Finalterm MCQs' : n.kind === 'mcqs' ? 'Midterm MCQs' : 'Subjective'} · {n.itemCount} Qs
                       </div>
                       <div className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-blue-700 leading-snug mt-0.5">
                         {n.courseTitle}

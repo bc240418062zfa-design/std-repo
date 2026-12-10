@@ -1,6 +1,7 @@
 import { Course, McqSet, Resource, SubjectiveSet } from '../types';
 import { MidtermPrepIndexEntry } from '../types/midterm';
 import { enrichDocumentMetadata } from './docEnricher';
+import { getAllMidtermPrepEntries, getMidtermCoursesGrouped } from './midtermPrep';
 import {
   buildDocJsonLdGraph,
   buildDocMetaDescription,
@@ -122,16 +123,19 @@ export function syncRouteSeo({
 
   if (page === 'midterm-doc' && selectedMidtermEntry) {
     const isMcq = selectedMidtermEntry.kind === 'mcqs';
+    const isFinalterm = selectedMidtermEntry.term === 'finalterm';
+    const termWord = isFinalterm ? 'Finalterm' : 'Midterm';
+    const termLower = isFinalterm ? 'finalterm' : 'midterm';
     canonicalPath = `/midterm-prep/${selectedMidtermEntry.filename}`;
     title = isMcq
-      ? `${selectedMidtermEntry.courseCode} Midterm Important MCQs (${selectedMidtermEntry.itemCount} Qs) | MIHORA VU`
+      ? `${selectedMidtermEntry.courseCode} ${termWord} Important MCQs (${selectedMidtermEntry.itemCount} Qs) | MIHORA VU`
       : `${selectedMidtermEntry.courseCode} Midterm Subjective (${selectedMidtermEntry.itemCount} Q&As) | MIHORA VU`;
     desc = isMcq
-      ? `Read all ${selectedMidtermEntry.itemCount} solved ${selectedMidtermEntry.courseCode} Midterm Important MCQs (${selectedMidtermEntry.courseTitle}) with verified answer keys directly on-page, free, no login.`
+      ? `Read all ${selectedMidtermEntry.itemCount} solved ${selectedMidtermEntry.courseCode} ${termWord} Important MCQs (${selectedMidtermEntry.courseTitle}) with verified answer keys directly on-page, free, no login.`
       : `Read all ${selectedMidtermEntry.itemCount} solved ${selectedMidtermEntry.courseCode} Midterm Important Subjective Q&As (${selectedMidtermEntry.courseTitle}) with model answers directly on-page, free, no login.`;
-    keywords = `${selectedMidtermEntry.courseCode} midterm important ${
+    keywords = `${selectedMidtermEntry.courseCode} ${termLower} important ${
       isMcq ? 'mcqs' : 'subjective'
-    }, ${selectedMidtermEntry.courseCode} midterm solved, ${selectedMidtermEntry.courseTitle} midterm preparation, ${selectedMidtermEntry.courseCode} past papers 2026, mihora vu`;
+    }, ${selectedMidtermEntry.courseCode} ${termLower} solved, ${selectedMidtermEntry.courseTitle} ${termLower} preparation, ${selectedMidtermEntry.courseCode} past papers 2026, mihora vu`;
     breadcrumbs.push(
       { name: 'Midterm Prep 2026', item: `${BASE_URL}/midterm-prep` },
       { name: selectedMidtermEntry.courseCode, item: `${BASE_URL}/courses/${selectedMidtermEntry.courseCode.toLowerCase()}` },
@@ -141,7 +145,7 @@ export function syncRouteSeo({
       '@type': isMcq ? 'Quiz' : 'LearningResource',
       '@id': `${BASE_URL}${canonicalPath}#resource`,
       name: `${selectedMidtermEntry.courseCode} – ${selectedMidtermEntry.courseTitle} (${
-        isMcq ? 'Midterm Important MCQs' : 'Midterm Important Subjective Solved'
+        isMcq ? `${termWord} Important MCQs` : 'Midterm Important Subjective Solved'
       })`,
       description: desc,
       learningResourceType: isMcq ? 'Practice Quiz & MCQ Bank' : 'Solved Subjective Exam Q&As',
@@ -154,18 +158,18 @@ export function syncRouteSeo({
     });
   } else if (page === 'midterm-prep') {
     canonicalPath = '/midterm-prep';
-    title = 'VU Midterm Past Papers 2026 – 664 Solved MCQs & Subjective';
+    title = `VU Midterm & Finalterm Past Papers 2026 – ${getAllMidtermPrepEntries().length} Solved MCQs & Subjective`;
     desc =
-      'VU midterm past papers 2026: 664 solved packs across 332 courses — verified MCQs with answer keys and subjective Q&As, free to read directly online, no login.';
+      `VU midterm & finalterm past papers 2026: ${getAllMidtermPrepEntries().length} solved packs across ${getMidtermCoursesGrouped().length} courses — verified MCQs with answer keys and subjective Q&As, free to read directly online, no login.`;
     keywords =
-      'vu midterm preparation 2026, vu midterm important mcqs, vu midterm important subjective solved, vu midterm solved question banks, acc311 midterm mcqs, cs101 midterm mcqs, cs201 midterm solved, mihora vu';
+      'vu midterm preparation 2026, vu finalterm preparation 2026, vu midterm important mcqs, vu finalterm important mcqs, vu midterm important subjective solved, vu midterm solved question banks, acc311 midterm mcqs, cs101 midterm mcqs, cs201 midterm solved, mihora vu';
     breadcrumbs.push({ name: 'Midterm Prep 2026', item: `${BASE_URL}/midterm-prep` });
     graphNodes.push({
       '@type': 'CollectionPage',
       '@id': `${BASE_URL}/midterm-prep#collection`,
-      name: 'VU Midterm Past Papers 2026 – 664 Solved Question Banks',
+      name: `VU Midterm & Finalterm Past Papers 2026 – ${getAllMidtermPrepEntries().length} Solved Question Banks`,
       description: desc,
-      numberOfItems: 664
+      numberOfItems: getAllMidtermPrepEntries().length
     });
   } else if (page === 'doc' && selectedDoc) {
     const enriched = enrichDocumentMetadata(selectedDoc);

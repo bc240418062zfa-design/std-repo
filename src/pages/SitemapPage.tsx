@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { ScrollReveal, StaggerGrid, StaggerItem, SpotlightCard, EASE_OUT_EXPO } from '../components/MotionPrimitives';
 import { CelestialPageHeader } from '../components/CelestialBackdrop';
+import { getAllMidtermPrepEntries, getMidtermCoursesGrouped } from '../utils/midtermPrep';
 
 interface SitemapPageProps {
   courses: Course[];
@@ -49,6 +50,9 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
     return Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0]));
   }, [courses, sitemapSearch]);
 
+  const midtermPackCount = getAllMidtermPrepEntries().length;
+  const midtermCourseCount = getMidtermCoursesGrouped().length;
+
   const portalSections = [
     {
       id: 'home',
@@ -72,8 +76,8 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
     },
     {
       id: 'midterm-prep',
-      title: 'Midterm Prep 2026 Hub (664 Packs)',
-      description: 'Complete extracted Objective Important MCQs & Solved Subjective Q&As across 332 VU subjects.',
+      title: `Midterm Prep 2026 Hub (${midtermPackCount.toLocaleString()} Packs)`,
+      description: `Complete extracted Objective Important MCQs (midterm & finalterm) & Solved Subjective Q&As across ${midtermCourseCount} VU subjects.`,
       icon: GraduationCap,
       iconBg: 'bg-blue-50 text-blue-700',
       hoverBorder: 'hover:border-blue-700',

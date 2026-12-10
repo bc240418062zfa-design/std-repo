@@ -29,6 +29,7 @@ import { EASE_OUT_EXPO } from './MotionPrimitives';
 import { mcqSets } from '../data/mcqs';
 import { subjectiveSets } from '../data/subjective';
 import coursesData from '../data/courses.json';
+import { getAllMidtermPrepEntries } from '../utils/midtermPrep';
 
 const TOTAL_MCQ_QS = mcqSets.reduce((sum, s) => sum + s.questions.length, 0);
 const TOTAL_SUB_QS = subjectiveSets.reduce((sum, s) => sum + s.questions.length, 0);
@@ -537,7 +538,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <GraduationCap className="w-4 h-4 text-blue-700" />
                       <span>Midterm Prep 2026</span>
                     </span>
-                    <span className="text-xs font-mono text-blue-700 tabular-nums">664 Packs</span>
+                    <span className="text-xs font-mono text-blue-700 tabular-nums">{getAllMidtermPrepEntries().length.toLocaleString()} Packs</span>
                   </a>
 
                   <a

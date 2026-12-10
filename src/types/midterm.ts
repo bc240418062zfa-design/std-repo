@@ -22,6 +22,8 @@ export interface MidtermDocPayload {
   courseTitle: string;
   faculty: string;
   kind: 'mcqs' | 'subjective';
+  /** Exam term. Absent = midterm (all legacy packs). */
+  term?: 'midterm' | 'finalterm';
   headerTitle: string;
   subtitle: string;
   pageCount: number;
@@ -40,6 +42,8 @@ export interface MidtermPrepIndexEntry {
   courseTitle: string;
   faculty: string;
   kind: 'mcqs' | 'subjective';
+  /** Exam term. Absent = midterm (all legacy packs). */
+  term?: 'midterm' | 'finalterm';
   pageCount: number;
   itemCount: number;
   topics: string[];

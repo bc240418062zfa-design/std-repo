@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { deriveSearchQuery, resolveLegacyTarget } from '../utils/phantomFallback';
 import { trackFormSubmit, trackSearch } from '../utils/analytics';
+import { getAllMidtermPrepEntries } from '../utils/midtermPrep';
 
 interface NotFoundPageProps {
   /** The path the visitor tried to open, shown back to them (e.g. "/psy101-notes"). */
@@ -202,7 +203,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:underline cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Browse all 664 midterm packs</span>
+          <span>Browse all {getAllMidtermPrepEntries().length.toLocaleString()} midterm packs</span>
         </button>
       </section>
     </div>

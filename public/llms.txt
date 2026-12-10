@@ -9,9 +9,9 @@
 - [Subjective Fast-Learning Studio](https://study.mihora.tech/subjective): Structured 2, 3, and 5-mark subjective preparation with 10-second memory hooks, examiner rubrics, cram sheets, and all 455 subject hubs.
 - [Solved Past Papers Hub](https://study.mihora.tech/past-papers): Curated Moaaz, Waqar Siddhu, and student exam memory archives.
 
-## Midterm Prep 2026 — 664 Solved Question Banks (62,299 Questions)
-- [Midterm Prep 2026 Hub](https://study.mihora.tech/midterm-prep): 664 verified packs across 332 courses — 49,423 solved Objective MCQs with verified answer keys and 12,876 solved Subjective Q&As with model answers, readable in full directly on-page, free, no login.
-- [Midterm Prep Sitemap](https://study.mihora.tech/sitemap-midterm.xml): Complete index of all 664 midterm pack pages.
+## Midterm & Finalterm Prep 2026 — 975 Solved Question Banks (173,966 Questions)
+- [Midterm Prep 2026 Hub](https://study.mihora.tech/midterm-prep): 975 verified packs across 382 courses — 107,918 solved Midterm MCQs and 53,172 solved Finalterm MCQs with verified answer keys and 12,876 solved Subjective Q&As with model answers, readable in full directly on-page, free, no login.
+- [Midterm Prep Sitemap](https://study.mihora.tech/sitemap-midterm.xml): Complete index of all 975 midterm & finalterm pack pages.
 
 ## Policy & Academic Calculators
 - [20% Two-Half Passing Marks Simulator](https://study.mihora.tech/simulator): Calculates minimum Final-Term marks required under VU's mandatory 20% First-Half and 20% Final-Term rule.
@@ -45,9 +45,9 @@
 - **Turnitin Originality Ceiling**: Submissions must remain strictly under 19% similarity to avoid automated zero marks.
 
 ## Optional Deep Context
-- [Full Catalog Dossier (llms-full.txt)](https://study.mihora.tech/llms-full.txt): Complete list of interactive MCQ studios, Subjective Fast-Learning sets, all 664 Midterm Prep packs, and top accredited VU courses.
-- [XML Sitemap](https://study.mihora.tech/sitemap.xml): Full index of 1158 canonical routes.
-- [Midterm Prep 2026 Sitemap](https://study.mihora.tech/sitemap-midterm.xml): Complete index of 664 full-text Objective MCQs and Solved Subjective Midterm Prep pages.
+- [Full Catalog Dossier (llms-full.txt)](https://study.mihora.tech/llms-full.txt): Complete list of interactive MCQ studios, Subjective Fast-Learning sets, all 975 Midterm & Finalterm Prep packs, and top accredited VU courses.
+- [XML Sitemap](https://study.mihora.tech/sitemap.xml): Full index of 1469 canonical routes.
+- [Midterm Prep 2026 Sitemap](https://study.mihora.tech/sitemap-midterm.xml): Complete index of 975 full-text Objective MCQs and Solved Subjective Midterm Prep pages.
 - [Documents XML Sitemap](https://study.mihora.tech/sitemap-docs.xml): Complete index of 28,328 dedicated /doc/<slug> document reader & download pages.
 
 ## Midterm Study Guides — 391 Subjects
