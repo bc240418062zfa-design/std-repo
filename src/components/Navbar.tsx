@@ -286,7 +286,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       {item.icon}
                       <div>
                         <div className="text-xs font-semibold text-slate-900">{item.title}</div>
-                        <div className="text-[11px] text-slate-500 mt-0.5">{item.desc}</div>
+                        <div className="text-[12px] text-slate-500 mt-0.5">{item.desc}</div>
                       </div>
                     </motion.a>
                   ))}
@@ -346,7 +346,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
                     <div>
                       <div className="text-xs font-semibold text-slate-900">Privacy &amp; Safety</div>
-                      <div className="text-[11px] text-slate-500 mt-0.5">Zero tracking, verified documents</div>
+                      <div className="text-[12px] text-slate-500 mt-0.5">Zero tracking, verified documents</div>
                     </div>
                   </motion.a>
 
@@ -361,7 +361,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <Building2 className="w-4 h-4 text-slate-700 shrink-0 mt-0.5" />
                     <div>
                       <div className="text-xs font-semibold text-slate-900">About MIHORA TECH</div>
-                      <div className="text-[11px] text-slate-500 mt-0.5">Independent CSR study initiative</div>
+                      <div className="text-[12px] text-slate-500 mt-0.5">Independent CSR study initiative</div>
                     </div>
                   </motion.a>
 
@@ -376,7 +376,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <Network className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
                     <div>
                       <div className="text-xs font-semibold text-slate-900">Curriculum Directory</div>
-                      <div className="text-[11px] text-slate-500 mt-0.5">All {coursesData.length} subjects grouped by faculty</div>
+                      <div className="text-[12px] text-slate-500 mt-0.5">All {coursesData.length} subjects grouped by faculty</div>
                     </div>
                   </motion.a>
 
@@ -492,7 +492,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               <div className="flex-1 overflow-y-auto p-5 space-y-6">
                 <div className="space-y-1">
-                  <div className="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-400 px-2 pb-1">
+                  <div className="text-[12px] font-mono font-semibold uppercase tracking-wider text-slate-400 px-2 pb-1">
                     Study Archive
                   </div>
 
@@ -602,7 +602,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </div>
 
                 <div className="space-y-1 pt-4 border-t border-slate-200">
-                  <div className="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-400 px-2 pb-1">
+                  <div className="text-[12px] font-mono font-semibold uppercase tracking-wider text-slate-400 px-2 pb-1">
                     Tools &amp; Handbooks
                   </div>
 
@@ -663,7 +663,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </div>
 
                 <div className="space-y-1 pt-4 border-t border-slate-200">
-                  <div className="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-400 px-2 pb-1">
+                  <div className="text-[12px] font-mono font-semibold uppercase tracking-wider text-slate-400 px-2 pb-1">
                     Portal &amp; Trust
                   </div>
 
@@ -714,7 +714,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </div>
 
               <div className="p-4 border-t border-slate-200 text-center">
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[12px] text-slate-500">
                   MIHORA TECH © 2026 · Free Academic Archive
                 </p>
               </div>

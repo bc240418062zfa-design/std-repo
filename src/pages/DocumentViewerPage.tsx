@@ -751,7 +751,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
             )}
           </div>
 
-          <div className="px-4 sm:px-5 py-2.5 bg-[#FAF8F4] border-t border-[#E5E0D5] flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 shrink-0">
+          <div className="px-4 sm:px-5 py-2.5 bg-[#FAF8F4] border-t border-[#E5E0D5] flex flex-wrap items-center justify-between gap-2 text-[12px] text-slate-600 shrink-0">
             <span>
               Prefer reading offline? Use <strong>Save File</strong> to keep a local copy on phone or PC.
             </span>
@@ -840,7 +840,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                     <div className="text-xs font-bold text-slate-900 group-hover:text-blue-700 truncate">
                       All {resource.course} Files {courseInfo ? `(${courseInfo.fileCount})` : ''}
                     </div>
-                    <div className="text-[11px] text-slate-500 truncate">
+                    <div className="text-[12px] text-slate-500 truncate">
                       Past papers, handouts &amp; 2026 solutions
                     </div>
                   </div>
@@ -864,7 +864,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                         ? `${resource.course} Interactive MCQs (${matchingMcqSet.questions.length} Qs)`
                         : 'VU Interactive MCQs Bank'}
                     </div>
-                    <div className="text-[11px] text-slate-500 truncate">
+                    <div className="text-[12px] text-slate-500 truncate">
                       45s mock timer &amp; instant answer check
                     </div>
                   </div>
@@ -888,7 +888,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                         ? `${resource.course} Subjective Fast-Learning`
                         : 'Subjective Fast-Learning Studio'}
                     </div>
-                    <div className="text-[11px] text-slate-500 truncate">
+                    <div className="text-[12px] text-slate-500 truncate">
                       2, 3 &amp; 5-mark hooks &amp; examiner keys
                     </div>
                   </div>
@@ -910,7 +910,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                     <div className="text-xs font-bold text-slate-900 group-hover:text-emerald-700 truncate">
                       20% Passing Marks Simulator
                     </div>
-                    <div className="text-[11px] text-slate-500 truncate">
+                    <div className="text-[12px] text-slate-500 truncate">
                       Calculate target {resource.course} final marks
                     </div>
                   </div>
@@ -992,14 +992,14 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                 className="p-4 rounded-xl bg-[#FAF8F4] border border-[#E5E0D5] space-y-2.5 flex flex-col justify-between"
               >
                 <div className="space-y-1">
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-500">
+                  <div className="flex items-center justify-between gap-2 text-[12px] font-mono text-slate-500">
                     <span className="font-bold text-indigo-700">Module {m.moduleNumber}</span>
                     <span className="text-slate-600">{m.lectureSpan} · {m.pageRange}</span>
                   </div>
                   <h3 className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
                     {m.title}
                   </h3>
-                  <div className="text-[11px] font-medium text-emerald-800">
+                  <div className="text-[12px] font-medium text-emerald-800">
                     Exam Focus: {m.examWeightage}
                   </div>
                 </div>
@@ -1134,7 +1134,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
             {enriched.targetKeywords.map((kw, idx) => (
               <span
                 key={idx}
-                className="px-2.5 py-1 rounded-md bg-[#FAF8F4] border border-[#E5E0D5] text-[11px] font-mono text-slate-700 select-all"
+                className="px-2.5 py-1 rounded-md bg-[#FAF8F4] border border-[#E5E0D5] text-[12px] font-mono text-slate-700 select-all"
               >
                 {kw}
               </span>
@@ -1182,7 +1182,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                 className="p-4 rounded-2xl bg-white border border-[#DDD6C8] hover:border-blue-500 hover:shadow-xs flex flex-col justify-between gap-3 transition-all group"
               >
                 <div className="space-y-1.5">
-                  <div className="text-[11px] font-mono text-slate-500 flex items-center gap-1.5">
+                  <div className="text-[12px] font-mono text-slate-500 flex items-center gap-1.5">
                     <span className="font-bold text-slate-900">{entry.resource.course}</span>
                     <span aria-hidden="true">·</span>
                     <span className="font-semibold">{entry.resource.format}</span>
@@ -1193,7 +1193,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                     {cleanDocumentDisplayTitle(entry.resource.name)}
                   </h3>
                 </div>
-                <div className="flex items-center justify-between text-[11px] font-semibold text-blue-700 pt-2 border-t border-slate-100">
+                <div className="flex items-center justify-between text-[12px] font-semibold text-blue-700 pt-2 border-t border-slate-100">
                   <span>Open Document Page</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                 </div>

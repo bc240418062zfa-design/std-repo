@@ -325,7 +325,7 @@ export const CourseMarquee: React.FC<CourseMarqueeProps> = ({ items, onSelectCou
           >
             <span className="font-mono font-bold text-blue-700">{item.code}</span>
             <span className="text-slate-700 font-medium whitespace-nowrap">{item.label}</span>
-            <span className="hidden sm:inline text-slate-400 font-mono text-[11px] whitespace-nowrap">· {item.hint}</span>
+            <span className="hidden sm:inline text-slate-400 font-mono text-[12px] whitespace-nowrap">· {item.hint}</span>
           </motion.button>
         ))}
       </div>

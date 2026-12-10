@@ -70,13 +70,20 @@ function safeJson(value: unknown): string {
 // must never leak into the hydrated React tree.
 // Dark shell rules (html.dark ...) keep the static shell dark before
 // hydration; the React tree is themed by src/index.css.
+// Responsiveness mega-fix F1 (9 Dec 2026): guide bodies linkify raw
+// URLs verbatim (6,013 in 391 guides, longest 153 chars) — the
+// .guide-link / p / p a / prevnext rules below carry
+// overflow-wrap:break-word so long URLs wrap inside the 390px column
+// instead of overflowing and being clipped by body overflow-x:hidden.
+// Mirrors the .guide-link rule + break-words <p> in src/index.css /
+// src/pages/StudyGuidePage.tsx (React render parity).
 const GUIDE_CSS =
   'body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0f172a;background:#fff;line-height:1.6}' +
-  '.guide-link{color:#1d4ed8;text-decoration:underline;font-weight:600}' +
+  '.guide-link{color:#1d4ed8;text-decoration:underline;font-weight:600;overflow-wrap:break-word}' +
   'nav.breadcrumb a{color:#1d4ed8;text-decoration:underline}' +
-  'main.prerender-shell p a{color:#1d4ed8;text-decoration:underline}' +
-  'section.related p a{color:#1d4ed8;text-decoration:underline;font-weight:600}' +
-  'nav.prevnext a{color:#1d4ed8;text-decoration:underline;font-weight:700}' +
+  'main.prerender-shell p a{color:#1d4ed8;text-decoration:underline;overflow-wrap:break-word}' +
+  'section.related p a{color:#1d4ed8;text-decoration:underline;font-weight:600;overflow-wrap:break-word}' +
+  'nav.prevnext a{color:#1d4ed8;text-decoration:underline;font-weight:700;overflow-wrap:break-word}' +
   'header.prerender-shell{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid #e2e8f0;height:66px}' +
   'header.prerender-shell nav{max-width:800px;margin:0 auto;height:64px;padding:0 1rem;display:flex;justify-content:space-between;align-items:center}' +
   'header.prerender-shell a.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}' +
@@ -88,7 +95,7 @@ const GUIDE_CSS =
   '@media (max-width:760px){header.prerender-shell .nav-links{display:none}}' +
   'header.prerender-shell .pbar{height:2px;background:linear-gradient(to right,#1d4ed8,#0ea5e9,#f59e0b)}' +
   'main.prerender-shell{max-width:800px;margin:0 auto;padding:1.5rem 1rem 3rem}main.prerender-shell h1{font-size:1.5rem;line-height:1.3;overflow-wrap:break-word}' +
-  'main.prerender-shell h2{font-size:1.15rem;margin-top:2rem}main.prerender-shell h3{font-size:1rem;margin:.9rem 0 .2rem}main.prerender-shell p{margin:.6rem 0}' +
+  'main.prerender-shell h2{font-size:1.15rem;margin-top:2rem}main.prerender-shell h3{font-size:1rem;margin:.9rem 0 .2rem}main.prerender-shell p{margin:.6rem 0;overflow-wrap:break-word}' +
   'main.prerender-shell table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}main.prerender-shell th,main.prerender-shell td{border:1px solid #e2e8f0;padding:.45rem .6rem;text-align:left}main.prerender-shell th{background:#f8fafc}' +
   'main.prerender-shell ol,main.prerender-shell ul{padding-left:1.25rem}main.prerender-shell li{margin:.35rem 0}footer.prerender-shell{border-top:1px solid #e2e8f0;padding:1rem;text-align:center;font-size:.85rem;color:#64748b}' +
   'footer.prerender-shell a{color:#1d4ed8}nav.breadcrumb.prerender-shell{max-width:800px;margin:0 auto;padding:.7rem 1rem 0;font-size:.85rem;color:#64748b}' +

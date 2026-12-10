@@ -190,7 +190,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ courses, onSelectCours
                   </div>
 
                   <div className="flex items-center justify-between pt-3 mt-4 border-t border-[#E5E0D5] text-xs text-slate-500">
-                    <span className="text-[11px] font-medium text-slate-500">Direct Download</span>
+                    <span className="text-[12px] font-medium text-slate-500">Direct Download</span>
                     <span className="font-semibold text-blue-700 group-hover:translate-x-1 transition-transform flex items-center gap-1">
                       <span>Open Library</span>
                       <ChevronRight className="w-3.5 h-3.5" />

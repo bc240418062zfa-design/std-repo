@@ -446,7 +446,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
 
           {/* Quick Presets Buttons */}
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-[11px] font-bold text-slate-500 uppercase mr-1">Sample Profiles:</span>
+            <span className="text-[12px] font-bold text-slate-500 uppercase mr-1">Sample Profiles:</span>
             <motion.button
               type="button"
               whileHover={{ y: -1 }}
@@ -526,7 +526,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
 
         {/* Real Course Search Autocomplete Box */}
         <div className="relative max-w-xl">
-          <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">
+          <label className="block text-[12px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">
             Search All {allCourses.length} Real Courses:
           </label>
           <div className="relative">
@@ -557,7 +557,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                     <strong className="font-mono font-bold text-blue-600 mr-2">{c.code}</strong>
                     <span className="text-slate-700 font-medium">{c.title}</span>
                   </div>
-                  <span className="text-[10px] text-slate-400 group-hover:text-blue-600">{c.faculty}</span>
+                  <span className="text-[12px] text-slate-400 group-hover:text-blue-600">{c.faculty}</span>
                 </button>
               ))}
             </div>
@@ -573,7 +573,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
               </span>
               <h3 className="text-sm font-bold text-[#0D1B2A]">{selectedCourse.title}</h3>
             </div>
-            <p className="text-[11px] text-slate-600">
+            <p className="text-[12px] text-slate-600">
               Department: {selectedCourse.faculty} · Available Solved Files: {selectedCourse.fileCount || 50}+
             </p>
           </div>
@@ -656,7 +656,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                   </span>
                   {isSelected && <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />}
                 </div>
-                <p className="text-[11px] text-slate-500 leading-tight">{desc}</p>
+                <p className="text-[12px] text-slate-500 leading-tight">{desc}</p>
               </motion.button>
             );
           })}
@@ -749,13 +749,13 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
           <div className="bg-white rounded-2xl border border-[#E5E0D5] shadow-xs p-5 space-y-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-[#0D1B2A]">Quizzes (All)</span>
-              <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200">
+              <span className="text-[12px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200">
                 {activeWeights.quiz}% Weight
               </span>
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-[10px] font-bold text-slate-500 mb-1">Obtained</label>
+                <label className="block text-[12px] font-bold text-slate-500 mb-1">Obtained</label>
                 <input
                   type="number"
                   min="0"
@@ -766,7 +766,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                 />
               </div>
               <div>
-                <label className="block text-[10px] font-bold text-slate-500 mb-1">Total</label>
+                <label className="block text-[12px] font-bold text-slate-500 mb-1">Total</label>
                 <input
                   type="number"
                   min="1"
@@ -786,13 +786,13 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
           <div className="bg-white rounded-2xl border border-[#E5E0D5] shadow-xs p-5 space-y-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-[#0D1B2A]">Assignments (All)</span>
-              <span className="text-[11px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-lg border border-blue-200">
+              <span className="text-[12px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-lg border border-blue-200">
                 {activeWeights.assign}% Weight
               </span>
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-[10px] font-bold text-slate-500 mb-1">Obtained</label>
+                <label className="block text-[12px] font-bold text-slate-500 mb-1">Obtained</label>
                 <input
                   type="number"
                   min="0"
@@ -803,7 +803,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                 />
               </div>
               <div>
-                <label className="block text-[10px] font-bold text-slate-500 mb-1">Total</label>
+                <label className="block text-[12px] font-bold text-slate-500 mb-1">Total</label>
                 <input
                   type="number"
                   min="1"
@@ -823,13 +823,13 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
           <div className="bg-white rounded-2xl border border-[#E5E0D5] shadow-xs p-5 space-y-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-[#0D1B2A]">GDB (Discussion)</span>
-              <span className="text-[11px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200">
+              <span className="text-[12px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200">
                 {activeWeights.gdb}% Weight
               </span>
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-[10px] font-bold text-slate-500 mb-1">Obtained</label>
+                <label className="block text-[12px] font-bold text-slate-500 mb-1">Obtained</label>
                 <input
                   type="number"
                   min="0"
@@ -841,7 +841,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                 />
               </div>
               <div>
-                <label className="block text-[10px] font-bold text-slate-500 mb-1">Total</label>
+                <label className="block text-[12px] font-bold text-slate-500 mb-1">Total</label>
                 <input
                   type="number"
                   min="1"
@@ -862,13 +862,13 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
           <div className="bg-white rounded-2xl border border-[#E5E0D5] shadow-xs p-5 space-y-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-[#0D1B2A]">Midterm Exam</span>
-              <span className="text-[11px] font-bold text-[#0D1B2A] bg-[#F3EFE6] px-2 py-0.5 rounded-lg border border-[#DDD6C8]">
+              <span className="text-[12px] font-bold text-[#0D1B2A] bg-[#F3EFE6] px-2 py-0.5 rounded-lg border border-[#DDD6C8]">
                 {activeWeights.mid}% Weight
               </span>
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-[10px] font-bold text-slate-500 mb-1">Obtained</label>
+                <label className="block text-[12px] font-bold text-slate-500 mb-1">Obtained</label>
                 <input
                   type="number"
                   min="0"
@@ -879,7 +879,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                 />
               </div>
               <div>
-                <label className="block text-[10px] font-bold text-slate-500 mb-1">Total</label>
+                <label className="block text-[12px] font-bold text-slate-500 mb-1">Total</label>
                 <input
                   type="number"
                   min="1"
@@ -900,7 +900,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
         <div className="p-4 rounded-2xl bg-white border border-[#E5E0D5] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-0.5">
             <span className="text-xs font-bold text-[#0D1B2A]">Expected Final Term Paper Total Marks:</span>
-            <p className="text-[11px] text-slate-500">Regular VU courses have 60 marks (MCQs + Subjective).</p>
+            <p className="text-[12px] text-slate-500">Regular VU courses have 60 marks (MCQs + Subjective).</p>
           </div>
           <div className="flex items-center gap-2">
             {[40, 50, 60, 80].map((t) => (
@@ -993,10 +993,10 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                 <span className="text-2xl sm:text-3xl font-black text-slate-900 font-mono tabular-nums">
                   {calculations.earnedWeightedPercent.toFixed(1)}%
                 </span>
-                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                <span className="text-[12px] font-bold text-slate-500 uppercase tracking-wider">
                   Sessional Marks
                 </span>
-                <span className="text-[10px] text-blue-600 font-semibold">
+                <span className="text-[12px] text-blue-600 font-semibold">
                   out of {100 - activeWeights.final}%
                 </span>
               </div>
@@ -1006,7 +1006,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
               <strong className="text-xs font-bold text-slate-800 block">
                 First-Half Collective Rate: {calculations.firstHalfRate.toFixed(1)}%
               </strong>
-              <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full inline-block ${
+              <span className={`text-[12px] font-bold px-2.5 py-0.5 rounded-full inline-block ${
                 calculations.firstHalfPassed ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
               }`}>
                 {calculations.firstHalfPassed ? '✓ 20% First-Half Rule Met' : '⚠ First-Half Rule Failed (<20%)'}
@@ -1023,7 +1023,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                   <Award className="w-4 h-4 text-amber-300" />
                   <span>Passing Target for {passingThreshold}% Aggregate</span>
                 </span>
-                <span className="px-3 py-1 rounded-xl bg-[#132238] border border-white/10 text-white text-[11px] font-bold font-mono">
+                <span className="px-3 py-1 rounded-xl bg-[#132238] border border-white/10 text-white text-[12px] font-bold font-mono">
                   Final Exam: {finalTotalMarks} Marks
                 </span>
               </div>
@@ -1108,7 +1108,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
           {/* Simulation Output Card */}
           <div className={`p-4 rounded-2xl border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-all ${calculations.simColor}`}>
             <div className="space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider opacity-80">
+              <span className="text-[12px] font-bold uppercase tracking-wider opacity-80">
                 Simulated Result
               </span>
               <div className="flex items-center gap-3">

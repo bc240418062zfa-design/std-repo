@@ -493,7 +493,7 @@ export const Hero: React.FC<HeroProps> = ({
                     </div>
                   </div>
                   <div className="pt-4 mt-4 border-t border-white/10 flex items-center justify-between text-xs">
-                    <span className="font-mono text-[11px] text-slate-400">Practice · Mock · Sheet</span>
+                    <span className="font-mono text-[12px] text-slate-400">Practice · Mock · Sheet</span>
                     <span className="font-semibold text-sky-300 group-hover:text-white inline-flex items-center gap-1">
                       <span>Launch</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1" />
@@ -527,7 +527,7 @@ export const Hero: React.FC<HeroProps> = ({
                     </div>
                   </div>
                   <div className="pt-4 mt-4 border-t border-white/10 flex items-center justify-between text-xs">
-                    <span className="font-mono text-[11px] text-slate-400">Hooks · Rubric · Drill</span>
+                    <span className="font-mono text-[12px] text-slate-400">Hooks · Rubric · Drill</span>
                     <span className="font-semibold text-amber-300 group-hover:text-white inline-flex items-center gap-1">
                       <span>Fast-Prep</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1" />
@@ -550,7 +550,7 @@ export const Hero: React.FC<HeroProps> = ({
                       <Files className="w-5 h-5" />
                     </div>
                     <div className="min-w-0 space-y-1">
-                      <div className="text-[11px] font-mono text-emerald-300 uppercase tracking-wider">
+                      <div className="text-[12px] font-mono text-emerald-300 uppercase tracking-wider">
                         Moaaz &amp; Waqar · {totalCourses} Courses
                       </div>
                       <h2 className="text-sm sm:text-base font-bold text-white group-hover:text-emerald-200 transition-colors">
@@ -576,7 +576,7 @@ export const Hero: React.FC<HeroProps> = ({
                       <Calculator className="w-5 h-5" />
                     </div>
                     <div className="min-w-0 space-y-1">
-                      <div className="text-[11px] font-mono text-teal-300 uppercase tracking-wider">
+                      <div className="text-[12px] font-mono text-teal-300 uppercase tracking-wider">
                         20% Two-Half Rule
                       </div>
                       <h2 className="text-sm sm:text-base font-bold text-white group-hover:text-teal-200 transition-colors">

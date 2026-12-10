@@ -197,7 +197,7 @@ export const VUGPACalculatorPage: React.FC<VUGPACalculatorPageProps> = ({ onSele
                       className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center p-3 rounded-xl surface-frosted border border-slate-200/80 hover:border-blue-300 transition-colors"
                     >
                       <div className="sm:col-span-5">
-                        <label className="sm:hidden block text-[11px] font-semibold text-slate-500 mb-1">
+                        <label className="sm:hidden block text-[12px] font-semibold text-slate-500 mb-1">
                           Course Code
                         </label>
                         <input
@@ -210,7 +210,7 @@ export const VUGPACalculatorPage: React.FC<VUGPACalculatorPageProps> = ({ onSele
                       </div>
 
                       <div className="sm:col-span-3">
-                        <label className="sm:hidden block text-[11px] font-semibold text-slate-500 mb-1">
+                        <label className="sm:hidden block text-[12px] font-semibold text-slate-500 mb-1">
                           Credit Hours
                         </label>
                         <select
@@ -226,7 +226,7 @@ export const VUGPACalculatorPage: React.FC<VUGPACalculatorPageProps> = ({ onSele
                       </div>
 
                       <div className="sm:col-span-3">
-                        <label className="sm:hidden block text-[11px] font-semibold text-slate-500 mb-1">
+                        <label className="sm:hidden block text-[12px] font-semibold text-slate-500 mb-1">
                           Grade Point
                         </label>
                         <select

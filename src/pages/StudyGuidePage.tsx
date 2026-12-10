@@ -337,7 +337,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
               <p
                 key={bi}
                 {...speakable}
-                className="mt-3 text-slate-700 leading-relaxed"
+                className="mt-3 text-slate-700 leading-relaxed break-words"
                 dangerouslySetInnerHTML={{ __html: renderGuideTextHtml(block.text || '') }}
               />
             );
