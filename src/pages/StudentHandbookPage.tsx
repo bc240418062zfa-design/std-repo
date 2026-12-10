@@ -976,29 +976,29 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
       >
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
           <div className="bg-[#132238] border border-white/10 p-3.5 rounded-xl">
-            <span className="text-[11px] font-bold text-slate-300 uppercase block mb-0.5">Top FAQs</span>
+            <span className="text-[12px] font-bold text-slate-300 uppercase block mb-0.5">Top FAQs</span>
             <strong className="text-sm sm:text-base font-black text-amber-300 font-mono">
               <AnimatedCounter value={TOP_VU_FAQS.length} /> Questions
             </strong>
-            <span className="text-[10px] text-slate-400 block">Crucial Student Answers</span>
+            <span className="text-[12px] text-slate-400 block">Crucial Student Answers</span>
           </div>
 
           <div className="bg-[#132238] border border-white/10 p-3.5 rounded-xl">
-            <span className="text-[11px] font-bold text-slate-300 uppercase block mb-0.5">Two-Half Rule</span>
+            <span className="text-[12px] font-bold text-slate-300 uppercase block mb-0.5">Two-Half Rule</span>
             <strong className="text-sm sm:text-base font-black text-emerald-300 font-mono">Min 20% + 20%</strong>
-            <span className="text-[10px] text-slate-400 block">Sessional &amp; Final Term</span>
+            <span className="text-[12px] text-slate-400 block">Sessional &amp; Final Term</span>
           </div>
 
           <div className="bg-[#132238] border border-white/10 p-3.5 rounded-xl">
-            <span className="text-[11px] font-bold text-slate-300 uppercase block mb-0.5">Reschedule Fee</span>
+            <span className="text-[12px] font-bold text-slate-300 uppercase block mb-0.5">Reschedule Fee</span>
             <strong className="text-sm sm:text-base font-black text-white font-mono">PKR 2,000</strong>
-            <span className="text-[10px] text-slate-400 block">24-Hr Window on VULMS</span>
+            <span className="text-[12px] text-slate-400 block">24-Hr Window on VULMS</span>
           </div>
 
           <div className="bg-[#132238] border border-white/10 p-3.5 rounded-xl">
-            <span className="text-[11px] font-bold text-slate-300 uppercase block mb-0.5">Grace Period</span>
+            <span className="text-[12px] font-bold text-slate-300 uppercase block mb-0.5">Grace Period</span>
             <strong className="text-sm sm:text-base font-black text-sky-200 font-mono">24 Hours</strong>
-            <span className="text-[10px] text-slate-400 block">Zero marks deduction</span>
+            <span className="text-[12px] text-slate-400 block">Zero marks deduction</span>
           </div>
         </div>
       </CelestialPageHeader>
@@ -1141,11 +1141,11 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
                     <div className="space-y-2 flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         {faq.isHighFrequency && (
-                          <span className="px-2 py-0.5 rounded-md bg-rose-50 text-rose-800 border border-rose-200 font-bold text-[10px] uppercase tracking-wider">
+                          <span className="px-2 py-0.5 rounded-md bg-rose-50 text-rose-800 border border-rose-200 font-bold text-[12px] uppercase tracking-wider">
                             Most Asked Question
                           </span>
                         )}
-                        <span className="px-2 py-0.5 rounded-md bg-[#F3EFE6] text-[#0D1B2A] font-mono font-semibold text-[10px] uppercase tracking-wider">
+                        <span className="px-2 py-0.5 rounded-md bg-[#F3EFE6] text-[#0D1B2A] font-mono font-semibold text-[12px] uppercase tracking-wider">
                           {faq.category.replace('-', ' ')}
                         </span>
                       </div>
@@ -1257,11 +1257,11 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
                     <div className="space-y-1.5 flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         {item.isImportant && (
-                          <span className="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 font-bold text-[10px] uppercase tracking-wider">
+                          <span className="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 font-bold text-[12px] uppercase tracking-wider">
                             Must Know
                           </span>
                         )}
-                        <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-mono font-semibold text-[10px] uppercase tracking-wider">
+                        <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-mono font-semibold text-[12px] uppercase tracking-wider">
                           {item.category.replace('-', ' ')}
                         </span>
                       </div>
@@ -1323,7 +1323,7 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
                               {item.tags.map((tag) => (
                                 <span
                                   key={tag}
-                                  className="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600 text-[10px] font-medium"
+                                  className="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600 text-[12px] font-medium"
                                 >
                                   #{tag}
                                 </span>
@@ -1339,7 +1339,7 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
                                     href={link.url}
                                     target={link.url.startsWith('http') ? '_blank' : '_self'}
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-[11px] transition-colors shadow-2xs"
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-[12px] transition-colors shadow-2xs"
                                   >
                                     <span>{link.label}</span>
                                     <ExternalLink className="w-3 h-3 text-blue-300" />
@@ -1401,7 +1401,7 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
         <div className="overflow-x-auto rounded-xl border border-slate-200">
           <table className="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr className="bg-[#050B18] text-white font-mono text-[11px] uppercase tracking-wider">
+              <tr className="bg-[#050B18] text-white font-mono text-[12px] uppercase tracking-wider">
                 <th className="py-3 px-4">Letter Grade</th>
                 <th className="py-3 px-4">Percentage</th>
                 <th className="py-3 px-4">Grade Points (4.0)</th>

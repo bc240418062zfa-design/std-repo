@@ -161,13 +161,13 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
               <div className="text-xl sm:text-2xl font-extrabold font-mono text-amber-300 tabular-nums">
                 <AnimatedCounter value={265} />
               </div>
-              <div className="text-[11px] text-slate-300 mt-0.5">VU Courses</div>
+              <div className="text-[12px] text-slate-300 mt-0.5">VU Courses</div>
             </div>
             <div className="bg-[#132238] border border-white/10 rounded-xl p-3.5 text-center">
               <div className="text-xl sm:text-2xl font-extrabold font-mono text-white tabular-nums">
                 <AnimatedCounter value={1780} suffix="+" />
               </div>
-              <div className="text-[11px] text-slate-300 mt-0.5">Exam Reviews</div>
+              <div className="text-[12px] text-slate-300 mt-0.5">Exam Reviews</div>
             </div>
           </div>
         }
@@ -195,7 +195,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
 
           {/* Quick Course Buttons */}
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-[11px] font-mono font-bold text-slate-500 uppercase mr-1">Popular:</span>
+            <span className="text-[12px] font-mono font-bold text-slate-500 uppercase mr-1">Popular:</span>
             {quickCourses.map((c) => {
               const isSelected = selectedCourseCode === c;
               return (
@@ -304,7 +304,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
         {/* Sample Exam Topics Chips */}
         {selectedCourseSummary.sampleTopics && selectedCourseSummary.sampleTopics.length > 0 && (
           <div className="space-y-2">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400 block">
+            <span className="text-[12px] font-mono font-bold uppercase tracking-wider text-slate-400 block">
               High-Frequency Exam Topics Mentioned By Students:
             </span>
             <div className="flex flex-wrap gap-1.5">
@@ -429,7 +429,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
                       {/* Review Header */}
                       <div className="flex items-center justify-between pb-3 border-b border-slate-100 text-xs">
                         <div className="flex items-center gap-2 min-w-0">
-                          <span className="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 font-mono font-bold text-[11px] border border-blue-100 shrink-0">
+                          <span className="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 font-mono font-bold text-[12px] border border-blue-100 shrink-0">
                             Review #{rev.reviewNum}
                           </span>
                           <span className="font-semibold text-slate-800 truncate max-w-[130px] sm:max-w-[180px]">
@@ -437,7 +437,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
                           </span>
                         </div>
 
-                        <div className="flex items-center gap-2 text-slate-400 font-mono text-[11px] shrink-0">
+                        <div className="flex items-center gap-2 text-slate-400 font-mono text-[12px] shrink-0">
                           <span className="flex items-center gap-1">
                             <Calendar className="w-3 h-3" />
                             <span>{rev.date}</span>
@@ -461,7 +461,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
                       {/* Key Points / Questions Remembered */}
                       {rev.keyPoints && rev.keyPoints.length > 0 && (
                         <div className="space-y-2 pt-1">
-                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 block">
+                          <span className="text-[12px] font-mono font-bold uppercase tracking-wider text-slate-400 block">
                             Questions &amp; Exam Points:
                           </span>
                           <ul className="space-y-1.5">
@@ -481,7 +481,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
 
                     {/* Footer Controls & Copy Button */}
                     <div className="pt-3 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
-                      <span className="text-[10px] font-mono text-slate-400">
+                      <span className="text-[12px] font-mono text-slate-400">
                         Verified Student Submission
                       </span>
 
@@ -489,7 +489,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
                         type="button"
                         whileTap={{ scale: 0.92 }}
                         onClick={() => handleCopyReview(rev)}
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[12px] font-medium transition-colors cursor-pointer ${
                           copiedId === rev.id
                             ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                             : 'text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200'

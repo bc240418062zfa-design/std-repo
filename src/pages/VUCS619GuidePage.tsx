@@ -159,7 +159,7 @@ export const VUCS619GuidePage: React.FC<VUCS619GuidePageProps> = ({ onSelectCour
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
                         <span className="text-2xl font-black text-[#0D1B2A] font-mono inline-block">{m.num}</span>
-                        <span className="text-[11px] font-semibold text-slate-500 font-mono">
+                        <span className="text-[12px] font-semibold text-slate-500 font-mono">
                           {m.timeline}
                         </span>
                       </div>

@@ -270,7 +270,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
               <span>Midterm Prep 2026 Hub</span>
             </a>
 
-            <div className="text-[11px] font-mono font-semibold text-amber-300 uppercase tracking-wider tabular-nums">
+            <div className="text-[12px] font-mono font-semibold text-amber-300 uppercase tracking-wider tabular-nums">
               {entry.courseCode} · {isMcq ? 'OBJECTIVE MCQS BANK' : 'SOLVED SUBJECTIVE Q&AS'} · {entry.itemCount}{' '}
               {isMcq ? 'QUESTIONS' : 'SOLVED Q&AS'} · {entry.pageCount} PAGES
             </div>
@@ -527,7 +527,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setSelectedTopic('ALL')}
-                    className="text-[11px] font-semibold text-blue-700 hover:underline cursor-pointer"
+                    className="text-[12px] font-semibold text-blue-700 hover:underline cursor-pointer"
                   >
                     Show All
                   </button>
@@ -569,7 +569,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
 
           {/* Passing Calculator Link Card */}
           <div className="bg-slate-900 text-white rounded-2xl p-5 space-y-2.5 border border-slate-800">
-            <div className="text-[11px] font-mono text-amber-300 uppercase tracking-wider font-semibold">
+            <div className="text-[12px] font-mono text-amber-300 uppercase tracking-wider font-semibold">
               VU 20% Two-Half Rule
             </div>
             <h2 className="text-sm font-bold leading-snug">
@@ -640,7 +640,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                   Showing <strong className="text-slate-950 font-mono">{filteredMcqs.length}</strong> of{' '}
                   <strong className="text-slate-950 font-mono">{docData?.mcqs?.length || 0}</strong> verified MCQs
                 </span>
-                <span className="font-mono text-[11px] text-slate-500">
+                <span className="font-mono text-[12px] text-slate-500">
                   {mcqMode === 'study' ? 'Verified Correct Answers Marked' : 'Interactive Self-Test Active'}
                 </span>
               </div>
@@ -690,7 +690,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                           <span className="text-xs font-mono font-extrabold text-blue-700 tabular-nums">
                             Question {q.number}
                           </span>
-                          <span className="text-[11px] font-mono text-slate-500">
+                          <span className="text-[12px] font-mono text-slate-500">
                             {q.topic}
                           </span>
                         </div>
@@ -768,7 +768,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                                   <span className="min-w-0 break-words">{optText}</span>
                                 </span>
                                 {isCorrect && (
-                                  <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-emerald-700 shrink-0">
+                                  <span className="inline-flex items-center gap-1 text-[12px] font-mono font-bold text-emerald-700 shrink-0">
                                     <CheckCircle2 className="w-4 h-4" />
                                     <span className="hidden sm:inline">Correct</span>
                                   </span>
@@ -804,7 +804,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                   Showing <strong className="text-slate-950 font-mono">{filteredSubjective.length}</strong> of{' '}
                   <strong className="text-slate-950 font-mono">{docData?.subjective?.length || 0}</strong> solved subjective questions
                 </span>
-                <span className="font-mono text-[11px] text-slate-500">
+                <span className="font-mono text-[12px] text-slate-500">
                   {subMode === 'transcript' ? 'Complete Solved Answers' : 'Tap Card to Reveal Answer'}
                 </span>
               </div>
@@ -854,7 +854,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                           <span className="text-xs font-mono font-extrabold text-amber-800 tabular-nums">
                             Q{item.number}{item.marks ? ` · ${item.marks}` : ''}
                           </span>
-                          <span className="text-[11px] font-mono text-slate-500">
+                          <span className="text-[12px] font-mono text-slate-500">
                             {item.topic}
                           </span>
                         </div>
@@ -885,7 +885,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
 
                         {isRevealed && item.answer && (
                           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-base text-slate-800 leading-relaxed space-y-1.5">
-                            <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-700">
+                            <div className="text-[12px] font-mono font-bold uppercase tracking-wider text-emerald-700">
                               Verified Answer
                             </div>
                             <p className="whitespace-pre-line break-words">{item.answer}</p>
@@ -936,7 +936,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                     className="group p-4 rounded-xl bg-white border border-slate-200 hover:border-blue-400 transition-colors flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0">
-                      <div className="text-[11px] font-mono font-semibold text-blue-700 tabular-nums">
+                      <div className="text-[12px] font-mono font-semibold text-blue-700 tabular-nums">
                         {n.courseCode} · {n.kind === 'mcqs' ? 'MCQs' : 'Subjective'} · {n.itemCount} Qs
                       </div>
                       <div className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-blue-700 leading-snug mt-0.5">
@@ -968,7 +968,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                     className="group p-4 rounded-xl bg-white border border-slate-200 hover:border-blue-400 transition-colors flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0">
-                      <div className="text-[11px] font-mono font-semibold text-blue-700 tabular-nums">
+                      <div className="text-[12px] font-mono font-semibold text-blue-700 tabular-nums">
                         {entry.courseCode} · Document Page
                       </div>
                       <div className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-blue-700 leading-snug mt-0.5">

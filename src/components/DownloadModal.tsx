@@ -200,7 +200,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
             </AnimatePresence>
 
             {/* Security Note */}
-            <div className="pt-2.5 text-[11px] text-slate-500 text-center leading-normal border-t border-[#E5E0D5]">
+            <div className="pt-2.5 text-[12px] text-slate-500 text-center leading-normal border-t border-[#E5E0D5]">
               Downloads are streamed directly without public storage redirects.
             </div>
             </div>

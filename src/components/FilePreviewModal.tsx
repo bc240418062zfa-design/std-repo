@@ -235,7 +235,7 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
                 </div>
 
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2 text-[11px] font-mono">
+                  <div className="flex items-center gap-2 text-[12px] font-mono">
                     <span className="font-bold text-amber-300 tracking-wider uppercase">
                       {resource.course}
                     </span>
@@ -323,13 +323,13 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
             {/* Subheader Toolbar */}
             <div className="px-5 py-2 bg-[#FAF8F4] border-b border-[#E5E0D5] flex items-center justify-between text-xs text-slate-600 shrink-0">
               <div className="flex items-center gap-2">
-                <span className="flex items-center gap-1 text-emerald-700 font-semibold text-[11px]">
+                <span className="flex items-center gap-1 text-emerald-700 font-semibold text-[12px]">
                   <ShieldCheck className="w-3.5 h-3.5" />
                   <span>Official Virtual University Study Archive · High-Definition Reader</span>
                 </span>
               </div>
 
-              <div className="hidden sm:flex items-center gap-3 text-[11px] text-slate-500">
+              <div className="hidden sm:flex items-center gap-3 text-[12px] text-slate-500">
                 <span>Scroll to read all pages</span>
                 <span aria-hidden="true">·</span>
                 <span>Use zoom controls inside viewer</span>
@@ -411,7 +411,7 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
             </div>
 
             {/* Bottom Footer Tip */}
-            <div className="px-5 py-2.5 bg-[#FAF8F4] border-t border-[#E5E0D5] flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-600 shrink-0">
+            <div className="px-5 py-2.5 bg-[#FAF8F4] border-t border-[#E5E0D5] flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] text-slate-600 shrink-0">
               <span>
                 Need this file offline? Click <strong>Save File</strong> to download immediately to your phone or PC.
               </span>

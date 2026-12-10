@@ -395,10 +395,10 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
                     <span className="font-mono text-xs font-bold text-[#0D1B2A] group-hover:text-blue-700">
                       {c.code}
                     </span>
-                    <span className="text-[11px] text-slate-600 line-clamp-1 mt-0.5 group-hover:text-slate-900">
+                    <span className="text-[12px] text-slate-600 line-clamp-1 mt-0.5 group-hover:text-slate-900">
                       {c.title}
                     </span>
-                    <span className="text-[10px] text-slate-400 mt-1 flex items-center gap-1">
+                    <span className="text-[12px] text-slate-400 mt-1 flex items-center gap-1">
                       <FileText className="w-2.5 h-2.5" />
                       <span>{c.fileCount || 0} files</span>
                     </span>

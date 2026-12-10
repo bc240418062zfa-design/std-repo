@@ -68,7 +68,7 @@ export class ErrorBoundary extends Component<Props, State> {
       return (
         <div className="min-h-screen bg-celestial-canvas bg-star-dust text-slate-900 flex items-center justify-center p-4">
           <div className="max-w-lg w-full bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 text-center space-y-5 shadow-[0_20px_50px_-15px_rgba(4,8,20,0.25)]">
-            <p className="text-[11px] font-mono font-semibold text-amber-600 uppercase tracking-widest">
+            <p className="text-[12px] font-mono font-semibold text-amber-600 uppercase tracking-widest">
               MIHORA VU &middot; Study Library
             </p>
 
@@ -111,7 +111,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 <summary className="text-xs font-semibold text-slate-500 cursor-pointer hover:text-slate-700 text-center">
                   Technical details
                 </summary>
-                <pre className="mt-3 text-[11px] font-mono bg-slate-50 p-3 rounded-lg text-slate-600 text-left overflow-x-auto max-h-32 border border-slate-200 break-words whitespace-pre-wrap">
+                <pre className="mt-3 text-[12px] font-mono bg-slate-50 p-3 rounded-lg text-slate-600 text-left overflow-x-auto max-h-32 border border-slate-200 break-words whitespace-pre-wrap">
                   {this.state.error.message}
                 </pre>
               </details>

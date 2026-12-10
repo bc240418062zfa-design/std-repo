@@ -88,7 +88,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
           aria-hidden="true"
         />
         <div className="relative z-10 text-center space-y-3">
-          <p className="text-[11px] font-mono font-semibold text-amber-300 uppercase tracking-widest">
+          <p className="text-[12px] font-mono font-semibold text-amber-300 uppercase tracking-widest">
             MIHORA VU &middot; Study Library
           </p>
           <p className="font-display text-6xl sm:text-8xl font-extrabold tracking-tight leading-none">

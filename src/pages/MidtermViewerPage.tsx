@@ -312,7 +312,7 @@ export const MidtermViewerPage: React.FC<MidtermViewerPageProps> = ({
                       <span className="font-mono font-bold text-cyan-400">
                         {enriched.type === 'OBJECTIVE' ? `MCQ #${idx + 1}` : `Question #${idx + 1} (${q.marks || 3} Marks)`}
                       </span>
-                      <span className="text-slate-500 text-[11px]">{q.lectureReference}</span>
+                      <span className="text-slate-500 text-[12px]">{q.lectureReference}</span>
                     </div>
 
                     <h4 className="text-sm font-semibold text-white mb-3">

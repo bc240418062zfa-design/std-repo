@@ -183,6 +183,11 @@
   color: #1D4ED8;
   text-decoration: underline;
   font-weight: 600;
+  /* Responsiveness mega-fix F1 (9 Dec 2026): guide bodies linkify raw
+     URLs verbatim (up to 153 chars, 908 over 80 chars) — without a
+     break rule the longest URLs overflow the 390px column and get
+     clipped by body overflow-x:hidden. break-word wraps them. */
+  overflow-wrap: break-word;
 }
 
 .guide-link:hover {

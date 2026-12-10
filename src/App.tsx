@@ -1458,7 +1458,7 @@ export default function App() {
                       <div className="lg:col-span-4 rounded-2xl bg-studio-stage text-white p-6 border border-slate-800 relative overflow-hidden flex flex-col justify-between gap-5 shadow-[0_18px_40px_-15px_rgba(2,6,23,0.55)]">
                         <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-sky-400/60 to-transparent" />
                         <div className="space-y-3 relative z-10">
-                          <div className="text-[11px] font-mono uppercase tracking-wider text-sky-300 font-semibold tabular-nums">
+                          <div className="text-[12px] font-mono uppercase tracking-wider text-sky-300 font-semibold tabular-nums">
                             {mcqSets.reduce((acc, s) => acc + s.questions.length, 0).toLocaleString()} Verified Questions · {new Set(mcqSets.map((s) => s.courseCode)).size} Subjects
                           </div>
                           <h3 className="text-xl font-extrabold tracking-tight leading-snug">
@@ -1533,7 +1533,7 @@ export default function App() {
                                   {set.courseCode}
                                 </div>
                                 <div className="min-w-0">
-                                  <div className="text-[11px] font-mono text-slate-500 tabular-nums truncate">
+                                  <div className="text-[12px] font-mono text-slate-500 tabular-nums truncate">
                                     <span className={set.term === 'finalterm' ? 'text-amber-700 font-semibold' : ''}>
                                       {set.termLabel}
                                     </span>{' '}
@@ -1557,7 +1557,7 @@ export default function App() {
                       <div className="lg:col-span-4 rounded-2xl bg-studio-stage text-white p-6 border border-slate-800 relative overflow-hidden flex flex-col justify-between gap-5 shadow-[0_18px_40px_-15px_rgba(2,6,23,0.55)]">
                         <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-amber-400/70 to-transparent" />
                         <div className="space-y-3 relative z-10">
-                          <div className="text-[11px] font-mono uppercase tracking-wider text-amber-300 font-semibold tabular-nums">
+                          <div className="text-[12px] font-mono uppercase tracking-wider text-amber-300 font-semibold tabular-nums">
                             {subjectiveSets.length} Starter Studios · {subjectiveSets.reduce((acc, s) => acc + s.questions.length, 0)} High-Yield Prompts · {subjectiveSets.length} Subject Hubs
                           </div>
                           <h3 className="text-xl font-extrabold tracking-tight leading-snug">
@@ -1628,7 +1628,7 @@ export default function App() {
                                     {sub.courseCode}
                                   </div>
                                   <div className="min-w-0">
-                                    <div className="text-[11px] font-mono text-amber-700 font-semibold tabular-nums">
+                                    <div className="text-[12px] font-mono text-amber-700 font-semibold tabular-nums">
                                       2 / 3 / 5 Marks · {sub.questions.length} Q&amp;As
                                     </div>
                                     <h3 className="text-sm font-bold text-slate-950 group-hover:text-blue-700 transition-colors leading-snug">
@@ -1688,7 +1688,7 @@ export default function App() {
                     className="mt-6 rounded-2xl bg-[#0B1526] text-white border border-slate-800 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm"
                   >
                     <div className="space-y-1">
-                      <div className="text-[11px] font-mono font-semibold uppercase tracking-wider text-amber-300">
+                      <div className="text-[12px] font-mono font-semibold uppercase tracking-wider text-amber-300">
                         Midterm Prep 2026 · Complete Online Question Banks
                       </div>
                       <h2 className="text-lg sm:text-xl font-extrabold text-white">
@@ -1817,7 +1817,7 @@ export default function App() {
                     >
                       Load More Resources ({totalMatchingCount - filteredResources.length} remaining)
                     </AnimatedButton>
-                    <p className="text-[11px] text-slate-400 tabular-nums">
+                    <p className="text-[12px] text-slate-400 tabular-nums">
                       Showing {filteredResources.length} of {totalMatchingCount.toLocaleString()} matching documents
                     </p>
                   </ScrollReveal>
@@ -1900,7 +1900,7 @@ export default function App() {
                               <div className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-3 ${tool.iconBg}`}>
                                 {tool.icon}
                               </div>
-                              <span className="text-[11px] font-mono text-slate-500">
+                              <span className="text-[12px] font-mono text-slate-500">
                                 {tool.kicker}
                               </span>
                             </div>
@@ -1978,7 +1978,7 @@ export default function App() {
                         className="card-celestial rounded-2xl border border-slate-200/90 p-5 sm:p-6 flex flex-col justify-between gap-4"
                       >
                         <div className="space-y-2">
-                          <div className="text-[11px] font-mono font-semibold text-blue-700 tracking-wider">
+                          <div className="text-[12px] font-mono font-semibold text-blue-700 tracking-wider">
                             {item.code}
                           </div>
                           <h3 className="text-base font-bold text-slate-950 leading-snug">
@@ -2110,7 +2110,7 @@ export default function App() {
                             <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${bank.iconBg}`}>
                               {bank.icon}
                             </div>
-                            <span className="text-[11px] font-mono font-semibold text-slate-500 text-right tabular-nums">
+                            <span className="text-[12px] font-mono font-semibold text-slate-500 text-right tabular-nums">
                               {bank.kicker}
                             </span>
                           </div>
@@ -2118,7 +2118,7 @@ export default function App() {
                             <h3 className="text-base font-bold text-slate-950 leading-snug">
                               {bank.title}
                             </h3>
-                            <div className="text-[11px] font-mono font-semibold text-blue-700 mt-1 tabular-nums">
+                            <div className="text-[12px] font-mono font-semibold text-blue-700 mt-1 tabular-nums">
                               {bank.stat}
                             </div>
                           </div>
@@ -2143,7 +2143,7 @@ export default function App() {
                             <button
                               type="button"
                               onClick={bank.onSecondaryClick}
-                              className="text-[11px] font-semibold text-slate-600 hover:text-slate-950 underline underline-offset-2 cursor-pointer"
+                              className="text-[12px] font-semibold text-slate-600 hover:text-slate-950 underline underline-offset-2 cursor-pointer"
                             >
                               {bank.secondaryCta}
                             </button>
@@ -2207,7 +2207,7 @@ export default function App() {
                         loading="lazy"
                         className="w-full h-full object-cover"
                       />
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 px-3.5 py-2 bg-gradient-to-t from-[#050B18]/90 via-[#050B18]/50 to-transparent flex items-center justify-between text-[11px] font-mono text-slate-200">
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 px-3.5 py-2 bg-gradient-to-t from-[#050B18]/90 via-[#050B18]/50 to-transparent flex items-center justify-between text-[12px] font-mono text-slate-200">
                         <span>MIHORA VU ARCHIVE</span>
                         <span className="text-amber-300 tabular-nums">{displayTotalResources.toLocaleString()} FILES</span>
                       </div>
@@ -2510,7 +2510,7 @@ export default function App() {
               </div>
 
               <div className="space-y-3 text-xs">
-                <div className="font-semibold text-white uppercase tracking-wider text-[11px]">
+                <div className="font-semibold text-white uppercase tracking-wider text-[12px]">
                   Academic Portal
                 </div>
                 <ul className="space-y-2 text-slate-300">
@@ -2578,7 +2578,7 @@ export default function App() {
               </div>
 
               <div className="space-y-3 text-xs">
-                <div className="font-semibold text-white uppercase tracking-wider text-[11px]">
+                <div className="font-semibold text-white uppercase tracking-wider text-[12px]">
                   MCQs &amp; Study Tools
                 </div>
                 <ul className="space-y-2 text-slate-300">
@@ -2742,7 +2742,7 @@ export default function App() {
               </div>
 
               <div className="space-y-3 text-xs">
-                <div className="font-semibold text-white uppercase tracking-wider text-[11px]">
+                <div className="font-semibold text-white uppercase tracking-wider text-[12px]">
                   Trust &amp; Governance
                 </div>
                 <ul className="space-y-2 text-slate-300">
@@ -2787,7 +2787,7 @@ export default function App() {
                       href="/sitemap.xml"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-white transition-colors font-mono text-[11px]"
+                      className="hover:text-white transition-colors font-mono text-[12px]"
                     >
                       XML Sitemap
                     </a>
@@ -2797,7 +2797,7 @@ export default function App() {
                       href="/robots.txt"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-white transition-colors font-mono text-[11px]"
+                      className="hover:text-white transition-colors font-mono text-[12px]"
                     >
                       Robots.txt
                     </a>
@@ -2807,7 +2807,7 @@ export default function App() {
                       href="/llms.txt"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-white transition-colors font-mono text-[11px] text-amber-300"
+                      className="hover:text-white transition-colors font-mono text-[12px] text-amber-300"
                     >
                       LLMs.txt (GEO Index)
                     </a>
@@ -2863,10 +2863,10 @@ export default function App() {
                             className="p-2 rounded-lg bg-[#0B1526] hover:bg-slate-800 border border-slate-800 hover:border-blue-500/40 text-slate-300 hover:text-white transition-colors block text-left"
                             title={`${c.code} - ${c.title}`}
                           >
-                            <div className="font-mono font-semibold text-amber-300 text-[11px]">
+                            <div className="font-mono font-semibold text-amber-300 text-[12px]">
                               {c.code}
                             </div>
-                            <div className="text-[11px] text-slate-300 line-clamp-1">
+                            <div className="text-[12px] text-slate-300 line-clamp-1">
                               {c.title}
                             </div>
                           </motion.a>

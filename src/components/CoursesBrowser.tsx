@@ -152,7 +152,7 @@ export const CoursesBrowser: React.FC<CoursesBrowserProps> = ({
                         <span className="font-mono font-bold text-xs px-2 py-0.5 rounded-md bg-[#F3EFE6] text-[#0D1B2A] border border-[#DDD6C8] group-hover:bg-blue-700 group-hover:text-white group-hover:border-blue-700 transition-colors">
                           {c.code}
                         </span>
-                        <span className="text-[10px] text-slate-500 font-medium truncate">
+                        <span className="text-[12px] text-slate-500 font-medium truncate">
                           {c.faculty}
                         </span>
                       </div>
@@ -161,7 +161,7 @@ export const CoursesBrowser: React.FC<CoursesBrowserProps> = ({
                       </h4>
                     </div>
 
-                    <div className="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-[#E5E0D5]">
+                    <div className="flex items-center justify-between text-[12px] text-slate-500 pt-2 border-t border-[#E5E0D5]">
                       <span>{c.fileCount ? `${c.fileCount} files available` : 'Explore files'}</span>
                       <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-700 group-hover:translate-x-0.5 transition-all" />
                     </div>
