@@ -91,7 +91,7 @@ export const MidtermPrepHubPage: React.FC<MidtermPrepHubPageProps> = ({
         const prefix = course.courseCode.replace(/\d+.*$/, '').toUpperCase();
         if (prefix !== selectedPrefix) return false;
       }
-      if (trackFilter === 'mcqs' && !course.mcqsEntry) return false;
+      if (trackFilter === 'mcqs' && !course.mcqsEntry && !course.finaltermEntry) return false;
       if (trackFilter === 'subjective' && !course.subjectiveEntry) return false;
 
       if (!q) return true;
@@ -124,21 +124,21 @@ export const MidtermPrepHubPage: React.FC<MidtermPrepHubPageProps> = ({
       {/* Dark Architectural Observatory Header */}
       <CelestialPageHeader
         kickerIcon={<GraduationCap className="w-4 h-4" />}
-        kickerText="Midterm Prep 2026 · Complete Question Banks & Transcripts"
+        kickerText="Midterm & Finalterm Prep 2026 · Complete Question Banks & Transcripts"
         badgeText={`${stats.totalCourses} Courses · ${stats.totalFiles} Special Packs`}
         title={
           <>
-            VU Midterm Past Papers 2026{' '}
+            VU Midterm & Finalterm Past Papers 2026{' '}
             <span className="text-amber-300">
               Complete MCQs &amp; Subjective Hub
             </span>
           </>
         }
-        description="Read complete solved Midterm Important MCQs (verified answer keys) and Solved Subjective Q&As directly on-page across 332 Virtual University courses — organized by lecture topic for rapid exam preparation."
+        description={`Read complete solved Midterm & Finalterm Important MCQs (verified answer keys) and Solved Subjective Q&As directly on-page across ${stats.totalCourses} Virtual University courses — organized by lecture topic for rapid exam preparation.`}
       >
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-2">
           {[
-            { val: stats.totalCourses, suffix: '', color: 'text-white', label: 'Midterm Courses' },
+            { val: stats.totalCourses, suffix: '', color: 'text-white', label: 'Courses' },
             { val: stats.totalFiles, suffix: '', color: 'text-amber-300', label: 'Special Prep Packs' },
             { val: stats.totalQuestions, suffix: '+', color: 'text-sky-200', label: 'Extracted Q&As' },
             { val: stats.totalPages, suffix: '', color: 'text-emerald-300', label: 'Pages Transcribed' }
@@ -358,6 +358,28 @@ export const MidtermPrepHubPage: React.FC<MidtermPrepHubPageProps> = ({
                     </span>
                     <span className="flex items-center gap-1 text-[12px] font-mono font-semibold text-blue-700 shrink-0 tabular-nums">
                       <span>{course.mcqsEntry.itemCount} Qs</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
+                    </span>
+                  </a>
+                )}
+
+                {course.finaltermEntry && (trackFilter === 'all' || trackFilter === 'mcqs') && (
+                  <a
+                    href={`/midterm-prep/${course.finaltermEntry.filename}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onOpenMidtermDoc(course.finaltermEntry!.filename);
+                    }}
+                    className="group flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/90 hover:border-emerald-300 transition-colors"
+                  >
+                    <span className="flex items-center gap-2 min-w-0">
+                      <ListChecks className="w-4 h-4 text-emerald-700 shrink-0" />
+                      <span className="text-xs font-bold text-slate-900 group-hover:text-emerald-800 truncate">
+                        Finalterm Important MCQs
+                      </span>
+                    </span>
+                    <span className="flex items-center gap-1 text-[12px] font-mono font-semibold text-emerald-700 shrink-0 tabular-nums">
+                      <span>{course.finaltermEntry.itemCount} Qs</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
                     </span>
                   </a>

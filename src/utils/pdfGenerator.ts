@@ -355,6 +355,8 @@ export interface MidtermNotesInput {
   headerTitle: string;
   subtitle: string;
   kind: 'mcqs' | 'subjective';
+  /** Exam term. Absent = midterm (all legacy packs). */
+  term?: 'midterm' | 'finalterm';
   topicFilter: string | null;
   pageUrl?: string;
   mcqs?: MidtermMcqItem[];
@@ -675,7 +677,8 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
       x += widths[i] + tracking;
     }
   };
-  drawTracked('MIDTERM STUDY NOTES', 118, 10, 1.4);
+  const termLabel = input.term === 'finalterm' ? 'Finalterm' : 'Midterm';
+  drawTracked(`${termLabel.toUpperCase()} STUDY NOTES`, 118, 10, 1.4);
   // Hero course code; shrink only if a code is unusually long.
   let heroSize = 38;
   doc.setFont('helvetica', 'bold');
@@ -697,7 +700,7 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
   }
   coverY += 5;
   // "Solved Past Papers · Midterm" pill under the course line.
-  const badgeText = 'Solved Past Papers · Midterm';
+  const badgeText = `Solved Past Papers · ${termLabel}`;
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9);
   const badgeWidth = doc.getTextWidth(pdfSafeText(badgeText)) + 12;
@@ -788,7 +791,7 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9.5);
   doc.setTextColor(203, 213, 225);
-  doc.text('Midterm Study Notes  ·  Solved Past Papers', headTextX, 21.5);
+  doc.text(`${termLabel} Study Notes  ·  Solved Past Papers`, headTextX, 21.5);
   drawLink(SITE_LABEL, headTextX, 28, SITE_URL, 9, true);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);

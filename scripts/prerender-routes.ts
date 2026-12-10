@@ -103,27 +103,27 @@ const allMidtermEntries = getAllMidtermPrepEntries();
 const groupedMidtermCourses = getMidtermCoursesGrouped();
 
 const ROUTES: RouteSEO[] = [
-  // 0. Dedicated Midterm Prep 2026 Hub (All 332 Courses / 664 Special Packs)
+  // 0. Dedicated Midterm Prep 2026 Hub (Midterm + Finalterm packs)
   {
     path: 'midterm-prep',
-    title: 'VU Midterm Past Papers 2026 – 664 Solved MCQs & Subjective',
-    description: 'VU midterm past papers 2026: 664 solved packs across 332 courses — verified MCQs with answer keys and subjective Q&As, free to read directly online, no login.',
+    title: `VU Midterm & Finalterm Past Papers 2026 – ${allMidtermEntries.length} Solved MCQs & Subjective`,
+    description: `VU midterm & finalterm past papers 2026: ${allMidtermEntries.length} solved packs across ${groupedMidtermCourses.length} courses — verified MCQs with answer keys and subjective Q&As, free to read directly online, no login.`,
     canonical: 'https://study.mihora.tech/midterm-prep',
-    keywords: 'vu midterm preparation 2026, vu midterm important mcqs, vu midterm important subjective solved, vu midterm question banks, acc311 midterm mcqs, cs101 midterm mcqs, cs201 midterm solved, mihora vu',
+    keywords: 'vu midterm preparation 2026, vu finalterm preparation 2026, vu midterm important mcqs, vu finalterm important mcqs, vu midterm important subjective solved, vu midterm question banks, acc311 midterm mcqs, cs101 midterm mcqs, cs201 midterm solved, mihora vu',
     extraJsonLd: {
       "@type": "CollectionPage",
       "@id": "https://study.mihora.tech/midterm-prep#collection",
-      "name": "VU Midterm Past Papers 2026 – 664 Solved Question Banks",
-      "description": "Complete extracted Objective MCQs and Solved Subjective Q&A banks across 332 Virtual University courses.",
+      "name": `VU Midterm & Finalterm Past Papers 2026 – ${allMidtermEntries.length} Solved Question Banks`,
+      "description": `Complete extracted Objective MCQs (midterm & finalterm) and Solved Subjective Q&A banks across ${groupedMidtermCourses.length} Virtual University courses.`,
       "numberOfItems": allMidtermEntries.length
     },
     preRenderedHtml: `
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">VU Midterm Past Papers 2026 – Solved MCQs &amp; Subjective Question Banks (664 Packs)</h1>
+        <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">VU Midterm &amp; Finalterm Past Papers 2026 – Solved MCQs &amp; Subjective Question Banks (${allMidtermEntries.length} Packs)</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
-          Read complete solved Midterm Important MCQs (verified answer keys) and Midterm Important Subjective Q&amp;As directly on-page across ${groupedMidtermCourses.length} Virtual University courses.
+          Read complete solved Midterm &amp; Finalterm Important MCQs (verified answer keys) and Midterm Important Subjective Q&amp;As directly on-page across ${groupedMidtermCourses.length} Virtual University courses.
         </p>
-        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Midterm question banks by course — ${groupedMidtermCourses.length} courses, 664 packs</h2>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Midterm &amp; finalterm question banks by course — ${groupedMidtermCourses.length} courses, ${allMidtermEntries.length} packs</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; margin-top: 2rem;">
           ${groupedMidtermCourses.map((c) => {
             // Top /doc/ past-paper for this course (undefined for the 44
@@ -135,6 +135,7 @@ const ROUTES: RouteSEO[] = [
               <div style="color: #64748b; font-size: 0.8rem; margin: 0.25rem 0 0.75rem;">${escapeHtmlAttr(c.faculty)}</div>
               <div style="display: flex; flex-direction: column; gap: 0.4rem;">
                 ${c.mcqsEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(c.mcqsEntry.filename)}" style="color: #1d4ed8; font-weight: 700; text-decoration: none; font-size: 0.88rem;">${escapeHtmlAttr(c.mcqsEntry.filename)} (${c.mcqsEntry.itemCount} MCQs)</a>` : ''}
+                ${c.finaltermEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(c.finaltermEntry.filename)}" style="color: #047857; font-weight: 700; text-decoration: none; font-size: 0.88rem;">${escapeHtmlAttr(c.finaltermEntry.filename)} (${c.finaltermEntry.itemCount} MCQs)</a>` : ''}
                 ${c.subjectiveEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(c.subjectiveEntry.filename)}" style="color: #b45309; font-weight: 700; text-decoration: none; font-size: 0.88rem;">${escapeHtmlAttr(c.subjectiveEntry.filename)} (${c.subjectiveEntry.itemCount} Q&amp;As)</a>` : ''}
                 ${topPastPaper ? `<a href="/doc/${escapeHtmlAttr(topPastPaper.slug)}" style="color: #047857; font-weight: 700; text-decoration: none; font-size: 0.88rem;">Past papers for ${escapeHtmlAttr(c.courseCode)} &rarr;</a>` : ''}
               </div>
@@ -371,7 +372,7 @@ const ROUTES: RouteSEO[] = [
           Open any subject below for its dedicated shareable MCQ practice quiz, timed mock exam simulator, and quick revision sheet.
         </p>
         <p style="margin-top: 0.75rem; color: #475569; font-size: 0.95rem;">
-          Also: <a href="/live-mids-mcqs" style="color: #1d4ed8; font-weight: 700;">VU Live Mids MCQs – current midterm quiz bank</a> · <a href="/vu-mcqs-bank" style="color: #1d4ed8; font-weight: 700;">VU MCQs Bank – full library MCQ &amp; quiz file collection</a> · <a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">Midterm Prep 2026 – 664 solved packs</a>
+          Also: <a href="/live-mids-mcqs" style="color: #1d4ed8; font-weight: 700;">VU Live Mids MCQs – current midterm quiz bank</a> · <a href="/vu-mcqs-bank" style="color: #1d4ed8; font-weight: 700;">VU MCQs Bank – full library MCQ &amp; quiz file collection</a> · <a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">Midterm Prep 2026 – ${allMidtermEntries.length} solved packs</a>
         </p>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">MCQ practice studios by subject</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
@@ -404,7 +405,7 @@ const ROUTES: RouteSEO[] = [
           Active-recall flash decks, 10-second memory hooks, examiner key points, and rapid cram sheets for 2, 3, and 5-mark Virtual University subjective exams.
         </p>
         <p style="margin-top: 0.75rem; color: #475569; font-size: 0.95rem;">
-          Also: <a href="/vu-subjective-solved" style="color: #1d4ed8; font-weight: 700;">Solved VU Subjective Questions (2, 3 &amp; 5 Marks) – complete solved subjective archive</a> · <a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">Midterm Prep 2026 – 664 solved packs</a>
+          Also: <a href="/vu-subjective-solved" style="color: #1d4ed8; font-weight: 700;">Solved VU Subjective Questions (2, 3 &amp; 5 Marks) – complete solved subjective archive</a> · <a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">Midterm Prep 2026 – ${allMidtermEntries.length} solved packs</a>
         </p>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Subjective studios by course</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
@@ -791,7 +792,7 @@ const ROUTES: RouteSEO[] = [
           <h2 style="font-size: 1.25rem; font-weight: 800; color: #0f172a;">Study Hubs</h2>
           <p style="color: #475569; line-height: 2; margin-top: 0.5rem;">
             <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All ${allCoursesList.length} VU Courses</a> ·
-            <a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">Midterm Prep 2026 – 664 Solved Packs</a> ·
+            <a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">Midterm Prep 2026 – ${allMidtermEntries.length} Solved Packs</a> ·
             <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Interactive MCQs</a> ·
             <a href="/subjective" style="color: #1d4ed8; font-weight: 700;">Subjective Fast-Learning Studio</a> ·
             <a href="/past-papers" style="color: #1d4ed8; font-weight: 700;">Solved Past Papers</a> ·
@@ -1056,7 +1057,7 @@ for (const sub of subjectiveSets) {
   });
 }
 
-// --- Midterm doc pages (664): prerender every /midterm-prep/<filename>.pdf as a real
+// --- Midterm doc pages: prerender every /midterm-prep/<filename>.pdf as a real
 // directory index (dist/midterm-prep/<filename>.pdf/index.html) so GitHub Pages returns
 // 200 instead of the SPA 404 fallback. Full question content comes from the already
 // shipped public/midterm-data/*.json files.
@@ -1073,7 +1074,7 @@ interface MidtermDocJson {
 
 function buildMidtermDocRoutes(): void {
   const dataDir = path.resolve('public/midterm-data');
-  // Prev/next navigation runs across all 664 packs in filename order;
+  // Prev/next navigation runs across all packs in filename order;
   // related packs are same-faculty packs from other courses.
   const sortedMidtermEntries = [...allMidtermEntries].sort((a, b) => a.filename.localeCompare(b.filename));
   const packsByFaculty = new Map<string, typeof allMidtermEntries>();
@@ -1095,6 +1096,8 @@ function buildMidtermDocRoutes(): void {
       continue;
     }
     const isMcq = entry.kind === 'mcqs';
+    const isFinalterm = entry.term === 'finalterm';
+    const termLabel = (e: typeof entry) => (e.term === 'finalterm' ? 'Finalterm' : 'Midterm');
     const sibling = getMidtermSiblingEntry(entry);
     const items = isMcq ? (doc.mcqs || []) : (doc.subjective || []);
     const count = items.length || entry.itemCount;
@@ -1127,22 +1130,22 @@ function buildMidtermDocRoutes(): void {
         </nav>`
         : '';
     const packNavHtml = `
-        <nav aria-label="More midterm packs" style="margin-top: 1rem; padding: 1rem 1.25rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;">
+        <nav aria-label="More prep packs" style="margin-top: 1rem; padding: 1rem 1.25rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;">
           <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.92rem;">
-            ${prevEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(prevEntry.filename)}" style="color: #1d4ed8; font-weight: 700;">&larr; ${escapeHtmlAttr(prevEntry.courseCode)} Midterm Important ${prevEntry.kind === 'mcqs' ? 'MCQs' : 'Subjective'} (${prevEntry.itemCount} ${prevEntry.kind === 'mcqs' ? 'Qs' : 'Q&As'})</a>` : '<span style="color: #94a3b8;">First pack in the series</span>'}
-            ${nextEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(nextEntry.filename)}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(nextEntry.courseCode)} Midterm Important ${nextEntry.kind === 'mcqs' ? 'MCQs' : 'Subjective'} (${nextEntry.itemCount} ${nextEntry.kind === 'mcqs' ? 'Qs' : 'Q&As'}) &rarr;</a>` : '<span style="color: #94a3b8;">Last pack in the series</span>'}
+            ${prevEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(prevEntry.filename)}" style="color: #1d4ed8; font-weight: 700;">&larr; ${escapeHtmlAttr(prevEntry.courseCode)} ${termLabel(prevEntry)} Important ${prevEntry.kind === 'mcqs' ? 'MCQs' : 'Subjective'} (${prevEntry.itemCount} ${prevEntry.kind === 'mcqs' ? 'Qs' : 'Q&As'})</a>` : '<span style="color: #94a3b8;">First pack in the series</span>'}
+            ${nextEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(nextEntry.filename)}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(nextEntry.courseCode)} ${termLabel(nextEntry)} Important ${nextEntry.kind === 'mcqs' ? 'MCQs' : 'Subjective'} (${nextEntry.itemCount} ${nextEntry.kind === 'mcqs' ? 'Qs' : 'Q&As'}) &rarr;</a>` : '<span style="color: #94a3b8;">Last pack in the series</span>'}
           </div>
           ${relatedPacks.length > 0 ? `
           <div style="margin-top: 0.75rem; font-size: 0.92rem; color: #475569;">
-            Related ${escapeHtmlAttr(entry.faculty)} midterm packs:
-            ${relatedPacks.map((r) => `<a href="/midterm-prep/${escapeHtmlAttr(r.filename)}" style="color: #1d4ed8; font-weight: 700; margin-right: 0.75rem;">${escapeHtmlAttr(r.courseCode)} Midterm Important ${r.kind === 'mcqs' ? 'MCQs' : 'Subjective'} (${r.itemCount} ${r.kind === 'mcqs' ? 'Qs' : 'Q&As'})</a>`).join('')}
+            Related ${escapeHtmlAttr(entry.faculty)} prep packs:
+            ${relatedPacks.map((r) => `<a href="/midterm-prep/${escapeHtmlAttr(r.filename)}" style="color: #1d4ed8; font-weight: 700; margin-right: 0.75rem;">${escapeHtmlAttr(r.courseCode)} ${termLabel(r)} Important ${r.kind === 'mcqs' ? 'MCQs' : 'Subjective'} (${r.itemCount} ${r.kind === 'mcqs' ? 'Qs' : 'Q&As'})</a>`).join('')}
           </div>` : ''}
         </nav>`;
     const title = isMcq
-      ? `${entry.courseCode} Midterm Important MCQs (${count} Qs) | MIHORA VU`
+      ? `${entry.courseCode} ${isFinalterm ? 'Finalterm' : 'Midterm'} Important MCQs (${count} Qs) | MIHORA VU`
       : `${entry.courseCode} Midterm Subjective (${count} Q&As) | MIHORA VU`;
     const description = isMcq
-      ? `Read all ${count} solved ${entry.courseCode} Midterm Important MCQs (${entry.courseTitle}) with verified answer keys directly on-page, free, no login.`
+      ? `Read all ${count} solved ${entry.courseCode} ${isFinalterm ? 'Finalterm' : 'Midterm'} Important MCQs (${entry.courseTitle}) with verified answer keys directly on-page, free, no login.`
       : `Read all ${count} solved ${entry.courseCode} Midterm Important Subjective Q&As (${entry.courseTitle}) with model answers directly on-page, free, no login.`;
 
     let bodyHtml: string;
@@ -1150,9 +1153,9 @@ function buildMidtermDocRoutes(): void {
       const mcqs = (doc.mcqs || []) as NonNullable<MidtermDocJson['mcqs']>;
       bodyHtml = `
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">${escapeHtmlAttr(entry.courseCode)} – ${escapeHtmlAttr(entry.courseTitle)}: Midterm Important MCQs (${count} Solved Questions)</h1>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">${escapeHtmlAttr(entry.courseCode)} – ${escapeHtmlAttr(entry.courseTitle)}: ${isFinalterm ? 'Finalterm' : 'Midterm'} Important MCQs (${count} Solved Questions)</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">${escapeHtmlAttr(entry.faculty)} • Read every solved MCQ with its verified answer key directly on this page. Free, no login required.</p>
-        <p style="margin-top: 0.75rem;"><a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">All 664 Midterm Packs</a> · <a href="/courses/${courseLower}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} Course Page</a>${sibling ? ` · <a href="/midterm-prep/${escapeHtmlAttr(sibling.filename)}" style="color: #b45309; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} Subjective Pack (${sibling.itemCount} Q&As)</a>` : ''}</p>
+        <p style="margin-top: 0.75rem;"><a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">All ${allMidtermEntries.length} Midterm &amp; Finalterm Packs</a> · <a href="/courses/${courseLower}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} Course Page</a>${sibling ? ` · <a href="/midterm-prep/${escapeHtmlAttr(sibling.filename)}" style="color: ${sibling.kind === 'mcqs' ? '#1d4ed8' : '#b45309'}; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} ${sibling.kind === 'subjective' ? 'Subjective Pack' : sibling.term === 'finalterm' ? 'Finalterm MCQ Pack' : 'Midterm MCQ Pack'} (${sibling.itemCount} ${sibling.kind === 'mcqs' ? 'MCQs' : 'Q&As'})</a>` : ''}</p>
         ${packNavHtml}
         ${pastPapersHtml}
         <ol style="color: #334155; line-height: 1.7; margin-top: 1.5rem; padding-left: 1.25rem;">
@@ -1172,7 +1175,7 @@ function buildMidtermDocRoutes(): void {
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
         <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">${escapeHtmlAttr(entry.courseCode)} – ${escapeHtmlAttr(entry.courseTitle)}: Midterm Important Subjective (${count} Solved Q&As)</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">${escapeHtmlAttr(entry.faculty)} • Read every solved subjective question with its model answer directly on this page. Free, no login required.</p>
-        <p style="margin-top: 0.75rem;"><a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">All 664 Midterm Packs</a> · <a href="/courses/${courseLower}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} Course Page</a>${sibling ? ` · <a href="/midterm-prep/${escapeHtmlAttr(sibling.filename)}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} MCQ Pack (${sibling.itemCount} MCQs)</a>` : ''}</p>
+        <p style="margin-top: 0.75rem;"><a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">All ${allMidtermEntries.length} Midterm &amp; Finalterm Packs</a> · <a href="/courses/${courseLower}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} Course Page</a>${sibling ? ` · <a href="/midterm-prep/${escapeHtmlAttr(sibling.filename)}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} MCQ Pack (${sibling.itemCount} MCQs)</a>` : ''}</p>
         ${packNavHtml}
         ${pastPapersHtml}
         <ol style="color: #334155; line-height: 1.7; margin-top: 1.5rem; padding-left: 1.25rem;">
@@ -1223,7 +1226,7 @@ function buildMidtermDocRoutes(): void {
       title,
       description,
       canonical: `https://study.mihora.tech/midterm-prep/${entry.filename}`,
-      keywords: `mihora vu, ${entry.courseCode.toLowerCase()} midterm important mcqs, ${entry.courseCode.toLowerCase()} midterm subjective solved, ${entry.courseCode.toLowerCase()} midterm preparation, ${entry.courseTitle} midterm`,
+      keywords: `mihora vu, ${entry.courseCode.toLowerCase()} ${isFinalterm ? 'finalterm' : 'midterm'} important mcqs, ${entry.courseCode.toLowerCase()} ${isFinalterm ? 'finalterm' : 'midterm'} subjective solved, ${entry.courseCode.toLowerCase()} ${isFinalterm ? 'finalterm' : 'midterm'} preparation, ${entry.courseTitle} ${isFinalterm ? 'finalterm' : 'midterm'}`,
       extraJsonLd,
       preRenderedHtml: bodyHtml
     });
@@ -1759,7 +1762,7 @@ export function prerenderAllRoutes() {
           <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
           <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
             <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (${allCoursesList.length})</a>
-            <a href="/midterm-prep" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Midterm Prep 2026 (664)</a>
+            <a href="/midterm-prep" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Midterm Prep 2026 (${allMidtermEntries.length})</a>
             <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
             <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
             <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
@@ -1885,7 +1888,7 @@ ${docUrlEntries.join('\n')}
     fs.writeFileSync(path.join(publicPath, 'sitemap-docs.xml'), docsSitemapXml, 'utf-8');
   }
 
-  // 2B. Generate Dedicated Midterm Prep 2026 XML Sitemap covering all 664 /midterm-prep/<Filename>.pdf pages
+  // 2B. Generate Dedicated Midterm Prep 2026 XML Sitemap covering all /midterm-prep/<Filename>.pdf pages
   // NOTE: the /midterm-prep hub itself is listed in sitemap-main.xml, not here (no duplicates across sitemaps).
   const midtermUrlEntries = [
     ...allMidtermEntries.map((entry) => {
@@ -1931,7 +1934,8 @@ ${midtermUrlEntries.join('\n')}
   // Generate GEO LLM Context Dossiers (llms.txt & llms-full.txt)
   const totalMcqQuestions = mcqSets.reduce((sum, s) => sum + s.questions.length, 0);
   const totalSubjectiveQuestions = subjectiveSets.reduce((sum, s) => sum + s.questions.length, 0);
-  const totalMidtermMcqs = allMidtermEntries.filter((e) => e.kind === 'mcqs').reduce((s, e) => s + e.itemCount, 0);
+  const totalMidtermMcqs = allMidtermEntries.filter((e) => e.kind === 'mcqs' && e.term !== 'finalterm').reduce((s, e) => s + e.itemCount, 0);
+  const totalFinaltermMcqs = allMidtermEntries.filter((e) => e.kind === 'mcqs' && e.term === 'finalterm').reduce((s, e) => s + e.itemCount, 0);
   const totalMidtermSubj = allMidtermEntries.filter((e) => e.kind === 'subjective').reduce((s, e) => s + e.itemCount, 0);
 
   const llmsTxt = `# MIHORA VU Study Library
@@ -1945,9 +1949,9 @@ ${midtermUrlEntries.join('\n')}
 - [Subjective Fast-Learning Studio](https://study.mihora.tech/subjective): Structured 2, 3, and 5-mark subjective preparation with 10-second memory hooks, examiner rubrics, cram sheets, and all ${allCoursesList.length} subject hubs.
 - [Solved Past Papers Hub](https://study.mihora.tech/past-papers): Curated Moaaz, Waqar Siddhu, and student exam memory archives.
 
-## Midterm Prep 2026 — 664 Solved Question Banks (${(totalMidtermMcqs + totalMidtermSubj).toLocaleString()} Questions)
-- [Midterm Prep 2026 Hub](https://study.mihora.tech/midterm-prep): 664 verified packs across 332 courses — ${totalMidtermMcqs.toLocaleString()} solved Objective MCQs with verified answer keys and ${totalMidtermSubj.toLocaleString()} solved Subjective Q&As with model answers, readable in full directly on-page, free, no login.
-- [Midterm Prep Sitemap](https://study.mihora.tech/sitemap-midterm.xml): Complete index of all 664 midterm pack pages.
+## Midterm & Finalterm Prep 2026 — ${allMidtermEntries.length} Solved Question Banks (${(totalMidtermMcqs + totalFinaltermMcqs + totalMidtermSubj).toLocaleString()} Questions)
+- [Midterm Prep 2026 Hub](https://study.mihora.tech/midterm-prep): ${allMidtermEntries.length} verified packs across ${groupedMidtermCourses.length} courses — ${totalMidtermMcqs.toLocaleString()} solved Midterm MCQs and ${totalFinaltermMcqs.toLocaleString()} solved Finalterm MCQs with verified answer keys and ${totalMidtermSubj.toLocaleString()} solved Subjective Q&As with model answers, readable in full directly on-page, free, no login.
+- [Midterm Prep Sitemap](https://study.mihora.tech/sitemap-midterm.xml): Complete index of all ${allMidtermEntries.length} midterm & finalterm pack pages.
 
 ## Policy & Academic Calculators
 - [20% Two-Half Passing Marks Simulator](https://study.mihora.tech/simulator): Calculates minimum Final-Term marks required under VU's mandatory 20% First-Half and 20% Final-Term rule.
@@ -1981,7 +1985,7 @@ ${midtermUrlEntries.join('\n')}
 - **Turnitin Originality Ceiling**: Submissions must remain strictly under 19% similarity to avoid automated zero marks.
 
 ## Optional Deep Context
-- [Full Catalog Dossier (llms-full.txt)](https://study.mihora.tech/llms-full.txt): Complete list of interactive MCQ studios, Subjective Fast-Learning sets, all 664 Midterm Prep packs, and top accredited VU courses.
+- [Full Catalog Dossier (llms-full.txt)](https://study.mihora.tech/llms-full.txt): Complete list of interactive MCQ studios, Subjective Fast-Learning sets, all ${allMidtermEntries.length} Midterm & Finalterm Prep packs, and top accredited VU courses.
 - [XML Sitemap](https://study.mihora.tech/sitemap.xml): Full index of ${ROUTES.length + 1} canonical routes.
 - [Midterm Prep 2026 Sitemap](https://study.mihora.tech/sitemap-midterm.xml): Complete index of ${allMidtermEntries.length} full-text Objective MCQs and Solved Subjective Midterm Prep pages.
 - [Documents XML Sitemap](https://study.mihora.tech/sitemap-docs.xml): Complete index of ${docSlugIndex.entries.length.toLocaleString()} dedicated /doc/<slug> document reader & download pages.
@@ -2006,11 +2010,11 @@ ${subjectiveSets
   )
   .join('\n')}
 
-## Midterm Prep 2026 — All ${allMidtermEntries.length} Solved Packs (${(totalMidtermMcqs + totalMidtermSubj).toLocaleString()} Questions)
+## Midterm & Finalterm Prep 2026 — All ${allMidtermEntries.length} Solved Packs (${(totalMidtermMcqs + totalFinaltermMcqs + totalMidtermSubj).toLocaleString()} Questions)
 ${allMidtermEntries
   .map(
     (e) =>
-      `- [${e.courseCode} – ${e.courseTitle} (${e.kind === 'mcqs' ? 'MCQs' : 'Subjective'}, ${e.itemCount} ${e.kind === 'mcqs' ? 'Qs' : 'Q&As'})](https://study.mihora.tech/midterm-prep/${e.filename})`
+      `- [${e.courseCode} – ${e.courseTitle} (${e.kind === 'mcqs' ? (e.term === 'finalterm' ? 'Finalterm MCQs' : 'Midterm MCQs') : 'Subjective'}, ${e.itemCount} ${e.kind === 'mcqs' ? 'Qs' : 'Q&As'})](https://study.mihora.tech/midterm-prep/${e.filename})`
   )
   .join('\n')}
 
