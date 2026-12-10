@@ -4,7 +4,6 @@ import {
   BookOpen,
   CheckCircle2,
   XCircle,
-  Clock,
   RotateCcw,
   Bookmark,
   ChevronLeft,
@@ -13,7 +12,6 @@ import {
   Search,
   Eye,
   EyeOff,
-  Award,
   ListChecks,
   Timer,
   Flag,
@@ -32,6 +30,16 @@ import { mcqSets } from '../data/mcqs';
 import { subjectiveSets } from '../data/subjective';
 import { ExamTerm, McqQuestion, McqSet } from '../types';
 import { CelestialOrbitalRings, CelestialDivider } from '../components/CelestialBackdrop';
+import {
+  QuizOption,
+  QuizFeedback,
+  QuizProgress,
+  QuizNavigator,
+  QuizTimer,
+  QuizResults,
+  QuizShell
+} from '../components/quiz';
+import type { NavigatorItem, QuizOptionState } from '../components/quiz';
 
 interface MCQsPageProps {
   activeSetId: string | null;
@@ -98,13 +106,6 @@ function shuffleArray<T>(items: T[]): T[] {
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
-}
-
-function formatTimer(seconds: number): string {
-  const safe = Math.max(0, seconds);
-  const mins = Math.floor(safe / 60);
-  const secs = safe % 60;
-  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
 
 function getShareUrl(setId: string): string {
@@ -551,6 +552,36 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
     });
   };
 
+  // Per-topic breakdown for the results screen (display aggregation only).
+  const examTopicBreakdown = useMemo(() => {
+    const byTopic = new Map<string, { correct: number; total: number }>();
+    for (const q of examQuestions) {
+      const name = q.topic || 'General';
+      const cur = byTopic.get(name) || { correct: 0, total: 0 };
+      cur.total += 1;
+      if (examAnswers[q.id] === q.correctIndex) cur.correct += 1;
+      byTopic.set(name, cur);
+    }
+    return [...byTopic.entries()]
+      .map(([name, v]) => ({ name, correct: v.correct, total: v.total }))
+      .sort((a, b) => b.total - a.total);
+  }, [examQuestions, examAnswers]);
+
+  // "Retry missed only": fresh timed attempt at the missed questions.
+  const handleRetryMissed = () => {
+    const missed = examQuestions.filter((q) => examAnswers[q.id] !== q.correctIndex);
+    if (missed.length === 0) return;
+    setExamQuestions(missed);
+    setExamAnswers({});
+    setExamFlagged(new Set());
+    setExamIndex(0);
+    setExamSecondsLeft(missed.length * 45);
+    setExamTotalSeconds(missed.length * 45);
+    setConfirmSubmitExam(false);
+    setExamReviewFilter('all');
+    setExamStatus('running');
+  };
+
   const examScoreSummary = useMemo(() => {
     let correct = 0;
     let attempted = 0;
@@ -872,14 +903,9 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
   // =========================================================================
   const isCopiedActive = copiedSetId === activeSet.id;
   const otherSets = mcqSets.filter((s) => s.id !== activeSet.id);
-  const courseTheme = getCourseTheme(activeSet.courseCode, activeSet.term);
   const matchingSubjective = subjectiveSets.find(
     (s) => s.courseCode.toUpperCase() === activeSet.courseCode.toUpperCase()
   );
-  const positionPct =
-    filteredQuestions.length > 0
-      ? Math.round(((currentIndex + 1) / filteredQuestions.length) * 100)
-      : 0;
 
   return (
     <div className="min-h-screen bg-[#FAF8F4]">
@@ -1052,7 +1078,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                     setCurrentIndex(0);
                   }}
                   placeholder={`Search ${activeSet.courseCode}...`}
-                  className="celestial-input h-9 w-full pl-8 pr-3 text-base sm:text-sm rounded-xl text-slate-900"
+                  className="celestial-input h-11 w-full pl-8 pr-3 text-base sm:text-sm rounded-xl text-slate-900"
                   aria-label="Search questions"
                 />
               </div>
@@ -1066,7 +1092,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                       setTopicFilter(e.target.value);
                       setCurrentIndex(0);
                     }}
-                    className="celestial-input h-9 appearance-none pl-3 pr-8 text-xs rounded-xl text-slate-800 font-semibold cursor-pointer max-w-[175px] truncate"
+                    className="celestial-input h-11 appearance-none pl-3 pr-8 text-xs rounded-xl text-slate-800 font-semibold cursor-pointer max-w-[175px] truncate"
                     aria-label="Filter by topic"
                   >
                     <option value="ALL">All Topics ({activeSet.questions.length})</option>
@@ -1092,7 +1118,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                       setPracticeFilter(e.target.value as PracticeFilter);
                       setCurrentIndex(0);
                     }}
-                    className="celestial-input h-9 appearance-none pl-3 pr-8 text-xs rounded-xl text-slate-800 font-semibold cursor-pointer"
+                    className="celestial-input h-11 appearance-none pl-3 pr-8 text-xs rounded-xl text-slate-800 font-semibold cursor-pointer"
                     aria-label="Filter by practice status"
                   >
                     <option value="all">All ({activeStats.total})</option>
@@ -1111,7 +1137,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                   onClick={() => setAutoAdvance((v) => !v)}
                   aria-pressed={autoAdvance}
                   title="Automatically move to next question after answering"
-                  className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-xl text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`h-11 inline-flex items-center gap-1.5 px-3 rounded-xl text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                     autoAdvance
                       ? 'bg-blue-50 border-blue-300 text-blue-700'
                       : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-600'
@@ -1131,7 +1157,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                     setShuffleSeed((n) => n + 1);
                     setCurrentIndex(0);
                   }}
-                  className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-xl text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`h-11 inline-flex items-center gap-1.5 px-3 rounded-xl text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                     shuffledOrder
                       ? 'bg-blue-50 border-blue-300 text-blue-700'
                       : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700'
@@ -1149,14 +1175,14 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                     <button
                       type="button"
                       onClick={handleResetSetProgress}
-                      className="h-9 px-3 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer"
+                      className="h-11 px-3 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer"
                     >
                       Confirm Reset
                     </button>
                     <button
                       type="button"
                       onClick={() => setConfirmReset(false)}
-                      className="h-9 px-3 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
+                      className="h-11 px-3 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
                     >
                       Cancel
                     </button>
@@ -1165,7 +1191,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setConfirmReset(true)}
-                    className="h-9 inline-flex items-center gap-1.5 px-3 rounded-xl text-xs font-medium bg-slate-50 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-slate-600 hover:text-rose-700 transition-colors cursor-pointer"
+                    className="h-11 inline-flex items-center gap-1.5 px-3 rounded-xl text-xs font-medium bg-slate-50 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-slate-600 hover:text-rose-700 transition-colors cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span className="hidden sm:inline">Reset</span>
@@ -1218,17 +1244,14 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                         transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
                         className="bg-white rounded-2xl border border-[#E5E0D5] overflow-hidden shadow-[0_1px_2px_rgba(13,27,42,0.04)]"
                       >
-                        {/* Integrated Top Session Hairline Progress */}
-                        <div className="h-1 w-full bg-[#F3EFE6] overflow-hidden">
-                          <motion.div
-                            className={`h-full ${courseTheme.accentBar}`}
-                            initial={{ width: 0 }}
-                            animate={{ width: `${positionPct}%` }}
-                            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                          />
-                        </div>
-
                         <div className="p-6 sm:p-8 space-y-6">
+                          <QuizProgress
+                            current={currentIndex + 1}
+                            total={filteredQuestions.length}
+                            correct={activeStats.correct}
+                            missed={activeStats.answered - activeStats.correct}
+                            label={`Question ${currentIndex + 1} of ${filteredQuestions.length}`}
+                          />
                           {/* Question Kicker & Bookmark */}
                           <div className="flex flex-wrap items-center justify-between gap-3">
                             <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-500 tabular-nums">
@@ -1266,7 +1289,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                             {currentQuestion.question}
                           </h2>
 
-                          {/* Interactive Tactile Option Tiles */}
+                          {/* Quiz options — one shared row component (quiz UI remake) */}
                           <div
                             className="space-y-3"
                             role="radiogroup"
@@ -1275,74 +1298,38 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                             {currentQuestion.options.map((opt, idx) => {
                               const isSelected = chosen === idx;
                               const isRightOption = idx === currentQuestion.correctIndex;
-
-                              let containerStyle =
-                                'bg-slate-50/40 border-slate-200 hover:border-blue-500 hover:bg-blue-50/30 text-slate-800';
-                              let letterBadgeStyle =
-                                'bg-white text-slate-700 border-slate-200 shadow-2xs';
-                              let statusLabel: string | null = null;
-
-                              if (isAnswered) {
-                                if (isRightOption) {
-                                  containerStyle =
-                                    'bg-emerald-50/90 border-emerald-500 text-emerald-950 shadow-xs';
-                                  letterBadgeStyle =
-                                    'bg-emerald-600 text-white border-emerald-600';
-                                  statusLabel = 'Verified Answer';
-                                } else if (isSelected && !isRightOption) {
-                                  containerStyle =
-                                    'bg-rose-50/90 border-rose-500 text-rose-950';
-                                  letterBadgeStyle =
-                                    'bg-rose-600 text-white border-rose-600';
-                                  statusLabel = 'Your Selection';
-                                } else {
-                                  containerStyle =
-                                    'bg-slate-50/50 border-slate-200/70 text-slate-400 opacity-75';
-                                  letterBadgeStyle =
-                                    'bg-slate-100 text-slate-400 border-slate-200';
-                                }
-                              }
-
+                              const state: QuizOptionState = !isAnswered
+                                ? isSelected
+                                  ? 'selected'
+                                  : 'idle'
+                                : isRightOption
+                                  ? 'correct'
+                                  : isSelected
+                                    ? 'wrong'
+                                    : 'dimmed';
                               return (
-                                <button
+                                <QuizOption
                                   key={idx}
-                                  type="button"
-                                  role="radio"
-                                  aria-checked={isSelected}
-                                  onClick={() => handleSelectAnswer(currentQuestion.id, idx)}
-                                  className={`w-full min-h-[54px] p-4 rounded-xl border text-left transition-colors flex items-center justify-between gap-3 cursor-pointer ${containerStyle}`}
-                                >
-                                  <div className="flex items-start gap-3.5 min-w-0">
-                                    <span
-                                      className={`w-8 h-8 rounded-lg border font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${letterBadgeStyle}`}
-                                    >
-                                      {OPTION_LETTERS[idx]}
-                                    </span>
-                                    <span className="text-sm sm:text-base font-medium leading-snug break-words pt-1">
-                                      {opt}
-                                    </span>
-                                  </div>
-
-                                  {isAnswered && (isRightOption || isSelected) && (
-                                    <span
-                                      className={`inline-flex items-center gap-1.5 text-xs font-semibold shrink-0 ${
-                                        isRightOption ? 'text-emerald-700' : 'text-rose-700'
-                                      }`}
-                                    >
-                                      {isRightOption ? (
-                                        <CheckCircle2 className="w-5 h-5 shrink-0" />
-                                      ) : (
-                                        <XCircle className="w-5 h-5 shrink-0" />
-                                      )}
-                                      <span className="hidden sm:inline">{statusLabel}</span>
-                                    </span>
-                                  )}
-                                </button>
+                                  letter={OPTION_LETTERS[idx]}
+                                  text={opt}
+                                  state={state}
+                                  onSelect={() => handleSelectAnswer(currentQuestion.id, idx)}
+                                  statusLabel={
+                                    isAnswered
+                                      ? isRightOption
+                                        ? 'Correct'
+                                        : isSelected
+                                          ? 'Your pick'
+                                          : undefined
+                                      : undefined
+                                  }
+                                  ariaLabel={`Option ${OPTION_LETTERS[idx]}: ${opt}`}
+                                />
                               );
                             })}
                           </div>
 
-                          {/* Answer Verification Feedback */}
+                          {/* Answer feedback — one short line, never repeats the option text */}
                           <div aria-live="polite">
                             <AnimatePresence>
                               {isAnswered && (
@@ -1351,41 +1338,23 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                                   animate={{ opacity: 1, y: 0 }}
                                   exit={{ opacity: 0, y: -4 }}
                                   transition={{ duration: 0.16 }}
-                                  className={`p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm ${
-                                    isCorrect
-                                      ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
-                                      : 'bg-rose-50 border-rose-200 text-rose-950'
-                                  }`}
                                 >
-                                  <div className="flex items-center gap-2.5 font-semibold">
-                                    {isCorrect ? (
-                                      <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
-                                    ) : (
-                                      <XCircle className="w-4 h-4 text-rose-700 shrink-0" />
-                                    )}
-                                    <span>
-                                      {isCorrect
-                                        ? `Spot on! Option ${OPTION_LETTERS[currentQuestion.correctIndex]} is correct.`
-                                        : `Correct option is ${OPTION_LETTERS[currentQuestion.correctIndex]}: ${currentQuestion.options[currentQuestion.correctIndex]}`}
-                                    </span>
-                                  </div>
-
-                                  {!isCorrect && (
-                                    <button
-                                      type="button"
-                                      onClick={() => {
-                                        setProgress((prev) => {
-                                          const cur = prev[activeSet.id] || { answers: {}, bookmarks: [] };
-                                          const nextAns = { ...cur.answers };
-                                          delete nextAns[currentQuestion.id];
-                                          return { ...prev, [activeSet.id]: { ...cur, answers: nextAns } };
-                                        });
-                                      }}
-                                      className="text-xs font-semibold underline underline-offset-2 text-rose-800 hover:text-rose-950 cursor-pointer self-start sm:self-auto shrink-0"
-                                    >
-                                      Clear &amp; Retry
-                                    </button>
-                                  )}
+                                  <QuizFeedback
+                                    tone={isCorrect ? 'correct' : 'wrong'}
+                                    correctLetter={OPTION_LETTERS[currentQuestion.correctIndex]}
+                                    onRetry={
+                                      isCorrect
+                                        ? undefined
+                                        : () => {
+                                            setProgress((prev) => {
+                                              const cur = prev[activeSet.id] || { answers: {}, bookmarks: [] };
+                                              const nextAns = { ...cur.answers };
+                                              delete nextAns[currentQuestion.id];
+                                              return { ...prev, [activeSet.id]: { ...cur, answers: nextAns } };
+                                            });
+                                          }
+                                    }
+                                  />
                                 </motion.div>
                               )}
                             </AnimatePresence>
@@ -1459,66 +1428,24 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                   />
                 </div>
 
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between text-xs text-slate-500 font-medium">
-                    <span>Question Map</span>
-                    <span className="font-mono text-[12px] tabular-nums">{activeStats.completion}% done</span>
-                  </div>
-
-                  {filteredQuestions.length > 0 && (
-                    <div className="grid grid-cols-7 sm:grid-cols-8 lg:grid-cols-6 gap-1.5 max-h-72 overflow-y-auto p-0.5">
-                      {filteredQuestions.map((q, idx) => {
-                        const ans = activeSetProgress.answers[q.id];
-                        const isCurrent = idx === currentIndex;
-                        const isBookmarked = activeSetProgress.bookmarks.includes(q.id);
-
-                        let btnStyle = 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100';
-                        if (ans !== undefined) {
-                          btnStyle =
-                            ans === q.correctIndex
-                              ? 'bg-emerald-50 border-emerald-300 text-emerald-800 font-bold'
-                              : 'bg-rose-50 border-rose-300 text-rose-800 font-bold';
-                        }
-                        if (isCurrent) {
-                          btnStyle += ' ring-2 ring-blue-600 border-blue-600 bg-blue-50 text-blue-800';
-                        }
-
-                        return (
-                          <button
-                            key={q.id}
-                            type="button"
-                            onClick={() => setCurrentIndex(idx)}
-                            title={`Question ${idx + 1} (Paper #${q.num})`}
-                            className={`relative h-11 sm:h-9 rounded-lg border text-xs font-mono tabular-nums transition-colors cursor-pointer ${btnStyle}`}
-                          >
-                            {idx + 1}
-                            {isBookmarked && (
-                              <span
-                                className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-500 border-2 border-white"
-                                aria-label="Saved"
-                              />
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-
-                <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-3 text-[12px] text-slate-500">
-                  <span className="inline-flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Correct</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <XCircle className="w-3.5 h-3.5 text-rose-600" />
-                    <span>Missed</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block" />
-                    <span>Saved</span>
-                  </span>
-                </div>
+                <QuizNavigator
+                  items={filteredQuestions.map((q) => {
+                    const ans = activeSetProgress.answers[q.id];
+                    const state: NavigatorItem['state'] =
+                      ans === undefined
+                        ? 'unanswered'
+                        : ans === q.correctIndex
+                          ? 'correct'
+                          : 'wrong';
+                    return {
+                      state,
+                      flagged: activeSetProgress.bookmarks.includes(q.id)
+                    };
+                  })}
+                  currentIndex={currentIndex}
+                  onJump={setCurrentIndex}
+                  label="Question Map"
+                />
               </div>
             </aside>
           </section>
@@ -1548,13 +1475,13 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                     Select Question Length (45 sec / question)
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    {[15, 25, 40, activeSet.questions.length].map((count, i) => {
+                    {[15, 25, 40, Math.min(100, activeSet.questions.length)].map((count, i) => {
                       const available =
                         topicFilter === 'ALL'
                           ? activeSet.questions.length
                           : activeSet.questions.filter((q) => q.topic === topicFilter).length;
                       const actualCount = Math.min(count, available);
-                      const label = i === 3 ? `Full (${available})` : `${actualCount} MCQs`;
+                      const label = i === 3 ? `Full (${actualCount})` : `${actualCount} MCQs`;
                       const mins = Math.round((actualCount * 45) / 60);
                       const isPicked = examSize === count;
 
@@ -1601,31 +1528,24 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
 
             {examStatus === 'running' && examActiveQuestion && (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <div className="lg:col-span-8 bg-white rounded-2xl border border-[#E5E0D5] overflow-hidden">
-                  <div className="h-1 w-full bg-[#F3EFE6]">
-                    <div
-                      className="h-full bg-blue-700 transition-all duration-300"
-                      style={{
-                        width: `${Math.round(((examIndex + 1) / examQuestions.length) * 100)}%`
-                      }}
-                    />
-                  </div>
-
-                  <div className="p-6 sm:p-8 space-y-6">
-                    <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
-                      <div className="flex items-center gap-2 text-xs font-mono text-slate-600 tabular-nums">
-                        <span className="font-bold text-slate-950">
+                <div className="lg:col-span-8">
+                  <QuizShell
+                    positionPct={Math.round(((examIndex + 1) / examQuestions.length) * 100)}
+                    kicker={
+                      <>
+                        <strong>
                           Exam Q {examIndex + 1} / {examQuestions.length}
-                        </span>
+                        </strong>
                         {examActiveQuestion.topic && (
                           <>
                             <span aria-hidden="true">·</span>
-                            <span className="text-blue-700 font-semibold">{examActiveQuestion.topic}</span>
+                            <span className="qshell__topic">{examActiveQuestion.topic}</span>
                           </>
                         )}
-                      </div>
-
-                      <div className="flex items-center gap-2">
+                      </>
+                    }
+                    actions={
+                      <>
                         <button
                           type="button"
                           onClick={() => handleToggleExamFlag(examActiveQuestion.id)}
@@ -1639,130 +1559,80 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                           <Flag className="w-3.5 h-3.5" />
                           <span>{examFlagged.has(examActiveQuestion.id) ? 'Flagged' : 'Flag'}</span>
                         </button>
-
-                        <div
-                          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border font-mono text-xs font-bold tabular-nums ${
-                            examSecondsLeft <= 60
-                              ? 'bg-rose-50 border-rose-300 text-rose-700'
-                              : 'bg-slate-950 border-slate-800 text-sky-300'
-                          }`}
+                        <QuizTimer secondsLeft={examSecondsLeft} />
+                      </>
+                    }
+                    stem={examActiveQuestion.question}
+                    footer={
+                      <>
+                        <button
+                          type="button"
+                          disabled={examIndex <= 0}
+                          onClick={() => setExamIndex((i) => Math.max(0, i - 1))}
+                          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#DDD6C8] bg-white hover:bg-[#FAF8F4] disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer min-h-[44px]"
                         >
-                          <Clock className="w-3.5 h-3.5" />
-                          <span>{formatTimer(examSecondsLeft)}</span>
+                          <ChevronLeft className="w-4 h-4" />
+                          <span>Previous</span>
+                        </button>
+
+                        <div className="flex items-center gap-2">
+                          {examIndex < examQuestions.length - 1 ? (
+                            <button
+                              type="button"
+                              onClick={() => setExamIndex((i) => i + 1)}
+                              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold cursor-pointer min-h-[44px] transition-colors"
+                            >
+                              <span>Save &amp; Next</span>
+                              <ChevronRight className="w-4 h-4" />
+                            </button>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => setConfirmSubmitExam(true)}
+                              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold cursor-pointer min-h-[44px] transition-colors"
+                            >
+                              <Check className="w-4 h-4" />
+                              <span>Finish &amp; Grade</span>
+                            </button>
+                          )}
                         </div>
-                      </div>
-                    </div>
-
-                    <h3 className="text-lg sm:text-[21px] font-semibold text-slate-950 leading-[1.55]">
-                      {examActiveQuestion.question}
-                    </h3>
-
+                      </>
+                    }
+                  >
                     <div className="space-y-3" role="radiogroup" aria-label="Exam answer choices">
                       {examActiveQuestion.options.map((opt, idx) => {
                         const isChosen = examAnswers[examActiveQuestion.id] === idx;
                         return (
-                          <button
+                          <QuizOption
                             key={idx}
-                            type="button"
-                            role="radio"
-                            aria-checked={isChosen}
-                            onClick={() =>
+                            letter={OPTION_LETTERS[idx]}
+                            text={opt}
+                            state={isChosen ? 'selected' : 'idle'}
+                            onSelect={() =>
                               setExamAnswers((prev) => ({
                                 ...prev,
                                 [examActiveQuestion.id]: idx
                               }))
                             }
-                            className={`w-full min-h-[54px] p-4 rounded-xl border text-left transition-colors flex items-center gap-3.5 cursor-pointer ${
-                              isChosen
-                                ? 'bg-blue-50 border-blue-700 text-blue-950'
-                                : 'bg-[#FAF8F4] border-[#E5E0D5] hover:border-blue-700 hover:bg-white text-slate-800'
-                            }`}
-                          >
-                            <span
-                              className={`w-8 h-8 rounded-lg border font-mono text-xs font-bold flex items-center justify-center shrink-0 ${
-                                isChosen
-                                  ? 'bg-blue-700 border-blue-700 text-white'
-                                  : 'bg-white border-[#DDD6C8] text-[#0D1B2A]'
-                              }`}
-                            >
-                              {OPTION_LETTERS[idx]}
-                            </span>
-                            <span className="text-sm sm:text-base font-medium leading-snug">{opt}</span>
-                          </button>
+                            ariaLabel={`Option ${OPTION_LETTERS[idx]}: ${opt}`}
+                          />
                         );
                       })}
                     </div>
-
-                    <div className="pt-4 border-t border-[#F0ECE3] flex flex-wrap items-center justify-between gap-3">
-                      <button
-                        type="button"
-                        disabled={examIndex <= 0}
-                        onClick={() => setExamIndex((i) => Math.max(0, i - 1))}
-                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#DDD6C8] bg-white hover:bg-[#FAF8F4] disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer min-h-[44px]"
-                      >
-                        <ChevronLeft className="w-4 h-4" />
-                        <span>Previous</span>
-                      </button>
-
-                      <div className="flex items-center gap-2">
-                        {examIndex < examQuestions.length - 1 ? (
-                          <button
-                            type="button"
-                            onClick={() => setExamIndex((i) => i + 1)}
-                            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold cursor-pointer min-h-[44px] transition-colors"
-                          >
-                            <span>Save &amp; Next</span>
-                            <ChevronRight className="w-4 h-4" />
-                          </button>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() => setConfirmSubmitExam(true)}
-                            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold cursor-pointer min-h-[44px] transition-colors"
-                          >
-                            <Check className="w-4 h-4" />
-                            <span>Finish &amp; Grade</span>
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  </div>
+                  </QuizShell>
                 </div>
 
                 <aside className="lg:col-span-4 bg-white rounded-2xl border border-[#E5E0D5] p-5 sm:p-6 space-y-5">
-                  <div className="flex items-center justify-between">
-                    <h4 className="text-base font-bold text-[#0D1B2A]">Exam Sheet</h4>
-                    <span className="text-xs font-mono font-semibold text-slate-500 tabular-nums">
-                      {Object.keys(examAnswers).length}/{examQuestions.length} Answered
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-7 sm:grid-cols-8 lg:grid-cols-5 gap-1.5 max-h-72 overflow-y-auto p-0.5">
-                    {examQuestions.map((q, idx) => {
-                      const answered = examAnswers[q.id] !== undefined;
-                      const flagged = examFlagged.has(q.id);
-                      const isCur = idx === examIndex;
-
-                      let cls = 'bg-[#FAF8F4] border-[#DDD6C8] text-slate-700';
-                      if (answered) cls = 'bg-blue-700 border-blue-700 text-white font-bold';
-                      if (flagged && !answered) cls = 'bg-amber-50 border-amber-300 text-amber-900 font-bold';
-                      if (isCur) cls += ' ring-2 ring-amber-500';
-
-                      return (
-                        <button
-                          key={q.id}
-                          type="button"
-                          onClick={() => setExamIndex(idx)}
-                          className={`relative h-9 rounded-lg border text-xs font-mono tabular-nums cursor-pointer ${cls}`}
-                        >
-                          {idx + 1}
-                          {flagged && (
-                            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-500 border-2 border-white" />
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
+                  <QuizNavigator
+                    items={examQuestions.map((q) => ({
+                      state:
+                        examAnswers[q.id] === undefined ? 'unanswered' : 'answered',
+                      flagged: examFlagged.has(q.id)
+                    }))}
+                    currentIndex={examIndex}
+                    onJump={setExamIndex}
+                    label="Exam Sheet"
+                  />
 
                   <div className="pt-3 border-t border-[#F0ECE3] space-y-3">
                     {!confirmSubmitExam ? (
@@ -1806,66 +1676,22 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
 
             {examStatus === 'submitted' && (
               <div className="space-y-6">
-                <div className="relative overflow-hidden bg-[#0D1B2A] text-white rounded-2xl border border-white/10 p-6 sm:p-8">
-                  <CelestialOrbitalRings compact />
-                  <div className="absolute inset-0 bg-academic-grid opacity-25 pointer-events-none" />
-                  <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-                    <div className="flex items-center gap-5">
-                      <MasteryRing
-                        percent={examScoreSummary.pct}
-                        size={92}
-                        strokeWidth={8}
-                        strokeColor={examScoreSummary.pct >= 70 ? '#34D399' : '#FBBF24'}
-                        sublabel="Result"
-                      />
-                      <div className="space-y-1.5">
-                        <div className="inline-flex items-center gap-2 text-[12px] font-mono font-semibold uppercase tracking-[0.14em] text-amber-300">
-                          <Award className="w-4 h-4" />
-                          <span>{activeSet.courseCode} Mock Result</span>
-                        </div>
-                        <h3 className="text-2xl sm:text-3xl font-bold text-white tabular-nums">
-                          {examScoreSummary.correct} / {examScoreSummary.total} Correct
-                        </h3>
-                        <p className="text-sm text-slate-300">
-                          {examScoreSummary.pct >= 80
-                            ? 'Distinction readiness achieved.'
-                            : examScoreSummary.pct >= 50
-                            ? 'Passing performance — review missed questions below.'
-                            : 'Needs additional practice — study missed concepts below and retake.'}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-3">
-                      <div className="px-4 py-3 rounded-xl bg-[#132238] border border-white/10 text-center">
-                        <div className="font-mono text-lg font-bold text-emerald-400 tabular-nums">
-                          {examScoreSummary.correct}
-                        </div>
-                        <div className="text-[12px] text-slate-400">Correct</div>
-                      </div>
-                      <div className="px-4 py-3 rounded-xl bg-[#132238] border border-white/10 text-center">
-                        <div className="font-mono text-lg font-bold text-rose-400 tabular-nums">
-                          {examScoreSummary.wrong + examScoreSummary.unanswered}
-                        </div>
-                        <div className="text-[12px] text-slate-400">Missed</div>
-                      </div>
-                      <div className="px-4 py-3 rounded-xl bg-[#132238] border border-white/10 text-center">
-                        <div className="font-mono text-lg font-bold text-amber-300 tabular-nums">
-                          {formatTimer(examScoreSummary.usedSecs)}
-                        </div>
-                        <div className="text-[12px] text-slate-400">Time</div>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => setExamStatus('setup')}
-                        className="px-5 py-3 rounded-xl bg-white hover:bg-[#FAF8F4] text-[#0D1B2A] font-bold text-xs sm:text-sm cursor-pointer transition-colors"
-                      >
-                        Retake Mock Exam
-                      </button>
-                    </div>
-                  </div>
-                </div>
+                <QuizResults
+                  correct={examScoreSummary.correct}
+                  total={examScoreSummary.total}
+                  wrong={examScoreSummary.wrong}
+                  unanswered={examScoreSummary.unanswered}
+                  usedSecs={examScoreSummary.usedSecs}
+                  topics={examTopicBreakdown}
+                  missedCount={examScoreSummary.wrong + examScoreSummary.unanswered}
+                  onRetryMissed={
+                    examScoreSummary.wrong + examScoreSummary.unanswered > 0
+                      ? handleRetryMissed
+                      : undefined
+                  }
+                  onRetake={() => setExamStatus('setup')}
+                  heading={`${activeSet.courseCode} Mock Result`}
+                />
 
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <h4 className="text-lg font-bold text-[#0D1B2A]">Detailed Answer Review</h4>
@@ -1939,19 +1765,26 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                             {q.question}
                           </p>
 
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2" role="list">
                             {q.options.map((opt, oIdx) => {
                               const isRightOpt = oIdx === q.correctIndex;
                               const isUserOpt = chosen === oIdx;
-                              let cls = 'bg-slate-50 border-slate-200 text-slate-600';
-                              if (isRightOpt) cls = 'bg-emerald-50 border-emerald-400 text-emerald-950 font-semibold';
-                              else if (isUserOpt) cls = 'bg-rose-50 border-rose-400 text-rose-950 font-semibold';
-
+                              const state: QuizOptionState = isRightOpt
+                                ? 'correct'
+                                : isUserOpt
+                                  ? 'wrong'
+                                  : 'dimmed';
                               return (
-                                <div key={oIdx} className={`p-3 rounded-xl border flex items-center gap-2 ${cls}`}>
-                                  <span className="font-mono font-bold">{OPTION_LETTERS[oIdx]}.</span>
-                                  <span>{opt}</span>
-                                </div>
+                                <QuizOption
+                                  key={oIdx}
+                                  letter={OPTION_LETTERS[oIdx]}
+                                  text={opt}
+                                  state={state}
+                                  interactive={false}
+                                  statusLabel={
+                                    isRightOpt ? 'Correct' : isUserOpt ? 'Your pick' : undefined
+                                  }
+                                />
                               );
                             })}
                           </div>
@@ -2006,29 +1839,21 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                         <p className="text-base font-semibold text-slate-900 leading-snug">
                           {q.question}
                         </p>
-                        <ul className="space-y-1.5 text-sm">
+                        <div className="space-y-2" role="list">
                           {q.options.map((opt, oIdx) => {
                             const isRight = oIdx === q.correctIndex;
                             return (
-                              <li
+                              <QuizOption
                                 key={oIdx}
-                                className={`p-2.5 rounded-xl border flex items-center justify-between gap-2 ${
-                                  isRevealed && isRight
-                                    ? 'bg-emerald-50 border-emerald-300 text-emerald-950 font-semibold'
-                                    : 'bg-slate-50/70 border-slate-100 text-slate-700'
-                                }`}
-                              >
-                                <span>
-                                  <span className="font-mono font-bold mr-1.5">{OPTION_LETTERS[oIdx]}.</span>
-                                  {opt}
-                                </span>
-                                {isRevealed && isRight && (
-                                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
-                                )}
-                              </li>
+                                letter={OPTION_LETTERS[oIdx]}
+                                text={opt}
+                                state={isRevealed && isRight ? 'revealed' : 'idle'}
+                                interactive={false}
+                                statusLabel={isRevealed && isRight ? 'Correct' : undefined}
+                              />
                             );
                           })}
-                        </ul>
+                        </div>
                       </div>
 
                       {!showAllAnswers && (

@@ -6,7 +6,6 @@ import {
   BookOpen,
   Calculator,
   Check,
-  CheckCircle2,
   ChevronDown,
   Download,
   Eye,
@@ -21,8 +20,9 @@ import {
   Share2,
   SlidersHorizontal,
   X,
-  XCircle
 } from 'lucide-react';
+import { QuizOption, QuizFeedback, QuizProgress } from '../components/quiz';
+import type { QuizOptionState } from '../components/quiz';
 import { MidtermDocPayload } from '../types/midterm';
 import { NotFoundPage } from './NotFoundPage';
 import {
@@ -647,18 +647,15 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                 </span>
               </div>
 
-              {/* Quiz progress — was missing entirely on the study page */}
               {mcqMode === 'quiz' && quizStats.total > 0 && (
-                <div className="flex items-center gap-3 px-1">
-                  <div className="h-2 flex-1 rounded-full bg-slate-200 overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-blue-600 transition-all duration-300"
-                      style={{ width: `${Math.round((quizStats.answered / quizStats.total) * 100)}%` }}
-                    />
-                  </div>
-                  <span className="text-xs font-mono font-bold text-blue-700 tabular-nums shrink-0">
-                    {quizStats.answered}/{quizStats.total} · {quizStats.correct} correct
-                  </span>
+                <div className="px-1">
+                  <QuizProgress
+                    current={quizStats.answered}
+                    total={quizStats.total}
+                    correct={quizStats.correct}
+                    missed={quizStats.answered - quizStats.correct}
+                    label={`Answered ${quizStats.answered} of ${quizStats.total}`}
+                  />
                 </div>
               )}
 
@@ -701,7 +698,10 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                           {q.question}
                         </h3>
 
-                        <div className="grid grid-cols-1 gap-2">
+                        <div
+                          className="grid grid-cols-1 gap-3"
+                          role={mcqMode === 'quiz' ? 'radiogroup' : 'list'}
+                        >
                           {q.options.map((optText, optIdx) => {
                             const letter = LETTERS[optIdx] || String(optIdx + 1);
                             const isCorrect = q.correctIndex === optIdx;
@@ -709,89 +709,66 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                               q.correctIndex !== null && q.correctIndex !== undefined;
                             const isUserPick = userPick === optIdx;
 
-                            let rowClass =
-                              'bg-slate-50/80 border-slate-200/90 text-slate-800';
                             if (mcqMode === 'study') {
-                              if (isCorrect) {
-                                rowClass =
-                                  'bg-emerald-50 border-emerald-300 text-emerald-950 font-semibold';
-                              }
-                            } else if (hasPicked) {
-                              if (isCorrect) {
-                                rowClass =
-                                  'bg-emerald-50 border-emerald-400 text-emerald-950 font-semibold';
-                              } else if (isUserPick && !isCorrect && hasVerifiedAnswer) {
-                                rowClass =
-                                  'bg-rose-50 border-rose-300 text-rose-900 font-medium';
-                              }
-                            } else {
-                              rowClass =
-                                'bg-slate-50 hover:bg-blue-50/60 border-slate-200 hover:border-blue-300 text-slate-800 cursor-pointer';
-                            }
-
-                            if (mcqMode === 'quiz') {
                               return (
-                                <button
+                                <QuizOption
                                   key={optIdx}
-                                  type="button"
-                                  onClick={() =>
-                                    setQuizAnswers((prev) => ({
-                                      ...prev,
-                                      [q.number]: optIdx
-                                    }))
-                                  }
-                                  className={`w-full text-left px-4 py-3 rounded-xl border text-sm sm:text-base flex items-start justify-between gap-3 transition-colors ${rowClass}`}
-                                >
-                                  <span className="flex items-start gap-2.5 leading-relaxed min-w-0">
-                                    <span className="font-mono font-bold uppercase text-slate-500 shrink-0">
-                                      {letter})
-                                    </span>
-                                    <span className="min-w-0 break-words">{optText}</span>
-                                  </span>
-                                  {hasPicked && isCorrect && (
-                                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                                  )}
-                                  {hasPicked && isUserPick && !isCorrect && hasVerifiedAnswer && (
-                                    <XCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-                                  )}
-                                </button>
+                                  letter={letter}
+                                  text={optText}
+                                  state={isCorrect ? 'revealed' : 'idle'}
+                                  interactive={false}
+                                  statusLabel={isCorrect ? 'Correct' : undefined}
+                                />
                               );
                             }
 
+                            // IMPORTANT: some doc questions have no verified
+                            // answer (correctIndex null). A pick on those must
+                            // NOT be marked wrong — it stays 'selected'.
+                            const state: QuizOptionState = !hasPicked
+                              ? 'idle'
+                              : isCorrect
+                                ? 'correct'
+                                : isUserPick && hasVerifiedAnswer
+                                  ? 'wrong'
+                                  : isUserPick
+                                    ? 'selected'
+                                    : 'dimmed';
                             return (
-                              <div
+                              <QuizOption
                                 key={optIdx}
-                                className={`px-4 py-3 rounded-xl border text-sm sm:text-base flex items-start justify-between gap-3 ${rowClass}`}
-                              >
-                                <span className="flex items-start gap-2.5 leading-relaxed min-w-0">
-                                  <span className="font-mono font-bold uppercase text-slate-500 shrink-0">
-                                    {letter})
-                                  </span>
-                                  <span className="min-w-0 break-words">{optText}</span>
-                                </span>
-                                {isCorrect && (
-                                  <span className="inline-flex items-center gap-1 text-[12px] font-mono font-bold text-emerald-700 shrink-0">
-                                    <CheckCircle2 className="w-4 h-4" />
-                                    <span className="hidden sm:inline">Correct</span>
-                                  </span>
-                                )}
-                              </div>
+                                letter={letter}
+                                text={optText}
+                                state={state}
+                                onSelect={() =>
+                                  setQuizAnswers((prev) => ({
+                                    ...prev,
+                                    [q.number]: optIdx
+                                  }))
+                                }
+                                statusLabel={
+                                  hasPicked
+                                    ? isCorrect
+                                      ? 'Correct'
+                                      : isUserPick && hasVerifiedAnswer
+                                        ? 'Your pick'
+                                        : undefined
+                                    : undefined
+                                }
+                                ariaLabel={`Option ${letter}: ${optText}`}
+                              />
                             );
                           })}
                         </div>
 
-                        {/* Quiz feedback: when the pick is wrong, show the
-                            correct answer in words (was only a red row). */}
                         {mcqMode === 'quiz' &&
                           hasPicked &&
                           q.correctIndex !== null &&
-                          q.correctIndex !== undefined &&
-                          userPick !== q.correctIndex && (
-                            <p className="text-sm text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5 leading-relaxed">
-                              <strong>Correct answer:</strong>{' '}
-                              {LETTERS[q.correctIndex] || String(q.correctIndex + 1)}){' '}
-                              {q.options[q.correctIndex]}
-                            </p>
+                          q.correctIndex !== undefined && (
+                            <QuizFeedback
+                              tone={userPick === q.correctIndex ? 'correct' : 'wrong'}
+                              correctLetter={LETTERS[q.correctIndex] || String(q.correctIndex + 1)}
+                            />
                           )}
                       </article>
                     );
