@@ -137,7 +137,7 @@ export function syncRouteSeo({
       isMcq ? 'mcqs' : 'subjective'
     }, ${selectedMidtermEntry.courseCode} ${termLower} solved, ${selectedMidtermEntry.courseTitle} ${termLower} preparation, ${selectedMidtermEntry.courseCode} past papers 2026, mihora vu`;
     breadcrumbs.push(
-      { name: 'Midterm Prep 2026', item: `${BASE_URL}/midterm-prep` },
+      { name: 'Prep Hub', item: `${BASE_URL}/prep-hub` },
       { name: selectedMidtermEntry.courseCode, item: `${BASE_URL}/courses/${selectedMidtermEntry.courseCode.toLowerCase()}` },
       { name: selectedMidtermEntry.filename, item: `${BASE_URL}${canonicalPath}` }
     );
@@ -156,20 +156,23 @@ export function syncRouteSeo({
       inLanguage: 'en-PK',
       url: `${BASE_URL}${canonicalPath}`
     });
-  } else if (page === 'midterm-prep') {
-    canonicalPath = '/midterm-prep';
-    title = `VU Midterm & Finalterm Past Papers 2026 – ${getAllMidtermPrepEntries().length} Solved MCQs & Subjective`;
+  } else if (page === 'prep-hub') {
+    const allPrepEntries = getAllMidtermPrepEntries();
+    const midtermPackCount = allPrepEntries.filter((e) => e.term !== 'finalterm').length;
+    const finaltermPackCount = allPrepEntries.length - midtermPackCount;
+    canonicalPath = '/prep-hub';
+    title = `VU Prep Hub – Midterm & Finalterm Past Papers 2026 – ${allPrepEntries.length} Solved Packs`;
     desc =
-      `VU midterm & finalterm past papers 2026: ${getAllMidtermPrepEntries().length} solved packs across ${getMidtermCoursesGrouped().length} courses — verified MCQs with answer keys and subjective Q&As, free to read directly online, no login.`;
+      `VU Prep Hub 2026: ${midtermPackCount} midterm packs and ${finaltermPackCount} finalterm packs across ${getMidtermCoursesGrouped().length} courses — verified MCQs with answer keys and subjective Q&As, free to read directly online, no login.`;
     keywords =
-      'vu midterm preparation 2026, vu finalterm preparation 2026, vu midterm important mcqs, vu finalterm important mcqs, vu midterm important subjective solved, vu midterm solved question banks, acc311 midterm mcqs, cs101 midterm mcqs, cs201 midterm solved, mihora vu';
-    breadcrumbs.push({ name: 'Midterm Prep 2026', item: `${BASE_URL}/midterm-prep` });
+      'vu prep hub, vu midterm preparation 2026, vu finalterm preparation 2026, vu midterm important mcqs, vu finalterm important mcqs, vu midterm important subjective solved, vu midterm solved question banks, acc311 midterm mcqs, cs101 midterm mcqs, cs201 midterm solved, mihora vu';
+    breadcrumbs.push({ name: 'Prep Hub', item: `${BASE_URL}/prep-hub` });
     graphNodes.push({
       '@type': 'CollectionPage',
-      '@id': `${BASE_URL}/midterm-prep#collection`,
-      name: `VU Midterm & Finalterm Past Papers 2026 – ${getAllMidtermPrepEntries().length} Solved Question Banks`,
+      '@id': `${BASE_URL}/prep-hub#collection`,
+      name: `VU Prep Hub 2026 – ${allPrepEntries.length} Solved Question Banks`,
       description: desc,
-      numberOfItems: getAllMidtermPrepEntries().length
+      numberOfItems: allPrepEntries.length
     });
   } else if (page === 'doc' && selectedDoc) {
     const enriched = enrichDocumentMetadata(selectedDoc);

@@ -380,7 +380,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
           message={`We couldn't locate a document matching "${requestedSlug}" in the library. It may have been renamed or removed — search the library or browse the 28,328 past papers, handouts and MCQ banks instead.`}
           requestedPath={`/doc/${requestedSlug}`}
           onNavigateHome={() => onNavigate('home')}
-          onOpenMidtermPrep={() => onNavigate('midterm-prep')}
+          onOpenMidtermPrep={() => onNavigate('prep-hub')}
           onNavigate={onNavigate}
           onSelectCourse={onSelectCourse}
           onSearch={(q) => (onSearch ? onSearch(q) : onNavigate('home'))}

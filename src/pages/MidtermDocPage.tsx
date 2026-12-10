@@ -261,7 +261,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
         <div className="relative z-10 space-y-4 sm:space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <a
-              href="/midterm-prep"
+              href="/prep-hub"
               onClick={(e) => {
                 e.preventDefault();
                 onOpenMidtermHub();

@@ -185,7 +185,7 @@ const NOSCRIPT = `<noscript>
   <p style="margin: 0; font-size: 14px; line-height: 2;">
     <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
     &nbsp;&middot;&nbsp;
-    <a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">Midterm Prep Hub</a>
+    <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
     &nbsp;&middot;&nbsp;
     <a href="/study-guides" style="color: #1d4ed8; font-weight: 700;">Study Guides</a>
     &nbsp;&middot;&nbsp;
@@ -194,7 +194,7 @@ const NOSCRIPT = `<noscript>
 </div>
 </noscript>`;
 
-const HEADER = `<header class="prerender-shell"><nav><a href="/" class="brand"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#1E3A8A"/><path d="M17 44V22L32 34L47 22V44" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="19" r="3.5" fill="#D97706"/></svg><span class="wm"><b>MIHORA <em>VU</em></b><small>STUDY LIBRARY</small></span></a><span class="nav-links"><a href="/midterm-prep">Midterm Prep</a><a href="/study-guides">Study Guides</a><a href="/mcqs">MCQs</a><a href="/subjective">Subjective</a><a href="/past-papers">Past Papers</a><a href="/courses">Courses</a></span><span class="menu-btn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>Menu</span></nav><div class="pbar"></div></header>`;
+const HEADER = `<header class="prerender-shell"><nav><a href="/" class="brand"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#1E3A8A"/><path d="M17 44V22L32 34L47 22V44" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="19" r="3.5" fill="#D97706"/></svg><span class="wm"><b>MIHORA <em>VU</em></b><small>STUDY LIBRARY</small></span></a><span class="nav-links"><a href="/prep-hub">Prep Hub</a><a href="/study-guides">Study Guides</a><a href="/mcqs">MCQs</a><a href="/subjective">Subjective</a><a href="/past-papers">Past Papers</a><a href="/courses">Courses</a></span><span class="menu-btn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>Menu</span></nav><div class="pbar"></div></header>`;
 
 const FOOTER = `<footer class="prerender-shell"><p>© MIHORA TECH · <a href="/about">About</a> · <a href="/disclaimer">Disclaimer</a> · <a href="/security">Privacy</a></p></footer>`;
 
@@ -336,7 +336,7 @@ ${sectionsHtml}
 <h2 style="margin-top: 0;">More ${esc(guide.code)} midterm prep</h2>
 ${packsHtml}
 <p style="margin-top: 0.75rem;">
-${hasCoursePage ? `<a href="/courses/${courseLower}">${esc(guide.code)} course page &rarr;</a> · ` : ''}<a href="/midterm-prep">${esc(guide.code)} midterm packs</a> · <a href="/study-guides">All 391 study guides</a>
+${hasCoursePage ? `<a href="/courses/${courseLower}">${esc(guide.code)} course page &rarr;</a> · ` : ''}<a href="/prep-hub">${esc(guide.code)} midterm packs</a> · <a href="/study-guides">All 391 study guides</a>
 </p>
 </section>
 <nav class="prevnext" aria-label="More study guides">
@@ -393,7 +393,7 @@ ${HEADER}
 <div class="hub-hero">
 <p class="hub-eyebrow">MIHORA VU · Midterm Prep</p>
 <h1>VU Midterm Study Guides – ${index.length} Subjects</h1>
-<p data-speakable="true" style="color: #475569; font-size: 1.05rem; line-height: 1.6;">One midterm study guide per subject: scope, paper pattern, past-paper topics, videos and 1-day + 3-day study plans — free on MIHORA VU. Pick your course below, or start from the <a href="/midterm-prep">Midterm Prep 2026 hub</a> for solved MCQ &amp; subjective question banks.</p>
+<p data-speakable="true" style="color: #475569; font-size: 1.05rem; line-height: 1.6;">One midterm study guide per subject: scope, paper pattern, past-paper topics, videos and 1-day + 3-day study plans — free on MIHORA VU. Pick your course below, or start from the <a href="/prep-hub">Prep Hub</a> for solved MCQ &amp; subjective question banks.</p>
 <div class="hub-stats"><span class="hub-stat">${index.length} subjects</span><span class="hub-stat">1 guide per subject</span><span class="hub-stat">Free on MIHORA VU</span></div>
 </div>
 <div class="hub-steps">

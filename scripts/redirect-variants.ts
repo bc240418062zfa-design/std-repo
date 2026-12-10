@@ -60,7 +60,9 @@ const SITE_VARIANT_EXCLUDED_PREFIXES = [
   '/average-calculator'
 ];
 
-const SITE_VARIANT_EXCLUDED_EXACT = new Set(['/subjects', '/sitemap-assignments.xml']);
+const SITE_VARIANT_EXCLUDED_EXACT = new Set(['/subjects', '/sitemap-assignments.xml', '/midterm-prep']);
+// '/midterm-prep' is a real former hub route (now a redirect to /prep-hub),
+// not a legacy WordPress slug — it has no -1..-9 duplicate forms.
 
 /** Doc slugs are single segments; multi-segment slugs (notes chapters) are not file names. */
 export function isDocVariantEligible(slug: string): boolean {

@@ -102,30 +102,52 @@ const TOP_COURSES = allCoursesList.slice(0, 40);
 const allMidtermEntries = getAllMidtermPrepEntries();
 const groupedMidtermCourses = getMidtermCoursesGrouped();
 
+// Prep Hub section stats — computed from the index, never hardcoded.
+// Midterm = every pack whose term is not 'finalterm' (713: 381 MCQ +
+// 332 Subjective); Finalterm = term === 'finalterm' (262 MCQ).
+const midtermHubCourses = groupedMidtermCourses.filter((c) => c.mcqsEntry || c.subjectiveEntry);
+const finaltermHubCourses = groupedMidtermCourses.filter((c) => c.finaltermEntry);
+const midtermHubPacks = midtermHubCourses.reduce(
+  (n, c) => n + (c.mcqsEntry ? 1 : 0) + (c.subjectiveEntry ? 1 : 0),
+  0
+);
+const finaltermHubPacks = finaltermHubCourses.length;
+const midtermHubQuestions = midtermHubCourses.reduce(
+  (n, c) => n + (c.mcqsEntry?.itemCount || 0) + (c.subjectiveEntry?.itemCount || 0),
+  0
+);
+const finaltermHubQuestions = finaltermHubCourses.reduce(
+  (n, c) => n + (c.finaltermEntry?.itemCount || 0),
+  0
+);
+
 const ROUTES: RouteSEO[] = [
-  // 0. Dedicated Midterm Prep 2026 Hub (Midterm + Finalterm packs)
+  // 0. VU Prep Hub (replaces the old /midterm-prep hub, 11 Dec 2026):
+  //    Midterm and Finalterm packs in two separate sections, with
+  //    computed counts. /midterm-prep now redirects here — see
+  //    SITE_REDIRECTS in src/utils/docRedirects.ts.
   {
-    path: 'midterm-prep',
-    title: `VU Midterm & Finalterm Past Papers 2026 – ${allMidtermEntries.length} Solved MCQs & Subjective`,
-    description: `VU midterm & finalterm past papers 2026: ${allMidtermEntries.length} solved packs across ${groupedMidtermCourses.length} courses — verified MCQs with answer keys and subjective Q&As, free to read directly online, no login.`,
-    canonical: 'https://study.mihora.tech/midterm-prep',
-    keywords: 'vu midterm preparation 2026, vu finalterm preparation 2026, vu midterm important mcqs, vu finalterm important mcqs, vu midterm important subjective solved, vu midterm question banks, acc311 midterm mcqs, cs101 midterm mcqs, cs201 midterm solved, mihora vu',
+    path: 'prep-hub',
+    title: `VU Prep Hub – Midterm & Finalterm Past Papers 2026 – ${allMidtermEntries.length} Solved Packs`,
+    description: `VU Prep Hub 2026: ${midtermHubPacks} midterm packs and ${finaltermHubPacks} finalterm packs across ${groupedMidtermCourses.length} courses — verified MCQs with answer keys and subjective Q&As, free to read directly online, no login.`,
+    canonical: 'https://study.mihora.tech/prep-hub',
+    keywords: 'vu prep hub, vu midterm preparation 2026, vu finalterm preparation 2026, vu midterm important mcqs, vu finalterm important mcqs, vu midterm important subjective solved, vu midterm question banks, acc311 midterm mcqs, cs101 midterm mcqs, cs201 midterm solved, mihora vu',
     extraJsonLd: {
       "@type": "CollectionPage",
-      "@id": "https://study.mihora.tech/midterm-prep#collection",
-      "name": `VU Midterm & Finalterm Past Papers 2026 – ${allMidtermEntries.length} Solved Question Banks`,
-      "description": `Complete extracted Objective MCQs (midterm & finalterm) and Solved Subjective Q&A banks across ${groupedMidtermCourses.length} Virtual University courses.`,
+      "@id": "https://study.mihora.tech/prep-hub#collection",
+      "name": `VU Prep Hub 2026 – ${allMidtermEntries.length} Solved Question Banks`,
+      "description": `Midterm packs (${midtermHubPacks}) and finalterm packs (${finaltermHubPacks}) — complete extracted Objective MCQs and Solved Subjective Q&A banks across ${groupedMidtermCourses.length} Virtual University courses.`,
       "numberOfItems": allMidtermEntries.length
     },
     preRenderedHtml: `
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">VU Midterm &amp; Finalterm Past Papers 2026 – Solved MCQs &amp; Subjective Question Banks (${allMidtermEntries.length} Packs)</h1>
+        <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">VU Prep Hub 2026 – Midterm &amp; Finalterm Past Papers (${allMidtermEntries.length} Packs)</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
-          Read complete solved Midterm &amp; Finalterm Important MCQs (verified answer keys) and Midterm Important Subjective Q&amp;As directly on-page across ${groupedMidtermCourses.length} Virtual University courses.
+          Read complete solved Midterm &amp; Finalterm Important MCQs (verified answer keys) and Midterm Important Subjective Q&amp;As directly on-page across ${groupedMidtermCourses.length} Virtual University courses — midterm and finalterm packs listed separately below.
         </p>
-        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Midterm &amp; finalterm question banks by course — ${groupedMidtermCourses.length} courses, ${allMidtermEntries.length} packs</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; margin-top: 2rem;">
-          ${groupedMidtermCourses.map((c) => {
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Midterm Packs — ${midtermHubPacks} packs · ${midtermHubCourses.length} courses · ${midtermHubQuestions.toLocaleString()} questions</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; margin-top: 1.25rem;">
+          ${midtermHubCourses.map((c) => {
             // Top /doc/ past-paper for this course (undefined for the 44
             // midterm courses with no /doc/ entries — no link then).
             const topPastPaper = getPastPaperDocLinks(c.courseCode)[0];
@@ -135,8 +157,23 @@ const ROUTES: RouteSEO[] = [
               <div style="color: #64748b; font-size: 0.8rem; margin: 0.25rem 0 0.75rem;">${escapeHtmlAttr(c.faculty)}</div>
               <div style="display: flex; flex-direction: column; gap: 0.4rem;">
                 ${c.mcqsEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(c.mcqsEntry.filename)}" style="color: #1d4ed8; font-weight: 700; text-decoration: none; font-size: 0.88rem;">${escapeHtmlAttr(c.mcqsEntry.filename)} (${c.mcqsEntry.itemCount} MCQs)</a>` : ''}
-                ${c.finaltermEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(c.finaltermEntry.filename)}" style="color: #047857; font-weight: 700; text-decoration: none; font-size: 0.88rem;">${escapeHtmlAttr(c.finaltermEntry.filename)} (${c.finaltermEntry.itemCount} MCQs)</a>` : ''}
                 ${c.subjectiveEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(c.subjectiveEntry.filename)}" style="color: #b45309; font-weight: 700; text-decoration: none; font-size: 0.88rem;">${escapeHtmlAttr(c.subjectiveEntry.filename)} (${c.subjectiveEntry.itemCount} Q&amp;As)</a>` : ''}
+                ${topPastPaper ? `<a href="/doc/${escapeHtmlAttr(topPastPaper.slug)}" style="color: #047857; font-weight: 700; text-decoration: none; font-size: 0.88rem;">Past papers for ${escapeHtmlAttr(c.courseCode)} &rarr;</a>` : ''}
+              </div>
+            </div>
+          `;
+          }).join('')}
+        </div>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2.5rem;">Finalterm Packs — ${finaltermHubPacks} packs · ${finaltermHubCourses.length} courses · ${finaltermHubQuestions.toLocaleString()} questions</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; margin-top: 1.25rem;">
+          ${finaltermHubCourses.map((c) => {
+            const topPastPaper = getPastPaperDocLinks(c.courseCode)[0];
+            return `
+            <div style="padding: 1.15rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+              <div style="font-family: monospace; font-weight: 800; color: #0f172a; font-size: 1rem;">${escapeHtmlAttr(c.courseCode)} – ${escapeHtmlAttr(c.courseTitle)}</div>
+              <div style="color: #64748b; font-size: 0.8rem; margin: 0.25rem 0 0.75rem;">${escapeHtmlAttr(c.faculty)}</div>
+              <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+                ${c.finaltermEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(c.finaltermEntry.filename)}" style="color: #047857; font-weight: 700; text-decoration: none; font-size: 0.88rem;">${escapeHtmlAttr(c.finaltermEntry.filename)} (${c.finaltermEntry.itemCount} MCQs)</a>` : ''}
                 ${topPastPaper ? `<a href="/doc/${escapeHtmlAttr(topPastPaper.slug)}" style="color: #047857; font-weight: 700; text-decoration: none; font-size: 0.88rem;">Past papers for ${escapeHtmlAttr(c.courseCode)} &rarr;</a>` : ''}
               </div>
             </div>
@@ -192,7 +229,7 @@ const ROUTES: RouteSEO[] = [
                 <a href="/courses/${c.code.toLowerCase()}" style="text-decoration: underline; color: #0284c7; margin-right: 0.75rem;">Study Archive</a>
                 ${c.fileCount > 0
                   ? `<a href="/vu-assignment-solution-2026?course=${c.code}" style="text-decoration: underline; color: #059669;">2026 Solutions</a>`
-                  : `<a href="/midterm-prep" style="text-decoration: underline; color: #b45309;">Midterm Prep 2026</a>`}
+                  : `<a href="/prep-hub" style="text-decoration: underline; color: #b45309;">Prep Hub 2026</a>`}
               </div>
             </div>
           `).join('')}
@@ -335,7 +372,7 @@ const ROUTES: RouteSEO[] = [
         </p>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Moaaz midterm solved papers</h2>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
-          Verified Moaaz midterm solved papers with repeat MCQs and subjective solutions — start from the <a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">Midterm Prep 2026 hub</a>, or pick a course below.
+          Verified Moaaz midterm solved papers with repeat MCQs and subjective solutions — start from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>, or pick a course below.
         </p>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Waqar Siddhu final term papers</h2>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
@@ -372,7 +409,7 @@ const ROUTES: RouteSEO[] = [
           Open any subject below for its dedicated shareable MCQ practice quiz, timed mock exam simulator, and quick revision sheet.
         </p>
         <p style="margin-top: 0.75rem; color: #475569; font-size: 0.95rem;">
-          Also: <a href="/live-mids-mcqs" style="color: #1d4ed8; font-weight: 700;">VU Live Mids MCQs – current midterm quiz bank</a> · <a href="/vu-mcqs-bank" style="color: #1d4ed8; font-weight: 700;">VU MCQs Bank – full library MCQ &amp; quiz file collection</a> · <a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">Midterm Prep 2026 – ${allMidtermEntries.length} solved packs</a>
+          Also: <a href="/live-mids-mcqs" style="color: #1d4ed8; font-weight: 700;">VU Live Mids MCQs – current midterm quiz bank</a> · <a href="/vu-mcqs-bank" style="color: #1d4ed8; font-weight: 700;">VU MCQs Bank – full library MCQ &amp; quiz file collection</a> · <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub – ${allMidtermEntries.length} solved packs</a>
         </p>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">MCQ practice studios by subject</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
@@ -405,7 +442,7 @@ const ROUTES: RouteSEO[] = [
           Active-recall flash decks, 10-second memory hooks, examiner key points, and rapid cram sheets for 2, 3, and 5-mark Virtual University subjective exams.
         </p>
         <p style="margin-top: 0.75rem; color: #475569; font-size: 0.95rem;">
-          Also: <a href="/vu-subjective-solved" style="color: #1d4ed8; font-weight: 700;">Solved VU Subjective Questions (2, 3 &amp; 5 Marks) – complete solved subjective archive</a> · <a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">Midterm Prep 2026 – ${allMidtermEntries.length} solved packs</a>
+          Also: <a href="/vu-subjective-solved" style="color: #1d4ed8; font-weight: 700;">Solved VU Subjective Questions (2, 3 &amp; 5 Marks) – complete solved subjective archive</a> · <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub – ${allMidtermEntries.length} solved packs</a>
         </p>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Subjective studios by course</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
@@ -792,7 +829,7 @@ const ROUTES: RouteSEO[] = [
           <h2 style="font-size: 1.25rem; font-weight: 800; color: #0f172a;">Study Hubs</h2>
           <p style="color: #475569; line-height: 2; margin-top: 0.5rem;">
             <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All ${allCoursesList.length} VU Courses</a> ·
-            <a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">Midterm Prep 2026 – ${allMidtermEntries.length} Solved Packs</a> ·
+            <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub – ${allMidtermEntries.length} Solved Packs</a> ·
             <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Interactive MCQs</a> ·
             <a href="/subjective" style="color: #1d4ed8; font-weight: 700;">Subjective Fast-Learning Studio</a> ·
             <a href="/past-papers" style="color: #1d4ed8; font-weight: 700;">Solved Past Papers</a> ·
@@ -1155,7 +1192,7 @@ function buildMidtermDocRoutes(): void {
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
         <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">${escapeHtmlAttr(entry.courseCode)} – ${escapeHtmlAttr(entry.courseTitle)}: ${isFinalterm ? 'Finalterm' : 'Midterm'} Important MCQs (${count} Solved Questions)</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">${escapeHtmlAttr(entry.faculty)} • Read every solved MCQ with its verified answer key directly on this page. Free, no login required.</p>
-        <p style="margin-top: 0.75rem;"><a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">All ${allMidtermEntries.length} Midterm &amp; Finalterm Packs</a> · <a href="/courses/${courseLower}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} Course Page</a>${sibling ? ` · <a href="/midterm-prep/${escapeHtmlAttr(sibling.filename)}" style="color: ${sibling.kind === 'mcqs' ? '#1d4ed8' : '#b45309'}; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} ${sibling.kind === 'subjective' ? 'Subjective Pack' : sibling.term === 'finalterm' ? 'Finalterm MCQ Pack' : 'Midterm MCQ Pack'} (${sibling.itemCount} ${sibling.kind === 'mcqs' ? 'MCQs' : 'Q&As'})</a>` : ''}</p>
+        <p style="margin-top: 0.75rem;"><a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">All ${allMidtermEntries.length} Midterm &amp; Finalterm Packs</a> · <a href="/courses/${courseLower}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} Course Page</a>${sibling ? ` · <a href="/midterm-prep/${escapeHtmlAttr(sibling.filename)}" style="color: ${sibling.kind === 'mcqs' ? '#1d4ed8' : '#b45309'}; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} ${sibling.kind === 'subjective' ? 'Subjective Pack' : sibling.term === 'finalterm' ? 'Finalterm MCQ Pack' : 'Midterm MCQ Pack'} (${sibling.itemCount} ${sibling.kind === 'mcqs' ? 'MCQs' : 'Q&As'})</a>` : ''}</p>
         ${packNavHtml}
         ${pastPapersHtml}
         <ol style="color: #334155; line-height: 1.7; margin-top: 1.5rem; padding-left: 1.25rem;">
@@ -1175,7 +1212,7 @@ function buildMidtermDocRoutes(): void {
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
         <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">${escapeHtmlAttr(entry.courseCode)} – ${escapeHtmlAttr(entry.courseTitle)}: Midterm Important Subjective (${count} Solved Q&As)</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">${escapeHtmlAttr(entry.faculty)} • Read every solved subjective question with its model answer directly on this page. Free, no login required.</p>
-        <p style="margin-top: 0.75rem;"><a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">All ${allMidtermEntries.length} Midterm &amp; Finalterm Packs</a> · <a href="/courses/${courseLower}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} Course Page</a>${sibling ? ` · <a href="/midterm-prep/${escapeHtmlAttr(sibling.filename)}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} MCQ Pack (${sibling.itemCount} MCQs)</a>` : ''}</p>
+        <p style="margin-top: 0.75rem;"><a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">All ${allMidtermEntries.length} Midterm &amp; Finalterm Packs</a> · <a href="/courses/${courseLower}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} Course Page</a>${sibling ? ` · <a href="/midterm-prep/${escapeHtmlAttr(sibling.filename)}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} MCQ Pack (${sibling.itemCount} MCQs)</a>` : ''}</p>
         ${packNavHtml}
         ${pastPapersHtml}
         <ol style="color: #334155; line-height: 1.7; margin-top: 1.5rem; padding-left: 1.25rem;">
@@ -1671,7 +1708,7 @@ export function prerenderAllRoutes() {
       );
     } else if (route.path.startsWith('midterm-prep/')) {
       routeBreadcrumbs.push(
-        { name: 'Midterm Prep 2026', item: 'https://study.mihora.tech/midterm-prep' },
+        { name: 'Prep Hub', item: 'https://study.mihora.tech/prep-hub' },
         { name: route.title.split('|')[0].trim(), item: route.canonical }
       );
     } else if (route.path === 'vu-mcqs-bank') {
@@ -1762,7 +1799,7 @@ export function prerenderAllRoutes() {
           <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
           <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
             <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (${allCoursesList.length})</a>
-            <a href="/midterm-prep" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Midterm Prep 2026 (${allMidtermEntries.length})</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (${allMidtermEntries.length})</a>
             <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
             <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
             <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
@@ -1779,7 +1816,7 @@ export function prerenderAllRoutes() {
       <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
         <p style="font-size: 0.9rem; color: #cbd5e1;">
           <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
-          <a href="/midterm-prep" style="color: #cbd5e1; text-decoration: none;">Midterm Prep 2026</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
           <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
           <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
           <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
@@ -1889,7 +1926,7 @@ ${docUrlEntries.join('\n')}
   }
 
   // 2B. Generate Dedicated Midterm Prep 2026 XML Sitemap covering all /midterm-prep/<Filename>.pdf pages
-  // NOTE: the /midterm-prep hub itself is listed in sitemap-main.xml, not here (no duplicates across sitemaps).
+  // NOTE: the /prep-hub hub itself is listed in sitemap-main.xml, not here (no duplicates across sitemaps).
   const midtermUrlEntries = [
     ...allMidtermEntries.map((entry) => {
       const safeLoc = escapeHtmlAttr(`https://study.mihora.tech/midterm-prep/${entry.filename}`);
@@ -1950,7 +1987,7 @@ ${midtermUrlEntries.join('\n')}
 - [Solved Past Papers Hub](https://study.mihora.tech/past-papers): Curated Moaaz, Waqar Siddhu, and student exam memory archives.
 
 ## Midterm & Finalterm Prep 2026 — ${allMidtermEntries.length} Solved Question Banks (${(totalMidtermMcqs + totalFinaltermMcqs + totalMidtermSubj).toLocaleString()} Questions)
-- [Midterm Prep 2026 Hub](https://study.mihora.tech/midterm-prep): ${allMidtermEntries.length} verified packs across ${groupedMidtermCourses.length} courses — ${totalMidtermMcqs.toLocaleString()} solved Midterm MCQs and ${totalFinaltermMcqs.toLocaleString()} solved Finalterm MCQs with verified answer keys and ${totalMidtermSubj.toLocaleString()} solved Subjective Q&As with model answers, readable in full directly on-page, free, no login.
+- [Prep Hub](https://study.mihora.tech/prep-hub): ${allMidtermEntries.length} verified packs across ${groupedMidtermCourses.length} courses — ${totalMidtermMcqs.toLocaleString()} solved Midterm MCQs and ${totalFinaltermMcqs.toLocaleString()} solved Finalterm MCQs with verified answer keys and ${totalMidtermSubj.toLocaleString()} solved Subjective Q&As with model answers, readable in full directly on-page, free, no login.
 - [Midterm Prep Sitemap](https://study.mihora.tech/sitemap-midterm.xml): Complete index of all ${allMidtermEntries.length} midterm & finalterm pack pages.
 
 ## Policy & Academic Calculators
@@ -1976,8 +2013,8 @@ ${midtermUrlEntries.join('\n')}
 - **"VU solved subjective 2 3 5 marks" / "VU short and long questions"** -> https://study.mihora.tech/vu-subjective-solved
 - **"VU passing marks 20 percent rule calculator"** -> https://study.mihora.tech/simulator
 - **"VU GPA and CGPA calculator 4.0"** -> https://study.mihora.tech/gpa-calculator
-- **"VU midterm important MCQs" / "VU midterm solved MCQs" / "VU midterm question bank"** -> https://study.mihora.tech/midterm-prep
-- **"VU midterm solved subjective" / "VU midterm subjective questions"** -> https://study.mihora.tech/midterm-prep
+- **"VU midterm important MCQs" / "VU midterm solved MCQs" / "VU midterm question bank"** -> https://study.mihora.tech/prep-hub
+- **"VU midterm solved subjective" / "VU midterm subjective questions"** -> https://study.mihora.tech/prep-hub
 
 ## Key Virtual University Academic Facts (Canonical)
 - **VU 20% Two-Half Passing Rule**: Students must achieve at least 20% marks in the First Half (Quizzes, Assignments, GDBs, Midterm combined) AND independently at least 20% in the Final-Term exam paper.

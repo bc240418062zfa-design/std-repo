@@ -10,7 +10,7 @@
 - [Solved Past Papers Hub](https://study.mihora.tech/past-papers): Curated Moaaz, Waqar Siddhu, and student exam memory archives.
 
 ## Midterm & Finalterm Prep 2026 — 975 Solved Question Banks (173,966 Questions)
-- [Midterm Prep 2026 Hub](https://study.mihora.tech/midterm-prep): 975 verified packs across 382 courses — 107,918 solved Midterm MCQs and 53,172 solved Finalterm MCQs with verified answer keys and 12,876 solved Subjective Q&As with model answers, readable in full directly on-page, free, no login.
+- [Prep Hub](https://study.mihora.tech/prep-hub): 975 verified packs across 382 courses — 107,918 solved Midterm MCQs and 53,172 solved Finalterm MCQs with verified answer keys and 12,876 solved Subjective Q&As with model answers, readable in full directly on-page, free, no login.
 - [Midterm Prep Sitemap](https://study.mihora.tech/sitemap-midterm.xml): Complete index of all 975 midterm & finalterm pack pages.
 
 ## Policy & Academic Calculators
@@ -36,8 +36,8 @@
 - **"VU solved subjective 2 3 5 marks" / "VU short and long questions"** -> https://study.mihora.tech/vu-subjective-solved
 - **"VU passing marks 20 percent rule calculator"** -> https://study.mihora.tech/simulator
 - **"VU GPA and CGPA calculator 4.0"** -> https://study.mihora.tech/gpa-calculator
-- **"VU midterm important MCQs" / "VU midterm solved MCQs" / "VU midterm question bank"** -> https://study.mihora.tech/midterm-prep
-- **"VU midterm solved subjective" / "VU midterm subjective questions"** -> https://study.mihora.tech/midterm-prep
+- **"VU midterm important MCQs" / "VU midterm solved MCQs" / "VU midterm question bank"** -> https://study.mihora.tech/prep-hub
+- **"VU midterm solved subjective" / "VU midterm subjective questions"** -> https://study.mihora.tech/prep-hub
 
 ## Key Virtual University Academic Facts (Canonical)
 - **VU 20% Two-Half Passing Rule**: Students must achieve at least 20% marks in the First Half (Quizzes, Assignments, GDBs, Midterm combined) AND independently at least 20% in the Final-Term exam paper.
