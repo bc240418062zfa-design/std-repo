@@ -1,0 +1,1511 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/midterm-prep/CS205-Finalterm-Important-MCQs.pdf" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/midterm-prep/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/midterm-prep) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS205 Finalterm Important MCQs (164 Qs) | MIHORA VU</title>
+    <meta name="description" content="Read all 164 solved CS205 Finalterm Important MCQs (Information Security) with verified answer keys directly on-page, free, no login." />
+    <meta name="keywords" content="mihora vu, cs205 finalterm important mcqs, cs205 finalterm subjective solved, cs205 finalterm preparation, Information Security finalterm" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS205 Finalterm Important MCQs (164 Qs) | MIHORA VU" />
+    <meta property="og:description" content="Read all 164 solved CS205 Finalterm Important MCQs (Information Security) with verified answer keys directly on-page, free, no login." />
+    <meta property="og:url" content="https://study.mihora.tech/midterm-prep/CS205-Finalterm-Important-MCQs.pdf" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS205 Finalterm Important MCQs (164 Qs) | MIHORA VU" />
+    <meta name="twitter:description" content="Read all 164 solved CS205 Finalterm Important MCQs (Information Security) with verified answer keys directly on-page, free, no login." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark'||(s!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 28,328+ past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses.",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/midterm-prep/CS205-Finalterm-Important-MCQs.pdf#webpage",
+      "url": "https://study.mihora.tech/midterm-prep/CS205-Finalterm-Important-MCQs.pdf",
+      "name": "CS205 Finalterm Important MCQs (164 Qs) | MIHORA VU",
+      "description": "Read all 164 solved CS205 Finalterm Important MCQs (Information Security) with verified answer keys directly on-page, free, no login.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/midterm-prep/CS205-Finalterm-Important-MCQs.pdf#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Midterm Prep 2026",
+          "item": "https://study.mihora.tech/midterm-prep"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS205 Finalterm Important MCQs (164 Qs)",
+          "item": "https://study.mihora.tech/midterm-prep/CS205-Finalterm-Important-MCQs.pdf"
+        }
+      ]
+    },
+    {
+      "@type": "Quiz",
+      "@id": "https://study.mihora.tech/midterm-prep/CS205-Finalterm-Important-MCQs.pdf#quiz",
+      "name": "CS205 Finalterm Important MCQs (164 Qs) | MIHORA VU",
+      "numberOfQuestions": 164,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "name": "Which of the following cis critical control is discussed in this module?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Secure configuration for network devices"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Automated configuration monitoring tools should complaint with which protocol to streamline reporting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Scap"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "In an enterprise which software’s should be allowed to install and execute?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Software’s included in whitelist"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "The dedicated machine used by administrators for administrative task should have following features.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Isolated from organization primary network"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "As per cis critical controls from how many minimum synchronized time resources all network devices and servers should retrieve time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Three"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Before deploying any new devices in a networked environment what should be done with passwords?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Change the default passwords"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which of the following is NOT a reason for using version control for IT assets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "To control access to files for unauthorized users"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is it important to keep software and operating systems up to date?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Newer versions may contain security fixes and patches"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can password security be improved?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "By using long, complex passwords and regularly changing them"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the purpose of vulnerability management in information security?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "To identify and prioritize vulnerabilities in systems and networks"
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BI7yqkdI.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-CxAkEG8y.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">Midterm Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/midterm-prep" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Midterm Prep 2026 (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><a href="/midterm-prep" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Midterm Prep 2026</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS205 Finalterm Important MCQs (164 Qs)</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS205 – Information Security: Finalterm Important MCQs (164 Solved Questions)</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">Computer Science • Read every solved MCQ with its verified answer key directly on this page. Free, no login required.</p>
+        <p style="margin-top: 0.75rem;"><a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">All 975 Midterm &amp; Finalterm Packs</a> · <a href="/courses/cs205" style="color: #1d4ed8; font-weight: 700;">CS205 Course Page</a> · <a href="/midterm-prep/CS205-Midterm-Important-MCQs.pdf" style="color: #1d4ed8; font-weight: 700;">CS205 Midterm MCQ Pack (259 MCQs)</a></p>
+        
+        <nav aria-label="More prep packs" style="margin-top: 1rem; padding: 1rem 1.25rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;">
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.92rem;">
+            <a href="/midterm-prep/CS204-Midterm-Important-Subjective.pdf" style="color: #1d4ed8; font-weight: 700;">&larr; CS204 Midterm Important Subjective (41 Q&As)</a>
+            <a href="/midterm-prep/CS205-Midterm-Important-MCQs.pdf" style="color: #1d4ed8; font-weight: 700;">CS205 Midterm Important MCQs (259 Qs) &rarr;</a>
+          </div>
+          
+          <div style="margin-top: 0.75rem; font-size: 0.92rem; color: #475569;">
+            Related Computer Science prep packs:
+            <a href="/midterm-prep/CS001-Finalterm-Important-MCQs.pdf" style="color: #1d4ed8; font-weight: 700; margin-right: 0.75rem;">CS001 Finalterm Important MCQs (20 Qs)</a><a href="/midterm-prep/CS001-Midterm-Important-MCQs.pdf" style="color: #1d4ed8; font-weight: 700; margin-right: 0.75rem;">CS001 Midterm Important MCQs (140 Qs)</a><a href="/midterm-prep/CS001-Midterm-Important-Subjective.pdf" style="color: #1d4ed8; font-weight: 700; margin-right: 0.75rem;">CS001 Midterm Important Subjective (62 Q&As)</a><a href="/midterm-prep/CS101-Finalterm-Important-MCQs.pdf" style="color: #1d4ed8; font-weight: 700; margin-right: 0.75rem;">CS101 Finalterm Important MCQs (1792 Qs)</a>
+          </div>
+        </nav>
+        
+        <nav aria-label="Past papers for CS205" style="margin-top: 1rem; padding: 1rem 1.25rem; background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px;">
+          <div style="font-weight: 800; color: #0f172a; font-size: 0.95rem;">Past Papers for CS205 – Information Security</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.92rem; margin-top: 0.5rem;">
+            <a href="/doc/cs205-current-midterm-2022-papers-pdf" style="color: #1d4ed8; font-weight: 700;">CS205 Current Midterm 2022 Papers.pdf</a><a href="/doc/cs205-midterm-current-paper-objective-2023-solved-by-prince-alvi-0-pdf" style="color: #1d4ed8; font-weight: 700;">CS205 MIDTERM CURRENT PAPER OBJECTIVE 2023 SOLVED BY PRINCE ALVI.(0).pdf</a><a href="/doc/cs205-midterm-current-paper-objective-2023-solved-by-prince-alvi-pdf" style="color: #1d4ed8; font-weight: 700;">CS205 MIDTERM CURRENT PAPER OBJECTIVE 2023 SOLVED BY PRINCE ALVI..pdf</a><a href="/doc/cs205-midterm-current-paper-objective-2023-pdf" style="color: #1d4ed8; font-weight: 700;">CS205 MIDTERM CURRENT PAPER OBJECTIVE 2023.pdf</a><a href="/doc/cs205-midterm-current-paper-subjective-2023-solved-by-prince-alvi-pdf" style="color: #1d4ed8; font-weight: 700;">CS205 MIDTERM CURRENT PAPER SUBJECTIVE 2023 SOLVED BY PRINCE ALVI..pdf</a><a href="/doc/cs205-midterm-papers-1-docx" style="color: #1d4ed8; font-weight: 700;">CS205 MIDTERM PAPERS-1.docx</a>
+          </div>
+          <div style="margin-top: 0.6rem; font-size: 0.92rem;"><a href="/courses/cs205" style="color: #1d4ed8; font-weight: 700;">View all CS205 files &rarr;</a></div>
+        </nav>
+        <ol style="color: #334155; line-height: 1.7; margin-top: 1.5rem; padding-left: 1.25rem;">
+          
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following cis critical control is discussed in this module?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Secure configuration for network devices ✓ Correct answer</li><li>Malware defense</li><li>Boundary defense</li><li>Data protection</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Automated configuration monitoring tools should complaint with which protocol to streamline reporting?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Ffiec</li><li>Disa</li><li>Cis</li><li style="font-weight: 700; color: #166534;">Scap ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In an enterprise which software’s should be allowed to install and execute?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Any freely available software</li><li>Only paid software</li><li>Software’s displayed on notice board</li><li style="font-weight: 700; color: #166534;">Software’s included in whitelist ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The dedicated machine used by administrators for administrative task should have following features.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Have internet access</li><li>Email and browsing facility available</li><li style="font-weight: 700; color: #166534;">Isolated from organization primary network ✓ Correct answer</li><li>All routine operational functions can be performed it</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>As per cis critical controls from how many minimum synchronized time resources all network devices and servers should retrieve time?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Three ✓ Correct answer</li><li>One</li><li>Two</li><li>As many as possible</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Before deploying any new devices in a networked environment what should be done with passwords?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Remove the passwords</li><li>Keep the default passwords</li><li>Create very small passwords</li><li style="font-weight: 700; color: #166534;">Change the default passwords ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is NOT a reason for using version control for IT assets?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>To track changes to code over time</li><li>To collaborate with team members on projects</li><li>To store backups of files</li><li style="font-weight: 700; color: #166534;">To control access to files for unauthorized users ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Why is it important to keep software and operating systems up to date?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Newer versions may contain security fixes and patches ✓ Correct answer</li><li>Newer versions may contain new vulnerabilities</li><li>Newer versions may have a negative impact on system performance</li><li>Newer versions may have no impact on system security</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>How can password security be improved?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>By using short, simple passwords</li><li>By using the same password for all accounts</li><li style="font-weight: 700; color: #166534;">By using long, complex passwords and regularly changing them ✓ Correct answer</li><li>By writing passwords down on a post-it note</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is the purpose of vulnerability management in information security?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">To identify and prioritize vulnerabilities in systems and networks ✓ Correct answer</li><li>To create new vulnerabilities in systems and networks</li><li>To ignore vulnerabilities in systems and networks</li><li>To have no effect on vulnerabilities in systems and networks</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is the purpose of regularly conducting vulnerability assessments?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">To identify new vulnerabilities in systems and networks ✓ Correct answer</li><li>To ignore new vulnerabilities in systems and networks</li><li>To create new vulnerabilities in systems and networks</li><li>To have no effect on vulnerabilities in systems and networks</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What are some common critical security controls?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Implementing repeaters</li><li>Disabling security features</li><li style="font-weight: 700; color: #166534;">Implementing firewalls, anti-virus software, and access controls ✓ Correct answer</li><li>Creating new security threats</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is the role of a Network Security Administrator (NSA)?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">To monitor and enforce network security policies ✓ Correct answer</li><li>To provide technical support for network communication</li><li>To handle public relations for network security</li><li>To manage budget for network security</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is the main purpose of penetration testing in information security?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">To evaluate the security of a computer system or network ✓ Correct answer</li><li>To provide network performance optimization</li><li>To provide network connectivity</li><li>To increase network capacity</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is the main purpose of risk management in information security?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">To identify and prioritize potential risks to information security and develop strategies to mitigate them ✓ Correct answer</li><li>To improve network performance</li><li>To provide network connectivity</li><li>To ignore risks</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is the term used for measures taken to minimize the impact of potential risks to information security?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Risk mitigation ✓ Correct answer</li><li>Risk seeding</li><li>Risk transfer</li><li>Risk acceptance</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is the term used for a model that provides a structured approach to assessing and improving an organization&#39;s cybersecurity practices?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Cybersecurity risk assessment framework</li><li style="font-weight: 700; color: #166534;">Cybersecurity maturity model ✓ Correct answer</li><li>Cybersecurity best practices framework</li><li>Cybersecurity audit framework</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Who is responsible for conducting internal audits in information security?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>System administrators</li><li>Security analysts</li><li style="font-weight: 700; color: #166534;">Internal auditors ✓ Correct answer</li><li>Database administrators</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is change management in information security?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">The process of managing and controlling changes to a system to ensure its security ✓ Correct answer</li><li>The process of implementing security measures in a system</li><li>The process of verifying the identity of a user</li><li>The process of testing the security measures in a system</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is the primary objective of conducting an internal security assessment in information security?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">To identify and evaluate the effectiveness of existing security controls ✓ Correct answer</li><li>To identify potential vulnerabilities in external networks</li><li>To ensure regulatory compliance</li><li>To remove the overall security posture of an organization</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is the primary objective of software security testing and validation?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">To identify and eliminate security vulnerabilities in software applications ✓ Correct answer</li><li>To improve the overall performance of software applications</li><li>To ensure software applications meet user requirements</li><li>To optimize software applications for maximum profitability</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The _____ is an open framework to help organizations formulate and implement a strategy for software security that is tailored to the specific risks facing the organization.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>RPM</li><li style="font-weight: 700; color: #166534;">SAMM ✓ Correct answer</li><li>SDLC</li><li>IEEE</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In context of software security, SAMM stands for ______.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Software Authenticated Maturity Model</li><li>Software Authorized Maturity Method</li><li style="font-weight: 700; color: #166534;">Software Assurance Maturity Model ✓ Correct answer</li><li>Software Augmented Maturity Model</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In context of Software Security Testing &amp; Validation, ________ is focused on gathering security critical information from the project teams building software and communicating it to the users and operators of the software.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Environment Hardening</li><li style="font-weight: 700; color: #166534;">Operational Enablement ✓ Correct answer</li><li>Green House Project</li><li>Green House Hardening</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The verizon and symantec reports show that_______________.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Phone calls are the most attacked vector</li><li style="font-weight: 700; color: #166534;">Email is the most attacked vector ✓ Correct answer</li><li>Physical theft is the most attacked vector</li><li>Social media is the most attacked vector</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The purpose of the information security lifecycle is to ensure that___________________.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Each project follows a completely different random sequence</li><li>Security activities are performed only once a year</li><li>No sequence or steps are followed at all</li><li style="font-weight: 700; color: #166534;">All security projects &amp; activities consistently follow the same sequence and steps ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The typical enterprise IT network has been characterized to help in understanding______________.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Only the color of network cables</li><li style="font-weight: 700; color: #166534;">IT components, architecture of the network, and security devices and placement ✓ Correct answer</li><li>Only the brand of computers used</li><li>Only the office seating arrangement</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Security hardening can best be described as__________________.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Removing all security controls from IT assets</li><li>Making systems more vulnerable to attacks</li><li style="font-weight: 700; color: #166534;">Configuring it assets to maximize security and minimize risk ✓ Correct answer</li><li>Disabling all passwords and firewalls</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The DMZ is an important zone in the network with the following functions:</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Blocking all external access to every service</li><li>Allowing unrestricted access to the internal network</li><li>Storing all confidential company data without protection</li><li style="font-weight: 700; color: #166534;">Allowing external access to important services such as web, email, and remote access, while providing a layer of protection and filtering ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is the advantage of offsite backup in an enterprise IT network?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Data will be lost faster</li><li style="font-weight: 700; color: #166534;">Data will be preserved in case of some catastrophic event ✓ Correct answer</li><li>Data becomes accessible to everyone</li><li>Backups take up no storage space</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Authentication, access control, data confidentiality, data integrity, non-repudiation, availability are covered by________________.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Security service ✓ Correct answer</li><li>Security attack</li><li>Security threat</li><li>Security vulnerability</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What are the performance KPIS of IT teams?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Both a &amp; b ✓ Correct answer</li><li>Neither a nor b</li><li>Only option a</li><li>Only option b</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The impact of vm sprawl is that___________________.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Virtual machines can never be created</li><li style="font-weight: 700; color: #166534;">Vms can be created quickly, self-provisioned, or moved between physical servers, leading to too many vm’s ✓ Correct answer</li><li>Virtual machines always reduce costs with no side effects</li><li>Physical servers disappear completely</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is disaster recovery (DR) in an enterprise IT network?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>A plan to cause disasters in the network</li><li style="font-weight: 700; color: #166534;">A pre planned approach for establishing it functions at alternate site ✓ Correct answer</li><li>Ignoring disasters when they happen</li><li>Deleting all backups after a disaster</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What are the three types of redundant site models in an enterprise network?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Red site, blue site and green site</li><li style="font-weight: 700; color: #166534;">Hot site, cold site and warm site ✓ Correct answer</li><li>Big site, small site and medium site</li><li>Fast site, slow site and medium site</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>An information security program is___________________.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>A single antivirus program</li><li style="font-weight: 700; color: #166534;">The sum total of all security activities planned and executed by the organization ✓ Correct answer</li><li>A single firewall device</li><li>A one-time activity done once a year</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The purpose of network admission control (NAC) is to allow only compliant systems to connect to the network through the following IEEE standard____________________.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>IEEE802.11</li><li>IEEE802.3</li><li style="font-weight: 700; color: #166534;">IEEE802.1X ✓ Correct answer</li><li>IEEE802.15</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which vulnerability comes under cat 2 as per DISA STIG?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>The exploitation of which will have no impact at all</li><li style="font-weight: 700; color: #166534;">The exploitation of which will directly and immediately result in loss of CIA ✓ Correct answer</li><li>The exploitation of which only affects the color of the screen</li><li>The exploitation of which improves system performance</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In terms of security hardening, ______ is the highest level of security stig.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">CAT 1 ✓ Correct answer</li><li>CAT 2</li><li>CAT 3</li><li>CAT 4</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In security hardening for Solaris, _________ command is used to check any shells found on the system.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li># rm -rf /</li><li style="font-weight: 700; color: #166534;"># find / -name &quot;*sh&quot; | xargs -n1 ls -lL ✓ Correct answer</li><li># shutdown -h now</li><li># format C:</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In which categories vulnerability can fall as per DISA STIG?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Cat A, cat B, cat C</li><li>Level 1, level 2, level 3, level 4</li><li style="font-weight: 700; color: #166534;">Cat 1, cat 2, cat 3 ✓ Correct answer</li><li>Red, yellow and green only</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is considered an IT asset?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Only the office building</li><li>Only the employees&#39; personal phones</li><li>Nothing is considered an IT asset</li><li style="font-weight: 700; color: #166534;">All of the given ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Default value of oracle “remote_os_roles” parameter is _________.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">FALSE ✓ Correct answer</li><li>TRUE</li><li>NULL</li><li>MAYBE</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What does CCI explain about rule in DISA STIG?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Describes the weather</li><li style="font-weight: 700; color: #166534;">Describes the control ✓ Correct answer</li><li>Describes the office layout</li><li>Describes employee salaries</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>For security hardening of Internet Explorer browser, users can allow or deny add-ons through ___________.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Control Panel only</li><li>Notepad</li><li style="font-weight: 700; color: #166534;">Add-On Manager ✓ Correct answer</li><li>Calculator</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A _________ attack is a denial-of-service attack.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Phishing Attack</li><li>Password Attack</li><li>Social Engineering Attack</li><li style="font-weight: 700; color: #166534;">SYN-flood Attack ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following security practices come under “construction” function of software assurance maturity model?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Design review, code review, security testing ✓ Correct answer</li><li>Education &amp; guidance, policy &amp; compliance, strategy &amp; metrics</li><li>Marketing, sales and customer support</li><li>Accounting, finance and auditing</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In Active Directory Domain, ___________ group is a highly privileged group.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>The Guests</li><li>The Print Operators</li><li>The Backup Readers</li><li style="font-weight: 700; color: #166534;">The Domain Admins ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In security hardening for Solaris, CCI stands for ______________.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Control Correlation Identifier ✓ Correct answer</li><li>Common Criteria Interface</li><li>Central Control Indicator</li><li>Computer Crime Investigation</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following security practices come under “governance” function of software assurance maturity model?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Design review, code review, security testing</li><li>Cooking, cleaning and gardening</li><li style="font-weight: 700; color: #166534;">Education &amp; guidance, policy &amp; compliance, strategy &amp; metrics ✓ Correct answer</li><li>Marketing, sales and support</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Policy &amp; compliance practice of “governance” function of software assurance maturity model is focused on________________.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">On establishing a framework within an organization for a software security assurance program ✓ Correct answer</li><li>On cooking meals for employees</li><li>On planning office parties</li><li>On selling company products</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>As per CIS control “sa” login account must be ________.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>DELETED immediately</li><li style="font-weight: 700; color: #166534;">RENAMED ✓ Correct answer</li><li>SHARED with everyone</li><li>LEFT with default settings</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>How many configuration levels CIS benchmarks describe under profile applicability?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Two: level 1 and level 2 only</li><li>One: a single level for all systems</li><li>Ten: levels 1 to 10</li><li style="font-weight: 700; color: #166534;">Four: level 1 domain controller, level 1 member server, level 2 domain controller, level 2 member server ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>__________ protocol can be used for remote administration of systems without any secondary encryption channel.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">TELNET ✓ Correct answer</li><li>SSH</li><li>HTTPS</li><li>SFTP</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which activity is carried out in security hardening layer?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Ignore security configuration completely</li><li style="font-weight: 700; color: #166534;">Address security configuration of all it assets ✓ Correct answer</li><li>Remove all passwords</li><li>Disable all firewalls</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>If account lockout feature value is set to “0” on a ms 2012 member server than?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>The account will be locked after one failed attempt</li><li>The account will be deleted immediately</li><li style="font-weight: 700; color: #166534;">The account will never be locked despite of several failed login attempts ✓ Correct answer</li><li>The server will shut down</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>________ protocol is used for remote administration of a system.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>HTTP</li><li>FTP</li><li>SMTP</li><li style="font-weight: 700; color: #166534;">SSH ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>According to applicability ___________ divides controls in the scored &amp; unscored Categories.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>DISA</li><li style="font-weight: 700; color: #166534;">CIS ✓ Correct answer</li><li>NIST</li><li>ISO</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is an example of a predictable risk?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Financial risks ✓ Correct answer</li><li>Natural disasters</li><li>Cyber attacks</li><li>Pandemics</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Predictable risks can be anticipated through what?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Contingency planning</li><li style="font-weight: 700; color: #166534;">Experience, historical data, and analysis of trends ✓ Correct answer</li><li>Emergency response plans</li><li>Crisis management plans</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Unpredictable risks are typically addressed through what?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Risk assessment</li><li>Risk mitigation</li><li style="font-weight: 700; color: #166534;">Contingency planning and disaster recovery processes ✓ Correct answer</li><li>Risk transfer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following can cause unpredictable risks?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Financial risks</li><li>Operational risks</li><li>Legal risks</li><li style="font-weight: 700; color: #166534;">Natural disasters ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is benchmarking in information security?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">The process of measuring an organization&#39;s security performance against industry standards or best practices ✓ Correct answer</li><li>The process of encrypting sensitive data</li><li>The process of configuring firewalls</li><li>The process of conducting penetration tests</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What does multi-factor authentication (MFA) require a user to provide?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Only a password</li><li>Only a fingerprint</li><li>Only a smart card</li><li style="font-weight: 700; color: #166534;">More than one form of authentication (something the user knows, has, or is) ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Strong password complexity requirements include what?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Passwords of a certain length with a mix of upper and lowercase letters, numbers, and special characters ✓ Correct answer</li><li>Short, simple passwords</li><li>Easily guessable words</li><li>The same password for all accounts</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>How do circuit gateway firewalls and MAC layer firewalls differ?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>They operate at the same layer of the network stack</li><li style="font-weight: 700; color: #166534;">They operate at different layers of the network stack ✓ Correct answer</li><li>They both operate only at the application layer</li><li>They both operate only at the physical layer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is a best practice for implementing firewalls?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Allow unrestricted access to the firewall</li><li>Never update the firewall&#39;s software and rules</li><li style="font-weight: 700; color: #166534;">Define and enforce a strong security policy ✓ Correct answer</li><li>Share the firewall password with all employees</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Firewall software and rules should be what?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Regularly updated to protect against the latest threats ✓ Correct answer</li><li>Never updated after installation</li><li>Updated only once a year</li><li>Disabled during business hours</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is the first step in the controls validation process?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Testing controls</li><li>Developing remediation plans</li><li>Evaluating control deficiencies</li><li style="font-weight: 700; color: #166534;">Establishing control objectives ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which activity comes after establishing control objectives in the controls validation process?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Designing controls ✓ Correct answer</li><li>Testing controls</li><li>Evaluating control deficiencies</li><li>Developing remediation plans</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is the last step in the controls validation process?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Establishing control objectives</li><li style="font-weight: 700; color: #166534;">Developing remediation plans ✓ Correct answer</li><li>Designing controls</li><li>Testing controls</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is the purpose of a background check in employment policies and practices?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>To determine the candidate&#39;s favorite color</li><li>To check the candidate&#39;s social media likes</li><li style="font-weight: 700; color: #166534;">To verify the accuracy of a candidate&#39;s job application and ensure the individual is qualified and suitable for the position ✓ Correct answer</li><li>To find the candidate&#39;s political views</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Roman empire use ___ algorithm to encrypt secret conversation.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Brute force</li><li>Cryptography</li><li style="font-weight: 700; color: #166534;">Caesar Cipher ✓ Correct answer</li><li>CRT</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>How many TCP ports does Qualys scan by default?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Approximately 180 TCP ports</li><li style="font-weight: 700; color: #166534;">Approximately 1900 TCP ports ✓ Correct answer</li><li>Approximately 100 TCP ports</li><li>All 65535 TCP ports</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>How many controls does A11 (Physical and environmental security) have?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>13</li><li>14</li><li style="font-weight: 700; color: #166534;">15 ✓ Correct answer</li><li>10</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>How many controls does A9 (Access control) have?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>15</li><li>14</li><li>10</li><li style="font-weight: 700; color: #166534;">13 ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>How many email addresses did the malware capture in the 2014 security breach?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">53 million ✓ Correct answer</li><li>56 million</li><li>78.8 million</li><li>7,500</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>How many enablers is COBIT 5 based on?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Five</li><li style="font-weight: 700; color: #166534;">Seven ✓ Correct answer</li><li>Three</li><li>Ten</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>How should the results of Red Team exercises be documented?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>In handwritten notes</li><li>In closed, proprietary formats only</li><li style="font-weight: 700; color: #166534;">Using open, machine-readable standards (e.g., SCAP) ✓ Correct answer</li><li>Verbally in meetings</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What are ISO 31000 guidelines centered on?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Leadership and commitment ✓ Correct answer</li><li>Technology and tools</li><li>Documentation and audit</li><li>Budget and resources</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What are guidelines?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Formal statements produced and supported by senior management</li><li style="font-weight: 700; color: #166534;">Recommendations to users when specific standards do not apply ✓ Correct answer</li><li>Mandatory actions or rules that give formal policies support and direction</li><li>Detailed step-by-step instructions to achieve a given goal or mandate</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What are procedures?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Formal statements produced and supported by senior management</li><li>Mandatory actions or rules that give formal policies support and direction</li><li>Recommendations to users when specific standards do not apply</li><li style="font-weight: 700; color: #166534;">Detailed step-by-step instructions to achieve a given goal or mandate ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What are standards?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Mandatory actions or rules that give formal policies support and direction ✓ Correct answer</li><li>Formal statements produced and supported by senior management</li><li>Detailed step-by-step instructions to achieve a given goal or mandate</li><li>Recommendations to users when specific standards do not apply</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What are the five phases of development and maintaining a business continuity plan?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Initiate, Plan, Executing, Controlling, Closing</li><li>Analyze assets, Prepare scanner, Run vulnerability scan, Assess results, Patch systems, Verify</li><li style="font-weight: 700; color: #166534;">Initiation, Business impact analysis, Development recovery strategies, Implementation, Test and monitor ✓ Correct answer</li><li>Assess risk profile, Research security solutions, Design security architecture</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What are the five phases of project management?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Analyze, Design, Implement, Test, Deploy</li><li>Initiate, Plan, Design, Code, Test</li><li>Assess risk profile, Research security solutions, Design security architecture</li><li style="font-weight: 700; color: #166534;">Initiate, Plan, Executing, Controlling, Closing ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What does &#39;Monitor and Detect Any Unauthorized Use of Encryption&#39; require?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Monitor only incoming traffic</li><li>Block all encrypted traffic</li><li style="font-weight: 700; color: #166534;">Monitor all traffic encrypted with SSL or TLS leaving the organization ✓ Correct answer</li><li>Encrypt all outgoing traffic with SSL</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What does malware exploit in order to do its work?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Flaws in a system ✓ Correct answer</li><li>Strong passwords</li><li>Firewalls</li><li>Encryption</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What does the effectiveness of risk management depend on?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>The number of risk registers created</li><li>The size of the risk management team</li><li>The frequency of board meetings</li><li style="font-weight: 700; color: #166534;">Its integration into all aspects of the organization, including decision-making ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is Layer 4 of the four-layer security transformation model?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Security Hardening</li><li>Vulnerability Management</li><li>Security Engineering</li><li style="font-weight: 700; color: #166534;">Security Governance — managing the information security program ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is a standard change?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>A change that must go through the change process before being approved and implemented</li><li style="font-weight: 700; color: #166534;">A change to a service or to the IT infrastructure where the implementation process and the risks are known upfront ✓ Correct answer</li><li>A change that arises when an unexpected error or threat occurs</li><li>A change that is implemented without any approval</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is a zero-day exploit?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>A vulnerability that has been known for years</li><li>A patch released by the vendor</li><li style="font-weight: 700; color: #166534;">A hole in software that is unknown to the vendor, exploited by hackers before the vendor becomes aware and hurries to fix it ✓ Correct answer</li><li>A firewall rule</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is an internal security assessment?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">An effort to assess the security posture, risks, or vulnerabilities for any project, service, application, or device ✓ Correct answer</li><li>An effort to install new security controls</li><li>An audit of financial statements</li><li>A test of the backup systems</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is patch management?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>An area of systems management that involves acquiring, testing, and installing new hardware</li><li style="font-weight: 700; color: #166534;">An area of systems management that involves acquiring, testing, and installing multiple patches (code changes) to an administered computer system ✓ Correct answer</li><li>A process of designing firewalls and intrusion detection systems</li><li>A method of encrypting data at rest and in transit</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is security accreditation?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>The process of installing security controls</li><li>The design of a security architecture</li><li>The removal of old security controls</li><li style="font-weight: 700; color: #166534;">The formal acceptance of the adequacy of the system&#39;s overall security by the management ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is the first step in the VM lifecycle?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Prepare scanner</li><li>Run vulnerability scan</li><li>Patch systems</li><li style="font-weight: 700; color: #166534;">Analyze assets ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is the first step of patch management?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Gather software patch and vulnerability information</li><li style="font-weight: 700; color: #166534;">Establish baseline IT assets inventory ✓ Correct answer</li><li>Identify vulnerability relevancy and filter to assign to endpoint</li><li>Review, approve and mitigate patch management</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is the impact of attacks?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Prevention of attacks</li><li>A reliable &amp; robust IT setup</li><li style="font-weight: 700; color: #166534;">Loss of market goodwill ✓ Correct answer</li><li>Prevention of fraud &amp; pilferage</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is the last step in the VM lifecycle?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Patch systems</li><li>Assess results</li><li>Run vulnerability scan</li><li style="font-weight: 700; color: #166534;">Verify (re-scan) ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following are key success factors for building effective InfoSec governance?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Leadership, Strategy, Structure, Reporting, Project management, Culture ✓ Correct answer</li><li>Policy, Responsibility, Resource &amp; priority, Periodic review</li><li>Change management, SOPs, Awareness, Monitoring</li><li>Risk management, Internal audit, Incident management</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following are the initial building blocks of InfoSec governance?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Change management, SOPs, Awareness, Monitoring</li><li style="font-weight: 700; color: #166534;">Policy, Responsibility, Resource &amp; priority, Periodic review ✓ Correct answer</li><li>Risk management, Internal audit, Incident management</li><li>Leadership, Strategy, Structure, Reporting</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following are the three practices of the SAMM Governance phase?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Strategy &amp; Metrics, Education &amp; Guidance, Policy &amp; Compliance ✓ Correct answer</li><li>Design Review, Code Review, Security Testing</li><li>Environment Hardening, Vulnerability Management, Operational Enablement</li><li>Threat Assessment, Security Requirements, Security Architecture</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is a Qualys feature?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Email security</li><li>Firewall configuration</li><li>Password management</li><li style="font-weight: 700; color: #166534;">Policy compliance scanning ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is a VM challenge?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Vulnerability patching causing application failure ✓ Correct answer</li><li>Too many security controls</li><li>Excessive documentation</li><li>Overstaffing</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is a common vulnerability scanner?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>SIEM</li><li style="font-weight: 700; color: #166534;">Nessus ✓ Correct answer</li><li>Firewall</li><li>Antivirus</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is a cybersecurity challenge?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Strong governance</li><li>Proactive defense</li><li style="font-weight: 700; color: #166534;">Governance-Overkill ✓ Correct answer</li><li>Comprehensive planning</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is a type of security assessment?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Firewall installation</li><li style="font-weight: 700; color: #166534;">Bug bounty ✓ Correct answer</li><li>Policy writing</li><li>Password reset</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is an IT asset management challenge?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Writing security policies</li><li>Conducting penetration tests</li><li>Managing firewall rules</li><li style="font-weight: 700; color: #166534;">Asset discovery &amp; tracking ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is part of ISO 27001 A.16.1 (Management of InfoSec incidents and improvements)?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Information security policies (A.5)</li><li>Human resource security (A.7)</li><li>Cryptography (A.10)</li><li style="font-weight: 700; color: #166534;">Reporting InfoSec security events (A.16.1.2) ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is part of the Foundation level of the Cybersecurity Maturity Matrix?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Edge FW with Filtering ✓ Correct answer</li><li>Red team penetration testing</li><li>Security governance</li><li>Incident management</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is part of the role of CISO in driving the InfoSec program?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Marketing skills</li><li style="font-weight: 700; color: #166534;">Technology Domain Knowledge ✓ Correct answer</li><li>Financial auditing</li><li>Customer service</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which principles provide guidance on how a risk management initiative should be designed?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Principles six, seven and eight</li><li>The last three principles</li><li style="font-weight: 700; color: #166534;">The first five principles ✓ Correct answer</li><li>Only the first principle</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which vulnerability was exploited in the 2014 security breach?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>A vulnerability in the firewall</li><li>A SQL injection vulnerability</li><li>A weak password vulnerability</li><li style="font-weight: 700; color: #166534;">A zero-day vulnerability in Windows ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Who develops the information security policy?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Board/Executive</li><li style="font-weight: 700; color: #166534;">CISO ✓ Correct answer</li><li>IT team</li><li>InfoSec team</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Who reports vulnerability management findings?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>IT Ops team</li><li>IT Steering Committee alone</li><li>Third-party consultant</li><li style="font-weight: 700; color: #166534;">InfoSec team (supported by IT Steering Committee) ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Who signs off the information security policy?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Board/Executive ✓ Correct answer</li><li>CISO</li><li>IT team</li><li>InfoSec team</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Who tests and patches systems in vulnerability management?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>InfoSec team (supported by IT Steering Committee)</li><li style="font-weight: 700; color: #166534;">IT Ops team (supported by InfoSec) ✓ Correct answer</li><li>IT Steering Committee</li><li>Third-party consultant</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Why is security governance at stage 4 of the security transformation model?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Because governance is the easiest stage</li><li>Because governance requires no foundation</li><li>Because governance comes before hardening</li><li style="font-weight: 700; color: #166534;">First build a building and then manage it ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following policies can Nessus scan for compliance?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>SEI guidelines</li><li>NIST controls</li><li>OWASP top 10</li><li style="font-weight: 700; color: #166534;">CIS benchmarks ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following scan is deeper and gives more detailed scanning results?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Initial options profile scan</li><li>Asset discovery scan</li><li style="font-weight: 700; color: #166534;">Credentialed vulnerability scanning ✓ Correct answer</li><li>Un-credentialed vulnerability discovery</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following function is performed by IT operation team in vulnerability management process?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Tracks remediation timeline</li><li>Share report with management</li><li>Run vulnerability scanner</li><li style="font-weight: 700; color: #166534;">Takes backup and down time ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Against which frameworks does Nessus scanner give configuration auditing feature?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>SCAP and SOX</li><li>CyberScope and GLBA</li><li style="font-weight: 700; color: #166534;">CIS and DISA ✓ Correct answer</li><li>HIPAA and HITECH</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>According to this module, the main function of the CISO is to conduct the following for the security program:</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">review, monitor, and propose ✓ Correct answer</li><li>design, implement, and test</li><li>audit, certify, and accredit</li><li>hire, fire, and train</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>After getting vulnerability scanning results, patches should be applied to ___.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Only the critical systems</li><li style="font-weight: 700; color: #166534;">All the system throughout the organization ✓ Correct answer</li><li>Only the servers</li><li>No systems at all</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>As per ISO 27001 (2013), how should information security incidents be responded to?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Ignore the incident</li><li>Inform the marketing team</li><li>Wait for the next audit</li><li style="font-weight: 700; color: #166534;">Inform the incident handling team ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>As per malware defense control, why should DNS query logging be enabled?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">To detect hostname lookup for known malicious domains ✓ Correct answer</li><li>To speed up internet browsing</li><li>To block all DNS queries</li><li>To reduce network traffic</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Automated tool should be used to verify and compare the network devices configuration with ___.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Default configuration</li><li>No configuration</li><li style="font-weight: 700; color: #166534;">Approved security configuration ✓ Correct answer</li><li>Random configuration</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Boundary defense control comes under which category of CIS critical controls?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Basic control</li><li>Organizational control</li><li>Advanced control</li><li style="font-weight: 700; color: #166534;">Foundational control ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Each person with an administrator account should be authorized by ___.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">System administrator ✓ Correct answer</li><li>Any employee</li><li>The vendor</li><li>The auditor</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Frequency of running automated vulnerability scanner against all systems on a network in an enterprise should be ___.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Daily</li><li style="font-weight: 700; color: #166534;">Weekly ✓ Correct answer</li><li>Monthly</li><li>Yearly</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Guidelines should be ___.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Kept secret from all employees</li><li>Stored only in the CISO&#39;s office</li><li style="font-weight: 700; color: #166534;">Pasted on the company noticeboard for easy visibility ✓ Correct answer</li><li>Deleted after one week</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>How can an organization ensure protection of assets that are accessible by suppliers?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>By giving suppliers full access to all assets</li><li>By ignoring supplier access</li><li>By removing all supplier contracts</li><li style="font-weight: 700; color: #166534;">By signing contracts with only known suppliers ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>ISO 27001:2013 (ISMS) has how many mandatory initial clauses?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>7</li><li style="font-weight: 700; color: #166534;">10 ✓ Correct answer</li><li>14</li><li>18</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>If multi factor authentication is not supported then user account shall be required to ___.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Use default passwords</li><li>Use passwords shorter than 8 characters</li><li>Disable the account</li><li style="font-weight: 700; color: #166534;">Use password longer than 14 characters ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The &#39;Disciplinary process&#39; is a control belonging to which section in the ISMS appendix?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">A.7.2.3 ✓ Correct answer</li><li>A.5.1.1</li><li>A.9.2.1</li><li>A.12.4.1</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The CISO should be able to complement his own technical knowledge by ___.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Working alone</li><li style="font-weight: 700; color: #166534;">Building a good team ✓ Correct answer</li><li>Hiring only technical experts</li><li>Avoiding team building</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is the first step in running a policy compliance scan through Qualys?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Configure</li><li>Build a policy</li><li style="font-weight: 700; color: #166534;">Add IP address to scan ✓ Correct answer</li><li>Run the vulnerability scan</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What policy is recommended by data protection control of CIS for mobile device usage in an organization?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Hard drives should never be encrypted</li><li>Mobile devices should not be used at all</li><li>Mobile device data should be stored unencrypted</li><li style="font-weight: 700; color: #166534;">Hard drive of mobile devices should be encrypted ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What was the old name of ISO 27002:2013 standard?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>ISO 27001</li><li>ISO 9001</li><li style="font-weight: 700; color: #166534;">ISO 17799 ✓ Correct answer</li><li>ISO 31000</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which activity should be performed to test organization readiness to identify and stop attack or to respond quickly and effectively?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Periodic red team exercise ✓ Correct answer</li><li>Annual financial audit</li><li>Monthly backup test</li><li>Weekly password change</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which best practices are to be followed for applying security patches?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>All the updates are necessary to install</li><li style="font-weight: 700; color: #166534;">All the updates are necessary to install and working backup ✓ Correct answer</li><li>A good change control procedure and working backup</li><li>There should be a working backup</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following can be used to look for unusual attack mechanism on organization network boundaries?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Antivirus software</li><li>Firewall</li><li style="font-weight: 700; color: #166534;">Network based intrusion detection (IDS) sensor ✓ Correct answer</li><li>Web browser</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which screen is displayed immediately after login screen in Nessus scanner?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Policy compliance screen</li><li>Dashboard</li><li style="font-weight: 700; color: #166534;">Vulnerability management screen ✓ Correct answer</li><li>Scan screen</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which subscription service model does Qualys offer?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Monthly subscription</li><li>Pay-per-use</li><li>Lifetime subscription</li><li style="font-weight: 700; color: #166534;">Annual subscription ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which team tests the patches in test environment in vulnerability management process?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">IT operation team ✓ Correct answer</li><li>Business team</li><li>Risk &amp; compliance team</li><li>Audit team</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>While implementing the 4-layer security transformation model, what is suggested?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>It is suggested to have a detailed and complex policy in place</li><li style="font-weight: 700; color: #166534;">It is suggested to have a high level and minimal policy in place ✓ Correct answer</li><li>It is suggested to have no policy in place</li><li>It is suggested to delay policy until stage 4</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Why does CIS recommend to configure a monitoring system in an organization network?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>To block all network traffic</li><li>To speed up the network</li><li style="font-weight: 700; color: #166534;">To record the network packets passing through the boundary ✓ Correct answer</li><li>To reduce the number of devices</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Why should we use a scope validated vulnerability scanner?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Because it is free</li><li>Because it requires no configuration</li><li>Because it only checks code based vulnerabilities</li><li style="font-weight: 700; color: #166534;">Because it looks for both code based and configuration based vulnerability ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following statement is correct?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">NVD is superset of CVE ✓ Correct answer</li><li>CVE is superset of NVD</li><li>NVD is an open standard for assigning vulnerability impacts</li><li>NVD and CVE are the same</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which statement correctly describes What?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>are affected by buggy software, from smartphones</li><li>are typically developed to provide detailed instructions and restrictions associated with</li><li>are identified, they should be recorded</li><li style="font-weight: 700; color: #166534;">is secure under one policy may not be secure under a different policy. ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which statement correctly describes Outsourcing, however,?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>is the last, though perhaps most important, phase, given the current ever-</li><li>is the probability that a specific vulnerability will be the object of a successful attack.</li><li>is the personnel security clearance structure.</li><li style="font-weight: 700; color: #166534;">is not without its own risks. ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which statement correctly describes A university disallows cheating, which?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>is the quality or state of having value for some purpose or end.</li><li style="font-weight: 700; color: #166534;">is defined to include copying another student’s homework ✓ Correct answer</li><li>is the expert hacker, or elite hacker, who</li><li>is a program or device that can monitor data traveling over a network.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which statement correctly describes Risk control?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>is whole, complete, and uncorrupted.</li><li>are required to acknowledge that certification and the privileges</li><li>is a possible danger that might exploit a</li><li style="font-weight: 700; color: #166534;">is the application of controls to reduce the risks to an organization’s data and ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which statement correctly describes Definition?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">A security policy is a statement that partitions the states of the system into a set of authorized, ✓ Correct answer</li><li>is yes and a viable threat exists, you begin to</li><li>is becoming more and more accessible to</li><li>is ready to begin, a meeting begins, tasks are laid out, assignments made,</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which statement correctly describes Although integrity and availability?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">are important, organizations using this class of policies ✓ Correct answer</li><li>is the transmission of a virus hoax with a real virus attached.</li><li>is not sponsored or endorsed by any college or university</li><li>A secure system is a system that starts in an authorized state and cannot enter an unauthorized</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which statement correctly describes One particular approach to control?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>is to bring together qualified</li><li>are simple to install, because</li><li>is masked in a seemingly legitimate message, unsuspecting users more readily distribute</li><li style="font-weight: 700; color: #166534;">is fundamental to the processes of information security. ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which statement correctly describes Attempting to reverse-calculate a password?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>is relevant to security is that someone may deliberately arrange to deny</li><li style="font-weight: 700; color: #166534;">is often called cracking. ✓ Correct answer</li><li>are the threat agents closest to the organizational data.</li><li>Physical Design • Select technologies to support • Select technologies needed to</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which statement correctly describes A low-level policy language?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>are a daily occurrence, and the need for information security</li><li style="font-weight: 700; color: #166534;">is simply a set of inputs or arguments to commands that set, or check, ✓ Correct answer</li><li>are defined here as information and the</li><li>are often created under the</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which statement correctly describes Another form of e-mail attack that?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>is used in public or semipublic settings when individuals gather information they are not</li><li>are telephone, water, wastewater, trash</li><li>are specific avenues that threat agents can exploit to attack</li><li style="font-weight: 700; color: #166534;">is also a DoS is called a mail bomb, in which an attacker routes large ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which statement correctly describes The final summarized document?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>is to detect active attacks and to recover from any</li><li>are extremely talented individuals who usually devote lots of time and energy to attempting</li><li style="font-weight: 700; color: #166534;">is the ranked vulnerability risk worksheet, a sample of ✓ Correct answer</li><li>are required to acknowledge that certification and the privileges</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which statement correctly describes Even though these users?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>means of constant examination and renewal</li><li>is in place does not necessarily mean</li><li>is to establish the relative priority of the assets to the success of the</li><li style="font-weight: 700; color: #166534;">are trying to do the right thing to avoid infection, they end up sending the attack ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which statement correctly describes Benchmarking?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>is a framework that provides a systematic way of defining the</li><li>is the risk to the information asset that remains even after the application</li><li>Investigation • Outline project scope and goals • Management defines project</li><li style="font-weight: 700; color: #166534;">is the process of seeking out and studying the practices ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which statement correctly describes Residual risk?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>is often considered a simple function of the information system that uses it.</li><li style="font-weight: 700; color: #166534;">is the risk to the information asset that remains even after the application ✓ Correct answer</li><li>Investigation • Outline project scope and goals • Management defines project</li><li>is to allow the originator of the file (or of the information it contains) to control the</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which statement correctly describes The accept control strategy?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">is the choice to do nothing to protect a vulnerability and to accept the outcome ✓ Correct answer</li><li>are sometimes used interchangeably with the term</li><li>is the deliberate act that exploits vulnerability.</li><li>is a planning document that outlines the process of implementing security in</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which statement correctly describes As trust?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">is hard to quantify, so these policies are hard to evaluate ✓ Correct answer</li><li>is first debited to the original account and then credited to the second account.</li><li>is also a DoS is called a mail bomb, in which an attacker routes large</li><li>are in the nature of eavesdropping on, or monitoring of, transmissions.</li>
+            </ol>
+          </li>
+        </ol>
+      </div>
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/midterm-prep" style="color: #cbd5e1; text-decoration: none;">Midterm Prep 2026</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

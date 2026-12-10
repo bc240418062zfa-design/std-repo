@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/midterm-prep/CS403P-Midterm-Important-MCQs.pdf" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/midterm-prep/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/midterm-prep) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS403P Midterm Important MCQs (54 Qs) | MIHORA VU</title>
+    <meta name="description" content="Read all 54 solved CS403P Midterm Important MCQs (CS403P) with verified answer keys directly on-page, free, no login." />
+    <meta name="keywords" content="mihora vu, cs403p midterm important mcqs, cs403p midterm subjective solved, cs403p midterm preparation, CS403P midterm" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS403P Midterm Important MCQs (54 Qs) | MIHORA VU" />
+    <meta property="og:description" content="Read all 54 solved CS403P Midterm Important MCQs (CS403P) with verified answer keys directly on-page, free, no login." />
+    <meta property="og:url" content="https://study.mihora.tech/midterm-prep/CS403P-Midterm-Important-MCQs.pdf" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS403P Midterm Important MCQs (54 Qs) | MIHORA VU" />
+    <meta name="twitter:description" content="Read all 54 solved CS403P Midterm Important MCQs (CS403P) with verified answer keys directly on-page, free, no login." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark'||(s!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 28,328+ past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses.",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/midterm-prep/CS403P-Midterm-Important-MCQs.pdf#webpage",
+      "url": "https://study.mihora.tech/midterm-prep/CS403P-Midterm-Important-MCQs.pdf",
+      "name": "CS403P Midterm Important MCQs (54 Qs) | MIHORA VU",
+      "description": "Read all 54 solved CS403P Midterm Important MCQs (CS403P) with verified answer keys directly on-page, free, no login.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/midterm-prep/CS403P-Midterm-Important-MCQs.pdf#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Midterm Prep 2026",
+          "item": "https://study.mihora.tech/midterm-prep"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS403P Midterm Important MCQs (54 Qs)",
+          "item": "https://study.mihora.tech/midterm-prep/CS403P-Midterm-Important-MCQs.pdf"
+        }
+      ]
+    },
+    {
+      "@type": "Quiz",
+      "@id": "https://study.mihora.tech/midterm-prep/CS403P-Midterm-Important-MCQs.pdf#quiz",
+      "name": "CS403P Midterm Important MCQs (54 Qs) | MIHORA VU",
+      "numberOfQuestions": 54,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "name": "Which of the following is usod to represents an association botween cifferent entities?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Relationship"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "The transfer of characteristics of super type to sub types is knows as",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Inheritance"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which of the following statement is true about Entity Set?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A group of atributes of a particular entity type"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Iif youwantto add somecommon attributes inallsubtyperelationshipsthenyouaddit from",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Super type"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "The basic purpose of Microsoft SQL server is",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "To represent data in graphical form"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which of the following compony dovelops sQL server software?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Microsoft"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Microsoft sQL server is a DBMS.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Network"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "In sQL server,data is stored in database in the form of",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Objects"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "The transferof characteristicsofsuper type to subtypesisknows as",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Abstraction"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Theprocessof identifyingentitytypes,theirpropertiesandrelationshipsbetween themisknown as",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Phrase"
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BI7yqkdI.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-CxAkEG8y.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">Midterm Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/midterm-prep" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Midterm Prep 2026 (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><a href="/midterm-prep" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Midterm Prep 2026</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS403P Midterm Important MCQs (54 Qs)</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS403P – CS403P: Midterm Important MCQs (54 Solved Questions)</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">Virtual University of Pakistan • Read every solved MCQ with its verified answer key directly on this page. Free, no login required.</p>
+        <p style="margin-top: 0.75rem;"><a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">All 975 Midterm &amp; Finalterm Packs</a> · <a href="/courses/cs403p" style="color: #1d4ed8; font-weight: 700;">CS403P Course Page</a></p>
+        
+        <nav aria-label="More prep packs" style="margin-top: 1rem; padding: 1rem 1.25rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;">
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.92rem;">
+            <a href="/midterm-prep/CS403P-Finalterm-Important-MCQs.pdf" style="color: #1d4ed8; font-weight: 700;">&larr; CS403P Finalterm Important MCQs (7 Qs)</a>
+            <a href="/midterm-prep/CS405-Midterm-Important-MCQs.pdf" style="color: #1d4ed8; font-weight: 700;">CS405 Midterm Important MCQs (43 Qs) &rarr;</a>
+          </div>
+          
+          <div style="margin-top: 0.75rem; font-size: 0.92rem; color: #475569;">
+            Related Virtual University of Pakistan prep packs:
+            <a href="/midterm-prep/BNK611-Midterm-Important-MCQs.pdf" style="color: #1d4ed8; font-weight: 700; margin-right: 0.75rem;">BNK611 Midterm Important MCQs (108 Qs)</a><a href="/midterm-prep/BNK611-Midterm-Important-Subjective.pdf" style="color: #1d4ed8; font-weight: 700; margin-right: 0.75rem;">BNK611 Midterm Important Subjective (28 Q&As)</a><a href="/midterm-prep/BT613T-Midterm-Important-MCQs.pdf" style="color: #1d4ed8; font-weight: 700; margin-right: 0.75rem;">BT613T Midterm Important MCQs (72 Qs)</a><a href="/midterm-prep/BT613T-Midterm-Important-Subjective.pdf" style="color: #1d4ed8; font-weight: 700; margin-right: 0.75rem;">BT613T Midterm Important Subjective (84 Q&As)</a>
+          </div>
+        </nav>
+        
+        <ol style="color: #334155; line-height: 1.7; margin-top: 1.5rem; padding-left: 1.25rem;">
+          
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is usod to represents an association botween cifferent entities?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Identifier</li><li style="font-weight: 700; color: #166534;">Relationship ✓ Correct answer</li><li>Entity</li><li>Attribute</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The transfer of characteristics of super type to sub types is knows as</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Inheritance ✓ Correct answer</li><li>Dependency</li><li>Encapsulation</li><li>Abstraction</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following statement is true about Entity Set?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>A group of instances of particular attributes</li><li>Agroup of relationshipbetweendifferent entites</li><li style="font-weight: 700; color: #166534;">A group of atributes of a particular entity type ✓ Correct answer</li><li>Inheritance</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Iif youwantto add somecommon attributes inallsubtyperelationshipsthenyouaddit from</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Super type ✓ Correct answer</li><li>Object</li><li>edAqns</li><li>Package</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The basic purpose of Microsoft SQL server is</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Tofetch the dota from intermet links</li><li style="font-weight: 700; color: #166534;">To represent data in graphical form ✓ Correct answer</li><li>To store and retrieve data from catabase</li><li>To design web pages</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following compony dovelops sQL server software?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Oracle</li><li style="font-weight: 700; color: #166534;">Microsoft ✓ Correct answer</li><li>HP</li><li>Acer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Microsoft sQL server is a DBMS.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Rolational</li><li style="font-weight: 700; color: #166534;">Network ✓ Correct answer</li><li>Hierarchical</li><li>Hybricl</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In sQL server,data is stored in database in the form of</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Objects ✓ Correct answer</li><li>Files</li><li>images</li><li>Tables</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The transferof characteristicsofsuper type to subtypesisknows as</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Abstraction ✓ Correct answer</li><li>Encopsulation</li><li>Dependency</li><li>Inheritance</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Theprocessof identifyingentitytypes,theirpropertiesandrelationshipsbetween themisknown as</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Descriptor</li><li style="font-weight: 700; color: #166534;">Phrase ✓ Correct answer</li><li>Abstraction</li><li>Cardinality</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>According to the definition of an entity,which of the following isNoT included in it?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Action ✓ Correct answer</li><li>3. Subjective preparation (documents)</li><li>Person</li><li>Concept</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>represents characteristics of an object.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Relationship ✓ Correct answer</li><li>Cardinality</li><li>Attribute</li><li>Modality</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Inan Entity Relationship diagram,arectanglerepresents</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Identifier</li><li>Attributes</li><li style="font-weight: 700; color: #166534;">Relationship ✓ Correct answer</li><li>Entities</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Relationships between two entities in the Entity Relationship Data Model arerepresented by</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Oval symbol ✓ Correct answer</li><li>Rectangularbox</li><li>Diamond symbol</li><li>Line</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>InEntityRelationshipData Modelwhich of the following symbolisused torepresent EntityType?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Parallelogram</li><li style="font-weight: 700; color: #166534;">Diamond ✓ Correct answer</li><li>Oval</li><li>Rectangle</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In enhanced Entity Relationship Diagram, type of attributes are shown in super type.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Nominal attributes</li><li style="font-weight: 700; color: #166534;">Specialized attributes ✓ Correct answer</li><li>Common attributes</li><li>Both common and specialized attributes</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In enhancedEntityRelationshipDiagram,whichof the following isknownas specialized type?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Sub type ✓ Correct answer</li><li>Weakentity type</li><li>Supertype</li><li>Strong entity type</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Ina university,eachstudentcan availa singlescholarship.Therelationshipbetween student and scholarshipis:</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>One tomany</li><li>One toone</li><li>Recursiverelationship</li><li style="font-weight: 700; color: #166534;">Many tomany ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Ina table,columnrepresents</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Instances ✓ Correct answer</li><li>Data</li><li>Records</li><li>Attributes</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Inmanytomanyrelationship,a third tableiscreated fortherelationship.Itisknown as</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Naming entity type ✓ Correct answer</li><li>Regular entity type</li><li>Associative entitytype</li><li>Strong entity type</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>If ateacherteachesmultiplecoursesinauniversitythen therelationshipbetweenteacherandcourseis:</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>One toone</li><li>Recursiverelationship</li><li>Onetomany</li><li style="font-weight: 700; color: #166534;">Many toone ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Inthefirstsemesterofadegreeprogram in auniversity,eachstudenthastostudyfivepre-selectedcourses.Therelationshipbetween studentand course is:</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Manytomany ✓ Correct answer</li><li>NAME</li><li>Recursiverelationship</li><li>Manytoone</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What isthebasiccomponent/structure ofRelational DataModel?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Model ✓ Correct answer</li><li>Relation</li><li>Tuple</li><li>Schema</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Considerthefollowing twosets: STD Name = [Ali, Hassan] Course Name={Eng,Math,Phy} Then theCartesianproduct of STD Name and CourseName(ie.STD Namex Course Name) will beequal to</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">[（Ali,Eng),（Hassan,Math),(All,Phy),（Hassan,Eng),(Hassan,Math),(Hassan,Phy)} ✓ Correct answer</li><li>[（Ali,Eng),(Ali,Math),(Ali,Phy),(Hassan,Phy),(AliMath),(Hassan,Eng）]</li><li>[(Alil,Math),(Ali,Phy),(Hassan,Phy),(Hassan,Eng),(Hassan,Math),(Hassan,Phy)]</li><li>{（Ali,Eng),（Ali,Math),(Ali,Phy),（Hassan,Eng),（Hasson,Math),（Hassan,Phy)}</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Ina university,eachstudentcan avail a single scholarship.Therelationshipbetween student and scholarship is:</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">One tomany ✓ Correct answer</li><li>Manytomany</li><li>One toone</li><li>Recursiverelationship</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the two data models were used before therelational data model?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>ObjectOriented and Flat Data Model</li><li>Hierarchical and NetworkData Model</li><li>Network and Object Oriented Data Model</li><li style="font-weight: 700; color: #166534;">FlatDatamodel and Hierarchical Data Model ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Column of the table in therelational database areidentified by</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Name ✓ Correct answer</li><li>Key</li><li>Serialnumber</li><li>Value</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is the basiccomponent/structure of Relational Data Model?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Relation</li><li style="font-weight: 700; color: #166534;">Model ✓ Correct answer</li><li>Schema</li><li>Tuple</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>If anentity STUDENThasfourattributesnamed asRollNoNAMEDATE_OF_BIRTHandADDRESS thenwhichof thefollowing atributeismostsuitable forPrimary Key?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">NAME ✓ Correct answer</li><li>Roll No</li><li>ADDRESS</li><li>DATE_OF_BIRTH</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Consider the following twosets: STD Name =[Ali,Hassan] Course Name = [Eng.Math,Phy} Then the Cartesian product of STD Name and Course Name (ie. STD Name x Course Name) willbe equal to:</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">[(Ali,Math),(Ali,Phy),(Hassan,Phy),(Hassan,Eng),(Hassan,Math),(Hassan,Phy)] ✓ Correct answer</li><li>[(Ali,Eng),(Hassan,Math),(Ali,Phy).(Hasscn,Eng),(Hassan,Math),（Hassan,Phy)}</li><li>[(Ali,Eng), (Ali, Math),(Ali, Phy),(Hassan,Eng),(Hassan,Math), (Hassan,Phy)</li><li>[(AliEng).(AliMath),(Ali,Phy),（Hassan,Phy),(Ali Math),(Hassan,Eng）}</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>ArelationnamedFACULTYcontains the attributesFactldFactName,FactDept andFactRankWhichof thequerywillbeused toPROJECT theFactld and FactDept?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Factld,FactDept(Faculty) ✓ Correct answer</li><li>IIFactld,FactDept(Faculty)</li><li>Factld,FactDept(Faculty)</li><li>ΩFactld,FactDept(Faculty)</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In thefirstsemesterofadegreeprograminauniversity,eachstudent hastostudyfivepre-selectedcourses.Therelationshipbetweenstudentandcourseis</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Recursiverelationship</li><li>One to one</li><li style="font-weight: 700; color: #166534;">Many toone ✓ Correct answer</li><li>Many tomany</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is a topic covered in the CS403P course handout (Lesson 24)?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>3. Subjective preparation (documents)</li><li>8. Honest gaps</li><li style="font-weight: 700; color: #166534;">Faisal Kaleem ✓ Correct answer</li><li>Study with MT29 — added 2026-12-01 on MUHIUM&#39;s order</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is a topic covered in the CS403P course handout (Lesson 3)?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>3. Subjective preparation (documents)</li><li>Faisal Kaleem</li><li>Track B — Extended plan (3 din, roz ≤6 ghante)</li><li style="font-weight: 700; color: #166534;">Start Here ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In the CS403P handout, which topic is covered in Lesson 4?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>1. Scope + paper pattern</li><li>7. Study plans</li><li>4. Objective preparation (documents)</li><li style="font-weight: 700; color: #166534;">Must-do ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is a topic covered in the CS403P course handout (Lesson 5)?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">If-time ✓ Correct answer</li><li>8. Honest gaps</li><li>CS403 Database Management System Short Questions</li><li>5. Subjective videos</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In the CS403P handout, which topic is covered in Lesson 6?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>4. Objective preparation (documents)</li><li>Start Here</li><li style="font-weight: 700; color: #166534;">Reference-only ✓ Correct answer</li><li>Faisal Kaleem</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is a topic covered in the CS403P course handout (Lesson 7)?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>CS403 MCQs Mids 2024 by Mam Mehwish</li><li style="font-weight: 700; color: #166534;">CS403 Short Notes for Mid Term Exam by Qalb-e-Momin ✓ Correct answer</li><li>1. Scope + paper pattern</li><li>CS403 Database Management System Short Questions</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In the CS403P handout, which topic is covered in Lesson 8?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Track B — Extended plan (3 din, roz ≤6 ghante)</li><li style="font-weight: 700; color: #166534;">CS403 Database Management System Short Questions ✓ Correct answer</li><li>2. Ranked topics — what matters most</li><li>1. Scope + paper pattern</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is a topic covered in the CS403P course handout (Lesson 9)?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Start Here</li><li>3. Subjective preparation (documents)</li><li>One-page revision sheet (§2 ki saari definitions / formulas)</li><li style="font-weight: 700; color: #166534;">CS403 MCQs Mids 2024 by Mam Mehwish ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In the CS403P handout, which topic is covered in Lesson 10?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Must-do</li><li>Study with MT29 — added 2026-12-01 on MUHIUM&#39;s order</li><li style="font-weight: 700; color: #166534;">CS403 MCQs Mid Term by VU Topper RM ✓ Correct answer</li><li>3. Subjective preparation (documents)</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is a topic covered in the CS403P course handout (Lesson 11)?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Exam-attempt guidance</li><li>5. Subjective videos</li><li style="font-weight: 700; color: #166534;">1. Scope + paper pattern ✓ Correct answer</li><li>4. Objective preparation (documents)</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In the CS403P handout, which topic is covered in Lesson 12?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">2. Ranked topics — what matters most ✓ Correct answer</li><li>Study with MT29 — added 2026-12-01 on MUHIUM&#39;s order</li><li>Reference-only</li><li>One-page revision sheet (§2 ki saari definitions / formulas)</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is a topic covered in the CS403P course handout (Lesson 13)?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Study with MT29 — added 2026-12-01 on MUHIUM&#39;s order</li><li>Track B — Extended plan (3 din, roz ≤6 ghante)</li><li style="font-weight: 700; color: #166534;">3. Subjective preparation (documents) ✓ Correct answer</li><li>CS403 MCQs Mids 2024 by Mam Mehwish</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In the CS403P handout, which topic is covered in Lesson 14?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>If-time</li><li>CS403 Database Management System Short Questions</li><li style="font-weight: 700; color: #166534;">4. Objective preparation (documents) ✓ Correct answer</li><li>CS403 Short Notes for Mid Term Exam by Qalb-e-Momin</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is a topic covered in the CS403P course handout (Lesson 15)?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">5. Subjective videos ✓ Correct answer</li><li>4. Objective preparation (documents)</li><li>If-time</li><li>2. Ranked topics — what matters most</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In the CS403P handout, which topic is covered in Lesson 16?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Study with MT29 — added 2026-12-01 on MUHIUM&#39;s order ✓ Correct answer</li><li>6. Objective videos</li><li>4. Objective preparation (documents)</li><li>Faisal Kaleem</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is a topic covered in the CS403P course handout (Lesson 17)?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">6. Objective videos ✓ Correct answer</li><li>If-time</li><li>CS403 MCQs Mid Term by VU Topper RM</li><li>Faisal Kaleem</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In the CS403P handout, which topic is covered in Lesson 18?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">7. Study plans ✓ Correct answer</li><li>Start Here</li><li>Must-do</li><li>If-time</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is a topic covered in the CS403P course handout (Lesson 19)?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>6. Objective videos</li><li style="font-weight: 700; color: #166534;">Track A — 1-day crash (kul ~8 ghante study, breaks aur neend mehfooz) ✓ Correct answer</li><li>3. Subjective preparation (documents)</li><li>4. Objective preparation (documents)</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In the CS403P handout, which topic is covered in Lesson 20?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Exam-attempt guidance</li><li>Start Here</li><li style="font-weight: 700; color: #166534;">Track B — Extended plan (3 din, roz ≤6 ghante) ✓ Correct answer</li><li>4. Objective preparation (documents)</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is a topic covered in the CS403P course handout (Lesson 21)?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Faisal Kaleem</li><li style="font-weight: 700; color: #166534;">One-page revision sheet (§2 ki saari definitions / formulas) ✓ Correct answer</li><li>Must-do</li><li>3. Subjective preparation (documents)</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In the CS403P handout, which topic is covered in Lesson 22?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Track B — Extended plan (3 din, roz ≤6 ghante)</li><li>If-time</li><li>3. Subjective preparation (documents)</li><li style="font-weight: 700; color: #166534;">Exam-attempt guidance ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is a topic covered in the CS403P course handout (Lesson 23)?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Track A — 1-day crash (kul ~8 ghante study, breaks aur neend mehfooz)</li><li>CS403 Short Notes for Mid Term Exam by Qalb-e-Momin</li><li>CS403 Database Management System Short Questions</li><li style="font-weight: 700; color: #166534;">8. Honest gaps ✓ Correct answer</li>
+            </ol>
+          </li>
+        </ol>
+      </div>
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/midterm-prep" style="color: #cbd5e1; text-decoration: none;">Midterm Prep 2026</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

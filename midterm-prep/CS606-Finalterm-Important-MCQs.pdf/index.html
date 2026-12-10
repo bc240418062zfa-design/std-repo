@@ -1,0 +1,2225 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/midterm-prep/CS606-Finalterm-Important-MCQs.pdf" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/midterm-prep/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/midterm-prep) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS606 Finalterm Important MCQs (266 Qs) | MIHORA VU</title>
+    <meta name="description" content="Read all 266 solved CS606 Finalterm Important MCQs (Compiler Construction) with verified answer keys directly on-page, free, no login." />
+    <meta name="keywords" content="mihora vu, cs606 finalterm important mcqs, cs606 finalterm subjective solved, cs606 finalterm preparation, Compiler Construction finalterm" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS606 Finalterm Important MCQs (266 Qs) | MIHORA VU" />
+    <meta property="og:description" content="Read all 266 solved CS606 Finalterm Important MCQs (Compiler Construction) with verified answer keys directly on-page, free, no login." />
+    <meta property="og:url" content="https://study.mihora.tech/midterm-prep/CS606-Finalterm-Important-MCQs.pdf" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS606 Finalterm Important MCQs (266 Qs) | MIHORA VU" />
+    <meta name="twitter:description" content="Read all 266 solved CS606 Finalterm Important MCQs (Compiler Construction) with verified answer keys directly on-page, free, no login." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark'||(s!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 28,328+ past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses.",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/midterm-prep/CS606-Finalterm-Important-MCQs.pdf#webpage",
+      "url": "https://study.mihora.tech/midterm-prep/CS606-Finalterm-Important-MCQs.pdf",
+      "name": "CS606 Finalterm Important MCQs (266 Qs) | MIHORA VU",
+      "description": "Read all 266 solved CS606 Finalterm Important MCQs (Compiler Construction) with verified answer keys directly on-page, free, no login.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/midterm-prep/CS606-Finalterm-Important-MCQs.pdf#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Midterm Prep 2026",
+          "item": "https://study.mihora.tech/midterm-prep"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS606 Finalterm Important MCQs (266 Qs)",
+          "item": "https://study.mihora.tech/midterm-prep/CS606-Finalterm-Important-MCQs.pdf"
+        }
+      ]
+    },
+    {
+      "@type": "Quiz",
+      "@id": "https://study.mihora.tech/midterm-prep/CS606-Finalterm-Important-MCQs.pdf#quiz",
+      "name": "CS606 Finalterm Important MCQs (266 Qs) | MIHORA VU",
+      "numberOfQuestions": 266,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "name": "A canonical collection of sets of items for an augmented grammar, C is constructed as ____________",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The first set in C is the closure of {[S' --> .S]}, where S’ is starting symbol of original grammar and S is the starting non-terminal of augmented grammar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "An ----- does not need to examin the entire stack for a handle, the state symbol on the top of the stack contains all the information it needs.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "LR parser"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Suppose ? begins with symbol X which may be a terminal (token) or non-terminal. The item can be written as A? Xa•?.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "True"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "YACC parser generator builds up",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "LALR parsing table"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "LR(1) parsing is --- base parsing.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CFG"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "The LR(1) parsers can not recognize precisely those languages in which one-symbol lookahead suffices to determine whether to shift or reduce.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "False"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Yacc contains built-in support for handling ambiguous grammars resulting in shift-reduce conflicts. By default these conflicts are solved by performing the ________.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Shift action"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "S --> A | xb A --> aAb | x This grammar contains a reduce-reduce conflict.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Conditional Jump"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "S --> a | B B --> Bb | E The non-terminal _______ is left recursive.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "B"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When generating a lexical analyzer from a ________ description, the item sets (states) are constructed by two types of “moves”: character moves and e moves.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Token"
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BI7yqkdI.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-CxAkEG8y.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">Midterm Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/midterm-prep" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Midterm Prep 2026 (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><a href="/midterm-prep" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Midterm Prep 2026</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS606 Finalterm Important MCQs (266 Qs)</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS606 – Compiler Construction: Finalterm Important MCQs (266 Solved Questions)</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">Computer Science • Read every solved MCQ with its verified answer key directly on this page. Free, no login required.</p>
+        <p style="margin-top: 0.75rem;"><a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">All 975 Midterm &amp; Finalterm Packs</a> · <a href="/courses/cs606" style="color: #1d4ed8; font-weight: 700;">CS606 Course Page</a> · <a href="/midterm-prep/CS606-Midterm-Important-MCQs.pdf" style="color: #1d4ed8; font-weight: 700;">CS606 Midterm MCQ Pack (221 MCQs)</a></p>
+        
+        <nav aria-label="More prep packs" style="margin-top: 1rem; padding: 1rem 1.25rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;">
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.92rem;">
+            <a href="/midterm-prep/CS605-Midterm-Important-Subjective.pdf" style="color: #1d4ed8; font-weight: 700;">&larr; CS605 Midterm Important Subjective (39 Q&As)</a>
+            <a href="/midterm-prep/CS606-Midterm-Important-MCQs.pdf" style="color: #1d4ed8; font-weight: 700;">CS606 Midterm Important MCQs (221 Qs) &rarr;</a>
+          </div>
+          
+          <div style="margin-top: 0.75rem; font-size: 0.92rem; color: #475569;">
+            Related Computer Science prep packs:
+            <a href="/midterm-prep/CS001-Finalterm-Important-MCQs.pdf" style="color: #1d4ed8; font-weight: 700; margin-right: 0.75rem;">CS001 Finalterm Important MCQs (20 Qs)</a><a href="/midterm-prep/CS001-Midterm-Important-MCQs.pdf" style="color: #1d4ed8; font-weight: 700; margin-right: 0.75rem;">CS001 Midterm Important MCQs (140 Qs)</a><a href="/midterm-prep/CS001-Midterm-Important-Subjective.pdf" style="color: #1d4ed8; font-weight: 700; margin-right: 0.75rem;">CS001 Midterm Important Subjective (62 Q&As)</a><a href="/midterm-prep/CS101-Finalterm-Important-MCQs.pdf" style="color: #1d4ed8; font-weight: 700; margin-right: 0.75rem;">CS101 Finalterm Important MCQs (1792 Qs)</a>
+          </div>
+        </nav>
+        
+        <nav aria-label="Past papers for CS606" style="margin-top: 1rem; padding: 1rem 1.25rem; background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px;">
+          <div style="font-weight: 800; color: #0f172a; font-size: 0.95rem;">Past Papers for CS606 – Compiler Construction</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.92rem; margin-top: 0.5rem;">
+            <a href="/doc/cs606-midterm-solved-mcqs-with-references-docx" style="color: #1d4ed8; font-weight: 700;">CS606 - MIdterm Solved MCQs With References.docx</a><a href="/doc/cs606-midterm-current-paper-objective-2023-solved-by-prince-alvi-pdf" style="color: #1d4ed8; font-weight: 700;">CS606 MIDTERM CURRENT PAPER OBJECTIVE 2023 SOLVED BY PRINCE ALVI..pdf</a><a href="/doc/cs606-midterm-file-1-solved-by-team-hadi-pdf" style="color: #1d4ed8; font-weight: 700;">CS606 MIDTERM FILE 1 SOLVED BY TEAM HADI.pdf</a><a href="/doc/cs606-midterm-file-2-solved-by-team-hadi-pdf" style="color: #1d4ed8; font-weight: 700;">CS606 MIDTERM FILE 2 SOLVED BY TEAM HADI.pdf</a><a href="/doc/cs606-midterm-file-3-solved-by-team-hadi-1-pdf" style="color: #1d4ed8; font-weight: 700;">CS606 MIDTERM FILE 3 SOLVED BY TEAM HADI-1.pdf</a><a href="/doc/cs606-midterm-file-3-solved-by-team-hadi-pdf" style="color: #1d4ed8; font-weight: 700;">CS606 MIDTERM FILE 3 SOLVED BY TEAM HADI.pdf</a>
+          </div>
+          <div style="margin-top: 0.6rem; font-size: 0.92rem;"><a href="/courses/cs606" style="color: #1d4ed8; font-weight: 700;">View all CS606 files &rarr;</a></div>
+        </nav>
+        <ol style="color: #334155; line-height: 1.7; margin-top: 1.5rem; padding-left: 1.25rem;">
+          
+          <li style="margin-bottom: 1rem;">
+            <strong>A canonical collection of sets of items for an augmented grammar, C is constructed as ____________</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>For each set / in C and each grammar symbol X where goto (C, X) is empty and not in C add the set goto (C, X)</li><li>to C.</li><li style="font-weight: 700; color: #166534;">The first set in C is the closure of {[S&#39; --&gt; .S]}, where S’ is starting symbol of original grammar and S is the starting non-terminal of augmented grammar. ✓ Correct answer</li><li>The first set in C is the closure of {[S&#39; --&gt; .S]}, where S is starting symbol of original grammar and S&#39; is the Starting non-terminal of original grammar.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>An ----- does not need to examin the entire stack for a handle, the state symbol on the top of the stack contains all the information it needs.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">LR parser ✓ Correct answer</li><li>RL parser</li><li>BU parser</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Suppose ? begins with symbol X which may be a terminal (token) or non-terminal. The item can be written as A? Xa•?.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>False</li><li>%%</li><li>$</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>YACC parser generator builds up</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>SLR parsing table</li><li>Canonical LR parsing table</li><li style="font-weight: 700; color: #166534;">LALR parsing table ✓ Correct answer</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>LR(1) parsing is --- base parsing.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>DFA</li><li style="font-weight: 700; color: #166534;">CFG ✓ Correct answer</li><li>PDA</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The LR(1) parsers can not recognize precisely those languages in which one-symbol lookahead suffices to determine whether to shift or reduce.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Intermediate code is the register and Processor memory code given by the Programmer about the arrays passed by the PC.</li><li>Inherited attributes</li><li>True</li><li style="font-weight: 700; color: #166534;">False ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Yacc contains built-in support for handling ambiguous grammars resulting in shift-reduce conflicts. By default these conflicts are solved by performing the ________.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Shift action ✓ Correct answer</li><li>Reduce action</li><li>Shift and reduce actions</li><li>De-allocation of memory</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>S --&gt; A | xb A --&gt; aAb | x This grammar contains a reduce-reduce conflict.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>True False 146. Following statement represents: if x relop y goto L</li><li>abstract jump</li><li style="font-weight: 700; color: #166534;">Conditional Jump ✓ Correct answer</li><li>While Loop</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>S --&gt; a | B B --&gt; Bb | E The non-terminal _______ is left recursive.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">B ✓ Correct answer</li><li>a</li><li>E</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>When generating a lexical analyzer from a ________ description, the item sets (states) are constructed by two types of “moves”: character moves and e moves.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Character</li><li>Grammar</li><li style="font-weight: 700; color: #166534;">Token ✓ Correct answer</li><li>Sentence</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Left factoring is enough to make a grammar LL(1).</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>True</li><li>Non-terminals</li><li style="font-weight: 700; color: #166534;">False ✓ Correct answer</li><li>one</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Register allocation by graph coloring uses a register interference graph. _________ nodes in the graph are joined by an edge when the live ranges of the values they represent overlap.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Two ✓ Correct answer</li><li>Three</li><li>Four</li><li>Five</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The notation _______ instructs YACC to push a computed attribute value on the stack.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>&amp;&amp;</li><li style="font-weight: 700; color: #166534;">$$ ✓ Correct answer</li><li>False</li><li>##</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Simple code generation considers one AST node at a time. If the target is a register machine, the code can be generated in one _____ traversal of the AST, possibly introducing temporaries when running out of registers.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Depth-first ✓ Correct answer</li><li>Breadth-first</li><li>Depth-second</li><li>Breadth-second</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Grammars with LL(1) conflicts can be made LL(1) by applying left-factoring, substitution, and left-recursion removal. Left-factoring takes care of ________conflicts.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>FIRST/FIRST</li><li>FIRST/SECOND</li><li>SECOND/FIRST</li><li style="font-weight: 700; color: #166534;">None of the given ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In an attribute grammar each production rule(N--&gt; a) has a corresponding attribute evaluation rule that describes how to compute the values of the _______attributes of each particular node N in the AST.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Synthesized ✓ Correct answer</li><li>Complete</li><li>Free</li><li>Bounded</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>When constructing an LR(1) parser we record for each item exactly in which context it appears, which resolves many conflicts present in _______parsers based on FOLLOW sets.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>SLR(1)</li><li>LRS(1)</li><li>RLS(1)</li><li style="font-weight: 700; color: #166534;">None of the given ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The ______translation statements can be conveniently specified in YACC</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Token</li><li style="font-weight: 700; color: #166534;">Syntax-directed ✓ Correct answer</li><li>Image-directed</li><li>Sign-directed None of the given.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Back patching to translate flow-of-control statements in ____ pass.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">ne ✓ Correct answer</li><li>two</li><li>three</li><li>all of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Alternative of the backtrack in parser is Look ahead symbol in _________ .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Input ✓ Correct answer</li><li>Output</li><li>Input and Output</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In multi pass compiler during the first pass it gathers information about ___________________ .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Declaration</li><li>Bindings</li><li>Static information</li><li style="font-weight: 700; color: #166534;">None of the given ** ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>__________________ phase which supports macro substitution and conditional compilation.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Semantic ✓ Correct answer</li><li>Syntax</li><li>Preprocessing</li><li>None of given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>LL(1) parsing is called non-predictive parsing.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Better</li><li style="font-weight: 700; color: #166534;">False ✓ Correct answer</li><li>CFG</li><li>True</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In predictive parsing table the rows are ____________________ .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Non-terminals ✓ Correct answer</li><li>Terminals</li><li>Both non-terminal and terminals</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In LL(1) parsing algorithm, ____ contains a sequence of grammar symbols.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Stack ✓ Correct answer</li><li>Link List</li><li>Array</li><li>None of the given.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Consider the grammar A --&gt; B C D B --&gt; h B | epsilon C --&gt; C g | g | C h | i D --&gt; A B | epsilon First of C is _______________ .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">g, I look down for reference ✓ Correct answer</li><li>g</li><li>h i</li><li>i</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Left factoring is enough to make LL1 grammar</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>True</li><li>there are no jumps in the middle of loops from outside; the only entry to a loop is through its header.</li><li style="font-weight: 700; color: #166534;">False ✓ Correct answer</li><li>Back End depends upon Frond End</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>f X is a non-terminal in A? aX•?, then the interpretation of this transition is more complex because non-</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Yes</li><li>LR Parsing PG # 70</li><li>No</li><li style="font-weight: 700; color: #166534;">terminals do not appear in input ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>NFA of LR(0) items means _</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>no look ahead symbol</li><li>look ahead one symbol</li><li>look ahead all symbols</li><li style="font-weight: 700; color: #166534;">All of the given ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A grammar is LR if a ------ shift reduce-reduce parser can recognize handles when they appear on the top of stack.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">left-to-right None of the given. ✓ Correct answer</li><li>left-to-rise</li><li>&lt;&gt;</li><li>left-to-reverse</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The output from the algorithm of constructing the collection of canonical sets of LR(1) items will be the ______</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Original Grammar G</li><li style="font-weight: 700; color: #166534;">Augmented grammar G&#39; ✓ Correct answer</li><li>Parsing table</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Reduction of a handle to the ------- on the left hand side of the grammar rule is a step along the reverse of a right most derivation.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Non-terminals</li><li style="font-weight: 700; color: #166534;">Non-terminal ✓ Correct answer</li><li>Terminal</li><li>The whole string, (aTUe)</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>NFA of LR(1) items means ______</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">no look-ahead ✓ Correct answer</li><li>look-ahead one sybole</li><li>look-ahead all sybols</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In canonical collection procedure a DFA can not be constructed from NFA using the subset construction, similar to one we used for lexical analysis.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>DAG</li><li>%%</li><li style="font-weight: 700; color: #166534;">False ✓ Correct answer</li><li>True</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>performing common subexpression elimination on aa dependncy graph requires the identification of nodes with the same operator and operands.when using a hash table (with a hash function based on operator and operands) all________ nodes can be identified in linear time.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>common</li><li>uncommon</li><li style="font-weight: 700; color: #166534;">next ✓ Correct answer</li><li>previous</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Linear IRs resemble pseudo-code for same _ .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Automated Machine</li><li>Mechanical machines</li><li>Token machines</li><li style="font-weight: 700; color: #166534;">Abstract machine ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The regular expressions a*|b* and (a|b)* describe the _____set of strings.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Different ✓ Correct answer</li><li>Onto</li><li>Same</li><li>{0,1,2,3} not sure</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Consider the following grammar, S --&gt; aTUe T --&gt; Tbc/b U --&gt; d And suppose that string “abbcde” can be parsed bottom-up by the following reduction steps: (i) aTbcde (ii) aTde (iii) aTUe (iv) S So, what can be a handle from the following?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">The whole string, (aTUe) ✓ Correct answer</li><li>The whole string, (aTbcde)</li><li>The whole string, (aTde)</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Yacc contains built-in support for handling ambiguous grammars resulting in _______ conflicts.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Shift-reduce ✓ Correct answer</li><li>Shift-Shift</li><li>Shift-second</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A lexical analyzer generator automatically constructs a _____ that recognizes tokens.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>:</li><li style="font-weight: 700; color: #166534;">FA ✓ Correct answer</li><li>PDA</li><li>DP None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Attributes whose values are defined in terms of a node’s own attributes, node’s siblings and node’s parent are called __________ .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Inherited attributes ✓ Correct answer</li><li>Physical attributes</li><li>Logical attributes</li><li>Un-synthesized attributes</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The following two items A -&gt; P • Q B -&gt; P • Q can co-exist in an ______ item set.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">LR ✓ Correct answer</li><li>LS</li><li>LT</li><li>PR</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Three-address codes are often implemented as a _ .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Set of quadruples ✓ Correct answer</li><li>Set of doubles</li><li>Set of Singles</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The error handling mechanism of the yacc parser generator pushes the input stream back when inserting ‘missing’ tokens.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Common</li><li>Depth-first</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>False</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Flow of values used to calculate synthesized attributes in the parse tree is:</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Bottom-up ✓ Correct answer</li><li>Right to left</li><li>Top-Down</li><li>Left to right</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What does following statement represent? x[i] = y</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Prefix assignment</li><li>Postfix assignment</li><li style="font-weight: 700; color: #166534;">indexed assignment ✓ Correct answer</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A lexical analyzer transforms a stream of tokens. The tokens are stored into symbol table for further processing by the parser.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>False</li><li>Depth-first</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>indexed assignment</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>LR parsers can handle _ _ grammars.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Left-recursive</li><li>file-recursive</li><li style="font-weight: 700; color: #166534;">End-recursive ✓ Correct answer</li><li>Start-recursive</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>_____ convert the reloadable machine code into absolute machine code by linking library and reloadable object files.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Assembler</li><li style="font-weight: 700; color: #166534;">Loader/link-editor ✓ Correct answer</li><li>Compiler</li><li>Preprocessor</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Consider the following grammar, A --&gt; B C D B --&gt; h B | episilon C --&gt; C g | g | C h | i D --&gt; A B | episilon First of A is _______________ .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>True</li><li style="font-weight: 700; color: #166534;">h, g, i ✓ Correct answer</li><li>None of the given</li><li>gh</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>For each language to make LL(1) grammar, we take two steps, 1st is removing left recurrence and 2nd is applying fin sequence.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>The whole string, (aTUe)</li><li style="font-weight: 700; color: #166534;">False ✓ Correct answer</li><li>True</li><li>One</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>We can get an LL(1) grammar by ________________ .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Removing left recurrence</li><li>Applying left factoring</li><li style="font-weight: 700; color: #166534;">Removing left recurrence and Applying left factoring Click for more detail ✓ Correct answer</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Can a DFA simulate NFA?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Yes</li><li>No</li><li style="font-weight: 700; color: #166534;">Sometimes ✓ Correct answer</li><li>Depend upon nfa</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The LR(1) items are used as the states of a finite automaton (FA) that maintains information about the parsing stack and progress of a shift-reduce parser.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>True</li><li>False</li><li style="font-weight: 700; color: #166534;">{0,1,2,3} not sure ✓ Correct answer</li><li>2</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>We use ----- to mark the bottom of the stack and also the right end of the input when considering the Stack implementation of Shift-Reduce Parsing.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Epsilon</li><li>#</li><li style="font-weight: 700; color: #166534;">$ ✓ Correct answer</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Bottom-up parsers handle a _________________ class of grammars.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">large ✓ Correct answer</li><li>small</li><li>medium</li><li>none of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Let a grammar G = (Vn, Vt, P, S) is modified by adding a unit production S’--&gt; S to the grammar and now starting non-terminals becomes S’ and grammar becomes G’ = (Vn U {S’}, Vt, PU{S’ --&gt; S}, S’). The Grammar G’ is called the -----------</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Augmented Grammar ✓ Correct answer</li><li>Lesser Grammar</li><li>Anonymous Grammar</li><li>none of given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In Flex specification file, different sections are separated by .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">%% ✓ Correct answer</li><li>&amp;&amp;</li><li>##</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Consider the grammar A --&gt; B C D B --&gt; h B | epsilon C --&gt; C g | g | C h | i D --&gt; A B | epsilon Follow of C is _____________ .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">g, h, i, $ ✓ Correct answer</li><li>g, h, $</li><li>h, i, $</li><li>h, g, $</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In DFA minimization, we construct one _______ for each group of states from the initial DFA.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">State ✓ Correct answer</li><li>NFA</li><li>PDA</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>An important component of semantic analysis is __________________ .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>code checking</li><li style="font-weight: 700; color: #166534;">type checking ✓ Correct answer</li><li>flush checking</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Intermediate Representation (IR) stores the value of its operand in _____________________ .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Registers ✓ Correct answer</li><li>Memory</li><li>Hard disk</li><li>Secondary storage</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In , certain checks are performed to ensure that components of a program fit together meaningfully.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Linear analysis</li><li>Hierarchical analysis</li><li style="font-weight: 700; color: #166534;">Semantic analysis ✓ Correct answer</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>________________ algorithm is used in DFA minimization.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>James’s</li><li>Robert’s</li><li style="font-weight: 700; color: #166534;">Hopcroft’s ✓ Correct answer</li><li>None of given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A _______ is a top down parser.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Predictive Parsing ✓ Correct answer</li><li>Reactive parser</li><li>Proactive parser</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>___________ (Lexical Analyzer generator), is written in java.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Flex</li><li style="font-weight: 700; color: #166534;">Jlex ✓ Correct answer</li><li>Complex</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Optimal registers allocation is an NP-hard problem.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">False ✓ Correct answer</li><li>two-dimensional</li><li>A CFG is augmented with a set of rules.</li><li>True</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>________________ of a two-pass compiler is consists of Instruction selection, Register allocation and Instruction scheduling.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Back end ✓ Correct answer</li><li>Front end</li><li>Start</li><li>None of given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In Back End module of compiler, optimal register allocation uses_______________ .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>O(log n)</li><li>O(n log n)</li><li style="font-weight: 700; color: #166534;">N P-Complete ✓ Correct answer</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Parser generator for the grammar LALR (1) is:</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>AST</li><li style="font-weight: 700; color: #166534;">YACC ✓ Correct answer</li><li>CUP</li><li>Bison</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Bottom up parsing is also called .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">LR Parsing PG # 70 ✓ Correct answer</li><li>LT Parsing</li><li>LS Parsing</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>_____ convert the relocatable machine code into absolute machine code by linking library and relocatable object</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>files.</li><li>Assembler</li><li style="font-weight: 700; color: #166534;">Loader/link-editor ✓ Correct answer</li><li>Compiler</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Parsers take _ as input from lexical analyzer.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Linker</li><li style="font-weight: 700; color: #166534;">Token ✓ Correct answer</li><li>Instruction</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>_______ Phase supports macro substitution and conditional compilation.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Semantic</li><li>Syntax</li><li style="font-weight: 700; color: #166534;">Preprocessing ✓ Correct answer</li><li>None of given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Consider the grammar A B C D B h B | € C C g | g | C h | i</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">h, g, i g h ✓ Correct answer</li><li>True</li><li>None of the given.</li><li>False</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In parser, the two LL stand for ________ .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Left-to-right scan of input</li><li>left-most derivation</li><li style="font-weight: 700; color: #166534;">Left-to-right scan of input and left-most derivation ✓ Correct answer</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>_____ is elaborated to produce bindings.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Declaration ✓ Correct answer</li><li>Expression</li><li>Command</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A lexical analyzer generated by ____ is essentially a FSA.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Dex</li><li>Mex</li><li>Fex</li><li style="font-weight: 700; color: #166534;">Lex ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A lexical analyzer generated by lex is essentially a PDA (Push Down Automaton).</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>True</li><li>Produced by exclusive use of flow of control statements such as if-then-else, while-do, continue, break etc.</li><li>h, g, i g h</li><li style="font-weight: 700; color: #166534;">False ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The actions (shift, reduce) in a SLR(1) parser depend on a look ahead symbol ( ______ ) .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Current input token ✓ Correct answer</li><li>Next Input Token</li><li>Previous output Token</li><li>Previous Input Token.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The following grammar contains a ______ conflict. S → A | xb</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Shift-Reduce ✓ Correct answer</li><li>First-Reduce</li><li>Shift-First</li><li>Reduce-Reduce</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>S A | xb A aAb | x This grammar contains a __________ conflict.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Shift-Reduce ✓ Correct answer</li><li>First-Reduce</li><li>Shift-First</li><li>Reduce-Reduce</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Considering the following grammar: S → AB A → € | aA B → b | bB 1 2 3 4 17. Simple code generation considers one AST node at the time. When the target is a stack machine, the code can be generated in one ______ traversal of the AST.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Depth-first ✓ Correct answer</li><li>Breadth-first</li><li>First-first</li><li>Shift-Reduce</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Graph coloring is a register allocation technique that operates at individual basic blocks.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>True</li><li style="font-weight: 700; color: #166534;">False ✓ Correct answer</li><li>Handle</li><li>The first (b) in (abbcde)</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Graph coloring is a register allocation heuristic that usually finds the minimal number of registers needed for a procedure.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>A control flow graph</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>False</li><li>g, I look down for reference</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>S a S | Sa | c This grammar is ambiguous.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>False</li><li>It generates efficient tokens automatically.</li><li>Syntax-directed</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>When generating code at the basic block level, the dependency graph must be converted to target code. By identifying , instruction selection and instruction ordering can be performed efficiently in a single pass.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Ladder sequences ✓ Correct answer</li><li>Physical sequences</li><li>Logical sequences</li><li>Token sequences</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>__________ can be considered a small compiler since it transforms a source language (assembly) into a less</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>abstract target language (binary object code)</li><li>Parser</li><li>Assembler</li><li style="font-weight: 700; color: #166534;">Lexical analyzer ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>When memory allocator operates on chunks which include some administrative part and a block of user data. The administrative part includes _____ flag for marking the chunk as free or in-use.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">One ✓ Correct answer</li><li>Two</li><li>Three</li><li>Four</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A parser transforms a stream of tokens into an _______.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">AST ✓ Correct answer</li><li>IST</li><li>EST</li><li>ATS</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The parser generator yacc can handle ________ grammars</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">LL(1) ✓ Correct answer</li><li>LT(1)</li><li>LS(1)</li><li>LF(1)</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The parser generator yacc can handle LL(1) grammars.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>False</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>Single</li><li>Bottom-up</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The yacc parser generator can handle LALR(1) grammars.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Lexical analyzer</li><li>None</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>False</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A linker combines multiple object files into a ______ executable object.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Single ✓ Correct answer</li><li>Double</li><li>Triple</li><li>Quadruple</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Hybrid IRs combine elements of _______.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Graphical (structural)</li><li>Linear IRs</li><li style="font-weight: 700; color: #166534;">Both graphical and linear IRs ✓ Correct answer</li><li>Non-Linear IRs</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>x[i] = y This is _________ .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Prefix assignment</li><li>Postfix assignment</li><li style="font-weight: 700; color: #166534;">Index assignment ✓ Correct answer</li><li>Non-Index assignment</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>if x relop y goto L Above statement is ___________</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Abstract jump</li><li style="font-weight: 700; color: #166534;">Conditional jump ✓ Correct answer</li><li>While loop</li><li>Unconditional jump</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>I n a CFG (Context Free Grammar) the set of terminal and non-terminal symbols must be.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Disjoint ✓ Correct answer</li><li>Logical</li><li>Relational</li><li>Joint</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>S a | B B Bb | € The non-terminal B is left recursive.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>A variable is live at a given point in time if it has a next use.</li><li>False</li><li>Non-terminal</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Code generation module has to tackle _________.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Memory management</li><li>Instruction selection</li><li>Instruction scheduling</li><li style="font-weight: 700; color: #166534;">All of the given PG # 129 The code generation module has to tackle a number of issues. Memory management, Instruction selection, Instruction scheduling, Register allocation ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>For convenience, lexical analyzers should read the complete _____ program into memory.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Input ✓ Correct answer</li><li>Output</li><li>Input and output</li><li>Tokens</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Considering the following grammar: S → A | x A → aAb | x The grammar contains a _______ conflict.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Reduce-reduce ✓ Correct answer</li><li>First-first</li><li>Shift-shift</li><li>Shift-reduce</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>SLR (1) parsers only reduce a production rule when the current input token is an element of the FOLLOW set of that rule. S A B A € | aA B b | bB - FOLLOW (A) contains 2 elements.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Single</li><li>True</li><li style="font-weight: 700; color: #166534;">False ✓ Correct answer</li><li>Graph coloring</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>SLR (1) parsers only reduce a production rule when the current input token is an element of the FOLLOW set of that rule. S A B A € | aA A b | bB - FOLLOW (A) contains 2 elements.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>http://wiki.answers.com/Q/What_is_intermediate_code_generation#ixzz1v</li><li style="font-weight: 700; color: #166534;">False ✓ Correct answer</li><li>True</li><li>Inherited attributes</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The order in which the DAG is traversed can lead to _____ code</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Better ✓ Correct answer</li><li>Worse</li><li>Large</li><li>Garbage</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Register allocation problem uses the strategy of .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Graph coloring ✓ Correct answer</li><li>Graph nodding</li><li>Graph edging</li><li>Graph patching</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In compilation process, Hierarchical analysis is also called .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Parsing</li><li style="font-weight: 700; color: #166534;">Syntax analysis. ✓ Correct answer</li><li>Parsing and syntax analysis</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>IR (Intermediate Representation) stores the value of its operand in __.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Registers ✓ Correct answer</li><li>Memory</li><li>Hard disk</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A lexeme is a sequence of characters in the source program that is matched by the pattern for a ________.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Linker</li><li style="font-weight: 700; color: #166534;">Token ✓ Correct answer</li><li>Control flow</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In predictive parsing table, the rows represents .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Terminals</li><li>Both non-terminal and terminal</li><li style="font-weight: 700; color: #166534;">Non-terminal ✓ Correct answer</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A predictive parser is a top-down parser.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>source</li><li>False</li><li>Syntax-directed</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Bottom-up parsers handle a ________ class grammars.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Large ✓ Correct answer</li><li>Small</li><li>Medium</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In compilers, linear analysis is also called _.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Lexical analysis</li><li>Scanning</li><li style="font-weight: 700; color: #166534;">Lexical analysis and scanning ✓ Correct answer</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>________ is a regular expression for the set of all strings over the alphabets {a} that has an even number of a’s.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>aa*</li><li>(aa)*</li><li style="font-weight: 700; color: #166534;">aa*a ✓ Correct answer</li><li>a(aa)*</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>______ read the input character and produce sequence of tokens as output.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Lexical analyzer ✓ Correct answer</li><li>Parser</li><li>Symbol table</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>________ of a two-pass compiler is consist of instruction selection, Register allocation and instruction</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>scheduling.</li><li style="font-weight: 700; color: #166534;">Backend ✓ Correct answer</li><li>Frontend</li><li>Start</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A parser transforms a stream of tokens into an AST (Abstract Syntax Tree).</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Compilers are organized as a series of passes.</li><li>LALR parsing table</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>false</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A parser transforms a stream of characters into a stream of tokens.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>A node in the DAG with more than one parent is common sub-expression</li><li>True</li><li>N P-Complete</li><li style="font-weight: 700; color: #166534;">False ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A lexical analyzer transforms a stream of characters into a stream of tokens.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>False</li><li>Shift action</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>All of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>S a | A A Aa | a This grammar is ambiguous.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Current input token</li><li>False</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>http://wiki.answers.com/Q/What_is_intermediate_code_generation#ixzz1v</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The regular expressions a*|b* and (a|b)* describe the same set of strings.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Compiler structure aur passes</li><li>LR Parsing PG # 70</li><li style="font-weight: 700; color: #166534;">False ✓ Correct answer</li><li>True</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The regular expressions a+a and a*aa describe the same set of strings.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>one</li><li>False</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>Augmented grammar G&#39;</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A lexical analyzer generator automatically construct a FSA (Finite State Automaton) that recognizes tokens. - The generator is driven by a regular description</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>False</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>Handle</li><li>indexed assignment</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The transition table in a lexical analyzer records for each state (row) which token, if any, is recognized in that state. - For each token there may be more than one “recognizing” row in the table.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>False</li><li>Predictive Parsing</li><li>One</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A recursive descent parser is based on a PDA (Push Down Automaton).</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>False</li><li>Back end</li><li>Token</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A bottom-up parser creates the nodes in the AST in pre-order.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>True</li><li style="font-weight: 700; color: #166534;">False ✓ Correct answer</li><li>A CFG is augmented with a set of rules.</li><li>First{S} = {e,a,b}</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A top-down parser creates the nodes in the AST (Abstract Syntax Tree) in preorder.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>False</li><li>If A --&gt; a.XY is in closure (/) and X --&gt; r is production, then add X --&gt; .r to closure (/).</li><li>3</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A ___________ parser creates the nodes in the AST in preorder.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Top – Down ✓ Correct answer</li><li>Bottom – Up</li><li>Middle – Ware</li><li>Straight</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The stack used in a bottom-up parser contains an alternating sequence of states and grammar symbols.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>False</li><li>Terminals and Non-terminals</li><li>left-to-right None of the given.</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The following two items A P • Q B P Q • Can coexist in an LR item set.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>All of the given</li><li>Semantic analysis</li><li>True</li><li style="font-weight: 700; color: #166534;">False ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The Following two Items A x • B B • y Can coexist in an LR item set.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Lexical analyzer</li><li>False</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>Token</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The following two items A P • P B Q • Q Can coexist in an LR item set.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>True</li><li>Back End depends upon Frond End</li><li style="font-weight: 700; color: #166534;">False ✓ Correct answer</li><li>A CFG is augmented with a set of rules.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>S A | xb A aAb | x This is an LALR(1) grammar.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>A compiler has to do more than just recognize if a sequence of characters forms a valid sentence in the language.</li><li>Token</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>False</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A linker combines multiple object files into a single executable object.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>False</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>Preprocessing</li><li>All of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Data-flow equations can be solved efficiently by using bitwise boolean instructions (AND, OR, etc.).</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>False</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>Semantic analysis</li><li>$</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Data-flow equations operate with IN, OUT, GEN, and KILL sets.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>False</li><li>Index assignment</li><li>The first (b) in (abbcde)</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>When threading an AST it might be necessary to introduce additional (join) nodes to ensure that each language construct has a single exit point.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>g, i g</li><li>Inherited attributes</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>False</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>An iterative interpreter operates on a threaded AST.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>g, h, i, $</li><li>False</li><li>Lexical analysis and scanning</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>S A | B A € | aA B b | bB FIRST(S) contains _________ elements.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>2</li><li style="font-weight: 700; color: #166534;">3 ✓ Correct answer</li><li>4</li><li>None</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The following set S • A x {$} A • a {x} A • a A {x} is a valid LR(1) item set</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">False ✓ Correct answer</li><li>Semantic</li><li>Bottom-up</li><li>True</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The regular expressions a(b|c) and ab|ac describe the same set of strings.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>None of the given</li><li>True</li><li>Single</li><li style="font-weight: 700; color: #166534;">True a E ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>_____ convert the reloadable machine code into absolute machine code by linking library and reloadable object</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>files.</li><li>Assembler</li><li style="font-weight: 700; color: #166534;">Loader/link-editor ✓ Correct answer</li><li>Compiler</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>________________ of a two-pass compiler is consists of Instruction selection, Register allocation and</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Instruction scheduling.</li><li style="font-weight: 700; color: #166534;">Back end ✓ Correct answer</li><li>Front end</li><li>Start</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The test of string is described by a rule called a , associated with token.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Character</li><li>Loader</li><li style="font-weight: 700; color: #166534;">Pattern ✓ Correct answer</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A DFA can be reconstructed from NFA using the subset construction, similar to one used for</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Lexical Analysis ✓ Correct answer</li><li>Physical Analysis</li><li>Logical Analysis</li><li>Parsing</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following system software resides in the main memory always?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Text editor</li><li>Assembler</li><li>Linker</li><li style="font-weight: 700; color: #166534;">Loader ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>_______ plays an important role in code optimization.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">DAG ✓ Correct answer</li><li>Lexical Analyzer</li><li>AGD</li><li>Memory Management</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Linear IRs resembles pseudo-code for same .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Automated Machine</li><li>Mechanical machines</li><li>Token machines</li><li style="font-weight: 700; color: #166534;">Abstract machine ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>S A B A € | aA B € | bB - FIRST(S) contains ___ elements</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>True</li><li style="font-weight: 700; color: #166534;">First{S} = {e,a,b} ✓ Correct answer</li><li>3</li><li>Token</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>false Back patching to translate flow-of-control statements in ____ pass.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>All of the given</li><li style="font-weight: 700; color: #166534;">one ✓ Correct answer</li><li>two</li><li>right hand</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The first (b) in (abbcde)</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>The substring (cd) in (abbcde) None of the given S --&gt; A | xb A --&gt; aAb | x This grammar contains a reduce-reduce conflict.</li><li>Semantic analysis</li><li>False</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>When generating a lexical analyzer from a token description, the item sets (states) are constructed by two types of “moves”: character moves and ____ moves.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">E (empty string) Repeated ✓ Correct answer</li><li>#</li><li>@</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In the Parsing Table the rows correspond to Parsing DFA states and columns correspond to ----. Construction (Solved Macq’s) LECTURE FROM (23 to 45) Junaidfazal08@gmail.com Bc190202640@vu.edu.pk FOR MORE VISIT VULMSHELP.COME JUNAID MALIK</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>convert the relocatable machine code into absolute machine code by linking library and relocatable objectfiles.</li><li>Assembler</li><li>Loader/link-editor</li><li style="font-weight: 700; color: #166534;">Compiler ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Consider the grammar A B C D B h B | € C C g | g | C h | i D AB | £ First of A is .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Two</li><li>&lt;&gt;</li><li style="font-weight: 700; color: #166534;">h, g, i g h ✓ Correct answer</li><li>None of the given.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Considering the following grammar: S → AB A → € | aA B → b | bB</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>1</li><li style="font-weight: 700; color: #166534;">2 ✓ Correct answer</li><li>3</li><li>4</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>isaregister allocation technique that alwaysfinds theminimal numberofregistersneeded foraprocedure</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Dangling reference</li><li style="font-weight: 700; color: #166534;">Graph coloring ✓ Correct answer</li><li>Left Factoring</li><li>Right Recursion</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Graph coloring is a register allocation heuristic that usually finds he minimal number of registers needed for a procedure.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Back End depends upon Frond End</li><li>N P-Complete</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>False</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>can be considered a small compiler since it transforms a source language (assembly) into a less abstract target language (binary object code)</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Parser</li><li>Assembler</li><li style="font-weight: 700; color: #166534;">Lexical analyzer ✓ Correct answer</li><li>Scanner</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>parser transforms a stream</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>f tokens into an _.</li><li style="font-weight: 700; color: #166534;">AST ✓ Correct answer</li><li>IST</li><li>EST</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A linker combines multiple</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>bject files into a executable object.</li><li style="font-weight: 700; color: #166534;">Single ✓ Correct answer</li><li>Double</li><li>Triple</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>When generating a lexical analyzer from a description, the item sets (states) are constructed by two types of “moves”: character moves and € moves.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Character</li><li>Grammar</li><li style="font-weight: 700; color: #166534;">Token ✓ Correct answer</li><li>Sentence</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In a CFG (Context Free Grammar) the set of terminal and non-terminal symbols must be ______.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Disjoint ✓ Correct answer</li><li>Logical</li><li>Relational</li><li>Joint</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The non-terminal B is left recursive.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Conditional Jump</li><li>False</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>Non-terminal</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>exeme is a sequence of characters in the source program that is matched by the pattern for a.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Linker</li><li style="font-weight: 700; color: #166534;">Token ✓ Correct answer</li><li>Control flow</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Bottom-up parsing uses only kinds</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>f actions.</li><li style="font-weight: 700; color: #166534;">Two ✓ Correct answer</li><li>Three</li><li>Four</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Bottom-up parsers handle a class grammar.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Large ✓ Correct answer</li><li>Small</li><li>Medium</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>lexeme is a sequence of characters in the source program that is matched by the pattern for a.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Linker</li><li style="font-weight: 700; color: #166534;">Token ✓ Correct answer</li><li>Control flow</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The stack used in a bottom-up parser contains an alternating sequence</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>False</li><li>A basic block is a sequence of consecutive statements with single entry/single exit.</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>f states and grammar symbols.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The following two items A P• Q A PQ • Can coexist in an LR item set.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">False ✓ Correct answer</li><li>True</li><li>Removing left recurrence and Applying left factoring Click for more detail</li><li>LR</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The Following two Items B P • P B Q • Q Can coexist in an LR item set.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Back End depends upon Frond End</li><li style="font-weight: 700; color: #166534;">False ✓ Correct answer</li><li>True</li><li>Abstract machine</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A linker combines multiple object files into a single executable</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>bject.</li><li>2 hours →</li><li>False</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Consider the grammar A --&gt; B C D A B C D B h B | epsilon C C g | g | C h | i D AB | epsilon Follow of C is .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">g, h, i, $ ✓ Correct answer</li><li>g, h, $</li><li>h, i, $</li><li>h, g, $</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Performing common sub expression elimination on a dependency graph requires the identification of nodes with the same operator and operands. When using a hash table (with a hash function based on operator and operands) all nodes can be identified in linear time.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Common ✓ Correct answer</li><li>Uncommon</li><li>Next</li><li>Previous</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>An ----- does not need to examine the entire stack for a handle, the state symbol on the top of the stack contains all the information it needs.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">LR parser ✓ Correct answer</li><li>RL parser</li><li>BU parser</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>S --&gt; A B A --&gt; e | aA B --&gt; e | bB - FIRST(S) contains elements.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">3 ✓ Correct answer</li><li>4</li><li>5</li><li>6</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>If / is a set of items for a grammar, then closure (/) is a set of items constructed from / by the following rule.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>If A --&gt; aX.Y is in closure (/) and Y --&gt; r is production, then add X --&gt; .r to closure (/).</li><li style="font-weight: 700; color: #166534;">If A --&gt; a.XY is in closure (/) and X --&gt; r is production, then add X --&gt; .r to closure (/). ✓ Correct answer</li><li>If A --&gt; aXY. is in closure (/) and A --&gt; r is production, then add X --&gt; .r to closure (/).</li><li>None of these</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A grammar is LR if a ------ shift reduce-reduce parser can</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>recognize handles when they appear on the top of stack.</li><li>left-to-reverse</li><li>left-to-rise</li><li style="font-weight: 700; color: #166534;">left-to-right ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the statement is true about Regular Languages?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Regular Languages are the most popular for specifying tokens.</li><li>Regular Languages are based on simple and useful theory.</li><li>Regular Languages are easy to understand.</li><li style="font-weight: 700; color: #166534;">All of the given ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>We use ----- to mark the bottom of the stack and also the right end of the input when considering the Stack implementation of Shift-</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Reduce Parsing.</li><li>Epsilon</li><li style="font-weight: 700; color: #166534;"># ✓ Correct answer</li><li>$</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>199. In _certain checks are performed to ensure that components of a program fit together meaningfully.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Linear analysis</li><li>Hierarchical analysis</li><li style="font-weight: 700; color: #166534;">Semantic analysis ✓ Correct answer</li><li>None</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In the Parsing Table, the rows correspond to Parsing DFA states and columns correspond to _</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Terminals and Non-terminals ✓ Correct answer</li><li>Start Symbol and its derivation</li><li>Handles and derivations</li><li>None</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A grammar is LR if a _ shift reduce-reduce parser can recognize handles when they appear on the top of the stack</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>left-to-reverse</li><li>left-to-rise</li><li>left-to-right</li><li style="font-weight: 700; color: #166534;">None ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A handle is a substring that matches a _ side of production rule in the grammar.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>left hand</li><li>Back End depends upon Frond End</li><li>Registers</li><li style="font-weight: 700; color: #166534;">right hand ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>If T-&gt;XYZ is a production of grammar G then which of the following item indicates that a string derivable from X has been seen so far on the input and we hope to see a string derivable from YZ next</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>n the input.</li><li>T-&gt;.XYZ</li><li style="font-weight: 700; color: #166534;">T-&gt;X.YZ ✓ Correct answer</li><li>T-&gt;XY.Z</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In the canonical collection procedure, a DFA can not be constructed from NFA using the subset construction, similar to the one we used for lexical analysis.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">False ✓ Correct answer</li><li>Inherited attributes</li><li>True</li><li>right hand</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>If / is a set of items for grammar then closure(/) is a set of items constructed from / by the following rule.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Every item in / is in closure(/) \</li><li>Every item in / is not in closure(/)</li><li>Only one item in / is in closure(/)</li><li style="font-weight: 700; color: #166534;">None ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Consider the Following S → AB 1 2 3 4</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>is a register allocation technique that always finds the minimal number of registers needed for a procedure.</li><li>Dangling reference</li><li style="font-weight: 700; color: #166534;">Graph coloring ✓ Correct answer</li><li>Left Factoring</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>S A | B A € | aA B b | bB FIRST(S) contains elements. 2 3 4</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>False S Ab A Aa | €</li><li>Token</li><li>None 97. The following set S • A x {$} A • a {x} A • aA {x} is a valid LR(1) item set</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>S a | B B Bb | E The non-terminal _ is left recursive. B a E</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>None of the given 101. In PASCAL _ represent the inequality test.</li><li>:= =</li><li style="font-weight: 700; color: #166534;">&lt;&gt; ✓ Correct answer</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Consider the grammar A B C D B h B | epsilon C C g | g | C h | i D AB | epsilon Follow of B is . h</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Abstract machine</li><li>g, h, i, $</li><li style="font-weight: 700; color: #166534;">g, i g ✓ Correct answer</li><li>Paper pattern: UNVERIFIED</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>S --&gt; A B A --&gt; e | aA B --&gt; e | bB - FIRST(S) contains ___</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>elements.</li><li style="font-weight: 700; color: #166534;">3 ✓ Correct answer</li><li>4</li><li>5 6</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In an attribute grammar each production rule(N--&gt; a) has a corresponding attribute evaluation rule that describes how to compute the values of the _______attributes of each particular node N in the</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>AST.</li><li style="font-weight: 700; color: #166534;">Synthesized ✓ Correct answer</li><li>Complete</li><li>Free</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Back patching to translate flow-of-control statements in ____</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>pass.</li><li style="font-weight: 700; color: #166534;">one ✓ Correct answer</li><li>two</li><li>three</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>__________________ phase which supports macro substitution</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>and conditional compilation.</li><li style="font-weight: 700; color: #166534;">Semantic ✓ Correct answer</li><li>Syntax</li><li>Preprocessing</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Lexical Analyzer generator ________________ is written in</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Java.</li><li>Flex</li><li style="font-weight: 700; color: #166534;">Jlex ✓ Correct answer</li><li>Complex</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>false Consider the following grammar, S --&gt; aTUe T --&gt; Tbc/b U --&gt; d And suppose that string “abbcde” can be parsed bottom-up by the following reduction steps: (i) aTbcde (ii) aTde (iii) aTUe (iv) S So</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>False</li><li style="font-weight: 700; color: #166534;">The first (b) in (abbcde) ✓ Correct answer</li><li>The second (b) in (abbcde)</li><li>Current input token</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Yacc contains built-in support for handling ambiguous grammars resulting in _______</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Shift-reduce ✓ Correct answer</li><li>Shift-Shift</li><li>Shift-second</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Attributes whose values are defined in terms of a node’s own attributes, node’s siblings and node’s</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Inherited attributes ✓ Correct answer</li><li>Physical attributes</li><li>Logical attributes</li><li>Un-synthesized attributes</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Register allocation by graph coloring uses a register interference graph. _________ nodes in the graph are joined by an edge when the live ranges of the values they represent overlap. Select</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>correct option:</li><li style="font-weight: 700; color: #166534;">Two ✓ Correct answer</li><li>Three</li><li>Four Five</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The following two items A -&gt; P • Q B -&gt; P • Q can co-exist in an ______</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">LR ✓ Correct answer</li><li>LS</li><li>LT</li><li>PR</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Total Marks: 1 Parser always gives a tree like</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>Semantic analysis</li><li>Token</li><li>False</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>____________________ phase which supports macro substitution and conditional</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Semantic ✓ Correct answer</li><li>Syntax</li><li>Preprocessing</li><li>None of given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Flex is an automated tool that is used to get the minimized DFA</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>True</li><li>Decent</li><li style="font-weight: 700; color: #166534;">False ✓ Correct answer</li><li>g, h, i, $</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>____________tree in which each node represents an operator and children of the node represent the</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Abstract syntax ✓ Correct answer</li><li>Concrete syntax</li><li>Parse</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In _____certain checks are performed to ensure that components of a program fit together</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Linear analysis</li><li>Hierarchical analysis</li><li style="font-weight: 700; color: #166534;">Semantic analysis ✓ Correct answer</li><li>None of given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Front End depends upon Back End</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Back End depends upon Frond End ✓ Correct answer</li><li>Both are independent of each other</li><li>Token</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The following statement contains ____________ tokens.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>int x = 10 ;</li><li>three</li><li>four</li><li style="font-weight: 700; color: #166534;">five 4. six ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A collection of sets of LR(1) items, where each set represents a single state in the LR(1) parser, is called a/an ____________.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Upper Frontier</li><li style="font-weight: 700; color: #166534;">Handle ✓ Correct answer</li><li>Abstract syntax</li><li>Left factored</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In LR(1) parsing, the Goto table is basically a ____________ array.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>one-dimensional</li><li style="font-weight: 700; color: #166534;">two-dimensional ✓ Correct answer</li><li>Produced by exclusive use of flow of control statements such as if-then-else, while-do, continue, break etc.</li><li>False</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>An LR parsing table can be constructed by using canonical sets and a/an ____________ function.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">goto ✓ Correct answer</li><li>first</li><li>follow</li><li>Abstract machine</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What does YACC stand for?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>the assembly language instructions to choose to encode intermediate code statements</li><li>Yet Another Compiler Creator</li><li style="font-weight: 700; color: #166534;">Yet Another Compiler Compiler ✓ Correct answer</li><li>Abstract machine</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The input to the code generation module of a compiler is a/an ____________ code.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Shift-Reduce</li><li>binary</li><li style="font-weight: 700; color: #166534;">source ✓ Correct answer</li><li>Conditional jump</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The general register allocation problem is ____________.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>A compiler has to do more than just recognize if a sequence of characters forms a valid sentence in the language.</li><li style="font-weight: 700; color: #166534;">NP ✓ Correct answer</li><li>P</li><li>Registers</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In DFA minimization we construct one _______________ for each</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>group of states from the initial DFA.</li><li>State</li><li style="font-weight: 700; color: #166534;">NFA ✓ Correct answer</li><li>PDA</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A grammar is LR if a ___ shift reduce-reduce parser can recognize</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>handles when they appear on the top of the stack</li><li>left-to-reverse</li><li>left-to-rise</li><li style="font-weight: 700; color: #166534;">left-to-right ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is live variable?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>A node in the DAG with more than one parent is common sub-expression</li><li>Compilers and assemblers generate the object code for each input module with a starting address of zero.</li><li style="font-weight: 700; color: #166534;">A variable is live at a given point in time if it has a next use. ✓ Correct answer</li><li>The third section represents C/C++ functions.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What are the common sub-expressions?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>A variable is live at a given point in time if it has a next use.</li><li style="font-weight: 700; color: #166534;">A node in the DAG with more than one parent is common sub-expression ✓ Correct answer</li><li>Compilers and assemblers generate the object code for each input module with a starting address of zero.</li><li>The third section represents C/C++ functions.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is Relocation?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>A variable is live at a given point in time if it has a next use.</li><li style="font-weight: 700; color: #166534;">Compilers and assemblers generate the object code for each input module with a starting address of zero. ✓ Correct answer</li><li>A node in the DAG with more than one parent is common sub-expression</li><li>The third section represents C/C++ functions.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Third section of YACC represents what kind of information??</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>A variable is live at a given point in time if it has a next use.</li><li style="font-weight: 700; color: #166534;">The third section represents C/C++ functions. ✓ Correct answer</li><li>A node in the DAG with more than one parent is common sub-expression</li><li>Compilers and assemblers generate the object code for each input module with a starting address of zero.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following describes &#39;Attribute grammar&#39;?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>A syntax directed definition is a generalization of a context free grammar in which each grammar symbol has an associated set of attributes</li><li style="font-weight: 700; color: #166534;">A CFG is augmented with a set of rules. ✓ Correct answer</li><li>A variable is live at a given point in time if it has a next use.</li><li>A node in the DAG with more than one parent is common sub-expression</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following describes &#39;Syntax-directed grammar&#39;?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>A CFG is augmented with a set of rules.</li><li>A variable is live at a given point in time if it has a next use.</li><li>A node in the DAG with more than one parent is common sub-expression</li><li style="font-weight: 700; color: #166534;">A syntax directed definition is a generalization of a context free grammar in which each grammar symbol has an associated set of attributes ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What kind of data structure is used to represent Basic Blocks?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">A basic block is a sequence of consecutive statements with single entry/single exit. ✓ Correct answer</li><li>A variable is live at a given point in time if it has a next use.</li><li>A node in the DAG with more than one parent is common sub-expression</li><li>Compilers and assemblers generate the object code for each input module with a starting address of zero.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following describes &#39;Instruction selection&#39;?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">the assembly language instructions to choose to encode intermediate code statements ✓ Correct answer</li><li>instruction chosen must utilize the CPU resources effectively.</li><li>operands are placed in registers before executing machine operation such as ADD, MULTIPLY etc.</li><li>A variable is live at a given point in time if it has a next use.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following describes &#39;Instruction scheduling&#39;?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">instruction chosen must utilize the CPU resources effectively. ✓ Correct answer</li><li>the assembly language instructions to choose to encode intermediate code statements</li><li>operands are placed in registers before executing machine operation such as ADD, MULTIPLY etc.</li><li>A variable is live at a given point in time if it has a next use.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following describes &#39;Register allocation&#39;?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>the assembly language instructions to choose to encode intermediate code statements</li><li>instruction chosen must utilize the CPU resources effectively.</li><li>A variable is live at a given point in time if it has a next use.</li><li style="font-weight: 700; color: #166534;">operands are placed in registers before executing machine operation such as ADD, MULTIPLY etc. ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Role of Symbol Table?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Typically, the compiler augments the IR with a set of tables that record additional information. ✓ Correct answer</li><li>A variable is live at a given point in time if it has a next use.</li><li>A node in the DAG with more than one parent is common sub-expression</li><li>Compilers and assemblers generate the object code for each input module with a starting address of zero.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following describes &#39;Synthesized attributes&#39;?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Values flow top-down and laterally in the parse tree.</li><li>A variable is live at a given point in time if it has a next use.</li><li style="font-weight: 700; color: #166534;">Values used to compute synthesized attributes flow bottom-up in the parse tree. ✓ Correct answer</li><li>A node in the DAG with more than one parent is common sub-expression</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following describes &#39;Inherited attributes&#39;?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Values used to compute synthesized attributes flow bottom-up in the parse tree.</li><li>A variable is live at a given point in time if it has a next use.</li><li>A node in the DAG with more than one parent is common sub-expression</li><li style="font-weight: 700; color: #166534;">Values flow top-down and laterally in the parse tree. ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Why compilers use multiple IR?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Compilers are organized as a series of passes. ✓ Correct answer</li><li>A variable is live at a given point in time if it has a next use.</li><li>A node in the DAG with more than one parent is common sub-expression</li><li>Compilers and assemblers generate the object code for each input module with a starting address of zero.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following describes &#39;Reducible flow graph Intuition&#39;?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Produced by exclusive use of flow of control statements such as if-then-else, while-do, continue, break etc. ✓ Correct answer</li><li>Even programs written using goto statements are almost always reducible.</li><li>there are no jumps in the middle of loops from outside; the only entry to a loop is through its header.</li><li>A flow graph G is reducible if and only if we can partition the edges into two disjoint groups</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following describes &#39;Statistics&#39;?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Produced by exclusive use of flow of control statements such as if-then-else, while-do, continue, break etc.</li><li style="font-weight: 700; color: #166534;">Even programs written using goto statements are almost always reducible. ✓ Correct answer</li><li>there are no jumps in the middle of loops from outside; the only entry to a loop is through its header.</li><li>A flow graph G is reducible if and only if we can partition the edges into two disjoint groups</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following describes &#39;Main property&#39;?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Produced by exclusive use of flow of control statements such as if-then-else, while-do, continue, break etc.</li><li>Even programs written using goto statements are almost always reducible.</li><li style="font-weight: 700; color: #166534;">there are no jumps in the middle of loops from outside; the only entry to a loop is through its header. ✓ Correct answer</li><li>A flow graph G is reducible if and only if we can partition the edges into two disjoint groups</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following describes &#39;Definition&#39;?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Produced by exclusive use of flow of control statements such as if-then-else, while-do, continue, break etc.</li><li style="font-weight: 700; color: #166534;">A flow graph G is reducible if and only if we can partition the edges into two disjoint groups ✓ Correct answer</li><li>Even programs written using goto statements are almost always reducible.</li><li>there are no jumps in the middle of loops from outside; the only entry to a loop is through its header.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following describes &#39;Answer&#39;?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">The string given is not correct(incomplete) actually so unable to make parse tree. ✓ Correct answer</li><li>Produced by exclusive use of flow of control statements such as if-then-else, while-do, continue, break etc.</li><li>Even programs written using goto statements are almost always reducible.</li><li>there are no jumps in the middle of loops from outside; the only entry to a loop is through its header.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Brief note on Parser Generator?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>A variable is live at a given point in time if it has a next use.</li><li>A node in the DAG with more than one parent is common sub-expression</li><li>Compilers and assemblers generate the object code for each input module with a starting address of zero.</li><li style="font-weight: 700; color: #166534;">The earliest and still most common form of compiler-compiler is a parser generator ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is mean by Semantic Actions?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">A compiler has to do more than just recognize if a sequence of characters forms a valid sentence in the language. ✓ Correct answer</li><li>A variable is live at a given point in time if it has a next use.</li><li>A node in the DAG with more than one parent is common sub-expression</li><li>Compilers and assemblers generate the object code for each input module with a starting address of zero.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following describes &#39;Read more&#39;?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Intermediate code is the register and Processor memory code given by the Programmer about the arrays passed by the PC.</li><li>A variable is live at a given point in time if it has a next use.</li><li>A node in the DAG with more than one parent is common sub-expression</li><li style="font-weight: 700; color: #166534;">http://wiki.answers.com/Q/What_is_intermediate_code_generation#ixzz1v ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following describes &#39;QA2ygJM 2 nd answer&#39;?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>http://wiki.answers.com/Q/What_is_intermediate_code_generation#ixzz1v</li><li style="font-weight: 700; color: #166534;">Intermediate code is the register and Processor memory code given by the Programmer about the arrays passed by the PC. ✓ Correct answer</li><li>A variable is live at a given point in time if it has a next use.</li><li>A node in the DAG with more than one parent is common sub-expression</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What are the components of CFG?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">CFG consists of the following components: • 1 . ✓ Correct answer</li><li>A variable is live at a given point in time if it has a next use.</li><li>A node in the DAG with more than one parent is common sub-expression</li><li>Compilers and assemblers generate the object code for each input module with a starting address of zero.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>What is the role of Automatic Code Generator with respect to compiler?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>A variable is live at a given point in time if it has a next use.</li><li style="font-weight: 700; color: #166534;">It generates efficient tokens automatically. ✓ Correct answer</li><li>A node in the DAG with more than one parent is common sub-expression</li><li>Compilers and assemblers generate the object code for each input module with a starting address of zero.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Simple code generation considers one ASTnode at the time.When the target is a stack machine,the code can be generated in one traversal of the AST.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Depth-first ✓ Correct answer</li><li>Breadth-first</li><li>First-first</li><li>Shift-Reduce</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>traversalof theAST,possibly introducing temporarieswhen running Simple code generation considers one ASTnode at a time.If the targetis aregister machine,the code can be generated in one out of registers.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Depth-frst ✓ Correct answer</li><li>Breadth-first</li><li>Depth-second</li><li>Breadth-second</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>description, the item sets (states) are constructed by two types of“moves&quot;: character moves and ε moves. When generating a lexical analyzerfrom a</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Character</li><li>Grammar</li><li style="font-weight: 700; color: #166534;">Token ✓ Correct answer</li><li>Sentence</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>that recognizes tokens. A lexical analyzer generator,automatically constructs a</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">FA ✓ Correct answer</li><li>PDA</li><li>DP</li><li>Unidirectional Graph</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The input specification file to flex consists of sections:</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>One</li><li>Two</li><li style="font-weight: 700; color: #166534;">Three ✓ Correct answer</li><li>Four</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>of the parse tree. A top-down parser starts with the</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Root ✓ Correct answer</li><li>Leaf</li><li>Middle</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>before use for predictive parsing. grammar must be</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Right factored</li><li style="font-weight: 700; color: #166534;">Left factored ✓ Correct answer</li><li>Factored</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which term is described as: a triplet CFG = &lt; V, E, Entry &gt;, where V = vertices or nodes,?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Parsing</li><li style="font-weight: 700; color: #166534;">A control flow graph ✓ Correct answer</li><li>Then there</li><li>Memory access</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which term is described as: a sequence of consecutive statements with single entry/single exit?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">A basic block ✓ Correct answer</li><li>Parsing</li><li>A control flow graph</li><li>If X</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which term completes the statement from the CS606 handout/guide: Compiler Construction Notes Set:7-138 # CS606 — Compiler Construction — Midterm Study Guide ## 1. Scope + paper pattern **Start Here** - **_____** §2 ke pehle 2 briefs (LL(1) table + FIRST/FOLLOW) parho aur §5 ki Must-do video dekho (25:26) — kul ~2 ghante mein aaram se ho jayega. - **6 hours →** Upar wala kaam + §2 ke baq?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">2 hours → ✓ Correct answer</li><li>This leads to the augmented grammar</li><li>S→ if E then S1</li><li>The NFA states and transitions required are</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which term completes the statement from the CS606 handout/guide: re** - **2 hours →** §2 ke pehle 2 briefs (LL(1) table + FIRST/FOLLOW) parho aur §5 ki Must-do video dekho (25:26) — kul ~2 ghante mein aaram se ho jayega. - **_____** Upar wala kaam + §2 ke baqi 3 briefs + §6 ki If-time video (11:40) + §3 aur §4 ki Must-do files se practice. - **Full day →** §7 ka 1-day plan follow karo, end par self-test laz?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">6 hours → ✓ Correct answer</li><li>RE Strings in L(R)</li><li>Action Goto</li><li>Lecture 22</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which term completes the statement from the CS606 handout/guide: hante mein aaram se ho jayega. - **6 hours →** Upar wala kaam + §2 ke baqi 3 briefs + §6 ki If-time video (11:40) + §3 aur §4 ki Must-do files se practice. - **_____** §7 ka 1-day plan follow karo, end par self-test lazmi do. Tumhara midterm sirf pehle hisse se aayega: handout ke **Lectures 1–22** — compiler ke phases, lexical analysis, autom?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Live = b,c</li><li style="font-weight: 700; color: #166534;">Full day → ✓ Correct answer</li><li>E1.false = newlabel()</li><li>Lecture 26</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which term completes the statement from the CS606 handout/guide: Must-do files se practice. - **Full day →** §7 ka 1-day plan follow karo, end par self-test lazmi do. Tumhara midterm sirf pehle hisse se aayega: handout ke **_____** — compiler ke phases, lexical analysis, automata, grammars, aur LL(1) parsing tak. Ye scope **Likely** hai: do alag Verified sources is par agree karte hain — StudyPak ka midter?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>T { id }</li><li style="font-weight: 700; color: #166534;">Lectures 1–22 ✓ Correct answer</li><li>F { id }</li><li>LL(1) parse-table construction</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which term completes the statement from the CS606 handout/guide: midterm sirf pehle hisse se aayega: handout ke **Lectures 1–22** — compiler ke phases, lexical analysis, automata, grammars, aur LL(1) parsing tak. Ye scope **_____** hai: do alag Verified sources is par agree karte hain — StudyPak ka midterm MCQ bank apni scope khud &quot;Lectures 1 to 22&quot; likhta hai, aur Junaid ki final-term file ka header &quot;LECT?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>E.truelist = E2.truelist;</li><li>L = R2 (since a is live)</li><li>What are Compilers</li><li style="font-weight: 700; color: #166534;">Likely ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which term completes the statement from the CS606 handout/guide: C (L30), semantic analysis in depth (L31–34), three-address code (L35–38), code generation aur liveness (L42–45). Ek khaas baat: back-end ke do components ke **_____** (register allocation, instruction scheduling) Lectures 2–4 mein hain aur pooche ja sakte hain — un ki gehri final-term detail nahi. **Paper pattern: UNVERIFIED.** Is course ka?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>MOV R0,t4</li><li>Pattern status: UNVERIFIED</li><li style="font-weight: 700; color: #166534;">naam aur ek-line kaam ✓ Correct answer</li><li>MOV *R1, *R2</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which term completes the statement from the CS606 handout/guide: *naam aur ek-line kaam** (register allocation, instruction scheduling) Lectures 2–4 mein hain aur pooche ja sakte hain — un ki gehri final-term detail nahi. **_____.** Is course ka koi naya (Fall 2025) paper available nahi hai, is liye koi marks/time wala pattern yahan daawa nahi kiya ja raha. Exam se pehle apne VULMS course announcements mei?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>E derivation</li><li style="font-weight: 700; color: #166534;">Paper pattern: UNVERIFIED ✓ Correct answer</li><li>Role of Run-time System</li><li>Bit.pos ← List0.pos</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which term completes the statement from the CS606 handout/guide: karo, paper ki structure un se na samjho. Course ke saare documents yahan milenge: https://study.mihora.tech/courses/cs606 ## 2. Topics — what to prepare **_____:** In paanch topics ko barabar waqt do — ranking ke liye sample kaafi nahi tha, is liye koi topic doosre se zyada ahem nahi bataya gaya. Har topic ke brief ke self-test sawal akhi?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Order 1 Order 2</li><li>Expr → • Expr –Term</li><li>Non-recursive Predictive Parsing</li><li style="font-weight: 700; color: #166534;">What to do here ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which term completes the statement from the CS606 handout/guide: king ke liye sample kaafi nahi tha, is liye koi topic doosre se zyada ahem nahi bataya gaya. Har topic ke brief ke self-test sawal akhir mein khud try karo. **_____:** is course ke liye sirf **1 paper** aisa mila jo alag se pehchana ja sakay — Spring 2025 ka paper (Spring 2025, subah 7:30 wala sitting: 3 short + 3 long sawal). 1 paper ranking?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Ek zaroori baat ✓ Correct answer</li><li>Action Goto</li><li>Live = b,c</li><li>Lecture 41</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which term completes the statement from the CS606 handout/guide: koi topic doosre se zyada ahem nahi bataya gaya. Har topic ke brief ke self-test sawal akhir mein khud try karo. **Ek zaroori baat:** is course ke liye sirf **_____** aisa mila jo alag se pehchana ja sakay — Spring 2025 ka paper (Spring 2025, subah 7:30 wala sitting: 3 short + 3 long sawal). _____ ranking ke liye kaafi nahi hota — is liye n?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Factor ? id</li><li>NonTerminal(Scanner* sc)</li><li style="font-weight: 700; color: #166534;">1 paper ✓ Correct answer</li><li>Eprime() {</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which term completes the statement from the CS606 handout/guide: sakay — Spring 2025 ka paper (Spring 2025, subah 7:30 wala sitting: 3 short + 3 long sawal). 1 paper ranking ke liye kaafi nahi hota — is liye neeche topics **_____** hain. `INSUFFICIENT-SAMPLE` **Topics jo is ek paper aur verified bank mein saamne aaye:** 1. **LL(1) parse-table construction** — Lectures 17–19 2. **FIRST / FOLLOW set comput?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>MOV R0,t4</li><li>Lecture 8</li><li>E → num $$.nptr = mkleaf(‘num’, $1.val)</li><li style="font-weight: 700; color: #166534;">listed hain, ranked NAHI ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which term completes the statement from the CS606 handout/guide: nahi hota — is liye neeche topics **listed hain, ranked NAHI** hain. `INSUFFICIENT-SAMPLE` **Topics jo is ek paper aur verified bank mein saamne aaye:** 1. **_____** — Lectures 17–19 2. **FIRST / FOLLOW set computation** — Lectures 17–18 3. **Predictive parsing aur recursive descent** — Lectures 13–16 4. **Lexical analysis aur Flex** — Lectu?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">LL(1) parse-table construction ✓ Correct answer</li><li>Language = English sentences</li><li>Stack Input Ouput</li><li>Implementation of Syntax-directed Translation</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which term completes the statement from the CS606 handout/guide: NAHI** hain. `INSUFFICIENT-SAMPLE` **Topics jo is ek paper aur verified bank mein saamne aaye:** 1. **LL(1) parse-table construction** — Lectures 17–19 2. **_____** — Lectures 17–18 3. **Predictive parsing aur recursive descent** — Lectures 13–16 4. **Lexical analysis aur Flex** — Lectures 5–6, 10 5. **Compiler structure aur passes** — Lect?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>S.nextlist = E.falselist; emit( ‘goto’ M1.quad);</li><li>TreeNode* tree;</li><li style="font-weight: 700; color: #166534;">FIRST / FOLLOW set computation ✓ Correct answer</li><li>F T &lt;id,y&gt;</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which term completes the statement from the CS606 handout/guide: paper aur verified bank mein saamne aaye:** 1. **LL(1) parse-table construction** — Lectures 17–19 2. **FIRST / FOLLOW set computation** — Lectures 17–18 3. **_____** — Lectures 13–16 4. **Lexical analysis aur Flex** — Lectures 5–6, 10 5. **Compiler structure aur passes** — Lectures 1–4 ### Prepare this — 1. LL(1) parse-table construction L?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Reduce/Reduce Conflicts</li><li style="font-weight: 700; color: #166534;">Predictive parsing aur recursive descent ✓ Correct answer</li><li>LR(1) Skeleton Parser</li><li>Typical transformations performed by the optimizer are:</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which term completes the statement from the CS606 handout/guide: le construction** — Lectures 17–19 2. **FIRST / FOLLOW set computation** — Lectures 17–18 3. **Predictive parsing aur recursive descent** — Lectures 13–16 4. **_____** — Lectures 5–6, 10 5. **Compiler structure aur passes** — Lectures 1–4 ### Prepare this — 1. LL(1) parse-table construction LL(1) table woh chart hai jis se predictive parser?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>ADD c, R0</li><li>NFA for ab NFA for ab</li><li style="font-weight: 700; color: #166534;">Lexical analysis aur Flex ✓ Correct answer</li><li>S1.next = S.next</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which term completes the statement from the CS606 handout/guide: OW set computation** — Lectures 17–18 3. **Predictive parsing aur recursive descent** — Lectures 13–16 4. **Lexical analysis aur Flex** — Lectures 5–6, 10 5. **_____** — Lectures 1–4 ### Prepare this — 1. LL(1) parse-table construction LL(1) table woh chart hai jis se predictive parser har step par sahi production chunta hai: rows non-termin?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>TreeNode* tree;</li><li style="font-weight: 700; color: #166534;">Compiler structure aur passes ✓ Correct answer</li><li>FIRST(α)</li><li>A regular expression (RE) is defined inductively</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which term completes the statement from the CS606 handout/guide: ne kaam** (register allocation, instruction scheduling) Lectures 2–4 mein hain aur pooche ja sakte hain — un ki gehri final-term detail nahi. **Paper pattern: _____.** Is course ka koi naya (Fall 2025) paper available nahi hai, is liye koi marks/time wala pattern yahan daawa nahi kiya ja raha. Exam se pehle apne VULMS course announcements mei?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>The syntax-directed translation for</li><li style="font-weight: 700; color: #166534;">Unverified ✓ Correct answer</li><li>Basic Block Code Generation</li><li>Consider the source code of C function</li>
+            </ol>
+          </li>
+        </ol>
+      </div>
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/midterm-prep" style="color: #cbd5e1; text-decoration: none;">Midterm Prep 2026</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

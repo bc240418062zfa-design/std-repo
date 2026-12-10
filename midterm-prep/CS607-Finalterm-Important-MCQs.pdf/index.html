@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/midterm-prep/CS607-Finalterm-Important-MCQs.pdf" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/midterm-prep/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/midterm-prep) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS607 Finalterm Important MCQs (80 Qs) | MIHORA VU</title>
+    <meta name="description" content="Read all 80 solved CS607 Finalterm Important MCQs (Artificial Intelligence) with verified answer keys directly on-page, free, no login." />
+    <meta name="keywords" content="mihora vu, cs607 finalterm important mcqs, cs607 finalterm subjective solved, cs607 finalterm preparation, Artificial Intelligence finalterm" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS607 Finalterm Important MCQs (80 Qs) | MIHORA VU" />
+    <meta property="og:description" content="Read all 80 solved CS607 Finalterm Important MCQs (Artificial Intelligence) with verified answer keys directly on-page, free, no login." />
+    <meta property="og:url" content="https://study.mihora.tech/midterm-prep/CS607-Finalterm-Important-MCQs.pdf" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS607 Finalterm Important MCQs (80 Qs) | MIHORA VU" />
+    <meta name="twitter:description" content="Read all 80 solved CS607 Finalterm Important MCQs (Artificial Intelligence) with verified answer keys directly on-page, free, no login." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark'||(s!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 28,328+ past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses.",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/midterm-prep/CS607-Finalterm-Important-MCQs.pdf#webpage",
+      "url": "https://study.mihora.tech/midterm-prep/CS607-Finalterm-Important-MCQs.pdf",
+      "name": "CS607 Finalterm Important MCQs (80 Qs) | MIHORA VU",
+      "description": "Read all 80 solved CS607 Finalterm Important MCQs (Artificial Intelligence) with verified answer keys directly on-page, free, no login.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/midterm-prep/CS607-Finalterm-Important-MCQs.pdf#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Midterm Prep 2026",
+          "item": "https://study.mihora.tech/midterm-prep"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS607 Finalterm Important MCQs (80 Qs)",
+          "item": "https://study.mihora.tech/midterm-prep/CS607-Finalterm-Important-MCQs.pdf"
+        }
+      ]
+    },
+    {
+      "@type": "Quiz",
+      "@id": "https://study.mihora.tech/midterm-prep/CS607-Finalterm-Important-MCQs.pdf#quiz",
+      "name": "CS607 Finalterm Important MCQs (80 Qs) | MIHORA VU",
+      "numberOfQuestions": 80,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "name": "Which one is NOT the feature of Robot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "None"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Robotics have active contributions from__________",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All of the given"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "In ANNs, MSE is known as",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mean squared error"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A single layer perceptron cannot perform pattern classification on linearly separable patterns.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "False"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "The soma and the enclosed nucleus in neuron play a significant role in the processing of incoming and outgoing data.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "False"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "The Entropy is 1 when the collection contains number of positive examples _______ to/than negative examples.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Equal"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "In all calculations involving Entropy we define _________ to be ______",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "0 log 0, 0"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Download QuestWare Solutions App for more 3 App link: https://play.google.com/store/apps/details?id=com.QuestWare.newmobileapp",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "True"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Machine learning typically follows ___________ phases according to Finlay.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "3"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which statement about learning is true:",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Learning is constructing or modifying representations of what is being experienced"
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BI7yqkdI.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-CxAkEG8y.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">Midterm Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/midterm-prep" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Midterm Prep 2026 (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><a href="/midterm-prep" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Midterm Prep 2026</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS607 Finalterm Important MCQs (80 Qs)</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS607 – Artificial Intelligence: Finalterm Important MCQs (80 Solved Questions)</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">Computer Science • Read every solved MCQ with its verified answer key directly on this page. Free, no login required.</p>
+        <p style="margin-top: 0.75rem;"><a href="/midterm-prep" style="color: #1d4ed8; font-weight: 700;">All 975 Midterm &amp; Finalterm Packs</a> · <a href="/courses/cs607" style="color: #1d4ed8; font-weight: 700;">CS607 Course Page</a> · <a href="/midterm-prep/CS607-Midterm-Important-MCQs.pdf" style="color: #1d4ed8; font-weight: 700;">CS607 Midterm MCQ Pack (449 MCQs)</a></p>
+        
+        <nav aria-label="More prep packs" style="margin-top: 1rem; padding: 1rem 1.25rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;">
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.92rem;">
+            <a href="/midterm-prep/CS606-Midterm-Important-Subjective.pdf" style="color: #1d4ed8; font-weight: 700;">&larr; CS606 Midterm Important Subjective (26 Q&As)</a>
+            <a href="/midterm-prep/CS607-Midterm-Important-MCQs.pdf" style="color: #1d4ed8; font-weight: 700;">CS607 Midterm Important MCQs (449 Qs) &rarr;</a>
+          </div>
+          
+          <div style="margin-top: 0.75rem; font-size: 0.92rem; color: #475569;">
+            Related Computer Science prep packs:
+            <a href="/midterm-prep/CS001-Finalterm-Important-MCQs.pdf" style="color: #1d4ed8; font-weight: 700; margin-right: 0.75rem;">CS001 Finalterm Important MCQs (20 Qs)</a><a href="/midterm-prep/CS001-Midterm-Important-MCQs.pdf" style="color: #1d4ed8; font-weight: 700; margin-right: 0.75rem;">CS001 Midterm Important MCQs (140 Qs)</a><a href="/midterm-prep/CS001-Midterm-Important-Subjective.pdf" style="color: #1d4ed8; font-weight: 700; margin-right: 0.75rem;">CS001 Midterm Important Subjective (62 Q&As)</a><a href="/midterm-prep/CS101-Finalterm-Important-MCQs.pdf" style="color: #1d4ed8; font-weight: 700; margin-right: 0.75rem;">CS101 Finalterm Important MCQs (1792 Qs)</a>
+          </div>
+        </nav>
+        
+        <nav aria-label="Past papers for CS607" style="margin-top: 1rem; padding: 1rem 1.25rem; background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px;">
+          <div style="font-weight: 800; color: #0f172a; font-size: 0.95rem;">Past Papers for CS607 – Artificial Intelligence</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.92rem; margin-top: 0.5rem;">
+            <a href="/doc/cs607-midterm-solved-mcqs-with-references-by-moaaz-pdf" style="color: #1d4ed8; font-weight: 700;">CS607 - Midterm Solved Mcqs with references by Moaaz.pdf</a><a href="/doc/cs607-midterm-solved-subjective-with-references-by-moaaz-pdf" style="color: #1d4ed8; font-weight: 700;">CS607 - Midterm Solved Subjective with references by Moaaz.pdf</a><a href="/doc/cs607-current-midterm-solved-subjective-by-junaid-1-pdf" style="color: #1d4ed8; font-weight: 700;">CS607 CURRENT MIDTERM SOLVED SUBJECTIVE By JUNAID-1.pdf</a><a href="/doc/cs607-current-midterm-solved-subjective-by-junaid-pdf" style="color: #1d4ed8; font-weight: 700;">CS607 CURRENT MIDTERM SOLVED SUBJECTIVE By JUNAID.pdf</a><a href="/doc/cs607-midterm-file-1-solved-by-team-hadi-1-pdf" style="color: #1d4ed8; font-weight: 700;">CS607 MIDTERM FILE 1 SOLVED BY TEAM HADI-1.pdf</a><a href="/doc/cs607-midterm-file-1-solved-by-team-hadi-pdf" style="color: #1d4ed8; font-weight: 700;">CS607 MIDTERM FILE 1 SOLVED BY TEAM HADI.pdf</a>
+          </div>
+          <div style="margin-top: 0.6rem; font-size: 0.92rem;"><a href="/courses/cs607" style="color: #1d4ed8; font-weight: 700;">View all CS607 files &rarr;</a></div>
+        </nav>
+        <ol style="color: #334155; line-height: 1.7; margin-top: 1.5rem; padding-left: 1.25rem;">
+          
+          <li style="margin-bottom: 1rem;">
+            <strong>Which one is NOT the feature of Robot?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Reasoning, dealing with uncertainty</li><li>Vision, learning</li><li>Autonomy, physical Intelligence</li><li style="font-weight: 700; color: #166534;">None ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Robotics have active contributions from__________</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Biology</li><li>Psychology</li><li>Mathematics</li><li style="font-weight: 700; color: #166534;">All of the given ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In ANNs, MSE is known as</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Most squared error</li><li style="font-weight: 700; color: #166534;">Mean squared error ✓ Correct answer</li><li>Medium squared error</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A single layer perceptron cannot perform pattern classification on linearly separable patterns.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>True</li><li>1</li><li style="font-weight: 700; color: #166534;">False ✓ Correct answer</li><li>are important ES features for an end user.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The soma and the enclosed nucleus in neuron play a significant role in the processing of incoming and outgoing data.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Implication</li><li style="font-weight: 700; color: #166534;">False ✓ Correct answer</li><li>Line</li><li>True</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The Entropy is 1 when the collection contains number of positive examples _______ to/than negative examples.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Equal ✓ Correct answer</li><li>Greater</li><li>Less</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In all calculations involving Entropy we define _________ to be ______</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">0 log 0, 0 ✓ Correct answer</li><li>0 log 10, 1</li><li>0 log 0, 1</li><li>1 log 1, 1</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Download QuestWare Solutions App for more 3 App link: https://play.google.com/store/apps/details?id=com.QuestWare.newmobileapp</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>0 log 0, 0</li><li>False</li><li>Classical</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Machine learning typically follows ___________ phases according to Finlay.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>2</li><li style="font-weight: 700; color: #166534;">3 ✓ Correct answer</li><li>4</li><li>5</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which statement about learning is true:</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Training</li><li style="font-weight: 700; color: #166534;">Learning is constructing or modifying representations of what is being experienced ✓ Correct answer</li><li>Learning denotes changes in a system that enables a system to do the same task more efficiently the next</li><li>retract</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The most popular defuzzification method is the centroid calculation.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>All of the given</li><li>Cluster</li><li>False</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>__________ is the process by which the fuzzy sets that represent the outputs of each rule are combined into a single fuzzy set.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Aggregation ✓ Correct answer</li><li>Fuzzification</li><li>Implication</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>If there are multiple parts to the antecedent, apply fuzzy logic _________ and resolve the antecedent to a single number between 0 and 1.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Operators ✓ Correct answer</li><li>Rules</li><li>Conditions</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>____________ is a subfield of __________.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Complex</li><li>Robotics, Artificial Intelligence</li><li>Feasibility study</li><li style="font-weight: 700; color: #166534;">Computer vision, Artificial Intelligence ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Each neuron in the hidden layer is responsible for a different _______.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Line ✓ Correct answer</li><li>Layer</li><li>Phase</li><li>None of these</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>_________ is the process of formulating the mapping from a given input to an output using Fuzzy logic.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">FIS ✓ Correct answer</li><li>PIS</li><li>Fuzzy logic</li><li>None of these</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Fuzzy logic is a superset of _____________ logic.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">conventional ✓ Correct answer</li><li>positive</li><li>negative</li><li>None of these</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>We can get optimal solution given some parameters using Genetic Algorithm.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>0 log 0, 0</li><li>Inductive</li><li>False</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>___________ reasoning is based on forming, or inducing a ‘generalization’ from a limited set of observations.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Deductive</li><li>Abductive</li><li>Analogical</li><li style="font-weight: 700; color: #166534;">Inductive ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Any statement can be fuzzy</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>False</li><li>Autonomy, Physical Intelligence</li><li>1</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The degree of truth that we have been talking about is specifically driven out by a function called the Download QuestWare Solutions App for more 8 App link:</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Membership ✓ Correct answer</li><li>Ordinary</li><li>Fuzzy</li><li>Inline</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The tractable problems are further divided into structured and ________ problems</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>is termed as ‘Quite Tall’ as apposed to the absolute ‘Tall’ classification by the boolean parameters.</li><li style="font-weight: 700; color: #166534;">Complex ✓ Correct answer</li><li>Non-structured</li><li>Simple</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>AL-JUNAID INSTITUTE GROUP Fuzzy logic is a superset of _____________ logic.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">conventional ✓ Correct answer</li><li>positive</li><li>negative</li><li>None of these</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Identify the correct step used to start design of an expert system. AL-JUNAID INSTITUTE GROUP</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Feasibility study ✓ Correct answer</li><li>Problem reorganization</li><li>Scope study</li><li>Rapid prototyping</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The degree of truth that we have been talking about is specifically driven AL-JUNAID INSTITUTE GROUP out by a function called the ___________ function.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Membership ✓ Correct answer</li><li>Ordinary</li><li>Fuzzy</li><li>Inline</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>OR AND NAND None Question # 130 A concept is the representation of the __________ with respect to the given attributes.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Solution</li><li style="font-weight: 700; color: #166534;">Problem ✓ Correct answer</li><li>Knowledge</li><li>None of the given</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which one is the advantage of Neural Network.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Good for generalization ✓ Correct answer</li><li>The power of ANNs lie in their parallel architecture</li><li>Less defined rules to build a natural network</li><li>Knowledge implicit</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>If the true output of a concept [c(xi)] is 1 or 0 for an instance, then the output by our hypothesis [h(xi)] is 1 or 0 as well, respectively.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>Boolean</li><li>TRUE</li><li>False</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>It was Aristotle who came up with the ‘Law of the Excluded Middle’ .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>False</li><li style="font-weight: 700; color: #166534;">True ✓ Correct answer</li><li>is to find suitable rules that are correct with respect to the examples and existing knowledge.</li><li>Linear model</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>CLIPS stands for ____________________.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>C Language Integrated Programming System</li><li>Command Line Integrated Programming System</li><li style="font-weight: 700; color: #166534;">C Language Integrated Production System ✓ Correct answer</li><li>Command Line Integrated Production System</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A ____________ set is a container, which wholly includes or wholly excludes any given element.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Classical ✓ Correct answer</li><li>Fuzzy CS607 SOLVED CURRENT PAPER 2023 BY VUTUTORS(USMAN)</li><li>Universal</li><li>Logical</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>______________ is a prerequisite for any mature program of Artificial Intelligence.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Machine learning ✓ Correct answer</li><li>Genetic Algorithm</li><li>Artificial neural networks</li><li>Clustering</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In unsupervised search, a/an _________ represents some specific underlying patterns in the data.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Spike</li><li>Outlier</li><li>Target</li><li style="font-weight: 700; color: #166534;">Cluster ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>______________ is naturally applied in machine learning applications.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Cloud-computing</li><li style="font-weight: 700; color: #166534;">Parallel-computing ✓ Correct answer</li><li>Soft-computing</li><li>Hard-computing</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The Linear model of software development has been successfully used in developing _______ systems.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Expert ✓ Correct answer</li><li>Hardware</li><li>Design</li><li>Logical CS607 SOLVED CURRENT PAPER 2023 BY VUTUTORS(USMAN)</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In Candidate-Elimination algorithm, &quot;version space&quot; is represented by two sets named:</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">G and S. ✓ Correct answer</li><li>S and F</li><li>H and S</li><li>G and F</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>There are _____ phases in machine learning.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">1 ✓ Correct answer</li><li>2</li><li>3</li><li>4</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>-------- set states that any element “Y”, must be either in set Z or in set not -Z. It cannot be in both.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Classical</li><li>Fuzzy</li><li>Regular</li><li style="font-weight: 700; color: #166534;">Irregular ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which modifies the performance element so that it makes better decision?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Changing element</li><li style="font-weight: 700; color: #166534;">Learning element ✓ Correct answer</li><li>Performance element</li><li>Observing element</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A ___________ is a person who possess the skill and knowledge to solve a specific problem in a manner superior to others.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Knowledge engineer</li><li>End-user</li><li>Naïve</li><li style="font-weight: 700; color: #166534;">Domain Expert ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In backward chaining terminology, the term &quot;hypothesis&quot; to prove is referred as ________.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Proof</li><li>Plan</li><li>Scheme CS607 SOLVED CURRENT PAPER 2023 BY VUTUTORS(USMAN)</li><li style="font-weight: 700; color: #166534;">Goal ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>For representation of hypothesis space H = &lt;T, BP&gt;: following hypothesis _______illustrates that for no value of T (temperature) or BP (blood pressure), the person is sick.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">h1 = &lt; Ø, Ø &gt;: ✓ Correct answer</li><li>h1 = &lt; %, $ &gt;:</li><li>h1 = &lt; $, % &gt;:</li><li>h1 = &lt; $, * &gt;:</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following PRINTOUT statement is correct?.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">(printout t &quot;Virtual University&quot; crlf) ✓ Correct answer</li><li>(printout l &quot;Virtual University&quot; crlf)</li><li>(printout m &quot;Virtual University&quot; crlf)</li><li>(printout n &quot;Virtual University&quot; crlf)</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The Entropy is one, when the collection contains number of positive examples _______ to/than negative examples.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Equal ✓ Correct answer</li><li>Greater</li><li>Less</li><li>Greater and Equal</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>_________ logic lets us define more realistically the true functions that define real world scenarios.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Fuzzy3</li><li style="font-weight: 700; color: #166534;">Classical ✓ Correct answer</li><li>Boolean</li><li>Discrete</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>If the antecedent is only partially true, then the output fuzzy set is truncated according to the _________ method.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Intrinsic</li><li style="font-weight: 700; color: #166534;">Implication ✓ Correct answer</li><li>Boolean</li><li>Inclination</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A &quot;concept&quot; is a representation of the __________ with respect to the given attributes.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Tree</li><li style="font-weight: 700; color: #166534;">Problem ✓ Correct answer</li><li>Knowledge</li><li>Solution</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Artificial Neural Networks is a new learning paradigm which takes its roots from _________ inspired approach to learning.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Chemistry</li><li>Physics</li><li style="font-weight: 700; color: #166534;">Biology ✓ Correct answer</li><li>Mathematics</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A single layer perceptron can perform pattern classification on ______________ problems.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Linearly separable</li><li style="font-weight: 700; color: #166534;">Linearly non-separable ✓ Correct answer</li><li>Intractable</li><li>Non-intractable</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In ANNs, MSE stands for ______________.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Most Squared Error ✓ Correct answer</li><li>Mean Squared Error</li><li>Medium Squared Error</li><li>Mode Squared Error</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Computer vision encompasses topics from ALL mentioned below EXCEPT ________ .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Pattern recognition</li><li>Image processing</li><li>Machine learning</li><li style="font-weight: 700; color: #166534;">Cognitive Protocol ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Research in Computer Vision is conducted all mentioned areas EXCEPT _________.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Object extraction ✓ Correct answer</li><li>Automated navigation</li><li>Medical imaging</li><li>Digital Signal Processing Conversion</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which one does NOT belong to the clustering algorithms?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Self-organizing maps (SOM)</li><li>k-means</li><li style="font-weight: 700; color: #166534;">Linear vector quantization CS607 SOLVED CURRENT PAPER 2023 BY VUTUTORS(USMAN) ✓ Correct answer</li><li>Volume based data analysis</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>All mentioned below are the features of Robot EXCEPT __________ .</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Reasoning, Dealing with uncertainty</li><li>Vision, Learning</li><li style="font-weight: 700; color: #166534;">Autonomy, Physical Intelligence ✓ Correct answer</li><li>Prediction, Classification</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Learning can be described normally as a relatively permanent change that occurs in _______ as a result of experience.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Behaviour</li><li>Conscious</li><li>Unconscious</li><li style="font-weight: 700; color: #166534;">System ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The entropy is ______, if all the members of entropy(S) belong to the same class (purity).</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">0 ✓ Correct answer</li><li>1</li><li>0,1</li><li>1,2</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>The input of the aggregation process is the list of truncated output functions returned by the _________ process for each rule.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Truncation</li><li style="font-weight: 700; color: #166534;">Implication ✓ Correct answer</li><li>Aggregation</li><li>Fuzzification</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>A drawback of FIND-S is that, it assumes the consistency within the __________ data.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">Training ✓ Correct answer</li><li>Validation</li><li>Real</li><li>Application</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following is correct CLIPS command to display the productof two numbers “5” and “3”?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">(printout t “Product of two numbers is” (5 * 3)) ✓ Correct answer</li><li>(printout t “Product of two numbers is” (* 5 3))</li><li>(printout t “Product of two numbers is” (x 5 3))</li><li>(printout t “Product of two numbers is” (5 x 3))</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In CLIPS, command is used to remove facts.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>facts</li><li style="font-weight: 700; color: #166534;">retract ✓ Correct answer</li><li>erase</li><li>delete</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In context of ES development, which of the following will be part ofPlanning phase?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>Identify concrete knowledge elements</li><li>Feasibility assessment</li><li>Coding</li><li style="font-weight: 700; color: #166534;">Knowledge acquisition from expert ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>In CLIPS, command erases contents of working memory.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">(retract) ✓ Correct answer</li><li>(remove) SUBSCRIBE OUR CHANNEL WMIg3Q VISIT ANY MORE FREELY SOLUTIONS VUAnswer.com</li><li>(erase)</li><li>(clear)</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Clips command for multiplying two numbers 3 and 4 is.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">CLIPS&gt; *(3 4) ✓ Correct answer</li><li>CLIPS&gt; (3 4 *)</li><li>CLIPS&gt; (3 * 4)</li><li>CLIPS&gt; (* 3 4)</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Identify the correct statement to list facts numbers 1 through</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">clips&gt; (facts 10) ✓ Correct answer</li><li>clips&gt; (facts 1)</li><li>clips&gt; (facts 1 10)</li><li>clips&gt; (facts 1 to 10)</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>During stage, knowledge engineer works with the domain expert to acquire, organize and analyze the domain knowledge.</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">System Design ✓ Correct answer</li><li>Feasibility Study</li><li>System Planning</li><li>knowledge acquisition SUBSCRIBE OUR CHANNEL WMIg3Q VISIT ANY MORE FREELY SOLUTIONS VUAnswer.com</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following best defines Correctness, usability and clarity?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">are important ES features for an end user. ✓ Correct answer</li><li>is the heuristic and it is quite accurate.</li><li>is best represented using pictures? , e.g.</li><li>is goal, (in this case X is not the goal).</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following best defines Once framework?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>are a number of solutions below level 4 in the tree.</li><li style="font-weight: 700; color: #166534;">is made, addition of knowledge dictates growth of ES. ✓ Correct answer</li><li>is to reach the top irrespective of how we get there.</li><li>is tightly coupled with knowledge representation i.e.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following best defines If they?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">are not indicative of some disease the doctor will not ask for specific tests. ✓ Correct answer</li><li>is true and beta is known to be not true, then alpha could not have been true.</li><li>are negative except for the single positive training example we have observed.</li><li>is reshaped using a function associated with the antecedent (a single number).</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following best defines Similarly, person B?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>is based on rules like: “If the patient has a high BP and normal T and normal PR then he is not well”.</li><li>are Self-organizing maps (SOM), k-means, linear vector quantization, Density based data analysis, etc.</li><li style="font-weight: 700; color: #166534;">is termed as ‘Quite Tall’ as apposed to the absolute ‘Tall’ classification by the boolean parameters. ✓ Correct answer</li><li>is different from conventional programs in the sense that program control and knowledge are separate.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following best defines Finally the resulting set?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>is a goal, return X, we’ve reached the goal 4.</li><li>is a formal mechanism to explore alternatives.</li><li>are closer to the goal should be our preference.</li><li style="font-weight: 700; color: #166534;">is defuzzified, or resolved to a single number. ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following best defines The input of the aggregation process?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">is the list of truncated output functions returned by the implication process for each rule. ✓ Correct answer</li><li>are nothing but a complex combination of hardware and intelligence, or mechanics and brains.</li><li>are important historically as the earliest AI systems and the most used systems practically.</li><li>are many problems which need to have multiple decision lines for a good acceptable solution.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following best defines When we?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">are ANDing two domains, A and B, we do want to have the intersection as a result, and intersection gives us the minimum overlapping area, hence both are equivalent. ✓ Correct answer</li><li>are not required to look at 29 different concepts, instead we are only going to have to look at the maximum of 17 different hypotheses before reaching at the concept.</li><li>is that rather than trying all possible search paths, you try and focus on paths that seem to be getting you closer to your goal state using some kind of a “guide”.</li><li>are watching a VU lecture you will somehow perceive that the person standing in front of you is not singing a song, or anchoring a musical show or playing some sport.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following best defines However, regardless of whether this?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>is instructive to study ES to see a practical manifestation of the principles learnt there.</li><li style="font-weight: 700; color: #166534;">is termed as new knowledge or not, it certainly makes the reasoning system more efficient. ✓ Correct answer</li><li>are used for design applications to configure objects under given design constraints, e.g.</li><li>is the procedure that the learner uses to calculate the difference between the two inputs.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following best defines Sometimes additional test data?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">are used, but instead of using a human to validate the rules, some other automatic knowledge based component may be used. ✓ Correct answer</li><li>is CLIPS&gt; (watch facts) After entering this command, for subsequent commands, the whole sequence of events will be shown.</li><li>are the operators that help us travel through this solution space in order to reach the goal state from the start state.</li><li>is matched with known facts and different possibilities for the variables are tested, to determine the truth of the fact.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following best defines The job of the learning algorithm?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>is true for every instance in our training set D, we can say that the hypothesis is consistent.</li><li>is also referred to as the Goal State or the state that represents the solution of the problem.</li><li>is informed about the cheese through the smell and thus performs an informed search in the maze.</li><li style="font-weight: 700; color: #166534;">is to find suitable rules that are correct with respect to the examples and existing knowledge. ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following best defines To build such expert systems, it?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>are added initially, they are the given facts.</li><li>is a formal mechanism to explore alternatives.</li><li>is a goal, return X, we’ve reached the goal 4.</li><li style="font-weight: 700; color: #166534;">is critical to capture knowledge from experts. ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following best defines So there?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>is called minimizing player or minimizer.</li><li style="font-weight: 700; color: #166534;">are 5 x 5 = 25 total hypotheses possible. ✓ Correct answer</li><li>is called maximizing player or maximizer.</li><li>is to switch on the light in a dark room.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following best defines This implies that there?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">are now 4 x 4 = 16 different hypotheses possible. ✓ Correct answer</li><li>are provided, it is important to know the source.</li><li>are closer to the goal should be our preference.</li><li>are deemed to be inside the BMU&#39;s neighborhood 5.</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following best defines One way?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li>is a useful tool to know upfront.</li><li>is to be classified as Sick (SK).</li><li>is the disjunction of many units.</li><li style="font-weight: 700; color: #166534;">is to involve OR into the search. ✓ Correct answer</li>
+            </ol>
+          </li>
+          <li style="margin-bottom: 1rem;">
+            <strong>Which of the following best defines We know the current S we have?</strong>
+            
+            <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
+              <li style="font-weight: 700; color: #166534;">is S2, which is: S2 = {&lt; H, H&gt;}. ✓ Correct answer</li><li>are called uncertain facts, e.g.</li><li>is a useful tool to know upfront.</li><li>is known about a situation, e.g.</li>
+            </ol>
+          </li>
+        </ol>
+      </div>
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/midterm-prep" style="color: #cbd5e1; text-decoration: none;">Midterm Prep 2026</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>
