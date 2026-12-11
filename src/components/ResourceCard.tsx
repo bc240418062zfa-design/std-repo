@@ -138,7 +138,7 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
             </div>
           </div>
 
-          <label className="flex items-center gap-1.5 cursor-pointer text-xs text-slate-400 hover:text-slate-800 select-none shrink-0">
+          <label className="flex items-center gap-1.5 cursor-pointer text-xs text-slate-500 hover:text-slate-800 select-none shrink-0">
             <input
               type="checkbox"
               checked={isSelected}

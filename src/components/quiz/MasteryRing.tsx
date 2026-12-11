@@ -59,7 +59,7 @@ export const MasteryRing: React.FC<MasteryRingProps> = ({
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
         <span className={`font-mono font-bold text-sm tabular-nums ${labelColor}`}>{clamped}%</span>
-        {sublabel && <span className="text-[12px] uppercase tracking-wider text-slate-400 mt-0.5">{sublabel}</span>}
+        {sublabel && <span className="text-[12px] uppercase tracking-wider text-slate-500 mt-0.5">{sublabel}</span>}
       </div>
     </div>
   );

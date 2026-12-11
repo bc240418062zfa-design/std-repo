@@ -494,7 +494,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               <div className="flex-1 overflow-y-auto p-5 space-y-6">
                 <div className="space-y-1">
-                  <div className="text-[12px] font-mono font-semibold uppercase tracking-wider text-slate-400 px-2 pb-1">
+                  <div className="text-[12px] font-mono font-semibold uppercase tracking-wider text-slate-500 px-2 pb-1">
                     Study Archive
                   </div>
 
@@ -509,7 +509,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <Search className="w-4 h-4 text-slate-500" />
                       <span>Search Library</span>
                     </span>
-                    <span className="text-xs font-mono text-slate-400 tabular-nums">{TOTAL_RESOURCES_FALLBACK.toLocaleString()}</span>
+                    <span className="text-xs font-mono text-slate-500 tabular-nums">{TOTAL_RESOURCES_FALLBACK.toLocaleString()}</span>
                   </a>
 
                   <a
@@ -523,7 +523,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <BookOpen className="w-4 h-4 text-slate-500" />
                       <span>Course Directory</span>
                     </span>
-                    <span className="text-xs font-mono text-slate-400 tabular-nums">{coursesData.length}</span>
+                    <span className="text-xs font-mono text-slate-500 tabular-nums">{coursesData.length}</span>
                   </a>
 
                   <a
@@ -553,7 +553,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <ListChecks className="w-4 h-4 text-blue-700" />
                       <span>Interactive MCQs</span>
                     </span>
-                    <span className="text-xs font-mono text-slate-400 tabular-nums">
+                    <span className="text-xs font-mono text-slate-500 tabular-nums">
                       {TOTAL_MCQ_QS.toLocaleString()} Qs
                     </span>
                   </a>
@@ -569,7 +569,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <Flame className="w-4 h-4 text-amber-600" />
                       <span>Subjective Fast-Prep</span>
                     </span>
-                    <span className="text-xs font-mono text-slate-400 tabular-nums">
+                    <span className="text-xs font-mono text-slate-500 tabular-nums">
                       {TOTAL_SUB_QS} Qs
                     </span>
                   </a>
@@ -585,7 +585,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <Files className="w-4 h-4 text-slate-500" />
                       <span>Past Papers</span>
                     </span>
-                    <span className="text-xs font-mono text-slate-400">Moaaz &amp; Waqar</span>
+                    <span className="text-xs font-mono text-slate-500">Moaaz &amp; Waqar</span>
                   </a>
 
                   <a
@@ -604,7 +604,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </div>
 
                 <div className="space-y-1 pt-4 border-t border-slate-200">
-                  <div className="text-[12px] font-mono font-semibold uppercase tracking-wider text-slate-400 px-2 pb-1">
+                  <div className="text-[12px] font-mono font-semibold uppercase tracking-wider text-slate-500 px-2 pb-1">
                     Tools &amp; Guides
                   </div>
 
@@ -665,7 +665,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </div>
 
                 <div className="space-y-1 pt-4 border-t border-slate-200">
-                  <div className="text-[12px] font-mono font-semibold uppercase tracking-wider text-slate-400 px-2 pb-1">
+                  <div className="text-[12px] font-mono font-semibold uppercase tracking-wider text-slate-500 px-2 pb-1">
                     Portal &amp; Trust
                   </div>
 

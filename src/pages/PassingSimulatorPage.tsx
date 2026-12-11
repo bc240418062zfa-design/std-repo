@@ -1098,7 +1098,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
               onChange={(e) => setSimulatedFinalScore(Number(e.target.value))}
               className="w-full accent-blue-600 cursor-pointer h-2 bg-slate-200 rounded-lg"
             />
-            <div className="flex justify-between text-[10px] text-slate-400 font-mono">
+            <div className="flex justify-between text-xs text-slate-500 font-mono">
               <span>0 Marks</span>
               <span className="text-amber-600 font-bold">20% Threshold ({calculations.final20PercentMarks})</span>
               <span>Full ({finalTotalMarks} Marks)</span>

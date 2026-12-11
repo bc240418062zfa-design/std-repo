@@ -262,7 +262,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
 
         {/* Results per page / limit with sliding layoutId pill */}
         <div className="flex items-center justify-between sm:justify-end gap-3 text-xs text-slate-500 shrink-0">
-          <span className="hidden xl:block text-slate-400 font-normal">
+          <span className="hidden xl:block text-slate-500 font-normal">
             Tip: pick your course, then a type — or type a course code like CS101 in the search above.
           </span>
           <span className="text-slate-600 font-medium tabular-nums">

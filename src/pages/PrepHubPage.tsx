@@ -577,7 +577,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
             <select
               value={selectedPrefix}
               onChange={(e) => setSelectedPrefix(e.target.value)}
-              className="h-11 sm:h-9 px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:border-blue-700 focus:outline-none cursor-pointer"
+              className="h-11 sm:h-11 sm:h-9 px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:border-blue-700 focus:outline-none cursor-pointer"
               aria-label="Filter by course code prefix"
             >
               {prefixes.map((p) => (
@@ -590,7 +590,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
             <select
               value={selectedFaculty}
               onChange={(e) => setSelectedFaculty(e.target.value)}
-              className="h-11 sm:h-9 px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:border-blue-700 focus:outline-none cursor-pointer max-w-[240px]"
+              className="h-11 sm:h-11 sm:h-9 px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:border-blue-700 focus:outline-none cursor-pointer max-w-[240px]"
               aria-label="Filter by faculty"
             >
               {faculties.map((f) => (
@@ -604,7 +604,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="h-11 sm:h-9 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-semibold cursor-pointer transition-colors"
+                className="h-11 sm:h-11 sm:h-9 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-semibold cursor-pointer transition-colors"
               >
                 Reset
               </button>
