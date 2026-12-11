@@ -246,6 +246,10 @@ export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
 
   useEffect(() => {
     if (!isInView) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDisplayValue(value);
+      return;
+    }
     const controls = animate(0, value, {
       duration,
       ease: [0.16, 1, 0.3, 1],
@@ -256,9 +260,16 @@ export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
 
   return (
     <span ref={ref} className={`tabular-nums ${className}`}>
-      {prefix}
-      {displayValue.toLocaleString()}
-      {suffix}
+      <span aria-hidden="true">
+        {prefix}
+        {displayValue.toLocaleString()}
+        {suffix}
+      </span>
+      <span className="sr-only">
+        {prefix}
+        {value.toLocaleString()}
+        {suffix}
+      </span>
     </span>
   );
 };

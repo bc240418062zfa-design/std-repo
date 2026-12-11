@@ -20,9 +20,9 @@ import {
   AnimatedButton,
   AnimatedCounter,
   SpotlightCard,
-  CourseMarquee,
   EASE_OUT_EXPO
 } from './MotionPrimitives';
+import { SextantSighting } from './hybrid/SextantSighting';
 import { CelestialStarfield, CelestialOrbitalRings } from './CelestialBackdrop';
 
 interface HeroProps {
@@ -88,9 +88,6 @@ export const Hero: React.FC<HeroProps> = ({
     offset: ['start start', 'end start']
   });
 
-  const bgGridY = useTransform(scrollYProgress, [0, 1], [0, 64]);
-  const orbLeftY = useTransform(scrollYProgress, [0, 1], [0, 90]);
-  const orbRightY = useTransform(scrollYProgress, [0, 1], [0, -70]);
   const contentY = useTransform(scrollYProgress, [0, 1], [0, 28]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.92], [1, 0.85]);
 
@@ -183,20 +180,6 @@ export const Hero: React.FC<HeroProps> = ({
 
   const popularCourses = ['CS101', 'MTH101', 'ENG101', 'PSY101', 'MGT101'];
 
-  const marqueeItems = [
-    { code: 'CS101', label: 'Intro to Computing', hint: 'Mid & Final' },
-    { code: 'CS201', label: 'Intro to Programming', hint: 'C++ & Solved' },
-    { code: 'CS301', label: 'Data Structures', hint: 'Moaaz & MCQs' },
-    { code: 'CS304', label: 'Object Oriented Prog', hint: 'Solved Bank' },
-    { code: 'CS403', label: 'Database Systems', hint: 'ERD & SQL' },
-    { code: 'CS504', label: 'Software Engineering', hint: 'Waqar Papers' },
-    { code: 'CS601', label: 'Data Communication', hint: 'Handouts' },
-    { code: 'MTH101', label: 'Calculus & Geometry', hint: 'Formulas' },
-    { code: 'MTH202', label: 'Discrete Mathematics', hint: 'Practice' },
-    { code: 'ENG201', label: 'Technical Writing', hint: 'Midterms' },
-    { code: 'MGT101', label: 'Financial Accounting', hint: 'Solved' },
-    { code: 'PAK301', label: 'Pakistan Studies', hint: 'MCQs Bank' }
-  ];
 
   const hasSuggestions = showSuggestions && (matchingCourses.length > 0 || quickSuggestions.length > 0);
 
@@ -206,34 +189,12 @@ export const Hero: React.FC<HeroProps> = ({
         ref={sectionRef}
         className="hybrid-chart-frame relative m-3 overflow-hidden bg-studio-stage text-white pt-12 pb-16 sm:m-5 sm:pt-16 sm:pb-20"
       >
-        {/* Interactive Celestial Starfield & Constellation Threads */}
+        {/* Deterministic plotted star chart + static brass plate arcs.
+            No random canvas, no aurora/orbital ambient loops (F4/F11). */}
         <CelestialStarfield density={1.1} />
-
-        {/* Rotating Orbital Astrolabe Geometry */}
         <CelestialOrbitalRings />
-
-        {/* Scroll-parallax architectural perspective grid */}
-        <motion.div
-          style={{ y: bgGridY }}
-          className="absolute inset-0 bg-academic-grid opacity-45 pointer-events-none"
-          aria-hidden="true"
-        />
-
-        {/* Ambient floating + scroll-parallaxed aurora light orbs */}
-        <motion.div
-          style={{ y: orbLeftY }}
-          className="pointer-events-none absolute -top-28 -left-24 w-[420px] h-[420px] rounded-full bg-blue-700/20 blur-3xl animate-aurora-breathe"
-          aria-hidden="true"
-        />
-        <motion.div
-          style={{ y: orbRightY }}
-          className="pointer-events-none absolute top-10 -right-24 w-[340px] h-[340px] rounded-full bg-amber-500/10 blur-3xl animate-float-reverse"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-sky-400/40 to-transparent"
-          aria-hidden="true"
-        />
+        {/* Sextant sighting ceremony: arc, Vega/Deneb/Altair, cocked hat */}
+        <SextantSighting />
 
         <motion.div
           style={{ y: contentY, opacity: contentOpacity }}
@@ -252,7 +213,7 @@ export const Hero: React.FC<HeroProps> = ({
             </p>
 
             <h1
-              className="hybrid-display text-5xl sm:text-6xl lg:text-7xl text-[#F7EFDB] leading-[1.04] max-w-4xl mx-auto"
+              className="hero-headline-mask hybrid-display text-5xl sm:text-6xl lg:text-7xl text-[#F7EFDB] leading-[1.04] max-w-4xl mx-auto"
               style={{ textWrap: 'balance' }}
             >
               Solved Past Papers, Handouts &amp;{' '}
@@ -303,7 +264,7 @@ export const Hero: React.FC<HeroProps> = ({
                   }}
                   onFocus={() => setShowSuggestions(true)}
                   placeholder={ROTATING_HINTS[hintIndex]}
-                  className="w-full py-2.5 px-1 text-base text-slate-900 placeholder-slate-400 focus:outline-none bg-transparent font-medium"
+                  className="hybrid-search-input w-full py-2.5 px-1 text-base text-slate-900 placeholder-slate-400 bg-transparent font-medium"
                   aria-label="Search academic study resources"
                 />
 
@@ -371,10 +332,10 @@ export const Hero: React.FC<HeroProps> = ({
                               whileTap={{ scale: 0.98 }}
                               type="button"
                               onClick={() => handleSelectCourseSuggestion(c.code)}
-                              className="flex items-center justify-between p-2.5 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 transition-colors text-left cursor-pointer"
+                              className="flex items-center justify-between p-2.5 rounded-xl bg-white hover:bg-[#f4efe3] border border-slate-200 hover:border-[#a97e2f] transition-colors text-left cursor-pointer"
                             >
                               <div className="min-w-0 pr-2">
-                                <div className="font-mono text-xs font-bold text-blue-700">
+                                <div className="font-mono text-xs font-bold text-[#7d5e22]">
                                   {c.code}
                                 </div>
                                 <p className="text-xs text-slate-700 truncate mt-0.5">
@@ -479,20 +440,20 @@ export const Hero: React.FC<HeroProps> = ({
               {onOpenMcqs && (
                 <SpotlightCard
                   onClick={onOpenMcqs}
-                  spotlightColor="rgba(56, 189, 248, 0.16)"
-                  className="hybrid-sight group glass-panel-dark rounded-2xl p-5 sm:p-6 text-left transition-colors hover:border-[#C49A4A]/80 cursor-pointer flex flex-col justify-between min-h-[168px] sm:min-h-[188px]"
+                  spotlightColor="rgba(196, 154, 74, 0.16)"
+                  className="hybrid-sight group hybrid-hero-card rounded-2xl p-5 sm:p-6 text-left transition-colors hover:border-[#C49A4A]/80 cursor-pointer flex flex-col justify-between min-h-[168px] sm:min-h-[188px]"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <div className="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-400/35 flex items-center justify-center text-sky-300 transition-transform duration-150 group-hover:scale-105">
+                      <div className="w-10 h-10 rounded-xl bg-[#a97e2f]/20 border border-[#c49a4a]/40 flex items-center justify-center text-[#c49a4a] transition-transform duration-150 group-hover:scale-105">
                         <ListChecks className="w-5 h-5" />
                       </div>
-                      <span className="text-xs font-mono font-semibold text-sky-300 tabular-nums">
+                      <span className="text-xs font-mono font-semibold text-[#c49a4a] tabular-nums">
                         {packStats.totalPackMcqs.toLocaleString()} pack MCQs
                       </span>
                     </div>
                     <div className="space-y-1.5 mt-4">
-                      <h2 className="text-base sm:text-lg font-bold text-white group-hover:text-sky-200 transition-colors">
+                      <h2 className="text-base sm:text-lg font-bold text-white group-hover:text-[#e6dcc0] transition-colors">
                         Interactive MCQ Studio
                       </h2>
                       <p className="text-sm text-slate-300 leading-relaxed">
@@ -502,7 +463,7 @@ export const Hero: React.FC<HeroProps> = ({
                   </div>
                   <div className="pt-4 mt-4 border-t border-white/10 flex items-center justify-between text-xs">
                     <span className="font-mono text-[12px] text-slate-500">Practice · Mock · Sheet</span>
-                    <span className="font-semibold text-sky-300 group-hover:text-white inline-flex items-center gap-1">
+                    <span className="font-semibold text-[#c49a4a] group-hover:text-white inline-flex items-center gap-1">
                       <span>Launch</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1" />
                     </span>
@@ -513,20 +474,20 @@ export const Hero: React.FC<HeroProps> = ({
               {onOpenSubjective && (
                 <SpotlightCard
                   onClick={onOpenSubjective}
-                  spotlightColor="rgba(217, 119, 6, 0.18)"
-                  className="hybrid-sight group glass-panel-dark rounded-2xl p-5 sm:p-6 text-left transition-colors hover:border-[#C49A4A]/80 cursor-pointer flex flex-col justify-between min-h-[168px] sm:min-h-[188px]"
+                  spotlightColor="rgba(169, 126, 47, 0.18)"
+                  className="hybrid-sight group hybrid-hero-card rounded-2xl p-5 sm:p-6 text-left transition-colors hover:border-[#C49A4A]/80 cursor-pointer flex flex-col justify-between min-h-[168px] sm:min-h-[188px]"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/35 flex items-center justify-center text-amber-300 transition-transform duration-150 group-hover:scale-105">
+                      <div className="w-10 h-10 rounded-xl bg-[#a97e2f]/20 border border-[#c49a4a]/40 flex items-center justify-center text-[#c49a4a] transition-transform duration-150 group-hover:scale-105">
                         <Flame className="w-5 h-5" />
                       </div>
-                      <span className="text-xs font-mono font-semibold text-amber-300 tabular-nums">
+                      <span className="text-xs font-mono font-semibold text-[#c49a4a] tabular-nums">
                         {totalSubjectiveQuestions} Q&amp;As
                       </span>
                     </div>
                     <div className="space-y-1.5 mt-4">
-                      <h2 className="text-base sm:text-lg font-bold text-white group-hover:text-amber-200 transition-colors">
+                      <h2 className="text-base sm:text-lg font-bold text-white group-hover:text-[#e6dcc0] transition-colors">
                         Subjective Fast-Learning
                       </h2>
                       <p className="text-sm text-slate-300 leading-relaxed">
@@ -536,7 +497,7 @@ export const Hero: React.FC<HeroProps> = ({
                   </div>
                   <div className="pt-4 mt-4 border-t border-white/10 flex items-center justify-between text-xs">
                     <span className="font-mono text-[12px] text-slate-500">Hooks · Rubric · Drill</span>
-                    <span className="font-semibold text-amber-300 group-hover:text-white inline-flex items-center gap-1">
+                    <span className="font-semibold text-[#c49a4a] group-hover:text-white inline-flex items-center gap-1">
                       <span>Fast-Prep</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1" />
                     </span>
@@ -550,18 +511,18 @@ export const Hero: React.FC<HeroProps> = ({
               {onOpenPastPapers && (
                 <SpotlightCard
                   onClick={onOpenPastPapers}
-                  spotlightColor="rgba(52, 211, 153, 0.14)"
-                  className="hybrid-sight group glass-panel-dark rounded-2xl p-4 sm:p-5 text-left transition-colors hover:border-[#C49A4A]/80 cursor-pointer flex items-center justify-between gap-4 flex-1 min-h-[168px] lg:min-h-0"
+                  spotlightColor="rgba(76, 122, 63, 0.16)"
+                  className="hybrid-sight group hybrid-hero-card rounded-2xl p-4 sm:p-5 text-left transition-colors hover:border-[#C49A4A]/80 cursor-pointer flex items-center justify-between gap-4 flex-1 min-h-[168px] lg:min-h-0"
                 >
                   <div className="flex items-start gap-3.5 min-w-0">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-500/18 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0 transition-transform duration-150 group-hover:scale-105">
+                    <div className="w-10 h-10 rounded-xl bg-[#4c7a3f]/25 border border-[#7fb069]/40 flex items-center justify-center text-[#7fb069] shrink-0 transition-transform duration-150 group-hover:scale-105">
                       <Files className="w-5 h-5" />
                     </div>
                     <div className="min-w-0 space-y-1">
-                      <div className="text-[12px] font-mono text-emerald-300 uppercase tracking-wider">
+                      <div className="text-[12px] font-mono text-[#7fb069] uppercase tracking-wider">
                         Moaaz &amp; Waqar · {totalCourses} Courses
                       </div>
-                      <h2 className="text-sm sm:text-base font-bold text-white group-hover:text-emerald-200 transition-colors">
+                      <h2 className="text-sm sm:text-base font-bold text-white group-hover:text-[#e6dcc0] transition-colors">
                         Solved Past Paper Bank
                       </h2>
                       <p className="text-xs text-slate-300 line-clamp-1">
@@ -569,25 +530,25 @@ export const Hero: React.FC<HeroProps> = ({
                       </p>
                     </div>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-emerald-300 group-hover:text-white group-hover:translate-x-1 transition-all shrink-0" />
+                  <ArrowRight className="w-4 h-4 text-[#7fb069] group-hover:text-white group-hover:translate-x-1 transition-all shrink-0" />
                 </SpotlightCard>
               )}
 
               {onOpenSimulator && (
                 <SpotlightCard
                   onClick={onOpenSimulator}
-                  spotlightColor="rgba(56, 189, 248, 0.14)"
-                  className="hybrid-sight group glass-panel-dark rounded-2xl p-4 sm:p-5 text-left transition-colors hover:border-sky-400/55 cursor-pointer flex items-center justify-between gap-4 flex-1 min-h-[168px] lg:min-h-0"
+                  spotlightColor="rgba(78, 122, 114, 0.16)"
+                  className="hybrid-sight group hybrid-hero-card rounded-2xl p-4 sm:p-5 text-left transition-colors hover:border-[#c49a4a]/80 cursor-pointer flex items-center justify-between gap-4 flex-1 min-h-[168px] lg:min-h-0"
                 >
                   <div className="flex items-start gap-3.5 min-w-0">
-                    <div className="w-10 h-10 rounded-xl bg-teal-500/18 border border-teal-400/30 flex items-center justify-center text-teal-300 shrink-0 transition-transform duration-150 group-hover:scale-105">
+                    <div className="w-10 h-10 rounded-xl bg-[#4e7a72]/25 border border-[#4e7a72]/50 flex items-center justify-center text-[#9fc4ba] shrink-0 transition-transform duration-150 group-hover:scale-105">
                       <Calculator className="w-5 h-5" />
                     </div>
                     <div className="min-w-0 space-y-1">
-                      <div className="text-[12px] font-mono text-teal-300 uppercase tracking-wider">
+                      <div className="text-[12px] font-mono text-[#9fc4ba] uppercase tracking-wider">
                         20% Two-Half Rule
                       </div>
-                      <h2 className="text-sm sm:text-base font-bold text-white group-hover:text-teal-200 transition-colors">
+                      <h2 className="text-sm sm:text-base font-bold text-white group-hover:text-[#e6dcc0] transition-colors">
                         Passing Marks Simulator
                       </h2>
                       <p className="text-xs text-slate-300 line-clamp-1">
@@ -595,7 +556,7 @@ export const Hero: React.FC<HeroProps> = ({
                       </p>
                     </div>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-teal-300 group-hover:text-white group-hover:translate-x-1 transition-all shrink-0" />
+                  <ArrowRight className="w-4 h-4 text-[#9fc4ba] group-hover:text-white group-hover:translate-x-1 transition-all shrink-0" />
                 </SpotlightCard>
               )}
             </div>
@@ -603,8 +564,6 @@ export const Hero: React.FC<HeroProps> = ({
         </motion.div>
       </section>
 
-      {/* Smooth Continuous Gliding Course Strip */}
-      <CourseMarquee items={marqueeItems} onSelectCourse={onCourseClick} />
     </>
   );
 };

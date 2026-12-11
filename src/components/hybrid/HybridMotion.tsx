@@ -46,6 +46,13 @@ export const HybridMotion: React.FC = () => {
     }, 900);
     // Absolute fallback: nothing remains invisible, ever.
     const absolute = window.setTimeout(() => revealEls.forEach(reveal), 6000);
+    // Focus-into-unreached force-reveal (F14): keyboard focus must never
+    // land on invisible content.
+    const onFocusIn = (e: FocusEvent) => {
+      const host = (e.target as HTMLElement).closest?.('[data-reveal]');
+      if (host) reveal(host as HTMLElement);
+    };
+    document.addEventListener('focusin', onFocusIn);
 
     // --- Counters: count to the true register value once visible ---
     const counters = Array.from(document.querySelectorAll<HTMLElement>('[data-count-to]'));
@@ -72,13 +79,22 @@ export const HybridMotion: React.FC = () => {
       // bottom passes 45% — the route/root finishes drawing mid-screen.
       return clamp01((vh * 0.85 - r.top) / Math.max(1, r.height + vh * 0.4));
     };
+    const germDayEls = Array.from(document.querySelectorAll<HTMLElement>('[data-germ-day]'));
+    const sowingMonths = Array.from(document.querySelectorAll<HTMLElement>('[data-sowing-month]'));
     const tick = (now: number) => {
+      if (document.hidden) { raf = window.requestAnimationFrame(tick); return; }
       const doc = document.documentElement;
       const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
       scrollP += (clamp01(window.scrollY / maxScroll) - scrollP) * 0.09;
       routeP += (sectionProgress('[data-route-section]') - routeP) * 0.09;
       germP += (sectionProgress('[data-germ-section]') - germP) * 0.09;
       root.style.setProperty('--hybrid-scroll', scrollP.toFixed(4));
+      // Germination day counter 0 -> 14, scrubbed with the route (103-2).
+      const germDay = String(Math.round(germP * 14));
+      germDayEls.forEach((el) => { if (el.textContent !== germDay) el.textContent = germDay; });
+      // Sowing calendar: scroll-linked month marker (103-1).
+      const scrollMonth = Math.min(11, Math.floor(scrollP * 12));
+      sowingMonths.forEach((el, i) => el.classList.toggle('is-scroll-month', i === scrollMonth));
       root.style.setProperty('--route-progress', routeP.toFixed(4));
       root.style.setProperty('--germ-progress', germP.toFixed(4));
 
@@ -105,6 +121,7 @@ export const HybridMotion: React.FC = () => {
       window.clearTimeout(watchdog);
       window.clearTimeout(absolute);
       observer?.disconnect();
+      document.removeEventListener('focusin', onFocusIn);
       root.classList.remove('hybrid-motion');
       root.style.removeProperty('--route-progress');
       root.style.removeProperty('--germ-progress');
