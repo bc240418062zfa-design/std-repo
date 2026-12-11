@@ -78,28 +78,28 @@ function safeJson(value: unknown): string {
 // Mirrors the .guide-link rule + break-words <p> in src/index.css /
 // src/pages/StudyGuidePage.tsx (React render parity).
 const GUIDE_CSS =
-  'body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0f172a;background:#fff;line-height:1.6}' +
-  '.guide-link{color:#1d4ed8;text-decoration:underline;font-weight:600;overflow-wrap:break-word}' +
-  'nav.breadcrumb a{color:#1d4ed8;text-decoration:underline}' +
-  'main.prerender-shell p a{color:#1d4ed8;text-decoration:underline;overflow-wrap:break-word}' +
-  'section.related p a{color:#1d4ed8;text-decoration:underline;font-weight:600;overflow-wrap:break-word}' +
-  'nav.prevnext a{color:#1d4ed8;text-decoration:underline;font-weight:700;overflow-wrap:break-word}' +
-  'header.prerender-shell{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid #e2e8f0;height:66px}' +
+  'body{margin:0;font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#4a4238;background:#f6f0df;line-height:1.65}' +
+  '.guide-link{color:#33524c;text-decoration:underline;font-weight:600;overflow-wrap:break-word}' +
+  'nav.breadcrumb a{color:#33524c;text-decoration:underline}' +
+  'main.prerender-shell p a{color:#33524c;text-decoration:underline;overflow-wrap:break-word}' +
+  'section.related p a{color:#33524c;text-decoration:underline;font-weight:600;overflow-wrap:break-word}' +
+  'nav.prevnext a{color:#1e2a30;text-decoration:underline;font-weight:700;overflow-wrap:break-word}' +
+  'header.prerender-shell{position:sticky;top:0;z-index:40;background:#fbf8ef;border-bottom:1px solid #c9b48a;height:66px}' +
   'header.prerender-shell nav{max-width:800px;margin:0 auto;height:64px;padding:0 1rem;display:flex;justify-content:space-between;align-items:center}' +
   'header.prerender-shell a.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}' +
-  'header.prerender-shell a.brand .wm{line-height:1}header.prerender-shell a.brand .wm b{display:block;font-weight:800;font-size:17px;letter-spacing:-.02em;color:#0f172a}' +
-  'header.prerender-shell a.brand .wm b em{font-style:normal;color:#1d4ed8}header.prerender-shell a.brand .wm small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.16em;color:#64748b;margin-top:2px}' +
+  'header.prerender-shell a.brand .wm{line-height:1}header.prerender-shell a.brand .wm b{display:block;font-weight:800;font-size:17px;letter-spacing:-.02em;color:#1e2a30}' +
+  'header.prerender-shell a.brand .wm b em{font-style:normal;color:#38602e}header.prerender-shell a.brand .wm small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.16em;color:#64748b;margin-top:2px}' +
   'header.prerender-shell .menu-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;min-height:44px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;color:#1e293b;font-size:12px;font-weight:600}' +
   'header.prerender-shell .nav-links{display:inline-flex;gap:14px;align-items:center}' +
   'header.prerender-shell .nav-links a{color:#475569;text-decoration:none;font-weight:600;font-size:13px;white-space:nowrap}' +
   '@media (max-width:760px){header.prerender-shell .nav-links{display:none}}' +
-  'header.prerender-shell .pbar{height:2px;background:linear-gradient(to right,#1d4ed8,#0ea5e9,#f59e0b)}' +
-  'main.prerender-shell{max-width:800px;margin:0 auto;padding:1.5rem 1rem 3rem}main.prerender-shell h1{font-size:1.5rem;line-height:1.3;overflow-wrap:break-word}' +
-  'main.prerender-shell h2{font-size:1.15rem;margin-top:2rem}main.prerender-shell h3{font-size:1rem;margin:.9rem 0 .2rem}main.prerender-shell p{margin:.6rem 0;overflow-wrap:break-word}' +
-  'main.prerender-shell table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}main.prerender-shell th,main.prerender-shell td{border:1px solid #e2e8f0;padding:.45rem .6rem;text-align:left}main.prerender-shell th{background:#f8fafc}' +
+  'header.prerender-shell .pbar{height:5px;background:repeating-linear-gradient(90deg,#4c7a3f 0 46px,#a97e2f 46px 92px,#4e7a72 92px 138px,#c9b48a 138px 184px)}' +
+  'main.prerender-shell{max-width:800px;margin:0 auto;padding:1.5rem 1rem 3rem}main.prerender-shell h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:2rem;line-height:1.15;overflow-wrap:break-word;color:#1e2a30}' +
+  'main.prerender-shell h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.65rem;line-height:1.15;margin-top:.4rem;color:#1e2a30}main.prerender-shell h3{font-size:1rem;margin:.9rem 0 .2rem;color:#1e2a30}main.prerender-shell p{margin:.6rem 0;overflow-wrap:break-word;max-width:68ch}' +
+  'main.prerender-shell table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.9375rem;font-variant-numeric:tabular-nums}main.prerender-shell th,main.prerender-shell td{border:1px solid #e2d5b8;padding:.55rem .75rem;text-align:left;overflow-wrap:break-word}main.prerender-shell th{background:#efe6d0;color:#1e2a30}main.prerender-shell tbody tr:nth-child(even) td{background:rgba(226,213,184,.3)}' +
   'main.prerender-shell ol,main.prerender-shell ul{padding-left:1.25rem}main.prerender-shell li{margin:.35rem 0}footer.prerender-shell{border-top:1px solid #e2e8f0;padding:1rem;text-align:center;font-size:.85rem;color:#64748b}' +
   'footer.prerender-shell a{color:#1d4ed8}nav.breadcrumb.prerender-shell{max-width:800px;margin:0 auto;padding:.7rem 1rem 0;font-size:.85rem;color:#64748b}' +
-  'main.prerender-shell section.related{margin-top:2rem;padding:1rem 1.25rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px}' +
+  'main.prerender-shell section.related{margin-top:2.5rem;padding:1.25rem;background:#fbf8ef;border:1.5px solid #c9b48a;border-top:3px solid #a97e2f;border-radius:10px}' +
   'main.prerender-shell nav.prevnext{display:flex;justify-content:space-between;gap:1rem;margin-top:2rem;font-size:.92rem}' +
   'html.dark body{background:#070D1A;color:#DCE5F2}' +
   'html.dark header.prerender-shell{background:#0A1328;border-color:#1E293B}' +
@@ -118,48 +118,52 @@ const GUIDE_CSS =
   // matching html.dark rule, mirroring the React tree's Tailwind
   // classes so both renders look the same in light and dark.
   'main.prerender-shell section{scroll-margin-top:84px}' +
-  'main.prerender-shell .glance-card{margin-top:1.5rem;padding:1.25rem;border:1px solid #e2e8f0;border-radius:16px;background:#f8fafc}' +
-  'main.prerender-shell .glance-card p.glance-title{font-weight:800;color:#0f172a;margin:0 0 .25rem}' +
+  'main.prerender-shell .glance-card{margin-top:1.5rem;padding:1.25rem;border:1.5px solid #c9b48a;border-radius:10px;background:#fbf8ef;background-image:repeating-linear-gradient(180deg,transparent 0 31px,rgba(169,126,47,.16) 31px 32px)}' +
+  'main.prerender-shell .glance-card p.glance-title{display:inline-block;padding:.3rem .8rem;border:1.5px solid #a97e2f;border-radius:4px;background:#f4efe3;box-shadow:inset 0 0 0 2px #fbf8ef;font-family:"IBM Plex Mono",monospace;font-size:.6875rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#7d5e22;margin:0 0 .6rem}' +
   'main.prerender-shell .glance-card p.glance-cap{color:#475569;font-size:.92rem;margin:0}' +
   'main.prerender-shell .glance-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}' +
-  'main.prerender-shell a.glance-chip{display:inline-block;padding:.45rem .8rem;border:1px solid #cbd5e1;border-radius:9999px;background:#fff;color:#334155;font-size:.88rem;font-weight:700;text-decoration:none}' +
-  'main.prerender-shell .sec-card{border:1px solid #e2e8f0;border-radius:16px;padding:1.25rem;margin-top:2rem;background:#fff}' +
+  'main.prerender-shell a.glance-chip{display:inline-flex;align-items:center;min-height:44px;padding:.45rem .9rem;border:1.5px solid #a97e2f;border-radius:4px;background:#f4efe3;box-shadow:inset 0 0 0 2px #fbf8ef;color:#46545c;font-family:"IBM Plex Mono",monospace;font-size:.8125rem;font-weight:600;text-decoration:none}' +
+  'main.prerender-shell .sec-card{border:1.5px solid #c9b48a;border-top:3px solid #a97e2f;border-radius:10px;padding:1.25rem;margin-top:2rem;background:#fbf8ef;box-shadow:0 12px 30px -22px rgba(30,42,48,.55)}' +
   'main.prerender-shell .sec-card h2{margin-top:.4rem}' +
-  'main.prerender-shell .sec-card-scope{border-color:#bfdbfe;background:#eff6ff}' +
-  'main.prerender-shell .sec-card-videos{border-color:#e2e8f0;background:#f0f9ff}' +
-  'main.prerender-shell .sec-card-plans{border-color:#fde68a;background:#fffbeb}' +
+  'main.prerender-shell .sec-card-scope{border-top-color:#4e7a72}' +
+  'main.prerender-shell .sec-card-videos{border-top-color:#33524c}' +
+  'main.prerender-shell .sec-card-plans{border-top-color:#4c7a3f}' +
   'main.prerender-shell .sec-eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .4rem}' +
-  'main.prerender-shell .sec-eyebrow-scope{color:#1d4ed8}' +
-  'main.prerender-shell .sec-eyebrow-videos{color:#0369a1}' +
-  'main.prerender-shell .sec-eyebrow-plans{color:#b45309}' +
+  'main.prerender-shell .sec-eyebrow-scope{color:#33524c}' +
+  'main.prerender-shell .sec-eyebrow-videos{color:#33524c}' +
+  'main.prerender-shell .sec-eyebrow-plans{color:#38602e}' +
   'main.prerender-shell .sec-eyebrow-muted{color:#64748b}' +
-  'main.prerender-shell .hub-hero{border:1px solid #e2e8f0;border-radius:24px;background:linear-gradient(135deg,#eff6ff,#eef2ff 55%,#f0f9ff);padding:1.75rem 1.5rem}' +
-  'main.prerender-shell .hub-eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1d4ed8;margin:0 0 .5rem}' +
+  'main.prerender-shell .hub-hero{border:1.5px solid #a97e2f;border-radius:14px;background:#14202a;background-image:radial-gradient(ellipse 85% 58% at 50% -18%,rgba(78,122,114,.28),transparent 72%),radial-gradient(rgba(239,230,208,.05) 1px,transparent 1px);background-size:auto,34px 34px;box-shadow:inset 0 0 0 5px rgba(169,126,47,.14);padding:2rem 1.5rem;color:#e6dcc0}main.prerender-shell .hub-hero h1{color:#f7efdb}main.prerender-shell .hub-hero p a{color:#c49a4a}' +
+  'main.prerender-shell .hub-eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.75rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#c49a4a;margin:0 0 .5rem}' +
   'main.prerender-shell .hub-stats{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}' +
-  'main.prerender-shell .hub-stat{display:inline-block;padding:.4rem .8rem;border:1px solid #e2e8f0;border-radius:9999px;background:#fff;color:#334155;font-size:.88rem;font-weight:700}' +
+  'main.prerender-shell .hub-stat{display:inline-block;padding:.4rem .8rem;border:1px solid rgba(196,154,74,.5);border-radius:4px;background:rgba(255,255,255,.05);color:#e6dcc0;font-family:"IBM Plex Mono",monospace;font-size:.8125rem;font-weight:600}' +
   'main.prerender-shell .hub-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1.5rem}' +
-  'main.prerender-shell .hub-step{padding:1rem;border:1px solid #e2e8f0;border-radius:12px;background:#fff}' +
+  'main.prerender-shell .hub-step{padding:1rem;border:1.5px solid #c9b48a;border-radius:10px;background:#fbf8ef}' +
   'main.prerender-shell .hub-step p{color:#475569;font-size:.92rem;margin:.3rem 0 0}' +
   'main.prerender-shell .hub-step p:first-child{color:#0f172a;font-weight:700;margin:0}' +
-  'main.prerender-shell .hub-step .step-n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:9999px;background:#1d4ed8;color:#fff;font-size:.75rem;font-weight:800;margin-right:.4rem}' +
-  'html.dark main.prerender-shell .glance-card{background:#0A1328;border-color:#1E293B}' +
+  'main.prerender-shell .hub-step .step-n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9999px;background:#fbf8ef;border:2px solid #a97e2f;color:#38602e;font-family:"IBM Plex Mono",monospace;font-size:.8125rem;font-weight:700;margin-right:.4rem}' +
+  'html.dark main.prerender-shell .glance-card{background:#322619;border-color:#4a3826}' +
   'html.dark main.prerender-shell .glance-card p.glance-title{color:#E8EEF7}' +
   'html.dark main.prerender-shell .glance-card p.glance-cap{color:#9AA8BF}' +
   'html.dark main.prerender-shell a.glance-chip{background:#0F1B2E;border-color:#334155;color:#B9C5D8}' +
-  'html.dark main.prerender-shell .sec-card{background:#0F1B2E;border-color:#1E293B}' +
-  'html.dark main.prerender-shell .sec-card-scope{background:rgba(29,78,216,0.12);border-color:rgba(59,130,246,0.35)}' +
-  'html.dark main.prerender-shell .sec-card-videos{background:rgba(14,165,233,0.10);border-color:#1E293B}' +
-  'html.dark main.prerender-shell .sec-card-plans{background:rgba(217,119,6,0.10);border-color:rgba(217,119,6,0.35)}' +
+  'html.dark main.prerender-shell .sec-card{background:#2b2117;border-color:#4a3826}' +
+  'html.dark main.prerender-shell .sec-card-scope{border-top-color:#4e7a72}' +
+  'html.dark main.prerender-shell .sec-card-videos{border-top-color:#33524c}' +
+  'html.dark main.prerender-shell .sec-card-plans{border-top-color:#7fb069}' +
   'html.dark main.prerender-shell .sec-eyebrow-scope{color:#7AA7F0}' +
   'html.dark main.prerender-shell .sec-eyebrow-videos{color:#38BDF8}' +
   'html.dark main.prerender-shell .sec-eyebrow-plans{color:#FBBF24}' +
   'html.dark main.prerender-shell .sec-eyebrow-muted{color:#8B9AB2}' +
-  'html.dark main.prerender-shell .hub-hero{background:linear-gradient(135deg,#132242,#132242 55%,#0A1328);border-color:#1E293B}' +
+  'html.dark main.prerender-shell .hub-hero{border-color:#a97e2f}' +
   'html.dark main.prerender-shell .hub-eyebrow{color:#7AA7F0}' +
   'html.dark main.prerender-shell .hub-stat{background:#0F1B2E;border-color:#1E293B;color:#B9C5D8}' +
-  'html.dark main.prerender-shell .hub-step{background:#0F1B2E;border-color:#1E293B}' +
+  'html.dark main.prerender-shell .hub-step{background:#322619;border-color:#4a3826}' +
   'html.dark main.prerender-shell .hub-step p{color:#9AA8BF}' +
-  'html.dark main.prerender-shell .hub-step p:first-child{color:#E8EEF7}';
+  'html.dark main.prerender-shell .hub-step p:first-child{color:#E8EEF7}' +
+  'main.prerender-shell .guide-hero{border:1.5px solid #a97e2f;border-radius:14px;background:#14202a;background-image:radial-gradient(ellipse 85% 58% at 50% -18%,rgba(78,122,114,.28),transparent 72%),radial-gradient(rgba(239,230,208,.05) 1px,transparent 1px);background-size:auto,34px 34px;box-shadow:inset 0 0 0 5px rgba(169,126,47,.14);padding:2rem 1.5rem;color:#e6dcc0}main.prerender-shell .guide-hero h1{color:#f7efdb;margin:.6rem 0}main.prerender-shell .guide-hero p{color:#e6dcc0}' +
+  'main.prerender-shell .code-holder{display:inline-block;padding:.3rem .8rem;border:1.5px solid #a97e2f;border-radius:4px;background:#f4efe3;box-shadow:inset 0 0 0 2px #fbf8ef;font-family:"IBM Plex Mono",monospace;font-size:.8125rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#7d5e22}' +
+  'main.prerender-shell .hub-card{padding:1.15rem;border:1.5px solid #c9b48a;border-radius:10px;background:#fbf8ef}main.prerender-shell .hub-card a{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.25rem;font-weight:700;color:#1e2a30;text-decoration:none}main.prerender-shell .hub-card .hub-meta{color:#46545c;font-family:"IBM Plex Mono",monospace;font-size:.8125rem;margin-top:.5rem;border-top:1px dotted #cfc3a8;padding-top:.5rem}' +
+  'html.dark main.prerender-shell .hub-card{background:#322619;border-color:#4a3826}html.dark main.prerender-shell .hub-card a{color:#f0e7d3}html.dark main.prerender-shell .hub-card .hub-meta{color:#b9c5d8;border-top-color:#4a3826}';
 
 const GTAG_HEAD = `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}"></script>
 <script>
@@ -321,15 +325,18 @@ function renderGuideBody(
   const packsHtml =
     mcqsPack || subjPack
       ? `<div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem;">
-        ${mcqsPack ? `<a href="/midterm-prep/${esc(mcqsPack.filename)}" style="display: inline-block; padding: 0.65rem 1rem; background: #1d4ed8; color: #ffffff; font-weight: 700; text-decoration: none; border-radius: 8px; font-size: 0.88rem; overflow-wrap: break-word; max-width: 100%;">${esc(mcqsPack.filename)} (${mcqsPack.itemCount} MCQs)</a>` : ''}
-        ${subjPack ? `<a href="/midterm-prep/${esc(subjPack.filename)}" style="display: inline-block; padding: 0.65rem 1rem; background: #b45309; color: #ffffff; font-weight: 700; text-decoration: none; border-radius: 8px; font-size: 0.88rem; overflow-wrap: break-word; max-width: 100%;">${esc(subjPack.filename)} (${subjPack.itemCount} Q&amp;As)</a>` : ''}
+        ${mcqsPack ? `<a href="/midterm-prep/${esc(mcqsPack.filename)}" style="display: inline-block; padding: 0.65rem 1rem; background: #4c7a3f; color: #f4efe3; font-weight: 700; text-decoration: none; border-radius: 2px; font-size: 0.88rem; overflow-wrap: break-word; max-width: 100%;">${esc(mcqsPack.filename)} (${mcqsPack.itemCount} MCQs)</a>` : ''}
+        ${subjPack ? `<a href="/midterm-prep/${esc(subjPack.filename)}" style="display: inline-block; padding: 0.65rem 1rem; background: #a97e2f; color: #241a05; font-weight: 700; text-decoration: none; border-radius: 2px; font-size: 0.88rem; overflow-wrap: break-word; max-width: 100%;">${esc(subjPack.filename)} (${subjPack.itemCount} Q&amp;As)</a>` : ''}
       </div>`
       : '';
 
   return `<nav class="breadcrumb prerender-shell" aria-label="Breadcrumb"><a href="/">Library</a> › <a href="/study-guides">Study Guides</a> › ${esc(guide.code)}</nav>
 <main class="prerender-shell" id="top">
+<header class="guide-hero">
+<span class="code-holder">${esc(guide.code)}</span>
 <h1>${esc(buildGuideH1(guide))}</h1>
-<p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">${esc(guide.code)}${guide.title ? ` – ${esc(guide.title)}` : ''} midterm study guide — scope, paper pattern, past-paper topics, videos and study plans, free on MIHORA VU.</p>
+<p style="font-size: 1.05rem; line-height: 1.6;">${esc(guide.code)}${guide.title ? ` – ${esc(guide.title)}` : ''} midterm study guide — scope, paper pattern, past-paper topics, videos and study plans, free on MIHORA VU.</p>
+</header>
 ${glanceHtml}
 ${sectionsHtml}
 <section class="related">
@@ -375,9 +382,10 @@ function buildHubPage(index: StudyGuideIndexEntry[], ctx: Ctx): string {
   const cards = index
     .map(
       (e) =>
-        `<div style="padding: 1rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
-          <a href="/study-guide/${esc(e.slug)}" style="text-decoration: none; font-weight: 700; color: #1d4ed8; font-size: 1.05rem;">${esc(e.code)}${e.title ? ` – ${esc(e.title)}` : ''}</a>
-          <div style="color: #64748b; font-size: 0.85rem; margin-top: 0.25rem;">${esc(guideDeptPrefix(e.code))} · ${e.sections} sections · Midterm Study Guide</div>
+        `<div class="hub-card">
+          <span class="code-holder">${esc(e.code)}</span>
+          <div style="margin-top: .6rem;"><a href="/study-guide/${esc(e.slug)}">${esc(e.code)}${e.title ? ` – ${esc(e.title)}` : ''}</a></div>
+          <div class="hub-meta">${esc(guideDeptPrefix(e.code))} · ${e.sections} sections · Midterm Study Guide</div>
         </div>`
     )
     .join('');
@@ -393,7 +401,7 @@ ${HEADER}
 <div class="hub-hero">
 <p class="hub-eyebrow">MIHORA VU · Prep Hub</p>
 <h1>VU Midterm Study Guides – ${index.length} Subjects</h1>
-<p data-speakable="true" style="color: #475569; font-size: 1.05rem; line-height: 1.6;">One midterm study guide per subject: scope, paper pattern, past-paper topics, videos and 1-day + 3-day study plans — free on MIHORA VU. Pick your course below, or start from the <a href="/prep-hub">Prep Hub</a> for solved MCQ &amp; subjective question banks.</p>
+<p data-speakable="true" style="font-size: 1.05rem; line-height: 1.6;">One midterm study guide per subject: scope, paper pattern, past-paper topics, videos and 1-day + 3-day study plans — free on MIHORA VU. Pick your course below, or start from the <a href="/prep-hub">Prep Hub</a> for solved MCQ &amp; subjective question banks.</p>
 <div class="hub-stats"><span class="hub-stat">${index.length} subjects</span><span class="hub-stat">1 guide per subject</span><span class="hub-stat">Free on MIHORA VU</span></div>
 </div>
 <div class="hub-steps">

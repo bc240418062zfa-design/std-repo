@@ -192,7 +192,7 @@ export const Hero: React.FC<HeroProps> = ({
         {/* Deterministic plotted star chart + static brass plate arcs.
             No random canvas, no aurora/orbital ambient loops (F4/F11). */}
         <CelestialStarfield density={1.1} />
-        <CelestialOrbitalRings />
+        <CelestialOrbitalRings className="[mask-image:radial-gradient(ellipse_42rem_16rem_at_50%_27rem,transparent_55%,#000_82%)] [-webkit-mask-image:radial-gradient(ellipse_42rem_16rem_at_50%_27rem,transparent_55%,#000_82%)]" />
         {/* Sextant sighting ceremony: arc, Vega/Deneb/Altair, cocked hat */}
         <SextantSighting />
 
