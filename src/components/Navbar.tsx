@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence, useScroll, useSpring } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import { MihoraLogo } from './MihoraLogo';
 import { ThemeToggle } from './ThemeToggle';
 import { useTheme } from '../utils/theme';
@@ -56,13 +56,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   const isDark = theme === 'dark';
   const dropdownRef = useRef<HTMLDivElement>(null);
   const toolsDropdownRef = useRef<HTMLDivElement>(null);
-
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 260,
-    damping: 32,
-    restDelta: 0.001
-  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -162,14 +155,14 @@ export const Navbar: React.FC<NavbarProps> = ({
     {
       id: 'handbook',
       href: '/handbook',
-      icon: <GraduationCap className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />,
+      icon: <GraduationCap className="w-4 h-4 text-[#7d5e22] shrink-0 mt-0.5" />,
       title: 'VU Handbook & FAQs',
       desc: 'Official rules, grading scheme & policies'
     },
     {
       id: 'simulator',
       href: '/simulator',
-      icon: <Calculator className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />,
+      icon: <Calculator className="w-4 h-4 text-[#7d5e22] shrink-0 mt-0.5" />,
       title: 'Passing Marks Simulator',
       desc: 'VU 20% two-half rule & target calculator'
     },
@@ -190,7 +183,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     {
       id: 'cs619-guide',
       href: '/cs619-guide',
-      icon: <FolderGit2 className="w-4 h-4 text-sky-700 shrink-0 mt-0.5" />,
+      icon: <FolderGit2 className="w-4 h-4 text-[#33524c] shrink-0 mt-0.5" />,
       title: 'CS619 FYP Capstone Hub',
       desc: 'Project milestones & viva preparation'
     }
@@ -202,6 +195,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         scrolled ? 'shadow-[0_10px_34px_-16px_rgba(20,32,42,0.35)]' : ''
       }`}
     >
+      <a href="#main-content" className="hybrid-skip-link">Skip to main content</a>
       {/* Approved banner — homepage only, slim ink strip, exact text,
           counts computed from the prep register. */}
       {currentPage === 'home' && (
@@ -231,7 +225,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.97 }}
           transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-          className="focus-visible:ring-2 focus-visible:ring-blue-600 rounded-lg whitespace-nowrap shrink-0"
+          className="rounded-lg whitespace-nowrap shrink-0"
           aria-label="Mihora Study Library Home"
         >
           <MihoraLogo variant={isDark ? 'white' : 'dark'} size="sm" />
@@ -252,6 +246,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.96 }}
                 className={`hybrid-navlink shrink-0 cursor-pointer ${active ? 'is-active' : ''}`}
+                data-sight={`Waypoint · ${link.label}`}
                 aria-current={active ? 'page' : undefined}
               >
                 <span>{link.label}</span>
@@ -276,14 +271,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span>More</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
-                  toolsDropdownOpen ? 'rotate-180 text-blue-600' : ''
+                  toolsDropdownOpen ? 'rotate-180 text-[#7d5e22]' : ''
                 }`}
               />
               {isToolsActive && (
                 <motion.span
                   layoutId="navbar-active-underline"
                   transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  className="absolute inset-x-0 -bottom-[1px] h-0.5 bg-blue-700 rounded-full"
+                  className="absolute inset-x-0 -bottom-[1px] h-0.5 bg-[var(--brass)] rounded-full"
                 />
               )}
             </motion.button>
@@ -339,14 +334,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span>Portal Info</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
-                  moreDropdownOpen ? 'rotate-180 text-blue-600' : ''
+                  moreDropdownOpen ? 'rotate-180 text-[#7d5e22]' : ''
                 }`}
               />
               {isMoreActive && (
                 <motion.span
                   layoutId="navbar-active-underline"
                   transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  className="absolute inset-x-0 -bottom-[1px] h-0.5 bg-blue-700 rounded-full"
+                  className="absolute inset-x-0 -bottom-[1px] h-0.5 bg-[var(--brass)] rounded-full"
                 />
               )}
             </motion.button>
@@ -398,7 +393,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       currentPage === 'sitemap' ? 'bg-slate-100 text-slate-950' : 'hover:bg-slate-50 text-slate-700'
                     }`}
                   >
-                    <Network className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
+                    <Network className="w-4 h-4 text-[#7d5e22] shrink-0 mt-0.5" />
                     <div>
                       <div className="text-xs font-semibold text-slate-900">Curriculum Directory</div>
                       <div className="text-[12px] text-slate-500 mt-0.5">All {coursesData.length} subjects grouped by faculty</div>
@@ -470,13 +465,9 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      {/* Seed-packet stripe + brass reading-progress rule */}
+      {/* Seed-packet stripe. Progress is the pinned compass bearing +
+          SAILED / DIST TO NEXT WAYPOINT readout, not a % bar (F3). */}
       <div className="hybrid-stripe" aria-hidden="true" />
-      <motion.div
-        style={{ scaleX }}
-        className="h-[2px] w-full origin-left bg-[var(--brass)]"
-        aria-hidden="true"
-      />
 
       {/* Animated Mobile Navigation Drawer */}
       <AnimatePresence>
@@ -565,10 +556,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                     }`}
                   >
                     <span className="flex items-center gap-3">
-                      <GraduationCap className="w-4 h-4 text-blue-700" />
+                      <GraduationCap className="w-4 h-4 text-[#7d5e22]" />
                       <span>Prep Hub</span>
                     </span>
-                    <span className="text-xs font-mono text-blue-700 tabular-nums">{getAllMidtermPrepEntries().length.toLocaleString()} Packs</span>
+                    <span className="text-xs font-mono text-[#7d5e22] tabular-nums">{getAllMidtermPrepEntries().length.toLocaleString()} Packs</span>
                   </a>
 
                   <a
@@ -579,7 +570,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     }`}
                   >
                     <span className="flex items-center gap-3">
-                      <ListChecks className="w-4 h-4 text-blue-700" />
+                      <ListChecks className="w-4 h-4 text-[#7d5e22]" />
                       <span>Interactive MCQs</span>
                     </span>
                     <span className="text-xs font-mono text-slate-500 tabular-nums">

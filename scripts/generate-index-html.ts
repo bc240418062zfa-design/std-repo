@@ -46,11 +46,37 @@ const TOP_FEATURED = [
   'ACC311', 'ACC501', 'STA301', 'ECO401', 'ISL202', 'PAK301', 'PHY101'
 ];
 
+const PACKET_COURSES = ['CS101', 'MTH101', 'ENG101', 'PSY101', 'MGT101', 'CS201', 'MTH202', 'ENG201'];
+const packetsHtml = PACKET_COURSES.map((code) => {
+  const course = courses.find((c) => c.code === code);
+  const mine = midtermIndex.filter((e) => e.courseCode === code);
+  const mcqs = mine.reduce((sum, e) => sum + (e.kind === 'mcqs' ? e.itemCount : 0), 0);
+  return `<a href="/courses/${code.toLowerCase()}" style="display:block;background:#FBF8EF;border:1.5px solid #C9B48A;border-radius:10px;padding:1.1rem;text-decoration:none;color:#1E2A30;">
+    <span style="display:inline-block;border:1.5px solid #A97E2F;border-radius:4px;background:#F4EFE3;padding:0.25rem 0.7rem;font-family:'IBM Plex Mono',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;color:#7D5E22;">${code}</span>
+    <span style="display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.55rem;font-weight:600;margin-top:0.6rem;line-height:1.15;">${course?.title ?? code}</span>
+    <span style="display:block;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color:#4A4238;margin-top:0.2rem;">${course?.faculty ?? ''}</span>
+    <span style="display:block;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;margin-top:0.8rem;line-height:1.9;">Prep packs <strong>${mine.length.toLocaleString()}</strong><br/>Pack MCQs <strong>${mcqs.toLocaleString()}</strong><br/>Library files <strong>${(course?.fileCount ?? 0).toLocaleString()}</strong></span>
+    <span style="display:block;margin-top:0.7rem;font-weight:700;color:#38602E;">Sow this course →</span>
+  </a>`;
+}).join('');
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const seasonFor = (m: number) => ([0,1,6,7].includes(m) ? 'sow' : [2,8].includes(m) ? 'grow' : [3,4,9,10].includes(m) ? 'harvest' : 'rest');
+const seasonMeta: Record<string, { label: string; count: number; bg: string }> = {
+  sow: { label: 'Sow · midterm', count: midtermPacks, bg: 'rgba(76,122,63,0.35)' },
+  grow: { label: 'Grow · practice', count: totalPackMcqs, bg: 'rgba(78,122,114,0.3)' },
+  harvest: { label: 'Harvest · finalterm', count: finaltermPacks, bg: 'rgba(201,180,138,0.32)' },
+  rest: { label: 'Rest · guides', count: TOTAL_GUIDES, bg: 'rgba(239,230,208,0.07)' }
+};
+const sowingHtml = MONTHS.map((month, i) => {
+  const meta = seasonMeta[seasonFor(i)];
+  return `<li style="list-style:none;border:1.5px solid rgba(201,180,138,0.5);border-radius:4px;background:${meta.bg};padding:0.55rem;min-height:76px;"><span style="display:block;font-family:'IBM Plex Mono',monospace;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;font-size:0.8rem;">${month}</span><span style="display:block;font-size:0.7rem;color:#E6DCC0;margin-top:0.2rem;">${meta.label}</span><span style="display:block;font-family:'IBM Plex Mono',monospace;font-weight:700;color:#C49A4A;margin-top:0.5rem;font-size:0.78rem;">${meta.count.toLocaleString()}</span></li>`;
+}).join('');
+
 const featuredHtml = TOP_FEATURED.map(code => {
   const match = courses.find(c => c.code === code);
   const title = match ? match.title : code;
   return `
-    <a href="/courses/${code.toLowerCase()}" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
+    <a href="/courses/${code.toLowerCase()}" style="padding: 0.6rem 1rem; background: #FBF8EF; border: 1.5px solid #C9B48A; border-radius: 4px; color: #7D5E22; text-decoration: none; font-weight: 700; font-size: 0.95rem; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
       ${code} – ${title}
     </a>
   `;
@@ -302,21 +328,22 @@ const fullHtml = `<!doctype html>
     <noscript>
     <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
       <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
-      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
-      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off — the library below still works</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">The full catalogue, packets, route and guides are printed on this page without JavaScript. Interactive search and quizzes need it turned on; every link below works as it is.</p>
       <p style="margin: 0; font-size: 14px; line-height: 2;">
-        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        <a href="/" style="color: #38602E; font-weight: 700;">MIHORA VU Homepage</a>
         &nbsp;&middot;&nbsp;
-        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        <a href="/prep-hub" style="color: #38602E; font-weight: 700;">Prep Hub</a>
         &nbsp;&middot;&nbsp;
-        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        <a href="/mcqs" style="color: #38602E; font-weight: 700;">MCQ Bank</a>
         &nbsp;&middot;&nbsp;
-        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+        <a href="/courses" style="color: #38602E; font-weight: 700;">All Courses</a>
       </p>
     </div>
     </noscript>
     <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
     <div id="root">
+      <a href="#main-content" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">Skip to main content</a>
       <header class="shell-header" style="position: sticky; top: 0; z-index: 40; background: #FBF8EF; border-bottom: 1px solid #C9B48A;">
         <div style="background: #14202A; color: #F3EAD2; text-align: center; padding: 8px 16px; font-family: Archivo, sans-serif; font-size: 15px; line-height: 1.45;">
           <span style="display: inline-block; padding: 1px 7px; background: #C49A4A; color: #241A05; font-size: 12px; font-weight: 800; border-radius: 4px; letter-spacing: 0.08em; margin-right: 8px;">NEW</span>
@@ -325,11 +352,11 @@ const fullHtml = `<!doctype html>
         </div>
         <nav style="max-width: 1200px; margin: 0 auto; height: 64px; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; font-family: sans-serif;">
           <a href="/" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; white-space: nowrap;">
-            <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#1E3A8A"/><path d="M17 44V22L32 34L47 22V44" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="19" r="3.5" fill="#D97706"/></svg>
-            <span style="line-height: 1;"><span style="display: block; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; color: #0f172a;">MIHORA <span style="color: #1d4ed8;">VU</span></span><span style="display: block; font-size: 9.5px; font-weight: 600; letter-spacing: 0.16em; color: #64748b; margin-top: 2px;">STUDY LIBRARY</span></span>
+            <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#14202A"/><circle cx="32" cy="32" r="26" fill="none" stroke="#A97E2F" stroke-width="2" stroke-dasharray="3 5"/><path d="M17 44V22L32 34L47 22V44" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="19" r="3.5" fill="#C8451B"/></svg>
+            <span style="line-height: 1;"><span style="display: block; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; color: #0f172a;">MIHORA <span style="color: #A97E2F;">VU</span></span><span style="display: block; font-size: 9.5px; font-weight: 600; letter-spacing: 0.16em; color: #64748b; margin-top: 2px;">STUDY LIBRARY</span></span>
           </a>
           <span class="shell-nav-links" style="display: inline-flex; align-items: center; gap: 1.1rem; font-size: 15px; font-weight: 550;">
-            <a href="/" style="color: #1E2A30; text-decoration: none; white-space: nowrap;">✦ Library</a>
+            <a href="/" aria-current="page" style="color: #1E2A30; text-decoration: none; white-space: nowrap; border:1.5px solid #A97E2F;border-radius:4px;background:#F4EFE3;padding:0.35rem 0.7rem;">✦ Library</a>
             <a href="/prep-hub" style="color: #46545C; text-decoration: none; white-space: nowrap;">Prep Hub</a>
             <a href="/courses" style="color: #46545C; text-decoration: none; white-space: nowrap;">Courses</a>
             <a href="/mcqs" style="color: #46545C; text-decoration: none; white-space: nowrap;">MCQs</a>
@@ -342,7 +369,7 @@ const fullHtml = `<!doctype html>
         <div style="height: 5px; background: repeating-linear-gradient(90deg, #4C7A3F 0 46px, #A97E2F 46px 92px, #4E7A72 92px 138px, #C9B48A 138px 184px);"></div>
       </header>
 
-      <main style="max-width: 1200px; margin: 1.25rem auto 2rem; padding: 0 1rem; font-family: Archivo, sans-serif;">
+      <main id="main-content" style="max-width: 1200px; margin: 1.25rem auto 2rem; padding: 0 1rem; font-family: Archivo, sans-serif;">
         <section style="background: #14202A; color: #F7EFDB; border: 1.5px solid #A97E2F; border-radius: 14px; padding: 2.2rem 1.4rem; text-align: center; box-shadow: inset 0 0 0 5px rgba(169,126,47,0.14);">
           <p style="font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.18em; color: #C49A4A; margin: 0 0 0.7rem;">
             MIHORA STUDY LIBRARY &middot; VIRTUAL UNIVERSITY &middot; ${courses.length} COURSES &middot; ${TOTAL_RESOURCES.toLocaleString()} VERIFIED DOCUMENTS
@@ -380,18 +407,47 @@ const fullHtml = `<!doctype html>
             <span style="display: block; margin-top: 1rem; color: #F7EFDB;">Open the drawer →</span>
           </a>
         </section>
+        <section aria-labelledby="shell-packets" style="margin-top:2.2rem;">
+          <span style="display:inline-block;border:1.5px solid #A97E2F;border-radius:4px;background:#F4EFE3;padding:0.3rem 0.8rem;font-family:'IBM Plex Mono',monospace;font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#7D5E22;">Seed Packets · Most Sown Courses</span>
+          <h2 id="shell-packets" style="font-family:'Cormorant Garamond',Georgia,serif;font-size:2.4rem;font-weight:600;color:#1E2A30;margin:0.6rem 0 1rem;">Pick a packet, plant the semester</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;">${packetsHtml}</div>
+        </section>
+        <section aria-labelledby="shell-route" style="margin-top:2.2rem;text-align:center;">
+          <span style="display:inline-block;border:1.5px solid #A97E2F;border-radius:4px;background:#F4EFE3;padding:0.3rem 0.8rem;font-family:'IBM Plex Mono',monospace;font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#7D5E22;">The Study Route · Seed → Landfall</span>
+          <h2 id="shell-route" style="font-family:'Cormorant Garamond',Georgia,serif;font-size:2.4rem;font-weight:600;color:#1E2A30;margin:0.6rem 0 1rem;">Search → Packet → Practice → Revision</h2>
+          <p style="font-family:'IBM Plex Mono',monospace;color:#7D5E22;letter-spacing:0.1em;">GERMINATION · DAY 14 / 14 · SEED → ROOT → SHOOT</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;text-align:center;">
+            <article style="background:#FBF8EF;border:1.5px solid #C9B48A;border-radius:14px;padding:1.2rem;"><p style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;letter-spacing:0.16em;color:#7D5E22;">SEED · WAYPOINT 1 · DAY 0</p><h3 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.8rem;margin:0.3rem 0;">Search</h3><p style="color:#46545C;line-height:1.6;">Find your course code — the packet is already catalogued.</p></article>
+            <article style="background:#FBF8EF;border:1.5px solid #C9B48A;border-radius:14px;padding:1.2rem;"><p style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;letter-spacing:0.16em;color:#7D5E22;">GERMINATION · WAYPOINT 2 · DAY 3</p><h3 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.8rem;margin:0.3rem 0;">Packet</h3><p style="color:#46545C;line-height:1.6;">Open the midterm or finalterm drawer for that course.</p></article>
+            <article style="background:#FBF8EF;border:1.5px solid #C9B48A;border-radius:14px;padding:1.2rem;"><p style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;letter-spacing:0.16em;color:#7D5E22;">SHOOT · WAYPOINT 3 · DAY 7</p><h3 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.8rem;margin:0.3rem 0;">Practice</h3><p style="color:#46545C;line-height:1.6;">Work the MCQs and subjective questions with instant checks.</p></article>
+            <article style="background:#FBF8EF;border:1.5px solid #C9B48A;border-radius:14px;padding:1.2rem;"><p style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;letter-spacing:0.16em;color:#7D5E22;">LANDFALL · WAYPOINT 4 · DAY 14</p><h3 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.8rem;margin:0.3rem 0;">Revision</h3><p style="color:#46545C;line-height:1.6;">Retry only what you missed, then sit the paper calm.</p></article>
+          </div>
+        </section>
+        <section aria-labelledby="shell-guides" style="margin-top:2.2rem;background:#14202A;border:1.5px solid #A97E2F;border-radius:14px;padding:1.8rem;color:#F3EAD2;">
+          <span style="display:inline-block;border:1.5px solid #A97E2F;border-radius:4px;background:#F4EFE3;padding:0.3rem 0.8rem;font-family:'IBM Plex Mono',monospace;font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#7D5E22;">Study Guides · Sowing Calendar</span>
+          <h2 id="shell-guides" style="font-family:'Cormorant Garamond',Georgia,serif;font-size:2.4rem;font-weight:600;margin:0.7rem 0;">${TOTAL_GUIDES.toLocaleString()} midterm study guides, one per subject</h2>
+          <p style="color:#E6DCC0;line-height:1.65;max-width:68ch;">Short, calm guides that tell you what to study first — open yours before the paper, not the night before. <a href="/study-guides" style="color:#C49A4A;font-weight:700;">Open study guides →</a></p>
+          <ol style="display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:0.5rem;margin:1.4rem 0 0;padding:0;">${sowingHtml}</ol>
+          <p style="color:#E6DCC0;font-size:0.88rem;line-height:1.65;max-width:68ch;">Sowing calendar — a study rhythm, not VU dates: sow windows carry the ${midtermPacks.toLocaleString()} midterm packs, harvest windows the ${finaltermPacks.toLocaleString()} finalterm packs, rest months the ${TOTAL_GUIDES.toLocaleString()} guides.</p>
+        </section>
+        <footer style="margin-top:2.4rem;background:#14202A;border-radius:14px;padding:2rem 1.4rem;text-align:center;color:#F3EAD2;">
+          <span style="display:inline-block;border:1.5px solid #A97E2F;border-radius:4px;background:#F4EFE3;padding:0.3rem 0.8rem;font-family:'IBM Plex Mono',monospace;font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#7D5E22;">Drawer · MIHORA Study Library</span>
+          <div style="height:3px;max-width:560px;margin:1.2rem auto;background:linear-gradient(90deg,transparent,#A97E2F 18%,#C49A4A 50%,#A97E2F 82%,transparent);"></div>
+          <p style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.7rem;margin:0;">Plotted, sighted and corrected by hand — sail well, and sit the paper calm.</p>
+          <p style="font-family:'IBM Plex Mono',monospace;font-size:0.82rem;letter-spacing:0.1em;color:#CFC3A8;">${totalPackMcqs.toLocaleString()} MCQs · ${totalPacks.toLocaleString()} packs · ${courses.length.toLocaleString()} courses · ${TOTAL_GUIDES.toLocaleString()} guides · ${TOTAL_RESOURCES.toLocaleString()} documents</p>
+        </footer>
         <p style="margin-top: 1.4rem; font-size: 1rem; color: #46545C; line-height: 1.7;">
           Official MIHORA TECH academic repository offering ${TOTAL_RESOURCES.toLocaleString()}+ verified study documents for all ${courses.length}+ Virtual University of Pakistan courses. Access <strong>VU Assignment Solution 2026 (Latest Session)</strong>, Moaaz &amp; Waqar Siddhu solved midterm &amp; final papers, lecture handouts, and quizzes with 100% direct high-speed links. <a href="/study-guides" style="color: #38602E; font-weight: 700;">${TOTAL_GUIDES.toLocaleString()} midterm study guides</a> — one per subject.
         </p>
 
         <!-- Hero quick collections (prerendered from Hero.tsx — real links for crawlers) -->
         <div style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.65rem;">
-          <a href="/vu-assignment-solution-2026" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Assignments 2026</a>
-          <a href="/past-papers" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Moaaz Papers</a>
-          <a href="/past-papers" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Waqar Siddhu</a>
-          <a href="/prep-hub" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Midterms</a>
-          <a href="/past-papers" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Final Term</a>
-          <a href="/vu-handouts-pdf" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Handouts</a>
+          <a href="/vu-assignment-solution-2026" style="padding: 0.6rem 1rem; background: #FBF8EF; border: 1.5px solid #C9B48A; border-radius: 4px; color: #7D5E22; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Assignments 2026</a>
+          <a href="/past-papers" style="padding: 0.6rem 1rem; background: #FBF8EF; border: 1.5px solid #C9B48A; border-radius: 4px; color: #7D5E22; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Moaaz Papers</a>
+          <a href="/past-papers" style="padding: 0.6rem 1rem; background: #FBF8EF; border: 1.5px solid #C9B48A; border-radius: 4px; color: #7D5E22; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Waqar Siddhu</a>
+          <a href="/prep-hub" style="padding: 0.6rem 1rem; background: #FBF8EF; border: 1.5px solid #C9B48A; border-radius: 4px; color: #7D5E22; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Midterms</a>
+          <a href="/past-papers" style="padding: 0.6rem 1rem; background: #FBF8EF; border: 1.5px solid #C9B48A; border-radius: 4px; color: #7D5E22; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Final Term</a>
+          <a href="/vu-handouts-pdf" style="padding: 0.6rem 1rem; background: #FBF8EF; border: 1.5px solid #C9B48A; border-radius: 4px; color: #7D5E22; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Handouts</a>
         </div>
 
         <!-- Hero studio dock (prerendered from Hero.tsx) -->
