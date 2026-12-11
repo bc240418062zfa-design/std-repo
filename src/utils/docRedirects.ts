@@ -638,6 +638,9 @@ export const SITE_REDIRECTS: Readonly<Record<string, string>> = {
   // by the new /prep-hub. The old hub URL redirects here; the individual
   // pack pages (/midterm-prep/<CODE>-...-MCQs.pdf) are untouched.
   '/midterm-prep': '/prep-hub',
+  // /midterm-prep-2026 was a second legacy hub URL; it redirects to the
+  // Prep Hub too (audit 11 Dec 2026 — it previously served the 404 shell).
+  '/midterm-prep-2026': '/prep-hub',
 };
 
 export function getDocRedirectTarget(slug: string): string | null {

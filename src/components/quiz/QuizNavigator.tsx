@@ -26,6 +26,14 @@ export interface QuizNavigatorProps {
   onJump: (index: number) => void;
   /** Accessible name, e.g. "Question map". */
   label?: string;
+  /**
+   * Legend wording override. Subjective decks mark questions "Mastered"
+   * (no wrong state exists there), so they relabel the green entry and
+   * hide the missed entry. Defaults keep the MCQ wording.
+   */
+  legendLabels?: { correct?: string; wrong?: string; flagged?: string };
+  /** Which legend entries to show. Defaults to all three. */
+  legendItems?: Array<'correct' | 'wrong' | 'flagged'>;
 }
 
 const CELL_CLASS: Record<NavigatorItemState, string> = {
@@ -36,12 +44,20 @@ const CELL_CLASS: Record<NavigatorItemState, string> = {
   flagged: 'qnav__cell--flagged'
 };
 
+const DEFAULT_LEGEND_ITEMS: Array<'correct' | 'wrong' | 'flagged'> = [
+  'correct',
+  'wrong',
+  'flagged'
+];
+
 export const QuizNavigator: React.FC<QuizNavigatorProps> = ({
   items,
   currentIndex,
   pageSize = 100,
   onJump,
-  label = 'Question map'
+  label = 'Question map',
+  legendLabels,
+  legendItems = DEFAULT_LEGEND_ITEMS
 }) => {
   const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
   const initialPage = Math.min(totalPages - 1, Math.floor(currentIndex / pageSize));
@@ -113,18 +129,24 @@ export const QuizNavigator: React.FC<QuizNavigatorProps> = ({
       )}
 
       <div className="qnav__legend">
-        <span className="qnav__legend-item">
-          <CheckCircle2 className="qnav__legend-icon qnav__legend-icon--correct" aria-hidden="true" />
-          Correct
-        </span>
-        <span className="qnav__legend-item">
-          <XCircle className="qnav__legend-icon qnav__legend-icon--wrong" aria-hidden="true" />
-          Missed
-        </span>
-        <span className="qnav__legend-item">
-          <span className="qnav__legend-dot" aria-hidden="true" />
-          Flagged
-        </span>
+        {legendItems.includes('correct') && (
+          <span className="qnav__legend-item">
+            <CheckCircle2 className="qnav__legend-icon qnav__legend-icon--correct" aria-hidden="true" />
+            {legendLabels?.correct ?? 'Correct'}
+          </span>
+        )}
+        {legendItems.includes('wrong') && (
+          <span className="qnav__legend-item">
+            <XCircle className="qnav__legend-icon qnav__legend-icon--wrong" aria-hidden="true" />
+            {legendLabels?.wrong ?? 'Missed'}
+          </span>
+        )}
+        {legendItems.includes('flagged') && (
+          <span className="qnav__legend-item">
+            <span className="qnav__legend-dot" aria-hidden="true" />
+            {legendLabels?.flagged ?? 'Flagged'}
+          </span>
+        )}
       </div>
     </div>
   );

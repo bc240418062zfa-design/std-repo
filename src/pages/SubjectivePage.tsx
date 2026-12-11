@@ -33,6 +33,14 @@ import coursesData from '../data/courses.json';
 import { reviewsIndex } from '../utils/reviewsClient';
 import { Course, SubjectiveMarks, SubjectiveQuestion, SubjectiveSet } from '../types';
 import { CelestialOrbitalRings, CelestialDivider } from '../components/CelestialBackdrop';
+import {
+  MasteryRing,
+  QuizNavigator,
+  QuizProgress,
+  QuizReveal,
+  QuizShell
+} from '../components/quiz';
+import type { NavigatorItem } from '../components/quiz';
 
 interface SubjectivePageProps {
   activeSetId: string | null;
@@ -114,63 +122,6 @@ function getMarksStyle(marks: SubjectiveMarks): { label: string; colorClass: str
     colorClass: 'text-emerald-700'
   };
 }
-
-interface MasteryRingProps {
-  percent: number;
-  size?: number;
-  strokeWidth?: number;
-  trackColor?: string;
-  strokeColor?: string;
-  labelColor?: string;
-  sublabel?: string;
-}
-
-const MasteryRing: React.FC<MasteryRingProps> = ({
-  percent,
-  size = 76,
-  strokeWidth = 6,
-  trackColor = 'rgba(148,163,184,0.22)',
-  strokeColor = '#38BDF8',
-  labelColor = 'text-white',
-  sublabel
-}) => {
-  const radius = (size - strokeWidth) / 2;
-  const circumference = 2 * Math.PI * radius;
-  const clamped = Math.max(0, Math.min(100, percent));
-  const offset = circumference - (clamped / 100) * circumference;
-
-  return (
-    <div className="relative inline-flex items-center justify-center shrink-0" style={{ width: size, height: size }}>
-      <svg width={size} height={size} className="-rotate-90" aria-hidden="true">
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          fill="transparent"
-          stroke={trackColor}
-          strokeWidth={strokeWidth}
-        />
-        <motion.circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          fill="transparent"
-          stroke={strokeColor}
-          strokeWidth={strokeWidth}
-          strokeLinecap="round"
-          strokeDasharray={circumference}
-          initial={{ strokeDashoffset: circumference }}
-          animate={{ strokeDashoffset: offset }}
-          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-        />
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
-        <span className={`font-mono font-bold text-sm tabular-nums ${labelColor}`}>{clamped}%</span>
-        {sublabel && <span className="text-[12px] uppercase tracking-wider text-slate-400 mt-0.5">{sublabel}</span>}
-      </div>
-    </div>
-  );
-};
 
 export const SubjectivePage: React.FC<SubjectivePageProps> = ({
   activeSetId,
@@ -725,23 +676,18 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                         </div>
 
                         <div className="space-y-4">
-                          <div className="space-y-1.5">
-                            <div className="flex items-center justify-between text-xs font-mono text-slate-500 tabular-nums">
-                              <span>
+                          <QuizProgress
+                            current={masteredCount}
+                            total={set.questions.length}
+                            label={`${masteredCount} of ${set.questions.length} mastered in ${set.courseCode}`}
+                            countText={
+                              <>
                                 <strong className="text-[#0D1B2A]">{masteredCount}</strong>/{set.questions.length} mastered
-                              </span>
-                              <span>{pct > 0 ? `${pct}% ready` : 'Flash · Cram · Drill'}</span>
-                            </div>
-                            <div className="h-2 w-full rounded-full bg-[#F3EFE6] overflow-hidden">
-                              <motion.div
-                                className={`h-full rounded-full ${theme.accentBar}`}
-                                initial={{ width: 0 }}
-                                whileInView={{ width: `${pct}%` }}
-                                viewport={{ once: true, amount: 'some' }}
-                                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                              />
-                            </div>
-                          </div>
+                                {' · '}
+                                {pct > 0 ? `${pct}% ready` : 'Flash · Cram · Drill'}
+                              </>
+                            }
+                          />
 
                           <a
                             href={`/subjective/${set.id}`}
@@ -860,7 +806,6 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
   // =========================================================================
   // VIEW 2: DEDICATED SUBJECTIVE FAST-LEARNING STUDIO (/subjective/<setId>)
   // =========================================================================
-  const courseTheme = getCourseTheme(activeSet.courseCode);
   const isCopiedActive = copiedSetId === activeSet.id;
   const otherSets = subjectiveSets.filter((s) => s.id !== activeSet.id);
   const positionPct =
@@ -1020,7 +965,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                     setCurrentIndex(0);
                   }}
                   placeholder={`Search ${activeSet.courseCode}...`}
-                  className="celestial-input h-9 w-full pl-8 pr-3 text-base sm:text-sm rounded-xl text-slate-900"
+                  className="celestial-input h-11 sm:h-9 w-full pl-8 pr-3 text-base sm:text-sm rounded-xl text-slate-900"
                   aria-label="Search subjective questions"
                 />
               </div>
@@ -1033,7 +978,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                     setTopicFilter(e.target.value);
                     setCurrentIndex(0);
                   }}
-                  className="celestial-input h-9 appearance-none pl-3 pr-8 text-xs rounded-xl text-slate-800 font-semibold cursor-pointer max-w-[165px] truncate"
+                  className="celestial-input h-11 sm:h-9 appearance-none pl-3 pr-8 text-xs rounded-xl text-slate-800 font-semibold cursor-pointer max-w-[165px] truncate"
                   aria-label="Filter by topic"
                 >
                   <option value="ALL">All Topics ({activeSet.questions.length})</option>
@@ -1055,7 +1000,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                     setMarksFilter(v === 'ALL' ? 'ALL' : (Number(v) as SubjectiveMarks));
                     setCurrentIndex(0);
                   }}
-                  className="celestial-input h-9 appearance-none pl-3 pr-8 text-xs rounded-xl text-slate-800 font-semibold cursor-pointer"
+                  className="celestial-input h-11 sm:h-9 appearance-none pl-3 pr-8 text-xs rounded-xl text-slate-800 font-semibold cursor-pointer"
                   aria-label="Filter by marks weight"
                 >
                   <option value="ALL">All Marks (2/3/5)</option>
@@ -1075,7 +1020,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                       setDeckFilter(e.target.value as DeckFilter);
                       setCurrentIndex(0);
                     }}
-                    className="celestial-input h-9 appearance-none pl-3 pr-8 text-xs rounded-xl text-slate-800 font-semibold cursor-pointer"
+                    className="celestial-input h-11 sm:h-9 appearance-none pl-3 pr-8 text-xs rounded-xl text-slate-800 font-semibold cursor-pointer"
                     aria-label="Filter by mastery status"
                   >
                     <option value="all">All ({activeStats.total})</option>
@@ -1093,14 +1038,14 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                     <button
                       type="button"
                       onClick={handleResetProgress}
-                      className="h-9 px-3 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer"
+                      className="h-11 sm:h-9 px-3 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer"
                     >
                       Confirm Reset
                     </button>
                     <button
                       type="button"
                       onClick={() => setConfirmReset(false)}
-                      className="h-9 px-3 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
+                      className="h-11 sm:h-9 px-3 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
                     >
                       Cancel
                     </button>
@@ -1109,7 +1054,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                   <button
                     type="button"
                     onClick={() => setConfirmReset(true)}
-                    className="h-9 inline-flex items-center gap-1.5 px-3 rounded-xl text-xs font-medium bg-slate-50 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-slate-600 hover:text-rose-700 transition-colors cursor-pointer"
+                    className="h-11 sm:h-9 inline-flex items-center gap-1.5 px-3 rounded-xl text-xs font-medium bg-slate-50 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-slate-600 hover:text-rose-700 transition-colors cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span className="hidden sm:inline">Reset</span>
@@ -1152,6 +1097,39 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                   const isBookmarked = activeProgress.bookmarks.includes(currentQuestion.id);
                   const marksMeta = getMarksStyle(currentQuestion.marks);
 
+                  // Footer nav lives in a const so it can be passed as the
+                  // QuizShell footer prop (declared before the shell opens).
+                  const footerNav = (
+                    <>
+                      <button
+                        type="button"
+                        disabled={currentIndex <= 0}
+                        onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#DDD6C8] bg-white hover:bg-[#FAF8F4] disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer min-h-[44px]"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                        <span>Previous</span>
+                      </button>
+
+                      <div className="hidden sm:flex items-center gap-1.5 text-[12px] text-slate-400 font-mono">
+                        <Keyboard className="w-3.5 h-3.5" />
+                        <span>Space Flip · ← → Step · M Mastered · F Save</span>
+                      </div>
+
+                      <button
+                        type="button"
+                        disabled={currentIndex >= filteredQuestions.length - 1}
+                        onClick={() =>
+                          setCurrentIndex((i) => Math.min(filteredQuestions.length - 1, i + 1))
+                        }
+                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0D1B2A] hover:bg-blue-700 disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-semibold text-white transition-colors cursor-pointer min-h-[44px]"
+                      >
+                        <span>Next Prompt</span>
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    </>
+                  );
+
                   return (
                     <AnimatePresence mode="wait">
                       <motion.div
@@ -1160,68 +1138,56 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -6 }}
                         transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                        className="bg-white rounded-2xl border border-[#E5E0D5] overflow-hidden shadow-[0_1px_2px_rgba(13,27,42,0.04)]"
                       >
-                        {/* Top Session Hairline Progress */}
-                        <div className="h-1 w-full bg-[#F3EFE6] overflow-hidden">
-                          <motion.div
-                            className={`h-full ${courseTheme.accentBar}`}
-                            initial={{ width: 0 }}
-                            animate={{ width: `${positionPct}%` }}
-                            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                          />
-                        </div>
+                        <QuizShell
+                          positionPct={positionPct}
+                          kicker={
+                            <>
+                              <strong>
+                                Prompt {String(currentIndex + 1).padStart(2, '0')} / {String(filteredQuestions.length).padStart(2, '0')}
+                              </strong>
+                              <span aria-hidden="true">·</span>
+                              <span className={`font-bold ${marksMeta.colorClass}`}>
+                                {marksMeta.label}
+                              </span>
+                              <span aria-hidden="true">·</span>
+                              <span className="qshell__topic">{currentQuestion.topic}</span>
+                            </>
+                          }
+                          actions={
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => handleToggleBookmark(currentQuestion.id)}
+                                aria-pressed={isBookmarked}
+                                className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                                  isBookmarked
+                                    ? 'bg-amber-50 border-amber-300 text-amber-800'
+                                    : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-600'
+                                }`}
+                              >
+                                <Bookmark className={`w-3.5 h-3.5 ${isBookmarked ? 'fill-amber-500 text-amber-600' : ''}`} />
+                                <span>{isBookmarked ? 'Saved' : 'Save'}</span>
+                              </button>
 
-                          <div className="p-6 sm:p-8 space-y-6">
-                            {/* Unboxed Metadata + Actions */}
-                            <div className="flex flex-wrap items-center justify-between gap-3">
-                              <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-500 tabular-nums">
-                                <span className="font-bold text-slate-950">
-                                  Prompt {String(currentIndex + 1).padStart(2, '0')} / {String(filteredQuestions.length).padStart(2, '0')}
-                                </span>
-                                <span aria-hidden="true" className="text-slate-300">·</span>
-                                <span className={`font-bold ${marksMeta.colorClass}`}>
-                                  {marksMeta.label}
-                                </span>
-                                <span aria-hidden="true" className="text-slate-300">·</span>
-                                <span className="text-slate-600 font-semibold">{currentQuestion.topic}</span>
-                              </div>
-
-                              <div className="flex items-center gap-2">
-                                <button
-                                  type="button"
-                                  onClick={() => handleToggleBookmark(currentQuestion.id)}
-                                  aria-pressed={isBookmarked}
-                                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
-                                    isBookmarked
-                                      ? 'bg-amber-50 border-amber-300 text-amber-800'
-                                      : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-600'
-                                  }`}
-                                >
-                                  <Bookmark className={`w-3.5 h-3.5 ${isBookmarked ? 'fill-amber-500 text-amber-600' : ''}`} />
-                                  <span>{isBookmarked ? 'Saved' : 'Save'}</span>
-                                </button>
-
-                                <button
-                                  type="button"
-                                  onClick={() => handleToggleMastered(currentQuestion.id)}
-                                  aria-pressed={isMastered}
-                                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
-                                    isMastered
-                                      ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
-                                      : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700'
-                                  }`}
-                                >
-                                  <CheckCircle2 className={`w-3.5 h-3.5 ${isMastered ? 'text-emerald-600' : 'text-slate-400'}`} />
-                                  <span>{isMastered ? 'Mastered' : 'Mark Mastered'}</span>
-                                </button>
-                              </div>
-                            </div>
-
-                            {/* Question Stem */}
-                            <h2 className="text-lg sm:text-[21px] font-semibold text-slate-950 leading-[1.55]">
-                              {currentQuestion.question}
-                            </h2>
+                              <button
+                                type="button"
+                                onClick={() => handleToggleMastered(currentQuestion.id)}
+                                aria-pressed={isMastered}
+                                className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                                  isMastered
+                                    ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
+                                    : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700'
+                                }`}
+                              >
+                                <CheckCircle2 className={`w-3.5 h-3.5 ${isMastered ? 'text-emerald-600' : 'text-slate-400'}`} />
+                                <span>{isMastered ? 'Mastered' : 'Mark Mastered'}</span>
+                              </button>
+                            </>
+                          }
+                          stem={currentQuestion.question}
+                          footer={footerNav}
+                        >
 
                             {/* Active Recall Reveal Stage */}
                             {!isRevealed ? (
@@ -1229,15 +1195,13 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                                 <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
                                   Try recalling the 10-second core rule and 2–3 key marking points mentally before flipping the answer.
                                 </p>
-                                <button
-                                  type="button"
-                                  onClick={() => setIsRevealed(true)}
-                                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0D1B2A] hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold cursor-pointer transition-colors"
-                                >
-                                  <Eye className="w-4 h-4 text-amber-300" />
-                                  <span>Reveal Fast-Recall Answer</span>
-                                  <span className="hidden sm:inline font-mono text-[11px] text-slate-300">(Space)</span>
-                                </button>
+                                <QuizReveal
+                                  revealed={false}
+                                  onToggle={() => setIsRevealed(true)}
+                                  revealLabel="Reveal Fast-Recall Answer"
+                                  hideLabel="Hide Fast-Recall Answer"
+                                  hint="Space"
+                                />
                               </div>
                             ) : (
                               <motion.div
@@ -1246,6 +1210,12 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                                 transition={{ duration: 0.16 }}
                                 className="space-y-5"
                               >
+                                <QuizReveal
+                                  revealed
+                                  onToggle={() => setIsRevealed(false)}
+                                  revealLabel="Reveal Fast-Recall Answer"
+                                  hideLabel="Hide Fast-Recall Answer"
+                                />
                                 {/* 10-Second Memory Hook */}
                                 <div className="rounded-xl bg-[#FAF8F4] border border-[#DDD6C8] p-4 sm:p-5 space-y-1.5">
                                   <div className="flex items-center gap-2 text-[12px] font-mono font-bold uppercase tracking-[0.12em] text-amber-800">
@@ -1259,19 +1229,9 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
 
                                 {/* Examiner Marking Key Points */}
                                 <div className="space-y-2.5">
-                                  <div className="flex items-center justify-between">
-                                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500">
-                                      Examiner Marking Key Points
-                                    </span>
-                                    <button
-                                      type="button"
-                                      onClick={() => setIsRevealed(false)}
-                                      className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-[#0D1B2A] cursor-pointer"
-                                    >
-                                      <EyeOff className="w-3.5 h-3.5" />
-                                      <span>Hide</span>
-                                    </button>
-                                  </div>
+                                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500">
+                                    Examiner Marking Key Points
+                                  </span>
 
                                   <ul className="space-y-2">
                                     {currentQuestion.keyPoints.map((pt, idx) => (
@@ -1279,7 +1239,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                                         key={idx}
                                         className="flex items-start gap-3 p-3 rounded-xl bg-[#FAF8F4] border border-[#E5E0D5] text-xs sm:text-sm text-slate-800 leading-relaxed"
                                       >
-                                        <span className="w-5 h-5 rounded-md bg-[#0D1B2A] text-amber-300 font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
+                                        <span className="w-5 h-5 rounded-md bg-[#0D1B2A] text-amber-300 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
                                           {idx + 1}
                                         </span>
                                         <span>{pt}</span>
@@ -1355,36 +1315,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                               </motion.div>
                             )}
 
-                            {/* Footer Navigation */}
-                            <div className="pt-4 border-t border-[#F0ECE3] flex items-center justify-between gap-3">
-                              <button
-                                type="button"
-                                disabled={currentIndex <= 0}
-                                onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-                                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#DDD6C8] bg-white hover:bg-[#FAF8F4] disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer min-h-[44px]"
-                              >
-                                <ChevronLeft className="w-4 h-4" />
-                                <span>Previous</span>
-                              </button>
-
-                              <div className="hidden sm:flex items-center gap-1.5 text-[12px] text-slate-400 font-mono">
-                                <Keyboard className="w-3.5 h-3.5" />
-                                <span>Space Flip · ← → Step · M Mastered · F Save</span>
-                              </div>
-
-                              <button
-                                type="button"
-                                disabled={currentIndex >= filteredQuestions.length - 1}
-                                onClick={() =>
-                                  setCurrentIndex((i) => Math.min(filteredQuestions.length - 1, i + 1))
-                                }
-                                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0D1B2A] hover:bg-blue-700 disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-semibold text-white transition-colors cursor-pointer min-h-[44px]"
-                              >
-                                <span>Next Prompt</span>
-                                <ChevronRight className="w-4 h-4" />
-                              </button>
-                            </div>
-                          </div>
+                        </QuizShell>
                       </motion.div>
                     </AnimatePresence>
                   );
@@ -1421,59 +1352,22 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                   />
                 </div>
 
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between text-xs text-slate-500 font-medium">
-                    <span>Question Map</span>
-                    <span className="font-mono text-[12px] tabular-nums">{activeStats.pct}% ready</span>
-                  </div>
-
-                  {filteredQuestions.length > 0 && (
-                    <div className="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-1.5 max-h-64 overflow-y-auto p-0.5">
-                      {filteredQuestions.map((q, idx) => {
-                        const isMastered = activeProgress.mastered.includes(q.id);
-                        const isSaved = activeProgress.bookmarks.includes(q.id);
-                        const isCurrent = idx === currentIndex;
-
-                        let btnStyle = 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100';
-                        if (isMastered) {
-                          btnStyle = 'bg-emerald-50 border-emerald-300 text-emerald-800 font-bold';
-                        }
-                        if (isCurrent) {
-                          btnStyle += ' ring-2 ring-blue-600 border-blue-600 bg-blue-50 text-blue-800';
-                        }
-
-                        return (
-                          <button
-                            key={q.id}
-                            type="button"
-                            onClick={() => setCurrentIndex(idx)}
-                            title={`Q${idx + 1} (${q.marks} Marks)`}
-                            className={`relative h-11 sm:h-9 rounded-lg border text-xs font-mono tabular-nums transition-colors cursor-pointer ${btnStyle}`}
-                          >
-                            {idx + 1}
-                            {isSaved && (
-                              <span
-                                className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-500 border-2 border-white"
-                                aria-label="Saved"
-                              />
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-
-                <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-3 text-[12px] text-slate-500">
-                  <span className="inline-flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Mastered</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block" />
-                    <span>Saved</span>
-                  </span>
-                </div>
+                <QuizNavigator
+                  items={filteredQuestions.map((q) => {
+                    const state: NavigatorItem['state'] = activeProgress.mastered.includes(q.id)
+                      ? 'correct'
+                      : 'unanswered';
+                    return {
+                      state,
+                      flagged: activeProgress.bookmarks.includes(q.id)
+                    };
+                  })}
+                  currentIndex={currentIndex}
+                  onJump={setCurrentIndex}
+                  label="Question Map"
+                  legendItems={['correct', 'flagged']}
+                  legendLabels={{ correct: 'Mastered', flagged: 'Saved' }}
+                />
               </div>
             </aside>
           </section>
@@ -1531,85 +1425,75 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                   const marksMeta = getMarksStyle(q.marks);
 
                   return (
-                    <div
+                    <QuizShell
                       key={q.id}
-                      className="bg-white rounded-2xl border border-[#E5E0D5] p-5 sm:p-6 flex flex-col justify-between gap-4"
-                    >
-                      <div className="space-y-3">
-                        <div className="flex items-center justify-between gap-2 text-sm font-mono">
-                          <div className="flex items-center gap-2">
-                            <span className="font-bold text-[#0D1B2A]">Q{q.num}</span>
-                            <span aria-hidden="true" className="text-slate-300">·</span>
-                            <span className={`font-bold ${marksMeta.colorClass}`}>{marksMeta.label}</span>
-                          </div>
-                          <span className="truncate text-slate-500">{q.topic}</span>
-                        </div>
-
-                        <h3 className="text-base sm:text-lg font-bold text-[#0D1B2A] leading-snug">
-                          {q.question}
-                        </h3>
-
-                        {isItemVisible ? (
-                          <div className="space-y-3 pt-1">
-                            <div className="p-3 rounded-xl bg-[#FAF8F4] border border-[#DDD6C8] text-sm sm:text-base font-semibold text-[#0D1B2A] leading-relaxed">
-                              <span className="font-mono text-[12px] uppercase tracking-wider text-amber-800 block mb-0.5">
-                                10-Sec Hook
-                              </span>
-                              {q.quickHook}
-                            </div>
-
-                            {!hooksOnlyMode && (
-                              <ul className="space-y-1.5 text-sm text-slate-700 leading-relaxed">
-                                {q.keyPoints.map((kp, i) => (
-                                  <li key={i} className="flex items-start gap-2">
-                                    <span className="font-mono font-bold text-blue-700 shrink-0">{i + 1}.</span>
-                                    <span>{kp}</span>
-                                  </li>
-                                ))}
-                              </ul>
-                            )}
-
-                            {!hooksOnlyMode && q.codeSnippet && (
-                              <pre className="p-3 rounded-xl bg-[#0D1B2A] text-slate-100 text-xs font-mono overflow-x-auto leading-relaxed">
-                                <code>{q.codeSnippet}</code>
-                              </pre>
-                            )}
-                          </div>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() => toggleCramReveal(q.id)}
-                            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#F3EFE6] hover:bg-[#EAE4D7] text-xs font-semibold text-[#0D1B2A] cursor-pointer"
-                          >
-                            <Eye className="w-3.5 h-3.5" />
-                            <span>Show Hook &amp; Key Points</span>
-                          </button>
-                        )}
-                      </div>
-
-                      <div className="pt-3 border-t border-[#F0ECE3] flex items-center justify-between gap-2 text-xs">
+                      kicker={
+                        <>
+                          <strong>Q{q.num}</strong>
+                          <span aria-hidden="true">·</span>
+                          <span className={`font-bold ${marksMeta.colorClass}`}>{marksMeta.label}</span>
+                          <span aria-hidden="true">·</span>
+                          <span className="qshell__topic">{q.topic}</span>
+                        </>
+                      }
+                      stem={q.question}
+                      footer={
                         <button
                           type="button"
                           onClick={() => handleToggleMastered(q.id)}
-                          className={`inline-flex items-center gap-1.5 font-semibold cursor-pointer ${
+                          className={`inline-flex items-center gap-1.5 min-h-[44px] text-xs font-semibold cursor-pointer ${
                             isMastered ? 'text-emerald-700' : 'text-slate-500 hover:text-[#0D1B2A]'
                           }`}
                         >
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           <span>{isMastered ? 'Mastered' : 'Mark Mastered'}</span>
                         </button>
+                      }
+                    >
+                      {isItemVisible ? (
+                        <div className="space-y-3">
+                          <div className="p-3 rounded-xl bg-[#FAF8F4] border border-[#DDD6C8] text-sm sm:text-base font-semibold text-[#0D1B2A] leading-relaxed">
+                            <span className="font-mono text-[12px] uppercase tracking-wider text-amber-800 block mb-0.5">
+                              10-Sec Hook
+                            </span>
+                            {q.quickHook}
+                          </div>
 
-                        {cramBlindMode && isItemVisible && (
-                          <button
-                            type="button"
-                            onClick={() => toggleCramReveal(q.id)}
-                            className="text-slate-500 hover:text-[#0D1B2A] font-medium cursor-pointer"
-                          >
-                            Hide
-                          </button>
-                        )}
-                      </div>
-                    </div>
+                          {!hooksOnlyMode && (
+                            <ul className="space-y-1.5 text-sm text-slate-700 leading-relaxed">
+                              {q.keyPoints.map((kp, i) => (
+                                <li key={i} className="flex items-start gap-2">
+                                  <span className="font-mono font-bold text-blue-700 shrink-0">{i + 1}.</span>
+                                  <span>{kp}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+
+                          {!hooksOnlyMode && q.codeSnippet && (
+                            <pre className="p-3 rounded-xl bg-[#0D1B2A] text-slate-100 text-xs font-mono overflow-x-auto leading-relaxed">
+                              <code>{q.codeSnippet}</code>
+                            </pre>
+                          )}
+
+                          {cramBlindMode && (
+                            <QuizReveal
+                              revealed
+                              onToggle={() => toggleCramReveal(q.id)}
+                              revealLabel="Show Hook & Key Points"
+                              hideLabel="Hide Hook & Key Points"
+                            />
+                          )}
+                        </div>
+                      ) : (
+                        <QuizReveal
+                          revealed={false}
+                          onToggle={() => toggleCramReveal(q.id)}
+                          revealLabel="Show Hook & Key Points"
+                          hideLabel="Hide Hook & Key Points"
+                        />
+                      )}
+                    </QuizShell>
                   );
                 })}
               </div>
@@ -1679,7 +1563,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                         type="button"
                         disabled={currentIndex <= 0}
                         onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-                        className="px-3.5 py-2 rounded-xl border border-[#DDD6C8] bg-white hover:bg-[#FAF8F4] disabled:opacity-40 text-xs font-semibold text-slate-700 cursor-pointer"
+                        className="px-3.5 py-2 min-h-[44px] rounded-xl border border-[#DDD6C8] bg-white hover:bg-[#FAF8F4] disabled:opacity-40 text-xs font-semibold text-slate-700 cursor-pointer"
                       >
                         Previous
                       </button>
@@ -1689,20 +1573,18 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                         onClick={() =>
                           setCurrentIndex((i) => Math.min(filteredQuestions.length - 1, i + 1))
                         }
-                        className="px-3.5 py-2 rounded-xl border border-[#DDD6C8] bg-white hover:bg-[#FAF8F4] disabled:opacity-40 text-xs font-semibold text-slate-700 cursor-pointer"
+                        className="px-3.5 py-2 min-h-[44px] rounded-xl border border-[#DDD6C8] bg-white hover:bg-[#FAF8F4] disabled:opacity-40 text-xs font-semibold text-slate-700 cursor-pointer"
                       >
                         Next
                       </button>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => setDrillRevealed((v) => !v)}
-                      className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0D1B2A] hover:bg-amber-700 text-white text-xs font-semibold cursor-pointer transition-colors"
-                    >
-                      {drillRevealed ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                      <span>{drillRevealed ? 'Hide Rubric' : 'Compare with Rubric'}</span>
-                    </button>
+                    <QuizReveal
+                      revealed={drillRevealed}
+                      onToggle={() => setDrillRevealed((v) => !v)}
+                      revealLabel="Compare with Rubric"
+                      hideLabel="Hide Rubric"
+                    />
                   </div>
                 </div>
 
@@ -1815,7 +1697,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                     }}
                     className="flex items-center gap-3 min-w-0"
                   >
-                    <div className="w-10 h-10 rounded-lg bg-[#F3EFE6] border border-[#DDD6C8] group-hover:bg-amber-700 group-hover:border-amber-700 text-[#0D1B2A] group-hover:text-white font-mono font-bold text-[11px] flex items-center justify-center shrink-0 transition-colors">
+                    <div className="w-10 h-10 rounded-lg bg-[#F3EFE6] border border-[#DDD6C8] group-hover:bg-amber-700 group-hover:border-amber-700 text-[#0D1B2A] group-hover:text-white font-mono font-bold text-xs flex items-center justify-center shrink-0 transition-colors">
                       {set.courseCode}
                     </div>
                     <div className="min-w-0">

@@ -15,8 +15,8 @@ export const MihoraLogo: React.FC<MihoraLogoProps> = ({
   className = ''
 }) => {
   const sizeMap = {
-    sm: { icon: 'w-8 h-8', textTitle: 'text-[17px]', textSub: 'text-[9.5px]' },
-    md: { icon: 'w-10 h-10', textTitle: 'text-xl', textSub: 'text-[10px]' },
+    sm: { icon: 'w-8 h-8', textTitle: 'text-[17px]', textSub: 'text-[12px]' },
+    md: { icon: 'w-10 h-10', textTitle: 'text-xl', textSub: 'text-[12px]' },
     lg: { icon: 'w-14 h-14', textTitle: 'text-2xl', textSub: 'text-xs' }
   };
 

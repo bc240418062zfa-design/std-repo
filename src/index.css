@@ -1528,6 +1528,45 @@ button.qopt:disabled {
   background: #1e293b;
 }
 
+/* The results hero is dark in both themes, so these lock in its light-on-dark
+   values explicitly (audit M-6). */
+.dark .qres__ring-pct {
+  color: #ffffff;
+}
+.dark .qres__ring-label {
+  color: #94a3b8;
+}
+.dark .qres__score {
+  color: #ffffff;
+}
+.dark .qres__verdict {
+  color: #cbd5e1;
+}
+.dark .qres__eyebrow {
+  color: #fcd34d;
+}
+.dark .qres__stat-label {
+  color: #94a3b8;
+}
+.dark .qres__stat-value--correct {
+  color: #34d399;
+}
+.dark .qres__stat-value--wrong {
+  color: #fb7185;
+}
+.dark .qres__stat-value--time {
+  color: #fcd34d;
+}
+.dark .qres__topic-fill--good {
+  background: #059669;
+}
+.dark .qres__topic-fill--mid {
+  background: #d97706;
+}
+.dark .qres__topic-fill--low {
+  background: #e11d48;
+}
+
 /* --- Question card shell (.qshell) --- */
 .qshell {
   background: #ffffff;

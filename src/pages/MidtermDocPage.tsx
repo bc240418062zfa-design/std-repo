@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -21,8 +21,8 @@ import {
   SlidersHorizontal,
   X,
 } from 'lucide-react';
-import { QuizOption, QuizFeedback, QuizProgress } from '../components/quiz';
-import type { QuizOptionState } from '../components/quiz';
+import { QuizOption, QuizFeedback, QuizProgress, QuizResults, QuizReveal, QuizShell } from '../components/quiz';
+import type { QuizOptionState, QuizTopicBreakdown } from '../components/quiz';
 import { MidtermDocPayload } from '../types/midterm';
 import { NotFoundPage } from './NotFoundPage';
 import {
@@ -173,22 +173,95 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
     const list = docData?.mcqs || [];
     let answered = 0;
     let correct = 0;
+    let wrong = 0;
+    let scoredTotal = 0;
     for (const item of list) {
       const picked = quizAnswers[item.number];
-      if (picked !== undefined) {
-        answered++;
-        if (item.correctIndex !== null && picked === item.correctIndex) {
-          correct++;
+      // IMPORTANT: some doc questions have no verified answer
+      // (correctIndex null). They are unscored: a pick on one is neither
+      // correct nor wrong, and it never counts toward the missed total.
+      // Only questions WITH a verified answer feed correct/wrong.
+      const hasVerifiedAnswer = item.correctIndex !== null && item.correctIndex !== undefined;
+      if (hasVerifiedAnswer) {
+        scoredTotal++;
+        if (picked !== undefined) {
+          if (picked === item.correctIndex) correct++;
+          else wrong++;
         }
       }
+      if (picked !== undefined) answered++;
     }
     return {
       total: list.length,
       answered,
       correct,
+      wrong,
+      scoredTotal,
+      unansweredScored: scoredTotal - correct - wrong,
       accuracy: answered > 0 ? Math.round((correct / answered) * 100) : 0
     };
   }, [docData, quizAnswers]);
+
+  // Self-test timer: started when the visitor enters quiz mode, so the
+  // results screen can show real elapsed time (no timer existed before).
+  const quizStartRef = useRef<number | null>(null);
+  useEffect(() => {
+    if (mcqMode === 'quiz' && quizStartRef.current === null) {
+      quizStartRef.current = Date.now();
+    } else if (mcqMode === 'study') {
+      quizStartRef.current = null;
+    }
+  }, [mcqMode]);
+
+  // Per-topic breakdown for the self-test results screen (display
+  // aggregation only; null-answer questions are unscored, as above).
+  const quizTopicBreakdown = useMemo<QuizTopicBreakdown[]>(() => {
+    const byTopic = new Map<string, { correct: number; total: number }>();
+    for (const q of docData?.mcqs || []) {
+      if (q.correctIndex === null || q.correctIndex === undefined) continue;
+      const name = q.topic || 'General';
+      const cur = byTopic.get(name) || { correct: 0, total: 0 };
+      cur.total += 1;
+      if (quizAnswers[q.number] === q.correctIndex) cur.correct += 1;
+      byTopic.set(name, cur);
+    }
+    return [...byTopic.entries()]
+      .map(([name, v]) => ({ name, correct: v.correct, total: v.total }))
+      .sort((a, b) => b.total - a.total);
+  }, [docData, quizAnswers]);
+
+  // "Retry missed only": clear answers for the missed/unanswered scored
+  // questions, keep the correct ones, restart the timer for the retry.
+  const handleRetryMissed = () => {
+    const mcqs = docData?.mcqs;
+    if (!mcqs) return;
+    setQuizAnswers((prev) => {
+      const next: Record<number, number> = {};
+      for (const q of mcqs) {
+        // Unscored (null-answer) picks are kept as-is: they are neither
+        // right nor wrong, so retrying must not wipe them.
+        if (q.correctIndex === null || q.correctIndex === undefined) {
+          if (prev[q.number] !== undefined) next[q.number] = prev[q.number];
+          continue;
+        }
+        if (prev[q.number] === q.correctIndex) next[q.number] = prev[q.number];
+      }
+      return next;
+    });
+    quizStartRef.current = Date.now();
+  };
+
+  const handleRetakeSelfTest = () => {
+    setQuizAnswers({});
+    quizStartRef.current = Date.now();
+  };
+
+  const selfTestComplete =
+    mcqMode === 'quiz' && quizStats.scoredTotal > 0 && quizStats.answered === quizStats.total;
+  const selfTestUsedSecs =
+    quizStartRef.current !== null
+      ? Math.max(0, Math.floor((Date.now() - quizStartRef.current) / 1000))
+      : 0;
 
   const handleCopyLink = async () => {
     if (!entry) return;
@@ -653,14 +726,32 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                     current={quizStats.answered}
                     total={quizStats.total}
                     correct={quizStats.correct}
-                    missed={quizStats.answered - quizStats.correct}
+                    missed={quizStats.wrong}
                     label={`Answered ${quizStats.answered} of ${quizStats.total}`}
                   />
                 </div>
               )}
 
+              {selfTestComplete && (
+                <QuizResults
+                  correct={quizStats.correct}
+                  total={quizStats.scoredTotal}
+                  wrong={quizStats.wrong}
+                  unanswered={quizStats.unansweredScored}
+                  usedSecs={selfTestUsedSecs}
+                  topics={quizTopicBreakdown}
+                  missedCount={quizStats.wrong + quizStats.unansweredScored}
+                  onRetryMissed={
+                    quizStats.wrong + quizStats.unansweredScored > 0 ? handleRetryMissed : undefined
+                  }
+                  onRetake={handleRetakeSelfTest}
+                  retakeLabel="Retake Self-Test"
+                  heading={`${entry.courseCode} Self-Test Result`}
+                />
+              )}
+
               {filteredMcqs.length === 0 ? (
-                <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center space-y-2">
+                <div className="bg-white border border-slate-200 rounded-2xl p-12 text-center space-y-2">
                   <p className="text-sm font-bold text-slate-900">No questions matched your filter.</p>
                   <button
                     type="button"
@@ -680,23 +771,21 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                     const hasPicked = userPick !== undefined;
 
                     return (
-                      <article
+                      <div
                         id={`q-${q.number}`}
                         key={`${q.number}-${q.question.slice(0, 24)}`}
-                        className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 space-y-4 shadow-xs scroll-mt-24"
+                        className="scroll-mt-24"
                       >
-                        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2.5 border-b border-slate-100">
-                          <span className="text-xs font-mono font-extrabold text-blue-700 tabular-nums">
-                            Question {q.number}
-                          </span>
-                          <span className="text-[12px] font-mono text-slate-500">
-                            {q.topic}
-                          </span>
-                        </div>
-
-                        <h3 className="text-base sm:text-lg font-bold text-slate-950 leading-relaxed break-words">
-                          {q.question}
-                        </h3>
+                        <QuizShell
+                          kicker={
+                            <>
+                              <strong>Question {q.number}</strong>
+                              <span aria-hidden="true">·</span>
+                              <span className="qshell__topic">{q.topic}</span>
+                            </>
+                          }
+                          stem={q.question}
+                        >
 
                         <div
                           className="grid grid-cols-1 gap-3"
@@ -770,7 +859,8 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                               correctLetter={LETTERS[q.correctIndex] || String(q.correctIndex + 1)}
                             />
                           )}
-                      </article>
+                        </QuizShell>
+                      </div>
                     );
                   })}
                 </div>
@@ -790,21 +880,18 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
 
               {/* Recall progress — how many answers have been revealed */}
               {subMode === 'recall' && docData?.subjective && docData.subjective.length > 0 && (
-                <div className="flex items-center gap-3 px-1">
-                  <div className="h-2 flex-1 rounded-full bg-slate-200 overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-amber-500 transition-all duration-300"
-                      style={{ width: `${Math.round((revealedSubIds.size / docData.subjective.length) * 100)}%` }}
-                    />
-                  </div>
-                  <span className="text-xs font-mono font-bold text-amber-800 tabular-nums shrink-0">
-                    {revealedSubIds.size}/{docData.subjective.length} revealed
-                  </span>
+                <div className="px-1">
+                  <QuizProgress
+                    current={revealedSubIds.size}
+                    total={docData.subjective.length}
+                    label={`${revealedSubIds.size} of ${docData.subjective.length} answers revealed`}
+                    countText={`${revealedSubIds.size}/${docData.subjective.length} revealed`}
+                  />
                 </div>
               )}
 
               {filteredSubjective.length === 0 ? (
-                <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center space-y-2">
+                <div className="bg-white border border-slate-200 rounded-2xl p-12 text-center space-y-2">
                   <p className="text-sm font-bold text-slate-900">No subjective questions matched your filter.</p>
                   <button
                     type="button"
@@ -824,29 +911,28 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                       subMode === 'transcript' || revealedSubIds.has(item.number);
 
                     return (
-                      <article
+                      <div
                         id={`q-${item.number}`}
                         key={`${item.number}-${item.question.slice(0, 24)}`}
-                        className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 space-y-3.5 shadow-xs scroll-mt-24"
+                        className="scroll-mt-24"
                       >
-                        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2.5 border-b border-slate-100">
-                          <span className="text-xs font-mono font-extrabold text-amber-800 tabular-nums">
-                            Q{item.number}{item.marks ? ` · ${item.marks}` : ''}
-                          </span>
-                          <span className="text-[12px] font-mono text-slate-500">
-                            {item.topic}
-                          </span>
-                        </div>
-
-                        <h3 className="text-base sm:text-lg font-bold text-slate-950 leading-relaxed break-words">
-                          {item.question}
-                        </h3>
-
-                        {subMode === 'recall' && (
-                          <div>
-                            <button
-                              type="button"
-                              onClick={() =>
+                        <QuizShell
+                          kicker={
+                            <>
+                              <strong>
+                                Q{item.number}
+                                {item.marks ? ` · ${item.marks}` : ''}
+                              </strong>
+                              <span aria-hidden="true">·</span>
+                              <span className="qshell__topic">{item.topic}</span>
+                            </>
+                          }
+                          stem={item.question}
+                        >
+                          {subMode === 'recall' && (
+                            <QuizReveal
+                              revealed={isRevealed}
+                              onToggle={() =>
                                 setRevealedSubIds((prev) => {
                                   const next = new Set(prev);
                                   if (next.has(item.number)) next.delete(item.number);
@@ -854,13 +940,10 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                                   return next;
                                 })
                               }
-                              className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:text-blue-900 cursor-pointer"
-                            >
-                              {isRevealed ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                              <span>{isRevealed ? 'Hide Solved Answer' : 'Reveal Solved Answer'}</span>
-                            </button>
-                          </div>
-                        )}
+                              revealLabel="Reveal Solved Answer"
+                              hideLabel="Hide Solved Answer"
+                            />
+                          )}
 
                         {isRevealed && item.answer && (
                           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-base text-slate-800 leading-relaxed space-y-1.5">
@@ -875,7 +958,8 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                             Answer not available for this question yet.
                           </p>
                         )}
-                      </article>
+                        </QuizShell>
+                      </div>
                     );
                   })}
                 </div>

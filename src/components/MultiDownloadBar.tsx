@@ -53,7 +53,7 @@ export const MultiDownloadBar: React.FC<MultiDownloadBarProps> = ({
                 <button
                   type="button"
                   onClick={onRetryZip}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#0B1526] hover:bg-blue-700 text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg bg-[#0B1526] hover:bg-blue-700 text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   <span>Try again</span>
@@ -63,7 +63,7 @@ export const MultiDownloadBar: React.FC<MultiDownloadBarProps> = ({
                 <button
                   type="button"
                   onClick={onDismissZipError}
-                  className="p-2 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
+                  className="p-2 min-h-[44px] min-w-[44px] text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
                   aria-label="Dismiss download error"
                 >
                   <X className="w-4 h-4" />

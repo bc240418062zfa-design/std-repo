@@ -31,12 +31,14 @@ import { subjectiveSets } from '../data/subjective';
 import { ExamTerm, McqQuestion, McqSet } from '../types';
 import { CelestialOrbitalRings, CelestialDivider } from '../components/CelestialBackdrop';
 import {
+  MasteryRing,
   QuizOption,
   QuizFeedback,
   QuizProgress,
   QuizNavigator,
   QuizTimer,
   QuizResults,
+  QuizReveal,
   QuizShell
 } from '../components/quiz';
 import type { NavigatorItem, QuizOptionState } from '../components/quiz';
@@ -112,63 +114,6 @@ function getShareUrl(setId: string): string {
   if (typeof window === 'undefined') return `https://study.mihora.tech/mcqs/${setId}`;
   return `${window.location.origin}/mcqs/${setId}`;
 }
-
-interface MasteryRingProps {
-  percent: number;
-  size?: number;
-  strokeWidth?: number;
-  trackColor?: string;
-  strokeColor?: string;
-  labelColor?: string;
-  sublabel?: string;
-}
-
-const MasteryRing: React.FC<MasteryRingProps> = ({
-  percent,
-  size = 76,
-  strokeWidth = 6,
-  trackColor = 'rgba(148,163,184,0.22)',
-  strokeColor = '#38BDF8',
-  labelColor = 'text-white',
-  sublabel
-}) => {
-  const radius = (size - strokeWidth) / 2;
-  const circumference = 2 * Math.PI * radius;
-  const clamped = Math.max(0, Math.min(100, percent));
-  const offset = circumference - (clamped / 100) * circumference;
-
-  return (
-    <div className="relative inline-flex items-center justify-center shrink-0" style={{ width: size, height: size }}>
-      <svg width={size} height={size} className="-rotate-90">
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          fill="transparent"
-          stroke={trackColor}
-          strokeWidth={strokeWidth}
-        />
-        <motion.circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          fill="transparent"
-          stroke={strokeColor}
-          strokeWidth={strokeWidth}
-          strokeLinecap="round"
-          strokeDasharray={circumference}
-          initial={{ strokeDashoffset: circumference }}
-          animate={{ strokeDashoffset: offset }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-        />
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
-        <span className={`font-mono font-bold text-sm tabular-nums ${labelColor}`}>{clamped}%</span>
-        {sublabel && <span className="text-[12px] uppercase tracking-wider text-slate-400 mt-0.5">{sublabel}</span>}
-      </div>
-    </div>
-  );
-};
 
 export const MCQsPage: React.FC<MCQsPageProps> = ({
   activeSetId,
@@ -774,7 +719,6 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
               for (const q of set.questions) {
                 if (p.answers[q.id] === q.correctIndex) correctCount++;
               }
-              const pct = Math.round((answeredCount / set.questions.length) * 100);
               const acc = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
               const isCopied = copiedSetId === set.id;
               const theme = getCourseTheme(set.courseCode, set.term);
@@ -854,26 +798,20 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                     </div>
 
                     <div className="space-y-4">
-                      {/* Clean Progress Track */}
-                      <div className="space-y-1.5">
-                        <div className="flex items-center justify-between text-xs font-mono text-slate-500 tabular-nums">
-                          <span>
+                      {/* Progress — the shared QuizProgress bar */}
+                      <QuizProgress
+                        current={answeredCount}
+                        total={set.questions.length}
+                        correct={correctCount}
+                        label={`${answeredCount} of ${set.questions.length} solved in ${set.courseCode}`}
+                        countText={
+                          <>
                             <strong className="text-[#0D1B2A]">{answeredCount}</strong>/{set.questions.length} solved
-                          </span>
-                          <span>
+                            {' · '}
                             {answeredCount > 0 ? `${acc}% accuracy` : 'Ready to start'}
-                          </span>
-                        </div>
-                        <div className="h-2 w-full rounded-full bg-[#F3EFE6] overflow-hidden">
-                          <motion.div
-                            className={`h-full rounded-full ${theme.accentBar}`}
-                            initial={{ width: 0 }}
-                            whileInView={{ width: `${pct}%` }}
-                            viewport={{ once: true, amount: 'some' }}
-                            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                          />
-                        </div>
-                      </div>
+                          </>
+                        }
+                      />
 
                       {/* Primary Card Launch Action */}
                       <a
@@ -948,7 +886,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                     e.preventDefault();
                     onSelectSetId(sib.id);
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#132238] hover:bg-[#192D48] border border-white/10 text-slate-200 hover:text-white text-xs font-medium transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg bg-[#132238] hover:bg-[#192D48] border border-white/10 text-slate-200 hover:text-white text-xs font-medium transition-colors"
                 >
                   <span>Switch to {sib.termLabel} ({sib.questions.length})</span>
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -958,7 +896,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
               <button
                 type="button"
                 onClick={() => handleCopyShareLink(activeSet.id)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                   isCopiedActive
                     ? 'bg-emerald-600 border-emerald-500 text-white'
                     : 'bg-[#132238] hover:bg-[#192D48] border-white/15 text-white'
@@ -971,7 +909,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
               <button
                 type="button"
                 onClick={() => handleNativeShare(activeSet)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-600 text-white text-xs font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg bg-blue-700 hover:bg-blue-600 text-white text-xs font-semibold transition-colors cursor-pointer"
               >
                 <Share2 className="w-3.5 h-3.5" />
                 <span>Share</span>
@@ -981,7 +919,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenSubjectiveSet(matchingSubjective.id)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-[#0D1B2A] text-xs font-bold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg bg-amber-500 hover:bg-amber-400 text-[#0D1B2A] text-xs font-bold transition-colors cursor-pointer"
                 >
                   <Flame className="w-3.5 h-3.5" />
                   <span>Subjective Fast-Prep</span>
@@ -992,7 +930,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                 <button
                   type="button"
                   onClick={() => onSelectCourseInLibrary(activeSet.courseCode)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-[#FAF8F4] text-[#0D1B2A] text-xs font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg bg-white hover:bg-[#FAF8F4] text-[#0D1B2A] text-xs font-semibold transition-colors cursor-pointer"
                 >
                   <FileText className="w-3.5 h-3.5 text-blue-700" />
                   <span>{activeSet.courseCode} Notes</span>
@@ -1234,6 +1172,39 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                   const isCorrect = isAnswered && chosen === currentQuestion.correctIndex;
                   const isBookmarked = activeSetProgress.bookmarks.includes(currentQuestion.id);
 
+                  // Footer nav lives in a const so it can be passed as the
+                  // QuizShell footer prop (declared before the shell opens).
+                  const footerNav = (
+                    <>
+                      <button
+                        type="button"
+                        disabled={currentIndex <= 0}
+                        onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#DDD6C8] bg-white hover:bg-[#FAF8F4] disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer min-h-[44px]"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                        <span>Previous</span>
+                      </button>
+
+                      <div className="hidden sm:flex items-center gap-1.5 text-[12px] text-slate-400 font-mono">
+                        <Keyboard className="w-3.5 h-3.5" />
+                        <span>A–D / 1–4 Answer · ← → Step · F Save</span>
+                      </div>
+
+                      <button
+                        type="button"
+                        disabled={currentIndex >= filteredQuestions.length - 1}
+                        onClick={() =>
+                          setCurrentIndex((i) => Math.min(filteredQuestions.length - 1, i + 1))
+                        }
+                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0D1B2A] hover:bg-blue-700 disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-semibold text-white transition-colors cursor-pointer min-h-[44px]"
+                      >
+                        <span>Next Question</span>
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    </>
+                  );
+
                   return (
                     <AnimatePresence mode="wait">
                       <motion.div
@@ -1242,32 +1213,25 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -6 }}
                         transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                        className="bg-white rounded-2xl border border-[#E5E0D5] overflow-hidden shadow-[0_1px_2px_rgba(13,27,42,0.04)]"
                       >
-                        <div className="p-6 sm:p-8 space-y-6">
-                          <QuizProgress
-                            current={currentIndex + 1}
-                            total={filteredQuestions.length}
-                            correct={activeStats.correct}
-                            missed={activeStats.answered - activeStats.correct}
-                            label={`Question ${currentIndex + 1} of ${filteredQuestions.length}`}
-                          />
-                          {/* Question Kicker & Bookmark */}
-                          <div className="flex flex-wrap items-center justify-between gap-3">
-                            <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-500 tabular-nums">
-                              <span className="font-bold text-slate-950">
+                        <QuizShell
+                          positionPct={Math.round(((currentIndex + 1) / filteredQuestions.length) * 100)}
+                          kicker={
+                            <>
+                              <strong>
                                 Question {String(currentIndex + 1).padStart(2, '0')} / {String(filteredQuestions.length).padStart(2, '0')}
-                              </span>
-                              <span aria-hidden="true" className="text-slate-300">·</span>
+                              </strong>
+                              <span aria-hidden="true">·</span>
                               <span>Paper #{currentQuestion.num}</span>
                               {currentQuestion.topic && (
                                 <>
-                                  <span aria-hidden="true" className="text-slate-300">·</span>
-                                  <span className="text-blue-700 font-semibold">{currentQuestion.topic}</span>
+                                  <span aria-hidden="true">·</span>
+                                  <span className="qshell__topic">{currentQuestion.topic}</span>
                                 </>
                               )}
-                            </div>
-
+                            </>
+                          }
+                          actions={
                             <motion.button
                               whileTap={{ scale: 0.94 }}
                               type="button"
@@ -1282,12 +1246,10 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                               <Bookmark className={`w-3.5 h-3.5 ${isBookmarked ? 'fill-amber-500 text-amber-600' : ''}`} />
                               <span>{isBookmarked ? 'Saved' : 'Save'}</span>
                             </motion.button>
-                          </div>
-
-                          {/* Question Stem */}
-                          <h2 className="text-lg sm:text-[21px] font-semibold text-slate-950 leading-[1.55]">
-                            {currentQuestion.question}
-                          </h2>
+                          }
+                          stem={currentQuestion.question}
+                          footer={footerNav}
+                        >
 
                           {/* Quiz options — one shared row component (quiz UI remake) */}
                           <div
@@ -1360,36 +1322,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                             </AnimatePresence>
                           </div>
 
-                          {/* Navigation Footer */}
-                          <div className="pt-4 border-t border-[#F0ECE3] flex items-center justify-between gap-3">
-                            <button
-                              type="button"
-                              disabled={currentIndex <= 0}
-                              onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-                              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#DDD6C8] bg-white hover:bg-[#FAF8F4] disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer min-h-[44px]"
-                            >
-                              <ChevronLeft className="w-4 h-4" />
-                              <span>Previous</span>
-                            </button>
-
-                            <div className="hidden sm:flex items-center gap-1.5 text-[12px] text-slate-400 font-mono">
-                              <Keyboard className="w-3.5 h-3.5" />
-                              <span>A–D / 1–4 Answer · ← → Step · F Save</span>
-                            </div>
-
-                            <button
-                              type="button"
-                              disabled={currentIndex >= filteredQuestions.length - 1}
-                              onClick={() =>
-                                setCurrentIndex((i) => Math.min(filteredQuestions.length - 1, i + 1))
-                              }
-                              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0D1B2A] hover:bg-blue-700 disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-semibold text-white transition-colors cursor-pointer min-h-[44px]"
-                            >
-                              <span>Next Question</span>
-                              <ChevronRight className="w-4 h-4" />
-                            </button>
-                          </div>
-                        </div>
+                        </QuizShell>
                       </motion.div>
                     </AnimatePresence>
                   );
@@ -1707,7 +1640,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                         key={tab.id}
                         type="button"
                         onClick={() => setExamReviewFilter(tab.id)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+                        className={`px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
                           examReviewFilter === tab.id
                             ? 'bg-[#0D1B2A] text-white'
                             : 'text-slate-700 hover:text-[#0D1B2A]'
@@ -1811,7 +1744,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                   setShowAllAnswers((v) => !v);
                   setRevealedIds(new Set());
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer"
               >
                 {showAllAnswers ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                 <span>{showAllAnswers ? 'Hide All Answers (Self-Test)' : 'Reveal All Answers'}</span>
@@ -1824,49 +1757,49 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {filteredQuestions.map((q, idx) => {
+                {filteredQuestions.map((q) => {
                   const isRevealed = showAllAnswers || revealedIds.has(q.id);
                   return (
-                    <div
+                    <QuizShell
                       key={q.id}
-                      className="bg-white rounded-2xl border border-[#E5E0D5] shadow-xs p-5 space-y-3 flex flex-col justify-between"
+                      kicker={
+                        <>
+                          <strong>Q{q.num}</strong>
+                          {q.topic && (
+                            <>
+                              <span aria-hidden="true">·</span>
+                              <span className="qshell__topic">{q.topic}</span>
+                            </>
+                          )}
+                        </>
+                      }
+                      stem={q.question}
                     >
-                      <div className="space-y-3">
-                        <div className="flex items-center justify-between gap-2 text-sm font-mono text-slate-500">
-                          <span className="font-bold text-blue-700">Q{q.num}</span>
-                          {q.topic && <span className="truncate text-slate-500">{q.topic}</span>}
-                        </div>
-                        <p className="text-base font-semibold text-slate-900 leading-snug">
-                          {q.question}
-                        </p>
-                        <div className="space-y-2" role="list">
-                          {q.options.map((opt, oIdx) => {
-                            const isRight = oIdx === q.correctIndex;
-                            return (
-                              <QuizOption
-                                key={oIdx}
-                                letter={OPTION_LETTERS[oIdx]}
-                                text={opt}
-                                state={isRevealed && isRight ? 'revealed' : 'idle'}
-                                interactive={false}
-                                statusLabel={isRevealed && isRight ? 'Correct' : undefined}
-                              />
-                            );
-                          })}
-                        </div>
+                      <div className="space-y-2" role="list">
+                        {q.options.map((opt, oIdx) => {
+                          const isRight = oIdx === q.correctIndex;
+                          return (
+                            <QuizOption
+                              key={oIdx}
+                              letter={OPTION_LETTERS[oIdx]}
+                              text={opt}
+                              state={isRevealed && isRight ? 'revealed' : 'idle'}
+                              interactive={false}
+                              statusLabel={isRevealed && isRight ? 'Correct' : undefined}
+                            />
+                          );
+                        })}
                       </div>
 
                       {!showAllAnswers && (
-                        <button
-                          type="button"
-                          onClick={() => toggleRevisionReveal(q.id)}
-                          className="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 cursor-pointer"
-                        >
-                          {isRevealed ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
-                          <span>{isRevealed ? 'Hide Answer' : 'Show Answer'}</span>
-                        </button>
+                        <QuizReveal
+                          revealed={isRevealed}
+                          onToggle={() => toggleRevisionReveal(q.id)}
+                          revealLabel="Show Answer"
+                          hideLabel="Hide Answer"
+                        />
                       )}
-                    </div>
+                    </QuizShell>
                   );
                 })}
               </div>
@@ -1913,7 +1846,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                     }}
                     className="flex items-center gap-3 min-w-0"
                   >
-                    <div className="w-10 h-10 rounded-lg bg-[#F3EFE6] border border-[#DDD6C8] group-hover:bg-[#0D1B2A] group-hover:border-[#0D1B2A] text-[#0D1B2A] group-hover:text-amber-300 font-mono font-bold text-[11px] flex items-center justify-center shrink-0 transition-colors">
+                    <div className="w-10 h-10 rounded-lg bg-[#F3EFE6] border border-[#DDD6C8] group-hover:bg-[#0D1B2A] group-hover:border-[#0D1B2A] text-[#0D1B2A] group-hover:text-amber-300 font-mono font-bold text-xs flex items-center justify-center shrink-0 transition-colors">
                       {set.courseCode}
                     </div>
                     <div className="min-w-0">
@@ -1930,7 +1863,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                     type="button"
                     onClick={(e) => handleCopyShareLink(set.id, e)}
                     aria-label={`Copy link for ${set.courseCode} ${set.termLabel}`}
-                    className={`px-3 py-1.5 rounded-lg border text-xs font-semibold shrink-0 cursor-pointer transition-colors ${
+                    className={`px-3 py-1.5 min-h-[44px] rounded-lg border text-xs font-semibold shrink-0 cursor-pointer transition-colors ${
                       isCopied
                         ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
                         : 'bg-[#FAF8F4] hover:bg-[#F3EFE6] border-[#DDD6C8] text-slate-600'

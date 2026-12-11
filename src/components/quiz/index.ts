@@ -19,3 +19,7 @@ export { QuizResults } from './QuizResults';
 export type { QuizResultsProps, QuizTopicBreakdown } from './QuizResults';
 export { QuizShell } from './QuizShell';
 export type { QuizShellProps } from './QuizShell';
+export { MasteryRing } from './MasteryRing';
+export type { MasteryRingProps } from './MasteryRing';
+export { QuizReveal } from './QuizReveal';
+export type { QuizRevealProps } from './QuizReveal';

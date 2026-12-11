@@ -30,6 +30,7 @@ import { mcqSets } from '../data/mcqs';
 import { subjectiveSets } from '../data/subjective';
 import coursesData from '../data/courses.json';
 import { getAllMidtermPrepEntries } from '../utils/midtermPrep';
+import { TOTAL_RESOURCES_FALLBACK } from '../utils/libraryStats';
 
 const TOTAL_MCQ_QS = mcqSets.reduce((sum, s) => sum + s.questions.length, 0);
 const TOTAL_SUB_QS = subjectiveSets.reduce((sum, s) => sum + s.questions.length, 0);
@@ -508,7 +509,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <Search className="w-4 h-4 text-slate-500" />
                       <span>Search Library</span>
                     </span>
-                    <span className="text-xs font-mono text-slate-400 tabular-nums">28,328</span>
+                    <span className="text-xs font-mono text-slate-400 tabular-nums">{TOTAL_RESOURCES_FALLBACK.toLocaleString()}</span>
                   </a>
 
                   <a

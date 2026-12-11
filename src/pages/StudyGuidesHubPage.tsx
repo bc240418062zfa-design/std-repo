@@ -5,6 +5,7 @@ import {
   guideDeptPrefix,
   syncStudyGuidesHubSeo
 } from '../utils/studyGuideSeo';
+import { CelestialPageHeader } from '../components/CelestialBackdrop';
 
 interface StudyGuidesHubPageProps {
   /** Timestamp (ms) of App's last handleNavigate — GA4 page_view is only
@@ -103,39 +104,38 @@ export const StudyGuidesHubPage: React.FC<StudyGuidesHubPageProps> = ({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
-      <div className="rounded-3xl border border-slate-200 bg-gradient-to-br from-blue-50 via-indigo-50 to-sky-50 px-5 py-7 sm:px-8 sm:py-9">
-        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-700">
-          <GraduationCap className="w-4 h-4" />
-          MIHORA VU · Midterm Prep
-        </p>
-        <h1 data-speakable="true" className="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900">
-          VU Midterm Study Guides – {index.length} Subjects
-        </h1>
-        <p className="mt-3 text-slate-600 leading-relaxed max-w-3xl">
-          One midterm study guide per subject: scope, paper pattern, past-paper topics,
-          videos and 1-day + 3-day study plans — free on MIHORA VU. Pick your course
-          below, or start from the{' '}
-          <button
-            type="button"
-            onClick={onOpenMidtermPrep}
-            className="text-blue-700 font-semibold hover:underline"
-          >
-            Midterm Prep 2026 hub
-          </button>{' '}
-          for solved MCQ &amp; subjective question banks.
-        </p>
-        <div className="mt-5 flex flex-wrap gap-2">
-          <span className="inline-flex items-center px-3 py-1.5 rounded-full border border-slate-200 bg-white text-sm font-semibold text-slate-700">
+      <CelestialPageHeader
+        kickerIcon={<GraduationCap className="w-4 h-4" />}
+        kickerText="MIHORA VU · Midterm Prep"
+        title={<span data-speakable="true">VU Midterm Study Guides – {index.length} Subjects</span>}
+        description={
+          <>
+            One midterm study guide per subject: scope, paper pattern, past-paper topics,
+            videos and 1-day + 3-day study plans — free on MIHORA VU. Pick your course
+            below, or start from the{' '}
+            <button
+              type="button"
+              onClick={onOpenMidtermPrep}
+              className="text-sky-300 font-semibold hover:underline"
+            >
+              Midterm Prep 2026 hub
+            </button>{' '}
+            for solved MCQ &amp; subjective question banks.
+          </>
+        }
+      >
+        <div className="flex flex-wrap gap-2">
+          <span className="inline-flex items-center px-3 py-1.5 rounded-full border border-white/15 bg-white/5 text-sm font-semibold text-slate-200">
             {index.length} subjects
           </span>
-          <span className="inline-flex items-center px-3 py-1.5 rounded-full border border-slate-200 bg-white text-sm font-semibold text-slate-700">
+          <span className="inline-flex items-center px-3 py-1.5 rounded-full border border-white/15 bg-white/5 text-sm font-semibold text-slate-200">
             1 guide per subject
           </span>
-          <span className="inline-flex items-center px-3 py-1.5 rounded-full border border-slate-200 bg-white text-sm font-semibold text-slate-700">
+          <span className="inline-flex items-center px-3 py-1.5 rounded-full border border-white/15 bg-white/5 text-sm font-semibold text-slate-200">
             Free on MIHORA VU
           </span>
         </div>
-      </div>
+      </CelestialPageHeader>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
         <div className="p-4 border border-slate-200 rounded-xl bg-white">

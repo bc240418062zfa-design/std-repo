@@ -34,7 +34,7 @@ interface RouteSEO {
   preRenderedHtml: string;
 }
 
-// Load ALL 412 accredited Virtual University courses from canonical data
+// Load ALL 455 accredited Virtual University courses from canonical data
 const coursesJsonPath = path.resolve('src/data/courses.json');
 const resourcesJsonPath = path.resolve('src/data/resources.json');
 let allCoursesList: Array<{ code: string; title: string; faculty: string; fileCount: number }> = [];
@@ -128,7 +128,7 @@ const ROUTES: RouteSEO[] = [
   //    SITE_REDIRECTS in src/utils/docRedirects.ts.
   {
     path: 'prep-hub',
-    title: `VU Prep Hub – Midterm & Finalterm Past Papers 2026 – ${allMidtermEntries.length} Solved Packs`,
+    title: 'VU Prep Hub – Midterm & Finalterm Past Papers',
     description: `VU Prep Hub 2026: ${midtermHubPacks} midterm packs and ${finaltermHubPacks} finalterm packs across ${groupedMidtermCourses.length} courses — verified MCQs with answer keys and subjective Q&As, free to read directly online, no login.`,
     canonical: 'https://study.mihora.tech/prep-hub',
     keywords: 'vu prep hub, vu midterm preparation 2026, vu finalterm preparation 2026, vu midterm important mcqs, vu finalterm important mcqs, vu midterm important subjective solved, vu midterm question banks, acc311 midterm mcqs, cs101 midterm mcqs, cs201 midterm solved, mihora vu',

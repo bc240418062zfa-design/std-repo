@@ -12,9 +12,7 @@ Allow: /courses
 Allow: /courses/*
 Allow: /doc
 Allow: /doc/*
-Allow: /midterm-prep
 Allow: /midterm-prep/*
-Allow: /midterm-prep-2026
 Allow: /mcqs
 Allow: /mcqs/*
 Allow: /vu-mcqs-bank
@@ -64,9 +62,7 @@ Allow: /courses
 Allow: /courses/*
 Allow: /doc
 Allow: /doc/*
-Allow: /midterm-prep
 Allow: /midterm-prep/*
-Allow: /midterm-prep-2026
 Allow: /mcqs
 Allow: /mcqs/*
 Allow: /vu-mcqs-bank
@@ -113,9 +109,7 @@ Allow: /courses
 Allow: /courses/*
 Allow: /doc
 Allow: /doc/*
-Allow: /midterm-prep
 Allow: /midterm-prep/*
-Allow: /midterm-prep-2026
 Allow: /mcqs
 Allow: /mcqs/*
 Allow: /vu-mcqs-bank
@@ -153,4 +147,5 @@ Disallow: /
 Sitemap: https://study.mihora.tech/sitemap.xml
 Sitemap: https://study.mihora.tech/sitemap-main.xml
 Sitemap: https://study.mihora.tech/sitemap-midterm.xml
+Sitemap: https://study.mihora.tech/sitemap-study-guides.xml
 Sitemap: https://study.mihora.tech/sitemap-docs.xml

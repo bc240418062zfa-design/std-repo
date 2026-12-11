@@ -11,6 +11,12 @@ export interface QuizProgressProps {
   missed?: number;
   /** Accessible label for the bar. */
   label?: string;
+  /**
+   * Override the counts line (e.g. hub set-list bars and the recall bar
+   * show "n/N mastered" / "n/N revealed" instead of "Q n of N").
+   * When omitted, the default "Q n of N · n right · n missed" line renders.
+   */
+  countText?: React.ReactNode;
 }
 
 export const QuizProgress: React.FC<QuizProgressProps> = ({
@@ -18,7 +24,8 @@ export const QuizProgress: React.FC<QuizProgressProps> = ({
   total,
   correct,
   missed,
-  label
+  label,
+  countText
 }) => {
   const pct = total > 0 ? Math.round((current / total) * 100) : 0;
   return (
@@ -34,17 +41,21 @@ export const QuizProgress: React.FC<QuizProgressProps> = ({
         <div className="qprog__fill" style={{ width: `${pct}%` }} />
       </div>
       <span className="qprog__text">
-        Q {current} of {total}
-        {correct !== undefined && (
+        {countText ?? (
           <>
-            {' · '}
-            <span className="qprog__text--correct">{correct} right</span>
-          </>
-        )}
-        {missed !== undefined && missed > 0 && (
-          <>
-            {' · '}
-            <span className="qprog__text--wrong">{missed} missed</span>
+            Q {current} of {total}
+            {correct !== undefined && (
+              <>
+                {' · '}
+                <span className="qprog__text--correct">{correct} right</span>
+              </>
+            )}
+            {missed !== undefined && missed > 0 && (
+              <>
+                {' · '}
+                <span className="qprog__text--wrong">{missed} missed</span>
+              </>
+            )}
           </>
         )}
       </span>
