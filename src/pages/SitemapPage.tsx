@@ -24,7 +24,7 @@ import {
 import { ScrollReveal, StaggerGrid, StaggerItem, SpotlightCard, EASE_OUT_EXPO } from '../components/MotionPrimitives';
 import { CelestialPageHeader } from '../components/CelestialBackdrop';
 import { getAllMidtermPrepEntries, getMidtermCoursesGrouped } from '../utils/midtermPrep';
-import { TOTAL_RESOURCES_FALLBACK } from '../utils/libraryStats';
+import { LIBRARY_STATS, TOTAL_RESOURCES_FALLBACK, fmt } from '../utils/libraryStats';
 import studyGuidesIndex from '../../public/study-guides/_index.json';
 
 interface SitemapPageProps {
@@ -66,7 +66,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
     {
       id: 'home',
       title: 'Search Catalog & Library',
-      description: 'Explore 28,328+ study documents with full-text search, filter by format, solved papers, and download.',
+      description: `Explore ${fmt(LIBRARY_STATS.documents)}+ study documents with full-text search, filter by format, solved papers, and download.`,
       icon: Search,
       iconBg: 'bg-blue-50 text-blue-600',
       hoverBorder: 'hover:border-blue-400',
@@ -96,7 +96,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
     {
       id: 'mcqs',
       title: 'Interactive MCQs Bank & Live Mids Practice',
-      description: 'Practice 1,112+ online subject MCQs, 45s mock exams, and browse 3,256 MCQ files & 5,733 live quiz files.',
+      description: `Practice ${fmt(LIBRARY_STATS.packMcqs)} pack MCQs across ${fmt(LIBRARY_STATS.packs)} midterm & finalterm packs, with 45s mock exams and rapid flash-sheets.`,
       icon: ListChecks,
       iconBg: 'bg-sky-50 text-blue-700',
       hoverBorder: 'hover:border-blue-700',

@@ -65,7 +65,9 @@ import {
   getMidtermCoursesGrouped,
   getMidtermDocsForCourse
 } from './utils/midtermPrep';
-import { TOTAL_RESOURCES_FALLBACK } from './utils/libraryStats';
+import { LIBRARY_STATS, TOTAL_RESOURCES_FALLBACK, fmt } from './utils/libraryStats';
+import { HybridLanding } from './components/hybrid/HybridLanding';
+import { HybridMotion } from './components/hybrid/HybridMotion';
 import {
   BookOpen,
   ExternalLink,
@@ -1370,7 +1372,7 @@ export default function App() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
-          className="relative z-10 flex-1 flex flex-col"
+          className="hybrid-page relative z-10 flex-1 flex flex-col"
         >
           {/* 1. Page: Home / Search Catalog */}
           {currentPage === 'home' && (
@@ -1400,6 +1402,16 @@ export default function App() {
                 onOpenSubjective={() => handleSelectSubjectiveSet(null)}
                 onOpenPastPapers={() => handleNavigate('past-papers')}
                 onOpenSimulator={() => handleNavigate('simulator')}
+              />
+
+              <HybridMotion />
+              <HybridLanding
+                onCourseClick={(code) => {
+                  setFilters((prev) => ({ ...prev, course: code }));
+                  setQuery('');
+                  scrollToSearch();
+                }}
+                onNavigate={(page) => handleNavigate(page as AppPage)}
               />
 
               {/* Dual-Track Interactive Exam Studio Showcase (Objective MCQs + Subjective Fast-Learning) */}
@@ -2199,7 +2211,7 @@ export default function App() {
                 >
                   <CelestialOrbitalRings compact />
                   <div className="absolute inset-0 bg-academic-grid opacity-30 pointer-events-none" aria-hidden="true" />
-                  <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-sky-400/50 to-transparent" aria-hidden="true" />
+                  <div className="hybrid-colophon-rule pointer-events-none absolute top-0 inset-x-0" aria-hidden="true" />
 
                   <div className="lg:col-span-7 relative z-10 space-y-4">
                     <div className="text-xs font-mono font-semibold uppercase tracking-wider text-amber-300">
@@ -2271,7 +2283,7 @@ export default function App() {
                 onClick={(e) => { e.preventDefault(); handleOpenStudyGuidesHub(); }}
                 className="inline-flex items-center gap-2 px-4 py-2.5 bg-blue-700 text-white font-bold rounded-xl text-sm shadow-sm hover:bg-blue-800"
               >
-                <BookOpen className="w-4 h-4" /> 391 Midterm Study Guides — one per subject →
+                <BookOpen className="w-4 h-4" /> {fmt(LIBRARY_STATS.guides)} Midterm Study Guides — one per subject →
               </a>
             </div>
             <PrepHubPage
@@ -2560,7 +2572,7 @@ export default function App() {
                       }}
                       className="hover:text-white transition-colors"
                     >
-                      Search 28,328+ Documents
+                      Search {fmt(displayTotalResources)}+ Documents
                     </a>
                   </li>
                   <li>
@@ -2640,7 +2652,7 @@ export default function App() {
                       }}
                       className="hover:text-white transition-colors font-medium text-sky-300"
                     >
-                      Midterm Study Guides (391 Subjects)
+                      Midterm Study Guides ({fmt(LIBRARY_STATS.guides)} Subjects)
                     </a>
                   </li>
                   <li>

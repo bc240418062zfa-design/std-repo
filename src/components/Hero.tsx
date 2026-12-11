@@ -47,10 +47,7 @@ const ROTATING_HINTS = [
   'Press "/" to jump to instant search...'
 ];
 
-// Newly added MCQs (verified PR #37 figure, 11 Dec 2026): 111,667 new MCQs
-// added, growing the pack bank from 49,423 to 161,090. A historical fact,
-// not derivable from the current index — kept as a named literal.
-const NEW_MCQS_ADDED = 111667;
+// Banner + counts live in Navbar/libraryStats (computed register).
 
 export const Hero: React.FC<HeroProps> = ({
   query,
@@ -66,10 +63,6 @@ export const Hero: React.FC<HeroProps> = ({
   onOpenPastPapers,
   onOpenSimulator
 }) => {
-  const totalMcqQuestions = useMemo(
-    () => mcqSets.reduce((sum, s) => sum + s.questions.length, 0),
-    []
-  );
   const totalSubjectiveQuestions = useMemo(
     () => subjectiveSets.reduce((sum, s) => sum + s.questions.length, 0),
     []
@@ -188,7 +181,7 @@ export const Hero: React.FC<HeroProps> = ({
     { label: 'Handouts', query: 'handout' }
   ];
 
-  const popularCourses = ['CS101', 'CS201', 'CS301', 'CS304', 'CS403', 'CS504', 'CS601', 'MTH101'];
+  const popularCourses = ['CS101', 'MTH101', 'ENG101', 'PSY101', 'MGT101'];
 
   const marqueeItems = [
     { code: 'CS101', label: 'Intro to Computing', hint: 'Mid & Final' },
@@ -211,7 +204,7 @@ export const Hero: React.FC<HeroProps> = ({
     <>
       <section
         ref={sectionRef}
-        className="relative overflow-hidden bg-studio-stage text-white pt-12 pb-16 sm:pt-18 sm:pb-22 border-b border-slate-800/80"
+        className="hybrid-chart-frame relative m-3 overflow-hidden bg-studio-stage text-white pt-12 pb-16 sm:m-5 sm:pt-16 sm:pb-20"
       >
         {/* Interactive Celestial Starfield & Constellation Threads */}
         <CelestialStarfield density={1.1} />
@@ -246,37 +239,6 @@ export const Hero: React.FC<HeroProps> = ({
           style={{ y: contentY, opacity: contentOpacity }}
           className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-9"
         >
-          {/* New-content announcement — top of the hero, above the headline.
-              Pack-bank total is computed from the prep index; the newly-added
-              figure is the verified PR #37 literal. Links to /prep-hub so
-              visitors can use the new packs immediately. */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.44, ease: EASE_OUT_EXPO }}
-            className="flex justify-center"
-          >
-            <a
-              href="/prep-hub"
-              className="group inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-amber-300/40 bg-amber-400/10 px-4 py-2 text-center text-xs text-amber-100 transition-colors hover:border-amber-300/70 hover:bg-amber-400/20 sm:text-sm"
-            >
-              <span className="rounded-full bg-amber-400 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-950">
-                New
-              </span>
-              <span>
-                <span className="font-bold tabular-nums text-white">{packStats.totalPackMcqs.toLocaleString()}</span>
-                {' '}MCQs now live — including{' '}
-                <span className="font-bold tabular-nums text-white">{NEW_MCQS_ADDED.toLocaleString()}</span>
-                {' '}newly added across{' '}
-                <span className="font-bold tabular-nums text-white">{packStats.totalPacks.toLocaleString()}</span>
-                {' '}midterm &amp; finalterm packs
-              </span>
-              <span className="font-semibold text-amber-300 transition-transform duration-150 group-hover:translate-x-0.5">
-                Browse packs →
-              </span>
-            </a>
-          </motion.div>
-
           {/* Hero Headline & Staggered Entrance */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -284,17 +246,17 @@ export const Hero: React.FC<HeroProps> = ({
             transition={{ duration: 0.48, ease: EASE_OUT_EXPO }}
             className="text-center space-y-4"
           >
-            <p className="text-xs sm:text-sm font-mono text-sky-300/95 tracking-wide tabular-nums">
-              Virtual University Academic Studio · <AnimatedCounter value={totalCourses} /> Courses ·{' '}
+            <p className="hybrid-mono text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-[#C49A4A] tabular-nums">
+              MIHORA Study Library · Virtual University · <AnimatedCounter value={totalCourses} /> Courses ·{' '}
               <AnimatedCounter value={totalResources} /> Verified Documents
             </p>
 
             <h1
-              className="text-3xl sm:text-5xl lg:text-[58px] font-extrabold tracking-tight text-white leading-[1.06] max-w-4xl mx-auto drop-shadow-[0_4px_24px_rgba(2,6,23,0.65)]"
+              className="hybrid-display text-5xl sm:text-6xl lg:text-7xl text-[#F7EFDB] leading-[1.04] max-w-4xl mx-auto"
               style={{ textWrap: 'balance' }}
             >
               Solved Past Papers, Handouts &amp;{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-sky-300 to-amber-200 animate-gradient-text">
+              <span className="italic text-[#C49A4A]">
                 Interactive Exam Practice
               </span>
             </h1>
@@ -303,7 +265,7 @@ export const Hero: React.FC<HeroProps> = ({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.46, delay: 0.08, ease: EASE_OUT_EXPO }}
-              className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto"
+              className="text-base sm:text-lg text-[#E6DCC0] leading-relaxed max-w-2xl mx-auto"
             >
               Instant downloads for Virtual University solved papers (Moaaz &amp; Waqar Siddhu), official handouts, 2026 assignment guides, and interactive subject MCQ quizzes.
             </motion.p>
@@ -317,8 +279,8 @@ export const Hero: React.FC<HeroProps> = ({
             transition={{ duration: 0.48, delay: 0.12, ease: EASE_OUT_EXPO }}
             className="max-w-3xl mx-auto relative"
           >
-            <div className="p-[1px] rounded-[17px] bg-gradient-to-r from-sky-400/45 via-slate-300/30 to-amber-300/45 shadow-[0_24px_60px_-14px_rgba(2,6,23,0.75)] transition-all duration-200 focus-within:from-sky-400 focus-within:via-blue-500 focus-within:to-amber-400 focus-within:shadow-[0_24px_68px_-12px_rgba(29,78,216,0.45)]">
-              <div className="bg-white dark:ring-1 dark:ring-white/10 rounded-2xl overflow-hidden">
+            <div className="hybrid-borrow-slip shadow-[0_24px_60px_-14px_rgba(2,6,23,0.75)]">
+              <div className="overflow-hidden rounded-[10px]">
               <form
                 onSubmit={handleFormSubmit}
                 className="flex items-center p-1.5 sm:p-2 gap-2"
@@ -367,10 +329,9 @@ export const Hero: React.FC<HeroProps> = ({
                   )}
 
                   <AnimatedButton
-                    magnetic
-                    shimmer
+                    shimmer={false}
                     type="submit"
-                    className="group inline-flex items-center gap-1.5 px-5 py-3 min-h-[44px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap shadow-sm shadow-blue-600/25"
+                    className="hybrid-start hybrid-knot group cursor-pointer"
                   >
                     <span>Search</span>
                     <ArrowRight className="w-3.5 h-3.5 hidden sm:inline transition-transform duration-200 group-hover:translate-x-1" />
@@ -482,7 +443,7 @@ export const Hero: React.FC<HeroProps> = ({
                   whileTap={{ scale: 0.95 }}
                   type="button"
                   onClick={() => onCategoryClick(cat.query)}
-                  className="btn-shimmer inline-flex items-center px-3.5 py-2.5 min-h-[44px] text-xs font-medium rounded-xl glass-panel-dark hover:bg-slate-800/95 hover:border-sky-400/40 text-slate-200 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                  className="hybrid-label-holder min-h-[44px] cursor-pointer whitespace-nowrap transition-transform hover:-translate-y-0.5"
                 >
                   {cat.label}
                 </motion.button>
@@ -490,7 +451,7 @@ export const Hero: React.FC<HeroProps> = ({
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-slate-500">
-              <span className="text-slate-500">Quick courses:</span>
+              <span className="hybrid-mono text-[#C9B48A]">Quick courses:</span>
               {popularCourses.map((c) => (
                 <motion.button
                   key={c}
@@ -498,7 +459,7 @@ export const Hero: React.FC<HeroProps> = ({
                   whileTap={{ scale: 0.94 }}
                   type="button"
                   onClick={() => onCourseClick(c)}
-                  className="font-mono font-semibold text-slate-300 hover:text-sky-300 transition-colors cursor-pointer"
+                  className="hybrid-mono inline-flex min-h-[44px] items-center rounded-full border border-[#A97E2F]/70 px-3.5 font-semibold text-[#F3EAD2] transition-colors hover:bg-[#A97E2F]/25 cursor-pointer"
                 >
                   {c}
                 </motion.button>
@@ -519,7 +480,7 @@ export const Hero: React.FC<HeroProps> = ({
                 <SpotlightCard
                   onClick={onOpenMcqs}
                   spotlightColor="rgba(56, 189, 248, 0.16)"
-                  className="group glass-panel-dark rounded-2xl p-5 sm:p-6 text-left transition-colors hover:border-sky-400/60 cursor-pointer flex flex-col justify-between min-h-[168px] sm:min-h-[188px]"
+                  className="hybrid-sight group glass-panel-dark rounded-2xl p-5 sm:p-6 text-left transition-colors hover:border-[#C49A4A]/80 cursor-pointer flex flex-col justify-between min-h-[168px] sm:min-h-[188px]"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
@@ -527,7 +488,7 @@ export const Hero: React.FC<HeroProps> = ({
                         <ListChecks className="w-5 h-5" />
                       </div>
                       <span className="text-xs font-mono font-semibold text-sky-300 tabular-nums">
-                        {totalMcqQuestions.toLocaleString()} MCQs
+                        {packStats.totalPackMcqs.toLocaleString()} pack MCQs
                       </span>
                     </div>
                     <div className="space-y-1.5 mt-4">
@@ -553,7 +514,7 @@ export const Hero: React.FC<HeroProps> = ({
                 <SpotlightCard
                   onClick={onOpenSubjective}
                   spotlightColor="rgba(217, 119, 6, 0.18)"
-                  className="group glass-panel-dark rounded-2xl p-5 sm:p-6 text-left transition-colors hover:border-amber-400/60 cursor-pointer flex flex-col justify-between min-h-[168px] sm:min-h-[188px]"
+                  className="hybrid-sight group glass-panel-dark rounded-2xl p-5 sm:p-6 text-left transition-colors hover:border-[#C49A4A]/80 cursor-pointer flex flex-col justify-between min-h-[168px] sm:min-h-[188px]"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
@@ -590,7 +551,7 @@ export const Hero: React.FC<HeroProps> = ({
                 <SpotlightCard
                   onClick={onOpenPastPapers}
                   spotlightColor="rgba(52, 211, 153, 0.14)"
-                  className="group glass-panel-dark rounded-2xl p-4 sm:p-5 text-left transition-colors hover:border-emerald-400/55 cursor-pointer flex items-center justify-between gap-4 flex-1 min-h-[168px] lg:min-h-0"
+                  className="hybrid-sight group glass-panel-dark rounded-2xl p-4 sm:p-5 text-left transition-colors hover:border-[#C49A4A]/80 cursor-pointer flex items-center justify-between gap-4 flex-1 min-h-[168px] lg:min-h-0"
                 >
                   <div className="flex items-start gap-3.5 min-w-0">
                     <div className="w-10 h-10 rounded-xl bg-emerald-500/18 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0 transition-transform duration-150 group-hover:scale-105">
@@ -616,7 +577,7 @@ export const Hero: React.FC<HeroProps> = ({
                 <SpotlightCard
                   onClick={onOpenSimulator}
                   spotlightColor="rgba(56, 189, 248, 0.14)"
-                  className="group glass-panel-dark rounded-2xl p-4 sm:p-5 text-left transition-colors hover:border-sky-400/55 cursor-pointer flex items-center justify-between gap-4 flex-1 min-h-[168px] lg:min-h-0"
+                  className="hybrid-sight group glass-panel-dark rounded-2xl p-4 sm:p-5 text-left transition-colors hover:border-sky-400/55 cursor-pointer flex items-center justify-between gap-4 flex-1 min-h-[168px] lg:min-h-0"
                 >
                   <div className="flex items-start gap-3.5 min-w-0">
                     <div className="w-10 h-10 rounded-xl bg-teal-500/18 border border-teal-400/30 flex items-center justify-center text-teal-300 shrink-0 transition-transform duration-150 group-hover:scale-105">

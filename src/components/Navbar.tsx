@@ -30,7 +30,7 @@ import { mcqSets } from '../data/mcqs';
 import { subjectiveSets } from '../data/subjective';
 import coursesData from '../data/courses.json';
 import { getAllMidtermPrepEntries } from '../utils/midtermPrep';
-import { TOTAL_RESOURCES_FALLBACK } from '../utils/libraryStats';
+import { LIBRARY_STATS, TOTAL_RESOURCES_FALLBACK, fmt } from '../utils/libraryStats';
 
 const TOTAL_MCQ_QS = mcqSets.reduce((sum, s) => sum + s.questions.length, 0);
 const TOTAL_SUB_QS = subjectiveSets.reduce((sum, s) => sum + s.questions.length, 0);
@@ -125,17 +125,33 @@ export const Navbar: React.FC<NavbarProps> = ({
     'handbook'
   ].includes(currentPage);
 
+  // Approved hybrid header (v2): six clean text links. Subjective, Past
+  // Papers and the tools stay one tap away in the More label-holder and
+  // the mobile catalogue drawer — nothing becomes unreachable.
   const primaryLinks = [
     { id: 'home', label: 'Library', href: '/' },
-    { id: 'courses', label: 'Courses', href: '/courses' },
     { id: 'prep-hub', label: 'Prep Hub', href: '/prep-hub' },
-  { id: 'study-guides', label: 'Study Guides', href: '/study-guides' },
+    { id: 'courses', label: 'Courses', href: '/courses' },
     { id: 'mcqs', label: 'MCQs', href: '/mcqs' },
-    { id: 'subjective', label: 'Subjective', href: '/subjective' },
-    { id: 'past-papers', label: 'Past Papers', href: '/past-papers' }
+    { id: 'study-guides', label: 'Study Guides', href: '/study-guides' },
+    { id: 'handbook', label: 'Handbook', href: '/handbook' }
   ];
 
   const toolsItems = [
+    {
+      id: 'subjective',
+      href: '/subjective',
+      icon: <Flame className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />,
+      title: 'Subjective Fast-Prep',
+      desc: '2, 3 & 5-mark prompts with memory hooks'
+    },
+    {
+      id: 'past-papers',
+      href: '/past-papers',
+      icon: <Files className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />,
+      title: 'Solved Past Papers',
+      desc: 'Moaaz & Waqar Siddhu solved paper bank'
+    },
     {
       id: 'assignment-guide',
       href: '/vu-assignment-solution-2026',
@@ -182,12 +198,31 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header
-      className={`surface-header sticky top-0 z-40 w-full transition-all duration-300 border-b bg-white ${
-        scrolled
-          ? 'border-slate-200/90 shadow-[0_6px_30px_-12px_rgba(15,23,42,0.12)]'
-          : 'border-slate-200/80'
+      className={`hybrid-header sticky top-0 z-40 w-full transition-shadow duration-300 ${
+        scrolled ? 'shadow-[0_10px_34px_-16px_rgba(20,32,42,0.35)]' : ''
       }`}
     >
+      {/* Approved banner — homepage only, slim ink strip, exact text,
+          counts computed from the prep register. */}
+      {currentPage === 'home' && (
+        <div className="hybrid-banner">
+          <div className="relative mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 py-1.5 text-center sm:px-6 lg:px-8">
+            <p className="text-sm leading-snug sm:text-base">
+              <span className="hybrid-mono mr-2 rounded bg-[var(--brass-bright)] px-1.5 py-0.5 text-xs font-bold tracking-wider text-[#241a05]">NEW</span>
+              <strong className="tabular-nums">{fmt(LIBRARY_STATS.packMcqs)} MCQs</strong> now live — including{' '}
+              <strong className="tabular-nums">{fmt(LIBRARY_STATS.newMcqsAdded)}</strong> newly added across{' '}
+              <strong className="tabular-nums">{fmt(LIBRARY_STATS.packs)}</strong> midterm &amp; finalterm packs
+            </p>
+            <a
+              href="/prep-hub"
+              onClick={(e) => handleNavClick('prep-hub', e)}
+              className="hybrid-banner-pill hybrid-knot text-sm"
+            >
+              Browse packs →
+            </a>
+          </div>
+        </div>
+      )}
       <div className="max-w-7xl xl:max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-4 h-16 flex items-center justify-between gap-3 xl:gap-4">
         {/* Zone 1: Brand Wordmark */}
         <motion.a
@@ -216,18 +251,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={(e) => handleNavClick(link.id, e)}
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.96 }}
-                className={`relative py-2 px-0.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  active ? 'text-slate-950 font-semibold' : 'text-slate-600 hover:text-slate-950'
-                }`}
+                className={`hybrid-navlink shrink-0 cursor-pointer ${active ? 'is-active' : ''}`}
+                aria-current={active ? 'page' : undefined}
               >
                 <span>{link.label}</span>
-                {active && (
-                  <motion.span
-                    layoutId="navbar-active-underline"
-                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute inset-x-0 -bottom-[1px] h-0.5 bg-blue-700 rounded-full"
-                  />
-                )}
               </motion.a>
             );
           })}
@@ -242,13 +269,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setToolsDropdownOpen(!toolsDropdownOpen);
                 setMoreDropdownOpen(false);
               }}
-              className={`relative py-2 px-0.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1 ${
-                isToolsActive ? 'text-slate-950 font-semibold' : 'text-slate-600 hover:text-slate-950'
-              }`}
+              className={`hybrid-navlink shrink-0 cursor-pointer ${isToolsActive ? 'is-active' : ''}`}
               aria-expanded={toolsDropdownOpen}
               aria-haspopup="true"
             >
-              <span>Tools &amp; Guides</span>
+              <span>More</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
                   toolsDropdownOpen ? 'rotate-180 text-blue-600' : ''
@@ -307,9 +332,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setMoreDropdownOpen(!moreDropdownOpen);
                 setToolsDropdownOpen(false);
               }}
-              className={`relative py-2 px-0.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1 ${
-                isMoreActive ? 'text-slate-950 font-semibold' : 'text-slate-600 hover:text-slate-950'
-              }`}
+              className={`hybrid-navlink shrink-0 cursor-pointer ${isMoreActive ? 'is-active' : ''}`}
               aria-expanded={moreDropdownOpen}
               aria-haspopup="true"
             >
@@ -426,11 +449,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             whileHover={{ y: -2, scale: 1.02 }}
             whileTap={{ scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-            href="/vu-assignment-solution-2026"
-            onClick={(e) => handleNavClick('assignment-guide', e)}
-            className="btn-shimmer group hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#0B1526] hover:bg-blue-700 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+            href="/prep-hub"
+            onClick={(e) => handleNavClick('prep-hub', e)}
+            className="hybrid-start hybrid-knot group hidden lg:inline-flex shrink-0 cursor-pointer"
           >
-            <span>Assignments 2026</span>
+            <span>Start studying</span>
             <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
           </motion.a>
 
@@ -447,10 +470,11 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      {/* Smooth Scroll Reading Progress Bar */}
+      {/* Seed-packet stripe + brass reading-progress rule */}
+      <div className="hybrid-stripe" aria-hidden="true" />
       <motion.div
         style={{ scaleX }}
-        className="h-[2px] w-full bg-gradient-to-r from-blue-700 via-sky-500 to-amber-500 origin-left"
+        className="h-[2px] w-full origin-left bg-[var(--brass)]"
         aria-hidden="true"
       />
 
@@ -493,10 +517,15 @@ export const Navbar: React.FC<NavbarProps> = ({
               </div>
 
               <div className="flex-1 overflow-y-auto p-5 space-y-6">
+                <a
+                  href="/prep-hub"
+                  onClick={(e) => handleNavClick('prep-hub', e)}
+                  className="hybrid-start hybrid-knot w-full justify-center"
+                >
+                  Start studying <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </a>
                 <div className="space-y-1">
-                  <div className="text-[12px] font-mono font-semibold uppercase tracking-wider text-slate-500 px-2 pb-1">
-                    Study Archive
-                  </div>
+                  <div className="px-2 pb-1"><span className="hybrid-label-holder">Catalogue</span></div>
 
                   <a
                     href="/"

@@ -31,40 +31,18 @@ export const MihoraLogo: React.FC<MihoraLogoProps> = ({
         transition={{ type: 'spring', stiffness: 420, damping: 20 }}
         className={`relative shrink-0 ${currentSize.icon}`}
       >
-        <svg viewBox="0 0 64 64" className="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id={`m-bg-${variant}`} x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor={isWhite ? '#FFFFFF' : '#1E3A8A'} />
-              <stop offset="100%" stopColor={isWhite ? '#E2E8F0' : '#091122'} />
-            </linearGradient>
-            <linearGradient id={`m-gold-${variant}`} x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#FBBF24" />
-              <stop offset="100%" stopColor="#D97706" />
-            </linearGradient>
-          </defs>
-
-          <rect
-            x="2"
-            y="2"
-            width="60"
-            height="60"
-            rx="16"
-            fill={`url(#m-bg-${variant})`}
-            stroke={isWhite ? 'rgba(255,255,255,0.2)' : 'rgba(37,99,235,0.22)'}
-            strokeWidth="1.5"
-          />
-
-          {/* Architectural Open Book / M Ribbon */}
-          <path
-            d="M17 44V22L32 34L47 22V44"
-            stroke={isWhite ? '#091122' : '#FFFFFF'}
-            strokeWidth="5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-
-          {/* Precision Apex Node */}
-          <circle cx="32" cy="19" r="3.5" fill={`url(#m-gold-${variant})`} />
+        <svg viewBox="0 0 64 64" className="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          {/* Compass rose (Celestial Navigation) in a brass ring */}
+          <circle cx="32" cy="32" r="29" fill={isWhite ? '#14202A' : '#F4EFE3'} stroke="#A97E2F" strokeWidth="2.5" />
+          <g className="hybrid-compass" style={{ transformOrigin: '32px 32px' }}>
+            <circle cx="32" cy="32" r="24" stroke="#A97E2F" strokeWidth="1" strokeDasharray="3 5" opacity="0.75" />
+            <path d="M32 8 L36 28 L32 32 L28 28 Z" fill="#C49A4A" />
+            <path d="M32 56 L28 36 L32 32 L36 36 Z" fill="#4E7A72" />
+            <path d="M8 32 L28 28 L32 32 L28 36 Z" fill="#4E7A72" />
+            <path d="M56 32 L36 36 L32 32 L36 28 Z" fill="#C49A4A" />
+          </g>
+          <path d="M22 42V26L32 34L42 26V42" stroke={isWhite ? '#F3EAD2' : '#1E2A30'} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="32" cy="32" r="3" fill="#A63D2A" />
         </svg>
       </motion.div>
 
@@ -76,11 +54,11 @@ export const MihoraLogo: React.FC<MihoraLogoProps> = ({
             }`}
             style={{ fontFamily: 'var(--font-display)' }}
           >
-            MIHORA <span className={isWhite ? 'text-sky-300' : 'text-blue-700'}>VU</span>
+            MIHORA <span className={isWhite ? 'text-[#C49A4A]' : 'text-[#7D5E22]'}>VU</span>
           </span>
           <span
             className={`font-mono font-semibold uppercase tracking-[0.16em] mt-0.5 whitespace-nowrap ${currentSize.textSub} ${
-              isWhite ? 'text-slate-300' : 'text-slate-500'
+              isWhite ? 'text-[#E6DCC0]' : 'text-[#46545C]'
             }`}
           >
             Study Library
