@@ -1,8 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, CalendarCheck, Compass, FileText, Info, ListChecks, Loader2, PlayCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, CalendarCheck, Compass, FileText, Info, ListChecks, PlayCircle } from 'lucide-react';
 import { Course } from '../types';
 import { NotFoundPage } from './NotFoundPage';
 import { getMidtermDocsForCourse } from '../utils/midtermPrep';
+import { CelestialOrbitalRings, CelestialStarfield } from '../components/CelestialBackdrop';
+import { HybridMotion } from '../components/hybrid/HybridMotion';
 import {
   StudyGuide,
   StudyGuideIndexEntry,
@@ -15,9 +17,8 @@ import {
   visibleGuideSections
 } from '../utils/studyGuideSeo';
 
-// Visual treatment per section kind — standard utilities only, so the
-// dark-theme shim in index.css maps them (never add dark: classes on
-// shimmed properties). Eyebrow + card only PRESENT the guide's own
+// Visual treatment per section kind — hybrid sheet accents (Stage 4).
+// Eyebrow + card only PRESENT the guide's own
 // structure; no guide words change.
 // The 'gaps' entries below are classified but never rendered:
 // visibleGuideSections() hides the "Honest gaps" section from display
@@ -25,24 +26,24 @@ import {
 // Record<GuideSectionKind, ...> type.
 const KIND_CARD: Record<GuideSectionKind, string> = {
   intro: '',
-  scope: 'border-blue-200 bg-blue-50',
-  topics: 'border-slate-200 bg-white',
-  docs: 'border-slate-200 bg-white',
-  videos: 'border-slate-200 bg-sky-50',
-  plans: 'border-amber-200 bg-amber-50',
-  gaps: 'border-slate-200 bg-slate-50',
-  other: 'border-slate-200 bg-white'
+  scope: 'guide-sheet-scope',
+  topics: 'guide-sheet-topics',
+  docs: '',
+  videos: 'guide-sheet-videos',
+  plans: 'guide-sheet-plans',
+  gaps: '',
+  other: ''
 };
 
 const KIND_EYEBROW_COLOR: Record<GuideSectionKind, string> = {
   intro: '',
-  scope: 'text-blue-700',
-  topics: 'text-slate-500',
-  docs: 'text-slate-500',
-  videos: 'text-sky-700',
-  plans: 'text-amber-700',
-  gaps: 'text-slate-500',
-  other: ''
+  scope: 'text-[var(--teal-deep)] dark:text-[#7fb069]',
+  topics: 'text-[var(--brass-deep)] dark:text-[var(--brass-bright)]',
+  docs: 'text-[var(--ink-soft)] dark:text-[#b9c5d8]',
+  videos: 'text-[var(--teal-deep)] dark:text-[#7fb069]',
+  plans: 'text-[var(--germ-deep)] dark:text-[#9fc48d]',
+  gaps: 'text-[var(--ink-soft)] dark:text-[#b9c5d8]',
+  other: 'text-[var(--ink-soft)] dark:text-[#b9c5d8]'
 };
 
 const KIND_ICON: Record<GuideSectionKind, React.ComponentType<{ className?: string }>> = {
@@ -203,9 +204,10 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
 
   if (loading) {
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center space-y-3">
-        <Loader2 className="w-7 h-7 animate-spin text-blue-700 mx-auto" />
-        <p className="text-sm font-semibold text-slate-700">Loading study guide…</p>
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-4" aria-busy="true">
+        <div className="hybrid-skeleton h-44 w-full" aria-hidden="true" />
+        <div className="hybrid-skeleton h-64 w-full" aria-hidden="true" />
+        <p className="text-sm font-semibold text-[var(--ink-soft)] dark:text-[#b9c5d8] text-center">Loading study guide…</p>
       </div>
     );
   }
@@ -230,22 +232,45 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
   return (
     <div
       id="top"
-      className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10"
+      className="hybrid-page guide-main max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10"
       onClick={handleContentClick}
     >
-      <h1 data-speakable="true" className="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">
-        {buildGuideH1(guide)}
-      </h1>
-      <p className="mt-3 text-slate-600 leading-relaxed">
-        {guide.code}
-        {guide.title ? ` – ${guide.title}` : ''} midterm study guide — scope, paper
-        pattern, past-paper topics, videos and study plans, free on MIHORA VU.
-      </p>
+      <HybridMotion />
+      <header className="hybrid-chart-frame relative overflow-hidden bg-studio-stage p-6 pt-11 text-white sm:p-9 sm:pt-14">
+        <CelestialStarfield density={0.45} safeLabels />
+        <CelestialOrbitalRings compact />
+        <div className="relative z-10 space-y-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="hybrid-label-holder" style={{ fontSize: '13px' }}>{guide.code}</span>
+            <span className="hybrid-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--brass-bright)]">
+              Midterm Study Guide
+            </span>
+          </div>
+          <h1 data-speakable="true" className="hybrid-display text-3xl sm:text-5xl leading-tight text-[#f7efdb]">
+            {buildGuideH1(guide)}
+          </h1>
+          <p className="max-w-2xl text-sm sm:text-base text-[#e6dcc0] leading-relaxed">
+            {guide.code}
+            {guide.title ? ` – ${guide.title}` : ''} midterm study guide — scope, paper
+            pattern, past-paper topics, videos and study plans, free on MIHORA VU.
+          </p>
+          <div className="flex flex-wrap gap-2 pt-1">
+            <span className="hybrid-mono inline-flex items-center px-3 py-1.5 rounded border border-[rgba(196,154,74,0.5)] bg-white/5 text-[13px] font-semibold text-[#e6dcc0] tabular-nums">
+              {visibleSections.filter((sec) => sec.n !== 0).length} sections
+            </span>
+            {packs.length > 0 && (
+              <span className="hybrid-mono inline-flex items-center px-3 py-1.5 rounded border border-[rgba(196,154,74,0.5)] bg-white/5 text-[13px] font-semibold text-[#e6dcc0] tabular-nums">
+                {packs.length} linked {packs.length === 1 ? 'pack' : 'packs'}
+              </span>
+            )}
+          </div>
+        </div>
+      </header>
 
       {glance.length > 0 && (
-        <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
-          <p className="text-sm font-bold text-slate-900">How to use this guide</p>
-          <p className="mt-1 text-sm text-slate-600">Jump to what you need:</p>
+        <div className="hybrid-borrow-slip mt-6 p-5 sm:p-6" data-reveal="waypoint">
+          <span className="hybrid-label-holder hybrid-section-holder">How to use this guide</span>
+          <p className="mt-2.5 text-sm text-[var(--ink-soft)] dark:text-[#b9c5d8]">Jump to what you need:</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {glance.map((t) => {
               const JumpIcon = KIND_ICON[t.kind];
@@ -253,7 +278,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
                 <a
                   key={t.id}
                   href={`#${t.id}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-full border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-700"
+                  className="guide-chip"
                 >
                   <JumpIcon className="w-4 h-4" />
                   {t.label}
@@ -271,23 +296,30 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
         <section
           key={sec.n}
           id={sec.n !== 0 ? `guide-sec-${sec.n}` : undefined}
-          className={sec.n !== 0 ? `mt-8 scroll-mt-24 rounded-2xl border p-5 sm:p-6 ${KIND_CARD[meta.kind]}` : 'mt-8'}
+          className={sec.n !== 0 ? `guide-sheet guide-body mt-8 scroll-mt-24 p-5 sm:p-7 ${KIND_CARD[meta.kind]}` : 'guide-body mt-8'}
         >
-          {sec.n !== 0 && meta.eyebrow && (
-            <p className={`flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider ${KIND_EYEBROW_COLOR[meta.kind]}`}>
-              <SectionIcon className="w-4 h-4" />
-              {meta.eyebrow}
-            </p>
+          {sec.n !== 0 && (
+            <div className="flex items-start justify-between gap-3">
+              {meta.eyebrow ? (
+                <p className={`flex items-center gap-1.5 hybrid-mono text-xs font-bold uppercase tracking-[0.14em] ${KIND_EYEBROW_COLOR[meta.kind]}`}>
+                  <SectionIcon className="w-4 h-4" />
+                  {meta.eyebrow}
+                </p>
+              ) : (
+                <span />
+              )}
+              <span className="guide-sheet-readout" aria-hidden="true">§{sec.n}</span>
+            </div>
           )}
           {sec.n !== 0 && (
-            <h2 className={`text-xl font-bold text-slate-900 ${meta.eyebrow ? 'mt-1.5' : ''}`}>
+            <h2 className={`guide-h2 ${meta.eyebrow ? 'mt-2' : ''}`}>
               {sec.n}. {sec.heading}
             </h2>
           )}
           {sec.blocks.map((block, bi) => {
             if (block.type === 'h3') {
               return (
-                <h3 key={bi} className="text-base font-bold text-slate-900 mt-5 mb-1">
+                <h3 key={bi} className="guide-h3 mt-5 mb-1">
                   {block.text}
                 </h3>
               );
@@ -297,12 +329,12 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
               if (rows.length === 0) return null;
               const [headerRow, ...bodyRows] = rows;
               return (
-                <div key={bi} className="overflow-x-auto my-4">
-                  <table className="w-full border-collapse text-sm">
+                <div key={bi} className="my-4">
+                  <table className="guide-table">
                     <thead>
                       <tr>
                         {headerRow.map((cell, ci) => (
-                          <th key={ci} className="border border-slate-200 bg-slate-50 px-3 py-2 text-left font-bold text-slate-900">
+                          <th key={ci} scope="col">
                             {cell}
                           </th>
                         ))}
@@ -312,7 +344,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
                       {bodyRows.map((row, ri) => (
                         <tr key={ri}>
                           {row.map((cell, ci) => (
-                            <td key={ci} className="border border-slate-200 px-3 py-2 text-slate-700">
+                            <td key={ci}>
                               {cell}
                             </td>
                           ))}
@@ -329,7 +361,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
               <p
                 key={bi}
                 {...speakable}
-                className="mt-3 text-slate-700 leading-relaxed break-words"
+                className="mt-3 break-words"
                 dangerouslySetInnerHTML={{ __html: renderGuideTextHtml(block.text || '') }}
               />
             );
@@ -338,9 +370,10 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
         );
       })}
 
-      <section className="mt-10 p-5 bg-slate-50 border border-slate-200 rounded-2xl">
-        <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-          <BookOpen className="w-5 h-5 text-blue-700" />
+      <section className="guide-sheet mt-10 p-5 sm:p-6" data-reveal="waypoint">
+        <div className="hybrid-drawer-pull mx-auto mb-4" aria-hidden="true" />
+        <h2 className="guide-h2 flex items-center gap-2">
+          <BookOpen className="w-5 h-5 text-[var(--germ-deep)] dark:text-[#9fc48d]" />
           More {guide.code} midterm prep
         </h2>
         {(mcqsPack || subjPack) && (
@@ -349,7 +382,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
               <a
                 href={`/midterm-prep/${mcqsPack.filename}`}
                 onClick={(e) => { e.preventDefault(); onOpenMidtermDoc(mcqsPack.filename); }}
-                className="inline-block px-4 py-2.5 bg-blue-700 text-white font-bold rounded-lg text-sm break-words max-w-full"
+                className="guide-pack-btn guide-pack-btn--mcq"
               >
                 {mcqsPack.filename} ({mcqsPack.itemCount} MCQs)
               </a>
@@ -358,20 +391,20 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
               <a
                 href={`/midterm-prep/${subjPack.filename}`}
                 onClick={(e) => { e.preventDefault(); onOpenMidtermDoc(subjPack.filename); }}
-                className="inline-block px-4 py-2.5 bg-amber-700 text-white font-bold rounded-lg text-sm break-words max-w-full"
+                className="guide-pack-btn guide-pack-btn--subj"
               >
                 {subjPack.filename} ({subjPack.itemCount} Q&amp;As)
               </a>
             )}
           </div>
         )}
-        <p className="mt-4 text-sm text-slate-600">
+        <p className="mt-4 text-sm text-[var(--ink-soft)] dark:text-[#b9c5d8]">
           {hasCoursePage && (
             <>
               <a
                 href={`/courses/${guide.code.toLowerCase()}`}
                 onClick={(e) => { e.preventDefault(); onSelectCourse(guide.code); }}
-                className="text-blue-700 font-semibold hover:underline"
+                className="guide-text-link"
               >
                 {guide.code} course page &rarr;
               </a>
@@ -381,7 +414,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
           <a
             href="/prep-hub"
             onClick={(e) => { e.preventDefault(); onNavigate('prep-hub'); }}
-            className="text-blue-700 font-semibold hover:underline"
+            className="guide-text-link"
           >
             {guide.code} midterm packs
           </a>
@@ -389,40 +422,46 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
           <a
             href="/study-guides"
             onClick={(e) => { e.preventDefault(); onOpenStudyGuidesHub(); }}
-            className="text-blue-700 font-semibold hover:underline"
+            className="guide-text-link"
           >
             All 391 study guides
           </a>
         </p>
       </section>
 
-      <nav aria-label="More study guides" className="mt-8 flex flex-wrap justify-between gap-3 text-sm">
+      <nav aria-label="More study guides" className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4" data-reveal="waypoint">
         {prev ? (
           <a
             href={`/study-guide/${prev.slug}`}
             onClick={(e) => { e.preventDefault(); onOpenStudyGuide(prev.slug); }}
-            className="text-blue-700 font-bold hover:underline inline-flex items-center gap-1"
+            className="hybrid-packet hybrid-sight min-h-[44px]"
           >
-            <ArrowLeft className="w-4 h-4" /> {prev.code}
-            {prev.title ? ` – ${prev.title}` : ''}
+            <span className="hybrid-label-holder self-start">Previous guide</span>
+            <span className="hybrid-display mt-3 text-lg font-bold leading-snug text-[var(--ink)] dark:text-[#f0e7d3] inline-flex items-start gap-1.5">
+              <ArrowLeft className="w-4 h-4 mt-1.5 shrink-0 text-[var(--teal-deep)] dark:text-[#7fb069]" />
+              <span>{prev.code}{prev.title ? ` – ${prev.title}` : ''}</span>
+            </span>
           </a>
         ) : (
-          <span />
+          <span className="hidden sm:block" />
         )}
         {next && (
           <a
             href={`/study-guide/${next.slug}`}
             onClick={(e) => { e.preventDefault(); onOpenStudyGuide(next.slug); }}
-            className="text-blue-700 font-bold hover:underline inline-flex items-center gap-1"
+            className="hybrid-packet hybrid-sight min-h-[44px]"
           >
-            {next.code}
-            {next.title ? ` – ${next.title}` : ''} <ArrowRight className="w-4 h-4" />
+            <span className="hybrid-label-holder self-start">Next guide</span>
+            <span className="hybrid-display mt-3 text-lg font-bold leading-snug text-[var(--ink)] dark:text-[#f0e7d3] inline-flex items-start gap-1.5">
+              <span>{next.code}{next.title ? ` – ${next.title}` : ''}</span>
+              <ArrowRight className="w-4 h-4 mt-1.5 shrink-0 text-[var(--teal-deep)] dark:text-[#7fb069]" />
+            </span>
           </a>
         )}
       </nav>
 
       <p className="mt-8 text-center text-sm">
-        <a href="#top" className="text-blue-700 font-semibold hover:underline">
+        <a href="#top" className="guide-chip">
           ↑ Back to top
         </a>
       </p>

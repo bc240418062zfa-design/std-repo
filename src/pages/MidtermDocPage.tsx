@@ -657,7 +657,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                 {/* Subjective mastery — the shared MasteryRing, same system
                     as the MCQ/subjective studios, so the pack page shows
                     mastery progress instead of only a linear bar. */}
-                <div className="flex items-center gap-4 pt-3 border-t border-dashed border-[var(--twine)]">
+                <div className="hidden lg:flex items-center gap-4 pt-3 border-t border-dashed border-[var(--twine)]">
                   <MasteryRing
                     percent={subMasteryPct}
                     size={72}
@@ -665,7 +665,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                     trackColor="#e2d5b8"
                     strokeColor={subMasteryPct >= 70 ? '#4c7a3f' : '#a97e2f'}
                     labelColor="text-[var(--ink)] dark:text-[#f0e7d3]"
-                    sublabel="Revealed"
+                    sublabel="Mastery"
                   />
                   <div className="min-w-0">
                     <div className="text-xs font-bold text-[var(--ink)] dark:text-[#f0e7d3] tabular-nums">
@@ -999,6 +999,29 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
             </>
           ) : (
             <>
+              {/* Subjective mastery in the main column below lg — the rail
+                  copy is inside the collapsed Study Controls rail there, so
+                  without this the ring is invisible on phones/tablets. */}
+              <div className="lg:hidden hybrid-borrow-slip pack-rail-card flex items-center gap-4 p-4">
+                <MasteryRing
+                  percent={subMasteryPct}
+                  size={72}
+                  strokeWidth={6}
+                  trackColor="#e2d5b8"
+                  strokeColor={subMasteryPct >= 70 ? '#4c7a3f' : '#a97e2f'}
+                  labelColor="text-[var(--ink)] dark:text-[#f0e7d3]"
+                  sublabel="Mastery"
+                />
+                <div className="min-w-0">
+                  <div className="hybrid-label-holder">Mastery</div>
+                  <div className="mt-1.5 text-xs font-bold text-[var(--ink)] dark:text-[#f0e7d3] tabular-nums">
+                    {subRevealedCount} of {subTotal} answers revealed
+                  </div>
+                  <p className="text-[12px] text-[var(--ink-soft)] dark:text-[#b9c5d8] leading-snug">
+                    Reveal answers to build mastery — same ring as the MCQ studio.
+                  </p>
+                </div>
+              </div>
               <div className="prep-register-strip flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-3">
                 <span className="tabular-nums">
                   Showing <strong className="font-mono text-[var(--ink)] dark:text-[#f0e7d3]">{filteredSubjective.length}</strong> of{' '}
