@@ -1,1 +1,859 @@
-{"code":"CS625","slug":"CS625","title":"Professional Practices (title UNVERIFIED)","guideTitle":"CS625 — Professional Practices (title UNVERIFIED) — Midterm Study Guide","sections":[{"n":0,"heading":"","blocks":[{"type":"p","text":"Standard: v3"}]},{"n":1,"heading":"Scope + paper pattern","blocks":[{"type":"p","text":"Start Here"},{"type":"p","text":"2 hours → Do the Top 3 starter pack in §3 and the Top 3 starter pack in §4."},{"type":"p","text":"6 hours → Add the two Must-do videos in §5 and the Must-do video in §6."},{"type":"p","text":"Full day → Follow Track A in §7, start to finish."},{"type":"p","text":"Your midterm covers Weeks 1 to 8 only. CS625 is organised by weeks, not lecture numbers. Weeks 9 to 16 are final-term — do not touch them for this paper."},{"type":"p","text":"The weeks you need, with the titles your course slides themselves give:"},{"type":"p","text":"Week 1 — The Profession"},{"type":"p","text":"Week 2 — Professional Ethics & Code of Ethics"},{"type":"p","text":"Week 3 — The Structure of Organizations"},{"type":"p","text":"Week 4 — Anatomy of Software House (the Syniad case study lives here)"},{"type":"p","text":"Week 5 — Organizational Financial Practices"},{"type":"p","text":"Weeks 6, 7 and 8 complete the midterm set; their exact week titles could not be confirmed, so work from the Week 1–8 handout file in §3 rather than any site's week list."},{"type":"p","text":"Your course contents, in order, run: profession and professionalism, professional ethics and code of conduct, organizational structure, anatomy of a software house, financial practices, human resource management, and intellectual property rights. Everything after that in the contents list — computer contracts, software safety, hacking, risk management and the rest — belongs to the final term."},{"type":"p","text":"Paper pattern: pattern UNVERIFIED for CS625. No confirmed CS625 midterm structure is published for your session, so this guide prints no marks, minutes or question counts for the paper. Check your VULMS course announcements before the exam — that is the one place your real pattern will be confirmed."},{"type":"p","text":"One practical note on the document links in §3 and §4: the study site is built so its document pages open properly in a browser but look like error pages to some apps and download tools. If a link misbehaves inside an app, paste it into your browser — the link itself is not broken."}]},{"n":2,"heading":"Ranked topics — what matters most","blocks":[{"type":"p","text":"Do this: study the topics in this order — the top two first, then work down. Each of the top five has a \"Prepare this\" brief; learn those briefs properly before anything else."},{"type":"p","text":"This ranking is counted from 4 real CS625 midterm sittings — 26, 29, 30 and 31 May 2025 — whose questions students recalled right after their papers. \"Seen in\" means: in how many of those 4 sittings the topic appeared in the subjective part. [Verified]"},{"type":"p","text":"1. Company types & business ownership — seen in 3 of 4 sittings"},{"type":"p","text":"Sole trader vs limited company (26 May), naming a sole-trader example (29 May), private limited vs public limited company (30 May). Week 3 area."},{"type":"p","text":"2. Business finance for new companies — seen in 3 of 4 sittings"},{"type":"p","text":"Sources of funds (26 May) and the factors on which the availability of grants and help for new companies depends (29 and 31 May). Week 5 — Organizational Financial Practices."},{"type":"p","text":"3. The Profession & professionalism — seen in 2 of 4 sittings"},{"type":"p","text":"\"Profession in detail\" was asked on both 26 and 30 May. Week 1."},{"type":"p","text":"4. The Syniad case study — seen in 2 of 4 sittings"},{"type":"p","text":"Syniad's software engineering/development points (29 May); Syniad's long-term planning aspects and the key elements of its organizational structure (31 May). Week 4."},{"type":"p","text":"5. Professional ethics applied to a scenario — seen in 1 of 4 sittings"},{"type":"p","text":"The 31 May paper gave a proxy-attendance scenario and asked whether the act was legally, ethically and morally correct. Week 2. (Three more topics below were also seen once each; this one gets the fifth brief because it is a complete, ready-made question style you can practise end-to-end.)"},{"type":"p","text":"Also seen once each — do not skip them if you have time:"},{"type":"p","text":"Human resource management — staff management points (30 May) · The unitary prescriptive view of the enterprise (29 May) · Software quality principle — software that meets functional requirements but whose GUI is not user-friendly: which principle is violated? (31 May)"},{"type":"h3","text":"Prepare this — 1. Company types & business ownership"},{"type":"p","text":"Yeh topic aksar difference ki soorat mein aata hai — isay saaf difference mein tayyar karo. [Papers: 26, 29, 30 May 2025]"},{"type":"p","text":"Exam-ready English, from your course slides (Week 3): a sole trader is an individual — \"sole person responsible for all debts; all assets including 'private' at risk\" — and need not be the only employee. A limited company has an independent existence, owned by shareholders. A public limited company (PLC) trades its shares to the public; a private limited company (Co Ltd) \"cannot sell shares to public — can sell shares privately.\""},{"type":"p","text":"Question types seen: \"sole trader and limited company — difference\" [26 May]; \"give an example/name of a sole trader\" [29 May]; \"private limited company and public limited company — difference\" [30 May]."},{"type":"p","text":"Common mistake: calling a sole trader someone who works alone — the slides say the opposite; the point is sole responsibility for debts."},{"type":"p","text":"Self-test: (1) State two differences between a sole trader and a limited company. (2) Can a private limited company sell shares to the public? (3) Name one example of a sole trader."},{"type":"h3","text":"Prepare this — 2. Business finance for new companies"},{"type":"p","text":"New company ko paisa kahan se milta hai, aur government ki madad kin baaton par depend karti hai — yehi do sawal is topic ki game hain. [Papers: 26, 29, 31 May 2025; Week 5 — Organizational Financial Practices]"},{"type":"p","text":"Exam-ready English: the 31 May paper itself defines the key term — \"a grant is a sum of money given to the company\" — and then asks: \"the availability of grant and help for new companies depends on which factors?\" The companion question, asked 26 May, is simply \"sources of funds\". Learn the Week 5 handout's own lists for both questions word-for-word — those lists are the answer."},{"type":"p","text":"Question types seen: \"sources of funds\" [26 May]; \"factors on which the availability of grants/help for new companies depends\" [29 May and again 31 May — asked twice]."},{"type":"p","text":"Common mistake: answering the grants question with sources of funds. They are different lists: one is where money comes from; the other decides whether help is given."},{"type":"p","text":"Self-test: (1) Define a grant in one line. (2) List a new company's sources of funds. (3) Which factors decide whether it gets a grant?"},{"type":"h3","text":"Prepare this — 3. The Profession & professionalism"},{"type":"p","text":"Week 1 ka yeh sawal do sittings mein same wording se aaya — \"profession in detail\" — isay definition se traits tak poora likhna seekho. [Papers: 26, 30 May 2025]"},{"type":"p","text":"Exam-ready English, from your course slides (Week 1): \"Profession: a paid occupation, especially one that involves prolonged training and a formal qualification.\" \"Professional: a member of a profession, or any person who earns their living from a specified professional activity.\" On professionalism: \"A profession isn't just what you do, it's who you are. Professionalism is a way of thinking and living rather than an accumulation of learning.\" The slides give four traits of a profession: varied activities requiring special skills; society-centric motivation; personal standards of excellence; giving back to society."},{"type":"p","text":"Question types seen: one long-style question only — \"explain the profession in detail\" [26 and 30 May]."},{"type":"p","text":"Common mistake: defining \"profession\" as any job. The definition turns on prolonged training and a formal qualification — leave those out and the answer loses its core."},{"type":"p","text":"Self-test: (1) Define \"profession\". (2) Name the four traits of a profession. (3) How is a professional different from another earning person?"},{"type":"h3","text":"Prepare this — 4. The Syniad case study"},{"type":"p","text":"Syniad is course ki hypothetical software company hai — examiners is ki details poochtay hain, generic answers marks nahi detay. [Papers: 29, 31 May 2025; slides, Week 4 — Anatomy of Software House]"},{"type":"p","text":"Exam-ready English, from your course slides: \"Syniad Software Ltd was founded some ten years ago by four friends\" and \"specializes in the production of bespoke software for clients who demand work of high quality,\" head office in London, other offices in Manchester and Delft. Its structure \"shows elements of all three types of organizational structure: (1) functional division of responsibilities; (2) a geographical element; (3) centralization and decentralization has little meaning\" for a company of Syniad's size. Its strategic planning has two aspects: \"identify appropriate long-term goals\" and \"identify and formulate plans to overcome those problems which are inhibiting it from attaining these goals.\""},{"type":"p","text":"Question types seen: Syniad's software engineering/development points [29 May]; long-term planning aspects [31 May]; key elements of its organizational structure [31 May]."},{"type":"p","text":"Common mistake: describing structure in general instead of Syniad's own three elements."},{"type":"p","text":"Self-test: (1) Name Syniad's three structural elements. (2) State its strategic planning's two aspects. (3) Where are its offices?"},{"type":"h3","text":"Prepare this — 5. Professional ethics applied to a scenario"},{"type":"p","text":"Scenario sawal mein aap ko act ko teen hison mein judge karna hota hai — legally, ethically, morally. Yehi teen-hisa structure marks deta hai. [Paper: 31 May 2025]"},{"type":"p","text":"Exam-ready English, from your course slides (Week 2): \"Law: rules that mandate or prohibit certain behavior in society. Moral values: the fixed moral attitudes or customs of a particular group. Ethics: define socially acceptable behaviors.\" Slides add: \"Ethics means something more than 'law' and 'morals'; it carries an additional connotation of 'rightness'.\" Your Week 1 slides practise this frame — scenarios ask how you would respond \"in a way that is legal, moral, and ethical.\""},{"type":"p","text":"Question types seen: one scenario — a regularly late colleague asks you to mark his attendance too; \"is this legally, ethically and morally correct?\" [31 May]."},{"type":"p","text":"Common mistake: giving one combined judgement. Write three separate headed verdicts — legal, ethical, moral — an act can fail one test and pass another."},{"type":"p","text":"Self-test: (1) Define law, morals and ethics in one line each. (2) Which of the three tests does proxy attendance fail first? (3) Name the IEEE principle covering acting in the public interest."}]},{"n":3,"heading":"Subjective documents","blocks":[{"type":"p","text":"Do this: start with the Top 3 starter pack, in order. Everything here is from study.mihora.tech — open the links in a browser (see the note in §1)."},{"type":"p","text":"Top 3 starter pack: (1) CS625 Midterm Current Papers Solved by Maha (MS Team) · (2) CS625 Professional Practices Mid Term Handouts Week 1–8 · (3) CS625 Important Questions."},{"type":"p","text":"Documents are tagged [Unverified] where the file's own pages could not be opened during preparation of this guide — the link is exact, but check the file's first page against Weeks 1–8 when you open it."},{"type":"p","text":"Must-do"},{"type":"p","text":"CS625 Midterm Current Papers Solved by Maha (MS Team) [Unverified] — Est. 2–3 hours. Solved midterm papers — your main source for practising written answers in the exact style the papers use."},{"type":"p","text":"https://study.mihora.tech/doc/cs625-midterm-current-papers-solved-by-maha-ms-team-1-pdf"},{"type":"p","text":"CS625 Professional Practices Mid Term Handouts Week 1–8 [Unverified] — Est. 3–4 hours across the day. The midterm handout set itself, Weeks 1–8 — the source text behind every subjective answer in §2."},{"type":"p","text":"https://study.mihora.tech/doc/cs625-professional-practices-mid-term-handouts-week-1-8-pdf"},{"type":"p","text":"If-time"},{"type":"p","text":"CS625 Important Questions [Unverified] — Est. 1–1.5 hours. An important-questions file for extra subjective practice. Its title does not state midterm or final, so use only the questions that fall inside Weeks 1–8."},{"type":"p","text":"https://study.mihora.tech/doc/cs625-important-questions-pdf"},{"type":"p","text":"Reference-only"},{"type":"p","text":"Work with the three files above — they cover your full midterm scope. See §8 if you want more detail."}]},{"n":4,"heading":"Objective documents","blocks":[{"type":"p","text":"Do this: drill the Top 3 starter pack as timed MCQ practice, and note every wrong answer against the handouts."},{"type":"p","text":"Top 3 starter pack: (1) CS625 MCQs Midterm by VU Topper RM · (2) CS625 Midterm MCQs prepared by Abdul Waheed · (3) CS625 MCQs Mids 2024 (Mam Mehwish)."},{"type":"p","text":"Must-do"},{"type":"p","text":"CS625 MCQs Midterm by VU Topper RM [Unverified] — Est. 1.5–2 hours. The midterm MCQ file students in the counted sittings credited again and again — on 26 May, \"12 to 13 MCQs from VU Topper updated files, the rest from handouts,\" and on 29 May, \"80% MCQs from VU Topper or VU Rocky file.\" One caution: a copy of this file seen during research contained at least one question on safety systems in high-risk areas — that is a Week 9, final-term topic — so skip anything from Weeks 9–16 while drilling."},{"type":"p","text":"https://study.mihora.tech/doc/cs625-mcqs-midterm-by-vu-topper-rm-pdf"},{"type":"p","text":"CS625 Midterm MCQs prepared by Abdul Waheed [Unverified] — Est. 1–1.5 hours. A second midterm MCQ bank, so your practice is not limited to one compiler's selection."},{"type":"p","text":"https://study.mihora.tech/doc/cs625-midterm-mcqs-prepared-by-abdul-waheed-1-pdf"},{"type":"p","text":"If-time"},{"type":"p","text":"CS625 MCQs Mids 2024 (Mam Mehwish) [Unverified] — Est. 1 hour. The 2024 midterm MCQ set — older, but the midterm syllabus weeks are the same."},{"type":"p","text":"https://study.mihora.tech/doc/cs625-mcqs-mids-2024-mam-mehwish-pdf"},{"type":"p","text":"CS625 Midterm Grand Quiz 2 Solved [Unverified] — Est. 45 minutes. Solved grand-quiz questions in the same style as your course quizzes — good for a fast final drill."},{"type":"p","text":"https://study.mihora.tech/doc/cs625-midterm-grand-quiz-2-solved-1-pdf"},{"type":"p","text":"Reference-only"},{"type":"p","text":"CS625 Grand Quiz Solved with Reference (VURANK) [Unverified] — Est. 45 minutes. A solved grand quiz with references. Its title does not state midterm, so check each question against Weeks 1–8 before counting it as practice."},{"type":"p","text":"https://study.mihora.tech/doc/cs625-grand-quiz-solved-with-reference-vurank-pdf"},{"type":"p","text":"CS625 Quiz 1 File by VU Topper RM [Unverified] — Est. 20 minutes. A single quiz file — small, but from the same compiler whose files the counted sittings credited."},{"type":"p","text":"https://study.mihora.tech/doc/cs625-quiz-1-file-by-vu-topper-rm-pdf"}]},{"n":5,"heading":"Subjective videos","blocks":[{"type":"p","text":"Do this: watch the Must-do videos actively — pause and write the definitions and lists in your own notebook as they come."},{"type":"p","text":"Top 3 starter pack: (1) CS625 Midterm Preparation, Weeks 1 to 3 — Software Engineering · (2) CS625 Week 1 Short Lecture — AbrarTechTalks · (3) CS625 Week 2 Short Lecture: Professional Ethics & Code of Ethics — AbrarTechTalks."},{"type":"p","text":"Must-do"},{"type":"p","text":"CS625 (Professional Practices) Midterm Preparation, Fall 2023 — Lectures Week 1 to 3 — Software Engineering — 17 min — 9,082 views."},{"type":"p","text":"https://www.youtube.com/watch?v=caQrWTCwdeM"},{"type":"p","text":"Covers Weeks 1 to 3 back-to-back: The Profession, Professional Ethics, and the Structure of Organizations."},{"type":"p","text":"That is three of your top-five ranked areas in one sitting, including both difference-question topics."},{"type":"p","text":"The description links a second part and a separate objective-part video by the same channel, so you can continue in the same style."},{"type":"p","text":"Watch it first if you are starting from zero — it builds the base the other videos assume."},{"type":"p","text":"CS625 Midterm Preparation 2026 — Week 1 Short Lecture — AbrarTechTalks — 28 min — 1,930 views."},{"type":"p","text":"https://www.youtube.com/watch?v=F4sj8A0eQUY"},{"type":"p","text":"Teaches Week 1 directly: profession vs professional, professional responsibilities, and traits of a professional."},{"type":"p","text":"Includes the ethics basics and scenario-style questions that Week 1 is known for."},{"type":"p","text":"Explained in Roman Urdu, aimed squarely at the \"profession in detail\" question counted in §2."},{"type":"p","text":"Use it to write out your full Week 1 answer once, in exam English, right after watching."},{"type":"p","text":"If-time"},{"type":"p","text":"CS625 Midterm Preparation 2026 — Week 2 Short Lecture: Professional Ethics & Code of Ethics — AbrarTechTalks — 36 min — 313 views. The IEEE and ACM codes, cyber ethics and ethical scenarios — exactly the material behind the scenario question style in §2."},{"type":"p","text":"https://www.youtube.com/watch?v=G-J7Gxdpu7w"},{"type":"p","text":"CS625 Professional Practices — Complete Midterm Preparation, Weeks 1 to 6 (Important Questions) — Nafees Vids — 12 min — 5,604 views. A fast run through ten important questions, including the unitary perspective, functional units of an organization, and ACM professional responsibilities — several of them topics counted in §2."},{"type":"p","text":"https://www.youtube.com/watch?v=RrA1RPgt6c4"},{"type":"p","text":"CS625 Midterm Preparation 2026 — Week 6 Short Lecture: Human Resource Management — AbrarTechTalks — 18 min — 163 views. [Second-tier pick — see §8] Week 6 HRM, including training and the Health and Safety Act 1974; useful for the staff-management topic counted in §2."},{"type":"p","text":"https://www.youtube.com/watch?v=YdoIauRpn_c"},{"type":"p","text":"Reference-only"},{"type":"p","text":"CS625 Short Lecture 03 — APNA HUNAR APNI PEHCHAN (@ah-ap) — 8 min — 209 views. [Second-tier pick — see §8] A single short lecture from the channel's CS625 midterm series; use it as a quick recap of one lecture, not as a main source."},{"type":"p","text":"https://www.youtube.com/watch?v=z_jIVlalgZ4"}]},{"n":6,"heading":"Objective videos","blocks":[{"type":"p","text":"Do this: watch the Must-do video with a pen in hand — attempt each MCQ before the answer is explained, and write down every one you miss."},{"type":"p","text":"Top 3 starter pack: (1) CS625 Most Repeated & Important MCQs — Helper0711 · (2) CS625 Midterm Preparation MCQs — VU Smart Study Hub · (3) CS625 Midterm Preparation: MCQs, Short, Long — VU Motivation By HA."},{"type":"p","text":"Must-do"},{"type":"p","text":"CS625 Mid Term Preparation — Most Repeated & Important MCQs — Helper0711 — 22 min — 2,665 views."},{"type":"p","text":"https://www.youtube.com/watch?v=MdAxZDDB6rE"},{"type":"p","text":"Built entirely around the midterm MCQs that repeat most often in CS625 papers."},{"type":"p","text":"Matches how the counted sittings actually went: most MCQs came from prepared files and handouts, so repeated-question practice is the highest-yield objective work you can do."},{"type":"p","text":"Run it as a drill, not a lecture — pause, answer, then check."},{"type":"p","text":"Every MCQ you miss goes on your revision sheet (§7) the same day."},{"type":"p","text":"If-time"},{"type":"p","text":"CS625 Midterm Preparation (Lectures 1–18) — MCQs Covered, 100% Expected MCQs, Past Important MCQs — VU Smart Study Hub — 19 min — 1,630 views. Past-paper repeated MCQs plus quick revision points, presented as a fast, exam-focused pass. If any question falls outside Weeks 1–8, skip it — your paper only draws on the midterm weeks."},{"type":"p","text":"https://www.youtube.com/watch?v=0ZMOXV_bE6Y"},{"type":"p","text":"Caution: the channel itself corrected 9 of this video's MCQ answers in the comments — check that correction before you trust its answers while drilling."},{"type":"p","text":"Reference-only"},{"type":"p","text":"CS625 Midterm Preparation — MCQs, Short, Long — VU Motivation By HA — 8 min — 349 views. [Second-tier pick — see §8] A short mixed-format preparation video; handy as a final-evening skim, too brief to learn from alone."},{"type":"p","text":"https://www.youtube.com/watch?v=fXVwl6Joqv8"},{"type":"p","text":"If you finish these and want more objective practice, see §8 for what to use instead."}]},{"n":7,"heading":"Study plans","blocks":[{"type":"p","text":"Do this: pick ONE track — Track A if your paper is tomorrow, Track B if you have two or three days. Both tracks use only the Must-do and If-time material above, and both give the most time to the highest-ranked topics in §2."},{"type":"h3","text":"Track A — 1-day crash (8h 45m / 8.75 study hours)"},{"type":"p","text":"09:00–10:30 — Finance + company types. Work through the Week 5 and Week 3 parts of the Week 1–8 handouts (§3, Must-do 2). Write the two difference answers and the sources-of-funds list out in full."},{"type":"p","text":"10:30–10:45 — Break."},{"type":"p","text":"10:45–12:15 — Profession + ethics. Watch the Week 1 video (§5, Must-do 2), then read the Week 2 handout section and write one legal/ethical/moral scenario answer."},{"type":"p","text":"12:15–13:00 — Lunch break."},{"type":"p","text":"13:00–14:15 — Syniad. Watch the Weeks 1–3 video (§5, Must-do 1), then write Syniad's three structural elements and two planning aspects from memory."},{"type":"p","text":"14:15–14:30 — Break."},{"type":"p","text":"14:30–16:00 — Solved papers. Work the solved midterm papers file (§3, Must-do 1), timed, pen in hand."},{"type":"p","text":"16:00–16:15 — Break."},{"type":"p","text":"16:15–17:45 — MCQ drill 1. The VU Topper RM file (§4, Must-do 1), timed; skip Weeks 9–16 questions."},{"type":"p","text":"17:45–18:00 — Break."},{"type":"p","text":"18:00–19:00 — MCQ drill 2 + video drill. The Abdul Waheed bank (§4, Must-do 2), then the Helper0711 MCQ video (§6, Must-do 1) for anything still shaky."},{"type":"p","text":"19:00–19:30 — Revision sheet. Go through the one-page revision sheet below and self-test every item you cannot say out loud."},{"type":"p","text":"Sleep: stop by 22:00 at the latest and protect a full night's sleep — a fresh mind recalls lists better than a tired one rereads them."},{"type":"h3","text":"Track B — Extended (3 days, at most 6 hours a day)"},{"type":"p","text":"Day 1 — The top-ranked theory (about 5.5 hours)"},{"type":"p","text":"90 min: Company types + business finance from the Week 1–8 handouts (§3, Must-do 2); write both difference answers and both finance lists."},{"type":"p","text":"15 min break."},{"type":"p","text":"90 min: Week 1 and Week 2 — watch the Week 1 video (§5, Must-do 2) and the Week 2 video (§5, If-time 3); write the profession answer and one scenario answer."},{"type":"p","text":"15 min break."},{"type":"p","text":"80 min: Syniad — the Weeks 1–3 video (§5, Must-do 1) plus the Week 4 handout section."},{"type":"p","text":"60 min: Start the solved papers file (§3, Must-do 1), first half."},{"type":"p","text":"Day 2 — Practice day (about 5.5 hours)"},{"type":"p","text":"90 min: Finish the solved papers file; redo every answer you got wrong on Day 1."},{"type":"p","text":"15 min break."},{"type":"p","text":"90 min: VU Topper RM MCQ file (§4, Must-do 1), timed."},{"type":"p","text":"15 min break."},{"type":"p","text":"80 min: Abdul Waheed bank (§4, Must-do 2) + the Helper0711 MCQ video (§6, Must-do 1)."},{"type":"p","text":"60 min: If-time round — Important Questions file (§3, If-time 3) for subjective gaps; Mam Mehwish MCQs (§4, If-time 3) for objective gaps."},{"type":"p","text":"Day 3 — Half-day revision + self-test (about 3 hours, no new content)"},{"type":"p","text":"60 min: Revision sweep — re-watch the Weeks 1–3 video (§5, Must-do 1) for any gaps and re-read your Day 1–2 notes; no new material."},{"type":"p","text":"15 min break."},{"type":"p","text":"60 min: Answer every self-test question in the §2 briefs, out loud or on paper, without looking."},{"type":"p","text":"45 min: Final pass over the revision sheet below; check VULMS for your course announcements; pack for the exam and stop early."},{"type":"h3","text":"One-page revision sheet — every definition and list from §2"},{"type":"p","text":"Profession: a paid occupation, especially one that involves prolonged training and a formal qualification."},{"type":"p","text":"Professional: a member of a profession, or any person who earns their living from a specified professional activity."},{"type":"p","text":"Professionalism: a way of thinking and living rather than an accumulation of learning — a profession isn't just what you do, it's who you are."},{"type":"p","text":"Four traits of a profession: varied activities requiring special skills · society-centric motivation · personal standards of excellence · giving back to society."},{"type":"p","text":"Law: rules that mandate or prohibit certain behavior in society. Moral values: the fixed moral attitudes or customs of a particular group. Ethics: define socially acceptable behaviors — and carry an additional connotation of \"rightness.\""},{"type":"p","text":"Sole trader: an individual solely responsible for all debts; all assets, including private assets, at risk; need not be the only employee."},{"type":"p","text":"Private limited company (Co Ltd): cannot sell shares to the public; can sell shares privately. Public limited company (PLC): trades shares to the public. A company has an independent existence and is owned by its shareholders."},{"type":"p","text":"Grant: a sum of money given to the company. (Learn the Week 5 lists — sources of funds, and the factors deciding grants/help — from the handouts; they are asked as lists.)"},{"type":"p","text":"Syniad Software Ltd: founded some ten years ago by four friends; bespoke software for clients demanding high quality; head office London, other offices Manchester and Delft."},{"type":"p","text":"Syniad's structure — three elements: functional division of responsibilities · a geographical element · centralization/decentralization has little meaning at Syniad's size."},{"type":"p","text":"Syniad's strategic planning — two aspects: identify appropriate long-term goals · formulate plans to overcome the problems inhibiting those goals."},{"type":"p","text":"IEEE code, first principle: software engineers shall act consistently with the public interest."},{"type":"h3","text":"Exam-attempt guidance"},{"type":"p","text":"Attempt the highest-weight topics first while your mind is fresh — company types, finance, profession, Syniad — the four areas the counted papers returned to most."},{"type":"p","text":"In scenario questions, always split your answer into three headed parts — legal, ethical, moral — even if the question seems to ask for one judgement."},{"type":"p","text":"Write difference questions as two clean columns or headed pairs, not paragraphs; the examiner is matching points."},{"type":"p","text":"For MCQs, the counted sittings say most questions come from prepared files and handouts — trust your drilled answers and do not second-guess first instincts without a reason."},{"type":"p","text":"Never leave a long question blank: a headed list of correct points earns marks even when the full answer will not come."}]},{"n":8,"heading":"Honest gaps","blocks":[{"type":"p","text":"Fixed fields"},{"type":"p","text":"Papers counted: n = 4 (CS625 midterm sittings, 26, 29, 30 and 31 May 2025, Spring 2025 session)"},{"type":"p","text":"Docs found/possible: subjective 3/12 · objective 6/12"},{"type":"p","text":"Videos found/possible: subjective 6/12 · objective 3/12"},{"type":"p","text":"Pattern status: pattern UNVERIFIED"},{"type":"p","text":"Title conflicts: 1 (see below)"},{"type":"p","text":"Gaps, and what to use instead"},{"type":"p","text":"Your paper's pattern could not be confirmed for CS625, so §1 prints no pattern numbers. Use this instead: check your VULMS CS625 course announcements before the exam; your teacher's announcement is the final word."},{"type":"p","text":"DOC-UNOPENABLE — Every document in §3 and §4 is tagged [Unverified]: the links are exact, but the files' own pages could not be opened while this guide was prepared, so their displayed titles come from the site's own listing, not from inside the files. One listed document's title also could not be confirmed as midterm-only (CS625 Important Questions) and one grand-quiz file does not state its term (VURANK) — both are flagged where they appear. Use this instead: when you open each file, check its first page says CS625 and covers Weeks 1–8 before you study from it."},{"type":"p","text":"Title conflict — the study site's CS625 course page carries a wrong course name in its page title (\"Formal Methods in Software Engineering\"). \"Professional Practices\" is the title on VU's own official CS625 slide deck (title slide \"Professional Practices – CS625\", course email cs625@vu.edu.pk) — but the deck was read via its SlideShare-hosted copy, and no VU source (OCW/scheme) has been opened that pairs CS625 with a title, so the title is not VU-confirmed. Use this instead: ignore the site's page title; the document list under it is the CS625 list — and check your VULMS course page for the official title."},{"type":"p","text":"NO-QUALIFYING-VIDEOS — 15 of the 24 video slots are unfilled, and several well-known CS625 videos were rejected because their descriptions advertise paid assignment/quiz services or ask you to message a WhatsApp number for files. Three accepted videos are second-tier picks (marked in §5 and §6): they passed every hard rule but have low view counts or very short descriptions, so they sit in the If-time and Reference tiers only. Use this instead: the Must-do videos in §5 and §6 cover the same ground — start there, and treat the second-tier picks as extras."},{"type":"p","text":"Scope note — the exact titles of Weeks 6, 7 and 8 could not be confirmed, and one accepted MCQ video (§6, If-time 2) is titled by lecture numbers rather than weeks. Use this instead: the Week 1–8 handout file in §3 defines your scope — if a question or video segment falls outside it, skip it."},{"type":"p","text":"Sample note — the §2 ranking rests on 4 sittings from one session (Spring 2025). The counts are real, but a new session can shift them. Use this instead: follow the ranking for order, but still cover the \"also seen\" topics in §2 if your track leaves you time."}]}],"file":"CS625"}
+{
+ "code": "CS625",
+ "slug": "CS625",
+ "title": "Professional Practices",
+ "guideTitle": "CS625 — Professional Practices — Midterm Study Guide",
+ "sections": [
+  {
+   "n": 0,
+   "heading": "",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Standard: v3"
+    }
+   ]
+  },
+  {
+   "n": 1,
+   "heading": "Scope + paper pattern",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Start Here"
+    },
+    {
+     "type": "p",
+     "text": "2 hours → Do the Top 3 starter pack in §3 and the Top 3 starter pack in §4."
+    },
+    {
+     "type": "p",
+     "text": "6 hours → Add the two Must-do videos in §5 and the Must-do video in §6."
+    },
+    {
+     "type": "p",
+     "text": "Full day → Follow Track A in §7, start to finish."
+    },
+    {
+     "type": "p",
+     "text": "Your midterm covers Weeks 1 to 8 only. CS625 is organised by weeks, not lecture numbers. Weeks 9 to 16 are final-term — do not touch them for this paper."
+    },
+    {
+     "type": "p",
+     "text": "The weeks you need, with the titles your course slides themselves give:"
+    },
+    {
+     "type": "p",
+     "text": "Week 1 — The Profession"
+    },
+    {
+     "type": "p",
+     "text": "Week 2 — Professional Ethics & Code of Ethics"
+    },
+    {
+     "type": "p",
+     "text": "Week 3 — The Structure of Organizations"
+    },
+    {
+     "type": "p",
+     "text": "Week 4 — Anatomy of Software House (the Syniad case study lives here)"
+    },
+    {
+     "type": "p",
+     "text": "Week 5 — Organizational Financial Practices"
+    },
+    {
+     "type": "p",
+     "text": "Weeks 6, 7 and 8 complete the midterm set; their exact week titles could not be confirmed, so work from the Week 1–8 handout file in §3 rather than any site's week list."
+    },
+    {
+     "type": "p",
+     "text": "Your course contents, in order, run: profession and professionalism, professional ethics and code of conduct, organizational structure, anatomy of a software house, financial practices, human resource management, and intellectual property rights. Everything after that in the contents list — computer contracts, software safety, hacking, risk management and the rest — belongs to the final term."
+    },
+    {
+     "type": "p",
+     "text": "Paper pattern: pattern UNVERIFIED for CS625. No confirmed CS625 midterm structure is published for your session, so this guide prints no marks, minutes or question counts for the paper. Check your VULMS course announcements before the exam — that is the one place your real pattern will be confirmed."
+    },
+    {
+     "type": "p",
+     "text": "One practical note on the document links in §3 and §4: the study site is built so its document pages open properly in a browser but look like error pages to some apps and download tools. If a link misbehaves inside an app, paste it into your browser — the link itself is not broken."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "heading": "Ranked topics — what matters most",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Do this: study the topics in this order — the top two first, then work down. Each of the top five has a \"Prepare this\" brief; learn those briefs properly before anything else."
+    },
+    {
+     "type": "p",
+     "text": "This ranking is counted from 4 real CS625 midterm sittings — 26, 29, 30 and 31 May 2025 — whose questions students recalled right after their papers. \"Seen in\" means: in how many of those 4 sittings the topic appeared in the subjective part. [Verified]"
+    },
+    {
+     "type": "p",
+     "text": "1. Company types & business ownership — seen in 3 of 4 sittings"
+    },
+    {
+     "type": "p",
+     "text": "Sole trader vs limited company (26 May), naming a sole-trader example (29 May), private limited vs public limited company (30 May). Week 3 area."
+    },
+    {
+     "type": "p",
+     "text": "2. Business finance for new companies — seen in 3 of 4 sittings"
+    },
+    {
+     "type": "p",
+     "text": "Sources of funds (26 May) and the factors on which the availability of grants and help for new companies depends (29 and 31 May). Week 5 — Organizational Financial Practices."
+    },
+    {
+     "type": "p",
+     "text": "3. The Profession & professionalism — seen in 2 of 4 sittings"
+    },
+    {
+     "type": "p",
+     "text": "\"Profession in detail\" was asked on both 26 and 30 May. Week 1."
+    },
+    {
+     "type": "p",
+     "text": "4. The Syniad case study — seen in 2 of 4 sittings"
+    },
+    {
+     "type": "p",
+     "text": "Syniad's software engineering/development points (29 May); Syniad's long-term planning aspects and the key elements of its organizational structure (31 May). Week 4."
+    },
+    {
+     "type": "p",
+     "text": "5. Professional ethics applied to a scenario — seen in 1 of 4 sittings"
+    },
+    {
+     "type": "p",
+     "text": "The 31 May paper gave a proxy-attendance scenario and asked whether the act was legally, ethically and morally correct. Week 2. (Three more topics below were also seen once each; this one gets the fifth brief because it is a complete, ready-made question style you can practise end-to-end.)"
+    },
+    {
+     "type": "p",
+     "text": "Also seen once each — do not skip them if you have time:"
+    },
+    {
+     "type": "p",
+     "text": "Human resource management — staff management points (30 May) · The unitary prescriptive view of the enterprise (29 May) · Software quality principle — software that meets functional requirements but whose GUI is not user-friendly: which principle is violated? (31 May)"
+    },
+    {
+     "type": "h3",
+     "text": "Prepare this — 1. Company types & business ownership"
+    },
+    {
+     "type": "p",
+     "text": "Yeh topic aksar difference ki soorat mein aata hai — isay saaf difference mein tayyar karo. [Papers: 26, 29, 30 May 2025]"
+    },
+    {
+     "type": "p",
+     "text": "Exam-ready English, from your course slides (Week 3): a sole trader is an individual — \"sole person responsible for all debts; all assets including 'private' at risk\" — and need not be the only employee. A limited company has an independent existence, owned by shareholders. A public limited company (PLC) trades its shares to the public; a private limited company (Co Ltd) \"cannot sell shares to public — can sell shares privately.\""
+    },
+    {
+     "type": "p",
+     "text": "Question types seen: \"sole trader and limited company — difference\" [26 May]; \"give an example/name of a sole trader\" [29 May]; \"private limited company and public limited company — difference\" [30 May]."
+    },
+    {
+     "type": "p",
+     "text": "Common mistake: calling a sole trader someone who works alone — the slides say the opposite; the point is sole responsibility for debts."
+    },
+    {
+     "type": "p",
+     "text": "Self-test: (1) State two differences between a sole trader and a limited company. (2) Can a private limited company sell shares to the public? (3) Name one example of a sole trader."
+    },
+    {
+     "type": "h3",
+     "text": "Prepare this — 2. Business finance for new companies"
+    },
+    {
+     "type": "p",
+     "text": "New company ko paisa kahan se milta hai, aur government ki madad kin baaton par depend karti hai — yehi do sawal is topic ki game hain. [Papers: 26, 29, 31 May 2025; Week 5 — Organizational Financial Practices]"
+    },
+    {
+     "type": "p",
+     "text": "Exam-ready English: the 31 May paper itself defines the key term — \"a grant is a sum of money given to the company\" — and then asks: \"the availability of grant and help for new companies depends on which factors?\" The companion question, asked 26 May, is simply \"sources of funds\". Learn the Week 5 handout's own lists for both questions word-for-word — those lists are the answer."
+    },
+    {
+     "type": "p",
+     "text": "Question types seen: \"sources of funds\" [26 May]; \"factors on which the availability of grants/help for new companies depends\" [29 May and again 31 May — asked twice]."
+    },
+    {
+     "type": "p",
+     "text": "Common mistake: answering the grants question with sources of funds. They are different lists: one is where money comes from; the other decides whether help is given."
+    },
+    {
+     "type": "p",
+     "text": "Self-test: (1) Define a grant in one line. (2) List a new company's sources of funds. (3) Which factors decide whether it gets a grant?"
+    },
+    {
+     "type": "h3",
+     "text": "Prepare this — 3. The Profession & professionalism"
+    },
+    {
+     "type": "p",
+     "text": "Week 1 ka yeh sawal do sittings mein same wording se aaya — \"profession in detail\" — isay definition se traits tak poora likhna seekho. [Papers: 26, 30 May 2025]"
+    },
+    {
+     "type": "p",
+     "text": "Exam-ready English, from your course slides (Week 1): \"Profession: a paid occupation, especially one that involves prolonged training and a formal qualification.\" \"Professional: a member of a profession, or any person who earns their living from a specified professional activity.\" On professionalism: \"A profession isn't just what you do, it's who you are. Professionalism is a way of thinking and living rather than an accumulation of learning.\" The slides give four traits of a profession: varied activities requiring special skills; society-centric motivation; personal standards of excellence; giving back to society."
+    },
+    {
+     "type": "p",
+     "text": "Question types seen: one long-style question only — \"explain the profession in detail\" [26 and 30 May]."
+    },
+    {
+     "type": "p",
+     "text": "Common mistake: defining \"profession\" as any job. The definition turns on prolonged training and a formal qualification — leave those out and the answer loses its core."
+    },
+    {
+     "type": "p",
+     "text": "Self-test: (1) Define \"profession\". (2) Name the four traits of a profession. (3) How is a professional different from another earning person?"
+    },
+    {
+     "type": "h3",
+     "text": "Prepare this — 4. The Syniad case study"
+    },
+    {
+     "type": "p",
+     "text": "Syniad is course ki hypothetical software company hai — examiners is ki details poochtay hain, generic answers marks nahi detay. [Papers: 29, 31 May 2025; slides, Week 4 — Anatomy of Software House]"
+    },
+    {
+     "type": "p",
+     "text": "Exam-ready English, from your course slides: \"Syniad Software Ltd was founded some ten years ago by four friends\" and \"specializes in the production of bespoke software for clients who demand work of high quality,\" head office in London, other offices in Manchester and Delft. Its structure \"shows elements of all three types of organizational structure: (1) functional division of responsibilities; (2) a geographical element; (3) centralization and decentralization has little meaning\" for a company of Syniad's size. Its strategic planning has two aspects: \"identify appropriate long-term goals\" and \"identify and formulate plans to overcome those problems which are inhibiting it from attaining these goals.\""
+    },
+    {
+     "type": "p",
+     "text": "Question types seen: Syniad's software engineering/development points [29 May]; long-term planning aspects [31 May]; key elements of its organizational structure [31 May]."
+    },
+    {
+     "type": "p",
+     "text": "Common mistake: describing structure in general instead of Syniad's own three elements."
+    },
+    {
+     "type": "p",
+     "text": "Self-test: (1) Name Syniad's three structural elements. (2) State its strategic planning's two aspects. (3) Where are its offices?"
+    },
+    {
+     "type": "h3",
+     "text": "Prepare this — 5. Professional ethics applied to a scenario"
+    },
+    {
+     "type": "p",
+     "text": "Scenario sawal mein aap ko act ko teen hison mein judge karna hota hai — legally, ethically, morally. Yehi teen-hisa structure marks deta hai. [Paper: 31 May 2025]"
+    },
+    {
+     "type": "p",
+     "text": "Exam-ready English, from your course slides (Week 2): \"Law: rules that mandate or prohibit certain behavior in society. Moral values: the fixed moral attitudes or customs of a particular group. Ethics: define socially acceptable behaviors.\" Slides add: \"Ethics means something more than 'law' and 'morals'; it carries an additional connotation of 'rightness'.\" Your Week 1 slides practise this frame — scenarios ask how you would respond \"in a way that is legal, moral, and ethical.\""
+    },
+    {
+     "type": "p",
+     "text": "Question types seen: one scenario — a regularly late colleague asks you to mark his attendance too; \"is this legally, ethically and morally correct?\" [31 May]."
+    },
+    {
+     "type": "p",
+     "text": "Common mistake: giving one combined judgement. Write three separate headed verdicts — legal, ethical, moral — an act can fail one test and pass another."
+    },
+    {
+     "type": "p",
+     "text": "Self-test: (1) Define law, morals and ethics in one line each. (2) Which of the three tests does proxy attendance fail first? (3) Name the IEEE principle covering acting in the public interest."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "heading": "Subjective documents",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Do this: start with the Top 3 starter pack, in order. Everything here is from study.mihora.tech — open the links in a browser (see the note in §1)."
+    },
+    {
+     "type": "p",
+     "text": "Top 3 starter pack: (1) CS625 Midterm Current Papers Solved by Maha (MS Team) · (2) CS625 Professional Practices Mid Term Handouts Week 1–8 · (3) CS625 Important Questions."
+    },
+    {
+     "type": "p",
+     "text": "Documents are tagged [Unverified] where the file's own pages could not be opened during preparation of this guide — the link is exact, but check the file's first page against Weeks 1–8 when you open it."
+    },
+    {
+     "type": "p",
+     "text": "Must-do"
+    },
+    {
+     "type": "p",
+     "text": "CS625 Midterm Current Papers Solved by Maha (MS Team) [Unverified] — Est. 2–3 hours. Solved midterm papers — your main source for practising written answers in the exact style the papers use."
+    },
+    {
+     "type": "p",
+     "text": "https://study.mihora.tech/doc/cs625-midterm-current-papers-solved-by-maha-ms-team-1-pdf"
+    },
+    {
+     "type": "p",
+     "text": "CS625 Professional Practices Mid Term Handouts Week 1–8 [Unverified] — Est. 3–4 hours across the day. The midterm handout set itself, Weeks 1–8 — the source text behind every subjective answer in §2."
+    },
+    {
+     "type": "p",
+     "text": "https://study.mihora.tech/doc/cs625-professional-practices-mid-term-handouts-week-1-8-pdf"
+    },
+    {
+     "type": "p",
+     "text": "If-time"
+    },
+    {
+     "type": "p",
+     "text": "CS625 Important Questions [Unverified] — Est. 1–1.5 hours. An important-questions file for extra subjective practice. Its title does not state midterm or final, so use only the questions that fall inside Weeks 1–8."
+    },
+    {
+     "type": "p",
+     "text": "https://study.mihora.tech/doc/cs625-important-questions-pdf"
+    },
+    {
+     "type": "p",
+     "text": "Reference-only"
+    },
+    {
+     "type": "p",
+     "text": "Work with the three files above — they cover your full midterm scope. See §8 if you want more detail."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "heading": "Objective documents",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Do this: drill the Top 3 starter pack as timed MCQ practice, and note every wrong answer against the handouts."
+    },
+    {
+     "type": "p",
+     "text": "Top 3 starter pack: (1) CS625 MCQs Midterm by VU Topper RM · (2) CS625 Midterm MCQs prepared by Abdul Waheed · (3) CS625 MCQs Mids 2024 (Mam Mehwish)."
+    },
+    {
+     "type": "p",
+     "text": "Must-do"
+    },
+    {
+     "type": "p",
+     "text": "CS625 MCQs Midterm by VU Topper RM [Unverified] — Est. 1.5–2 hours. The midterm MCQ file students in the counted sittings credited again and again — on 26 May, \"12 to 13 MCQs from VU Topper updated files, the rest from handouts,\" and on 29 May, \"80% MCQs from VU Topper or VU Rocky file.\" One caution: a copy of this file seen during research contained at least one question on safety systems in high-risk areas — that is a Week 9, final-term topic — so skip anything from Weeks 9–16 while drilling."
+    },
+    {
+     "type": "p",
+     "text": "https://study.mihora.tech/doc/cs625-mcqs-midterm-by-vu-topper-rm-pdf"
+    },
+    {
+     "type": "p",
+     "text": "CS625 Midterm MCQs prepared by Abdul Waheed [Unverified] — Est. 1–1.5 hours. A second midterm MCQ bank, so your practice is not limited to one compiler's selection."
+    },
+    {
+     "type": "p",
+     "text": "https://study.mihora.tech/doc/cs625-midterm-mcqs-prepared-by-abdul-waheed-1-pdf"
+    },
+    {
+     "type": "p",
+     "text": "If-time"
+    },
+    {
+     "type": "p",
+     "text": "CS625 MCQs Mids 2024 (Mam Mehwish) [Unverified] — Est. 1 hour. The 2024 midterm MCQ set — older, but the midterm syllabus weeks are the same."
+    },
+    {
+     "type": "p",
+     "text": "https://study.mihora.tech/doc/cs625-mcqs-mids-2024-mam-mehwish-pdf"
+    },
+    {
+     "type": "p",
+     "text": "CS625 Midterm Grand Quiz 2 Solved [Unverified] — Est. 45 minutes. Solved grand-quiz questions in the same style as your course quizzes — good for a fast final drill."
+    },
+    {
+     "type": "p",
+     "text": "https://study.mihora.tech/doc/cs625-midterm-grand-quiz-2-solved-1-pdf"
+    },
+    {
+     "type": "p",
+     "text": "Reference-only"
+    },
+    {
+     "type": "p",
+     "text": "CS625 Grand Quiz Solved with Reference (VURANK) [Unverified] — Est. 45 minutes. A solved grand quiz with references. Its title does not state midterm, so check each question against Weeks 1–8 before counting it as practice."
+    },
+    {
+     "type": "p",
+     "text": "https://study.mihora.tech/doc/cs625-grand-quiz-solved-with-reference-vurank-pdf"
+    },
+    {
+     "type": "p",
+     "text": "CS625 Quiz 1 File by VU Topper RM [Unverified] — Est. 20 minutes. A single quiz file — small, but from the same compiler whose files the counted sittings credited."
+    },
+    {
+     "type": "p",
+     "text": "https://study.mihora.tech/doc/cs625-quiz-1-file-by-vu-topper-rm-pdf"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "heading": "Subjective videos",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Do this: watch the Must-do videos actively — pause and write the definitions and lists in your own notebook as they come."
+    },
+    {
+     "type": "p",
+     "text": "Top 3 starter pack: (1) CS625 Midterm Preparation, Weeks 1 to 3 — Software Engineering · (2) CS625 Week 1 Short Lecture — AbrarTechTalks · (3) CS625 Week 2 Short Lecture: Professional Ethics & Code of Ethics — AbrarTechTalks."
+    },
+    {
+     "type": "p",
+     "text": "Must-do"
+    },
+    {
+     "type": "p",
+     "text": "CS625 (Professional Practices) Midterm Preparation, Fall 2023 — Lectures Week 1 to 3 — Software Engineering — 17 min — 9,082 views."
+    },
+    {
+     "type": "p",
+     "text": "https://www.youtube.com/watch?v=caQrWTCwdeM"
+    },
+    {
+     "type": "p",
+     "text": "Covers Weeks 1 to 3 back-to-back: The Profession, Professional Ethics, and the Structure of Organizations."
+    },
+    {
+     "type": "p",
+     "text": "That is three of your top-five ranked areas in one sitting, including both difference-question topics."
+    },
+    {
+     "type": "p",
+     "text": "The description links a second part and a separate objective-part video by the same channel, so you can continue in the same style."
+    },
+    {
+     "type": "p",
+     "text": "Watch it first if you are starting from zero — it builds the base the other videos assume."
+    },
+    {
+     "type": "p",
+     "text": "CS625 Midterm Preparation 2026 — Week 1 Short Lecture — AbrarTechTalks — 28 min — 1,930 views."
+    },
+    {
+     "type": "p",
+     "text": "https://www.youtube.com/watch?v=F4sj8A0eQUY"
+    },
+    {
+     "type": "p",
+     "text": "Teaches Week 1 directly: profession vs professional, professional responsibilities, and traits of a professional."
+    },
+    {
+     "type": "p",
+     "text": "Includes the ethics basics and scenario-style questions that Week 1 is known for."
+    },
+    {
+     "type": "p",
+     "text": "Explained in Roman Urdu, aimed squarely at the \"profession in detail\" question counted in §2."
+    },
+    {
+     "type": "p",
+     "text": "Use it to write out your full Week 1 answer once, in exam English, right after watching."
+    },
+    {
+     "type": "p",
+     "text": "If-time"
+    },
+    {
+     "type": "p",
+     "text": "CS625 Midterm Preparation 2026 — Week 2 Short Lecture: Professional Ethics & Code of Ethics — AbrarTechTalks — 36 min — 313 views. The IEEE and ACM codes, cyber ethics and ethical scenarios — exactly the material behind the scenario question style in §2."
+    },
+    {
+     "type": "p",
+     "text": "https://www.youtube.com/watch?v=G-J7Gxdpu7w"
+    },
+    {
+     "type": "p",
+     "text": "CS625 Professional Practices — Complete Midterm Preparation, Weeks 1 to 6 (Important Questions) — Nafees Vids — 12 min — 5,604 views. A fast run through ten important questions, including the unitary perspective, functional units of an organization, and ACM professional responsibilities — several of them topics counted in §2."
+    },
+    {
+     "type": "p",
+     "text": "https://www.youtube.com/watch?v=RrA1RPgt6c4"
+    },
+    {
+     "type": "p",
+     "text": "CS625 Midterm Preparation 2026 — Week 6 Short Lecture: Human Resource Management — AbrarTechTalks — 18 min — 163 views. [Second-tier pick — see §8] Week 6 HRM, including training and the Health and Safety Act 1974; useful for the staff-management topic counted in §2."
+    },
+    {
+     "type": "p",
+     "text": "https://www.youtube.com/watch?v=YdoIauRpn_c"
+    },
+    {
+     "type": "p",
+     "text": "Reference-only"
+    },
+    {
+     "type": "p",
+     "text": "CS625 Short Lecture 03 — APNA HUNAR APNI PEHCHAN (@ah-ap) — 8 min — 209 views. [Second-tier pick — see §8] A single short lecture from the channel's CS625 midterm series; use it as a quick recap of one lecture, not as a main source."
+    },
+    {
+     "type": "p",
+     "text": "https://www.youtube.com/watch?v=z_jIVlalgZ4"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "heading": "Objective videos",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Do this: watch the Must-do video with a pen in hand — attempt each MCQ before the answer is explained, and write down every one you miss."
+    },
+    {
+     "type": "p",
+     "text": "Top 3 starter pack: (1) CS625 Most Repeated & Important MCQs — Helper0711 · (2) CS625 Midterm Preparation MCQs — VU Smart Study Hub · (3) CS625 Midterm Preparation: MCQs, Short, Long — VU Motivation By HA."
+    },
+    {
+     "type": "p",
+     "text": "Must-do"
+    },
+    {
+     "type": "p",
+     "text": "CS625 Mid Term Preparation — Most Repeated & Important MCQs — Helper0711 — 22 min — 2,665 views."
+    },
+    {
+     "type": "p",
+     "text": "https://www.youtube.com/watch?v=MdAxZDDB6rE"
+    },
+    {
+     "type": "p",
+     "text": "Built entirely around the midterm MCQs that repeat most often in CS625 papers."
+    },
+    {
+     "type": "p",
+     "text": "Matches how the counted sittings actually went: most MCQs came from prepared files and handouts, so repeated-question practice is the highest-yield objective work you can do."
+    },
+    {
+     "type": "p",
+     "text": "Run it as a drill, not a lecture — pause, answer, then check."
+    },
+    {
+     "type": "p",
+     "text": "Every MCQ you miss goes on your revision sheet (§7) the same day."
+    },
+    {
+     "type": "p",
+     "text": "If-time"
+    },
+    {
+     "type": "p",
+     "text": "CS625 Midterm Preparation (Lectures 1–18) — MCQs Covered, 100% Expected MCQs, Past Important MCQs — VU Smart Study Hub — 19 min — 1,630 views. Past-paper repeated MCQs plus quick revision points, presented as a fast, exam-focused pass. If any question falls outside Weeks 1–8, skip it — your paper only draws on the midterm weeks."
+    },
+    {
+     "type": "p",
+     "text": "https://www.youtube.com/watch?v=0ZMOXV_bE6Y"
+    },
+    {
+     "type": "p",
+     "text": "Caution: the channel itself corrected 9 of this video's MCQ answers in the comments — check that correction before you trust its answers while drilling."
+    },
+    {
+     "type": "p",
+     "text": "Reference-only"
+    },
+    {
+     "type": "p",
+     "text": "CS625 Midterm Preparation — MCQs, Short, Long — VU Motivation By HA — 8 min — 349 views. [Second-tier pick — see §8] A short mixed-format preparation video; handy as a final-evening skim, too brief to learn from alone."
+    },
+    {
+     "type": "p",
+     "text": "https://www.youtube.com/watch?v=fXVwl6Joqv8"
+    },
+    {
+     "type": "p",
+     "text": "If you finish these and want more objective practice, see §8 for what to use instead."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "heading": "Study plans",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Do this: pick ONE track — Track A if your paper is tomorrow, Track B if you have two or three days. Both tracks use only the Must-do and If-time material above, and both give the most time to the highest-ranked topics in §2."
+    },
+    {
+     "type": "h3",
+     "text": "Track A — 1-day crash (8h 45m / 8.75 study hours)"
+    },
+    {
+     "type": "p",
+     "text": "09:00–10:30 — Finance + company types. Work through the Week 5 and Week 3 parts of the Week 1–8 handouts (§3, Must-do 2). Write the two difference answers and the sources-of-funds list out in full."
+    },
+    {
+     "type": "p",
+     "text": "10:30–10:45 — Break."
+    },
+    {
+     "type": "p",
+     "text": "10:45–12:15 — Profession + ethics. Watch the Week 1 video (§5, Must-do 2), then read the Week 2 handout section and write one legal/ethical/moral scenario answer."
+    },
+    {
+     "type": "p",
+     "text": "12:15–13:00 — Lunch break."
+    },
+    {
+     "type": "p",
+     "text": "13:00–14:15 — Syniad. Watch the Weeks 1–3 video (§5, Must-do 1), then write Syniad's three structural elements and two planning aspects from memory."
+    },
+    {
+     "type": "p",
+     "text": "14:15–14:30 — Break."
+    },
+    {
+     "type": "p",
+     "text": "14:30–16:00 — Solved papers. Work the solved midterm papers file (§3, Must-do 1), timed, pen in hand."
+    },
+    {
+     "type": "p",
+     "text": "16:00–16:15 — Break."
+    },
+    {
+     "type": "p",
+     "text": "16:15–17:45 — MCQ drill 1. The VU Topper RM file (§4, Must-do 1), timed; skip Weeks 9–16 questions."
+    },
+    {
+     "type": "p",
+     "text": "17:45–18:00 — Break."
+    },
+    {
+     "type": "p",
+     "text": "18:00–19:00 — MCQ drill 2 + video drill. The Abdul Waheed bank (§4, Must-do 2), then the Helper0711 MCQ video (§6, Must-do 1) for anything still shaky."
+    },
+    {
+     "type": "p",
+     "text": "19:00–19:30 — Revision sheet. Go through the one-page revision sheet below and self-test every item you cannot say out loud."
+    },
+    {
+     "type": "p",
+     "text": "Sleep: stop by 22:00 at the latest and protect a full night's sleep — a fresh mind recalls lists better than a tired one rereads them."
+    },
+    {
+     "type": "h3",
+     "text": "Track B — Extended (3 days, at most 6 hours a day)"
+    },
+    {
+     "type": "p",
+     "text": "Day 1 — The top-ranked theory (about 5.5 hours)"
+    },
+    {
+     "type": "p",
+     "text": "90 min: Company types + business finance from the Week 1–8 handouts (§3, Must-do 2); write both difference answers and both finance lists."
+    },
+    {
+     "type": "p",
+     "text": "15 min break."
+    },
+    {
+     "type": "p",
+     "text": "90 min: Week 1 and Week 2 — watch the Week 1 video (§5, Must-do 2) and the Week 2 video (§5, If-time 3); write the profession answer and one scenario answer."
+    },
+    {
+     "type": "p",
+     "text": "15 min break."
+    },
+    {
+     "type": "p",
+     "text": "80 min: Syniad — the Weeks 1–3 video (§5, Must-do 1) plus the Week 4 handout section."
+    },
+    {
+     "type": "p",
+     "text": "60 min: Start the solved papers file (§3, Must-do 1), first half."
+    },
+    {
+     "type": "p",
+     "text": "Day 2 — Practice day (about 5.5 hours)"
+    },
+    {
+     "type": "p",
+     "text": "90 min: Finish the solved papers file; redo every answer you got wrong on Day 1."
+    },
+    {
+     "type": "p",
+     "text": "15 min break."
+    },
+    {
+     "type": "p",
+     "text": "90 min: VU Topper RM MCQ file (§4, Must-do 1), timed."
+    },
+    {
+     "type": "p",
+     "text": "15 min break."
+    },
+    {
+     "type": "p",
+     "text": "80 min: Abdul Waheed bank (§4, Must-do 2) + the Helper0711 MCQ video (§6, Must-do 1)."
+    },
+    {
+     "type": "p",
+     "text": "60 min: If-time round — Important Questions file (§3, If-time 3) for subjective gaps; Mam Mehwish MCQs (§4, If-time 3) for objective gaps."
+    },
+    {
+     "type": "p",
+     "text": "Day 3 — Half-day revision + self-test (about 3 hours, no new content)"
+    },
+    {
+     "type": "p",
+     "text": "60 min: Revision sweep — re-watch the Weeks 1–3 video (§5, Must-do 1) for any gaps and re-read your Day 1–2 notes; no new material."
+    },
+    {
+     "type": "p",
+     "text": "15 min break."
+    },
+    {
+     "type": "p",
+     "text": "60 min: Answer every self-test question in the §2 briefs, out loud or on paper, without looking."
+    },
+    {
+     "type": "p",
+     "text": "45 min: Final pass over the revision sheet below; check VULMS for your course announcements; pack for the exam and stop early."
+    },
+    {
+     "type": "h3",
+     "text": "One-page revision sheet — every definition and list from §2"
+    },
+    {
+     "type": "p",
+     "text": "Profession: a paid occupation, especially one that involves prolonged training and a formal qualification."
+    },
+    {
+     "type": "p",
+     "text": "Professional: a member of a profession, or any person who earns their living from a specified professional activity."
+    },
+    {
+     "type": "p",
+     "text": "Professionalism: a way of thinking and living rather than an accumulation of learning — a profession isn't just what you do, it's who you are."
+    },
+    {
+     "type": "p",
+     "text": "Four traits of a profession: varied activities requiring special skills · society-centric motivation · personal standards of excellence · giving back to society."
+    },
+    {
+     "type": "p",
+     "text": "Law: rules that mandate or prohibit certain behavior in society. Moral values: the fixed moral attitudes or customs of a particular group. Ethics: define socially acceptable behaviors — and carry an additional connotation of \"rightness.\""
+    },
+    {
+     "type": "p",
+     "text": "Sole trader: an individual solely responsible for all debts; all assets, including private assets, at risk; need not be the only employee."
+    },
+    {
+     "type": "p",
+     "text": "Private limited company (Co Ltd): cannot sell shares to the public; can sell shares privately. Public limited company (PLC): trades shares to the public. A company has an independent existence and is owned by its shareholders."
+    },
+    {
+     "type": "p",
+     "text": "Grant: a sum of money given to the company. (Learn the Week 5 lists — sources of funds, and the factors deciding grants/help — from the handouts; they are asked as lists.)"
+    },
+    {
+     "type": "p",
+     "text": "Syniad Software Ltd: founded some ten years ago by four friends; bespoke software for clients demanding high quality; head office London, other offices Manchester and Delft."
+    },
+    {
+     "type": "p",
+     "text": "Syniad's structure — three elements: functional division of responsibilities · a geographical element · centralization/decentralization has little meaning at Syniad's size."
+    },
+    {
+     "type": "p",
+     "text": "Syniad's strategic planning — two aspects: identify appropriate long-term goals · formulate plans to overcome the problems inhibiting those goals."
+    },
+    {
+     "type": "p",
+     "text": "IEEE code, first principle: software engineers shall act consistently with the public interest."
+    },
+    {
+     "type": "h3",
+     "text": "Exam-attempt guidance"
+    },
+    {
+     "type": "p",
+     "text": "Attempt the highest-weight topics first while your mind is fresh — company types, finance, profession, Syniad — the four areas the counted papers returned to most."
+    },
+    {
+     "type": "p",
+     "text": "In scenario questions, always split your answer into three headed parts — legal, ethical, moral — even if the question seems to ask for one judgement."
+    },
+    {
+     "type": "p",
+     "text": "Write difference questions as two clean columns or headed pairs, not paragraphs; the examiner is matching points."
+    },
+    {
+     "type": "p",
+     "text": "For MCQs, the counted sittings say most questions come from prepared files and handouts — trust your drilled answers and do not second-guess first instincts without a reason."
+    },
+    {
+     "type": "p",
+     "text": "Never leave a long question blank: a headed list of correct points earns marks even when the full answer will not come."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "heading": "Honest gaps",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Fixed fields"
+    },
+    {
+     "type": "p",
+     "text": "Papers counted: n = 4 (CS625 midterm sittings, 26, 29, 30 and 31 May 2025, Spring 2025 session)"
+    },
+    {
+     "type": "p",
+     "text": "Docs found/possible: subjective 3/12 · objective 6/12"
+    },
+    {
+     "type": "p",
+     "text": "Videos found/possible: subjective 6/12 · objective 3/12"
+    },
+    {
+     "type": "p",
+     "text": "Pattern status: pattern UNVERIFIED"
+    },
+    {
+     "type": "p",
+     "text": "Title conflicts: 1 (see below)"
+    },
+    {
+     "type": "p",
+     "text": "Gaps, and what to use instead"
+    },
+    {
+     "type": "p",
+     "text": "Your paper's pattern could not be confirmed for CS625, so §1 prints no pattern numbers. Use this instead: check your VULMS CS625 course announcements before the exam; your teacher's announcement is the final word."
+    },
+    {
+     "type": "p",
+     "text": "DOC-UNOPENABLE — Every document in §3 and §4 is tagged [Unverified]: the links are exact, but the files' own pages could not be opened while this guide was prepared, so their displayed titles come from the site's own listing, not from inside the files. One listed document's title also could not be confirmed as midterm-only (CS625 Important Questions) and one grand-quiz file does not state its term (VURANK) — both are flagged where they appear. Use this instead: when you open each file, check its first page says CS625 and covers Weeks 1–8 before you study from it."
+    },
+    {
+     "type": "p",
+     "text": "Title conflict — the study site's CS625 course page carries a wrong course name in its page title (\"Formal Methods in Software Engineering\"). \"Professional Practices\" is the title on VU's own official CS625 slide deck (title slide \"Professional Practices – CS625\", course email cs625@vu.edu.pk) — but the deck was read via its SlideShare-hosted copy, and no VU source (OCW/scheme) has been opened that pairs CS625 with a title, so the title is not VU-confirmed. Use this instead: ignore the site's page title; the document list under it is the CS625 list — and check your VULMS course page for the official title."
+    },
+    {
+     "type": "p",
+     "text": "NO-QUALIFYING-VIDEOS — 15 of the 24 video slots are unfilled, and several well-known CS625 videos were rejected because their descriptions advertise paid assignment/quiz services or ask you to message a WhatsApp number for files. Three accepted videos are second-tier picks (marked in §5 and §6): they passed every hard rule but have low view counts or very short descriptions, so they sit in the If-time and Reference tiers only. Use this instead: the Must-do videos in §5 and §6 cover the same ground — start there, and treat the second-tier picks as extras."
+    },
+    {
+     "type": "p",
+     "text": "Scope note — the exact titles of Weeks 6, 7 and 8 could not be confirmed, and one accepted MCQ video (§6, If-time 2) is titled by lecture numbers rather than weeks. Use this instead: the Week 1–8 handout file in §3 defines your scope — if a question or video segment falls outside it, skip it."
+    },
+    {
+     "type": "p",
+     "text": "Sample note — the §2 ranking rests on 4 sittings from one session (Spring 2025). The counts are real, but a new session can shift them. Use this instead: follow the ranking for order, but still cover the \"also seen\" topics in §2 if your track leaves you time."
+    }
+   ]
+  }
+ ],
+ "file": "CS625"
+}

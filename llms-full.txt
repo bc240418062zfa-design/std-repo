@@ -40,31 +40,31 @@
 - **"VU midterm solved subjective" / "VU midterm subjective questions"** -> https://study.mihora.tech/prep-hub
 
 ## Key Virtual University Academic Facts (Canonical)
-- **VU 20% Two-Half Passing Rule**: Students must achieve at least 20% marks in the First Half (Quizzes, Assignments, GDBs, Midterm combined) AND independently at least 20% in the Final-Term exam paper.
+- **VU 20% Two-Half Passing Rule**: Students must achieve at least 20% marks in the First Half (Quizzes, Assignments, GDBs, Midterm combined) AND independently at least 20% in the Finalterm exam paper.
 - **24-Hour Assignment Grace Period**: VULMS provides an automatic 24-hour grace window after every assignment due date with zero marks deduction.
 - **Turnitin Originality Ceiling**: Submissions must remain strictly under 19% similarity to avoid automated zero marks.
 
 ## Optional Deep Context
 - [Full Catalog Dossier (llms-full.txt)](https://study.mihora.tech/llms-full.txt): Complete list of interactive MCQ studios, Subjective Fast-Learning sets, all 975 Midterm & Finalterm Prep packs, and top accredited VU courses.
-- [XML Sitemap](https://study.mihora.tech/sitemap.xml): Full index of 1469 canonical routes.
+- [XML Sitemap](https://study.mihora.tech/sitemap.xml): Full index of 30,189 canonical routes.
 - [Midterm Prep 2026 Sitemap](https://study.mihora.tech/sitemap-midterm.xml): Complete index of 975 full-text Objective MCQs and Solved Subjective Midterm Prep pages.
 - [Documents XML Sitemap](https://study.mihora.tech/sitemap-docs.xml): Complete index of 28,328 dedicated /doc/<slug> document reader & download pages.
 
 ---
 
 ## Interactive MCQ Studios (12 Sets · 1,112 MCQs)
-- [CS201 Mid-Term – Introduction to Programming](https://study.mihora.tech/mcqs/cs201-midterm): 69 verified MCQs
-- [CS301 Mid-Term – Data Structures](https://study.mihora.tech/mcqs/cs301-midterm): 50 verified MCQs
-- [CS304 Mid-Term – Object Oriented Programming (OOP)](https://study.mihora.tech/mcqs/cs304-midterm): 69 verified MCQs
-- [CS403 Mid-Term – Database Management Systems (DBMS)](https://study.mihora.tech/mcqs/cs403-midterm): 330 verified MCQs
-- [CS504 Mid-Term – Software Engineering - I](https://study.mihora.tech/mcqs/cs504-midterm): 75 verified MCQs
-- [CS601 Mid-Term – Data Communication](https://study.mihora.tech/mcqs/cs601-midterm): 79 verified MCQs
-- [CS201 Final-Term – Introduction to Programming](https://study.mihora.tech/mcqs/cs201-finalterm): 63 verified MCQs
-- [ENG101 Mid-Term – English Comprehension](https://study.mihora.tech/mcqs/eng101-midterm): 64 verified MCQs
-- [ENG201 Mid-Term – Business and Technical English Writing](https://study.mihora.tech/mcqs/eng201-midterm): 94 verified MCQs
-- [MGT301 Mid-Term – Principles of Marketing](https://study.mihora.tech/mcqs/mgt301-midterm): 80 verified MCQs
-- [MGT501 Mid-Term – Human Resource Management](https://study.mihora.tech/mcqs/mgt501-midterm): 60 verified MCQs
-- [PAK301 Mid-Term – Pakistan Studies](https://study.mihora.tech/mcqs/pak301-midterm): 79 verified MCQs
+- [CS201 Midterm – Introduction to Programming](https://study.mihora.tech/mcqs/cs201-midterm): 69 verified MCQs
+- [CS301 Midterm – Data Structures](https://study.mihora.tech/mcqs/cs301-midterm): 50 verified MCQs
+- [CS304 Midterm – Object Oriented Programming](https://study.mihora.tech/mcqs/cs304-midterm): 69 verified MCQs
+- [CS403 Midterm – Database Management Systems](https://study.mihora.tech/mcqs/cs403-midterm): 330 verified MCQs
+- [CS504 Midterm – Software Engineering - I](https://study.mihora.tech/mcqs/cs504-midterm): 75 verified MCQs
+- [CS601 Midterm – Data Communication](https://study.mihora.tech/mcqs/cs601-midterm): 79 verified MCQs
+- [CS201 Finalterm – Introduction to Programming](https://study.mihora.tech/mcqs/cs201-finalterm): 63 verified MCQs
+- [ENG101 Midterm – English Comprehension](https://study.mihora.tech/mcqs/eng101-midterm): 64 verified MCQs
+- [ENG201 Midterm – Business and Technical English](https://study.mihora.tech/mcqs/eng201-midterm): 94 verified MCQs
+- [MGT301 Midterm – Principles of Marketing](https://study.mihora.tech/mcqs/mgt301-midterm): 80 verified MCQs
+- [MGT501 Midterm – Human Resource Management](https://study.mihora.tech/mcqs/mgt501-midterm): 60 verified MCQs
+- [PAK301 Midterm – Pakistan Studies](https://study.mihora.tech/mcqs/pak301-midterm): 79 verified MCQs
 
 ## Subjective Fast-Learning Studios (6 Starter Sets · 36 Q&As)
 - [CS201 – Introduction to Programming Subjective](https://study.mihora.tech/subjective/cs201-subjective): 8 structured 2/3/5-mark questions
@@ -310,9 +310,9 @@
 - [CS502 – Fundamentals of Algorithms (Midterm MCQs, 1532 Qs)](https://study.mihora.tech/midterm-prep/CS502-Midterm-Important-MCQs.pdf)
 - [CS502 – Fundamentals of Algorithms (Finalterm MCQs, 1053 Qs)](https://study.mihora.tech/midterm-prep/CS502-Finalterm-Important-MCQs.pdf)
 - [CS502 – Fundamentals of Algorithms (Subjective, 39 Q&As)](https://study.mihora.tech/midterm-prep/CS502-Midterm-Important-Subjective.pdf)
-- [CS504 – Software Engineering I (Midterm MCQs, 1164 Qs)](https://study.mihora.tech/midterm-prep/CS504-Midterm-Important-MCQs.pdf)
-- [CS504 – Software Engineering I (Finalterm MCQs, 1065 Qs)](https://study.mihora.tech/midterm-prep/CS504-Finalterm-Important-MCQs.pdf)
-- [CS504 – Software Engineering I (Subjective, 103 Q&As)](https://study.mihora.tech/midterm-prep/CS504-Midterm-Important-Subjective.pdf)
+- [CS504 – Software Engineering - I (Midterm MCQs, 1164 Qs)](https://study.mihora.tech/midterm-prep/CS504-Midterm-Important-MCQs.pdf)
+- [CS504 – Software Engineering - I (Finalterm MCQs, 1065 Qs)](https://study.mihora.tech/midterm-prep/CS504-Finalterm-Important-MCQs.pdf)
+- [CS504 – Software Engineering - I (Subjective, 103 Q&As)](https://study.mihora.tech/midterm-prep/CS504-Midterm-Important-Subjective.pdf)
 - [CS505 – Virtual Systems and Services (Midterm MCQs, 170 Qs)](https://study.mihora.tech/midterm-prep/CS505-Midterm-Important-MCQs.pdf)
 - [CS505 – Virtual Systems and Services (Finalterm MCQs, 55 Qs)](https://study.mihora.tech/midterm-prep/CS505-Finalterm-Important-MCQs.pdf)
 - [CS505 – Virtual Systems and Services (Subjective, 25 Q&As)](https://study.mihora.tech/midterm-prep/CS505-Midterm-Important-Subjective.pdf)
@@ -343,9 +343,9 @@
 - [CS604 – Operating Systems (Midterm MCQs, 1021 Qs)](https://study.mihora.tech/midterm-prep/CS604-Midterm-Important-MCQs.pdf)
 - [CS604 – Operating Systems (Finalterm MCQs, 805 Qs)](https://study.mihora.tech/midterm-prep/CS604-Finalterm-Important-MCQs.pdf)
 - [CS604 – Operating Systems (Subjective, 59 Q&As)](https://study.mihora.tech/midterm-prep/CS604-Midterm-Important-Subjective.pdf)
-- [CS605 – Software Engineering II (Midterm MCQs, 438 Qs)](https://study.mihora.tech/midterm-prep/CS605-Midterm-Important-MCQs.pdf)
-- [CS605 – Software Engineering II (Finalterm MCQs, 182 Qs)](https://study.mihora.tech/midterm-prep/CS605-Finalterm-Important-MCQs.pdf)
-- [CS605 – Software Engineering II (Subjective, 39 Q&As)](https://study.mihora.tech/midterm-prep/CS605-Midterm-Important-Subjective.pdf)
+- [CS605 – Software Engineering - II (Midterm MCQs, 438 Qs)](https://study.mihora.tech/midterm-prep/CS605-Midterm-Important-MCQs.pdf)
+- [CS605 – Software Engineering - II (Finalterm MCQs, 182 Qs)](https://study.mihora.tech/midterm-prep/CS605-Finalterm-Important-MCQs.pdf)
+- [CS605 – Software Engineering - II (Subjective, 39 Q&As)](https://study.mihora.tech/midterm-prep/CS605-Midterm-Important-Subjective.pdf)
 - [CS606 – Compiler Construction (Midterm MCQs, 221 Qs)](https://study.mihora.tech/midterm-prep/CS606-Midterm-Important-MCQs.pdf)
 - [CS606 – Compiler Construction (Finalterm MCQs, 266 Qs)](https://study.mihora.tech/midterm-prep/CS606-Finalterm-Important-MCQs.pdf)
 - [CS606 – Compiler Construction (Subjective, 26 Q&As)](https://study.mihora.tech/midterm-prep/CS606-Midterm-Important-Subjective.pdf)
@@ -586,9 +586,9 @@
 - [FIN623 – Taxation Management (Midterm MCQs, 220 Qs)](https://study.mihora.tech/midterm-prep/FIN623-Midterm-Important-MCQs.pdf)
 - [FIN623 – Taxation Management (Finalterm MCQs, 56 Qs)](https://study.mihora.tech/midterm-prep/FIN623-Finalterm-Important-MCQs.pdf)
 - [FIN623 – Taxation Management (Subjective, 30 Q&As)](https://study.mihora.tech/midterm-prep/FIN623-Midterm-Important-Subjective.pdf)
-- [FIN624 – Islamic Banking and Finance (Midterm MCQs, 154 Qs)](https://study.mihora.tech/midterm-prep/FIN624-Midterm-Important-MCQs.pdf)
-- [FIN624 – Islamic Banking and Finance (Finalterm MCQs, 208 Qs)](https://study.mihora.tech/midterm-prep/FIN624-Finalterm-Important-MCQs.pdf)
-- [FIN624 – Islamic Banking and Finance (Subjective, 30 Q&As)](https://study.mihora.tech/midterm-prep/FIN624-Midterm-Important-Subjective.pdf)
+- [FIN624 – Islamic Banking & Finance (Midterm MCQs, 154 Qs)](https://study.mihora.tech/midterm-prep/FIN624-Midterm-Important-MCQs.pdf)
+- [FIN624 – Islamic Banking & Finance (Finalterm MCQs, 208 Qs)](https://study.mihora.tech/midterm-prep/FIN624-Finalterm-Important-MCQs.pdf)
+- [FIN624 – Islamic Banking & Finance (Subjective, 30 Q&As)](https://study.mihora.tech/midterm-prep/FIN624-Midterm-Important-Subjective.pdf)
 - [FIN625 – Credit Analysis & Risk Management (Midterm MCQs, 213 Qs)](https://study.mihora.tech/midterm-prep/FIN625-Midterm-Important-MCQs.pdf)
 - [FIN625 – Credit Analysis & Risk Management (Finalterm MCQs, 3 Qs)](https://study.mihora.tech/midterm-prep/FIN625-Finalterm-Important-MCQs.pdf)
 - [FIN625 – Credit Analysis & Risk Management (Subjective, 32 Q&As)](https://study.mihora.tech/midterm-prep/FIN625-Midterm-Important-Subjective.pdf)
@@ -892,9 +892,9 @@
 - [PSY408 – Health Psychology (Subjective, 50 Q&As)](https://study.mihora.tech/midterm-prep/PSY408-Midterm-Important-Subjective.pdf)
 - [PSY409 – Positive Psychology (Midterm MCQs, 90 Qs)](https://study.mihora.tech/midterm-prep/PSY409-Midterm-Important-MCQs.pdf)
 - [PSY409 – Positive Psychology (Subjective, 30 Q&As)](https://study.mihora.tech/midterm-prep/PSY409-Midterm-Important-Subjective.pdf)
-- [PSY502 – History & Systems of Psychology (Midterm MCQs, 120 Qs)](https://study.mihora.tech/midterm-prep/PSY502-Midterm-Important-MCQs.pdf)
-- [PSY502 – History & Systems of Psychology (Finalterm MCQs, 54 Qs)](https://study.mihora.tech/midterm-prep/PSY502-Finalterm-Important-MCQs.pdf)
-- [PSY502 – History & Systems of Psychology (Subjective, 14 Q&As)](https://study.mihora.tech/midterm-prep/PSY502-Midterm-Important-Subjective.pdf)
+- [PSY502 – History and Systems of Psychology (Midterm MCQs, 120 Qs)](https://study.mihora.tech/midterm-prep/PSY502-Midterm-Important-MCQs.pdf)
+- [PSY502 – History and Systems of Psychology (Finalterm MCQs, 54 Qs)](https://study.mihora.tech/midterm-prep/PSY502-Finalterm-Important-MCQs.pdf)
+- [PSY502 – History and Systems of Psychology (Subjective, 14 Q&As)](https://study.mihora.tech/midterm-prep/PSY502-Midterm-Important-Subjective.pdf)
 - [PSY504 – Cognitive Psychology (Midterm MCQs, 166 Qs)](https://study.mihora.tech/midterm-prep/PSY504-Midterm-Important-MCQs.pdf)
 - [PSY504 – Cognitive Psychology (Finalterm MCQs, 47 Qs)](https://study.mihora.tech/midterm-prep/PSY504-Finalterm-Important-MCQs.pdf)
 - [PSY504 – Cognitive Psychology (Subjective, 15 Q&As)](https://study.mihora.tech/midterm-prep/PSY504-Midterm-Important-Subjective.pdf)
@@ -1203,7 +1203,7 @@
 - [EDU201 – Learning Theories & Applications](https://study.mihora.tech/courses/edu201) (Education · 43 files: 6 final, 6 midterm, 20 quiz/MCQ, 9 handouts, 1 assignments)
 - [EDU205 – Classroom Management](https://study.mihora.tech/courses/edu205) (Education · 2 files: 1 final, 0 midterm, 0 quiz/MCQ, 1 handouts, 0 assignments)
 - [EDU301 – General Methods of Teaching](https://study.mihora.tech/courses/edu301) (Education · 184 files: 20 final, 36 midterm, 42 quiz/MCQ, 58 handouts, 1 assignments)
-- [EDU302 – Human Development & Learning](https://study.mihora.tech/courses/edu302) (Education · 56 files: 5 final, 12 midterm, 20 quiz/MCQ, 8 handouts, 1 assignments)
+- [EDU302 – Human Development and Learning](https://study.mihora.tech/courses/edu302) (Education · 56 files: 5 final, 12 midterm, 20 quiz/MCQ, 8 handouts, 1 assignments)
 - [EDU303 – School, Community and Teacher](https://study.mihora.tech/courses/edu303) (Education · 29 files: 8 final, 3 midterm, 14 quiz/MCQ, 3 handouts, 0 assignments)
 - [EDU304 – Educational Assessment & Evaluation](https://study.mihora.tech/courses/edu304) (Education · 31 files: 3 final, 3 midterm, 13 quiz/MCQ, 6 handouts, 1 assignments)
 - [EDU305 – Curriculum Development & Instruction](https://study.mihora.tech/courses/edu305) (Education · 154 files: 33 final, 5 midterm, 68 quiz/MCQ, 16 handouts, 0 assignments)
@@ -1214,7 +1214,7 @@
 - [EDU404 – Teaching of English](https://study.mihora.tech/courses/edu404) (Education · 4 files: 1 final, 0 midterm, 0 quiz/MCQ, 3 handouts, 0 assignments)
 - [EDU405 – Teaching of Mathematics](https://study.mihora.tech/courses/edu405) (Education · 14 files: 1 final, 2 midterm, 2 quiz/MCQ, 6 handouts, 1 assignments)
 - [EDU406 – Teaching of General Science](https://study.mihora.tech/courses/edu406) (Education · 264 files: 45 final, 35 midterm, 109 quiz/MCQ, 24 handouts, 1 assignments)
-- [EDU407 – EDU407](https://study.mihora.tech/courses/edu407) (Virtual University of Pakistan · 0 files: 0 final, 0 midterm, 0 quiz/MCQ, 0 handouts, 0 assignments)
+- [EDU407 – Research Methods in Education](https://study.mihora.tech/courses/edu407) (Virtual University of Pakistan · 0 files: 0 final, 0 midterm, 0 quiz/MCQ, 0 handouts, 0 assignments)
 - [EDU410 – ICT in Education](https://study.mihora.tech/courses/edu410) (Education · 152 files: 22 final, 14 midterm, 63 quiz/MCQ, 33 handouts, 0 assignments)
 - [EDU411 – Teaching of Social Studies](https://study.mihora.tech/courses/edu411) (Education · 11 files: 2 final, 0 midterm, 0 quiz/MCQ, 1 handouts, 0 assignments)
 - [EDU430 – Information & Communication Technology in Teaching](https://study.mihora.tech/courses/edu430) (Education · 80 files: 14 final, 20 midterm, 26 quiz/MCQ, 4 handouts, 0 assignments)
@@ -1253,7 +1253,7 @@
 - [ENG505 – Phonetics & Phonology](https://study.mihora.tech/courses/eng505) (English · 226 files: 55 final, 38 midterm, 92 quiz/MCQ, 4 handouts, 0 assignments)
 - [ENG506 – World Englishes](https://study.mihora.tech/courses/eng506) (English · 253 files: 57 final, 44 midterm, 95 quiz/MCQ, 23 handouts, 4 assignments)
 - [ENG507 – Psycholinguistics](https://study.mihora.tech/courses/eng507) (English · 212 files: 42 final, 23 midterm, 87 quiz/MCQ, 26 handouts, 0 assignments)
-- [ENG508 – Semantics & Pragmatics](https://study.mihora.tech/courses/eng508) (English · 273 files: 68 final, 26 midterm, 131 quiz/MCQ, 23 handouts, 4 assignments)
+- [ENG508 – Semantics and Pragmatics](https://study.mihora.tech/courses/eng508) (English · 273 files: 68 final, 26 midterm, 131 quiz/MCQ, 23 handouts, 4 assignments)
 - [ENG509 – English for Specific Purposes (ESP)](https://study.mihora.tech/courses/eng509) (English · 258 files: 67 final, 13 midterm, 125 quiz/MCQ, 16 handouts, 4 assignments)
 - [ENG510 – Language Testing & Evaluation](https://study.mihora.tech/courses/eng510) (English · 199 files: 34 final, 19 midterm, 99 quiz/MCQ, 12 handouts, 1 assignments)
 - [ENG511 – Syllabus Design & Materials Development](https://study.mihora.tech/courses/eng511) (English · 207 files: 62 final, 12 midterm, 83 quiz/MCQ, 20 handouts, 3 assignments)
@@ -1376,9 +1376,9 @@
 - [MKT630 – International Marketing Strategy](https://study.mihora.tech/courses/mkt630) (Marketing · 2 files: 1 final, 1 midterm, 0 quiz/MCQ, 0 handouts, 0 assignments)
 - [MTH001 – Elementary Mathematics](https://study.mihora.tech/courses/mth001) (Mathematics · 21 files: 8 final, 7 midterm, 0 quiz/MCQ, 0 handouts, 0 assignments)
 - [MTH100 – General Mathematics](https://study.mihora.tech/courses/mth100) (Mathematics · 23 files: 12 final, 1 midterm, 6 quiz/MCQ, 4 handouts, 0 assignments)
-- [MTH101 – Calculus & Analytical Geometry](https://study.mihora.tech/courses/mth101) (Mathematics · 68 files: 12 final, 5 midterm, 12 quiz/MCQ, 36 handouts, 0 assignments)
+- [MTH101 – Calculus and Analytical Geometry](https://study.mihora.tech/courses/mth101) (Mathematics · 68 files: 12 final, 5 midterm, 12 quiz/MCQ, 36 handouts, 0 assignments)
 - [MTH102 – Basic Algebra and Trigonometry](https://study.mihora.tech/courses/mth102) (Virtual University of Pakistan · 0 files: 0 final, 0 midterm, 0 quiz/MCQ, 0 handouts, 0 assignments)
-- [MTH104 – Sets & Logic](https://study.mihora.tech/courses/mth104) (Mathematics · 26 files: 4 final, 0 midterm, 15 quiz/MCQ, 2 handouts, 0 assignments)
+- [MTH104 – Sets and Logic](https://study.mihora.tech/courses/mth104) (Mathematics · 26 files: 4 final, 0 midterm, 15 quiz/MCQ, 2 handouts, 0 assignments)
 - [MTH201 – Multivariable Calculus](https://study.mihora.tech/courses/mth201) (Virtual University of Pakistan · 0 files: 0 final, 0 midterm, 0 quiz/MCQ, 0 handouts, 0 assignments)
 - [MTH202 – Discrete Mathematics](https://study.mihora.tech/courses/mth202) (Mathematics · 53 files: 23 final, 5 midterm, 17 quiz/MCQ, 1 handouts, 1 assignments)
 - [MTH301 – Calculus II (Multivariable Calculus)](https://study.mihora.tech/courses/mth301) (Mathematics · 41 files: 19 final, 5 midterm, 10 quiz/MCQ, 5 handouts, 0 assignments)
@@ -1538,11 +1538,11 @@
 - [BIO505 – Essentials of Genetics Midterm Study Guide](https://study.mihora.tech/study-guide/BIO505)
 - [BIO506 – Biochemistry II Midterm Study Guide](https://study.mihora.tech/study-guide/BIO506)
 - [BIO731 – Advanced Molecular Biology Midterm Study Guide](https://study.mihora.tech/study-guide/BIO731)
-- [BNK601 – Banking Laws and Practices Midterm Study Guide](https://study.mihora.tech/study-guide/BNK601)
+- [BNK601 – Banking Laws & Practices Midterm Study Guide](https://study.mihora.tech/study-guide/BNK601)
 - [BNK603 – Consumer Banking Midterm Study Guide](https://study.mihora.tech/study-guide/BNK603)
 - [BNK604 – Management of Financial Institutions Midterm Study Guide](https://study.mihora.tech/study-guide/BNK604)
 - [BNK610 – Islamic Banking Practices Midterm Study Guide](https://study.mihora.tech/study-guide/BNK610)
-- [BT101 – Ecology, Biodiversity & Evolution (UNVERIFIED working title) Midterm Study Guide](https://study.mihora.tech/study-guide/BT101)
+- [BT101 – Ecology, Biodiversity & Evolution Midterm Study Guide](https://study.mihora.tech/study-guide/BT101)
 - [BT102 – Microbiology Midterm Study Guide](https://study.mihora.tech/study-guide/BT102)
 - [BT201 – Ecology, Biodiversity and Evolution II Midterm Study Guide](https://study.mihora.tech/study-guide/BT201)
 - [BT301 – Introduction to Biotechnology Midterm Study Guide](https://study.mihora.tech/study-guide/BT301)
@@ -1568,7 +1568,7 @@
 - [BT611 – Food Biotechnology Midterm Study Guide](https://study.mihora.tech/study-guide/BT611)
 - [BT612 – Fermentation Technology Midterm Study Guide](https://study.mihora.tech/study-guide/BT612)
 - [BT613 – Agriculture Biotechnology Midterm Study Guide](https://study.mihora.tech/study-guide/BT613)
-- [BT614 – [Title UNVERIFIED] Midterm Study Guide](https://study.mihora.tech/study-guide/BT614)
+- [BT614 – Clinical Research in Biotechnology Midterm Study Guide](https://study.mihora.tech/study-guide/BT614)
 - [BT732 – Genetics and Genomics Midterm Study Guide](https://study.mihora.tech/study-guide/BT732)
 - [BT734 – Research Methods in Biotechnology Midterm Study Guide](https://study.mihora.tech/study-guide/BT734)
 - [BT735 – Advances in Fermentation Technology Midterm Study Guide](https://study.mihora.tech/study-guide/BT735)
@@ -1618,7 +1618,7 @@
 - [CS605 – Software Engineering - II Midterm Study Guide](https://study.mihora.tech/study-guide/CS605)
 - [CS606 – Compiler Construction Midterm Study Guide](https://study.mihora.tech/study-guide/CS606)
 - [CS607 – Artificial Intelligence Midterm Study Guide](https://study.mihora.tech/study-guide/CS607)
-- [CS608 – Software Verification and Validation (title UNVERIFIED) Midterm Study Guide](https://study.mihora.tech/study-guide/CS608)
+- [CS608 – Software Verification and Validation Midterm Study Guide](https://study.mihora.tech/study-guide/CS608)
 - [CS609 – System Programming Midterm Study Guide](https://study.mihora.tech/study-guide/CS609)
 - [CS610 – Computer Networks Midterm Study Guide](https://study.mihora.tech/study-guide/CS610)
 - [CS611 – Software Quality Engineering Midterm Study Guide](https://study.mihora.tech/study-guide/CS611)
@@ -1626,7 +1626,7 @@
 - [CS615 – Software Project Management Midterm Study Guide](https://study.mihora.tech/study-guide/CS615)
 - [CS619 – Final Project Midterm Study Guide](https://study.mihora.tech/study-guide/CS619)
 - [CS621 – Parallel and Distributed Computing Midterm Study Guide](https://study.mihora.tech/study-guide/CS621)
-- [CS625 – Professional Practices (title UNVERIFIED) Midterm Study Guide](https://study.mihora.tech/study-guide/CS625)
+- [CS625 – Professional Practices Midterm Study Guide](https://study.mihora.tech/study-guide/CS625)
 - [CS627 – Cyber Security Midterm Study Guide](https://study.mihora.tech/study-guide/CS627)
 - [CS636 – Formal Methods Midterm Study Guide](https://study.mihora.tech/study-guide/CS636)
 - [CS708 – Software Requirement Engineering Midterm Study Guide](https://study.mihora.tech/study-guide/CS708)
@@ -1692,7 +1692,7 @@
 - [EDU604 – Comparative Education Midterm Study Guide](https://study.mihora.tech/study-guide/EDU604)
 - [EDU630 – Research Project Midterm Study Guide](https://study.mihora.tech/study-guide/EDU630)
 - [EDU654 – Addressing problems of learning through technology and pedagogy Midterm Study Guide](https://study.mihora.tech/study-guide/EDU654)
-- [EDU702 Midterm Study Guide](https://study.mihora.tech/study-guide/EDU702)
+- [EDU702 – Advanced Seminar in Educational Leadership Midterm Study Guide](https://study.mihora.tech/study-guide/EDU702)
 - [EDU705 – Writing for Research Midterm Study Guide](https://study.mihora.tech/study-guide/EDU705)
 - [EDUA305 – Classroom Management for Young Learners Midterm Study Guide](https://study.mihora.tech/study-guide/EDUA305)
 - [EDUA403 – Teaching of Arts, Crafts & Calligraphy Midterm Study Guide](https://study.mihora.tech/study-guide/EDUA403)
@@ -1724,7 +1724,7 @@
 - [ENG519 – Curriculum Design Midterm Study Guide](https://study.mihora.tech/study-guide/ENG519)
 - [ENG520 – Testing and Assessment Midterm Study Guide](https://study.mihora.tech/study-guide/ENG520)
 - [ENG521 – Language Classroom Management Midterm Study Guide](https://study.mihora.tech/study-guide/ENG521)
-- [ENG522 – Applied Linguistics (UNVERIFIED working title) Midterm Study Guide](https://study.mihora.tech/study-guide/ENG522)
+- [ENG522 – Applied Linguistics Midterm Study Guide](https://study.mihora.tech/study-guide/ENG522)
 - [ENG523 – Discourse Analysis Midterm Study Guide](https://study.mihora.tech/study-guide/ENG523)
 - [ENG524 – Critical Discourse Analysis Midterm Study Guide](https://study.mihora.tech/study-guide/ENG524)
 - [ENG525 – Teaching of Grammar Midterm Study Guide](https://study.mihora.tech/study-guide/ENG525)
@@ -1732,7 +1732,7 @@
 - [ENG527 – Language and Gender Midterm Study Guide](https://study.mihora.tech/study-guide/ENG527)
 - [ENG529 – Technology in Language Teaching Midterm Study Guide](https://study.mihora.tech/study-guide/ENG529)
 - [ETH100 – Effective Citizenship Midterm Study Guide](https://study.mihora.tech/study-guide/ETH100)
-- [ETH201 – Ethics (for Non-Muslims) (title↔code pairing UNVERIFIED) Midterm Study Guide](https://study.mihora.tech/study-guide/ETH201)
+- [ETH201 – Ethics (for Non-Muslims) Midterm Study Guide](https://study.mihora.tech/study-guide/ETH201)
 - [FIN611 – Advanced Financial Accounting Midterm Study Guide](https://study.mihora.tech/study-guide/FIN611)
 - [FIN621 – Financial Statement Analysis Midterm Study Guide](https://study.mihora.tech/study-guide/FIN621)
 - [FIN622 – Corporate Finance Midterm Study Guide](https://study.mihora.tech/study-guide/FIN622)
@@ -1740,7 +1740,7 @@
 - [FIN624 – Islamic Banking & Finance Midterm Study Guide](https://study.mihora.tech/study-guide/FIN624)
 - [FIN625 – Credit & Risk Management Midterm Study Guide](https://study.mihora.tech/study-guide/FIN625)
 - [FIN630 – Investment Analysis & Portfolio Management Midterm Study Guide](https://study.mihora.tech/study-guide/FIN630)
-- [FIN722 – Advanced Corporate Finance (UNVERIFIED working title) Midterm Study Guide](https://study.mihora.tech/study-guide/FIN722)
+- [FIN722 – Advanced Corporate Finance Midterm Study Guide](https://study.mihora.tech/study-guide/FIN722)
 - [GSC101 – General Science Midterm Study Guide](https://study.mihora.tech/study-guide/GSC101)
 - [HRM613 – Performance Management Midterm Study Guide](https://study.mihora.tech/study-guide/HRM613)
 - [HRM617 – Training and Development Midterm Study Guide](https://study.mihora.tech/study-guide/HRM617)
@@ -1807,7 +1807,7 @@
 - [MKT630 – International Marketing Midterm Study Guide](https://study.mihora.tech/study-guide/MKT630)
 - [MTH001 – Elementary Mathematics Midterm Study Guide](https://study.mihora.tech/study-guide/MTH001)
 - [MTH100 – General Mathematics Midterm Study Guide](https://study.mihora.tech/study-guide/MTH100)
-- [MTH101 – Calculus And Analytical Geometry Midterm Study Guide](https://study.mihora.tech/study-guide/MTH101)
+- [MTH101 – Calculus and Analytical Geometry Midterm Study Guide](https://study.mihora.tech/study-guide/MTH101)
 - [MTH104 – Sets and Logic Midterm Study Guide](https://study.mihora.tech/study-guide/MTH104)
 - [MTH202 – Discrete Mathematics Midterm Study Guide](https://study.mihora.tech/study-guide/MTH202)
 - [MTH301 – Calculus II Midterm Study Guide](https://study.mihora.tech/study-guide/MTH301)
@@ -1883,7 +1883,7 @@
 - [STAT730 – Advanced Biostatistics Midterm Study Guide](https://study.mihora.tech/study-guide/STAT730)
 - [URD101 – Urdu Midterm Study Guide](https://study.mihora.tech/study-guide/URD101)
 - [ZOO101 – Biological Techniques Midterm Study Guide](https://study.mihora.tech/study-guide/ZOO101)
-- [ZOO102 – Principles of Animal Life II (UNVERIFIED) Midterm Study Guide](https://study.mihora.tech/study-guide/ZOO102)
+- [ZOO102 – Principles of Animal Life II Midterm Study Guide](https://study.mihora.tech/study-guide/ZOO102)
 - [ZOO301 – Animal Form & Function-I Midterm Study Guide](https://study.mihora.tech/study-guide/ZOO301)
 - [ZOO302 – Animal Form & Function-II Midterm Study Guide](https://study.mihora.tech/study-guide/ZOO302)
 - [ZOO403 – Animal Behaviour Midterm Study Guide](https://study.mihora.tech/study-guide/ZOO403)
