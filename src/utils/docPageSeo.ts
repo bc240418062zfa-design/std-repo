@@ -33,7 +33,14 @@ export function docTypeLabel(type: string): string {
 export function buildDocPageTitle(enriched: EnrichedDocMetadata): string {
   const titleFull = `${enriched.displayName} (${enriched.courseCode} ${enriched.format}) | MIHORA VU`;
   if (titleFull.length <= 60) return titleFull;
-  return `${enriched.courseCode} – ${enriched.displayName}`.slice(0, 60);
+  const fallback = `${enriched.courseCode} – ${enriched.displayName}`;
+  // Count one HTML entity as one visible character (the old .slice(0, 60)
+  // counted "&amp;" as 5 chars) and cut at a word boundary, never mid-word.
+  const units = fallback.match(/&[a-zA-Z0-9#]+;|./gs) ?? [];
+  if (units.length <= 60) return fallback;
+  const cut = units.slice(0, 60).join('');
+  const boundary = cut.lastIndexOf(' ');
+  return (boundary > 0 ? cut.slice(0, boundary) : cut).trimEnd();
 }
 
 export function buildDocMetaDescription(enriched: EnrichedDocMetadata): string {

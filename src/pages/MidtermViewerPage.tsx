@@ -1,3 +1,6 @@
+// ORPHAN / UNROUTED — no route in App.tsx renders this page (audit H-6).
+// Kept only because snapshot-push cannot delete files. Do not link to it
+// or add a route for it without a review.
 import React, { useState, useMemo, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Course, Resource } from '../types';

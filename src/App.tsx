@@ -65,6 +65,7 @@ import {
   getMidtermCoursesGrouped,
   getMidtermDocsForCourse
 } from './utils/midtermPrep';
+import { TOTAL_RESOURCES_FALLBACK } from './utils/libraryStats';
 import {
   BookOpen,
   ExternalLink,
@@ -87,12 +88,6 @@ import {
 import coursesData from './data/courses.json';
 
 const courses: Course[] = coursesData as Course[];
-
-// The library catalog (4.1 MB, 28,328 records) used to ship inside the
-// main JS bundle via a static import. It now loads as its own chunk
-// after mount, so first paint is not blocked by it. Counts shown before
-// it arrives use the same 28,328 fallback the prerender script uses.
-const TOTAL_RESOURCES_FALLBACK = 28328;
 
 // Shown while a lazy route chunk is downloading.
 function PageFallback() {
@@ -1293,6 +1288,28 @@ export default function App() {
       };
     }
 
+    if (currentPage === 'study-guides') {
+      return {
+        items: [homeCrumb, { label: 'Study Guides' }],
+        actionLabel: 'Back to Library',
+        actionHref: '/',
+        onAction: () => handleNavigate('home')
+      };
+    }
+
+    if (currentPage === 'study-guide') {
+      return {
+        items: [
+          homeCrumb,
+          { label: 'Study Guides', href: '/study-guides', onClick: () => handleNavigate('study-guides') },
+          { label: selectedStudyGuideCode || 'Study Guide' }
+        ],
+        actionLabel: 'Back to Study Guides',
+        actionHref: '/study-guides',
+        onAction: () => handleNavigate('study-guides')
+      };
+    }
+
     return { items: [] };
   }, [
     currentPage,
@@ -1302,6 +1319,7 @@ export default function App() {
     query,
     selectedMcqSetId,
     selectedSubjectiveSetId,
+    selectedStudyGuideCode,
     activeDocEntry,
     activeMidtermEntry
   ]);
@@ -1547,7 +1565,7 @@ export default function App() {
                             >
                               <div className="flex items-center gap-2.5 min-w-0">
                                 <div
-                                  className={`w-10 h-10 rounded-xl ${badgeCls} font-mono font-bold text-[10px] flex items-center justify-center shrink-0 shadow-xs transition-transform duration-150 group-hover:scale-105`}
+                                  className={`w-10 h-10 rounded-xl ${badgeCls} font-mono font-bold text-[12px] flex items-center justify-center shrink-0 shadow-xs transition-transform duration-150 group-hover:scale-105`}
                                 >
                                   {set.courseCode}
                                 </div>
@@ -1642,7 +1660,7 @@ export default function App() {
                               <div className="flex items-start justify-between gap-3">
                                 <div className="flex items-center gap-3 min-w-0">
                                   <div
-                                    className={`w-11 h-11 rounded-xl ${badgeCls} font-mono font-bold text-[11px] flex items-center justify-center shrink-0 shadow-xs transition-transform duration-150 group-hover:scale-105`}
+                                    className={`w-11 h-11 rounded-xl ${badgeCls} font-mono font-bold text-[12px] flex items-center justify-center shrink-0 shadow-xs transition-transform duration-150 group-hover:scale-105`}
                                   >
                                     {sub.courseCode}
                                   </div>
@@ -1755,7 +1773,7 @@ export default function App() {
                     <div className="card-celestial rounded-3xl border p-12 text-center space-y-3">
                       <Loader2 className="w-7 h-7 animate-spin text-blue-700 mx-auto" />
                       <p className="text-sm font-semibold text-slate-800">
-                        Loading the 28,328-file library…
+                        Loading the {TOTAL_RESOURCES_FALLBACK.toLocaleString()}-file library…
                       </p>
                       <p className="text-xs text-slate-500 max-w-md mx-auto">
                         The search index is downloading now — filters and results appear as soon as it arrives.

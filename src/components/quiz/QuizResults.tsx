@@ -27,6 +27,8 @@ export interface QuizResultsProps {
   onRetake?: () => void;
   /** e.g. "CS101 Mock Result". */
   heading?: string;
+  /** Label for the retake button. Defaults to "Retake Mock Exam". */
+  retakeLabel?: string;
 }
 
 function formatTimer(seconds: number): string {
@@ -46,6 +48,7 @@ export const QuizResults: React.FC<QuizResultsProps> = ({
   onRetryMissed,
   missedCount,
   onRetake,
+  retakeLabel = 'Retake Mock Exam',
   heading = 'Mock Result'
 }) => {
   const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
@@ -106,7 +109,7 @@ export const QuizResults: React.FC<QuizResultsProps> = ({
           {onRetake && (
             <button type="button" onClick={onRetake} className="qres__action qres__action--ghost">
               <RotateCcw className="qres__action-icon" aria-hidden="true" />
-              <span>Retake Mock Exam</span>
+              <span>{retakeLabel}</span>
             </button>
           )}
         </div>

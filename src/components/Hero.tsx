@@ -314,7 +314,7 @@ export const Hero: React.FC<HeroProps> = ({
                       <X className="w-4 h-4" />
                     </motion.button>
                   ) : (
-                    <kbd className="hidden sm:inline-block px-2.5 py-1 text-[11px] font-mono bg-slate-100 border border-slate-200 rounded-md text-slate-500 select-none">
+                    <kbd className="hidden sm:inline-block px-2.5 py-1 text-xs font-mono bg-slate-100 border border-slate-200 rounded-md text-slate-500 select-none">
                       /
                     </kbd>
                   )}
@@ -342,12 +342,12 @@ export const Hero: React.FC<HeroProps> = ({
                   >
                     {matchingCourses.length > 0 && (
                       <div className="space-y-1.5">
-                        <div className="flex items-center justify-between px-1 text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500">
+                        <div className="flex items-center justify-between px-1 text-xs font-mono font-semibold uppercase tracking-wider text-slate-500">
                           <span>Matching Courses ({matchingCourses.length})</span>
                           <button
                             type="button"
                             onClick={() => setShowSuggestions(false)}
-                            className="text-[11px] text-slate-400 hover:text-slate-700 cursor-pointer"
+                            className="text-xs text-slate-400 hover:text-slate-700 cursor-pointer"
                           >
                             ESC to close
                           </button>
@@ -373,7 +373,7 @@ export const Hero: React.FC<HeroProps> = ({
                                   {c.title}
                                 </p>
                               </div>
-                              <span className="text-[11px] font-mono text-slate-400 shrink-0 tabular-nums">
+                              <span className="text-xs font-mono text-slate-400 shrink-0 tabular-nums">
                                 {c.fileCount || 0} files
                               </span>
                             </motion.button>
@@ -384,7 +384,7 @@ export const Hero: React.FC<HeroProps> = ({
 
                     {quickSuggestions.length > 0 && (
                       <div className="space-y-1.5 pt-2 border-t border-slate-200">
-                        <div className="px-1 text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500">
+                        <div className="px-1 text-xs font-mono font-semibold uppercase tracking-wider text-slate-500">
                           Quick Filters
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">

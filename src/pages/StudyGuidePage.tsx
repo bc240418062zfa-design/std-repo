@@ -233,14 +233,6 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
       className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10"
       onClick={handleContentClick}
     >
-      <nav aria-label="Breadcrumb" className="text-sm text-slate-500 mb-4">
-        <a href="/" onClick={(e) => { e.preventDefault(); onNavigate('home'); }} className="text-blue-700 font-semibold hover:underline">Home</a>
-        {' › '}
-        <a href="/study-guides" onClick={(e) => { e.preventDefault(); onOpenStudyGuidesHub(); }} className="text-blue-700 font-semibold hover:underline">Study Guides</a>
-        {' › '}
-        <span className="text-slate-900 font-semibold">{guide.code}</span>
-      </nav>
-
       <h1 data-speakable="true" className="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">
         {buildGuideH1(guide)}
       </h1>
@@ -261,7 +253,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
                 <a
                   key={t.id}
                   href={`#${t.id}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-700"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-full border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-700"
                 >
                   <JumpIcon className="w-4 h-4" />
                   {t.label}

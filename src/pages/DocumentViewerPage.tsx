@@ -809,10 +809,6 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                   <dd className="text-slate-700 text-right">{resource.tags.join(', ')}</dd>
                 </div>
               )}
-              <div className="py-2 flex items-center justify-between gap-3">
-                <dt className="text-slate-500">Index ID</dt>
-                <dd className="font-mono text-slate-600 tabular-nums">{resource.rlh}</dd>
-              </div>
             </dl>
 
             <div className="p-3.5 rounded-xl bg-[#FAF8F4] border border-[#E5E0D5] text-xs text-slate-700 leading-relaxed">

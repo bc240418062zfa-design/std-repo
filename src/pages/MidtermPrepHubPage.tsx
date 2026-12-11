@@ -1,3 +1,7 @@
+// ORPHAN / UNROUTED — a second, competing Prep Hub; no route in App.tsx
+// renders it (audit H-6). Kept only because snapshot-push cannot delete
+// files. Do not link to it or add a route for it without a review; the
+// live Prep Hub is PrepHubPage.tsx (/prep-hub).
 import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import {

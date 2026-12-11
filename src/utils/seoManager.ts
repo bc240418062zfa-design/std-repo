@@ -161,7 +161,7 @@ export function syncRouteSeo({
     const midtermPackCount = allPrepEntries.filter((e) => e.term !== 'finalterm').length;
     const finaltermPackCount = allPrepEntries.length - midtermPackCount;
     canonicalPath = '/prep-hub';
-    title = `VU Prep Hub – Midterm & Finalterm Past Papers 2026 – ${allPrepEntries.length} Solved Packs`;
+    title = 'VU Prep Hub – Midterm & Finalterm Past Papers';
     desc =
       `VU Prep Hub 2026: ${midtermPackCount} midterm packs and ${finaltermPackCount} finalterm packs across ${getMidtermCoursesGrouped().length} courses — verified MCQs with answer keys and subjective Q&As, free to read directly online, no login.`;
     keywords =
