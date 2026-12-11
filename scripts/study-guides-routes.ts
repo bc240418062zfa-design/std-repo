@@ -510,6 +510,11 @@ export function prerenderStudyGuides(): void {
       throw new Error(`study-guides prerender: ${guidePath} code mismatch (${guide.code} vs ${entry.code}).`);
     }
     if (getMidtermDocsForCourse(guide.code).length > 0) withPacks++;
+    // Hub card section count must match the guide page header: visible
+    // sections excluding the n===0 intro (hidden gaps section never counts).
+    // Recomputed from the guide JSON on every build so a parser re-run
+    // cannot reintroduce the raw count.
+    entry.sections = visibleGuideSections(guide.sections).filter((sec) => sec.n !== 0).length;
     const prev = i > 0 ? sorted[i - 1] : null;
     const next = i < sorted.length - 1 ? sorted[i + 1] : null;
     const html = buildGuidePage(guide, prev, next, ctx);
@@ -532,6 +537,8 @@ export function prerenderStudyGuides(): void {
   const hubDir = path.join(DIST, 'study-guides');
   fs.mkdirSync(hubDir, { recursive: true });
   fs.writeFileSync(path.join(hubDir, 'index.html'), hubHtml, 'utf-8');
+  // Corrected index for the runtime hub fetch (sections = visible count).
+  fs.writeFileSync(path.join(hubDir, '_index.json'), JSON.stringify(index, null, 1) + '\n', 'utf-8');
 
   // Sitemap for the 391 guide pages (hub lives in sitemap-main.xml).
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>

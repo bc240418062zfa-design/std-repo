@@ -222,26 +222,26 @@ const ROUTES: RouteSEO[] = [
       }))
     },
     preRenderedHtml: `
-      <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">Virtual University All ${allCoursesList.length} Courses Directory</h1>
-        <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
+      <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; ">
+        <h1 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2.25rem; font-weight: 600; color: #1e2a30;">Virtual University All ${allCoursesList.length} Courses Directory</h1>
+        <p style="color: #46545c; font-size: 1.1rem; line-height: 1.6;">
           Browse all ${allCoursesList.length} accredited undergraduate, graduate, and associate degree courses of Virtual University of Pakistan. Select any course to access verified midterm past papers, final term solved files, Moaaz &amp; Waqar Siddhu MCQs, updated handouts, and <strong>VU Assignment Solution 2026 (Latest)</strong>.
         </p>
-        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Course directory — all ${allCoursesList.length} courses</h2>
+        <h2 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; font-weight: 800; color: #1e2a30; margin-top: 2rem;">Course directory — all ${allCoursesList.length} courses</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 2rem;">
           ${allCoursesList.map(c => `
-            <div style="padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-              <a href="/courses/${c.code.toLowerCase()}" style="text-decoration: none; font-weight: 800; color: #0066ff; font-size: 1.15rem; display: block;">
+            <div style="padding: 1.25rem; border: 1.5px solid #c9b48a; border-radius: 12px; background: #fbf8ef; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+              <a href="/courses/${c.code.toLowerCase()}" style="text-decoration: none; font-weight: 800; color: #38602e; font-size: 1.15rem; display: block;">
                 ${c.code} – ${c.title}
               </a>
-              <div style="color: #64748b; font-size: 0.85rem; margin-top: 0.35rem;">
+              <div style="color: #46545c; font-size: 0.85rem; margin-top: 0.35rem;">
                 Faculty: <strong>${c.faculty}</strong> • ${c.fileCount > 0 ? `${c.fileCount} Verified Files` : 'Midterm Prep 2026 Question Banks'}
               </div>
-              <div style="margin-top: 0.75rem; font-size: 0.8rem; color: #0284c7;">
-                <a href="/courses/${c.code.toLowerCase()}" style="text-decoration: underline; color: #0284c7; margin-right: 0.75rem;">Study Archive</a>
+              <div style="margin-top: 0.75rem; font-size: 0.8rem; color: #33524c;">
+                <a href="/courses/${c.code.toLowerCase()}" style="text-decoration: underline; color: #33524c; margin-right: 0.75rem;">Study Archive</a>
                 ${c.fileCount > 0
-                  ? `<a href="/vu-assignment-solution-2026?course=${c.code}" style="text-decoration: underline; color: #059669;">2026 Solutions</a>`
-                  : `<a href="/prep-hub" style="text-decoration: underline; color: #b45309;">Prep Hub 2026</a>`}
+                  ? `<a href="/vu-assignment-solution-2026?course=${c.code}" style="text-decoration: underline; color: #38602e;">2026 Solutions</a>`
+                  : `<a href="/prep-hub" style="text-decoration: underline; color: #7d5e22;">Prep Hub 2026</a>`}
               </div>
             </div>
           `).join('')}
@@ -415,22 +415,22 @@ const ROUTES: RouteSEO[] = [
     canonical: 'https://study.mihora.tech/mcqs',
     keywords: 'mihora vu, vu interactive mcqs, eng101 midterm mcqs, eng201 midterm mcqs, mgt301 midterm mcqs, mgt501 midterm mcqs, pak301 midterm mcqs, cs201 midterm mcqs, cs301 midterm mcqs, cs304 midterm mcqs, cs403 midterm mcqs, cs504 midterm mcqs, cs601 midterm mcqs, virtual university online quiz practice',
     preRenderedHtml: `
-      <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2.25rem; font-weight: 800; color: #0f172a;">Practice Subject MCQs, Timed Mock Exams &amp; Flash Sheets</h1>
-        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+      <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; ">
+        <h1 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2.25rem; font-weight: 800; color: #1e2a30;">Practice Subject MCQs, Timed Mock Exams &amp; Flash Sheets</h1>
+        <p style="color: #46545c; font-size: 1.05rem; line-height: 1.6;">
           Open any subject below for its dedicated shareable MCQ practice quiz, timed mock exam simulator, and quick revision sheet.
         </p>
-        <p style="margin-top: 0.75rem; color: #475569; font-size: 0.95rem;">
-          Also: <a href="/live-mids-mcqs" style="color: #1d4ed8; font-weight: 700;">VU Live Mids MCQs – current midterm quiz bank</a> · <a href="/vu-mcqs-bank" style="color: #1d4ed8; font-weight: 700;">VU MCQs Bank – full library MCQ &amp; quiz file collection</a> · <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub – ${allMidtermEntries.length} solved packs</a>
+        <p style="margin-top: 0.75rem; color: #46545c; font-size: 0.95rem;">
+          Also: <a href="/live-mids-mcqs" style="color: #33524c; font-weight: 700;">VU Live Mids MCQs – current midterm quiz bank</a> · <a href="/vu-mcqs-bank" style="color: #33524c; font-weight: 700;">VU MCQs Bank – full library MCQ &amp; quiz file collection</a> · <a href="/prep-hub" style="color: #33524c; font-weight: 700;">Prep Hub – ${allMidtermEntries.length} solved packs</a>
         </p>
-        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">MCQ practice studios by subject</h2>
+        <h2 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; font-weight: 800; color: #1e2a30; margin-top: 2rem;">MCQ practice studios by subject</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
           ${mcqSets.map(s => `
-            <div style="padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
-              <a href="/mcqs/${s.id}" style="text-decoration: none; font-weight: 700; color: #1d4ed8; font-size: 1.1rem; display: block;">
+            <div style="padding: 1.25rem; border: 1.5px solid #c9b48a; border-radius: 12px; background: #fbf8ef;">
+              <a href="/mcqs/${s.id}" style="text-decoration: none; font-weight: 700; color: #33524c; font-size: 1.1rem; display: block;">
                 ${s.courseCode} – ${s.courseTitle} (${s.termLabel})
               </a>
-              <div style="color: #64748b; font-size: 0.85rem; margin-top: 0.35rem;">
+              <div style="color: #46545c; font-size: 0.85rem; margin-top: 0.35rem;">
                 ${s.questions.length} Verified MCQs · Practice, Mock Exam &amp; Revision
               </div>
             </div>
@@ -707,13 +707,15 @@ const ROUTES: RouteSEO[] = [
       ]
     },
     preRenderedHtml: `
-      <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">Virtual University Academic Handbook &amp; 33 Essential Student FAQs (2026)</h1>
-        <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
+      <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem;">
+        <p style="font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #7d5e22;">Virtual University Academic Handbook &amp; Essentials</p>
+        <h1 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2.4rem; font-weight: 600; line-height: 1.15; color: #1e2a30;">Virtual University Academic Handbook &amp; 33 Essential Student FAQs (2026)</h1>
+        <div style="height: 6px; margin: 1rem 0; border-radius: 3px; background: repeating-linear-gradient(45deg, #c9b48a 0 7px, #b39b6d 7px 14px); opacity: 0.75;"></div>
+        <p style="color: #46545c; font-size: 1.1rem; line-height: 1.6; max-width: 68ch;">
           This VU student handbook covers the authoritative academic policies of Virtual University of Pakistan: The 20% Two-Half evaluation rule, paper rechecking (PKR 500), merit &amp; need-based scholarships, official A+ to F grading scheme, Zero Semester &amp; credit transfer rules, 24-hour assignment grace period, fee installments, and missed paper rescheduling (PKR 2,000).
         </p>
-        <p style="margin-top: 0.75rem; color: #475569; font-size: 0.95rem;">
-          Related guides: <a href="/datesheet-guide" style="color: #1d4ed8; font-weight: 700;">VU Datesheet Maker &amp; Seat Booking Guide 2026</a> · <a href="/cs619-guide" style="color: #1d4ed8; font-weight: 700;">CS619 Final Year Project (FYP) Guide</a> · <a href="/vu-assignment-solution-2026" style="color: #1d4ed8; font-weight: 700;">VU Assignment Solution 2026</a>
+        <p style="margin-top: 0.75rem; color: #46545c; font-size: 0.95rem;">
+          Related guides: <a href="/datesheet-guide" style="color: #33524c; font-weight: 700;">VU Datesheet Maker &amp; Seat Booking Guide 2026</a> · <a href="/cs619-guide" style="color: #33524c; font-weight: 700;">CS619 Final Year Project (FYP) Guide</a> · <a href="/vu-assignment-solution-2026" style="color: #33524c; font-weight: 700;">VU Assignment Solution 2026</a>
         </p>
       </div>
     `
@@ -937,19 +939,19 @@ for (const course of allCoursesList) {
       }
     },
     preRenderedHtml: `
-      <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a; margin-bottom: 0.5rem;">
+      <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; ">
+        <h1 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2.25rem; font-weight: 600; color: #1e2a30; margin-bottom: 0.5rem;">
           ${course.code} – ${course.title}: ${hasLibraryFiles ? 'Assignment 1 &amp; 2 Solution 2026, Past Papers &amp; Handouts PDF' : 'Midterm Prep 2026 Solved Question Banks'}
         </h1>
-        <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
+        <p style="color: #46545c; font-size: 1.1rem; line-height: 1.6;">
           ${hasLibraryFiles
             ? `Department: <strong>${course.faculty}</strong> • Total Verified Collection: <strong>${course.fileCount} Files</strong> (${finalCnt} Final-Term, ${midCnt} Midterm, ${quizCnt} Quizzes, ${mcqCnt} MCQ Banks, ${handoutCnt} Handouts PDF, ${assignCnt} Assignments).`
             : `Department: <strong>${course.faculty}</strong> • Midterm Prep 2026: <strong>${courseMidterms.length} solved question banks (${courseMidtermTotal} questions)</strong> — full text on-page. No library files for this course in the archive yet.`}
         </p>
         ${hasLibraryFiles ? `
-        <div style="margin-top: 1.5rem; padding: 1.5rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-          <h2 style="font-size: 1.3rem; font-weight: 700; color: #0066ff;">Verified Study Resources for ${course.code} (${course.title}):</h2>
-          <ul style="color: #475569; line-height: 1.8; margin-top: 0.5rem;">
+        <div style="margin-top: 1.5rem; padding: 1.5rem; background: #fbf8ef; border: 1.5px solid #c9b48a; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+          <h2 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.3rem; font-weight: 700; color: #38602e;">Verified Study Resources for ${course.code} (${course.title}):</h2>
+          <ul style="color: #46545c; line-height: 1.8; margin-top: 0.5rem;">
             <li><strong>${course.code} Assignment 1 &amp; 2 Solution 2026 + GDB:</strong> Formatting templates, Turnitin &lt;19% originality defense, and 24-hour grace period calendar (${assignCnt} archived assignment files).</li>
             <li><strong>${course.code} Midterm &amp; Live Mids MCQs (${midCnt + quizCnt} Files):</strong> Solved midterm past papers (Moaaz &amp; Waqar Siddhu) and current quiz/MCQ banks.</li>
             <li><strong>${course.code} Final-Term Solved Papers (${finalCnt} Files):</strong> Complete subjective 2/3/5-mark answers and objective mega files.</li>
@@ -957,43 +959,43 @@ for (const course of allCoursesList) {
             <li><strong>${course.code} Mega MCQs &amp; Subjective Prep (${mcqCnt} MCQ Files):</strong> Practice repeat objective MCQs and 10-second subjective memory hooks.</li>
           </ul>
           <div style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
-            <a href="/courses?course=${course.code}" style="display: inline-block; padding: 0.75rem 1.25rem; background: #0066ff; color: #ffffff; font-weight: 700; text-decoration: none; border-radius: 8px;">
+            <a href="/courses?course=${course.code}" style="display: inline-block; padding: 0.75rem 1.25rem; background: #4c7a3f; color: #ffffff; font-weight: 700; text-decoration: none; border-radius: 8px;">
               Download ${course.code} Files (${course.fileCount})
             </a>
-            <a href="/vu-assignment-solution-2026?course=${course.code}" style="display: inline-block; padding: 0.75rem 1.25rem; background: #f0fdf4; color: #166534; font-weight: 700; text-decoration: none; border-radius: 8px; border: 1px solid #bbf7d0;">
+            <a href="/vu-assignment-solution-2026?course=${course.code}" style="display: inline-block; padding: 0.75rem 1.25rem; background: rgba(76,122,63,0.1); color: #38602e; font-weight: 700; text-decoration: none; border-radius: 8px; border: 1.5px solid rgba(76,122,63,0.45);">
               ${course.code} 2026 Assignment Solutions
             </a>
-            <a href="/vu-mcqs-bank" style="display: inline-block; padding: 0.75rem 1.25rem; background: #eff6ff; color: #1d4ed8; font-weight: 700; text-decoration: none; border-radius: 8px; border: 1px solid #bfdbfe;">
+            <a href="/vu-mcqs-bank" style="display: inline-block; padding: 0.75rem 1.25rem; background: rgba(78,122,114,0.1); color: #33524c; font-weight: 700; text-decoration: none; border-radius: 8px; border: 1.5px solid rgba(78,122,114,0.45);">
               MCQs Bank &amp; Live Mids
             </a>
-            <a href="/simulator" style="display: inline-block; padding: 0.75rem 1.25rem; background: #fffbeb; color: #b45309; font-weight: 700; text-decoration: none; border-radius: 8px; border: 1px solid #fde68a;">
+            <a href="/simulator" style="display: inline-block; padding: 0.75rem 1.25rem; background: rgba(196,154,74,0.12); color: #7d5e22; font-weight: 700; text-decoration: none; border-radius: 8px; border: 1.5px solid rgba(196,154,74,0.55);">
               ${course.code} Mid Calculator
             </a>
           </div>
         </div>` : `
         <div style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
-          <a href="/vu-mcqs-bank" style="display: inline-block; padding: 0.75rem 1.25rem; background: #eff6ff; color: #1d4ed8; font-weight: 700; text-decoration: none; border-radius: 8px; border: 1px solid #bfdbfe;">
+          <a href="/vu-mcqs-bank" style="display: inline-block; padding: 0.75rem 1.25rem; background: rgba(78,122,114,0.1); color: #33524c; font-weight: 700; text-decoration: none; border-radius: 8px; border: 1.5px solid rgba(78,122,114,0.45);">
             MCQs Bank &amp; Live Mids
           </a>
-          <a href="/simulator" style="display: inline-block; padding: 0.75rem 1.25rem; background: #fffbeb; color: #b45309; font-weight: 700; text-decoration: none; border-radius: 8px; border: 1px solid #fde68a;">
+          <a href="/simulator" style="display: inline-block; padding: 0.75rem 1.25rem; background: rgba(196,154,74,0.12); color: #7d5e22; font-weight: 700; text-decoration: none; border-radius: 8px; border: 1.5px solid rgba(196,154,74,0.55);">
             ${course.code} Mid Calculator
           </a>
         </div>`}
         ${(() => {
           if (courseMidterms.length === 0) return '';
           return `
-        <section style="margin-top: 1.5rem; padding: 1.5rem; background: #0f172a; color: #ffffff; border-radius: 12px;">
-          <h2 style="font-size: 1.25rem; font-weight: 800; color: #fcd34d; margin-bottom: 0.5rem;">
+        <section style="margin-top: 1.5rem; padding: 1.5rem; background: #14202a; color: #ffffff; border-radius: 12px;">
+          <h2 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.25rem; font-weight: 800; color: #c49a4a; margin-bottom: 0.5rem;">
             ${course.code} Midterm Prep 2026 Special Question Banks (Full Online Text)
           </h2>
-          <p style="color: #cbd5e1; font-size: 0.9rem; margin-bottom: 0.9rem;">
+          <p style="color: #d8c9a8; font-size: 0.9rem; margin-bottom: 0.9rem;">
             Read complete extracted ${course.code} Midterm Important MCQs (verified answer keys) and Solved Subjective Q&amp;As directly on-page:
           </p>
           <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
             ${courseMidterms
               .map(
                 (m) =>
-                  `<a href="/midterm-prep/${escapeHtmlAttr(m.filename)}" style="display: inline-block; padding: 0.65rem 1rem; background: #ffffff; color: #0f172a; font-weight: 700; text-decoration: none; border-radius: 8px; font-size: 0.88rem;">${escapeHtmlAttr(m.filename)} (${m.itemCount} ${m.kind === 'mcqs' ? 'MCQs' : 'Q&As'})</a>`
+                  `<a href="/midterm-prep/${escapeHtmlAttr(m.filename)}" style="display: inline-block; padding: 0.65rem 1rem; background: #fbf8ef; color: #1e2a30; font-weight: 700; text-decoration: none; border-radius: 8px; font-size: 0.88rem;">${escapeHtmlAttr(m.filename)} (${m.itemCount} ${m.kind === 'mcqs' ? 'MCQs' : 'Q&As'})</a>`
               )
               .join('')}
           </div>
@@ -1003,15 +1005,15 @@ for (const course of allCoursesList) {
           const courseDocs = docsByCourse.get(course.code.toUpperCase()) || [];
           if (courseDocs.length === 0) return '';
           return `
-        <section style="margin-top: 2rem; padding: 1.5rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">
-          <h2 style="font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-bottom: 0.75rem;">
+        <section style="margin-top: 2rem; padding: 1.5rem; background: #fbf8ef; border: 1.5px solid #c9b48a; border-radius: 12px;">
+          <h2 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.25rem; font-weight: 800; color: #1e2a30; margin-bottom: 0.75rem;">
             All ${course.code} Verified Document Preview Pages (${courseDocs.length} Files)
           </h2>
           <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.65rem;">
             ${courseDocs
               .map(
                 (entry) =>
-                  `<li><a href="/doc/${escapeHtmlAttr(entry.slug)}" style="display: block; padding: 0.6rem 0.75rem; border: 1px solid #e2e8f0; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-size: 0.88rem; font-weight: 600;">${escapeHtmlAttr(cleanDocumentDisplayTitle(entry.resource.name))} <span style="color: #64748b; font-size: 0.75rem;">(${escapeHtmlAttr(entry.resource.format)} · ${escapeHtmlAttr(entry.resource.type)})</span></a></li>`
+                  `<li><a href="/doc/${escapeHtmlAttr(entry.slug)}" style="display: block; padding: 0.6rem 0.75rem; border: 1.5px solid #c9b48a; border-radius: 8px; color: #33524c; text-decoration: none; font-size: 0.88rem; font-weight: 600;">${escapeHtmlAttr(cleanDocumentDisplayTitle(entry.resource.name))} <span style="color: #46545c; font-size: 0.75rem;">(${escapeHtmlAttr(entry.resource.format)} · ${escapeHtmlAttr(entry.resource.type)})</span></a></li>`
               )
               .join('')}
           </ul>
@@ -1048,16 +1050,16 @@ for (const set of mcqSets) {
       }))
     },
     preRenderedHtml: `
-      <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2.25rem; font-weight: 800; color: #0f172a; margin-bottom: 0.5rem;">
+      <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; ">
+        <h1 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2.25rem; font-weight: 800; color: #1e2a30; margin-bottom: 0.5rem;">
           ${set.courseCode} – ${set.courseTitle} (${set.termLabel} MCQs)
         </h1>
-        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+        <p style="color: #46545c; font-size: 1.05rem; line-height: 1.6;">
           ${set.questions.length} Verified Questions · ${set.description}
         </p>
-        <div style="margin-top: 1.5rem; padding: 1.25rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">
-          <h2 style="font-size: 1.2rem; font-weight: 700; color: #0f172a;">Sample Practice Questions</h2>
-          <ol style="color: #334155; line-height: 1.7; margin-top: 0.75rem; padding-left: 1.25rem;">
+        <div style="margin-top: 1.5rem; padding: 1.25rem; background: #fbf8ef; border: 1.5px solid #c9b48a; border-radius: 12px;">
+          <h2 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.2rem; font-weight: 700; color: #1e2a30;">Sample Practice Questions</h2>
+          <ol style="color: #46545c; line-height: 1.7; margin-top: 0.75rem; padding-left: 1.25rem;">
             ${set.questions.slice(0, 5).map(q => `<li>${q.question}</li>`).join('')}
           </ol>
         </div>

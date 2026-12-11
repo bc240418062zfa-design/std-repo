@@ -7,22 +7,14 @@ import {
   Award, 
   BookOpen, 
   CheckCircle2, 
-  AlertTriangle, 
   ExternalLink, 
   Globe, 
-  FileText, 
-  Layers, 
   Clock, 
   HelpCircle, 
   Phone, 
-  ShieldCheck, 
   Calculator,
   ChevronDown,
-  ChevronUp,
-  Bookmark,
-  Zap,
   Sparkles,
-  Info,
   MessageSquare,
   CheckCircle,
   Lightbulb,
@@ -30,15 +22,13 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
-  ScrollReveal,
-  StaggerGrid,
-  StaggerItem,
   SpotlightCard,
   AnimatedButton,
   AnimatedCounter,
   EASE_OUT_EXPO
 } from '../components/MotionPrimitives';
 import { CelestialOrbitalRings, CelestialPageHeader } from '../components/CelestialBackdrop';
+import { HybridMotion } from '../components/hybrid/HybridMotion';
 import coursesData from '../data/courses.json';
 
 interface GuideItem {
@@ -954,7 +944,8 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
   }, [selectedCategory, searchQuery, viewMode]);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+    <div className="hybrid-page handbook-page max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10">
+      <HybridMotion />
       {/* 1. Celestial Observatory Page Header */}
       <CelestialPageHeader
         kickerIcon={<GraduationCap className="w-4 h-4" />}
@@ -975,52 +966,54 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
         }
       >
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-          <div className="bg-[#132238] border border-white/10 p-3.5 rounded-xl">
-            <span className="text-[12px] font-bold text-slate-300 uppercase block mb-0.5">Top FAQs</span>
-            <strong className="text-sm sm:text-base font-black text-amber-300 font-mono">
+          <div className="handbook-register-cell p-3.5">
+            <span className="hybrid-mono text-[11px] font-bold text-[#cfc3a8] uppercase tracking-[0.14em] block mb-0.5">Top FAQs</span>
+            <strong className="text-sm sm:text-base font-black text-amber-300 font-mono tabular-nums">
               <AnimatedCounter value={TOP_VU_FAQS.length} /> Questions
             </strong>
-            <span className="text-[12px] text-slate-400 block">Crucial Student Answers</span>
+            <span className="text-[12px] text-[#b9c5d8] block">Crucial Student Answers</span>
           </div>
 
-          <div className="bg-[#132238] border border-white/10 p-3.5 rounded-xl">
-            <span className="text-[12px] font-bold text-slate-300 uppercase block mb-0.5">Two-Half Rule</span>
-            <strong className="text-sm sm:text-base font-black text-emerald-300 font-mono">Min 20% + 20%</strong>
-            <span className="text-[12px] text-slate-400 block">Sessional &amp; Final Term</span>
+          <div className="handbook-register-cell p-3.5">
+            <span className="hybrid-mono text-[11px] font-bold text-[#cfc3a8] uppercase tracking-[0.14em] block mb-0.5">Two-Half Rule</span>
+            <strong className="text-sm sm:text-base font-black text-emerald-300 font-mono tabular-nums">Min 20% + 20%</strong>
+            <span className="text-[12px] text-[#b9c5d8] block">Sessional &amp; Final Term</span>
           </div>
 
-          <div className="bg-[#132238] border border-white/10 p-3.5 rounded-xl">
-            <span className="text-[12px] font-bold text-slate-300 uppercase block mb-0.5">Reschedule Fee</span>
-            <strong className="text-sm sm:text-base font-black text-white font-mono">PKR 2,000</strong>
-            <span className="text-[12px] text-slate-400 block">24-Hr Window on VULMS</span>
+          <div className="handbook-register-cell p-3.5">
+            <span className="hybrid-mono text-[11px] font-bold text-[#cfc3a8] uppercase tracking-[0.14em] block mb-0.5">Reschedule Fee</span>
+            <strong className="text-sm sm:text-base font-black text-white font-mono tabular-nums">PKR 2,000</strong>
+            <span className="text-[12px] text-[#b9c5d8] block">24-Hr Window on VULMS</span>
           </div>
 
-          <div className="bg-[#132238] border border-white/10 p-3.5 rounded-xl">
-            <span className="text-[12px] font-bold text-slate-300 uppercase block mb-0.5">Grace Period</span>
-            <strong className="text-sm sm:text-base font-black text-sky-200 font-mono">24 Hours</strong>
-            <span className="text-[12px] text-slate-400 block">Zero marks deduction</span>
+          <div className="handbook-register-cell p-3.5">
+            <span className="hybrid-mono text-[11px] font-bold text-[#cfc3a8] uppercase tracking-[0.14em] block mb-0.5">Grace Period</span>
+            <strong className="text-sm sm:text-base font-black text-sky-200 font-mono tabular-nums">24 Hours</strong>
+            <span className="text-[12px] text-[#b9c5d8] block">Zero marks deduction</span>
           </div>
         </div>
       </CelestialPageHeader>
 
-      {/* 2. Search & Filter Bar */}
-      <ScrollReveal delay={0.05} className="bg-white rounded-2xl border border-[#E5E0D5] p-6 sm:p-8 space-y-6 shadow-xs">
+      {/* 2. Borrow-slip search & filter */}
+      <div className="handbook-filter-slip p-4 sm:p-5 space-y-5" data-reveal="waypoint">
+        <span className="hybrid-label-holder hybrid-section-holder">Find your answer</span>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           {/* Live Search Box */}
           <div className="relative flex-1 max-w-xl">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5 pointer-events-none" />
+            <Search className="w-5 h-5 text-[var(--brass-deep)] dark:text-[var(--brass-bright)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
-              type="text"
+              type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search assignment fail, reschedule, 20%..."
-              className="w-full pl-10 pr-4 py-2.5 text-base sm:text-sm font-medium rounded-2xl celestial-input text-slate-900"
+              aria-label="Search the student handbook"
+              className="hybrid-search-input w-full pl-10 pr-4 py-3 min-h-[48px] text-base bg-transparent text-[var(--ink)] dark:text-[#f0e7d3] placeholder:text-[var(--ink-soft)] dark:placeholder:text-[#8b9ab2]"
             />
           </div>
 
           {/* Section View Tabs & Expand All */}
           <div className="flex items-center gap-2 flex-wrap">
-            <div className="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 text-xs font-semibold">
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Choose handbook section">
               {(
                 [
                   { id: 'both', label: 'All Content' },
@@ -1033,178 +1026,183 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
                   <button
                     key={v.id}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => setViewMode(v.id)}
-                    className={`relative px-3 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
-                      active ? 'text-slate-900' : 'text-slate-600 hover:text-slate-900'
-                    }`}
+                    className={`handbook-chip cursor-pointer ${active ? 'is-active' : ''}`}
                   >
-                    {active && (
-                      <motion.span
-                        layoutId="handbook-view-mode"
-                        transition={{ type: 'spring', stiffness: 450, damping: 32 }}
-                        className="absolute inset-0 bg-white rounded-lg shadow-2xs"
-                      />
-                    )}
-                    <span className="relative z-10">{v.label}</span>
+                    {v.label}
                   </button>
                 );
               })}
             </div>
 
-            <motion.button
+            <button
               type="button"
-              whileTap={{ scale: 0.94 }}
               onClick={expandAll}
-              className="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer"
+              className="handbook-chip cursor-pointer"
             >
               Expand All
-            </motion.button>
-            <motion.button
+            </button>
+            <button
               type="button"
-              whileTap={{ scale: 0.94 }}
               onClick={collapseAll}
-              className="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer"
+              className="handbook-chip cursor-pointer"
             >
               Collapse
-            </motion.button>
+            </button>
           </div>
         </div>
 
-        {/* Category Pills */}
-        <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+        {/* Category drawer labels */}
+        <div className="flex flex-wrap gap-2 pt-4 border-t border-[var(--vellum-deep)] dark:border-[#4a3826]" role="group" aria-label="Filter by category">
           {CATEGORIES.map((cat) => {
             const Icon = cat.icon;
             const isSelected = selectedCategory === cat.id;
 
             return (
-              <motion.button
+              <button
                 key={cat.id}
                 type="button"
-                whileHover={{ y: -1 }}
-                whileTap={{ scale: 0.95 }}
+                aria-pressed={isSelected}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer border whitespace-nowrap ${
-                  isSelected
-                    ? 'border-blue-600 text-white shadow-xs'
-                    : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50'
-                }`}
+                className={`handbook-chip cursor-pointer ${isSelected ? 'is-active' : ''}`}
               >
-                {isSelected && (
-                  <motion.span
-                    layoutId="handbook-cat-pill"
-                    transition={{ type: 'spring', stiffness: 450, damping: 32 }}
-                    className="absolute inset-0 rounded-xl bg-blue-600"
-                  />
-                )}
-                <Icon className="relative z-10 w-3.5 h-3.5 shrink-0" />
-                <span className="relative z-10">{cat.label}</span>
-              </motion.button>
+                <Icon className="w-3.5 h-3.5 shrink-0" />
+                <span>{cat.label}</span>
+              </button>
             );
           })}
         </div>
-      </ScrollReveal>
+
+        {/* Jump row — straight to the section a student needs */}
+        <nav className="flex flex-wrap items-center gap-2" aria-label="Jump to handbook section">
+          <span className="hybrid-mono text-xs font-semibold text-[var(--ink-soft)] dark:text-[#b9c5d8]">Jump to:</span>
+          <a href="#handbook-faqs" className="handbook-jump">Student FAQs</a>
+          <a href="#handbook-guides" className="handbook-jump">Policy Guides</a>
+          <a href="#handbook-grading" className="handbook-jump">Grading Scale</a>
+        </nav>
+      </div>
 
       {/* 3. SECTION A: Top Important Student FAQs */}
       {(viewMode === 'both' || viewMode === 'faqs') && filteredFAQs.length > 0 && (
-        <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-blue-700 uppercase tracking-wider">
-                <MessageSquare className="w-4 h-4 text-blue-700" />
-                <span>Frequently Asked Student Questions</span>
+        <section id="handbook-faqs" className="space-y-6 handbook-anchor" aria-label="Most important VU questions and direct answers">
+          <div data-reveal="waypoint">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div className="space-y-1">
+                <p className="hybrid-eyebrow flex items-center gap-2">
+                  <MessageSquare className="w-4 h-4" />
+                  <span>Frequently Asked Student Questions</span>
+                </p>
+                <h2 className="hybrid-display text-3xl sm:text-4xl font-bold text-[var(--ink)] dark:text-[#f0e7d3]">
+                  Most Important VU Questions &amp; Direct Answers
+                </h2>
               </div>
-              <h2 className="text-2xl font-black text-slate-900 tracking-tight">
-                Most Important VU Questions & Direct Answers
-              </h2>
+              <span className="hybrid-label-holder tabular-nums">
+                {filteredFAQs.length} Critical FAQs
+              </span>
             </div>
-            <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-[#F3EFE6] text-[#0D1B2A] border border-[#DDD6C8]">
-              {filteredFAQs.length} Critical FAQs
-            </span>
+            <div className="hybrid-twine-rule" style={{ marginTop: '0.6rem' }} aria-hidden="true" />
           </div>
 
           <div className="grid grid-cols-1 gap-4">
             {filteredFAQs.map((faq) => {
               const isExpanded = expandedFAQs.has(faq.id);
+              const qNumber = TOP_VU_FAQS.findIndex((f) => f.id === faq.id) + 1;
 
               return (
-                <div
+                <article
                   key={faq.id}
-                  className={`bg-white rounded-2xl border transition-all duration-200 overflow-hidden ${
-                    isExpanded ? 'border-blue-700 shadow-sm' : 'border-[#E5E0D5]'
-                  }`}
+                  id={faq.id}
+                  className={`handbook-card handbook-anchor ${isExpanded ? 'is-open' : ''}`}
                 >
-                  {/* FAQ Header Row */}
-                  <div
-                    onClick={() => toggleFAQExpand(faq.id)}
-                    className="p-5 sm:p-6 flex items-start justify-between gap-4 cursor-pointer select-none"
-                  >
-                    <div className="space-y-2 flex-1 min-w-0">
+                  {/* FAQ header — heading button, answer always visible */}
+                  <div className="p-5 sm:p-6 space-y-2.5">
                       <div className="flex items-center gap-2 flex-wrap">
+                        <span className="hybrid-label-holder tabular-nums">
+                          Q{String(qNumber).padStart(2, '0')}
+                        </span>
                         {faq.isHighFrequency && (
-                          <span className="px-2 py-0.5 rounded-md bg-rose-50 text-rose-800 border border-rose-200 font-bold text-[12px] uppercase tracking-wider">
+                          <span className="handbook-stamp">
                             Most Asked Question
                           </span>
                         )}
-                        <span className="px-2 py-0.5 rounded-md bg-[#F3EFE6] text-[#0D1B2A] font-mono font-semibold text-[12px] uppercase tracking-wider">
+                        <span className="hybrid-label-holder">
                           {faq.category.replace('-', ' ')}
                         </span>
-                      </div>
+                    </div>
 
                       {/* Roman Urdu Question */}
-                      <h3 className="text-base sm:text-lg font-black text-slate-900 leading-snug">
-                        {faq.urduQuestion}
+                      <h3 className="hybrid-display text-xl sm:text-2xl font-bold leading-snug">
+                        <button
+                          type="button"
+                          onClick={() => toggleFAQExpand(faq.id)}
+                          aria-expanded={isExpanded}
+                          aria-controls={`${faq.id}-details`}
+                          className="text-left text-[var(--ink)] dark:text-[#f0e7d3] hover:text-[var(--germ-deep)] dark:hover:text-[#9fc48d] cursor-pointer break-words"
+                        >
+                          {faq.urduQuestion}
+                        </button>
                       </h3>
 
                       {/* English Translation Question */}
-                      <p className="text-xs text-slate-500 font-medium italic">
-                        &ldquo;{faq.question}&rdquo;
-                      </p>
+                    <p className="text-sm text-[var(--ink-soft)] dark:text-[#b9c5d8] font-medium italic break-words">
+                      &ldquo;{faq.question}&rdquo;
+                    </p>
 
                       {/* Immediate Short Answer Callout */}
-                      <div className="p-3 rounded-xl bg-[#FAF8F4] border border-[#DDD6C8] text-xs sm:text-sm text-slate-900 font-semibold leading-relaxed">
-                        <strong className="text-blue-700 mr-1.5 font-bold">Answer:</strong>
-                        <span>{faq.shortAnswer}</span>
-                      </div>
+                    <div className="handbook-answer p-3.5 text-sm sm:text-base text-[var(--ink)] dark:text-[#f0e7d3] font-semibold leading-relaxed break-words">
+                      <strong className="text-[var(--germ-deep)] dark:text-[#9fc48d] mr-1.5 font-bold">Answer:</strong>
+                      <span>{faq.shortAnswer}</span>
                     </div>
-
-                    <motion.div
-                      animate={{ rotate: isExpanded ? 180 : 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 mt-1"
+                    <button
+                      type="button"
+                      onClick={() => toggleFAQExpand(faq.id)}
+                      aria-expanded={isExpanded}
+                      aria-controls={`${faq.id}-details`}
+                      className="handbook-toggle cursor-pointer"
                     >
-                      <ChevronDown className="w-4 h-4" />
-                    </motion.div>
+                      <span>Detailed Explanation &amp; Rules</span>
+                      <motion.span
+                        animate={{ rotate: isExpanded ? 180 : 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="handbook-chevron"
+                        aria-hidden="true"
+                      >
+                        <ChevronDown className="w-5 h-5" />
+                      </motion.span>
+                    </button>
                   </div>
 
                   {/* Expanded Detailed Points */}
                   <AnimatePresence initial={false}>
                     {isExpanded && (
                       <motion.div
+                        id={`${faq.id}-details`}
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
                         transition={{ duration: 0.26, ease: EASE_OUT_EXPO }}
                         className="overflow-hidden"
                       >
-                        <div className="px-5 sm:px-6 pb-6 pt-2 border-t border-slate-100 space-y-4">
-                          <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                        <div className="px-5 sm:px-6 pb-6 pt-2 border-t border-[var(--vellum-deep)] dark:border-[#4a3826] space-y-4">
+                          <h3 className="hybrid-eyebrow">
                             Detailed Explanation &amp; Rules:
-                          </h4>
+                          </h3>
 
                           <div className="space-y-2">
                             {faq.detailedPoints.map((point, pIdx) => (
-                              <div key={pIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                              <div key={pIdx} className="flex items-start gap-2.5 text-sm sm:text-base text-[var(--ink-soft)] dark:text-[#d8c9a8] leading-relaxed break-words">
+                                <CheckCircle2 className="w-4 h-4 text-[var(--germ-green)] shrink-0 mt-1" />
                                 <span>{point}</span>
                               </div>
                             ))}
                           </div>
 
                           {faq.actionAdvice && (
-                            <div className="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/60 flex items-start gap-3">
-                              <Lightbulb className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                              <div className="text-xs text-amber-950 leading-relaxed">
-                                <strong className="font-bold block text-amber-900 mb-0.5">Student Action Tip / Mashwara:</strong>
+                            <div className="handbook-tip p-4 flex items-start gap-3">
+                              <Lightbulb className="w-4 h-4 text-[var(--brass-deep)] dark:text-[var(--brass-bright)] shrink-0 mt-0.5" />
+                              <div className="text-sm text-[var(--ink)] dark:text-[#f0e7d3] leading-relaxed break-words">
+                                <strong className="font-bold block mb-0.5">Student Action Tip / Mashwara:</strong>
                                 <span>{faq.actionAdvice}</span>
                               </div>
                             </div>
@@ -1213,29 +1211,32 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </div>
+                </article>
               );
             })}
           </div>
-        </div>
+        </section>
       )}
 
       {/* 4. SECTION B: Comprehensive Guide Cards */}
       {(viewMode === 'both' || viewMode === 'guides') && filteredGuides.length > 0 && (
-        <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-blue-700 uppercase tracking-wider">
-                <BookOpen className="w-4 h-4 text-blue-600" />
-                <span>Official Academic &amp; Examination Rules</span>
+        <section id="handbook-guides" className="space-y-6 handbook-anchor" aria-label="In-depth policy and procedure encyclopedia">
+          <div data-reveal="waypoint">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div className="space-y-1">
+                <p className="hybrid-eyebrow flex items-center gap-2">
+                  <BookOpen className="w-4 h-4" />
+                  <span>Official Academic &amp; Examination Rules</span>
+                </p>
+                <h2 className="hybrid-display text-3xl sm:text-4xl font-bold text-[var(--ink)] dark:text-[#f0e7d3]">
+                  In-Depth Policy &amp; Procedure Encyclopedia
+                </h2>
               </div>
-              <h2 className="text-2xl font-black text-slate-900 tracking-tight">
-                In-Depth Policy &amp; Procedure Encyclopedia
-              </h2>
+              <span className="hybrid-label-holder tabular-nums">
+                {filteredGuides.length} Guide Chapters
+              </span>
             </div>
-            <span className="text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-              {filteredGuides.length} Guide Chapters
-            </span>
+            <div className="hybrid-twine-rule" style={{ marginTop: '0.6rem' }} aria-hidden="true" />
           </div>
 
           <div className="space-y-4">
@@ -1243,63 +1244,77 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
               const isExpanded = expandedGuides.has(item.id);
 
               return (
-                <div
+                <article
                   key={item.id}
-                  className={`bg-white rounded-2xl border transition-all duration-200 overflow-hidden ${
-                    isExpanded ? 'border-blue-700 shadow-sm' : 'border-[#E5E0D5]'
-                  }`}
+                  id={item.id}
+                  className={`handbook-card handbook-drawer-card handbook-anchor ${isExpanded ? 'is-open' : ''}`}
                 >
+                  <div className="hybrid-drawer-pull mx-auto mt-2" aria-hidden="true" />
                   {/* Header Row */}
-                  <div
-                    onClick={() => toggleGuideExpand(item.id)}
-                    className="p-5 sm:p-6 flex items-start justify-between gap-4 cursor-pointer select-none"
-                  >
-                    <div className="space-y-1.5 flex-1 min-w-0">
+                  <div className="p-5 sm:p-6 pt-3 space-y-2">
                       <div className="flex items-center gap-2 flex-wrap">
                         {item.isImportant && (
-                          <span className="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 font-bold text-[12px] uppercase tracking-wider">
+                          <span className="handbook-stamp">
                             Must Know
                           </span>
                         )}
-                        <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-mono font-semibold text-[12px] uppercase tracking-wider">
+                        <span className="hybrid-label-holder">
                           {item.category.replace('-', ' ')}
                         </span>
                       </div>
 
-                      <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
-                        {item.title}
+                      <h3 className="hybrid-display text-xl sm:text-2xl font-bold leading-snug">
+                        <button
+                          type="button"
+                          onClick={() => toggleGuideExpand(item.id)}
+                          aria-expanded={isExpanded}
+                          aria-controls={`${item.id}-details`}
+                          className="text-left text-[var(--ink)] dark:text-[#f0e7d3] hover:text-[var(--germ-deep)] dark:hover:text-[#9fc48d] cursor-pointer break-words"
+                        >
+                          {item.title}
+                        </button>
                       </h3>
 
-                      <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                      <p className="text-sm sm:text-base text-[var(--ink-soft)] dark:text-[#b9c5d8] leading-relaxed break-words">
                         {item.shortDesc}
                       </p>
-                    </div>
 
-                    <motion.div
-                      animate={{ rotate: isExpanded ? 180 : 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 mt-1"
+                    <button
+                      type="button"
+                      onClick={() => toggleGuideExpand(item.id)}
+                      aria-expanded={isExpanded}
+                      aria-controls={`${item.id}-details`}
+                      className="handbook-toggle cursor-pointer"
                     >
-                      <ChevronDown className="w-4 h-4" />
-                    </motion.div>
+                      <span>Guide Details</span>
+                      <motion.span
+                        animate={{ rotate: isExpanded ? 180 : 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="handbook-chevron"
+                        aria-hidden="true"
+                      >
+                        <ChevronDown className="w-5 h-5" />
+                      </motion.span>
+                    </button>
                   </div>
 
                   {/* Expanded Details Body */}
                   <AnimatePresence initial={false}>
                     {isExpanded && (
                       <motion.div
+                        id={`${item.id}-details`}
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
                         transition={{ duration: 0.26, ease: EASE_OUT_EXPO }}
                         className="overflow-hidden"
                       >
-                        <div className="px-5 sm:px-6 pb-6 pt-2 border-t border-slate-100 space-y-5">
+                        <div className="px-5 sm:px-6 pb-6 pt-2 border-t border-[var(--vellum-deep)] dark:border-[#4a3826] space-y-5">
                           {/* Bullet Points */}
                           <div className="space-y-2.5">
                             {item.details.map((detail, idx) => (
-                              <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                              <div key={idx} className="flex items-start gap-2.5 text-sm sm:text-base text-[var(--ink-soft)] dark:text-[#d8c9a8] leading-relaxed break-words">
+                                <CheckCircle2 className="w-4 h-4 text-[var(--germ-green)] shrink-0 mt-1" />
                                 <span>{detail}</span>
                               </div>
                             ))}
@@ -1307,10 +1322,10 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
 
                           {/* Pro Tip Box if available */}
                           {item.tips && (
-                            <div className="p-4 rounded-2xl bg-blue-50/80 border border-blue-200/60 flex items-start gap-3">
-                              <Sparkles className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
-                              <div className="text-xs text-blue-900 leading-relaxed">
-                                <strong className="font-bold block text-blue-950 mb-0.5">Student Advice / Pro-Tip:</strong>
+                            <div className="handbook-tip p-4 flex items-start gap-3">
+                              <Sparkles className="w-4 h-4 text-[var(--teal-deep)] dark:text-[#7fb069] shrink-0 mt-0.5" />
+                              <div className="text-sm text-[var(--ink)] dark:text-[#f0e7d3] leading-relaxed break-words">
+                                <strong className="font-bold block mb-0.5">Student Advice / Pro-Tip:</strong>
                                 <span>{item.tips}</span>
                               </div>
                             </div>
@@ -1323,7 +1338,7 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
                               {item.tags.map((tag) => (
                                 <span
                                   key={tag}
-                                  className="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600 text-[12px] font-medium"
+                                  className="hybrid-mono px-2 py-1 rounded border border-[var(--twine)] dark:border-[#4a3826] text-[var(--ink-soft)] dark:text-[#b9c5d8] text-[12px] font-medium"
                                 >
                                   #{tag}
                                 </span>
@@ -1332,17 +1347,17 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
 
                             {/* Official Links */}
                             {item.officialLinks && item.officialLinks.length > 0 && (
-                              <div className="flex items-center gap-2">
+                              <div className="flex flex-wrap items-center gap-2">
                                 {item.officialLinks.map((link) => (
                                   <a
                                     key={link.url}
                                     href={link.url}
                                     target={link.url.startsWith('http') ? '_blank' : '_self'}
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-[12px] transition-colors shadow-2xs"
+                                    className="handbook-link-btn"
                                   >
                                     <span>{link.label}</span>
-                                    <ExternalLink className="w-3 h-3 text-blue-300" />
+                                    <ExternalLink className="w-3.5 h-3.5" />
                                   </a>
                                 ))}
                               </div>
@@ -1352,19 +1367,20 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </div>
+                </article>
               );
             })}
           </div>
-        </div>
+        </section>
       )}
 
       {/* No Results Fallback */}
       {filteredFAQs.length === 0 && filteredGuides.length === 0 && (
-        <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-3">
-          <HelpCircle className="w-12 h-12 text-slate-300 mx-auto" />
-          <h3 className="text-base font-bold text-slate-900">No matching handbook items or FAQs found</h3>
-          <p className="text-xs text-slate-500 max-w-md mx-auto">
+        <div className="hybrid-empty-drawer space-y-4">
+          <div className="hybrid-drawer-pull mx-auto" aria-hidden="true" />
+          <HelpCircle className="w-12 h-12 text-[var(--twine)] mx-auto" />
+          <h3 className="hybrid-display text-xl font-bold text-[var(--ink)] dark:text-[#f0e7d3]">No matching handbook items or FAQs found</h3>
+          <p className="text-sm max-w-md mx-auto">
             Try searching with another keyword like &ldquo;assignment fail&rdquo;, &ldquo;reschedule&rdquo;, &ldquo;grace period&rdquo;, or reset filters.
           </p>
           <button
@@ -1374,7 +1390,7 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
               setSelectedCategory('all');
               setViewMode('both');
             }}
-            className="px-4 py-2 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold hover:bg-blue-100 transition-colors cursor-pointer"
+            className="hybrid-start min-h-[44px] cursor-pointer"
           >
             Reset Filters
           </button>
@@ -1382,33 +1398,34 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
       )}
 
       {/* 4B. Official VU Grading Scale & Credit Thresholds Quick Reference */}
-      <ScrollReveal className="bg-white rounded-2xl border border-[#E5E0D5] p-6 sm:p-8 space-y-5 shadow-xs">
+      <section id="handbook-grading" className="handbook-sheet p-5 sm:p-8 space-y-5 handbook-anchor" data-reveal="waypoint" aria-label="Virtual University grading scheme and academic thresholds">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-blue-700 uppercase tracking-wider">
-              <Award className="w-4 h-4 text-blue-700" />
+            <p className="hybrid-eyebrow flex items-center gap-2">
+              <Award className="w-4 h-4" />
               <span>Official HEC / VU 4.0 Scale Reference</span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mt-0.5">
+            </p>
+            <h2 className="hybrid-display text-2xl sm:text-3xl font-bold text-[var(--ink)] dark:text-[#f0e7d3] mt-1">
               Virtual University Grading Scheme &amp; Academic Thresholds
             </h2>
           </div>
-          <span className="text-xs font-mono font-semibold text-slate-500">
+          <span className="hybrid-label-holder tabular-nums">
             Min Graduation CGPA: 2.00 / 4.00
           </span>
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-slate-200">
-          <table className="w-full text-left border-collapse text-xs sm:text-sm">
+        <div className="overflow-x-auto rounded-lg border border-[var(--twine)] dark:border-[#4a3826]">
+          <table className="handbook-table">
+            <caption className="sr-only">Virtual University Grading Scheme &amp; Academic Thresholds</caption>
             <thead>
-              <tr className="bg-[#050B18] text-white font-mono text-[12px] uppercase tracking-wider">
-                <th className="py-3 px-4">Letter Grade</th>
-                <th className="py-3 px-4">Percentage</th>
-                <th className="py-3 px-4">Grade Points (4.0)</th>
-                <th className="py-3 px-4">Academic Standing / Policy Note</th>
+              <tr>
+                <th scope="col">Letter Grade</th>
+                <th scope="col">Percentage</th>
+                <th scope="col">Grade Points (4.0)</th>
+                <th scope="col">Academic Standing / Policy Note</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200">
+            <tbody>
               {[
                 { grade: 'A+', pct: '90% – 100%', gpa: '4.00', note: 'Distinction · Qualifies toward Merit List evaluation', badge: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
                 { grade: 'A', pct: '85% – 89%', gpa: '4.00', note: 'Excellent · Full 4.00 GPA credit value', badge: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
@@ -1420,36 +1437,36 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
                 { grade: 'D+ / D', pct: '50% – 60%', gpa: '1.00 – 1.99', note: 'Passing Floor · Unlocks prerequisites · Optional Repeat allowed', badge: 'bg-amber-50 text-amber-800 border-amber-200' },
                 { grade: 'F', pct: 'Below 50% (or <20% Half)', gpa: '0.00', note: 'Fail · Mandatory Repeat · Triggered if either Half < 20%', badge: 'bg-rose-50 text-rose-800 border-rose-200' }
               ].map((row) => (
-                <tr key={row.grade} className="hover:bg-slate-50/80 transition-colors">
-                  <td className="py-2.5 px-4 font-mono font-bold">
+                <tr key={row.grade}>
+                  <td className="font-mono font-bold">
                     <span className={`inline-block px-2 py-0.5 rounded-md border text-xs ${row.badge}`}>
                       {row.grade}
                     </span>
                   </td>
-                  <td className="py-2.5 px-4 font-mono font-semibold text-slate-800 tabular-nums">{row.pct}</td>
-                  <td className="py-2.5 px-4 font-mono font-bold text-blue-700 tabular-nums">{row.gpa}</td>
-                  <td className="py-2.5 px-4 text-slate-600">{row.note}</td>
+                  <td className="font-mono font-semibold tabular-nums">{row.pct}</td>
+                  <td className="font-mono font-bold text-[var(--brass-deep)] dark:text-[var(--brass-bright)] tabular-nums">{row.gpa}</td>
+                  <td>{row.note}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      </ScrollReveal>
+      </section>
 
       {/* 5. Interactive Callout Banners */}
-      <ScrollReveal className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6" data-reveal="packet">
         {/* Banner 1: Passing Simulator */}
-        <div className="relative overflow-hidden p-6 sm:p-8 rounded-2xl bg-[#0D1B2A] text-white space-y-4 shadow-xl flex flex-col justify-between border border-white/10">
+        <div className="relative overflow-hidden p-6 sm:p-8 rounded-xl bg-[var(--ink-deep)] text-white space-y-4 shadow-xl flex flex-col justify-between border border-[rgba(196,154,74,0.45)]">
           <CelestialOrbitalRings compact />
           <div className="relative z-10 space-y-2">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-amber-300 uppercase tracking-wider">
-              <Calculator className="w-4 h-4 text-amber-300" />
+            <p className="hybrid-eyebrow flex items-center gap-2" style={{ color: 'var(--brass-bright)' }}>
+              <Calculator className="w-4 h-4" />
               <span>Two-Half 20% Rule Engine</span>
-            </div>
-            <h3 className="text-xl sm:text-2xl font-black tracking-tight">
+            </p>
+            <h3 className="hybrid-display text-2xl sm:text-3xl font-bold">
               Test Your Exam Passing Marks Live
             </h3>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <p className="text-sm text-[#d8c9a8] leading-relaxed">
               Wondering how many marks you need in the Final Term exam to pass or hit an A grade? Use our real-time simulator to check your exact compliance status and download an executive PDF report.
             </p>
           </div>
@@ -1459,25 +1476,25 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
             magnetic
             shimmer={false}
             onClick={onNavigateToSimulator}
-            className="relative z-10 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-300 hover:bg-amber-200 text-[#0D1B2A] font-bold text-xs sm:text-sm transition-colors cursor-pointer shadow-sm whitespace-nowrap"
+            className="relative z-10 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-md bg-amber-300 hover:bg-amber-200 text-[#0D1B2A] font-bold text-sm transition-colors cursor-pointer shadow-sm"
           >
             <span>Open Passing Marks Simulator</span>
             <ExternalLink className="w-4 h-4" />
           </AnimatedButton>
         </div>
 
-        {/* Banner 2: 455 Course Library */}
-        <SpotlightCard className="group p-6 sm:p-8 rounded-2xl bg-white border border-[#E5E0D5]">
+        {/* Banner 2: Course Library */}
+        <SpotlightCard className="group handbook-card p-6 sm:p-8">
           <div className="space-y-4 h-full flex flex-col justify-between">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-blue-700 uppercase tracking-wider">
-                <BookOpen className="w-4 h-4 text-blue-600" />
+              <p className="hybrid-eyebrow flex items-center gap-2">
+                <BookOpen className="w-4 h-4" />
                 <span>28,328+ Verified Study Files</span>
-              </div>
-              <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+              </p>
+              <h3 className="hybrid-display text-2xl sm:text-3xl font-bold text-[var(--ink)] dark:text-[#f0e7d3]">
                 Explore All {coursesData.length} Real VU Courses
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <p className="text-sm text-[var(--ink-soft)] dark:text-[#b9c5d8] leading-relaxed">
                 Access handouts, solved past papers, grand quiz files, and mid/final term preparation notes for CS101, MTH101, ENG101, MGT101, and 400+ other real courses with our in-browser reader.
               </p>
             </div>
@@ -1486,14 +1503,14 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
               type="button"
               magnetic
               onClick={onNavigateToCourses}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition-colors cursor-pointer shadow-xs whitespace-nowrap"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-md bg-[var(--germ-green)] hover:bg-[var(--germ-deep)] text-[var(--packet)] font-bold text-sm transition-colors cursor-pointer shadow-xs"
             >
               <span>Browse {coursesData.length} Course Directory</span>
-              <ExternalLink className="w-4 h-4 text-blue-400" />
+              <ExternalLink className="w-4 h-4" />
             </AnimatedButton>
           </div>
         </SpotlightCard>
-      </ScrollReveal>
+      </div>
     </div>
   );
 };
