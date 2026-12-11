@@ -988,7 +988,7 @@ export default function App() {
 
     if (currentPage === 'courses') {
       return {
-        items: [homeCrumb, { label: `Courses Directory (${courses.length})` }],
+        items: [homeCrumb, { label: `Courses (${courses.length})` }],
         actionLabel: 'Back to Library',
         actionHref: '/',
         onAction: () => handleNavigate('home')

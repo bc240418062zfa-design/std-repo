@@ -342,7 +342,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300 hover:text-white transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Midterm Prep 2026 Hub</span>
+              <span>Prep Hub</span>
             </a>
 
             <div className="text-[12px] font-mono font-semibold text-amber-300 uppercase tracking-wider tabular-nums">

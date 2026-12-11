@@ -3,9 +3,9 @@ import { McqSet } from '../../types';
 export const eng201midterm: McqSet = {
   id: 'eng201-midterm',
   courseCode: 'ENG201',
-  courseTitle: 'Business and Technical English Writing',
+  courseTitle: 'Business and Technical English',
   term: 'midterm',
-  termLabel: 'Mid-Term',
+  termLabel: 'Midterm',
   description: 'High-yield verified onscreen MCQs for ENG201 Midterm examinations covering 7 Cs, business letters, reports, memos, audience analysis, and oral presentations.',
   topics: [
     "Language and the Seven Cs",

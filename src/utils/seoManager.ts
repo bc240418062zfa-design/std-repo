@@ -117,7 +117,7 @@ export function syncRouteSeo({
   let keywords = 'vu past papers, vu mcqs bank, vu live mids mcqs, vu live quiz bank, vu solved handouts pdf, vu midterm solved papers, vu final term solved papers, vu assignment solution 2026, virtual university passing marks calculator, vu subjective solved questions, moaaz past papers, waqar siddhu past papers, mihora vu';
   let canonicalPath = '/';
   const breadcrumbs: Array<{ name: string; item: string }> = [
-    { name: 'Home', item: `${BASE_URL}/` }
+    { name: 'Library', item: `${BASE_URL}/` }
   ];
   const graphNodes: Array<Record<string, unknown>> = [];
 
@@ -344,7 +344,7 @@ export function syncRouteSeo({
       });
     }
   } else if (page === 'past-papers') {
-    title = 'VU Solved Past Papers – Midterm & Final Term';
+    title = 'VU Solved Past Papers – Midterm & Finalterm';
     desc = 'VU solved past papers 2026: Moaaz & Waqar Siddhu midterm and final term papers, repeat MCQs and subjective solutions for all 455 courses, free to download.';
     canonicalPath = '/past-papers';
     breadcrumbs.push({ name: 'Past Papers', item: `${BASE_URL}/past-papers` });
@@ -432,7 +432,7 @@ export function syncRouteSeo({
       { name: 'Disclaimer', item: `${BASE_URL}/disclaimer` }
     );
   } else if (page === 'not-found') {
-    title = 'Page Not Found (404) | MIHORA VU';
+    title = 'Page Not Found | MIHORA VU';
     desc = 'This page does not exist on MIHORA VU. Search 28,328 Virtual University past papers, midterm MCQs and solved subjective questions, or go back to the study library homepage.';
     keywords = 'mihora vu 404, page not found, vu past papers, vu mcqs bank';
     canonicalPath = '/';

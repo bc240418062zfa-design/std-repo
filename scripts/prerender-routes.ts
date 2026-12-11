@@ -88,6 +88,18 @@ if (fs.existsSync(resourcesJsonPath)) {
 
 const BUILD_DATE = new Date().toISOString().split('T')[0];
 
+// Live study-guide count from the guides index (never hardcoded).
+const studyGuidesIndexPath = path.resolve('public/study-guides/_index.json');
+let studyGuidesCount = 391;
+if (fs.existsSync(studyGuidesIndexPath)) {
+  try {
+    const parsedGuides = JSON.parse(fs.readFileSync(studyGuidesIndexPath, 'utf-8'));
+    if (Array.isArray(parsedGuides)) studyGuidesCount = parsedGuides.length;
+  } catch (err) {
+    console.error('Failed to parse study-guides _index.json:', err);
+  }
+}
+
 const docSlugIndex = getDocSlugIndex();
 const docsByCourse = new Map<string, DocSlugEntry[]>();
 for (const entry of docSlugIndex.entries) {
@@ -141,7 +153,7 @@ const ROUTES: RouteSEO[] = [
     },
     preRenderedHtml: `
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">VU Prep Hub 2026 – Midterm &amp; Finalterm Past Papers (${allMidtermEntries.length} Packs)</h1>
+        <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">VU Prep Hub 2026 – Midterm &amp; Finalterm Packs (${allMidtermEntries.length} Packs)</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
           Read complete solved Midterm &amp; Finalterm Important MCQs (verified answer keys) and Midterm Important Subjective Q&amp;As directly on-page across ${groupedMidtermCourses.length} Virtual University courses — midterm and finalterm packs listed separately below.
         </p>
@@ -184,7 +196,7 @@ const ROUTES: RouteSEO[] = [
     `
   },
 
-  // 1. Course Directory (ALL 412 Courses)
+  // 1. Course Directory (ALL 455 Courses)
   {
     path: 'courses',
     title: `VU Course List – All ${allCoursesList.length}+ Subjects, Past Papers & Handouts`,
@@ -211,7 +223,7 @@ const ROUTES: RouteSEO[] = [
     },
     preRenderedHtml: `
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">Virtual University Course Directory (All ${allCoursesList.length} Courses &amp; Codes)</h1>
+        <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">Virtual University All ${allCoursesList.length} Courses Directory</h1>
         <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
           Browse all ${allCoursesList.length} accredited undergraduate, graduate, and associate degree courses of Virtual University of Pakistan. Select any course to access verified midterm past papers, final term solved files, Moaaz &amp; Waqar Siddhu MCQs, updated handouts, and <strong>VU Assignment Solution 2026 (Latest)</strong>.
         </p>
@@ -354,7 +366,7 @@ const ROUTES: RouteSEO[] = [
   // 2C. Dedicated Past Papers Hub (Moaaz, Waqar Siddhu, Midterms & Finals)
   {
     path: 'past-papers',
-    title: 'VU Solved Past Papers – Midterm & Final Term',
+    title: 'VU Solved Past Papers – Midterm & Finalterm',
     description: `VU solved past papers 2026: Moaaz & Waqar Siddhu midterm and final term papers, repeat MCQs and subjective solutions for all ${allCoursesList.length} courses, free to download.`,
     canonical: 'https://study.mihora.tech/past-papers',
     keywords: 'mihora vu, vu past papers, vu solved past papers, moaaz past papers, waqar siddhu past papers, vu midterm solved papers, vu final term solved papers, vu mcqs, virtual university solved papers',
@@ -366,7 +378,7 @@ const ROUTES: RouteSEO[] = [
     },
     preRenderedHtml: `
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">Virtual University Solved Past Papers (Moaaz &amp; Waqar Siddhu)</h1>
+        <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">2026 Past Papers &amp; Verified Exam Reviews</h1>
         <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
           Direct high-speed download for over 28,328+ Virtual University past exam files. Verified Moaaz midterm solved papers, Waqar Siddhu final term objective MCQs, subjective solutions, and grand quiz files for all ${allCoursesList.length} courses.
         </p>
@@ -399,12 +411,12 @@ const ROUTES: RouteSEO[] = [
   {
     path: 'mcqs',
     title: 'Interactive VU Exam MCQs & Subject Practice Studios',
-    description: 'VU MCQ practice and timed mock quizzes for Midterm and Final-Term courses: CS201, CS301, CS304, CS403, CS504, CS601, ENG101, ENG201, MGT301, MGT501, PAK301.',
+    description: 'VU MCQ practice and timed mock quizzes for Midterm and Finalterm courses: CS201, CS301, CS304, CS403, CS504, CS601, ENG101, ENG201, MGT301, MGT501, PAK301.',
     canonical: 'https://study.mihora.tech/mcqs',
     keywords: 'mihora vu, vu interactive mcqs, eng101 midterm mcqs, eng201 midterm mcqs, mgt301 midterm mcqs, mgt501 midterm mcqs, pak301 midterm mcqs, cs201 midterm mcqs, cs301 midterm mcqs, cs304 midterm mcqs, cs403 midterm mcqs, cs504 midterm mcqs, cs601 midterm mcqs, virtual university online quiz practice',
     preRenderedHtml: `
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2.25rem; font-weight: 800; color: #0f172a;">Interactive VU Exam MCQs – Subject Pages</h1>
+        <h1 style="font-size: 2.25rem; font-weight: 800; color: #0f172a;">Practice Subject MCQs, Timed Mock Exams &amp; Flash Sheets</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
           Open any subject below for its dedicated shareable MCQ practice quiz, timed mock exam simulator, and quick revision sheet.
         </p>
@@ -437,7 +449,7 @@ const ROUTES: RouteSEO[] = [
     keywords: 'mihora vu, vu subjective questions, vu short questions 2 marks, vu long questions 5 marks, cs201 subjective, cs301 subjective, cs403 subjective, eng201 subjective, mgt301 subjective, pak301 subjective, vu fast learning',
     preRenderedHtml: `
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2.25rem; font-weight: 800; color: #0f172a;">VU Solved Subjective Questions – 2, 3 &amp; 5 Marks</h1>
+        <h1 style="font-size: 2.25rem; font-weight: 800; color: #0f172a;">Master Short &amp; Long Questions in Minutes</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
           Active-recall flash decks, 10-second memory hooks, examiner key points, and rapid cram sheets for 2, 3, and 5-mark Virtual University subjective exams.
         </p>
@@ -1190,7 +1202,7 @@ function buildMidtermDocRoutes(): void {
       const mcqs = (doc.mcqs || []) as NonNullable<MidtermDocJson['mcqs']>;
       bodyHtml = `
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">${escapeHtmlAttr(entry.courseCode)} – ${escapeHtmlAttr(entry.courseTitle)}: ${isFinalterm ? 'Finalterm' : 'Midterm'} Important MCQs (${count} Solved Questions)</h1>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">${escapeHtmlAttr(entry.courseCode)} — ${escapeHtmlAttr(entry.courseTitle)}: ${isFinalterm ? 'Finalterm' : 'Midterm'} Important MCQs</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">${escapeHtmlAttr(entry.faculty)} • Read every solved MCQ with its verified answer key directly on this page. Free, no login required.</p>
         <p style="margin-top: 0.75rem;"><a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">All ${allMidtermEntries.length} Midterm &amp; Finalterm Packs</a> · <a href="/courses/${courseLower}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} Course Page</a>${sibling ? ` · <a href="/midterm-prep/${escapeHtmlAttr(sibling.filename)}" style="color: ${sibling.kind === 'mcqs' ? '#1d4ed8' : '#b45309'}; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} ${sibling.kind === 'subjective' ? 'Subjective Pack' : sibling.term === 'finalterm' ? 'Finalterm MCQ Pack' : 'Midterm MCQ Pack'} (${sibling.itemCount} ${sibling.kind === 'mcqs' ? 'MCQs' : 'Q&As'})</a>` : ''}</p>
         ${packNavHtml}
@@ -1210,7 +1222,7 @@ function buildMidtermDocRoutes(): void {
       const subs = (doc.subjective || []) as NonNullable<MidtermDocJson['subjective']>;
       bodyHtml = `
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">${escapeHtmlAttr(entry.courseCode)} – ${escapeHtmlAttr(entry.courseTitle)}: Midterm Important Subjective (${count} Solved Q&As)</h1>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">${escapeHtmlAttr(entry.courseCode)} — ${escapeHtmlAttr(entry.courseTitle)}: Midterm Important Subjective (Solved)</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">${escapeHtmlAttr(entry.faculty)} • Read every solved subjective question with its model answer directly on this page. Free, no login required.</p>
         <p style="margin-top: 0.75rem;"><a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">All ${allMidtermEntries.length} Midterm &amp; Finalterm Packs</a> · <a href="/courses/${courseLower}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} Course Page</a>${sibling ? ` · <a href="/midterm-prep/${escapeHtmlAttr(sibling.filename)}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} MCQ Pack (${sibling.itemCount} MCQs)</a>` : ''}</p>
         ${packNavHtml}
@@ -1968,6 +1980,13 @@ ${midtermUrlEntries.join('\n')}
     fs.writeFileSync(path.join(publicPath, 'sitemap.xml'), sitemapIndexXml, 'utf-8');
   }
 
+  // Total canonical routes across all four sitemaps (main + midterm +
+  // docs + study guides), computed live — never a hardcoded number.
+  // Main sitemap = 1 (home) + sitemapItems + 1 (/study-guides hub URL,
+  // patched into sitemap-main.xml by scripts/study-guides-routes.ts).
+  const totalCanonicalRoutes =
+    1 + sitemapItems.length + 1 + allMidtermEntries.length + docSlugIndex.entries.length + studyGuidesCount;
+
   // Generate GEO LLM Context Dossiers (llms.txt & llms-full.txt)
   const totalMcqQuestions = mcqSets.reduce((sum, s) => sum + s.questions.length, 0);
   const totalSubjectiveQuestions = subjectiveSets.reduce((sum, s) => sum + s.questions.length, 0);
@@ -2017,13 +2036,13 @@ ${midtermUrlEntries.join('\n')}
 - **"VU midterm solved subjective" / "VU midterm subjective questions"** -> https://study.mihora.tech/prep-hub
 
 ## Key Virtual University Academic Facts (Canonical)
-- **VU 20% Two-Half Passing Rule**: Students must achieve at least 20% marks in the First Half (Quizzes, Assignments, GDBs, Midterm combined) AND independently at least 20% in the Final-Term exam paper.
+- **VU 20% Two-Half Passing Rule**: Students must achieve at least 20% marks in the First Half (Quizzes, Assignments, GDBs, Midterm combined) AND independently at least 20% in the Finalterm exam paper.
 - **24-Hour Assignment Grace Period**: VULMS provides an automatic 24-hour grace window after every assignment due date with zero marks deduction.
 - **Turnitin Originality Ceiling**: Submissions must remain strictly under 19% similarity to avoid automated zero marks.
 
 ## Optional Deep Context
 - [Full Catalog Dossier (llms-full.txt)](https://study.mihora.tech/llms-full.txt): Complete list of interactive MCQ studios, Subjective Fast-Learning sets, all ${allMidtermEntries.length} Midterm & Finalterm Prep packs, and top accredited VU courses.
-- [XML Sitemap](https://study.mihora.tech/sitemap.xml): Full index of ${ROUTES.length + 1} canonical routes.
+- [XML Sitemap](https://study.mihora.tech/sitemap.xml): Full index of ${totalCanonicalRoutes.toLocaleString()} canonical routes.
 - [Midterm Prep 2026 Sitemap](https://study.mihora.tech/sitemap-midterm.xml): Complete index of ${allMidtermEntries.length} full-text Objective MCQs and Solved Subjective Midterm Prep pages.
 - [Documents XML Sitemap](https://study.mihora.tech/sitemap-docs.xml): Complete index of ${docSlugIndex.entries.length.toLocaleString()} dedicated /doc/<slug> document reader & download pages.
 `;
@@ -2072,7 +2091,7 @@ ${allCoursesList
   }
 
   console.log(`🤖 Generated llms.txt and llms-full.txt (GEO context) in dist/ and public/`);
-  console.log(`🗺️ Generated master sitemap.xml (${ROUTES.length + 1} routes) + sitemap-docs.xml (${docSlugIndex.entries.length.toLocaleString()} document pages) in dist/ and public/ (lastmod ${BUILD_DATE})`);
+  console.log(`🗺️ Generated master sitemap.xml (${totalCanonicalRoutes.toLocaleString()} routes) + sitemap-docs.xml (${docSlugIndex.entries.length.toLocaleString()} document pages) in dist/ and public/ (lastmod ${BUILD_DATE})`);
   console.log(`✅ Successfully pre-rendered ${ROUTES.length} static routes + ${docPageCount} slim doc pages in dist/ (Zero 404s guaranteed).`);
 }
 

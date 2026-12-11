@@ -5,7 +5,7 @@ export const cs201Mid: McqSet = {
   courseCode: 'CS201',
   courseTitle: 'Introduction to Programming',
   term: 'midterm',
-  termLabel: 'Mid-Term',
+  termLabel: 'Midterm',
   description: 'C/C++ programming fundamentals, control structures, loops, functions, arrays, pointers, structures, and unions.',
   topics: [],
   questions: [

@@ -5,7 +5,7 @@ export const pak301midterm: McqSet = {
   courseCode: 'PAK301',
   courseTitle: 'Pakistan Studies',
   term: 'midterm',
-  termLabel: 'Mid-Term',
+  termLabel: 'Midterm',
   description: 'High-probability onscreen MCQs for PAK301 Midterm exam review covering Ideology of Pakistan, Sir Syed, Muslim League, Quaid-e-Azam, Iqbal, Lahore Resolution, and Partition history.',
   topics: [
     "Ideology of Pakistan",

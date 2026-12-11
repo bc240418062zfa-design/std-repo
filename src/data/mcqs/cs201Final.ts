@@ -5,7 +5,7 @@ export const cs201Final: McqSet = {
   courseCode: 'CS201',
   courseTitle: 'Introduction to Programming',
   term: 'finalterm',
-  termLabel: 'Final-Term',
+  termLabel: 'Finalterm',
   description: 'Dynamic memory, streams & manipulators, operator overloading, templates, classes, constructors/destructors, and friend functions.',
   topics: [
     'Control statements',

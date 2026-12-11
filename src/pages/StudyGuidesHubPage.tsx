@@ -94,7 +94,7 @@ export const StudyGuidesHubPage: React.FC<StudyGuidesHubPageProps> = ({
         <p className="text-slate-600">
           Please reload the page, or open the{' '}
           <button type="button" onClick={onOpenMidtermPrep} className="text-blue-700 font-semibold hover:underline">
-            Midterm Prep 2026 hub
+            Prep Hub
           </button>{' '}
           instead.
         </p>
@@ -106,7 +106,7 @@ export const StudyGuidesHubPage: React.FC<StudyGuidesHubPageProps> = ({
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
       <CelestialPageHeader
         kickerIcon={<GraduationCap className="w-4 h-4" />}
-        kickerText="MIHORA VU · Midterm Prep"
+        kickerText="MIHORA VU · Prep Hub"
         title={<span data-speakable="true">VU Midterm Study Guides – {index.length} Subjects</span>}
         description={
           <>
@@ -118,7 +118,7 @@ export const StudyGuidesHubPage: React.FC<StudyGuidesHubPageProps> = ({
               onClick={onOpenMidtermPrep}
               className="text-sky-300 font-semibold hover:underline"
             >
-              Midterm Prep 2026 hub
+              Prep Hub
             </button>{' '}
             for solved MCQ &amp; subjective question banks.
           </>

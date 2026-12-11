@@ -605,7 +605,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                 <div className="space-y-1 pt-4 border-t border-slate-200">
                   <div className="text-[12px] font-mono font-semibold uppercase tracking-wider text-slate-400 px-2 pb-1">
-                    Tools &amp; Handbooks
+                    Tools &amp; Guides
                   </div>
 
                   <a

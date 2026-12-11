@@ -5,7 +5,7 @@ export const cs601Mid: McqSet = {
   courseCode: 'CS601',
   courseTitle: 'Data Communication',
   term: 'midterm',
-  termLabel: 'Mid-Term',
+  termLabel: 'Midterm',
   description: 'TCP/IP model, signals, line coding, ASK/FSK/QAM, PCM sampling, multiplexing, switching, Ethernet MAC, ALOHA/CSMA, and wireless links.',
   topics: [
     'Communication Fundamentals',

@@ -3,9 +3,9 @@ import { McqSet } from '../../types';
 export const cs403Mid: McqSet = {
   id: 'cs403-midterm',
   courseCode: 'CS403',
-  courseTitle: 'Database Management Systems (DBMS)',
+  courseTitle: 'Database Management Systems',
   term: 'midterm',
-  termLabel: 'Mid-Term',
+  termLabel: 'Midterm',
   description: 'Data models, three-level schema architecture, DFDs, ER modeling, cardinality, relational algebra, keys, integrity constraints, and normalization (1NF–5NF).',
   topics: [
     'Database Fundamentals & Architecture',

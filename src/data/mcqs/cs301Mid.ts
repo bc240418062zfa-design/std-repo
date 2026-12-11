@@ -5,7 +5,7 @@ export const cs301Mid: McqSet = {
   courseCode: 'CS301',
   courseTitle: 'Data Structures',
   term: 'midterm',
-  termLabel: 'Mid-Term',
+  termLabel: 'Midterm',
   description: 'Linked lists, stacks, queues, priority queues, infix/postfix expressions, recursion, binary search trees, and AVL trees.',
   topics: [],
   questions: [

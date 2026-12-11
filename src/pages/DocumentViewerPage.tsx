@@ -90,7 +90,7 @@ const TYPE_DESCRIPTIONS: Record<string, { label: string; tip: string }> = {
     tip: 'Cross-check repeated objective questions with your official lecture handouts (Lectures 1–22) and verify weightage in the 20% Two-Half Simulator.'
   },
   FINALTERM: {
-    label: 'Final-Term Solved Archive',
+    label: 'Finalterm Solved Archive',
     tip: 'Remember that scoring at least 20% independently in the Final-Term exam paper is mandatory under Virtual University passing regulations.'
   },
   HANDOUT: {

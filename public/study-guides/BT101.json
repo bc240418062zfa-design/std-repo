@@ -1,1 +1,705 @@
-{"code":"BT101","slug":"BT101","title":"Ecology, Biodiversity & Evolution (UNVERIFIED working title)","guideTitle":"BT101 — Ecology, Biodiversity & Evolution (UNVERIFIED working title) — Midterm Study Guide","sections":[{"n":1,"heading":"Scope + paper pattern","blocks":[{"type":"p","text":"Start Here"},{"type":"p","text":"2 hours → §3 ka pehla Must-do handout file kholo (Lectures 1–75) aur §2 ke Rank 1–2 briefs parho."},{"type":"p","text":"6 hours → 2-hour wala kaam + §3 ke baqi Must-do files aur §6 ki Must-do MCQ videos karo."},{"type":"p","text":"Full day → §7 ka 1-day plan follow karo, bilkul usi order mein."},{"type":"p","text":"Is section mein pehle ye samajh lo ke is guide mein kya hai aur kya nahi — taake tum ghalat cheez par waqt zaya na karo."},{"type":"p","text":"BT101 ka naam yahan \"Ecology, Biodiversity & Evolution\" likha hai, lekin ye sirf study site ka title hai — VU ki taraf se official confirm nahi ho saka [Unverified]. Is liye isay working title samjho, pakka official naam nahi."},{"type":"p","text":"Midterm scope: UNVERIFIED. Is course ka midterm kin lectures se aayega, ye is guide ke liye confirm nahi ho saka — aur files khud aik doosre se mutafiq nahi hain: aik handout file kehti hai \"handouts 1 to 75 mid term\", aik file kehti hai \"lectures 1–82\", aur grand quiz file kehti hai \"1 to 83 lessons for grand quiz (in lieu of Midterm examination)\". Apne VULMS course announcements se exam se pehle zaroor check kar lena — wahan jo range likhi ho, wahi final hai. Is guide mein midterm material wohi mana gaya hai jo files par saaf \"mid term\" likha ho ya Lectures 1–75 ke andar aata ho."},{"type":"p","text":"Paper pattern: UNVERIFIED. BT101 ka pattern (kitne marks, kitna waqt, kitne sawal) bhi confirm nahi ho saka — apne VULMS announcements aur paper wale din instruction screen ko final samjho."},{"type":"p","text":"Course archive ki haalat ye hai [Verified]: study.mihora.tech ke BT101 page par kul 242 documents hain — 86 Final-Term, 37 Midterm, 42 Quiz, 40 MCQ files, 9 Handouts, 24 Other, aur 4 Assignment files. Matlab midterm ki tayyari ke liye material bohat hai, lekin final-term files ko midterm ke liye mat parho — §3–§4 mein sirf midterm wali files rakhi gayi hain."}]},{"n":2,"heading":"Ranked topics — past midterm papers se","blocks":[{"type":"p","text":"Is section ko is tarah parho: pehle ranking dekho, phir top 5 ke \"Prepare this\" briefs usi order mein parho — jo topic upar hai, us par zyada waqt do."},{"type":"p","text":"Ranking 4 ginay gaye midterm papers se bani hai [Verified]: Paper A — 14/12/2019 current solved paper (Muhammad Nadeem); Paper B — 04-06-2017, 12:00 pm sitting; Paper C — 04-06-2017, 10:30 am sitting; Paper D — Dec 2017 mid-term paper (VUBuddy \"Midterm Solved Subjective\"). Gintee har paper mein topic ke aanay par hai — aik paper mein aik topic aik dafa gina gaya, chahe us ke kitne bhi sawal hon."},{"type":"p","text":"Population ecology — 4/4 papers. Dispersion, population dynamics, limiting factors, r-selected species, metapopulation."},{"type":"p","text":"Species interactions & survival adaptations — 4/4 papers. Torpor, hibernation vs winter sleep, mimicry vs camouflage, generalist vs specialist, indicator species, keystone species."},{"type":"p","text":"Atmosphere, pollution & global change — 3/4 papers. Atmosphere layers, acid rain, global warming, air/noise pollution, eutrophication, HAB."},{"type":"p","text":"Soil, water & habitat — 3/4 papers. Soil horizons, soil analysis, wastewater, habitat fragmentation, importance of water."},{"type":"p","text":"Ecosystem energetics, cycles & succession — 2/4 papers. Energy flow, trophic levels, food pyramid, carbon/water cycles, succession."},{"type":"p","text":"Biodiversity & conservation — 2/4 papers (brief nahi — neeche wajah likhi hai). Invasive species, species hotspots."},{"type":"p","text":"Rank 5 aur Rank 6 dono 2/4 par hain. Rank 5 ko brief is liye mila ke us ke topics dono papers mein kai sawalon mein aaye (energy flow, cycles, succession), jabke Rank 6 ke dono papers mein sirf aik aik sawal aaya (Paper A mein invasive species, Paper D mein species hotspots). Rank 6 ko bilkul mat chhorna — bas us ka brief nahi likha gaya."},{"type":"h3","text":"1. Population ecology — 4/4 papers"},{"type":"p","text":"Population ecology: kisi jagah par ek species ke kitne afraad hain, woh kaise phailay hain, aur tadaad kyun badalti hai. Ye har paper mein aaya — is liye isay sab se pehle pakka karo. [Paper A: limiting factors — birth rate, death rate, dispersal, food, space, environmental factors.]"},{"type":"p","text":"Exam-ready English: \"Population dispersion is the observation of where individuals are found in a habitat. There are three main types of dispersion: clumped, uniform and random.\" [Paper D] \"r-selected species: high growth rates, typically exploit less crowded ecological habitats, produce many offspring, relatively low probability of surviving to adulthood.\" [Handout Lecture 17] \"A metapopulation is a group of populations of the same species which are separated by space.\" [Paper D]"},{"type":"p","text":"Paper mein: \"What are Population dynamics?\" (2 marks); \"population dispersion\" par 5-mark note [Papers C, D]. Aam ghalti: dispersion ki types ke naam likh kar wajah na likhna — farq wajah se hota hai, sirf naam se nahi."},{"type":"p","text":"Self-test: (1) Clumped, uniform aur random dispersion mein farq batao. (2) Population growth ko limit karne walay chaar factors likho. (3) r-selected species ki teen khasoosiyat likho."},{"type":"h3","text":"2. Species interactions & survival adaptations — 4/4 papers"},{"type":"p","text":"Mushkil halaat mein jeene ke liye janwar chhupte hain, kisi aur jaisay bante hain, ya apni body slow kar lete hain. Ye topic bhi har paper mein aaya. [Paper A: \"Camouflage: use of any combination of materials, coloration, or illumination for concealment from predators, also known as cryptic coloration. Mimicry: the resemblance of one species to another for protective or aggressive purposes.\"]"},{"type":"p","text":"Exam-ready English: \"Torpor: decreased metabolism, lowered body temperature. Examples: bats, humming birds. Helps in survival when not feeding.\" [Handout] \"Hibernation: decreased metabolism, lowered body temperature, may last for weeks or months. Examples: rodents, shrews.\" [Handout] \"Generalist species are those that have a broad range of niches — flies, cockroaches, mice, rats, deer, raccoons, humans.\" [Paper D]"},{"type":"p","text":"Paper mein: \"Define Torpor with example\" (2 marks), \"Generalist vs Specialist — which is better?\" (3 marks), \"Indicator Species with 3 examples\" (5 marks) [Paper C]. Aam ghalti: torpor, hibernation aur winter sleep ko aik samajhna — torpor chhota waqfa, hibernation hafton/mahinon ki."},{"type":"p","text":"Self-test: (1) Torpor aur hibernation mein do farq likho. (2) Mimicry aur camouflage mein farq batao. (3) Generalist aur specialist ki aik aik example do."},{"type":"h3","text":"3. Atmosphere, pollution & global change — 3/4 papers"},{"type":"p","text":"Hawa ki tehain aur aaloodgi — teen papers mein aaya; is ke sawal seedhay yaad karne walay hote hain. [Paper A: \"Layers of atmosphere — 1. Exosphere: 700 to 10,000 km. 2. Thermosphere: 80 to 700 km. 3. Mesosphere: 50 to 80 km. 4. Stratosphere: 12 to 50 km. 5. Troposphere: 0 to 12 km.\"]"},{"type":"p","text":"Exam-ready English: \"Unpolluted rain has an acidic pH, but usually no lower than 5.7. This low pH is due to carbonic acid: H2O + CO2 ⇌ H2CO3 (aq).\" [Paper A] \"Global warming: a gradual increase in the average temperature of the Earth's atmosphere in the last 100 years. It has risen about 1°C since 1900.\" [Paper A] \"HAB stands for Harmful Algal Bloom.\" [Paper D]"},{"type":"p","text":"Paper mein: \"Layers of atmosphere?\" (3 marks), \"Height of stratosphere at equator and pole?\", \"Cultural Eutrophication\" (5 marks) [Papers A, C, D]. Aam ghalti: atmosphere ki tehon ke faslay ultay likh dena — troposphere neeche (0–12 km), exosphere upar hai."},{"type":"p","text":"Self-test: (1) Atmosphere ki paanch tehon ke naam aur faslay likho. (2) Acid rain ki aik wajah aur us ka equation likho. (3) Eutrophic lake ki do khasoosiyat likho."},{"type":"h3","text":"4. Soil, water & habitat — 3/4 papers"},{"type":"p","text":"Mitti, paani aur rehne ki jagah — is hissa se aksar chhotay sawal aate hain, aur ye Rank 1–2 se jura hai. [Paper A: wastewater — byproduct of domestic, industrial, commercial or agricultural activities. \"Habitat needs to be an intact body. Many species are too sensitive to tolerate changes in their niches.\"]"},{"type":"p","text":"Exam-ready English: \"Soil horizons: O-horizon is the uppermost zone where fallen leaves and other plant matter is deposited. A-horizon is the zone of leaching. B-horizon is the zone of accumulation. C-horizon is composed of broken bedrock material.\" [Paper D] \"How we analyse which kind of soil: soil type is decided by the ratio of sand, silt and clay particle sizes.\" [Paper D]"},{"type":"p","text":"Paper mein: \"Write short note on Soil horizon\" (5 marks), \"How to analyse the kind of soil?\" (2 marks), \"Name 2 effects of habitat fragmentation on species?\" [Papers A, B, D]. Aam ghalti: A-horizon aur B-horizon ko ulta likh dena — A se leaching hoti hai, B mein jama hota hai."},{"type":"p","text":"Self-test: (1) Soil ke chaar horizons aur un ke kaam likho. (2) Wastewater ke chaar sources likho. (3) Habitat fragmentation ka species par aik asar likho."},{"type":"h3","text":"5. Ecosystem energetics, cycles & succession — 2/4 papers"},{"type":"p","text":"Ecosystem mein energy kaise behti hai, cheezain kaise cycle karti hain, aur khaali jagah par zindagi kaise wapas aati hai. [Paper A: trophic level — an organism's position in a food chain (plants → grass hopper → frog → snake → hawk). Primary succession — new substrate without vegetation or soil. Secondary succession — an event reduces an established ecosystem.]"},{"type":"p","text":"Exam-ready English: \"A food pyramid is a graphical representation of flow of energy through different trophic levels of an ecosystem.\" [Paper D] \"Autogenic succession is controlled by the living or biotic component of an ecosystem; allogenic succession is controlled by non-living or abiotic components.\" [Paper D] \"Stages of water cycle: 1. Evaporation 2. Transpiration 3. Condensation 4. Precipitation 5. Surface Run off 6. Infiltration.\" [Paper A]"},{"type":"p","text":"Paper mein: \"Define ecological pyramid\" aur \"Primary succession\" [Paper D, 2017 recalls]. Aam ghalti: food chain aur food web ko aik samajhna — food chain aik seedhi line hai, food web kai chains ka jaal hai."},{"type":"p","text":"Self-test: (1) Aik food chain ki example trophic levels ke saath likho. (2) Primary aur secondary succession mein farq batao. (3) Water cycle ke chhay stages likho."}]},{"n":3,"heading":"Subjective preparation (documents)","blocks":[{"type":"p","text":"Is section mein pehle Top 3 starter pack karo, phir Must-do, phir waqt ho to baqi."},{"type":"p","text":"Top 3 starter pack: (1) Neeche wala pehla Must-do handout file kholo (Lectures 1–75), (2) \"Past solved mid term questions\" file se subjective sawal hal karo, (3) \"Mid-Term Best File 2023\" se apni tayyari check karo."},{"type":"p","text":"Must-do"},{"type":"p","text":"BT101 - Ecology, Biodiversity & Evolution-I (mergerd ppt handouts 1 to 75 mid term).pdf — study time ~2.5 hours — https://study.mihora.tech/doc/bt101-ecology-biodiversity-evolution-i-mergerd-ppt-handouts-1-to-75-mid-term-pdf [Verified] — 70 pages, Lectures 1–75 poori tarah — ecosystem, energy flow, population, interactions, atmosphere, cycles, pollution, wastewater. Ye tumhara main source hai; is ki lecture list §2 ke tamam briefs se match karti hai."},{"type":"p","text":"BT101 - Ecology, Biodiversity & Evolution-I (past solved mid term questions).pdf — study time ~1 hour — https://study.mihora.tech/doc/bt101-ecology-biodiversity-evolution-i-past-solved-mid-term-questions-pdf [Verified] — 15 pages, hal shuda subjective sawal jawab ke saath — commensalism, r/K-selection, water cycle, habitat vs niche, manatee, reproductive potential. Is se sawalon ka style aur marks samjho."},{"type":"p","text":"BT101 MID TERM BEST FILE 2023 BY SULMAN ALI.pdf — study time ~45 min — https://study.mihora.tech/doc/bt101-mid-term-best-file-2023-by-sulman-ali-pdf [Verified] — 9 pages, 2023 ki compact file — logistic growth (5 marks) aur doosray repeat honay walay sawal. Apni tayyari ki aakhri jaanch ke liye behtareen hai."},{"type":"p","text":"If-time"},{"type":"p","text":"BT101 Current Solved Mid-1.pdf — study time ~45 min — https://study.mihora.tech/doc/bt101-current-solved-mid-1-pdf [Verified] — 10 pages, MCQs aur long sawal milay hue hain — commensalism, aestivation, stratosphere, mimicry, grazing types. Subjective hissa yahan, MCQ hissa §4 se milao."},{"type":"p","text":"BT101 MID TERM FILE BY ARHAM.pdf — study time ~1 hour — https://study.mihora.tech/doc/bt101-mid-term-file-by-arham-pdf [Verified] — 25 pages, Autumn 2023 — objectives aur subjectives past files se, lectures 1–82 ke mutabiq. Sirf midterm lectures wala hissa parho."},{"type":"p","text":"BT101 Mid Complete by Arham.pdf — study time ~1.5 hours — https://study.mihora.tech/doc/bt101-mid-complete-by-arham-pdf [Verified] — 31 pages, MCQs aur short questions (lectures 1–82) — habitat vs niche, prokaryotes vs eukaryotes, manatee. Is file par \"lectures 1–82\" likha hai, jabke mid-term handout 1–75 par khatam hoti hai — VULMS range se match kar ke parho."},{"type":"p","text":"BT101 - Ecology, Biodiversity & Evolution-I (mergerd ppt handouts 1 to 152) full - Copy (2).pdf — study time ~3 hours — https://study.mihora.tech/doc/bt101-ecology-biodiversity-evolution-i-mergerd-ppt-handouts-1-to-152-full-copy-2-pdf [Verified] — 132 pages, Lectures 1–152 — poora course hai; midterm ke liye sirf pehlay lectures parho, baqi final-term ke liye chhor do."},{"type":"p","text":"BT101 Handouts by MS S26.pdf — study time ~3 hours — https://study.mihora.tech/doc/bt101-handouts-by-ms-s26-pdf [Verified] — 144 pages, Lessons 1–164, full mid-term aur final-term — Must-do handout ka bara version hai; agar kisi lecture ki detail chahiye to yahan dekho."},{"type":"p","text":"bt101-solved-midterm-papers.pdf — study time ~30 min — https://study.mihora.tech/doc/bt101-solved-midterm-papers-pdf [Verified] — 6 pages, VU Biologists (Zareen Fatima) — food pyramid, torpor, hibernation ki teen wajahain, endemic vs indigenous species. Chhoti file hai, jaldi revise ho jati hai."},{"type":"p","text":"bt101 Sir Arslan Mid.pdf — study time ~1 hour — https://study.mihora.tech/doc/bt101-sir-arslan-mid-pdf [Verified] — 23 pages, Mid Term 2022 bank — water pollution, camouflage strategies, limiting factors, habitat distribution. 2022 ki file hai, is liye pehle 2023 wali files parho, phir ye."},{"type":"p","text":"Reference-only"},{"type":"p","text":"BT101 MIDTERM FILE 1 SOLVED BY TEAM HADI.pdf — https://study.mihora.tech/doc/bt101-midterm-file-1-solved-by-team-hadi-pdf [Unverified — contents not text-readable] — 47 pages, scanned images hain — text extract nahi ho saka, is liye andar kya hai ye verify nahi ho saka. Sirf is waqt kholo jab upar wali files se koi sawal na milay."},{"type":"p","text":"BT101 Midterms Past Papers - VU Biologists.pdf — https://study.mihora.tech/doc/bt101-midterms-past-papers-vu-biologists-pdf [Verified — contents read] — 11 pages, VU Biologists (Hadiqa Majid) — baghair date ke \"today paper\" recalls ka majmooa hai. Kisi aik sitting se match nahi ho saka, is liye sirf extra practice ke liye rakha hai."}]},{"n":4,"heading":"Objective preparation (documents)","blocks":[{"type":"p","text":"Is section mein pehle Top 3 starter pack karo, phir Must-do, phir waqt ho to baqi."},{"type":"p","text":"Top 3 starter pack: (1) Neeche wala pehla Must-do objectives file kholo, (2) Spring 2023 wali MCQ file se timed practice karo, (3) Ghalat MCQs wale topics handout se dobara parho."},{"type":"p","text":"Must-do"},{"type":"p","text":"BT101 OBJECTIVES MID TERM BEST FILE 2023 BY SULMAN ALI.pdf — study time ~30 min — https://study.mihora.tech/doc/bt101-objectives-mid-term-best-file-2023-by-sulman-ali-pdf [Verified] — 3 pages, current paper ke objectives — torpor, parasitism, paani ki miqdaar, fungi, stratosphere temperature. Chhoti aur seedhi file hai, pehle isi se shuru karo."},{"type":"p","text":"Bt101_Current_Mid_Term_MCQS_Spring_2023_By_Muhammad Zaman.pdf — study time ~30 min — https://study.mihora.tech/doc/bt101-current-mid-term-mcqs-spring-2023-by-muhammad-zaman-pdf [Verified] — 7 pages, Spring 2023 ke mid-term MCQs. Aik note: is file ke shuru mein aik WhatsApp group ka link bhi likha hai — usay ignore karo, file sirf MCQs ke liye istemal karo."},{"type":"p","text":"If-time"},{"type":"p","text":"bt101 current mcqs solution file.pdf — version 1.pdf — study time ~20 min — https://study.mihora.tech/doc/bt101-current-mcqs-solution-file-pdf-version-1-pdf [Verified] — 2 pages, MCQ jawabon ki list — ecology ke components, ecological pyramids, lotic system, leaching, lichens, HAB. Apne jawab is se check karo."},{"type":"p","text":"BT101 - Ecology, Biodiversity & Evolution-I (GRAND QUIZ) 170 MCQ.pdf — study time ~30 min — https://study.mihora.tech/doc/bt101-ecology-biodiversity-evolution-i-grand-quiz-170-mcq-pdf [Verified] — 4 pages, 170 MCQs, lessons 1–83, \"in lieu of Midterm examination\" — grand quiz midterm ki jagah hota hai, is liye ye MCQs midterm practice ke liye theek hain."},{"type":"p","text":"BT101 ------ (SOLVED PAPER)(UPDATED 2022) PAGES 108.pdf — study time ~1 hour — https://study.mihora.tech/doc/bt101-solved-paper-updated-2022-pages-108-pdf [Verified] — 108 pages, quiz 1, 2, 3, grand quiz, mid-term aur final-term sab mila hua hai — sirf is ka Mid Term hissa parho, final-term wala hissa mat parho."},{"type":"p","text":"Bt101 Mcqs (GOOD SHAHZAD ANJUM)_VUAnswer.com.pdf — study time ~20 min — https://study.mihora.tech/doc/bt101-mcqs-good-shahzad-anjum-vuanswer-com-pdf [Verified] — 22 pages, MCQ bank — Lamarck, evolution, ecology ke basic sawal. Is par koi term nahi likhi, is liye har MCQ ko apne handout se match kar ke hi bharosa karo."},{"type":"p","text":"Reference-only"},{"type":"p","text":"All In One BT101 MCQs.pdf — https://study.mihora.tech/doc/all-in-one-bt101-mcqs-pdf [Unverified — contents not text-readable] — 21 pages, scanned images hain — text extract nahi ho saka. Sirf khol kar khud check karo."},{"type":"p","text":"BT101 MCQs _ Quiz.pdf — https://study.mihora.tech/doc/bt101-mcqs-quiz-pdf [Unverified — contents not text-readable] — 10 pages, CamScanner se scanned hai — text extract nahi ho saka. Sirf khol kar khud check karo."},{"type":"p","text":"BT101 Midterm 2020 by Aman Khan.pdf — https://study.mihora.tech/doc/bt101-midterm-2020-by-aman-khan-pdf [Verified — contents read] — 74 pages, scanned images — title \"Midterm 2020\" hai lekin andar \"BT 101 Grand Quiz Fall 2020\" hai. Ye midterm paper nahi, grand quiz hai — is liye sirf MCQ practice ke liye rakha hai."}]},{"n":5,"heading":"Subjective videos","blocks":[{"type":"p","text":"Is section mein pehle Top 3 starter pack dekho — Must-do video sirf aik hai, baqi If-time se lo."},{"type":"p","text":"Top 3 starter pack: (1) Neeche wali Must-do lecture video (Topic 001) dekho, (2) §3 ka handout file Lectures 1–10 parho, (3) \"most important midterm preparation\" wali video se sawalon ki list banao."},{"type":"p","text":"Must-do"},{"type":"p","text":"BT101_Topic001 — Virtual University of Pakistan — 8:45 — https://www.youtube.com/watch?v=iEGOYFjMl28 [Verified] — Official VU lecture (Dr. Shafaq Fatima), 5,558 views, 28 likes, 5 comments. Course ki pehli lecture hai — is se shuru karo."},{"type":"p","text":"Is video mein Lecture 1 hai: ecology ka taaruf — ecosystem kya hai aur course kis bare mein hai."},{"type":"p","text":"Handout ke mutabiq Lecture 1: ecosystem — living organisms aur non-living components ka aik system ke tor par interaction."},{"type":"p","text":"Population ki definition bhi isi lecture se hai: aik hi species ke afraad ka group, jo aik hi jagah aur aik hi waqt mein ho."},{"type":"p","text":"Video dekhne ke baad handout ki Lecture 1 dobara parho — dono aik hi cheez kehte hain."},{"type":"p","text":"Students ke comments mein kuch ne Urdu mein tafseel se samjhane ki darkhwast ki hai — agar English mushkil lagay to handout ke saath parho."},{"type":"p","text":"If-time"},{"type":"p","text":"BT101_Topic056 (Water pollution - 1) — Virtual University of Pakistan — 12:06 — https://www.youtube.com/watch?v=30l96DDkbvo [Verified] — Official VU lecture (Dr. Shafaq Fatima), 457 views, 6 likes, 1 comment. Lecture 56 hai — Rank 4 ke water wale hissa se match karta hai."},{"type":"p","text":"BT101_Topic070 (Type of Wastewater) — Virtual University of Pakistan — 10:19 — https://www.youtube.com/watch?v=tHkw96FinzY [Verified] — Official VU lecture (Dr. Shafaq Fatima), 490 views, 3 likes. Lecture 70 hai — Paper A mein wastewater ke sawal aaye thay."},{"type":"p","text":"Bt101 most important midterm preparation — al falah official — 4:01 — https://www.youtube.com/watch?v=Q0kOm0Ydysg [Verified] — 826 views, 15 likes, 2 comments. Midterm ke important sawalon ki list — revision ke waqt dekho."},{"type":"p","text":"BT101 vu Current Past Paper Important Repeated Questions — Concept Building — 1:03 — https://www.youtube.com/watch?v=EoIJYGQAJrc [Verified] — 1,317 views, 4 likes. Sirf aik minute ki rapid list hai — repeat honay walay sawalon ka khaka dekhne ke liye."},{"type":"p","text":"Bt101 midterm pastpapers — Harmain Fatima Official — 4:02 — https://www.youtube.com/watch?v=qdEItIorKno [Verified] — 686 views, 21 likes. Past midterm papers par mabni tayyari — 2022 ki video hai."},{"type":"p","text":"Reference-only (second-tier — pehle wali videos ke baad, sirf agar waqt bachay)"},{"type":"p","text":"BT101 (Ecology, Biodiversity & Evolution - I) Midterm Paper Fall 2023 - With Tips For Exam Preparation — Rare Academy of Science — 4:11 — https://www.youtube.com/watch?v=xK2xKK39Wqw [Verified] — 217 views, likes not recorded, 0 comments. Fall 2023 ka paper aur tips — engagement bohat kam hai, is liye Reference-only."},{"type":"p","text":"BT101 MIDTERM FILE 1 | PAST PAPER | VIRTUAL UNIVERSITY — VU TEAM HADI — 8:01 — https://www.youtube.com/watch?v=D_Jv_VR0RGI [Verified] — 219 views, 4 likes. Team Hadi ki File 1 ki video — is se behtar hai ke §3 mein wahi file PDF se parho."},{"type":"p","text":"BT101 MIDTERM FILE 5 | PAST PAPER | VIRTUAL UNIVERSITY — VU TEAM HADI — 8:10 — https://www.youtube.com/watch?v=FLPZuU-1dN8 [Verified] — 147 views, likes not recorded. File 5 ki video — File 1 wali wajah se Reference-only."},{"type":"p","text":"BT101 MIDTERM FILE 2 | PAST PAPER | VIRTUAL UNIVERSITY — VU TEAM HADI — 7:35 — https://www.youtube.com/watch?v=Tmra09077R0 [Verified] — 126 views, likes not recorded, 2 comments. File 2 ki video — File 1 wali wajah se Reference-only."},{"type":"p","text":"Bt 101 Mid term current paper 2026 — BioWild Quest — 1:08 — https://www.youtube.com/watch?v=CQ8any1Uj70 [Verified] — 141 views, likes not recorded, 2 comments. \"2026 ka current paper\" ka dawa hai lekin engagement bohat kam hai aur paper ki tareekh verify nahi ho saki — sirf lead ke tor par dekho."}]},{"n":6,"heading":"Objective videos","blocks":[{"type":"p","text":"Is section mein Must-do MCQ videos se shuru karo — ye grand quiz aur objective file par mabni hain."},{"type":"p","text":"Top 3 starter pack: (1) Neeche wali Must-do grand quiz video dekho, (2) Objective File #02 wali video dekho, (3) §4 ki Spring 2023 MCQ file se timed practice karo."},{"type":"p","text":"Must-do"},{"type":"p","text":"Bt101 Past grand quiz (100 MCQs) with 100% solution — Idea Club — 14:46 — https://www.youtube.com/watch?v=-7FyrEUq4nc [Verified] — 2,643 views, 32 likes, 3 comments. Grand quiz ke 100 past MCQs hal ke saath — midterm ki MCQ tayyari ka sab se mazboot video hai."},{"type":"p","text":"Video mein 100 grand-quiz MCQs hain, jawab ke saath — grand quiz midterm ki jagah hota hai, is liye ye MCQs midterm ke liye bhi kaam aate hain."},{"type":"p","text":"Comments mein students ne doosray courses (BIO202, BIO203, BT403) ke quiz bhi mangay hain — matlab is channel ki quiz videos ko pasand kiya gaya hai."},{"type":"p","text":"Video 2020 ki hai — purani hai, lekin grand quiz ke MCQs repeat hote hain, is liye ab bhi kaam ki hai."},{"type":"p","text":"Dekhte waqt pehle khud jawab socho, phir video wala jawab dekho — sirf sun-na kaafi nahi."},{"type":"p","text":"Is ke baad §4 ki Grand Quiz 170 MCQ file se apni practice poori karo."},{"type":"p","text":"BT 101 ECOLOGY & BIODIVERSITY I OBJECTIVE FILE # 02 MIDTERM 100% SOLUTION — VU ASSIGNMENT HUB — 3:41 — https://www.youtube.com/watch?v=4HAH30DvAtA [Verified] — 289 views, 13 likes, 6 comments. Lecture-wise short notes 1–22 aur objective file #02 ka hal — chhoti video hai, jaldi khatam hoti hai."},{"type":"p","text":"Video mein Lecture 1–22 ke lecture-wise short notes aur objective file ka hal hai — midterm ke pehlay hissa se match karta hai."},{"type":"p","text":"Comments mein students ne PDF file mangi hai — video dekhne ke baad §4 ki objective files se PDF wala hissa parho."},{"type":"p","text":"13 likes aur 6 comments is ke size ke hisaab se achhi engagement hai."},{"type":"p","text":"Is video ko §5 ki Topic 001 video ke saath jor kar dekho — aik hi lectures par dono kaam karte hain."},{"type":"p","text":"Sirf 3:41 minute ki hai — isay do dafa dekhna bhi mushkil nahi."},{"type":"p","text":"If-time"},{"type":"p","text":"BT101 Midterm Preparation Solved MCQs 50+ — VU Pakistan Short — 11:25 — https://www.youtube.com/watch?v=u1CYa0EwoWA [Verified] — 433 views, 4 likes, 1 comment. 50+ hal shuda MCQs — timed practice ke liye achhi hai."},{"type":"p","text":"BT101 Grand Quiz 28/06/2020 — VU CTN — 4:44 — https://www.youtube.com/watch?v=H8qcxb-VrYM [Verified] — 219 views, 7 likes, 3 comments. 28 June 2020 ke grand quiz ki video — aik comment mein 4:05 par aik jawab ki ghalti ki nishandahi bhi hai, is liye jawab handout se check karo."},{"type":"p","text":"Reference-only (second-tier)"},{"type":"p","text":"bt 101 grand quiz solution — Wisdom Wave — 17:43 — https://www.youtube.com/watch?v=ppAPOK_SlZk [Verified] — 215 views, 8 likes, 1 comment. Grand quiz ka hal — description khaali hai, is liye video ke baare mein sirf title, channel aur duration par bharosa hai."},{"type":"p","text":"BT101 quiz 2 preparation from pre and post assessment MCQs 65 topics — vulogy by attiya shaoor — 37:22 — https://www.youtube.com/watch?v=0X2qJ55UFeE [Verified] — 234 views, 2 likes. Quiz 2 ki tayyari hai, midterm paper ki nahi — aur 37 minute lambi hai, is liye sirf agar waqt bachay to dekho."}]},{"n":7,"heading":"Study plans","blocks":[{"type":"p","text":"Is section mein apne paas maujood waqt ke hisaab se ek plan chuno aur usi par chal paro. Dono plans sirf Must-do aur If-time cheezon se bane hain — Reference-only kuch bhi plan mein nahi hai."},{"type":"h3","text":"Plan A — 1-day crash (kul 8 ghante 15 min study)"},{"type":"p","text":"09:00–10:30 (90 min) — Handouts 1–75, Lectures 1–25 parho + Topic 001 video (8:45) dekho"},{"type":"p","text":"10:30–10:45 — Break (chai/paani, screen se door)"},{"type":"p","text":"10:45–12:15 (90 min) — Handouts, Lectures 26–50 parho + Topic 056 aur Topic 070 videos dekho"},{"type":"p","text":"12:15–13:00 — Lunch / rest"},{"type":"p","text":"13:00–14:30 (90 min) — Handouts, Lectures 51–75 parho + apne notes banao (Rank 3–4 ke topics)"},{"type":"p","text":"14:30–14:45 — Break"},{"type":"p","text":"14:45–16:15 (90 min) — Past solved mid-term questions + Best File 2023 hal karo (subjective practice)"},{"type":"p","text":"16:15–16:30 — Break"},{"type":"p","text":"16:30–18:00 (90 min) — Objective practice: grand quiz 100 MCQs video + Objective File #02 video + Spring 2023 MCQ file"},{"type":"p","text":"18:00–18:45 (45 min) — Revision sheet (neeche) bharo aur do dafa parho"},{"type":"p","text":"Raat ko kam az kam 7 ghante ki neend protected hai — 18:45 ke baad parhai band."},{"type":"h3","text":"Plan B — Extended (3 days, roz 6 ghante se kam)"},{"type":"p","text":"Day 1 (5 ghante): 90 min handouts Lectures 1–25 + Topic 001 video · 15 min break · 90 min past solved questions (Rank 1–2 ke briefs) · 45 min lunch · 90 min Best File 2023 + apne notes · 30 min din bhar ki ghaltiyan dobara parho."},{"type":"p","text":"Day 2 (5 ghante): 90 min handouts Lectures 26–50 + Topic 056/070 videos · 15 min break · 90 min Arham file + Mid Complete file (subjective practice) · 45 min lunch · 90 min objective practice (Solved MCQs 50+ video + Spring 2023 MCQ file) · 30 min kamzor hisson ke notes dobara."},{"type":"p","text":"Day 3 (aadha din, sirf revision, ~3 ghante): 60 min revision sheet band kitaab suna kar check karo · 50 min timed self-test: apne banaye sawalon ka chhota paper waqt ke andar hal karo · 40 min ghaltiyan handout se check karo · 30 min revision sheet ek dafa phir parho. Naya content bilkul nahi — is ke baad ruk jao aur poori neend lo."},{"type":"h3","text":"One-page revision sheet"},{"type":"p","text":"Ye sheet sirf §2 mein likhi hui cheezon se bani hai — har line ka jawab briefs ya handout mein maujood hai. Isay band kitaab bharo, phir handout se check karo."},{"type":"p","text":"Population dispersion ki teen types aur har aik ki wajah likho."},{"type":"p","text":"r-selected species ki chaar khasoosiyat likho."},{"type":"p","text":"Torpor, hibernation aur winter sleep mein farq likho."},{"type":"p","text":"Mimicry aur camouflage mein farq likho."},{"type":"p","text":"Generalist aur specialist species ki aik aik example likho."},{"type":"p","text":"Atmosphere ki paanch tehon ke naam aur faslay likho."},{"type":"p","text":"Acid rain ka pH aur us ka equation likho: H2O + CO2 ⇌ H2CO3."},{"type":"p","text":"Soil ke chaar horizons (O, A, B, C) aur un ke kaam likho."},{"type":"p","text":"Trophic level ki definition aur aik food chain ki example likho."},{"type":"p","text":"Primary aur secondary succession mein farq likho."},{"type":"p","text":"Water cycle ke chhay stages likho."},{"type":"p","text":"Carbon cycle: atmosphere mein CO2 kitni hai? (750 billion metric tons)"},{"type":"p","text":"Foraging cycle ke chaar stages likho."},{"type":"p","text":"Wastewater ke chaar sources likho."},{"type":"p","text":"Population growth ko limit karne walay chhay factors likho."},{"type":"h3","text":"Exam-attempt guidance"},{"type":"p","text":"Har sawal attempt karo — khaali chorna sab se bara nuqsan hai; 2-mark sawal mein bhi definition likh do."},{"type":"p","text":"Paper ki instruction screen hi final hai — pattern UNVERIFIED hai, is liye pehle wahi parho, phir waqt banto."},{"type":"p","text":"Pehle woh sawal karo jo tumhe pakke aate hain — Rank 1 aur 2 ke topics aksar har paper mein aate hain."},{"type":"p","text":"MCQ mein andaza bhi likho, khaali na chhoro — grand quiz ke MCQs repeat hote hain, is liye §6 ki videos se andaza lagana seekho."},{"type":"p","text":"Time split: kul minutes ko sawalon ki tadaad ke hisaab se baanto — 5-mark sawalon ko 2-mark sawalon se zyada waqt do."}]},{"n":8,"heading":"Honest gaps","blocks":[{"type":"p","text":"Papers counted (n): 4 · Docs found/possible: subjective 12/12, objective 9/12 · Videos found/possible: subjective 11/12, objective 6/12 · Pattern status: UNVERIFIED · Title conflicts: \"Ecology, Biodiversity & Evolution\" UNVERIFIED working title hai (sirf site title, VU source se confirm nahi); \"Ecology, Biodiversity & Evolution-I\" bhi site/handout files par likha hai — official VU title confirm nahi ho saka."},{"type":"p","text":"DOC-UNOPENABLE — Teen files scanned images hain, un ka text extract nahi ho saka: Team Hadi File 1 (47 pages), All In One BT101 MCQs (21 pages), BT101 MCQs Quiz (10 pages). Use this instead: un files ko khud kholo aur check karo — ya §3–§4 ki Must-do files parho, jin ke contents verify ho chuke hain."},{"type":"p","text":"Scope gap — Midterm ki lecture range files mein aik jaisi nahi hai: handout file kehti hai Lectures 1–75, aik file kehti hai Lectures 1–82, grand quiz kehta hai Lessons 1–83. Use this instead: apne VULMS course announcements se range confirm karo, aur is guide mein Lectures 1–75 ko safe mana hai."},{"type":"p","text":"Pattern gap — BT101 ka pattern UNVERIFIED hai. Use this instead: apne VULMS course announcements exam se pehle check karo, aur paper ki instruction screen ko final samjho."},{"type":"p","text":"Video gap — Do videos promoter rule par reject hui hain (un ki description mein WhatsApp group ka link tha) aur aik video do dafa bot-check par fail hui. Use this instead: §5–§6 ki videos hi dekho — reject hui videos ki jagah grand quiz aur objective file wali Must-do videos kaafi hain."},{"type":"p","text":"Ranking note — Ranking sirf 4 papers par hai, is liye Rank 5 aur 6 ke beech farq chhota hai (dono 2/4). Use this instead: Rank 1–2 par sab se zyada waqt do (dono 4/4), Rank 3–4 par us ke baad, aur Rank 5–6 ko revise karte waqt bhi mat chhorna."}]}],"file":"BT101"}
+{
+ "code": "BT101",
+ "slug": "BT101",
+ "title": "Ecology, Biodiversity & Evolution",
+ "guideTitle": "BT101 — Ecology, Biodiversity & Evolution — Midterm Study Guide",
+ "sections": [
+  {
+   "n": 1,
+   "heading": "Scope + paper pattern",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Start Here"
+    },
+    {
+     "type": "p",
+     "text": "2 hours → §3 ka pehla Must-do handout file kholo (Lectures 1–75) aur §2 ke Rank 1–2 briefs parho."
+    },
+    {
+     "type": "p",
+     "text": "6 hours → 2-hour wala kaam + §3 ke baqi Must-do files aur §6 ki Must-do MCQ videos karo."
+    },
+    {
+     "type": "p",
+     "text": "Full day → §7 ka 1-day plan follow karo, bilkul usi order mein."
+    },
+    {
+     "type": "p",
+     "text": "Is section mein pehle ye samajh lo ke is guide mein kya hai aur kya nahi — taake tum ghalat cheez par waqt zaya na karo."
+    },
+    {
+     "type": "p",
+     "text": "BT101 ka naam yahan \"Ecology, Biodiversity & Evolution\" likha hai, lekin ye sirf study site ka title hai — VU ki taraf se official confirm nahi ho saka [Unverified]. Is liye isay working title samjho, pakka official naam nahi."
+    },
+    {
+     "type": "p",
+     "text": "Midterm scope: UNVERIFIED. Is course ka midterm kin lectures se aayega, ye is guide ke liye confirm nahi ho saka — aur files khud aik doosre se mutafiq nahi hain: aik handout file kehti hai \"handouts 1 to 75 mid term\", aik file kehti hai \"lectures 1–82\", aur grand quiz file kehti hai \"1 to 83 lessons for grand quiz (in lieu of Midterm examination)\". Apne VULMS course announcements se exam se pehle zaroor check kar lena — wahan jo range likhi ho, wahi final hai. Is guide mein midterm material wohi mana gaya hai jo files par saaf \"mid term\" likha ho ya Lectures 1–75 ke andar aata ho."
+    },
+    {
+     "type": "p",
+     "text": "Paper pattern: UNVERIFIED. BT101 ka pattern (kitne marks, kitna waqt, kitne sawal) bhi confirm nahi ho saka — apne VULMS announcements aur paper wale din instruction screen ko final samjho."
+    },
+    {
+     "type": "p",
+     "text": "Course archive ki haalat ye hai [Verified]: study.mihora.tech ke BT101 page par kul 242 documents hain — 86 Final-Term, 37 Midterm, 42 Quiz, 40 MCQ files, 9 Handouts, 24 Other, aur 4 Assignment files. Matlab midterm ki tayyari ke liye material bohat hai, lekin final-term files ko midterm ke liye mat parho — §3–§4 mein sirf midterm wali files rakhi gayi hain."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "heading": "Ranked topics — past midterm papers se",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Is section ko is tarah parho: pehle ranking dekho, phir top 5 ke \"Prepare this\" briefs usi order mein parho — jo topic upar hai, us par zyada waqt do."
+    },
+    {
+     "type": "p",
+     "text": "Ranking 4 ginay gaye midterm papers se bani hai [Verified]: Paper A — 14/12/2019 current solved paper (Muhammad Nadeem); Paper B — 04-06-2017, 12:00 pm sitting; Paper C — 04-06-2017, 10:30 am sitting; Paper D — Dec 2017 mid-term paper (VUBuddy \"Midterm Solved Subjective\"). Gintee har paper mein topic ke aanay par hai — aik paper mein aik topic aik dafa gina gaya, chahe us ke kitne bhi sawal hon."
+    },
+    {
+     "type": "p",
+     "text": "Population ecology — 4/4 papers. Dispersion, population dynamics, limiting factors, r-selected species, metapopulation."
+    },
+    {
+     "type": "p",
+     "text": "Species interactions & survival adaptations — 4/4 papers. Torpor, hibernation vs winter sleep, mimicry vs camouflage, generalist vs specialist, indicator species, keystone species."
+    },
+    {
+     "type": "p",
+     "text": "Atmosphere, pollution & global change — 3/4 papers. Atmosphere layers, acid rain, global warming, air/noise pollution, eutrophication, HAB."
+    },
+    {
+     "type": "p",
+     "text": "Soil, water & habitat — 3/4 papers. Soil horizons, soil analysis, wastewater, habitat fragmentation, importance of water."
+    },
+    {
+     "type": "p",
+     "text": "Ecosystem energetics, cycles & succession — 2/4 papers. Energy flow, trophic levels, food pyramid, carbon/water cycles, succession."
+    },
+    {
+     "type": "p",
+     "text": "Biodiversity & conservation — 2/4 papers (brief nahi — neeche wajah likhi hai). Invasive species, species hotspots."
+    },
+    {
+     "type": "p",
+     "text": "Rank 5 aur Rank 6 dono 2/4 par hain. Rank 5 ko brief is liye mila ke us ke topics dono papers mein kai sawalon mein aaye (energy flow, cycles, succession), jabke Rank 6 ke dono papers mein sirf aik aik sawal aaya (Paper A mein invasive species, Paper D mein species hotspots). Rank 6 ko bilkul mat chhorna — bas us ka brief nahi likha gaya."
+    },
+    {
+     "type": "h3",
+     "text": "1. Population ecology — 4/4 papers"
+    },
+    {
+     "type": "p",
+     "text": "Population ecology: kisi jagah par ek species ke kitne afraad hain, woh kaise phailay hain, aur tadaad kyun badalti hai. Ye har paper mein aaya — is liye isay sab se pehle pakka karo. [Paper A: limiting factors — birth rate, death rate, dispersal, food, space, environmental factors.]"
+    },
+    {
+     "type": "p",
+     "text": "Exam-ready English: \"Population dispersion is the observation of where individuals are found in a habitat. There are three main types of dispersion: clumped, uniform and random.\" [Paper D] \"r-selected species: high growth rates, typically exploit less crowded ecological habitats, produce many offspring, relatively low probability of surviving to adulthood.\" [Handout Lecture 17] \"A metapopulation is a group of populations of the same species which are separated by space.\" [Paper D]"
+    },
+    {
+     "type": "p",
+     "text": "Paper mein: \"What are Population dynamics?\" (2 marks); \"population dispersion\" par 5-mark note [Papers C, D]. Aam ghalti: dispersion ki types ke naam likh kar wajah na likhna — farq wajah se hota hai, sirf naam se nahi."
+    },
+    {
+     "type": "p",
+     "text": "Self-test: (1) Clumped, uniform aur random dispersion mein farq batao. (2) Population growth ko limit karne walay chaar factors likho. (3) r-selected species ki teen khasoosiyat likho."
+    },
+    {
+     "type": "h3",
+     "text": "2. Species interactions & survival adaptations — 4/4 papers"
+    },
+    {
+     "type": "p",
+     "text": "Mushkil halaat mein jeene ke liye janwar chhupte hain, kisi aur jaisay bante hain, ya apni body slow kar lete hain. Ye topic bhi har paper mein aaya. [Paper A: \"Camouflage: use of any combination of materials, coloration, or illumination for concealment from predators, also known as cryptic coloration. Mimicry: the resemblance of one species to another for protective or aggressive purposes.\"]"
+    },
+    {
+     "type": "p",
+     "text": "Exam-ready English: \"Torpor: decreased metabolism, lowered body temperature. Examples: bats, humming birds. Helps in survival when not feeding.\" [Handout] \"Hibernation: decreased metabolism, lowered body temperature, may last for weeks or months. Examples: rodents, shrews.\" [Handout] \"Generalist species are those that have a broad range of niches — flies, cockroaches, mice, rats, deer, raccoons, humans.\" [Paper D]"
+    },
+    {
+     "type": "p",
+     "text": "Paper mein: \"Define Torpor with example\" (2 marks), \"Generalist vs Specialist — which is better?\" (3 marks), \"Indicator Species with 3 examples\" (5 marks) [Paper C]. Aam ghalti: torpor, hibernation aur winter sleep ko aik samajhna — torpor chhota waqfa, hibernation hafton/mahinon ki."
+    },
+    {
+     "type": "p",
+     "text": "Self-test: (1) Torpor aur hibernation mein do farq likho. (2) Mimicry aur camouflage mein farq batao. (3) Generalist aur specialist ki aik aik example do."
+    },
+    {
+     "type": "h3",
+     "text": "3. Atmosphere, pollution & global change — 3/4 papers"
+    },
+    {
+     "type": "p",
+     "text": "Hawa ki tehain aur aaloodgi — teen papers mein aaya; is ke sawal seedhay yaad karne walay hote hain. [Paper A: \"Layers of atmosphere — 1. Exosphere: 700 to 10,000 km. 2. Thermosphere: 80 to 700 km. 3. Mesosphere: 50 to 80 km. 4. Stratosphere: 12 to 50 km. 5. Troposphere: 0 to 12 km.\"]"
+    },
+    {
+     "type": "p",
+     "text": "Exam-ready English: \"Unpolluted rain has an acidic pH, but usually no lower than 5.7. This low pH is due to carbonic acid: H2O + CO2 ⇌ H2CO3 (aq).\" [Paper A] \"Global warming: a gradual increase in the average temperature of the Earth's atmosphere in the last 100 years. It has risen about 1°C since 1900.\" [Paper A] \"HAB stands for Harmful Algal Bloom.\" [Paper D]"
+    },
+    {
+     "type": "p",
+     "text": "Paper mein: \"Layers of atmosphere?\" (3 marks), \"Height of stratosphere at equator and pole?\", \"Cultural Eutrophication\" (5 marks) [Papers A, C, D]. Aam ghalti: atmosphere ki tehon ke faslay ultay likh dena — troposphere neeche (0–12 km), exosphere upar hai."
+    },
+    {
+     "type": "p",
+     "text": "Self-test: (1) Atmosphere ki paanch tehon ke naam aur faslay likho. (2) Acid rain ki aik wajah aur us ka equation likho. (3) Eutrophic lake ki do khasoosiyat likho."
+    },
+    {
+     "type": "h3",
+     "text": "4. Soil, water & habitat — 3/4 papers"
+    },
+    {
+     "type": "p",
+     "text": "Mitti, paani aur rehne ki jagah — is hissa se aksar chhotay sawal aate hain, aur ye Rank 1–2 se jura hai. [Paper A: wastewater — byproduct of domestic, industrial, commercial or agricultural activities. \"Habitat needs to be an intact body. Many species are too sensitive to tolerate changes in their niches.\"]"
+    },
+    {
+     "type": "p",
+     "text": "Exam-ready English: \"Soil horizons: O-horizon is the uppermost zone where fallen leaves and other plant matter is deposited. A-horizon is the zone of leaching. B-horizon is the zone of accumulation. C-horizon is composed of broken bedrock material.\" [Paper D] \"How we analyse which kind of soil: soil type is decided by the ratio of sand, silt and clay particle sizes.\" [Paper D]"
+    },
+    {
+     "type": "p",
+     "text": "Paper mein: \"Write short note on Soil horizon\" (5 marks), \"How to analyse the kind of soil?\" (2 marks), \"Name 2 effects of habitat fragmentation on species?\" [Papers A, B, D]. Aam ghalti: A-horizon aur B-horizon ko ulta likh dena — A se leaching hoti hai, B mein jama hota hai."
+    },
+    {
+     "type": "p",
+     "text": "Self-test: (1) Soil ke chaar horizons aur un ke kaam likho. (2) Wastewater ke chaar sources likho. (3) Habitat fragmentation ka species par aik asar likho."
+    },
+    {
+     "type": "h3",
+     "text": "5. Ecosystem energetics, cycles & succession — 2/4 papers"
+    },
+    {
+     "type": "p",
+     "text": "Ecosystem mein energy kaise behti hai, cheezain kaise cycle karti hain, aur khaali jagah par zindagi kaise wapas aati hai. [Paper A: trophic level — an organism's position in a food chain (plants → grass hopper → frog → snake → hawk). Primary succession — new substrate without vegetation or soil. Secondary succession — an event reduces an established ecosystem.]"
+    },
+    {
+     "type": "p",
+     "text": "Exam-ready English: \"A food pyramid is a graphical representation of flow of energy through different trophic levels of an ecosystem.\" [Paper D] \"Autogenic succession is controlled by the living or biotic component of an ecosystem; allogenic succession is controlled by non-living or abiotic components.\" [Paper D] \"Stages of water cycle: 1. Evaporation 2. Transpiration 3. Condensation 4. Precipitation 5. Surface Run off 6. Infiltration.\" [Paper A]"
+    },
+    {
+     "type": "p",
+     "text": "Paper mein: \"Define ecological pyramid\" aur \"Primary succession\" [Paper D, 2017 recalls]. Aam ghalti: food chain aur food web ko aik samajhna — food chain aik seedhi line hai, food web kai chains ka jaal hai."
+    },
+    {
+     "type": "p",
+     "text": "Self-test: (1) Aik food chain ki example trophic levels ke saath likho. (2) Primary aur secondary succession mein farq batao. (3) Water cycle ke chhay stages likho."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "heading": "Subjective preparation (documents)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Is section mein pehle Top 3 starter pack karo, phir Must-do, phir waqt ho to baqi."
+    },
+    {
+     "type": "p",
+     "text": "Top 3 starter pack: (1) Neeche wala pehla Must-do handout file kholo (Lectures 1–75), (2) \"Past solved mid term questions\" file se subjective sawal hal karo, (3) \"Mid-Term Best File 2023\" se apni tayyari check karo."
+    },
+    {
+     "type": "p",
+     "text": "Must-do"
+    },
+    {
+     "type": "p",
+     "text": "BT101 - Ecology, Biodiversity & Evolution-I (mergerd ppt handouts 1 to 75 mid term).pdf — study time ~2.5 hours — https://study.mihora.tech/doc/bt101-ecology-biodiversity-evolution-i-mergerd-ppt-handouts-1-to-75-mid-term-pdf [Verified] — 70 pages, Lectures 1–75 poori tarah — ecosystem, energy flow, population, interactions, atmosphere, cycles, pollution, wastewater. Ye tumhara main source hai; is ki lecture list §2 ke tamam briefs se match karti hai."
+    },
+    {
+     "type": "p",
+     "text": "BT101 - Ecology, Biodiversity & Evolution-I (past solved mid term questions).pdf — study time ~1 hour — https://study.mihora.tech/doc/bt101-ecology-biodiversity-evolution-i-past-solved-mid-term-questions-pdf [Verified] — 15 pages, hal shuda subjective sawal jawab ke saath — commensalism, r/K-selection, water cycle, habitat vs niche, manatee, reproductive potential. Is se sawalon ka style aur marks samjho."
+    },
+    {
+     "type": "p",
+     "text": "BT101 MID TERM BEST FILE 2023 BY SULMAN ALI.pdf — study time ~45 min — https://study.mihora.tech/doc/bt101-mid-term-best-file-2023-by-sulman-ali-pdf [Verified] — 9 pages, 2023 ki compact file — logistic growth (5 marks) aur doosray repeat honay walay sawal. Apni tayyari ki aakhri jaanch ke liye behtareen hai."
+    },
+    {
+     "type": "p",
+     "text": "If-time"
+    },
+    {
+     "type": "p",
+     "text": "BT101 Current Solved Mid-1.pdf — study time ~45 min — https://study.mihora.tech/doc/bt101-current-solved-mid-1-pdf [Verified] — 10 pages, MCQs aur long sawal milay hue hain — commensalism, aestivation, stratosphere, mimicry, grazing types. Subjective hissa yahan, MCQ hissa §4 se milao."
+    },
+    {
+     "type": "p",
+     "text": "BT101 MID TERM FILE BY ARHAM.pdf — study time ~1 hour — https://study.mihora.tech/doc/bt101-mid-term-file-by-arham-pdf [Verified] — 25 pages, Autumn 2023 — objectives aur subjectives past files se, lectures 1–82 ke mutabiq. Sirf midterm lectures wala hissa parho."
+    },
+    {
+     "type": "p",
+     "text": "BT101 Mid Complete by Arham.pdf — study time ~1.5 hours — https://study.mihora.tech/doc/bt101-mid-complete-by-arham-pdf [Verified] — 31 pages, MCQs aur short questions (lectures 1–82) — habitat vs niche, prokaryotes vs eukaryotes, manatee. Is file par \"lectures 1–82\" likha hai, jabke mid-term handout 1–75 par khatam hoti hai — VULMS range se match kar ke parho."
+    },
+    {
+     "type": "p",
+     "text": "BT101 - Ecology, Biodiversity & Evolution-I (mergerd ppt handouts 1 to 152) full - Copy (2).pdf — study time ~3 hours — https://study.mihora.tech/doc/bt101-ecology-biodiversity-evolution-i-mergerd-ppt-handouts-1-to-152-full-copy-2-pdf [Verified] — 132 pages, Lectures 1–152 — poora course hai; midterm ke liye sirf pehlay lectures parho, baqi final-term ke liye chhor do."
+    },
+    {
+     "type": "p",
+     "text": "BT101 Handouts by MS S26.pdf — study time ~3 hours — https://study.mihora.tech/doc/bt101-handouts-by-ms-s26-pdf [Verified] — 144 pages, Lessons 1–164, full mid-term aur final-term — Must-do handout ka bara version hai; agar kisi lecture ki detail chahiye to yahan dekho."
+    },
+    {
+     "type": "p",
+     "text": "bt101-solved-midterm-papers.pdf — study time ~30 min — https://study.mihora.tech/doc/bt101-solved-midterm-papers-pdf [Verified] — 6 pages, VU Biologists (Zareen Fatima) — food pyramid, torpor, hibernation ki teen wajahain, endemic vs indigenous species. Chhoti file hai, jaldi revise ho jati hai."
+    },
+    {
+     "type": "p",
+     "text": "bt101 Sir Arslan Mid.pdf — study time ~1 hour — https://study.mihora.tech/doc/bt101-sir-arslan-mid-pdf [Verified] — 23 pages, Mid Term 2022 bank — water pollution, camouflage strategies, limiting factors, habitat distribution. 2022 ki file hai, is liye pehle 2023 wali files parho, phir ye."
+    },
+    {
+     "type": "p",
+     "text": "Reference-only"
+    },
+    {
+     "type": "p",
+     "text": "BT101 MIDTERM FILE 1 SOLVED BY TEAM HADI.pdf — https://study.mihora.tech/doc/bt101-midterm-file-1-solved-by-team-hadi-pdf [Unverified — contents not text-readable] — 47 pages, scanned images hain — text extract nahi ho saka, is liye andar kya hai ye verify nahi ho saka. Sirf is waqt kholo jab upar wali files se koi sawal na milay."
+    },
+    {
+     "type": "p",
+     "text": "BT101 Midterms Past Papers - VU Biologists.pdf — https://study.mihora.tech/doc/bt101-midterms-past-papers-vu-biologists-pdf [Verified — contents read] — 11 pages, VU Biologists (Hadiqa Majid) — baghair date ke \"today paper\" recalls ka majmooa hai. Kisi aik sitting se match nahi ho saka, is liye sirf extra practice ke liye rakha hai."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "heading": "Objective preparation (documents)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Is section mein pehle Top 3 starter pack karo, phir Must-do, phir waqt ho to baqi."
+    },
+    {
+     "type": "p",
+     "text": "Top 3 starter pack: (1) Neeche wala pehla Must-do objectives file kholo, (2) Spring 2023 wali MCQ file se timed practice karo, (3) Ghalat MCQs wale topics handout se dobara parho."
+    },
+    {
+     "type": "p",
+     "text": "Must-do"
+    },
+    {
+     "type": "p",
+     "text": "BT101 OBJECTIVES MID TERM BEST FILE 2023 BY SULMAN ALI.pdf — study time ~30 min — https://study.mihora.tech/doc/bt101-objectives-mid-term-best-file-2023-by-sulman-ali-pdf [Verified] — 3 pages, current paper ke objectives — torpor, parasitism, paani ki miqdaar, fungi, stratosphere temperature. Chhoti aur seedhi file hai, pehle isi se shuru karo."
+    },
+    {
+     "type": "p",
+     "text": "Bt101_Current_Mid_Term_MCQS_Spring_2023_By_Muhammad Zaman.pdf — study time ~30 min — https://study.mihora.tech/doc/bt101-current-mid-term-mcqs-spring-2023-by-muhammad-zaman-pdf [Verified] — 7 pages, Spring 2023 ke mid-term MCQs. Aik note: is file ke shuru mein aik WhatsApp group ka link bhi likha hai — usay ignore karo, file sirf MCQs ke liye istemal karo."
+    },
+    {
+     "type": "p",
+     "text": "If-time"
+    },
+    {
+     "type": "p",
+     "text": "bt101 current mcqs solution file.pdf — version 1.pdf — study time ~20 min — https://study.mihora.tech/doc/bt101-current-mcqs-solution-file-pdf-version-1-pdf [Verified] — 2 pages, MCQ jawabon ki list — ecology ke components, ecological pyramids, lotic system, leaching, lichens, HAB. Apne jawab is se check karo."
+    },
+    {
+     "type": "p",
+     "text": "BT101 - Ecology, Biodiversity & Evolution-I (GRAND QUIZ) 170 MCQ.pdf — study time ~30 min — https://study.mihora.tech/doc/bt101-ecology-biodiversity-evolution-i-grand-quiz-170-mcq-pdf [Verified] — 4 pages, 170 MCQs, lessons 1–83, \"in lieu of Midterm examination\" — grand quiz midterm ki jagah hota hai, is liye ye MCQs midterm practice ke liye theek hain."
+    },
+    {
+     "type": "p",
+     "text": "BT101 ------ (SOLVED PAPER)(UPDATED 2022) PAGES 108.pdf — study time ~1 hour — https://study.mihora.tech/doc/bt101-solved-paper-updated-2022-pages-108-pdf [Verified] — 108 pages, quiz 1, 2, 3, grand quiz, mid-term aur final-term sab mila hua hai — sirf is ka Mid Term hissa parho, final-term wala hissa mat parho."
+    },
+    {
+     "type": "p",
+     "text": "Bt101 Mcqs (GOOD SHAHZAD ANJUM)_VUAnswer.com.pdf — study time ~20 min — https://study.mihora.tech/doc/bt101-mcqs-good-shahzad-anjum-vuanswer-com-pdf [Verified] — 22 pages, MCQ bank — Lamarck, evolution, ecology ke basic sawal. Is par koi term nahi likhi, is liye har MCQ ko apne handout se match kar ke hi bharosa karo."
+    },
+    {
+     "type": "p",
+     "text": "Reference-only"
+    },
+    {
+     "type": "p",
+     "text": "All In One BT101 MCQs.pdf — https://study.mihora.tech/doc/all-in-one-bt101-mcqs-pdf [Unverified — contents not text-readable] — 21 pages, scanned images hain — text extract nahi ho saka. Sirf khol kar khud check karo."
+    },
+    {
+     "type": "p",
+     "text": "BT101 MCQs _ Quiz.pdf — https://study.mihora.tech/doc/bt101-mcqs-quiz-pdf [Unverified — contents not text-readable] — 10 pages, CamScanner se scanned hai — text extract nahi ho saka. Sirf khol kar khud check karo."
+    },
+    {
+     "type": "p",
+     "text": "BT101 Midterm 2020 by Aman Khan.pdf — https://study.mihora.tech/doc/bt101-midterm-2020-by-aman-khan-pdf [Verified — contents read] — 74 pages, scanned images — title \"Midterm 2020\" hai lekin andar \"BT 101 Grand Quiz Fall 2020\" hai. Ye midterm paper nahi, grand quiz hai — is liye sirf MCQ practice ke liye rakha hai."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "heading": "Subjective videos",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Is section mein pehle Top 3 starter pack dekho — Must-do video sirf aik hai, baqi If-time se lo."
+    },
+    {
+     "type": "p",
+     "text": "Top 3 starter pack: (1) Neeche wali Must-do lecture video (Topic 001) dekho, (2) §3 ka handout file Lectures 1–10 parho, (3) \"most important midterm preparation\" wali video se sawalon ki list banao."
+    },
+    {
+     "type": "p",
+     "text": "Must-do"
+    },
+    {
+     "type": "p",
+     "text": "BT101_Topic001 — Virtual University of Pakistan — 8:45 — https://www.youtube.com/watch?v=iEGOYFjMl28 [Verified] — Official VU lecture (Dr. Shafaq Fatima), 5,558 views, 28 likes, 5 comments. Course ki pehli lecture hai — is se shuru karo."
+    },
+    {
+     "type": "p",
+     "text": "Is video mein Lecture 1 hai: ecology ka taaruf — ecosystem kya hai aur course kis bare mein hai."
+    },
+    {
+     "type": "p",
+     "text": "Handout ke mutabiq Lecture 1: ecosystem — living organisms aur non-living components ka aik system ke tor par interaction."
+    },
+    {
+     "type": "p",
+     "text": "Population ki definition bhi isi lecture se hai: aik hi species ke afraad ka group, jo aik hi jagah aur aik hi waqt mein ho."
+    },
+    {
+     "type": "p",
+     "text": "Video dekhne ke baad handout ki Lecture 1 dobara parho — dono aik hi cheez kehte hain."
+    },
+    {
+     "type": "p",
+     "text": "Students ke comments mein kuch ne Urdu mein tafseel se samjhane ki darkhwast ki hai — agar English mushkil lagay to handout ke saath parho."
+    },
+    {
+     "type": "p",
+     "text": "If-time"
+    },
+    {
+     "type": "p",
+     "text": "BT101_Topic056 (Water pollution - 1) — Virtual University of Pakistan — 12:06 — https://www.youtube.com/watch?v=30l96DDkbvo [Verified] — Official VU lecture (Dr. Shafaq Fatima), 457 views, 6 likes, 1 comment. Lecture 56 hai — Rank 4 ke water wale hissa se match karta hai."
+    },
+    {
+     "type": "p",
+     "text": "BT101_Topic070 (Type of Wastewater) — Virtual University of Pakistan — 10:19 — https://www.youtube.com/watch?v=tHkw96FinzY [Verified] — Official VU lecture (Dr. Shafaq Fatima), 490 views, 3 likes. Lecture 70 hai — Paper A mein wastewater ke sawal aaye thay."
+    },
+    {
+     "type": "p",
+     "text": "Bt101 most important midterm preparation — al falah official — 4:01 — https://www.youtube.com/watch?v=Q0kOm0Ydysg [Verified] — 826 views, 15 likes, 2 comments. Midterm ke important sawalon ki list — revision ke waqt dekho."
+    },
+    {
+     "type": "p",
+     "text": "BT101 vu Current Past Paper Important Repeated Questions — Concept Building — 1:03 — https://www.youtube.com/watch?v=EoIJYGQAJrc [Verified] — 1,317 views, 4 likes. Sirf aik minute ki rapid list hai — repeat honay walay sawalon ka khaka dekhne ke liye."
+    },
+    {
+     "type": "p",
+     "text": "Bt101 midterm pastpapers — Harmain Fatima Official — 4:02 — https://www.youtube.com/watch?v=qdEItIorKno [Verified] — 686 views, 21 likes. Past midterm papers par mabni tayyari — 2022 ki video hai."
+    },
+    {
+     "type": "p",
+     "text": "Reference-only (second-tier — pehle wali videos ke baad, sirf agar waqt bachay)"
+    },
+    {
+     "type": "p",
+     "text": "BT101 (Ecology, Biodiversity & Evolution - I) Midterm Paper Fall 2023 - With Tips For Exam Preparation — Rare Academy of Science — 4:11 — https://www.youtube.com/watch?v=xK2xKK39Wqw [Verified] — 217 views, likes not recorded, 0 comments. Fall 2023 ka paper aur tips — engagement bohat kam hai, is liye Reference-only."
+    },
+    {
+     "type": "p",
+     "text": "BT101 MIDTERM FILE 1 | PAST PAPER | VIRTUAL UNIVERSITY — VU TEAM HADI — 8:01 — https://www.youtube.com/watch?v=D_Jv_VR0RGI [Verified] — 219 views, 4 likes. Team Hadi ki File 1 ki video — is se behtar hai ke §3 mein wahi file PDF se parho."
+    },
+    {
+     "type": "p",
+     "text": "BT101 MIDTERM FILE 5 | PAST PAPER | VIRTUAL UNIVERSITY — VU TEAM HADI — 8:10 — https://www.youtube.com/watch?v=FLPZuU-1dN8 [Verified] — 147 views, likes not recorded. File 5 ki video — File 1 wali wajah se Reference-only."
+    },
+    {
+     "type": "p",
+     "text": "BT101 MIDTERM FILE 2 | PAST PAPER | VIRTUAL UNIVERSITY — VU TEAM HADI — 7:35 — https://www.youtube.com/watch?v=Tmra09077R0 [Verified] — 126 views, likes not recorded, 2 comments. File 2 ki video — File 1 wali wajah se Reference-only."
+    },
+    {
+     "type": "p",
+     "text": "Bt 101 Mid term current paper 2026 — BioWild Quest — 1:08 — https://www.youtube.com/watch?v=CQ8any1Uj70 [Verified] — 141 views, likes not recorded, 2 comments. \"2026 ka current paper\" ka dawa hai lekin engagement bohat kam hai aur paper ki tareekh verify nahi ho saki — sirf lead ke tor par dekho."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "heading": "Objective videos",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Is section mein Must-do MCQ videos se shuru karo — ye grand quiz aur objective file par mabni hain."
+    },
+    {
+     "type": "p",
+     "text": "Top 3 starter pack: (1) Neeche wali Must-do grand quiz video dekho, (2) Objective File #02 wali video dekho, (3) §4 ki Spring 2023 MCQ file se timed practice karo."
+    },
+    {
+     "type": "p",
+     "text": "Must-do"
+    },
+    {
+     "type": "p",
+     "text": "Bt101 Past grand quiz (100 MCQs) with 100% solution — Idea Club — 14:46 — https://www.youtube.com/watch?v=-7FyrEUq4nc [Verified] — 2,643 views, 32 likes, 3 comments. Grand quiz ke 100 past MCQs hal ke saath — midterm ki MCQ tayyari ka sab se mazboot video hai."
+    },
+    {
+     "type": "p",
+     "text": "Video mein 100 grand-quiz MCQs hain, jawab ke saath — grand quiz midterm ki jagah hota hai, is liye ye MCQs midterm ke liye bhi kaam aate hain."
+    },
+    {
+     "type": "p",
+     "text": "Comments mein students ne doosray courses (BIO202, BIO203, BT403) ke quiz bhi mangay hain — matlab is channel ki quiz videos ko pasand kiya gaya hai."
+    },
+    {
+     "type": "p",
+     "text": "Video 2020 ki hai — purani hai, lekin grand quiz ke MCQs repeat hote hain, is liye ab bhi kaam ki hai."
+    },
+    {
+     "type": "p",
+     "text": "Dekhte waqt pehle khud jawab socho, phir video wala jawab dekho — sirf sun-na kaafi nahi."
+    },
+    {
+     "type": "p",
+     "text": "Is ke baad §4 ki Grand Quiz 170 MCQ file se apni practice poori karo."
+    },
+    {
+     "type": "p",
+     "text": "BT 101 ECOLOGY & BIODIVERSITY I OBJECTIVE FILE # 02 MIDTERM 100% SOLUTION — VU ASSIGNMENT HUB — 3:41 — https://www.youtube.com/watch?v=4HAH30DvAtA [Verified] — 289 views, 13 likes, 6 comments. Lecture-wise short notes 1–22 aur objective file #02 ka hal — chhoti video hai, jaldi khatam hoti hai."
+    },
+    {
+     "type": "p",
+     "text": "Video mein Lecture 1–22 ke lecture-wise short notes aur objective file ka hal hai — midterm ke pehlay hissa se match karta hai."
+    },
+    {
+     "type": "p",
+     "text": "Comments mein students ne PDF file mangi hai — video dekhne ke baad §4 ki objective files se PDF wala hissa parho."
+    },
+    {
+     "type": "p",
+     "text": "13 likes aur 6 comments is ke size ke hisaab se achhi engagement hai."
+    },
+    {
+     "type": "p",
+     "text": "Is video ko §5 ki Topic 001 video ke saath jor kar dekho — aik hi lectures par dono kaam karte hain."
+    },
+    {
+     "type": "p",
+     "text": "Sirf 3:41 minute ki hai — isay do dafa dekhna bhi mushkil nahi."
+    },
+    {
+     "type": "p",
+     "text": "If-time"
+    },
+    {
+     "type": "p",
+     "text": "BT101 Midterm Preparation Solved MCQs 50+ — VU Pakistan Short — 11:25 — https://www.youtube.com/watch?v=u1CYa0EwoWA [Verified] — 433 views, 4 likes, 1 comment. 50+ hal shuda MCQs — timed practice ke liye achhi hai."
+    },
+    {
+     "type": "p",
+     "text": "BT101 Grand Quiz 28/06/2020 — VU CTN — 4:44 — https://www.youtube.com/watch?v=H8qcxb-VrYM [Verified] — 219 views, 7 likes, 3 comments. 28 June 2020 ke grand quiz ki video — aik comment mein 4:05 par aik jawab ki ghalti ki nishandahi bhi hai, is liye jawab handout se check karo."
+    },
+    {
+     "type": "p",
+     "text": "Reference-only (second-tier)"
+    },
+    {
+     "type": "p",
+     "text": "bt 101 grand quiz solution — Wisdom Wave — 17:43 — https://www.youtube.com/watch?v=ppAPOK_SlZk [Verified] — 215 views, 8 likes, 1 comment. Grand quiz ka hal — description khaali hai, is liye video ke baare mein sirf title, channel aur duration par bharosa hai."
+    },
+    {
+     "type": "p",
+     "text": "BT101 quiz 2 preparation from pre and post assessment MCQs 65 topics — vulogy by attiya shaoor — 37:22 — https://www.youtube.com/watch?v=0X2qJ55UFeE [Verified] — 234 views, 2 likes. Quiz 2 ki tayyari hai, midterm paper ki nahi — aur 37 minute lambi hai, is liye sirf agar waqt bachay to dekho."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "heading": "Study plans",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Is section mein apne paas maujood waqt ke hisaab se ek plan chuno aur usi par chal paro. Dono plans sirf Must-do aur If-time cheezon se bane hain — Reference-only kuch bhi plan mein nahi hai."
+    },
+    {
+     "type": "h3",
+     "text": "Plan A — 1-day crash (kul 8 ghante 15 min study)"
+    },
+    {
+     "type": "p",
+     "text": "09:00–10:30 (90 min) — Handouts 1–75, Lectures 1–25 parho + Topic 001 video (8:45) dekho"
+    },
+    {
+     "type": "p",
+     "text": "10:30–10:45 — Break (chai/paani, screen se door)"
+    },
+    {
+     "type": "p",
+     "text": "10:45–12:15 (90 min) — Handouts, Lectures 26–50 parho + Topic 056 aur Topic 070 videos dekho"
+    },
+    {
+     "type": "p",
+     "text": "12:15–13:00 — Lunch / rest"
+    },
+    {
+     "type": "p",
+     "text": "13:00–14:30 (90 min) — Handouts, Lectures 51–75 parho + apne notes banao (Rank 3–4 ke topics)"
+    },
+    {
+     "type": "p",
+     "text": "14:30–14:45 — Break"
+    },
+    {
+     "type": "p",
+     "text": "14:45–16:15 (90 min) — Past solved mid-term questions + Best File 2023 hal karo (subjective practice)"
+    },
+    {
+     "type": "p",
+     "text": "16:15–16:30 — Break"
+    },
+    {
+     "type": "p",
+     "text": "16:30–18:00 (90 min) — Objective practice: grand quiz 100 MCQs video + Objective File #02 video + Spring 2023 MCQ file"
+    },
+    {
+     "type": "p",
+     "text": "18:00–18:45 (45 min) — Revision sheet (neeche) bharo aur do dafa parho"
+    },
+    {
+     "type": "p",
+     "text": "Raat ko kam az kam 7 ghante ki neend protected hai — 18:45 ke baad parhai band."
+    },
+    {
+     "type": "h3",
+     "text": "Plan B — Extended (3 days, roz 6 ghante se kam)"
+    },
+    {
+     "type": "p",
+     "text": "Day 1 (5 ghante): 90 min handouts Lectures 1–25 + Topic 001 video · 15 min break · 90 min past solved questions (Rank 1–2 ke briefs) · 45 min lunch · 90 min Best File 2023 + apne notes · 30 min din bhar ki ghaltiyan dobara parho."
+    },
+    {
+     "type": "p",
+     "text": "Day 2 (5 ghante): 90 min handouts Lectures 26–50 + Topic 056/070 videos · 15 min break · 90 min Arham file + Mid Complete file (subjective practice) · 45 min lunch · 90 min objective practice (Solved MCQs 50+ video + Spring 2023 MCQ file) · 30 min kamzor hisson ke notes dobara."
+    },
+    {
+     "type": "p",
+     "text": "Day 3 (aadha din, sirf revision, ~3 ghante): 60 min revision sheet band kitaab suna kar check karo · 50 min timed self-test: apne banaye sawalon ka chhota paper waqt ke andar hal karo · 40 min ghaltiyan handout se check karo · 30 min revision sheet ek dafa phir parho. Naya content bilkul nahi — is ke baad ruk jao aur poori neend lo."
+    },
+    {
+     "type": "h3",
+     "text": "One-page revision sheet"
+    },
+    {
+     "type": "p",
+     "text": "Ye sheet sirf §2 mein likhi hui cheezon se bani hai — har line ka jawab briefs ya handout mein maujood hai. Isay band kitaab bharo, phir handout se check karo."
+    },
+    {
+     "type": "p",
+     "text": "Population dispersion ki teen types aur har aik ki wajah likho."
+    },
+    {
+     "type": "p",
+     "text": "r-selected species ki chaar khasoosiyat likho."
+    },
+    {
+     "type": "p",
+     "text": "Torpor, hibernation aur winter sleep mein farq likho."
+    },
+    {
+     "type": "p",
+     "text": "Mimicry aur camouflage mein farq likho."
+    },
+    {
+     "type": "p",
+     "text": "Generalist aur specialist species ki aik aik example likho."
+    },
+    {
+     "type": "p",
+     "text": "Atmosphere ki paanch tehon ke naam aur faslay likho."
+    },
+    {
+     "type": "p",
+     "text": "Acid rain ka pH aur us ka equation likho: H2O + CO2 ⇌ H2CO3."
+    },
+    {
+     "type": "p",
+     "text": "Soil ke chaar horizons (O, A, B, C) aur un ke kaam likho."
+    },
+    {
+     "type": "p",
+     "text": "Trophic level ki definition aur aik food chain ki example likho."
+    },
+    {
+     "type": "p",
+     "text": "Primary aur secondary succession mein farq likho."
+    },
+    {
+     "type": "p",
+     "text": "Water cycle ke chhay stages likho."
+    },
+    {
+     "type": "p",
+     "text": "Carbon cycle: atmosphere mein CO2 kitni hai? (750 billion metric tons)"
+    },
+    {
+     "type": "p",
+     "text": "Foraging cycle ke chaar stages likho."
+    },
+    {
+     "type": "p",
+     "text": "Wastewater ke chaar sources likho."
+    },
+    {
+     "type": "p",
+     "text": "Population growth ko limit karne walay chhay factors likho."
+    },
+    {
+     "type": "h3",
+     "text": "Exam-attempt guidance"
+    },
+    {
+     "type": "p",
+     "text": "Har sawal attempt karo — khaali chorna sab se bara nuqsan hai; 2-mark sawal mein bhi definition likh do."
+    },
+    {
+     "type": "p",
+     "text": "Paper ki instruction screen hi final hai — pattern UNVERIFIED hai, is liye pehle wahi parho, phir waqt banto."
+    },
+    {
+     "type": "p",
+     "text": "Pehle woh sawal karo jo tumhe pakke aate hain — Rank 1 aur 2 ke topics aksar har paper mein aate hain."
+    },
+    {
+     "type": "p",
+     "text": "MCQ mein andaza bhi likho, khaali na chhoro — grand quiz ke MCQs repeat hote hain, is liye §6 ki videos se andaza lagana seekho."
+    },
+    {
+     "type": "p",
+     "text": "Time split: kul minutes ko sawalon ki tadaad ke hisaab se baanto — 5-mark sawalon ko 2-mark sawalon se zyada waqt do."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "heading": "Honest gaps",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Papers counted (n): 4 · Docs found/possible: subjective 12/12, objective 9/12 · Videos found/possible: subjective 11/12, objective 6/12 · Pattern status: UNVERIFIED · Title conflicts: \"Ecology, Biodiversity & Evolution\" UNVERIFIED working title hai (sirf site title, VU source se confirm nahi); \"Ecology, Biodiversity & Evolution-I\" bhi site/handout files par likha hai — official VU title confirm nahi ho saka."
+    },
+    {
+     "type": "p",
+     "text": "DOC-UNOPENABLE — Teen files scanned images hain, un ka text extract nahi ho saka: Team Hadi File 1 (47 pages), All In One BT101 MCQs (21 pages), BT101 MCQs Quiz (10 pages). Use this instead: un files ko khud kholo aur check karo — ya §3–§4 ki Must-do files parho, jin ke contents verify ho chuke hain."
+    },
+    {
+     "type": "p",
+     "text": "Scope gap — Midterm ki lecture range files mein aik jaisi nahi hai: handout file kehti hai Lectures 1–75, aik file kehti hai Lectures 1–82, grand quiz kehta hai Lessons 1–83. Use this instead: apne VULMS course announcements se range confirm karo, aur is guide mein Lectures 1–75 ko safe mana hai."
+    },
+    {
+     "type": "p",
+     "text": "Pattern gap — BT101 ka pattern UNVERIFIED hai. Use this instead: apne VULMS course announcements exam se pehle check karo, aur paper ki instruction screen ko final samjho."
+    },
+    {
+     "type": "p",
+     "text": "Video gap — Do videos promoter rule par reject hui hain (un ki description mein WhatsApp group ka link tha) aur aik video do dafa bot-check par fail hui. Use this instead: §5–§6 ki videos hi dekho — reject hui videos ki jagah grand quiz aur objective file wali Must-do videos kaafi hain."
+    },
+    {
+     "type": "p",
+     "text": "Ranking note — Ranking sirf 4 papers par hai, is liye Rank 5 aur 6 ke beech farq chhota hai (dono 2/4). Use this instead: Rank 1–2 par sab se zyada waqt do (dono 4/4), Rank 3–4 par us ke baad, aur Rank 5–6 ko revise karte waqt bhi mat chhorna."
+    }
+   ]
+  }
+ ],
+ "file": "BT101"
+}

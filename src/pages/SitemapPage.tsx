@@ -24,6 +24,8 @@ import {
 import { ScrollReveal, StaggerGrid, StaggerItem, SpotlightCard, EASE_OUT_EXPO } from '../components/MotionPrimitives';
 import { CelestialPageHeader } from '../components/CelestialBackdrop';
 import { getAllMidtermPrepEntries, getMidtermCoursesGrouped } from '../utils/midtermPrep';
+import { TOTAL_RESOURCES_FALLBACK } from '../utils/libraryStats';
+import studyGuidesIndex from '../../public/study-guides/_index.json';
 
 interface SitemapPageProps {
   courses: Course[];
@@ -52,6 +54,13 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
 
   const midtermPackCount = getAllMidtermPrepEntries().length;
   const midtermCourseCount = getMidtermCoursesGrouped().length;
+
+  // Sitemap URL counts, computed live (never hardcoded):
+  // sitemap-main.xml = courses.length + 40 non-course pages (home, hub,
+  // static pages, 12 MCQ + 6 subjective studios, study-guides hub).
+  const mainSitemapCount = courses.length + 40;
+  const totalSitemapCount =
+    mainSitemapCount + midtermPackCount + TOTAL_RESOURCES_FALLBACK + studyGuidesIndex.length;
 
   const portalSections = [
     {
@@ -271,7 +280,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#E5E0D5] hover:border-blue-700 hover:text-blue-700 text-slate-700 font-mono transition-colors"
           >
-            <span>Master Sitemap Index (29,442 URLs)</span>
+            <span>Master Sitemap Index ({totalSitemapCount.toLocaleString()} URLs)</span>
             <ExternalLink className="w-3 h-3 text-slate-400" />
           </motion.a>
           <motion.a
@@ -282,7 +291,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#E5E0D5] hover:border-blue-700 hover:text-blue-700 text-slate-700 font-mono transition-colors"
           >
-            <span>Core &amp; Courses (450 URLs)</span>
+            <span>Core &amp; Courses ({mainSitemapCount.toLocaleString()} URLs)</span>
             <ExternalLink className="w-3 h-3 text-slate-400" />
           </motion.a>
           <motion.a

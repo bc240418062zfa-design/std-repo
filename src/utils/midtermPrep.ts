@@ -130,7 +130,7 @@ export function getMidtermDocsForCourse(courseCode: string): MidtermPrepIndexEnt
  * Top /doc/ past-paper pages for a course (up to 6, past papers first),
  * for internal linking from the high-traffic midterm pages into the
  * 28,328-page /doc/ archive. Returns [] for courses with no /doc/
- * entries (44 of the 332 midterm courses) — callers render nothing then.
+ * entries (93 of the 381 midterm courses) — callers render nothing then.
  */
 export function getPastPaperDocLinks(courseCode: string): PastPaperDocLink[] {
   if (!courseCode) return [];
