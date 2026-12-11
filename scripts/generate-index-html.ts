@@ -1,7 +1,6 @@
 import fs from 'fs';
 import path from 'path';
 import { THEME_INIT_SCRIPT } from '../src/utils/theme';
-import { mcqSets } from '../src/data/mcqs/index';
 import { subjectiveSets } from '../src/data/subjective/index';
 
 interface Course {
@@ -15,15 +14,19 @@ const coursesPath = path.resolve('src/data/courses.json');
 const courses: Course[] = JSON.parse(fs.readFileSync(coursesPath, 'utf-8'));
 
 // Hero counts (same data Hero.tsx renders client-side).
-const totalMcqQuestions = mcqSets.reduce((s, x) => s + x.questions.length, 0);
 const totalSubjectiveQuestions = subjectiveSets.reduce((s, x) => s + x.questions.length, 0);
-const TOTAL_RESOURCES = 28328;
+const TOTAL_RESOURCES = (JSON.parse(
+  fs.readFileSync(path.resolve('src/data/resources.json'), 'utf-8')
+) as unknown[]).length;
+const TOTAL_GUIDES = (JSON.parse(
+  fs.readFileSync(path.resolve('public/study-guides/_index.json'), 'utf-8')
+) as unknown[]).length;
 
 // Pack-bank MCQ total + pack count, computed from the same prep index the
 // Prep Hub uses (never hardcoded): 161,090 MCQs across 975 packs.
 // NEW_MCQS_ADDED is the verified PR #37 figure (11 Dec 2026): 111,667 new
 // MCQs added, growing the bank from 49,423 to 161,090.
-const midtermIndex: Array<{ kind: string; itemCount: number }> = JSON.parse(
+const midtermIndex: Array<{ kind: string; itemCount: number; term?: string; courseCode: string }> = JSON.parse(
   fs.readFileSync(path.resolve('src/data/midterm-prep-index.json'), 'utf-8')
 );
 const totalPackMcqs = midtermIndex.reduce(
@@ -31,6 +34,9 @@ const totalPackMcqs = midtermIndex.reduce(
   0
 );
 const totalPacks = midtermIndex.length;
+const midtermPacks = midtermIndex.filter((e) => e.term !== 'finalterm').length;
+const finaltermPacks = midtermIndex.filter((e) => e.term === 'finalterm').length;
+const prepCourses = new Set(midtermIndex.map((e) => e.courseCode)).size;
 const NEW_MCQS_ADDED = 111667;
 
 const TOP_FEATURED = [
@@ -86,7 +92,7 @@ const fullHtml = `<!doctype html>
     
     <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
     <title>MIHORA VU – VU Assignment Solution 2026 &amp; Past Papers</title>
-    <meta name="description" content="MIHORA VU Study Library: VU Assignment Solution 2026, 28,328+ solved past papers, handouts &amp; quizzes for all ${courses.length}+ Virtual University courses." />
+    <meta name="description" content="MIHORA VU Study Library: VU Assignment Solution 2026, ${TOTAL_RESOURCES.toLocaleString()}+ solved past papers, handouts &amp; quizzes for all ${courses.length}+ Virtual University courses." />
     <meta name="keywords" content="mihora vu, mihora tech vu, mihora study library, study mihora tech, mihora vu portal, vu assignment solution 2026, vu assignment solution latest, vu assignment 1 solution 2026, vu assignment 2 solution 2026, vu gdb solution 2026, vu quiz solution 2026, vu solved assignments 2026, vu assignment spring 2026, vu assignment fall 2026, vu past papers 2026, vu solved past papers, moaaz past papers, waqar siddhu past papers, vu midterm solved papers 2026, vu final term solved papers 2026, vu handouts, cs101 assignment solution 2026, cs201 assignment solution 2026, mth101 assignment solution 2026, cs301 assignment solution 2026, cs504, mgt101, eng101, pak301, isl202, cs619 fyp, virtual university of pakistan, vulms, vu datesheet, vu 20 percent rule" />
     <meta name="author" content="MIHORA TECH" />
     <meta name="publisher" content="MIHORA TECH" />
@@ -109,7 +115,7 @@ const fullHtml = `<!doctype html>
     <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
     <meta property="og:locale" content="en_PK" />
     <meta property="og:title" content="MIHORA VU – VU Assignment Solution 2026 &amp; Past Papers" />
-    <meta property="og:description" content="28,328+ VU solved past papers, midterms, finals, handouts, MCQs &amp; 2026 assignment solution guides for all ${courses.length} courses." />
+    <meta property="og:description" content="${TOTAL_RESOURCES.toLocaleString()}+ VU solved past papers, midterms, finals, handouts, MCQs &amp; 2026 assignment solution guides for all ${courses.length} courses." />
     <meta property="og:url" content="https://study.mihora.tech/" />
     <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -119,11 +125,11 @@ const fullHtml = `<!doctype html>
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="MIHORA VU – VU Assignment Solution 2026 &amp; Past Papers" />
-    <meta name="twitter:description" content="28,328+ VU solved past papers, midterms, finals, handouts, MCQs &amp; 2026 assignment solution guides for all ${courses.length} courses." />
+    <meta name="twitter:description" content="${TOTAL_RESOURCES.toLocaleString()}+ VU solved past papers, midterms, finals, handouts, MCQs &amp; 2026 assignment solution guides for all ${courses.length} courses." />
     <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
 
     <!-- Technical Webmaster & Indexing Directives -->
-    <meta name="theme-color" content="#001738" />
+    <meta name="theme-color" content="#14202A" />
     <!-- Theme init (dark mode): applies the saved/system theme before first
          paint so there is no flash of the wrong theme. -->
     <script>${THEME_INIT_SCRIPT}</script>
@@ -167,9 +173,9 @@ const fullHtml = `<!doctype html>
     <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
          first, then swaps in the brand families (display=swap). The preload
          keeps the request early without blocking first paint. -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
 
     <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
     <script type="application/ld+json" id="mihora-site-jsonld">
@@ -198,7 +204,7 @@ const fullHtml = `<!doctype html>
             "Virtual University Past Papers Library",
             "VU Assignment Solution 2026 Portal"
           ],
-          "description": "Comprehensive academic library for Virtual University of Pakistan containing 28,328+ past papers, lecture handouts, and 2026 assignment solutions for all ${courses.length}+ courses.",
+          "description": "Comprehensive academic library for Virtual University of Pakistan containing ${TOTAL_RESOURCES.toLocaleString()}+ past papers, lecture handouts, and 2026 assignment solutions for all ${courses.length}+ courses.",
           "publisher": {
             "@id": "https://www.mihora.tech/#organization"
           },
@@ -245,7 +251,7 @@ const fullHtml = `<!doctype html>
               "name": "Where can I get Moaaz and Waqar Siddhu solved midterm and final past papers?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "MIHORA VU hosts over 28,328 verified documents including complete Moaaz and Waqar Siddhu past paper collections for all ${courses.length} VU subjects, available via direct download without registration."
+                "text": "MIHORA VU hosts over ${TOTAL_RESOURCES.toLocaleString()} verified documents including complete Moaaz and Waqar Siddhu past paper collections for all ${courses.length} VU subjects, available via direct download without registration."
               }
             },
             {
@@ -311,47 +317,71 @@ const fullHtml = `<!doctype html>
     </noscript>
     <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
     <div id="root">
-      <header class="shell-header" style="position: sticky; top: 0; z-index: 40; background: #ffffff; border-bottom: 1px solid #e2e8f0; height: 66px;">
+      <header class="shell-header" style="position: sticky; top: 0; z-index: 40; background: #FBF8EF; border-bottom: 1px solid #C9B48A;">
+        <div style="background: #14202A; color: #F3EAD2; text-align: center; padding: 8px 16px; font-family: Archivo, sans-serif; font-size: 15px; line-height: 1.45;">
+          <span style="display: inline-block; padding: 1px 7px; background: #C49A4A; color: #241A05; font-size: 12px; font-weight: 800; border-radius: 4px; letter-spacing: 0.08em; margin-right: 8px;">NEW</span>
+          <strong>${totalPackMcqs.toLocaleString()} MCQs</strong> now live — including <strong>${NEW_MCQS_ADDED.toLocaleString()}</strong> newly added across <strong>${totalPacks.toLocaleString()}</strong> midterm &amp; finalterm packs
+          <a href="/prep-hub" style="display: inline-block; margin-left: 10px; padding: 6px 14px; background: #C49A4A; color: #241A05; font-weight: 700; border-radius: 999px; text-decoration: none;">Browse packs →</a>
+        </div>
         <nav style="max-width: 1200px; margin: 0 auto; height: 64px; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; font-family: sans-serif;">
           <a href="/" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; white-space: nowrap;">
             <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#1E3A8A"/><path d="M17 44V22L32 34L47 22V44" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="19" r="3.5" fill="#D97706"/></svg>
             <span style="line-height: 1;"><span style="display: block; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; color: #0f172a;">MIHORA <span style="color: #1d4ed8;">VU</span></span><span style="display: block; font-size: 9.5px; font-weight: 600; letter-spacing: 0.16em; color: #64748b; margin-top: 2px;">STUDY LIBRARY</span></span>
           </a>
-          <span class="shell-nav-links" style="display: inline-flex; align-items: center; gap: 1.1rem; font-size: 13px; font-weight: 600;">
-            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; white-space: nowrap;">Prep Hub</a>
-            <a href="/mcqs" style="color: #475569; text-decoration: none; white-space: nowrap;">MCQs</a>
-            <a href="/subjective" style="color: #475569; text-decoration: none; white-space: nowrap;">Subjective</a>
-            <a href="/past-papers" style="color: #475569; text-decoration: none; white-space: nowrap;">Past Papers</a>
-            <a href="/courses" style="color: #475569; text-decoration: none; white-space: nowrap;">Courses</a>
-            <a href="/vu-assignment-solution-2026" style="color: #475569; text-decoration: none; white-space: nowrap;">Assignments</a>
-            <a href="/handbook" style="color: #475569; text-decoration: none; white-space: nowrap;">Handbook</a>
+          <span class="shell-nav-links" style="display: inline-flex; align-items: center; gap: 1.1rem; font-size: 15px; font-weight: 550;">
+            <a href="/" style="color: #1E2A30; text-decoration: none; white-space: nowrap;">✦ Library</a>
+            <a href="/prep-hub" style="color: #46545C; text-decoration: none; white-space: nowrap;">Prep Hub</a>
+            <a href="/courses" style="color: #46545C; text-decoration: none; white-space: nowrap;">Courses</a>
+            <a href="/mcqs" style="color: #46545C; text-decoration: none; white-space: nowrap;">MCQs</a>
+            <a href="/study-guides" style="color: #46545C; text-decoration: none; white-space: nowrap;">Study Guides</a>
+            <a href="/handbook" style="color: #46545C; text-decoration: none; white-space: nowrap;">Handbook</a>
+            <a href="/prep-hub" style="background: #4C7A3F; color: #FFFFFF; padding: 10px 16px; border-radius: 10px; font-weight: 700; text-decoration: none; white-space: nowrap;">Start studying →</a>
           </span>
           <span style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; min-height: 44px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff; color: #1e293b; font-size: 12px; font-weight: 600;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>Menu</span>
         </nav>
-        <div style="height: 2px; background: linear-gradient(to right, #1d4ed8, #0ea5e9, #f59e0b);"></div>
+        <div style="height: 5px; background: repeating-linear-gradient(90deg, #4C7A3F 0 46px, #A97E2F 46px 92px, #4E7A72 92px 138px, #C9B48A 138px 184px);"></div>
       </header>
 
-      <main style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <!-- New-content announcement — top of the homepage, above the eyebrow.
-             Pack-bank total is computed from the prep index; the newly-added
-             figure is the verified PR #37 literal. Links to /prep-hub. -->
-        <div style="text-align: center; margin-bottom: 1rem;">
-          <a href="/prep-hub" style="display: inline-block; max-width: 100%; padding: 0.55rem 1.1rem; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 9999px; color: #92400e; font-size: 0.95rem; font-weight: 600; text-decoration: none; line-height: 1.5;">
-            <span style="display: inline-block; padding: 0.1rem 0.5rem; background: #fbbf24; color: #451a03; font-size: 0.7rem; font-weight: 800; border-radius: 9999px; letter-spacing: 0.08em; margin-right: 0.5rem;">NEW</span>
-            <strong style="color: #451a03;">${totalPackMcqs.toLocaleString()}</strong> MCQs now live — including <strong style="color: #451a03;">${NEW_MCQS_ADDED.toLocaleString()}</strong> newly added across <strong style="color: #451a03;">${totalPacks.toLocaleString()}</strong> midterm &amp; finalterm packs &rarr; Browse packs
+      <main style="max-width: 1200px; margin: 1.25rem auto 2rem; padding: 0 1rem; font-family: Archivo, sans-serif;">
+        <section style="background: #14202A; color: #F7EFDB; border: 1.5px solid #A97E2F; border-radius: 14px; padding: 2.2rem 1.4rem; text-align: center; box-shadow: inset 0 0 0 5px rgba(169,126,47,0.14);">
+          <p style="font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.18em; color: #C49A4A; margin: 0 0 0.7rem;">
+            MIHORA STUDY LIBRARY &middot; VIRTUAL UNIVERSITY &middot; ${courses.length} COURSES &middot; ${TOTAL_RESOURCES.toLocaleString()} VERIFIED DOCUMENTS
+          </p>
+          <h1 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2.9rem; font-weight: 600; color: #F7EFDB; margin: 0 auto 0.8rem; line-height: 1.08; max-width: 820px;">
+            Solved Past Papers, Handouts &amp; <em style="color: #C49A4A;">Interactive Exam Practice</em>
+          </h1>
+          <p style="font-size: 1.08rem; color: #E6DCC0; max-width: 760px; margin: 0 auto; line-height: 1.65;">
+            Instant downloads for Virtual University solved papers (Moaaz &amp; Waqar Siddhu), official handouts, 2026 assignment guides, and interactive subject MCQ quizzes.
+          </p>
+          <p style="margin: 1.2rem 0 0; font-size: 0.95rem; line-height: 2.4;">
+            <span style="font-family: 'IBM Plex Mono', monospace; color: #C9B48A;">Quick courses:</span>
+            <a href="/courses/cs101" style="color: #F3EAD2; border: 1px solid rgba(169,126,47,0.8); border-radius: 999px; padding: 7px 14px; margin: 0 3px; text-decoration: none; font-family: 'IBM Plex Mono', monospace;">CS101</a>
+            <a href="/courses/mth101" style="color: #F3EAD2; border: 1px solid rgba(169,126,47,0.8); border-radius: 999px; padding: 7px 14px; margin: 0 3px; text-decoration: none; font-family: 'IBM Plex Mono', monospace;">MTH101</a>
+            <a href="/courses/eng101" style="color: #F3EAD2; border: 1px solid rgba(169,126,47,0.8); border-radius: 999px; padding: 7px 14px; margin: 0 3px; text-decoration: none; font-family: 'IBM Plex Mono', monospace;">ENG101</a>
+            <a href="/courses/psy101" style="color: #F3EAD2; border: 1px solid rgba(169,126,47,0.8); border-radius: 999px; padding: 7px 14px; margin: 0 3px; text-decoration: none; font-family: 'IBM Plex Mono', monospace;">PSY101</a>
+            <a href="/courses/mgt101" style="color: #F3EAD2; border: 1px solid rgba(169,126,47,0.8); border-radius: 999px; padding: 7px 14px; margin: 0 3px; text-decoration: none; font-family: 'IBM Plex Mono', monospace;">MGT101</a>
+          </p>
+          <p style="font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; color: #C9B48A; margin: 1rem 0 0;">Search → Packet → Practice → Revision</p>
+        </section>
+        <section aria-label="Library register" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0; margin-top: 1.4rem; background: #FBF8EF; border: 1.5px solid #C9B48A; border-radius: 14px; overflow: hidden;">
+          <div style="padding: 1.1rem 1.2rem;"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 1.7rem; font-weight: 600; color: #1E2A30;">${totalPackMcqs.toLocaleString()}</div><div style="font-weight: 600; color: #1E2A30;">MCQs in packs</div><div style="font-size: 0.85rem; color: #46545C;">${NEW_MCQS_ADDED.toLocaleString()} newly added</div></div>
+          <div style="padding: 1.1rem 1.2rem;"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 1.7rem; font-weight: 600; color: #1E2A30;">${totalPacks.toLocaleString()}</div><div style="font-weight: 600; color: #1E2A30;">Prep packs</div><div style="font-size: 0.85rem; color: #46545C;">${midtermPacks.toLocaleString()} midterm · ${finaltermPacks.toLocaleString()} finalterm</div></div>
+          <div style="padding: 1.1rem 1.2rem;"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 1.7rem; font-weight: 600; color: #1E2A30;">${courses.length.toLocaleString()}</div><div style="font-weight: 600; color: #1E2A30;">VU courses</div><div style="font-size: 0.85rem; color: #46545C;">${prepCourses.toLocaleString()} with prep packs</div></div>
+          <div style="padding: 1.1rem 1.2rem;"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 1.7rem; font-weight: 600; color: #1E2A30;">${TOTAL_RESOURCES.toLocaleString()}</div><div style="font-weight: 600; color: #1E2A30;">Study documents</div><div style="font-size: 0.85rem; color: #46545C;">papers · handouts · solutions</div></div>
+          <div style="padding: 1.1rem 1.2rem;"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 1.7rem; font-weight: 600; color: #1E2A30;">${TOTAL_GUIDES.toLocaleString()}</div><div style="font-weight: 600; color: #1E2A30;">Study guides</div><div style="font-size: 0.85rem; color: #46545C;">one per subject</div></div>
+        </section>
+        <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; margin-top: 1.4rem;">
+          <a href="/prep-hub" style="display: block; background: linear-gradient(165deg, #7D5A36, #6E4F30 55%, #5B3F24); border: 1.5px solid #6E4F30; border-radius: 12px; padding: 1.6rem; text-decoration: none; text-align: center;">
+            <span style="display: block; background: #F4EFE3; border: 1.5px solid #A97E2F; border-radius: 6px; padding: 1rem; color: #1E2A30;"><span style="display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; letter-spacing: 0.16em; color: #7D5E22;">MIDTERM DRAWER</span><span style="display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2.6rem; line-height: 1.1;">${midtermPacks.toLocaleString()} packs</span></span>
+            <span style="display: block; margin-top: 1rem; color: #F7EFDB;">Open the drawer →</span>
           </a>
-        </div>
-        <p style="font-size: 0.85rem; font-weight: 700; letter-spacing: 0.12em; color: #1d4ed8; margin-bottom: 0.5rem;">
-          VIRTUAL UNIVERSITY ACADEMIC STUDIO &middot; ${courses.length} COURSES &middot; ${TOTAL_RESOURCES.toLocaleString()} VERIFIED DOCUMENTS
-        </p>
-        <h1 style="font-size: 2.35rem; font-weight: 900; color: #0f172a; margin-bottom: 0.75rem; line-height: 1.2;">
-          Solved Past Papers, Handouts &amp; Interactive Exam Practice
-        </h1>
-        <p style="font-size: 1.15rem; color: #475569; max-width: 850px; line-height: 1.6;">
-          Official MIHORA TECH academic repository offering 28,328+ verified study documents for all ${courses.length}+ Virtual University of Pakistan courses. Access <strong>VU Assignment Solution 2026 (Latest Session)</strong>, Moaaz &amp; Waqar Siddhu solved midterm &amp; final papers, lecture handouts, and quizzes with 100% direct high-speed links.
-        </p>
-        <p style="font-size: 1rem; color: #475569; max-width: 850px; line-height: 1.6; margin-top: 0.75rem;">
-          Instant downloads for Virtual University solved papers (Moaaz &amp; Waqar Siddhu), official handouts, 2026 assignment guides, and interactive subject MCQ quizzes.
+          <a href="/prep-hub" style="display: block; background: linear-gradient(165deg, #7D5A36, #6E4F30 55%, #5B3F24); border: 1.5px solid #6E4F30; border-radius: 12px; padding: 1.6rem; text-decoration: none; text-align: center;">
+            <span style="display: block; background: #F4EFE3; border: 1.5px solid #A97E2F; border-radius: 6px; padding: 1rem; color: #1E2A30;"><span style="display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; letter-spacing: 0.16em; color: #7D5E22;">FINALTERM DRAWER</span><span style="display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2.6rem; line-height: 1.1;">${finaltermPacks.toLocaleString()} packs</span></span>
+            <span style="display: block; margin-top: 1rem; color: #F7EFDB;">Open the drawer →</span>
+          </a>
+        </section>
+        <p style="margin-top: 1.4rem; font-size: 1rem; color: #46545C; line-height: 1.7;">
+          Official MIHORA TECH academic repository offering ${TOTAL_RESOURCES.toLocaleString()}+ verified study documents for all ${courses.length}+ Virtual University of Pakistan courses. Access <strong>VU Assignment Solution 2026 (Latest Session)</strong>, Moaaz &amp; Waqar Siddhu solved midterm &amp; final papers, lecture handouts, and quizzes with 100% direct high-speed links. <a href="/study-guides" style="color: #38602E; font-weight: 700;">${TOTAL_GUIDES.toLocaleString()} midterm study guides</a> — one per subject.
         </p>
 
         <!-- Hero quick collections (prerendered from Hero.tsx — real links for crawlers) -->
@@ -367,9 +397,9 @@ const fullHtml = `<!doctype html>
         <!-- Hero studio dock (prerendered from Hero.tsx) -->
         <div style="margin-top: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
           <div style="padding: 1.25rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">
-            <p style="font-size: 0.8rem; font-weight: 700; color: #0284c7;">${totalMcqQuestions.toLocaleString()} MCQs</p>
+            <p style="font-size: 0.8rem; font-weight: 700; color: #0284c7;">${totalPackMcqs.toLocaleString()} pack MCQs</p>
             <h2 style="font-size: 1.15rem; font-weight: 800; color: #0f172a; margin-top: 0.35rem;"><a href="/mcqs" style="color: #0f172a; text-decoration: none;">Interactive MCQ Studio</a></h2>
-            <p style="color: #475569; line-height: 1.6; font-size: 0.95rem; margin-top: 0.35rem;">Practice ${mcqSets.length} verified subject banks with 45s timed mock exams and rapid flash-sheets.</p>
+            <p style="color: #475569; line-height: 1.6; font-size: 0.95rem; margin-top: 0.35rem;">Practice ${totalPacks.toLocaleString()} verified prep packs with 45s timed mock exams and rapid flash-sheets.</p>
           </div>
           <div style="padding: 1.25rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">
             <p style="font-size: 0.8rem; font-weight: 700; color: #b45309;">${totalSubjectiveQuestions.toLocaleString()} Q&amp;As</p>
@@ -484,7 +514,7 @@ const fullHtml = `<!doctype html>
                 Where can I get Moaaz and Waqar Siddhu solved midterm and final past papers?
               </h3>
               <p style="color: #475569; line-height: 1.6; font-size: 0.95rem;">
-                MIHORA VU hosts over 28,328 verified documents including complete Moaaz and Waqar Siddhu past paper collections for all ${courses.length} VU subjects, available via direct download without registration.
+                MIHORA VU hosts over ${TOTAL_RESOURCES.toLocaleString()} verified documents including complete Moaaz and Waqar Siddhu past paper collections for all ${courses.length} VU subjects, available via direct download without registration.
               </p>
             </div>
             <div style="padding: 1.25rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">

@@ -1675,3 +1675,301 @@ button.qopt:disabled {
 .dark .qshell__footer {
   border-top-color: #1e293b;
 }
+
+/* ==========================================================================
+   Hybrid design system — Celestial Navigation (62) × Seed Library (103)
+   Stage 1, Dec 2026. One system for every later stage: vellum chart-room
+   ground, ink panels, brass rules/frames, germ-green actions, twine and
+   packet paper. Motion merges both specs: great-circle route draw,
+   waypoint reveals, compass bearing, variable-star twinkle (62) with
+   drawer-pull reveals, packet stagger/tilt, germination scrub and root
+   progress line (103). Transform/opacity only; one rAF loop drives the
+   scrubbed custom properties; content is visible without JS; reduced
+   motion gets the fully lit static variant.
+   ========================================================================== */
+:root {
+  --vellum: #efe6d0;
+  --vellum-deep: #e2d5b8;
+  --vellum-dim: #cfc3a8;
+  --packet: #f4efe3;
+  --packet-bright: #fbf8ef;
+  --ink: #1e2a30;
+  --ink-deep: #14202a;
+  --ink-soft: #46545c;
+  --brass: #a97e2f;
+  --brass-deep: #7d5e22;
+  --brass-bright: #c49a4a;
+  --teal-chart: #4e7a72;
+  --teal-deep: #33524c;
+  --germ-green: #4c7a3f;
+  --germ-deep: #38602e;
+  --drawer-oak: #6e4f30;
+  --pencil: #4a4238;
+  --twine: #c9b48a;
+  --stamp-red: #a63d2a;
+  --vermilion: #c8451b;
+  --font-sans: 'Archivo', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --ease-sight: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-plot: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-settle: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --ease-drift: cubic-bezier(0.45, 0, 0.55, 1);
+  --route-progress: 1;
+  --germ-progress: 1;
+  --hybrid-scroll: 0;
+}
+html { background-color: #f6f0df; }
+body { background-color: #f6f0df; color: var(--ink); }
+h1, h2 { letter-spacing: -0.01em; }
+.bg-celestial-canvas {
+  background-color: #f6f0df;
+  background-image:
+    radial-gradient(ellipse 75% 42% at 15% 0%, rgba(169, 126, 47, 0.07), transparent 62%),
+    radial-gradient(ellipse 60% 38% at 85% 4%, rgba(78, 122, 114, 0.06), transparent 60%),
+    radial-gradient(rgba(30, 42, 48, 0.045) 1px, transparent 1px);
+  background-size: auto, auto, 40px 40px;
+}
+.bg-studio-stage {
+  background-color: var(--ink-deep);
+  background-image:
+    radial-gradient(ellipse 85% 58% at 50% -18%, rgba(78, 122, 114, 0.28), transparent 72%),
+    radial-gradient(ellipse 48% 42% at 88% 12%, rgba(196, 154, 74, 0.14), transparent 66%),
+    radial-gradient(rgba(239, 230, 208, 0.05) 1px, transparent 1px);
+  background-size: auto, auto, 34px 34px;
+}
+.hybrid-display { font-family: var(--font-display); font-weight: 600; }
+.hybrid-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.hybrid-eyebrow {
+  font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass-deep);
+}
+.dark .hybrid-eyebrow { color: var(--brass-bright); }
+
+/* --- Banner: slim ink strip, star shimmer, gold pill --- */
+.hybrid-banner {
+  position: relative; overflow: hidden; background: var(--ink-deep); color: #f3ead2;
+  border-bottom: 1px solid rgba(196, 154, 74, 0.45);
+}
+.hybrid-banner::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 40%, rgba(243, 234, 210, 0.9), transparent),
+    radial-gradient(1px 1px at 38% 70%, rgba(243, 234, 210, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 64% 30%, rgba(196, 154, 74, 0.9), transparent),
+    radial-gradient(1px 1px at 86% 65%, rgba(243, 234, 210, 0.8), transparent);
+  animation: hybrid-twinkle 3.6s var(--ease-drift) infinite;
+}
+@keyframes hybrid-twinkle { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+.hybrid-banner-pill {
+  display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px;
+  padding: 0.45rem 1rem; border-radius: 999px; background: var(--brass-bright);
+  color: #241a05; font-weight: 700; white-space: nowrap;
+  transition: transform 180ms var(--ease-sight), background-color 180ms ease;
+}
+.hybrid-banner-pill:hover { transform: translateY(-1px); background: #d8ae5c; }
+
+/* --- Header: packet paper, brass rule, seed-packet stripe --- */
+.hybrid-header { background: var(--packet-bright); border-bottom: 1px solid var(--twine); }
+.dark .hybrid-header { background: #0d1622; border-bottom-color: #2a3a4a; }
+.hybrid-stripe {
+  height: 5px;
+  background: repeating-linear-gradient(90deg, var(--germ-green) 0 46px, var(--brass) 46px 92px, var(--teal-chart) 92px 138px, var(--twine) 138px 184px);
+}
+.hybrid-navlink {
+  position: relative; display: inline-flex; align-items: center; min-height: 44px;
+  padding: 0.35rem 0.15rem; font-size: 0.9375rem; font-weight: 550; color: var(--ink-soft);
+  white-space: nowrap; transition: color 160ms ease;
+}
+.hybrid-navlink::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px;
+  background: var(--brass); transform: scaleX(0); transform-origin: left;
+  transition: transform 260ms var(--ease-sight);
+}
+.hybrid-navlink:hover { color: var(--ink); }
+.hybrid-navlink:hover::after, .hybrid-navlink.is-active::after { transform: scaleX(1); }
+.hybrid-navlink.is-active { color: var(--ink); font-weight: 700; }
+.hybrid-navlink.is-active::before { content: '✦'; margin-right: 0.3rem; color: var(--brass-deep); font-size: 0.75rem; }
+.dark .hybrid-navlink { color: #b9c5d8; }
+.dark .hybrid-navlink:hover, .dark .hybrid-navlink.is-active { color: #f1f5f9; }
+.dark .hybrid-navlink.is-active::before { color: var(--brass-bright); }
+.hybrid-start {
+  display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px;
+  padding: 0.55rem 1.05rem; border-radius: 10px; background: var(--germ-green);
+  color: #fff; font-weight: 700; font-size: 0.9375rem; white-space: nowrap;
+  box-shadow: 0 6px 16px -8px rgba(56, 96, 46, 0.8);
+  transition: transform 180ms var(--ease-sight), background-color 180ms ease;
+}
+.hybrid-start:hover { background: var(--germ-deep); transform: translateY(-1px); }
+.hybrid-start:active { transform: scale(0.97); }
+/* Brass label holder (Seed Library) — dropdown + drawer section labels */
+.hybrid-label-holder {
+  display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.3rem 0.8rem;
+  border: 1.5px solid var(--brass); border-radius: 4px; background: var(--packet);
+  font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass-deep);
+  box-shadow: inset 0 0 0 2px var(--packet-bright), 0 1px 3px rgba(30, 42, 48, 0.15);
+}
+.dark .hybrid-label-holder { background: #132242; color: var(--brass-bright); box-shadow: inset 0 0 0 2px #0d1622; }
+.hybrid-compass { animation: hybrid-compass-turn 46s linear infinite; transform-origin: center; }
+@keyframes hybrid-compass-turn { to { transform: rotate(360deg); } }
+
+/* --- Brass-framed chart panel + sighting hover --- */
+.hybrid-chart-frame {
+  position: relative; border: 1.5px solid var(--brass); border-radius: 14px;
+  box-shadow: inset 0 0 0 5px rgba(169, 126, 47, 0.14), 0 24px 50px -24px rgba(20, 32, 42, 0.55);
+}
+.hybrid-sight { position: relative; }
+.hybrid-sight::before, .hybrid-sight::after {
+  content: ''; position: absolute; width: 18px; height: 18px; opacity: 0;
+  transition: opacity 200ms ease, transform 260ms var(--ease-sight); pointer-events: none; z-index: 2;
+}
+.hybrid-sight::before { top: 8px; left: 8px; border-top: 2px solid var(--brass-bright); border-left: 2px solid var(--brass-bright); transform: translate(4px, 4px); }
+.hybrid-sight::after { bottom: 8px; right: 8px; border-bottom: 2px solid var(--brass-bright); border-right: 2px solid var(--brass-bright); transform: translate(-4px, -4px); }
+.hybrid-sight:hover::before, .hybrid-sight:hover::after, .hybrid-sight:focus-visible::before, .hybrid-sight:focus-visible::after { opacity: 1; transform: translate(0, 0); }
+
+/* --- Great-circle route (scroll-scrubbed line-draw) --- */
+.hybrid-route-path {
+  stroke-dasharray: 6 7;
+  stroke-dashoffset: calc((1 - var(--route-progress)) * 900);
+}
+.hybrid-route-solid {
+  stroke-dasharray: 900;
+  stroke-dashoffset: calc((1 - var(--route-progress)) * 900);
+}
+.hybrid-waypoint { transition: opacity 400ms ease; }
+.hybrid-star { animation: hybrid-twinkle 3.2s var(--ease-drift) infinite; }
+
+/* --- Stats register: ruled ledger rows --- */
+.hybrid-register {
+  background: var(--packet-bright); border: 1.5px solid var(--twine); border-radius: 14px;
+  box-shadow: 0 14px 34px -22px rgba(30, 42, 48, 0.45);
+}
+.dark .hybrid-register { background: #0f1b2e; border-color: #24344d; }
+.hybrid-register-cell { padding: 1.1rem 1.2rem; }
+.hybrid-register-cell + .hybrid-register-cell { border-left: 1px solid var(--vellum-deep); }
+.dark .hybrid-register-cell + .hybrid-register-cell { border-left-color: #24344d; }
+@media (max-width: 767px) {
+  .hybrid-register-cell + .hybrid-register-cell { border-left: 0; border-top: 1px solid var(--vellum-deep); }
+  .dark .hybrid-register-cell + .hybrid-register-cell { border-top-color: #24344d; }
+}
+
+/* --- Catalogue drawers (Prep Hub) --- */
+.hybrid-drawer {
+  position: relative; display: block; border-radius: 12px; overflow: hidden;
+  border: 1.5px solid var(--drawer-oak); color: #f7efdb;
+  background: linear-gradient(165deg, #7d5a36 0%, var(--drawer-oak) 55%, #5b3f24 100%);
+  box-shadow: inset 0 1px 0 rgba(247, 239, 219, 0.25), inset 0 -14px 24px rgba(0, 0, 0, 0.28), 0 18px 36px -20px rgba(30, 42, 48, 0.6);
+  transition: transform 320ms var(--ease-sight), box-shadow 320ms ease;
+}
+.hybrid-drawer:hover { transform: translateY(-4px); box-shadow: inset 0 1px 0 rgba(247, 239, 219, 0.3), inset 0 -10px 20px rgba(0, 0, 0, 0.24), 0 26px 44px -20px rgba(30, 42, 48, 0.65); }
+.hybrid-drawer-pull {
+  width: 92px; height: 16px; margin: 0 auto; border-radius: 0 0 10px 10px;
+  border: 2px solid var(--brass-bright); border-top: 0;
+  background: linear-gradient(180deg, rgba(196, 154, 74, 0.35), rgba(196, 154, 74, 0.08));
+  transition: transform 320ms var(--ease-settle);
+}
+.hybrid-drawer:hover .hybrid-drawer-pull { transform: translateY(3px); }
+.hybrid-drawer-label {
+  background: var(--packet); color: var(--ink); border: 1.5px solid var(--brass);
+  border-radius: 6px; box-shadow: inset 0 0 0 3px var(--packet-bright);
+}
+
+/* --- Seed-packet course cards --- */
+.hybrid-packet {
+  position: relative; display: flex; flex-direction: column; height: 100%;
+  background: var(--packet-bright); border: 1.5px solid var(--twine); border-radius: 10px;
+  padding: 1.15rem 1.15rem 1rem; color: var(--ink);
+  box-shadow: 0 10px 26px -18px rgba(30, 42, 48, 0.5);
+  transition: transform 300ms var(--ease-sight), border-color 200ms ease, box-shadow 300ms ease;
+}
+.hybrid-packet::before {
+  content: ''; position: absolute; inset: 5px; border: 1px dashed rgba(169, 126, 47, 0.45);
+  border-radius: 7px; pointer-events: none;
+}
+.hybrid-packet:hover { transform: translateY(-3px) rotate(-0.5deg); border-color: var(--brass); box-shadow: 0 20px 36px -18px rgba(30, 42, 48, 0.55); }
+.dark .hybrid-packet { background: #0f1b2e; border-color: #24344d; color: #e8eef7; }
+.hybrid-sowing-row {
+  display: flex; justify-content: space-between; gap: 1rem; padding: 0.32rem 0;
+  border-bottom: 1px dotted var(--vellum-dim); font-family: var(--font-mono); font-size: 0.8125rem;
+}
+.dark .hybrid-sowing-row { border-bottom-color: #24344d; }
+.hybrid-donor-note { font-family: var(--font-display); font-style: italic; color: var(--pencil); }
+.dark .hybrid-donor-note { color: #b9c5d8; }
+
+/* --- Germination / root progress (Seed) × waypoint route (Celestial) --- */
+.hybrid-root-line { position: relative; }
+.hybrid-root-line::before {
+  content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
+  background: repeating-linear-gradient(180deg, var(--twine) 0 6px, transparent 6px 12px);
+  transform: translateX(-50%);
+}
+.hybrid-root-grow {
+  position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; border-radius: 3px;
+  background: linear-gradient(180deg, var(--germ-green), var(--teal-chart));
+  transform: translateX(-50%) scaleY(var(--germ-progress)); transform-origin: top;
+}
+.hybrid-seed-dot {
+  width: 46px; height: 46px; border-radius: 999px; display: flex; align-items: center; justify-content: center;
+  background: var(--packet-bright); border: 2px solid var(--brass); color: var(--germ-deep);
+  box-shadow: 0 8px 20px -10px rgba(30, 42, 48, 0.55); position: relative; z-index: 1;
+}
+.dark .hybrid-seed-dot { background: #132242; color: #8fce7d; }
+
+/* --- Reveal choreography: drawer-pull (103) + waypoint rise (62) ---
+   Content is visible by default (no-JS complete). Only when JS adds
+   .hybrid-motion (and not reduced-motion) do reveals start hidden;
+   a 900ms watchdog in HybridMotion reveals anything the observer missed. */
+html.hybrid-motion [data-reveal]:not(.is-visible) { opacity: 0; transform: translateY(32px); }
+html.hybrid-motion [data-reveal='waypoint']:not(.is-visible) { transform: translateY(8px); }
+html.hybrid-motion [data-reveal='packet']:not(.is-visible) { transform: translateY(32px) rotate(0.6deg); }
+[data-reveal] {
+  transition: opacity 650ms var(--ease-sight), transform 650ms var(--ease-sight);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* --- Borrow-slip ruled surface, stamp, empty drawer, skeleton --- */
+.hybrid-borrow-slip {
+  background: var(--packet-bright);
+  background-image: repeating-linear-gradient(180deg, transparent 0 31px, rgba(169, 126, 47, 0.16) 31px 32px);
+  border: 1.5px solid var(--twine); border-radius: 10px;
+}
+.dark .hybrid-borrow-slip { background-color: #0f1b2e; border-color: #24344d; }
+.hybrid-stamp {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem; border: 2px solid var(--stamp-red);
+  border-radius: 4px; color: var(--stamp-red); font-family: var(--font-mono); font-size: 0.75rem;
+  font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; transform: rotate(-2deg);
+}
+.hybrid-empty-drawer {
+  border: 1.5px dashed var(--twine); border-radius: 12px; background: rgba(244, 239, 227, 0.6);
+  color: var(--ink-soft); text-align: center; padding: 2rem 1.25rem;
+}
+.dark .hybrid-empty-drawer { background: rgba(15, 27, 46, 0.6); color: #b9c5d8; border-color: #24344d; }
+.hybrid-skeleton {
+  background: linear-gradient(100deg, var(--vellum) 40%, var(--packet-bright) 50%, var(--vellum) 60%);
+  background-size: 200% 100%; animation: hybrid-skeleton-drift 1.6s var(--ease-drift) infinite; border-radius: 8px;
+}
+@keyframes hybrid-skeleton-drift { from { background-position: 120% 0; } to { background-position: -80% 0; } }
+
+/* --- Colophon footer rule + registration-cross page transition --- */
+.hybrid-colophon-rule { height: 3px; background: linear-gradient(90deg, transparent, var(--brass) 18%, var(--brass-bright) 50%, var(--brass) 82%, transparent); transform-origin: left; }
+.hybrid-page { animation: hybrid-register-in 420ms var(--ease-sight); }
+@keyframes hybrid-register-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.hybrid-knot { transition: transform 220ms var(--ease-settle); }
+.hybrid-knot:active { transform: scale(0.94) rotate(-1deg); }
+
+/* --- Dark: ink chart-room --- */
+.dark body, html.dark body { background-color: #0a1328; }
+.dark .bg-celestial-canvas { background-color: #070d1a; }
+
+/* --- Reduced motion: fully lit, static, complete --- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hybrid-banner::before, .hybrid-star, .hybrid-compass, .hybrid-skeleton { animation: none !important; }
+  [data-reveal] { transition: none !important; opacity: 1 !important; transform: none !important; }
+  .hybrid-route-path, .hybrid-route-solid { stroke-dashoffset: 0 !important; }
+  .hybrid-root-grow { transform: translateX(-50%) scaleY(1) !important; }
+  .hybrid-packet:hover, .hybrid-drawer:hover, .hybrid-start:hover, .hybrid-banner-pill:hover { transform: none; }
+  .hybrid-page { animation: none; }
+}
