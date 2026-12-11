@@ -182,7 +182,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
     return (
       <article
         key={`${section}-${course.courseCode}`}
-        className="celestial-top-glint card-celestial rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between gap-4"
+        className="celestial-top-glint card-celestial rounded-2xl border border-slate-200/90 p-5 flex flex-col gap-4"
       >
         <div className="space-y-2.5">
           <div className="flex items-baseline justify-between gap-2">

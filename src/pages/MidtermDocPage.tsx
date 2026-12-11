@@ -21,7 +21,7 @@ import {
   SlidersHorizontal,
   X,
 } from 'lucide-react';
-import { QuizOption, QuizFeedback, QuizProgress, QuizResults, QuizReveal, QuizShell } from '../components/quiz';
+import { MasteryRing, QuizOption, QuizFeedback, QuizProgress, QuizResults, QuizReveal, QuizShell } from '../components/quiz';
 import type { QuizOptionState, QuizTopicBreakdown } from '../components/quiz';
 import { MidtermDocPayload } from '../types/midterm';
 import { NotFoundPage } from './NotFoundPage';
@@ -82,6 +82,10 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
   // Study / Interactive controls
   const [mcqMode, setMcqMode] = useState<'study' | 'quiz'>('study');
   const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});
+  // "Finish Self-Test": the visitor ends the self-test early so the results
+  // screen (Retry Missed Only / Retake Self-Test) is reachable without
+  // answering every question in the pack — including a filtered/short set.
+  const [selfTestFinished, setSelfTestFinished] = useState<boolean>(false);
   const [subMode, setSubMode] = useState<'transcript' | 'recall'>('transcript');
   const [revealedSubIds, setRevealedSubIds] = useState<Set<number>>(new Set());
 
@@ -205,13 +209,25 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
   // Self-test timer: started when the visitor enters quiz mode, so the
   // results screen can show real elapsed time (no timer existed before).
   const quizStartRef = useRef<number | null>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (mcqMode === 'quiz' && quizStartRef.current === null) {
       quizStartRef.current = Date.now();
     } else if (mcqMode === 'study') {
       quizStartRef.current = null;
+      // Leaving quiz mode discards any early finish, so a fresh self-test
+      // starts clean when the visitor returns to quiz mode.
+      setSelfTestFinished(false);
     }
   }, [mcqMode]);
+
+  // When the visitor finishes the self-test early (Finish button), scroll
+  // the results screen into view so it is immediately visible.
+  useEffect(() => {
+    if (selfTestFinished) {
+      resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [selfTestFinished]);
 
   // Per-topic breakdown for the self-test results screen (display
   // aggregation only; null-answer questions are unscored, as above).
@@ -233,6 +249,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
   // "Retry missed only": clear answers for the missed/unanswered scored
   // questions, keep the correct ones, restart the timer for the retry.
   const handleRetryMissed = () => {
+    setSelfTestFinished(false);
     const mcqs = docData?.mcqs;
     if (!mcqs) return;
     setQuizAnswers((prev) => {
@@ -252,16 +269,35 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
   };
 
   const handleRetakeSelfTest = () => {
+    setSelfTestFinished(false);
     setQuizAnswers({});
     quizStartRef.current = Date.now();
   };
 
+  // "Finish Self-Test": end the self-test early so the results screen
+  // (with Retry Missed Only / Retake Self-Test) is reachable without
+  // answering every question in the pack — including a filtered/short set.
+  const handleFinishSelfTest = () => {
+    setSelfTestFinished(true);
+  };
+
   const selfTestComplete =
-    mcqMode === 'quiz' && quizStats.scoredTotal > 0 && quizStats.answered === quizStats.total;
+    mcqMode === 'quiz' &&
+    quizStats.scoredTotal > 0 &&
+    (quizStats.answered === quizStats.total || selfTestFinished);
   const selfTestUsedSecs =
     quizStartRef.current !== null
       ? Math.max(0, Math.floor((Date.now() - quizStartRef.current) / 1000))
       : 0;
+
+  // Subjective mastery (shared MasteryRing): share of answers revealed.
+  // Transcript mode reveals everything, so it reads 100%; recall mode
+  // tracks the visitor's own reveals. Same ring as the MCQ/subjective
+  // studios — one mastery system across every quiz surface.
+  const subTotal = docData?.subjective?.length || 0;
+  const subRevealedCount = subMode === 'transcript' ? subTotal : revealedSubIds.size;
+  const subMasteryPct =
+    subTotal > 0 ? Math.round((subRevealedCount / subTotal) * 100) : 0;
 
   const handleCopyLink = async () => {
     if (!entry) return;
@@ -500,19 +536,33 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                 </div>
 
                 {mcqMode === 'quiz' && (
-                  <div className="flex items-center justify-between pt-1 text-xs text-slate-600">
-                    <span className="tabular-nums">
-                      Answered {quizStats.answered} of {quizStats.total}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setQuizAnswers({})}
-                      className="inline-flex items-center gap-1 text-blue-700 hover:underline font-semibold cursor-pointer"
-                    >
-                      <RotateCcw className="w-3 h-3" />
-                      <span>Reset</span>
-                    </button>
-                  </div>
+                  <>
+                    <div className="flex items-center justify-between pt-1 text-xs text-slate-600">
+                      <span className="tabular-nums">
+                        Answered {quizStats.answered} of {quizStats.total}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setQuizAnswers({});
+                          setSelfTestFinished(false);
+                        }}
+                        className="inline-flex items-center gap-1 text-blue-700 hover:underline font-semibold cursor-pointer"
+                      >
+                        <RotateCcw className="w-3 h-3" />
+                        <span>Reset</span>
+                      </button>
+                    </div>
+                    {quizStats.answered > 0 && !selfTestComplete && (
+                      <button
+                        type="button"
+                        onClick={handleFinishSelfTest}
+                        className="w-full min-h-[44px] px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold transition-colors cursor-pointer"
+                      >
+                        Finish Self-Test — See Results
+                      </button>
+                    )}
+                  </>
                 )}
               </div>
             ) : (
@@ -563,6 +613,28 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                     </button>
                   </div>
                 )}
+                {/* Subjective mastery — the shared MasteryRing, same system
+                    as the MCQ/subjective studios, so the pack page shows
+                    mastery progress instead of only a linear bar. */}
+                <div className="flex items-center gap-4 pt-2 border-t border-slate-100">
+                  <MasteryRing
+                    percent={subMasteryPct}
+                    size={72}
+                    strokeWidth={6}
+                    trackColor="#E2E8F0"
+                    strokeColor={subMasteryPct >= 70 ? '#059669' : '#D97706'}
+                    labelColor="text-slate-950"
+                    sublabel="Revealed"
+                  />
+                  <div className="min-w-0">
+                    <div className="text-xs font-bold text-slate-900 tabular-nums">
+                      {subRevealedCount} of {subTotal} answers revealed
+                    </div>
+                    <p className="text-[12px] text-slate-500 leading-snug">
+                      Reveal answers to build mastery — same ring as the MCQ studio.
+                    </p>
+                  </div>
+                </div>
               </div>
             )}
 
@@ -733,21 +805,23 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
               )}
 
               {selfTestComplete && (
-                <QuizResults
-                  correct={quizStats.correct}
-                  total={quizStats.scoredTotal}
-                  wrong={quizStats.wrong}
-                  unanswered={quizStats.unansweredScored}
-                  usedSecs={selfTestUsedSecs}
-                  topics={quizTopicBreakdown}
-                  missedCount={quizStats.wrong + quizStats.unansweredScored}
-                  onRetryMissed={
-                    quizStats.wrong + quizStats.unansweredScored > 0 ? handleRetryMissed : undefined
-                  }
-                  onRetake={handleRetakeSelfTest}
-                  retakeLabel="Retake Self-Test"
-                  heading={`${entry.courseCode} Self-Test Result`}
-                />
+                <div ref={resultsRef} className="scroll-mt-24">
+                  <QuizResults
+                    correct={quizStats.correct}
+                    total={quizStats.scoredTotal}
+                    wrong={quizStats.wrong}
+                    unanswered={quizStats.unansweredScored}
+                    usedSecs={selfTestUsedSecs}
+                    topics={quizTopicBreakdown}
+                    missedCount={quizStats.wrong + quizStats.unansweredScored}
+                    onRetryMissed={
+                      quizStats.wrong + quizStats.unansweredScored > 0 ? handleRetryMissed : undefined
+                    }
+                    onRetake={handleRetakeSelfTest}
+                    retakeLabel="Retake Self-Test"
+                    heading={`${entry.courseCode} Self-Test Result`}
+                  />
+                </div>
               )}
 
               {filteredMcqs.length === 0 ? (
@@ -863,6 +937,17 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                       </div>
                     );
                   })}
+                  {mcqMode === 'quiz' && quizStats.answered > 0 && !selfTestComplete && (
+                    <div className="pt-2">
+                      <button
+                        type="button"
+                        onClick={handleFinishSelfTest}
+                        className="w-full min-h-[44px] px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold transition-colors cursor-pointer"
+                      >
+                        Finish Self-Test — See Results
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
             </>
