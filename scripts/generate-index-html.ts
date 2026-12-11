@@ -19,6 +19,20 @@ const totalMcqQuestions = mcqSets.reduce((s, x) => s + x.questions.length, 0);
 const totalSubjectiveQuestions = subjectiveSets.reduce((s, x) => s + x.questions.length, 0);
 const TOTAL_RESOURCES = 28328;
 
+// Pack-bank MCQ total + pack count, computed from the same prep index the
+// Prep Hub uses (never hardcoded): 161,090 MCQs across 975 packs.
+// NEW_MCQS_ADDED is the verified PR #37 figure (11 Dec 2026): 111,667 new
+// MCQs added, growing the bank from 49,423 to 161,090.
+const midtermIndex: Array<{ kind: string; itemCount: number }> = JSON.parse(
+  fs.readFileSync(path.resolve('src/data/midterm-prep-index.json'), 'utf-8')
+);
+const totalPackMcqs = midtermIndex.reduce(
+  (s, e) => s + (e.kind === 'mcqs' ? e.itemCount : 0),
+  0
+);
+const totalPacks = midtermIndex.length;
+const NEW_MCQS_ADDED = 111667;
+
 const TOP_FEATURED = [
   'CS101', 'CS201', 'CS301', 'CS302', 'CS401', 'CS402', 'CS403', 'CS501', 'CS502', 'CS504',
   'CS506', 'CS601', 'CS602', 'CS604', 'CS605', 'CS607', 'CS610', 'CS619', 'MTH101', 'MTH202',
@@ -318,6 +332,15 @@ const fullHtml = `<!doctype html>
       </header>
 
       <main style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <!-- New-content announcement — top of the homepage, above the eyebrow.
+             Pack-bank total is computed from the prep index; the newly-added
+             figure is the verified PR #37 literal. Links to /prep-hub. -->
+        <div style="text-align: center; margin-bottom: 1rem;">
+          <a href="/prep-hub" style="display: inline-block; max-width: 100%; padding: 0.55rem 1.1rem; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 9999px; color: #92400e; font-size: 0.95rem; font-weight: 600; text-decoration: none; line-height: 1.5;">
+            <span style="display: inline-block; padding: 0.1rem 0.5rem; background: #fbbf24; color: #451a03; font-size: 0.7rem; font-weight: 800; border-radius: 9999px; letter-spacing: 0.08em; margin-right: 0.5rem;">NEW</span>
+            <strong style="color: #451a03;">${totalPackMcqs.toLocaleString()}</strong> MCQs now live — including <strong style="color: #451a03;">${NEW_MCQS_ADDED.toLocaleString()}</strong> newly added across <strong style="color: #451a03;">${totalPacks.toLocaleString()}</strong> midterm &amp; finalterm packs &rarr; Browse packs
+          </a>
+        </div>
         <p style="font-size: 0.85rem; font-weight: 700; letter-spacing: 0.12em; color: #1d4ed8; margin-bottom: 0.5rem;">
           VIRTUAL UNIVERSITY ACADEMIC STUDIO &middot; ${courses.length} COURSES &middot; ${TOTAL_RESOURCES.toLocaleString()} VERIFIED DOCUMENTS
         </p>

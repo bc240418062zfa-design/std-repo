@@ -15,6 +15,7 @@ import { Course } from '../types';
 import { trackFormSubmit, trackSearch } from '../utils/analytics';
 import { mcqSets } from '../data/mcqs';
 import { subjectiveSets } from '../data/subjective';
+import { getAllMidtermPrepEntries } from '../utils/midtermPrep';
 import {
   AnimatedButton,
   AnimatedCounter,
@@ -46,6 +47,11 @@ const ROTATING_HINTS = [
   'Press "/" to jump to instant search...'
 ];
 
+// Newly added MCQs (verified PR #37 figure, 11 Dec 2026): 111,667 new MCQs
+// added, growing the pack bank from 49,423 to 161,090. A historical fact,
+// not derivable from the current index — kept as a named literal.
+const NEW_MCQS_ADDED = 111667;
+
 export const Hero: React.FC<HeroProps> = ({
   query,
   onQueryChange,
@@ -68,6 +74,16 @@ export const Hero: React.FC<HeroProps> = ({
     () => subjectiveSets.reduce((sum, s) => sum + s.questions.length, 0),
     []
   );
+  // Pack-bank MCQ total + pack count, computed from the same prep index
+  // the Prep Hub uses (never hardcoded): 161,090 MCQs across 975 packs.
+  const packStats = useMemo(() => {
+    const entries = getAllMidtermPrepEntries();
+    let totalPackMcqs = 0;
+    for (const e of entries) {
+      if (e.kind === 'mcqs') totalPackMcqs += e.itemCount;
+    }
+    return { totalPackMcqs, totalPacks: entries.length };
+  }, []);
   const sectionRef = useRef<HTMLElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -230,6 +246,37 @@ export const Hero: React.FC<HeroProps> = ({
           style={{ y: contentY, opacity: contentOpacity }}
           className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-9"
         >
+          {/* New-content announcement — top of the hero, above the headline.
+              Pack-bank total is computed from the prep index; the newly-added
+              figure is the verified PR #37 literal. Links to /prep-hub so
+              visitors can use the new packs immediately. */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.44, ease: EASE_OUT_EXPO }}
+            className="flex justify-center"
+          >
+            <a
+              href="/prep-hub"
+              className="group inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-amber-300/40 bg-amber-400/10 px-4 py-2 text-center text-xs text-amber-100 transition-colors hover:border-amber-300/70 hover:bg-amber-400/20 sm:text-sm"
+            >
+              <span className="rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-950 sm:text-[11px]">
+                New
+              </span>
+              <span>
+                <span className="font-bold tabular-nums text-white">{packStats.totalPackMcqs.toLocaleString()}</span>
+                {' '}MCQs now live — including{' '}
+                <span className="font-bold tabular-nums text-white">{NEW_MCQS_ADDED.toLocaleString()}</span>
+                {' '}newly added across{' '}
+                <span className="font-bold tabular-nums text-white">{packStats.totalPacks.toLocaleString()}</span>
+                {' '}midterm &amp; finalterm packs
+              </span>
+              <span className="font-semibold text-amber-300 transition-transform duration-150 group-hover:translate-x-0.5">
+                Browse packs →
+              </span>
+            </a>
+          </motion.div>
+
           {/* Hero Headline & Staggered Entrance */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
