@@ -1165,29 +1165,29 @@ function buildMidtermDocRoutes(): void {
     const pastPapersHtml =
       pastPaperDocs.length > 0
         ? `
-        <nav aria-label="Past papers for ${escapeHtmlAttr(entry.courseCode)}" style="margin-top: 1rem; padding: 1rem 1.25rem; background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px;">
-          <div style="font-weight: 800; color: #0f172a; font-size: 0.95rem;">Past Papers for ${escapeHtmlAttr(entry.courseCode)} – ${escapeHtmlAttr(entry.courseTitle)}</div>
+        <nav aria-label="Past papers for ${escapeHtmlAttr(entry.courseCode)}" style="margin-top: 1rem; padding: 1rem 1.25rem; background: #f3ead2; border: 1.5px solid #d8c69a; border-radius: 8px;">
+          <div style="font-weight: 800; color: #1e2a30; font-size: 0.95rem;">Past Papers for ${escapeHtmlAttr(entry.courseCode)} – ${escapeHtmlAttr(entry.courseTitle)}</div>
           <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.92rem; margin-top: 0.5rem;">
             ${pastPaperDocs
               .map(
                 (d) =>
-                  `<a href="/doc/${escapeHtmlAttr(d.slug)}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(d.title)}</a>`
+                  `<a href="/doc/${escapeHtmlAttr(d.slug)}" style="color: #2f5d3a; font-weight: 700;">${escapeHtmlAttr(d.title)}</a>`
               )
               .join('')}
           </div>
-          <div style="margin-top: 0.6rem; font-size: 0.92rem;"><a href="/courses/${courseLower}" style="color: #1d4ed8; font-weight: 700;">View all ${escapeHtmlAttr(entry.courseCode)} files &rarr;</a></div>
+          <div style="margin-top: 0.6rem; font-size: 0.92rem;"><a href="/courses/${courseLower}" style="color: #2f5d3a; font-weight: 700;">View all ${escapeHtmlAttr(entry.courseCode)} files &rarr;</a></div>
         </nav>`
         : '';
     const packNavHtml = `
-        <nav aria-label="More prep packs" style="margin-top: 1rem; padding: 1rem 1.25rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;">
+        <nav aria-label="More prep packs" style="margin-top: 1rem; padding: 1rem 1.25rem; background: #fbf8ef; border: 1.5px solid #d8c69a; border-radius: 8px;">
           <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.92rem;">
-            ${prevEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(prevEntry.filename)}" style="color: #1d4ed8; font-weight: 700;">&larr; ${escapeHtmlAttr(prevEntry.courseCode)} ${termLabel(prevEntry)} Important ${prevEntry.kind === 'mcqs' ? 'MCQs' : 'Subjective'} (${prevEntry.itemCount} ${prevEntry.kind === 'mcqs' ? 'Qs' : 'Q&As'})</a>` : '<span style="color: #94a3b8;">First pack in the series</span>'}
-            ${nextEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(nextEntry.filename)}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(nextEntry.courseCode)} ${termLabel(nextEntry)} Important ${nextEntry.kind === 'mcqs' ? 'MCQs' : 'Subjective'} (${nextEntry.itemCount} ${nextEntry.kind === 'mcqs' ? 'Qs' : 'Q&As'}) &rarr;</a>` : '<span style="color: #94a3b8;">Last pack in the series</span>'}
+            ${prevEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(prevEntry.filename)}" style="color: #2f5d3a; font-weight: 700;">&larr; ${escapeHtmlAttr(prevEntry.courseCode)} ${termLabel(prevEntry)} Important ${prevEntry.kind === 'mcqs' ? 'MCQs' : 'Subjective'} (${prevEntry.itemCount} ${prevEntry.kind === 'mcqs' ? 'Qs' : 'Q&As'})</a>` : '<span style="color: #6b6a5e;">First pack in the series</span>'}
+            ${nextEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(nextEntry.filename)}" style="color: #2f5d3a; font-weight: 700;">${escapeHtmlAttr(nextEntry.courseCode)} ${termLabel(nextEntry)} Important ${nextEntry.kind === 'mcqs' ? 'MCQs' : 'Subjective'} (${nextEntry.itemCount} ${nextEntry.kind === 'mcqs' ? 'Qs' : 'Q&As'}) &rarr;</a>` : '<span style="color: #6b6a5e;">Last pack in the series</span>'}
           </div>
           ${relatedPacks.length > 0 ? `
-          <div style="margin-top: 0.75rem; font-size: 0.92rem; color: #475569;">
+          <div style="margin-top: 0.75rem; font-size: 0.92rem; color: #4d5a5e;">
             Related ${escapeHtmlAttr(entry.faculty)} prep packs:
-            ${relatedPacks.map((r) => `<a href="/midterm-prep/${escapeHtmlAttr(r.filename)}" style="color: #1d4ed8; font-weight: 700; margin-right: 0.75rem;">${escapeHtmlAttr(r.courseCode)} ${termLabel(r)} Important ${r.kind === 'mcqs' ? 'MCQs' : 'Subjective'} (${r.itemCount} ${r.kind === 'mcqs' ? 'Qs' : 'Q&As'})</a>`).join('')}
+            ${relatedPacks.map((r) => `<a href="/midterm-prep/${escapeHtmlAttr(r.filename)}" style="color: #2f5d3a; font-weight: 700; margin-right: 0.75rem;">${escapeHtmlAttr(r.courseCode)} ${termLabel(r)} Important ${r.kind === 'mcqs' ? 'MCQs' : 'Subjective'} (${r.itemCount} ${r.kind === 'mcqs' ? 'Qs' : 'Q&As'})</a>`).join('')}
           </div>` : ''}
         </nav>`;
     const title = isMcq
@@ -1201,19 +1201,19 @@ function buildMidtermDocRoutes(): void {
     if (isMcq) {
       const mcqs = (doc.mcqs || []) as NonNullable<MidtermDocJson['mcqs']>;
       bodyHtml = `
-      <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">${escapeHtmlAttr(entry.courseCode)} — ${escapeHtmlAttr(entry.courseTitle)}: ${isFinalterm ? 'Finalterm' : 'Midterm'} Important MCQs</h1>
-        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">${escapeHtmlAttr(entry.faculty)} • Read every solved MCQ with its verified answer key directly on this page. Free, no login required.</p>
-        <p style="margin-top: 0.75rem;"><a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">All ${allMidtermEntries.length} Midterm &amp; Finalterm Packs</a> · <a href="/courses/${courseLower}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} Course Page</a>${sibling ? ` · <a href="/midterm-prep/${escapeHtmlAttr(sibling.filename)}" style="color: ${sibling.kind === 'mcqs' ? '#1d4ed8' : '#b45309'}; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} ${sibling.kind === 'subjective' ? 'Subjective Pack' : sibling.term === 'finalterm' ? 'Finalterm MCQ Pack' : 'Midterm MCQ Pack'} (${sibling.itemCount} ${sibling.kind === 'mcqs' ? 'MCQs' : 'Q&As'})</a>` : ''}</p>
+      <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: Georgia, serif;">
+        <h1 style="font-size: 2rem; font-weight: 900; color: #1e2a30;">${escapeHtmlAttr(entry.courseCode)} — ${escapeHtmlAttr(entry.courseTitle)}: ${isFinalterm ? 'Finalterm' : 'Midterm'} Important MCQs</h1>
+        <p style="color: #4d5a5e; font-size: 1.05rem; line-height: 1.6;">${escapeHtmlAttr(entry.faculty)} • Read every solved MCQ with its verified answer key directly on this page. Free, no login required.</p>
+        <p style="margin-top: 0.75rem;"><a href="/prep-hub" style="color: #2f5d3a; font-weight: 700;">All ${allMidtermEntries.length} Midterm &amp; Finalterm Packs</a> · <a href="/courses/${courseLower}" style="color: #2f5d3a; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} Course Page</a>${sibling ? ` · <a href="/midterm-prep/${escapeHtmlAttr(sibling.filename)}" style="color: ${sibling.kind === 'mcqs' ? '#2f5d3a' : '#8a6420'}; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} ${sibling.kind === 'subjective' ? 'Subjective Pack' : sibling.term === 'finalterm' ? 'Finalterm MCQ Pack' : 'Midterm MCQ Pack'} (${sibling.itemCount} ${sibling.kind === 'mcqs' ? 'MCQs' : 'Q&As'})</a>` : ''}</p>
         ${packNavHtml}
         ${pastPapersHtml}
-        <ol style="color: #334155; line-height: 1.7; margin-top: 1.5rem; padding-left: 1.25rem;">
+        <ol style="color: #1e2a30; line-height: 1.7; margin-top: 1.5rem; padding-left: 1.25rem;">
           ${mcqs.map((q) => `
           <li style="margin-bottom: 1rem;">
             <h2 style="font-size: 1rem; font-weight: 700; line-height: 1.5; margin: 0 0 0.25rem;">${escapeHtmlAttr(q.question)}</h2>
-            ${q.topic ? `<div style="color: #64748b; font-size: 0.8rem;">Topic: ${escapeHtmlAttr(q.topic)}</div>` : ''}
+            ${q.topic ? `<div style="color: #4d5a5e; font-size: 0.8rem;">Topic: ${escapeHtmlAttr(q.topic)}</div>` : ''}
             <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
-              ${q.options.map((opt, i) => `<li${i === q.correctIndex ? ' style="font-weight: 700; color: #166534;"' : ''}>${escapeHtmlAttr(opt)}${i === q.correctIndex ? ' ✓ Correct answer' : ''}</li>`).join('')}
+              ${q.options.map((opt, i) => `<li${i === q.correctIndex ? ' style="font-weight: 700; color: #2f5d3a;"' : ''}>${escapeHtmlAttr(opt)}${i === q.correctIndex ? ' ✓ Correct answer' : ''}</li>`).join('')}
             </ol>
           </li>`).join('')}
         </ol>
@@ -1221,18 +1221,18 @@ function buildMidtermDocRoutes(): void {
     } else {
       const subs = (doc.subjective || []) as NonNullable<MidtermDocJson['subjective']>;
       bodyHtml = `
-      <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">${escapeHtmlAttr(entry.courseCode)} — ${escapeHtmlAttr(entry.courseTitle)}: Midterm Important Subjective (Solved)</h1>
-        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">${escapeHtmlAttr(entry.faculty)} • Read every solved subjective question with its model answer directly on this page. Free, no login required.</p>
-        <p style="margin-top: 0.75rem;"><a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">All ${allMidtermEntries.length} Midterm &amp; Finalterm Packs</a> · <a href="/courses/${courseLower}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} Course Page</a>${sibling ? ` · <a href="/midterm-prep/${escapeHtmlAttr(sibling.filename)}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} MCQ Pack (${sibling.itemCount} MCQs)</a>` : ''}</p>
+      <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: Georgia, serif;">
+        <h1 style="font-size: 2rem; font-weight: 900; color: #1e2a30;">${escapeHtmlAttr(entry.courseCode)} — ${escapeHtmlAttr(entry.courseTitle)}: Midterm Important Subjective (Solved)</h1>
+        <p style="color: #4d5a5e; font-size: 1.05rem; line-height: 1.6;">${escapeHtmlAttr(entry.faculty)} • Read every solved subjective question with its model answer directly on this page. Free, no login required.</p>
+        <p style="margin-top: 0.75rem;"><a href="/prep-hub" style="color: #2f5d3a; font-weight: 700;">All ${allMidtermEntries.length} Midterm &amp; Finalterm Packs</a> · <a href="/courses/${courseLower}" style="color: #2f5d3a; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} Course Page</a>${sibling ? ` · <a href="/midterm-prep/${escapeHtmlAttr(sibling.filename)}" style="color: #2f5d3a; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} MCQ Pack (${sibling.itemCount} MCQs)</a>` : ''}</p>
         ${packNavHtml}
         ${pastPapersHtml}
-        <ol style="color: #334155; line-height: 1.7; margin-top: 1.5rem; padding-left: 1.25rem;">
+        <ol style="color: #1e2a30; line-height: 1.7; margin-top: 1.5rem; padding-left: 1.25rem;">
           ${subs.map((q) => `
           <li style="margin-bottom: 1.25rem;">
             <h2 style="font-size: 1rem; font-weight: 700; line-height: 1.5; margin: 0 0 0.25rem;">${escapeHtmlAttr(q.question)}</h2>
-            ${q.topic ? `<div style="color: #64748b; font-size: 0.8rem;">Topic: ${escapeHtmlAttr(q.topic)}${q.marks ? ` • ${q.marks} marks` : ''}</div>` : ''}
-            ${q.answer ? `<p style="margin-top: 0.35rem;">${escapeHtmlAttr(q.answer)}</p>` : `<p style="margin-top: 0.35rem; color: #b45309;"><em>Answer not available for this question yet.</em></p>`}
+            ${q.topic ? `<div style="color: #4d5a5e; font-size: 0.8rem;">Topic: ${escapeHtmlAttr(q.topic)}${q.marks ? ` • ${q.marks} marks` : ''}</div>` : ''}
+            ${q.answer ? `<p style="margin-top: 0.35rem;">${escapeHtmlAttr(q.answer)}</p>` : `<p style="margin-top: 0.35rem; color: #8a6420;"><em>Answer not available for this question yet.</em></p>`}
           </li>`).join('')}
         </ol>
       </div>`;

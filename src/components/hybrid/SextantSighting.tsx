@@ -2,30 +2,33 @@ import React, { useEffect, useState } from 'react';
 
 /**
  * Sextant sighting ceremony (Celestial Navigation signature, F1).
- * A brass sextant arc sweeps ~40° across the hero chart; Vega, Deneb and
- * Altair (the Summer Triangle) brighten in sequence; triangulation lines
- * draw from each star to the small cocked-hat triangle of the fix; a
- * brass-rimmed circular mask opens over the headline, which settles 2px.
- * The H1 itself stays real DOM text (SEO untouched) — this layer is
- * decorative instrumentation around it. Session flag: the full ceremony
- * plays once per session, later visits print the fixed state. A 3000ms
- * watchdog forces the fixed state whatever happens; reduced motion and
- * no-JS get the drawn triangulation/fix statically (CSS default state).
  *
- * Stage 2 visibility fix: the fixed state must READ as a sextant, not
- * blend into the starfield. The SVG now uses `meet` (the old `slice`
- * cropped the arc pivot below the container on wide heroes), strokes
- * are instrument-weight, the frame carries an index arm, telescope and
- * degree graduations, star names are labelled plates, and the fix
- * readout is a brass-rimmed chip. Ceremony or fixed, the instrument is
- * visibly present.
+ * Stage 3 placement repair: the instrument now lives in a reserved
+ * chart band above the hero copy. It never crosses the eyebrow,
+ * headline, subtitle, or readout. The drawing is a true sextant sector
+ * (about 70 degrees of graduated arc, not a semicircle/protractor),
+ * with an index arm, a filled tapered telescope tube with objective
+ * bell and eyepiece, triangulation to Vega/Deneb/Altair, and the small
+ * cocked-hat fix. The H1 remains real DOM text below the band.
+ *
+ * Session flag: the full ceremony plays once per session; later visits
+ * print the fixed state. A 3000ms watchdog forces the fixed state;
+ * reduced motion and no-JS get the drawn fix statically.
  */
 export const SextantSighting: React.FC = () => {
   const [phase, setPhase] = useState<'fixed' | 'sighting'>('fixed');
+  const [compact, setCompact] = useState(false);
 
   useEffect(() => {
+    const media = window.matchMedia('(max-width: 640px)');
+    const syncCompact = () => setCompact(media.matches);
+    syncCompact();
+    media.addEventListener?.('change', syncCompact);
+
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return;
+    if (reduced) {
+      return () => media.removeEventListener?.('change', syncCompact);
+    }
     let seen = false;
     try {
       seen = window.sessionStorage.getItem('mihora-sextant-sighted') === '1';
@@ -33,23 +36,37 @@ export const SextantSighting: React.FC = () => {
     } catch {
       seen = false;
     }
-    if (seen) return;
+    if (seen) {
+      return () => media.removeEventListener?.('change', syncCompact);
+    }
     setPhase('sighting');
-    // Watchdog: the fix is always taken within 3000ms.
     const watchdog = window.setTimeout(() => setPhase('fixed'), 3000);
-    return () => window.clearTimeout(watchdog);
+    return () => {
+      window.clearTimeout(watchdog);
+      media.removeEventListener?.('change', syncCompact);
+    };
   }, []);
 
   const stars = [
-    { name: 'Vega', x: 150, y: 74, delay: '0.15s' },
-    { name: 'Deneb', x: 850, y: 58, delay: '0.55s' },
-    { name: 'Altair', x: 520, y: 138, delay: '0.95s' }
+    { name: 'Vega', x: 330, y: 42, delay: '0.15s' },
+    { name: 'Deneb', x: 675, y: 38, delay: '0.55s' },
+    { name: 'Altair', x: 548, y: 66, delay: '0.95s' }
   ];
-  // Cocked hat: the small triangle of error at the fix, above the H1.
-  const hat = '484,214 524,204 504,234';
-  // Sextant frame geometry: pivot low-centre, arc radius 270.
-  const pivot = { x: 500, y: 292 };
-  const radius = 270;
+  const pivot = { x: 500, y: 54 };
+  const radius = 112;
+  const hat = '486,116 514,108 501,132';
+  const arcPoint = (deg: number, r = radius) => {
+    const a = (deg * Math.PI) / 180;
+    return {
+      x: pivot.x + r * Math.cos(a),
+      y: pivot.y + r * Math.sin(a)
+    };
+  };
+  const arcStart = arcPoint(125);
+  const arcEnd = arcPoint(55);
+  const innerStart = arcPoint(125, radius - 24);
+  const innerEnd = arcPoint(55, radius - 24);
+  const indexEnd = arcPoint(79, radius - 4);
 
   return (
     <div
@@ -58,69 +75,86 @@ export const SextantSighting: React.FC = () => {
       role="presentation"
       data-sextant="Vega Deneb Altair cocked-hat fix"
     >
-      <svg viewBox="0 0 1000 320" preserveAspectRatio="xMidYMin meet" className="sextant-svg">
-        {/* Sextant frame: graduated arc sweeping 40 degrees, index arm,
-            telescope and handle — the instrument itself, not clip-art. */}
-        <g className="sextant-arc">
-          <path
-            d={`M ${pivot.x - radius} ${pivot.y} A ${radius} ${radius} 0 0 1 ${pivot.x + radius} ${pivot.y}`}
-            fill="none"
-            stroke="var(--brass)"
-            strokeWidth="4"
-          />
-          <path
-            d={`M ${pivot.x - radius + 34} ${pivot.y} A ${radius - 34} ${radius - 34} 0 0 1 ${pivot.x + radius - 34} ${pivot.y}`}
-            fill="none"
+      <svg
+        viewBox={compact ? '252 0 496 190' : '0 0 1000 190'}
+        preserveAspectRatio="xMidYMid meet"
+        className="sextant-svg"
+      >
+        {/* Triangulation lines stay inside the reserved band. */}
+        {stars.map((s, i) => (
+          <line
+            key={`sight-${s.name}`}
+            className="sextant-triangulation"
+            style={{ animationDelay: `${0.9 + i * 0.4}s` }}
+            x1={s.x}
+            y1={s.y}
+            x2={501}
+            y2={119}
             stroke="var(--brass-bright)"
-            strokeWidth="2"
-            strokeDasharray="3 7"
+            strokeWidth="1.8"
+            strokeDasharray="6 6"
           />
-          {/* Frame struts from pivot to arc */}
-          {[-60, -30, 0, 30, 60].map((deg) => {
-            const a = ((deg - 90) * Math.PI) / 180;
+        ))}
+
+        <g className="sextant-arc">
+          {/* Sextant sector frame: pivot, struts, graduated arc. */}
+          {[55, 72.5, 90, 107.5, 125].map((deg) => {
+            const end = arcPoint(deg);
             return (
               <line
                 key={deg}
                 x1={pivot.x}
                 y1={pivot.y}
-                x2={pivot.x + radius * Math.cos(a)}
-                y2={pivot.y + radius * Math.sin(a)}
+                x2={end.x}
+                y2={end.y}
                 stroke="var(--brass)"
-                strokeWidth="2.5"
-                opacity="0.85"
+                strokeWidth="2.4"
+                opacity="0.9"
               />
             );
           })}
-          {/* Graduations every ~5.6 degrees, long at quarters */}
-          {Array.from({ length: 17 }, (_, i) => {
-            const a = Math.PI * (1 - i / 16);
-            const inner = i % 4 === 0 ? radius - 24 : radius - 14;
+          <path
+            d={`M ${arcStart.x} ${arcStart.y} A ${radius} ${radius} 0 0 0 ${arcEnd.x} ${arcEnd.y}`}
+            fill="none"
+            stroke="var(--brass)"
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
+          <path
+            d={`M ${innerStart.x} ${innerStart.y} A ${radius - 24} ${radius - 24} 0 0 0 ${innerEnd.x} ${innerEnd.y}`}
+            fill="none"
+            stroke="var(--brass-bright)"
+            strokeWidth="2"
+            strokeDasharray="3 6"
+          />
+          {Array.from({ length: 15 }, (_, i) => {
+            const deg = 55 + i * 5;
+            const outer = arcPoint(deg);
+            const inner = arcPoint(deg, radius - (i % 3 === 0 ? 18 : 11));
             return (
               <line
-                key={i}
-                x1={pivot.x + radius * Math.cos(a)}
-                y1={pivot.y - radius * Math.sin(a)}
-                x2={pivot.x + inner * Math.cos(a)}
-                y2={pivot.y - inner * Math.sin(a)}
+                key={deg}
+                x1={outer.x}
+                y1={outer.y}
+                x2={inner.x}
+                y2={inner.y}
                 stroke="var(--brass-bright)"
-                strokeWidth="2.2"
+                strokeWidth="2"
               />
             );
           })}
-          {/* Degree labels on the arc */}
           {[
-            { label: '0°', deg: -78 },
-            { label: '20°', deg: -38 },
-            { label: '40°', deg: 2 },
-            { label: '60°', deg: 42 }
+            { label: '0°', deg: 122 },
+            { label: '20°', deg: 104 },
+            { label: '40°', deg: 86 },
+            { label: '60°', deg: 68 }
           ].map(({ label, deg }) => {
-            const a = ((deg - 90) * Math.PI) / 180;
-            const r = radius + 22;
+            const p = arcPoint(deg, radius + 17);
             return (
               <text
                 key={label}
-                x={pivot.x + r * Math.cos(a)}
-                y={pivot.y + r * Math.sin(a)}
+                x={p.x}
+                y={p.y + 4}
                 textAnchor="middle"
                 className="sextant-degree"
               >
@@ -128,66 +162,84 @@ export const SextantSighting: React.FC = () => {
               </text>
             );
           })}
-          {/* Index arm: pivot to the Altair sighting line, with vernier */}
+
+          {/* Index arm from the pivot to the graduated arc. */}
           <line
             x1={pivot.x}
             y1={pivot.y}
-            x2={520}
-            y2={150}
+            x2={indexEnd.x}
+            y2={indexEnd.y}
             stroke="var(--brass-bright)"
             strokeWidth="4"
             strokeLinecap="round"
           />
-          <circle cx="520" cy="150" r="7" fill="var(--ink-deep)" stroke="var(--brass-bright)" strokeWidth="2.5" />
-          {/* Telescope tube, horizontal from the frame */}
-          <g stroke="var(--brass-bright)" strokeWidth="3" strokeLinecap="round">
-            <line x1="430" y1="252" x2="512" y2="252" />
-            <line x1="512" y1="246" x2="512" y2="258" />
-            <line x1="430" y1="247" x2="430" y2="257" />
+          <circle
+            cx={indexEnd.x}
+            cy={indexEnd.y}
+            r="6"
+            fill="var(--ink-deep)"
+            stroke="var(--brass-bright)"
+            strokeWidth="2.5"
+          />
+
+          {/* Telescope: filled tapered tube, objective bell, eyepiece,
+              and a mount post back to the frame. It reads as a tube at
+              phone size, not as three hairlines. */}
+          <g className="sextant-telescope">
+            <line x1="487" y1="91" x2={pivot.x} y2={pivot.y + 8} stroke="var(--brass)" strokeWidth="4" strokeLinecap="round" />
+            <polygon
+              points="442,82 548,62 552,79 447,99"
+              fill="var(--ink-deep)"
+              stroke="var(--brass-bright)"
+              strokeWidth="2.5"
+              strokeLinejoin="round"
+            />
+            <polygon
+              points="548,62 570,58 573,82 552,79"
+              fill="var(--brass)"
+              stroke="var(--brass-bright)"
+              strokeWidth="2"
+              strokeLinejoin="round"
+            />
+            <rect x="426" y="82" width="18" height="15" rx="3" transform="rotate(-11 435 89)" fill="var(--drawer-oak)" stroke="var(--brass-bright)" strokeWidth="2" />
+            <line x1="470" y1="76" x2="474" y2="93" stroke="var(--brass-bright)" strokeWidth="3" />
+            <line x1="518" y1="67" x2="522" y2="84" stroke="var(--brass-bright)" strokeWidth="3" />
+            <circle cx="572" cy="70" r="4" fill="#f7efdb" />
           </g>
-          {/* Handle below the pivot */}
+
+          {/* Handle below the arc and the pivot boss. */}
           <path
-            d={`M ${pivot.x - 14} ${pivot.y + 4} L ${pivot.x + 14} ${pivot.y + 4} L ${pivot.x + 8} ${pivot.y + 24} L ${pivot.x - 8} ${pivot.y + 24} Z`}
+            d="M 488 164 L 512 164 L 508 186 L 492 186 Z"
             fill="var(--drawer-oak)"
             stroke="var(--brass)"
             strokeWidth="2"
           />
           <circle cx={pivot.x} cy={pivot.y} r="8" fill="var(--ink-deep)" stroke="var(--brass-bright)" strokeWidth="3" />
         </g>
-        {/* Triangulation lines to the cocked hat */}
-        {stars.map((s, i) => (
-          <line
-            key={s.name}
-            className="sextant-triangulation"
-            style={{ animationDelay: `${0.9 + i * 0.4}s` }}
-            x1={s.x}
-            y1={s.y}
-            x2={504}
-            y2={218}
-            stroke="var(--brass-bright)"
-            strokeWidth="2"
-            strokeDasharray="6 6"
-          />
-        ))}
-        <polygon points={hat} fill="rgba(200,69,27,0.30)" stroke="var(--vermilion)" strokeWidth="2.5" className="sextant-cocked-hat" />
-        {/* The three sighting stars, brightening in sequence */}
+
+        <polygon
+          points={hat}
+          fill="rgba(200,69,27,0.30)"
+          stroke="var(--vermilion)"
+          strokeWidth="2.5"
+          className="sextant-cocked-hat"
+        />
+
         {stars.map((s) => (
           <g key={s.name} className="sextant-star" style={{ animationDelay: s.delay }}>
-            <circle cx={s.x} cy={s.y} r="20" fill="rgba(196,154,74,0.22)" />
-            <circle cx={s.x} cy={s.y} r="9" fill="rgba(243,234,210,0.35)" />
+            <circle cx={s.x} cy={s.y} r="17" fill="rgba(196,154,74,0.20)" />
             <path
-              d={`M ${s.x} ${s.y - 15} L ${s.x + 3.6} ${s.y - 3.6} L ${s.x + 15} ${s.y} L ${s.x + 3.6} ${s.y + 3.6} L ${s.x} ${s.y + 15} L ${s.x - 3.6} ${s.y + 3.6} L ${s.x - 15} ${s.y} L ${s.x - 3.6} ${s.y - 3.6} Z`}
+              d={`M ${s.x} ${s.y - 13} L ${s.x + 3.2} ${s.y - 3.2} L ${s.x + 13} ${s.y} L ${s.x + 3.2} ${s.y + 3.2} L ${s.x} ${s.y + 13} L ${s.x - 3.2} ${s.y + 3.2} L ${s.x - 13} ${s.y} L ${s.x - 3.2} ${s.y - 3.2} Z`}
               fill="#f7efdb"
               stroke="var(--brass-bright)"
               strokeWidth="1"
             />
-            <text x={s.x} y={s.y - 28} textAnchor="middle" className="sextant-star-name">
+            <text x={s.x} y={s.y - 22} textAnchor="middle" className="sextant-star-name">
               {s.name}
             </text>
           </g>
         ))}
       </svg>
-      {/* Brass-rimmed circular mask opening over the headline */}
       <div className="sextant-mask" />
       <p className="sextant-fix-readout hybrid-mono">
         SEXTANT FIX · VEGA · DENEB · ALTAIR

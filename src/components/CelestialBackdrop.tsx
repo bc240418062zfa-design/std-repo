@@ -16,10 +16,21 @@ interface PlottedStar {
 }
 
 const NAMED_VARIABLES: PlottedStar[] = [
-  { x: 118, y: 54, r: 2.4, period: 4.3, phase: 0, name: 'Algol', variable: 'algol' },
-  { x: 864, y: 72, r: 2.1, period: 5.1, phase: 1.2, name: 'δ Cephei', variable: 'cephei' },
-  { x: 712, y: 238, r: 2.0, period: 5.6, phase: 2.1, name: 'η Aquilae', variable: 'aquilae' },
-  { x: 238, y: 252, r: 2.0, period: 6.0, phase: 0.6, name: 'ζ Geminorum', variable: 'geminorum' }
+  { x: 128, y: 42, r: 2.4, period: 4.3, phase: 0, name: 'Algol', variable: 'algol' },
+  { x: 842, y: 42, r: 2.1, period: 5.1, phase: 1.2, name: 'δ Cephei', variable: 'cephei' },
+  { x: 690, y: 76, r: 2.0, period: 5.6, phase: 2.1, name: 'η Aquilae', variable: 'aquilae' },
+  { x: 292, y: 82, r: 2.0, period: 6.0, phase: 0.6, name: 'ζ Geminorum', variable: 'geminorum' }
+];
+
+// Page-header labels live in a reserved top register instead of inside
+// the slice-cropped SVG. Slice geometry changes with header height, so
+// SVG labels could drift over stat cards or clip at the right edge.
+// These four positions stay in the chart's top margin at every width.
+const SAFE_LABEL_POSITIONS: React.CSSProperties[] = [
+  { left: '5%', top: '0.65rem' },
+  { right: '5%', top: '0.65rem' },
+  { right: '19%', top: '0.65rem' },
+  { left: '24%', top: '0.65rem' }
 ];
 
 const PLOTTED_STARS: PlottedStar[] = [
@@ -41,11 +52,14 @@ interface CelestialStarfieldProps {
   density?: number;
   className?: string;
   interactive?: boolean;
+  /** Keep named-star labels in the reserved top register (page headers). */
+  safeLabels?: boolean;
 }
 
-export const CelestialStarfield: React.FC<CelestialStarfieldProps> = ({ density = 1, className = '' }) => {
+export const CelestialStarfield: React.FC<CelestialStarfieldProps> = ({ density = 1, className = '', safeLabels = false }) => {
   const count = density >= 1 ? 60 : density >= 0.6 ? 48 : 36;
   return (
+    <>
     <svg
       aria-hidden="true"
       role="presentation"
@@ -64,12 +78,30 @@ export const CelestialStarfield: React.FC<CelestialStarfieldProps> = ({ density 
             className={s.variable ? `star-variable star-${s.variable}` : 'star-plotted'}
             style={{ '--star-period': `${s.period}s`, animationDelay: `${-s.phase}s` } as React.CSSProperties}
           />
-          {s.name && (
-            <text x={s.x + 7} y={s.y - 6} className="star-chart-name">{s.name}</text>
+          {s.name && !safeLabels && (
+            <text
+              x={s.x > 620 ? s.x - 7 : s.x + 7}
+              y={s.y - 6}
+              textAnchor={s.x > 620 ? 'end' : 'start'}
+              className="star-chart-name"
+            >
+              {s.name}
+            </text>
           )}
         </g>
       ))}
     </svg>
+    {safeLabels && NAMED_VARIABLES.map((s, i) => (
+      <span
+        key={s.name}
+        aria-hidden="true"
+        className="star-chart-safe-label"
+        style={SAFE_LABEL_POSITIONS[i]}
+      >
+        ✦ {s.name}
+      </span>
+    ))}
+    </>
   );
 };
 
@@ -120,9 +152,9 @@ export const CelestialPageHeader: React.FC<CelestialPageHeaderProps> = ({
     initial={{ opacity: 0, y: 14 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-    className="hybrid-chart-frame relative overflow-hidden bg-studio-stage p-6 text-white sm:p-9 lg:p-10"
+    className="hybrid-chart-frame relative overflow-hidden bg-studio-stage p-6 pt-11 text-white sm:p-9 sm:pt-14 lg:p-10 lg:pt-14"
   >
-    <CelestialStarfield density={0.45} />
+    <CelestialStarfield density={0.45} safeLabels />
     <CelestialOrbitalRings compact />
     <div className="relative z-10 space-y-6">
       <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">

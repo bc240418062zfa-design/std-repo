@@ -187,7 +187,7 @@ export const Hero: React.FC<HeroProps> = ({
     <>
       <section
         ref={sectionRef}
-        className="hybrid-chart-frame relative m-3 overflow-hidden bg-studio-stage text-white pt-12 pb-16 sm:m-5 sm:pt-16 sm:pb-20"
+        className="hybrid-chart-frame relative m-3 overflow-hidden bg-studio-stage text-white pt-[198px] pb-16 sm:m-5 sm:pt-[218px] sm:pb-20"
       >
         {/* Deterministic plotted star chart + static brass plate arcs.
             No random canvas, no aurora/orbital ambient loops (F4/F11). */}
