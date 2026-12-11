@@ -260,7 +260,7 @@ export const Hero: React.FC<HeroProps> = ({
               href="/prep-hub"
               className="group inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-amber-300/40 bg-amber-400/10 px-4 py-2 text-center text-xs text-amber-100 transition-colors hover:border-amber-300/70 hover:bg-amber-400/20 sm:text-sm"
             >
-              <span className="rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-950 sm:text-[11px]">
+              <span className="rounded-full bg-amber-400 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-950">
                 New
               </span>
               <span>
@@ -394,7 +394,7 @@ export const Hero: React.FC<HeroProps> = ({
                           <button
                             type="button"
                             onClick={() => setShowSuggestions(false)}
-                            className="text-xs text-slate-400 hover:text-slate-700 cursor-pointer"
+                            className="text-xs text-slate-500 hover:text-slate-700 cursor-pointer"
                           >
                             ESC to close
                           </button>
@@ -420,7 +420,7 @@ export const Hero: React.FC<HeroProps> = ({
                                   {c.title}
                                 </p>
                               </div>
-                              <span className="text-xs font-mono text-slate-400 shrink-0 tabular-nums">
+                              <span className="text-xs font-mono text-slate-500 shrink-0 tabular-nums">
                                 {c.fileCount || 0} files
                               </span>
                             </motion.button>
@@ -489,7 +489,7 @@ export const Hero: React.FC<HeroProps> = ({
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-slate-400">
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-slate-500">
               <span className="text-slate-500">Quick courses:</span>
               {popularCourses.map((c) => (
                 <motion.button
@@ -540,7 +540,7 @@ export const Hero: React.FC<HeroProps> = ({
                     </div>
                   </div>
                   <div className="pt-4 mt-4 border-t border-white/10 flex items-center justify-between text-xs">
-                    <span className="font-mono text-[12px] text-slate-400">Practice · Mock · Sheet</span>
+                    <span className="font-mono text-[12px] text-slate-500">Practice · Mock · Sheet</span>
                     <span className="font-semibold text-sky-300 group-hover:text-white inline-flex items-center gap-1">
                       <span>Launch</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1" />
@@ -574,7 +574,7 @@ export const Hero: React.FC<HeroProps> = ({
                     </div>
                   </div>
                   <div className="pt-4 mt-4 border-t border-white/10 flex items-center justify-between text-xs">
-                    <span className="font-mono text-[12px] text-slate-400">Hooks · Rubric · Drill</span>
+                    <span className="font-mono text-[12px] text-slate-500">Hooks · Rubric · Drill</span>
                     <span className="font-semibold text-amber-300 group-hover:text-white inline-flex items-center gap-1">
                       <span>Fast-Prep</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1" />

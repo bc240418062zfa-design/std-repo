@@ -541,7 +541,7 @@ html.dark ::-webkit-scrollbar-thumb:hover {
 .dark .text-slate-700 { color: #B9C5D8; }
 .dark .text-slate-600 { color: #9AA8BF; }
 .dark .text-slate-500 { color: #8B9AB2; }
-.dark .text-slate-400 { color: #71809A; }
+.dark .text-slate-400 { color: #8B9AB2; }
 .dark .text-\[\#0D1B2A\] { color: #E8EEF7; }
 .dark .text-\[\#050B18\] { color: #E8EEF7; }
 .dark .text-blue-700 { color: #7AA7F0; }

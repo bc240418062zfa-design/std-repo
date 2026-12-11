@@ -671,19 +671,19 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                     <div className="font-mono text-base font-bold text-white tabular-nums">
                       {mcqSets.length}
                     </div>
-                    <div className="text-[12px] text-slate-400">Subject Pages</div>
+                    <div className="text-[12px] text-slate-500">Subject Pages</div>
                   </div>
                   <div className="p-2.5 rounded-xl bg-[#0D1B2A] border border-white/5">
                     <div className="font-mono text-base font-bold text-emerald-300 tabular-nums">
                       {bankSummary.correctTotal}
                     </div>
-                    <div className="text-[12px] text-slate-400">Verified Right</div>
+                    <div className="text-[12px] text-slate-500">Verified Right</div>
                   </div>
                   <div className="p-2.5 rounded-xl bg-[#0D1B2A] border border-white/5">
                     <div className="font-mono text-base font-bold text-amber-300 tabular-nums">
                       3 Modes
                     </div>
-                    <div className="text-[12px] text-slate-400">Study &amp; Exam</div>
+                    <div className="text-[12px] text-slate-500">Study &amp; Exam</div>
                   </div>
                 </div>
               </motion.div>
@@ -859,7 +859,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
         >
           {/* Breadcrumb & Share Controls Row */}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-400">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-500">
               <a
                 href="/mcqs"
                 onClick={(e) => {
@@ -1186,7 +1186,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                         <span>Previous</span>
                       </button>
 
-                      <div className="hidden sm:flex items-center gap-1.5 text-[12px] text-slate-400 font-mono">
+                      <div className="hidden sm:flex items-center gap-1.5 text-[12px] text-slate-500 font-mono">
                         <Keyboard className="w-3.5 h-3.5" />
                         <span>A–D / 1–4 Answer · ← → Step · F Save</span>
                       </div>

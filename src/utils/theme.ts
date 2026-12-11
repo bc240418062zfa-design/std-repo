@@ -9,21 +9,28 @@ export const THEME_STORAGE_KEY = 'mihora-theme';
  * Inline init script (string) injected into <head> by the HTML templates
  * (scripts/generate-index-html.ts, scripts/doc-prerender-template.ts).
  * Runs synchronously before first paint so there is no flash of the
- * wrong theme: saved choice wins, otherwise the OS preference. Kept in
- * sync with applyTheme() below — same key, same class, same meta.
+ * wrong theme. DEFAULT IS ALWAYS LIGHT (user order 11 Dec 2026): dark
+ * applies only when the user explicitly chose it (saved 'dark'); the OS
+ * preference is never followed. Kept in sync with applyTheme() below —
+ * same key, same class, same meta.
  */
-export const THEME_INIT_SCRIPT = `(function(){try{var k='${THEME_STORAGE_KEY}';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark'||(s!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();`;
+export const THEME_INIT_SCRIPT = `(function(){try{var k='${THEME_STORAGE_KEY}';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();`;
 
 export function getStoredTheme(): ThemeName | null {
   try {
     const s = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (s === 'dark' || s === 'light') return s;
   } catch {
-    /* storage unavailable (private mode) — fall through to system */
+    /* storage unavailable (private mode) — fall through to light */
   }
   return null;
 }
 
+/**
+ * The OS preference, kept only as a helper. It is NOT used to pick the
+ * default theme: the default is always light (user order 11 Dec 2026);
+ * dark applies only on an explicit saved choice or toggle.
+ */
 export function getSystemTheme(): ThemeName {
   try {
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -33,7 +40,7 @@ export function getSystemTheme(): ThemeName {
 }
 
 export function resolveTheme(): ThemeName {
-  return getStoredTheme() ?? getSystemTheme();
+  return getStoredTheme() ?? 'light';
 }
 
 export function getCurrentTheme(): ThemeName {
@@ -78,9 +85,10 @@ export function toggleTheme(): ThemeName {
 
 /**
  * React hook: current theme + toggle, kept in sync across every
- * ThemeToggle instance (header + anywhere else) via the custom event,
- * the storage event (another tab), and the OS preference changing
- * while no explicit choice is stored.
+ * ThemeToggle instance (header + anywhere else) via the custom event
+ * and the storage event (another tab). The OS preference is NOT
+ * followed: the default is always light and dark applies only on an
+ * explicit saved choice or toggle (user order 11 Dec 2026).
  */
 export function useTheme(): [ThemeName, () => void] {
   const [theme, setTheme] = useState<ThemeName>(() => {
@@ -99,20 +107,11 @@ export function useTheme(): [ThemeName, () => void] {
     const onStorage = (e: StorageEvent) => {
       if (e.key === THEME_STORAGE_KEY) setTheme(resolveTheme());
     };
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const onSystem = () => {
-      if (getStoredTheme() === null) {
-        applyTheme(getSystemTheme(), { persist: false });
-        setTheme(getSystemTheme());
-      }
-    };
     window.addEventListener('mihora-theme-change', onChange);
     window.addEventListener('storage', onStorage);
-    mq.addEventListener('change', onSystem);
     return () => {
       window.removeEventListener('mihora-theme-change', onChange);
       window.removeEventListener('storage', onStorage);
-      mq.removeEventListener('change', onSystem);
     };
   }, []);
 
