@@ -42,6 +42,7 @@ import {
   QuizShell
 } from '../components/quiz';
 import type { NavigatorItem, QuizOptionState } from '../components/quiz';
+import { HybridMotion } from '../components/hybrid/HybridMotion';
 
 interface MCQsPageProps {
   activeSetId: string | null;
@@ -73,10 +74,10 @@ interface CourseTheme {
 function getCourseTheme(_code: string, term?: ExamTerm): CourseTheme {
   const isFinal = term === 'finalterm';
   return {
-    badgeBg: 'bg-[#F3EFE6] border border-[#DDD6C8] group-hover:bg-[#0D1B2A] group-hover:border-[#0D1B2A] transition-colors',
-    badgeText: 'text-[#0D1B2A] group-hover:text-amber-300',
-    accentBar: isFinal ? 'bg-amber-700' : 'bg-blue-700',
-    subtleRing: 'hover:border-[#0D1B2A]/40'
+    badgeBg: 'bg-[var(--packet)] border-[1.5px] border-[var(--brass)] group-hover:bg-[var(--ink-deep)] transition-colors',
+    badgeText: 'text-[var(--brass-deep)] group-hover:text-[var(--brass-bright)]',
+    accentBar: isFinal ? 'bg-[var(--brass)]' : 'bg-[var(--teal-chart)]',
+    subtleRing: 'hover:border-[var(--brass)]'
   };
 }
 
@@ -573,9 +574,10 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
     ];
 
     return (
-      <div className="min-h-screen bg-[#FAF8F4]">
+      <div className="hybrid-page studio-page min-h-screen">
+        <HybridMotion />
         {/* Editorial Studio Header */}
-        <section className="relative overflow-hidden bg-[#0D1B2A] text-white border-b border-white/10">
+        <section className="relative overflow-hidden bg-[var(--ink-deep)] text-white border-b border-[rgba(196,154,74,0.45)]">
           <CelestialOrbitalRings compact />
           <div className="absolute inset-0 bg-academic-grid opacity-30 pointer-events-none" />
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
@@ -591,7 +593,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                 </p>
 
                 <h1
-                  className="text-3xl sm:text-5xl font-semibold tracking-tight text-white leading-[1.08]"
+                  className="hybrid-display text-4xl sm:text-6xl font-bold text-white leading-[1.05]"
                   style={{ textWrap: 'balance' }}
                 >
                   Practice Subject MCQs,{' '}
@@ -605,7 +607,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                 {/* Term Filter Switcher */}
                 <div className="pt-2">
                   <div
-                    className="inline-flex p-1 rounded-xl bg-[#132238] border border-white/10"
+                    className="studio-switcher-dark inline-flex flex-wrap p-1"
                     role="tablist"
                     aria-label="Filter MCQ subjects by term"
                   >
@@ -618,15 +620,15 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                           role="tab"
                           aria-selected={active}
                           onClick={() => setTermFilter(tab.id)}
-                          className={`relative px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                            active ? 'text-[#0D1B2A]' : 'text-slate-300 hover:text-white'
+                          className={`relative px-4 py-2 min-h-[44px] rounded-[4px] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                            active ? 'text-[var(--packet)]' : 'text-slate-300 hover:text-white'
                           }`}
                         >
                           {active && (
                             <motion.span
                               layoutId="mcq-term-filter"
                               transition={{ type: 'spring', stiffness: 450, damping: 34 }}
-                              className="absolute inset-0 rounded-lg bg-white"
+                              className="absolute inset-0 rounded-[4px] bg-[var(--germ-green)]"
                             />
                           )}
                           <span className="relative z-10">{tab.label}</span>
@@ -642,7 +644,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-                className="lg:col-span-5 bg-[#132238] border border-white/10 rounded-2xl p-6 space-y-5"
+                className="lg:col-span-5 studio-register-cell p-6 space-y-5"
               >
                 <div className="flex items-center justify-between gap-4">
                   <div className="space-y-1">
@@ -667,23 +669,23 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                 </div>
 
                 <div className="grid grid-cols-3 gap-2.5 pt-3 border-t border-white/10 text-center">
-                  <div className="p-2.5 rounded-xl bg-[#0D1B2A] border border-white/5">
+                  <div className="p-2.5 rounded-md bg-[rgba(20,32,42,0.65)] border border-[rgba(196,154,74,0.35)]">
                     <div className="font-mono text-base font-bold text-white tabular-nums">
                       {mcqSets.length}
                     </div>
-                    <div className="text-[12px] text-slate-500">Subject Pages</div>
+                    <div className="text-[12px] text-[#b9c5d8]">Subject Pages</div>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-[#0D1B2A] border border-white/5">
+                  <div className="p-2.5 rounded-md bg-[rgba(20,32,42,0.65)] border border-[rgba(196,154,74,0.35)]">
                     <div className="font-mono text-base font-bold text-emerald-300 tabular-nums">
                       {bankSummary.correctTotal}
                     </div>
-                    <div className="text-[12px] text-slate-500">Verified Right</div>
+                    <div className="text-[12px] text-[#b9c5d8]">Verified Right</div>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-[#0D1B2A] border border-white/5">
+                  <div className="p-2.5 rounded-md bg-[rgba(20,32,42,0.65)] border border-[rgba(196,154,74,0.35)]">
                     <div className="font-mono text-base font-bold text-amber-300 tabular-nums">
                       3 Modes
                     </div>
-                    <div className="text-[12px] text-slate-500">Study &amp; Exam</div>
+                    <div className="text-[12px] text-[#b9c5d8]">Study &amp; Exam</div>
                   </div>
                 </div>
               </motion.div>
@@ -693,20 +695,20 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
 
         {/* Subject Cards Directory Grid */}
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-[#E5E0D5]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-[#0D1B2A]">
+              <h2 className="hybrid-display text-3xl sm:text-4xl font-bold text-[var(--ink)] dark:text-[#f0e7d3]">
                 {termFilter === 'midterm'
                   ? 'Midterm Subject Studios'
                   : termFilter === 'finalterm'
                   ? 'Finalterm Subject Studios'
                   : 'All Interactive MCQ Subjects'}
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-[#b9c5d8] mt-1">
                 Pick a subject below to start practicing, or copy its direct URL to share with study groups.
               </p>
             </div>
-            <div className="text-xs font-mono text-slate-500 tabular-nums">
+            <div className="hybrid-label-holder tabular-nums">
               {visibleHubSets.length} active studios
             </div>
           </div>
@@ -733,13 +735,13 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                     delay: Math.min(idx * 0.03, 0.16),
                     ease: [0.16, 1, 0.3, 1]
                   }}
-                  whileHover={{ y: -3 }}
-                  className={`group bg-white rounded-2xl border border-[#E5E0D5] ${theme.subtleRing} overflow-hidden flex flex-col justify-between transition-all shadow-[0_1px_2px_rgba(13,27,42,0.04)] hover:shadow-[0_12px_28px_-12px_rgba(13,27,42,0.12)]`}
+                  className={`group hybrid-packet hybrid-sight studio-packet-in ${theme.subtleRing}`}
+                  style={{ animationDelay: `${Math.min(idx, 11) * 45}ms` }}
                 >
                   {/* Semantic Term Rule (Cobalt = Midterm, Warm Brass = Finalterm) */}
                   <div className={`h-1 w-full ${theme.accentBar}`} />
 
-                  <div className="p-6 flex-1 flex flex-col justify-between gap-6">
+                  <div className="flex-1 flex flex-col justify-between gap-6">
                     <div className="space-y-4">
                       {/* Monogram Plate + Unboxed Term Info */}
                       <div className="flex items-start justify-between gap-3">
@@ -750,8 +752,8 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                             {set.courseCode}
                           </div>
                           <div className="min-w-0">
-                            <div className="text-xs font-mono text-slate-500 tabular-nums">
-                              <span className={set.term === 'finalterm' ? 'text-amber-700 font-semibold' : 'text-blue-700 font-semibold'}>
+                            <div className="hybrid-label-holder tabular-nums">
+                              <span className={set.term === 'finalterm' ? 'text-[var(--brass-deep)] dark:text-[var(--brass-bright)] font-semibold' : 'text-[var(--teal-deep)] dark:text-[#7fb069] font-semibold'}>
                                 {set.termLabel}
                               </span>{' '}
                               · {set.questions.length} MCQs
@@ -764,7 +766,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                               }}
                               className="block"
                             >
-                              <h3 className="text-lg font-bold text-[#0D1B2A] group-hover:text-blue-700 transition-colors leading-snug">
+                              <h3 className="hybrid-display text-xl font-bold text-[var(--ink)] dark:text-[#f0e7d3] group-hover:text-[var(--germ-deep)] dark:group-hover:text-[#9fc48d] transition-colors leading-snug">
                                 {set.courseTitle}
                               </h3>
                             </a>
@@ -776,23 +778,23 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                           onClick={(e) => handleCopyShareLink(set.id, e)}
                           title="Copy shareable subject link"
                           aria-label={`Copy shareable link for ${set.courseCode}`}
-                          className={`p-2.5 rounded-xl border transition-colors cursor-pointer shrink-0 ${
+                          className={`inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-md border-[1.5px] transition-colors cursor-pointer shrink-0 ${
                             isCopied
                               ? 'bg-emerald-50 border-emerald-300 text-emerald-700'
-                              : 'bg-[#FAF8F4] hover:bg-[#F3EFE6] border-[#E5E0D5] text-slate-500 hover:text-[#0D1B2A]'
+                              : 'bg-[var(--packet)] hover:bg-[var(--packet-bright)] border-[var(--twine)] text-[var(--ink-soft)] hover:text-[var(--ink)]'
                           }`}
                         >
                           {isCopied ? <Check className="w-4 h-4" /> : <Share2 className="w-4 h-4" />}
                         </button>
                       </div>
 
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2">
+                      <p className="text-xs sm:text-sm text-slate-600 dark:text-[#b9c5d8] leading-relaxed line-clamp-2">
                         {set.description}
                       </p>
 
                       {set.topics.length > 0 && (
-                        <div className="text-xs text-slate-500 truncate">
-                          Topics: <span className="font-medium text-slate-700">{set.topics.slice(0, 3).join(' · ')}</span>
+                        <div className="text-xs text-slate-500 dark:text-[#b9c5d8] truncate">
+                          Topics: <span className="font-medium text-slate-700 dark:text-[#d8c9a8]">{set.topics.slice(0, 3).join(' · ')}</span>
                         </div>
                       )}
                     </div>
@@ -820,7 +822,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                           e.preventDefault();
                           onSelectSetId(set.id);
                         }}
-                        className="w-full py-2.5 px-4 rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition-colors flex items-center justify-between"
+                        className="w-full min-h-[48px] py-2.5 px-4 rounded-md bg-[var(--germ-green)] hover:bg-[var(--germ-deep)] text-[var(--packet)] text-sm font-bold transition-colors flex items-center justify-between"
                       >
                         <span>{answeredCount > 0 ? 'Continue Practice' : 'Start Interactive Quiz'}</span>
                         <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
@@ -846,9 +848,10 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
   );
 
   return (
-    <div className="min-h-screen bg-[#FAF8F4]">
+    <div className="hybrid-page studio-page min-h-screen">
+        <HybridMotion />
       {/* Compact Focused Studio Top Ribbon */}
-      <section className="relative overflow-hidden bg-[#0D1B2A] text-white border-b border-white/10">
+      <section className="relative overflow-hidden bg-[var(--ink-deep)] text-white border-b border-[rgba(196,154,74,0.45)]">
         <CelestialOrbitalRings compact />
         <div className="absolute inset-0 bg-academic-grid opacity-30 pointer-events-none" />
         <motion.div
@@ -859,14 +862,14 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
         >
           {/* Breadcrumb & Share Controls Row */}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-500">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-500 dark:text-[#b9c5d8]">
               <a
                 href="/mcqs"
                 onClick={(e) => {
                   e.preventDefault();
                   onSelectSetId(null);
                 }}
-                className="inline-flex items-center gap-1.5 text-slate-200 hover:text-white font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 min-h-[44px] text-slate-200 hover:text-white font-semibold transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>All Subjects</span>
@@ -909,7 +912,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
               <button
                 type="button"
                 onClick={() => handleNativeShare(activeSet)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg bg-blue-700 hover:bg-blue-600 text-white text-xs font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg bg-[var(--germ-green)] hover:bg-[var(--germ-deep)] text-white text-xs font-semibold transition-colors cursor-pointer"
               >
                 <Share2 className="w-3.5 h-3.5" />
                 <span>Share</span>
@@ -932,7 +935,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                   onClick={() => onSelectCourseInLibrary(activeSet.courseCode)}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg bg-white hover:bg-[#FAF8F4] text-[#0D1B2A] text-xs font-semibold transition-colors cursor-pointer"
                 >
-                  <FileText className="w-3.5 h-3.5 text-blue-700" />
+                  <FileText className="w-3.5 h-3.5 text-[var(--germ-deep)] dark:text-[#9fc48d]" />
                   <span>{activeSet.courseCode} Notes</span>
                 </button>
               )}
@@ -946,7 +949,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
               </div>
               <div className="min-w-0 space-y-1">
                 <h1
-                  className="text-xl sm:text-3xl font-semibold tracking-tight text-white leading-tight truncate"
+                  className="hybrid-display text-2xl sm:text-4xl font-bold text-white leading-tight"
                   style={{ textWrap: 'balance' }}
                 >
                   {activeSet.courseTitle}
@@ -962,10 +965,10 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
         {/* Streamlined Single-Row Studio Control Bar */}
-        <section className="bg-white rounded-2xl border border-[#E5E0D5] p-3 sm:p-4 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+        <section className="studio-card p-3 sm:p-4 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
           {/* Study Mode Segmented Switcher */}
           <div
-            className="inline-flex flex-wrap p-1 rounded-xl bg-[#F3EFE6] border border-[#DDD6C8] self-start xl:self-auto"
+            className="studio-switcher inline-flex flex-wrap p-1 self-start xl:self-auto"
             role="tablist"
             aria-label="Study mode"
           >
@@ -985,17 +988,17 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                   aria-selected={isActive}
                   onClick={() => setMode(id)}
                   className={`relative inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                    isActive ? 'text-white' : 'text-slate-700 hover:text-[#0D1B2A]'
+                    isActive ? 'text-white' : 'text-slate-700 dark:text-[#d8c9a8] hover:text-[#0D1B2A]'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="mcq-mode-selector"
                       transition={{ type: 'spring', stiffness: 450, damping: 34 }}
-                      className="absolute inset-0 bg-[#0D1B2A] rounded-lg"
+                      className="absolute inset-0 bg-[var(--germ-green)] rounded-[4px]"
                     />
                   )}
-                  <Icon className={`relative z-10 w-3.5 h-3.5 ${isActive ? 'text-amber-300' : 'text-slate-500'}`} />
+                  <Icon className={`relative z-10 w-3.5 h-3.5 ${isActive ? 'text-amber-300' : 'text-slate-500 dark:text-[#b9c5d8]'}`} />
                   <span className="relative z-10">{label}</span>
                 </button>
               );
@@ -1016,7 +1019,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                     setCurrentIndex(0);
                   }}
                   placeholder={`Search ${activeSet.courseCode}...`}
-                  className="celestial-input h-11 w-full pl-8 pr-3 text-base sm:text-sm rounded-xl text-slate-900"
+                  className="celestial-input h-11 w-full pl-8 pr-3 text-base sm:text-sm rounded-xl text-slate-900 dark:text-[#f0e7d3]"
                   aria-label="Search questions"
                 />
               </div>
@@ -1030,7 +1033,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                       setTopicFilter(e.target.value);
                       setCurrentIndex(0);
                     }}
-                    className="celestial-input h-11 appearance-none pl-3 pr-8 text-xs rounded-xl text-slate-800 font-semibold cursor-pointer max-w-[175px] truncate"
+                    className="celestial-input h-11 appearance-none pl-3 pr-8 text-xs rounded-xl text-slate-800 dark:text-[#f0e7d3] font-semibold cursor-pointer max-w-[175px] truncate"
                     aria-label="Filter by topic"
                   >
                     <option value="ALL">All Topics ({activeSet.questions.length})</option>
@@ -1056,7 +1059,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                       setPracticeFilter(e.target.value as PracticeFilter);
                       setCurrentIndex(0);
                     }}
-                    className="celestial-input h-11 appearance-none pl-3 pr-8 text-xs rounded-xl text-slate-800 font-semibold cursor-pointer"
+                    className="celestial-input h-11 appearance-none pl-3 pr-8 text-xs rounded-xl text-slate-800 dark:text-[#f0e7d3] font-semibold cursor-pointer"
                     aria-label="Filter by practice status"
                   >
                     <option value="all">All ({activeStats.total})</option>
@@ -1077,8 +1080,8 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                   title="Automatically move to next question after answering"
                   className={`h-11 inline-flex items-center gap-1.5 px-3 rounded-xl text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                     autoAdvance
-                      ? 'bg-blue-50 border-blue-300 text-blue-700'
-                      : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-600'
+                      ? 'bg-[rgba(76,122,63,0.12)] border-[rgba(76,122,63,0.5)] text-[var(--germ-deep)] dark:text-[#9fc48d]'
+                      : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-600 dark:text-[#b9c5d8]'
                   }`}
                 >
                   <Zap className="w-3.5 h-3.5" />
@@ -1097,8 +1100,8 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                   }}
                   className={`h-11 inline-flex items-center gap-1.5 px-3 rounded-xl text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                     shuffledOrder
-                      ? 'bg-blue-50 border-blue-300 text-blue-700'
-                      : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700'
+                      ? 'bg-[rgba(76,122,63,0.12)] border-[rgba(76,122,63,0.5)] text-[var(--germ-deep)] dark:text-[#9fc48d]'
+                      : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700 dark:text-[#d8c9a8]'
                   }`}
                 >
                   <Shuffle className="w-3.5 h-3.5" />
@@ -1120,7 +1123,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                     <button
                       type="button"
                       onClick={() => setConfirmReset(false)}
-                      className="h-11 px-3 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
+                      className="h-11 px-3 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 dark:text-[#d8c9a8] cursor-pointer"
                     >
                       Cancel
                     </button>
@@ -1129,7 +1132,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setConfirmReset(true)}
-                    className="h-11 inline-flex items-center gap-1.5 px-3 rounded-xl text-xs font-medium bg-slate-50 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-slate-600 hover:text-rose-700 transition-colors cursor-pointer"
+                    className="h-11 inline-flex items-center gap-1.5 px-3 rounded-xl text-xs font-medium bg-slate-50 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-slate-600 dark:text-[#b9c5d8] hover:text-rose-700 transition-colors cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span className="hidden sm:inline">Reset</span>
@@ -1145,11 +1148,11 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
             {/* Left Focus Question Canvas */}
             <div className="lg:col-span-8 space-y-4">
               {!currentQuestion ? (
-                <div className="bg-white rounded-2xl border border-[#E5E0D5] p-12 text-center space-y-4">
+                <div className="hybrid-empty-drawer p-12 space-y-4">
                   <BookOpen className="w-10 h-10 text-slate-300 mx-auto" />
                   <div className="space-y-1">
                     <h3 className="text-lg font-bold text-[#0D1B2A]">No matching questions in this filter</h3>
-                    <p className="text-sm text-slate-600 max-w-md mx-auto">
+                    <p className="text-sm text-slate-600 dark:text-[#b9c5d8] max-w-md mx-auto">
                       Clear the search keyword or switch your filter back to All questions to continue practicing.
                     </p>
                   </div>
@@ -1160,7 +1163,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                       setTopicFilter('ALL');
                       setPracticeFilter('all');
                     }}
-                    className="px-5 py-2.5 rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer transition-colors"
+                    className="px-5 py-2.5 rounded-xl bg-[var(--ink-deep)] hover:bg-[var(--germ-deep)] text-white text-xs font-semibold cursor-pointer transition-colors"
                   >
                     Show All {activeSet.courseCode} Questions
                   </button>
@@ -1180,13 +1183,13 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                         type="button"
                         disabled={currentIndex <= 0}
                         onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#DDD6C8] bg-white hover:bg-[#FAF8F4] disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer min-h-[44px]"
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#DDD6C8] bg-white hover:bg-[#FAF8F4] disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-semibold text-slate-700 dark:text-[#d8c9a8] cursor-pointer min-h-[44px]"
                       >
                         <ChevronLeft className="w-4 h-4" />
                         <span>Previous</span>
                       </button>
 
-                      <div className="hidden sm:flex items-center gap-1.5 text-[12px] text-slate-500 font-mono">
+                      <div className="hidden sm:flex items-center gap-1.5 text-[12px] text-slate-500 dark:text-[#b9c5d8] font-mono">
                         <Keyboard className="w-3.5 h-3.5" />
                         <span>A–D / 1–4 Answer · ← → Step · F Save</span>
                       </div>
@@ -1197,7 +1200,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                         onClick={() =>
                           setCurrentIndex((i) => Math.min(filteredQuestions.length - 1, i + 1))
                         }
-                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0D1B2A] hover:bg-blue-700 disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-semibold text-white transition-colors cursor-pointer min-h-[44px]"
+                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[var(--ink-deep)] hover:bg-[var(--germ-deep)] disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-semibold text-white transition-colors cursor-pointer min-h-[44px]"
                       >
                         <span>Next Question</span>
                         <ChevronRight className="w-4 h-4" />
@@ -1240,7 +1243,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                               className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                                 isBookmarked
                                   ? 'bg-amber-50 border-amber-300 text-amber-800'
-                                  : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-600'
+                                  : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-600 dark:text-[#b9c5d8]'
                               }`}
                             >
                               <Bookmark className={`w-3.5 h-3.5 ${isBookmarked ? 'fill-amber-500 text-amber-600' : ''}`} />
@@ -1332,10 +1335,10 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
 
             {/* Right Rail: Live Mastery Telemetry & Question Jump Map */}
             <aside className="lg:col-span-4 space-y-4">
-              <div className="bg-white rounded-2xl border border-[#E5E0D5] p-5 sm:p-6 space-y-5">
+              <div className="studio-card p-5 sm:p-6 space-y-5">
                 <div className="flex items-center justify-between gap-4 pb-4 border-b border-slate-100">
                   <div className="space-y-1">
-                    <div className="text-xs font-mono font-semibold text-blue-700 uppercase tracking-wider">
+                    <div className="text-xs font-mono font-semibold text-[var(--germ-deep)] dark:text-[#9fc48d] uppercase tracking-wider">
                       Session Mastery
                     </div>
                     <h3 className="text-lg font-bold text-slate-950 tabular-nums">
@@ -1388,23 +1391,23 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
         {mode === 'exam' && (
           <section>
             {examStatus === 'setup' && (
-              <div className="bg-white rounded-2xl border border-[#E5E0D5] max-w-3xl mx-auto p-6 sm:p-10 space-y-7">
+              <div className="studio-card max-w-3xl mx-auto p-6 sm:p-10 space-y-7">
                 <div className="space-y-2">
-                  <div className="inline-flex items-center gap-2 text-[12px] font-mono font-semibold uppercase tracking-[0.14em] text-blue-700">
+                  <div className="inline-flex items-center gap-2 text-[12px] font-mono font-semibold uppercase tracking-[0.14em] text-[var(--germ-deep)] dark:text-[#9fc48d]">
                     <Timer className="w-4 h-4" />
                     <span>VU Exam Simulation</span>
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-semibold text-[#0D1B2A]">
+                  <h2 className="hybrid-display text-3xl sm:text-4xl font-bold text-[var(--ink)] dark:text-[#f0e7d3]">
                     Configure {activeSet.courseCode} Timed Mock Exam
                   </h2>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <p className="text-sm text-slate-600 dark:text-[#b9c5d8] leading-relaxed">
                     Randomized questions drawn from {activeSet.courseCode} ({activeSet.termLabel}
                     {topicFilter !== 'ALL' ? ` · Topic: ${topicFilter}` : ''}). Graded upon completion or timer expiry.
                   </p>
                 </div>
 
                 <div className="space-y-3">
-                  <div className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500">
+                  <div className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-[#b9c5d8]">
                     Select Question Length (45 sec / question)
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -1425,14 +1428,14 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                           onClick={() => setExamSize(count)}
                           className={`p-4 rounded-xl border text-left transition-colors cursor-pointer ${
                             isPicked
-                              ? 'bg-[#0D1B2A] border-[#0D1B2A] text-white'
+                              ? 'bg-[var(--ink-deep)] border-[var(--brass)] text-[#f3ead2]'
                               : 'bg-[#FAF8F4] hover:border-[#0D1B2A]/40 border-[#DDD6C8] text-[#0D1B2A]'
                           }`}
                         >
                           <div className="font-mono text-base font-bold tabular-nums">{label}</div>
                           <div
                             className={`text-xs mt-1 font-mono tabular-nums ${
-                              isPicked ? 'text-amber-300' : 'text-slate-500'
+                              isPicked ? 'text-amber-300' : 'text-slate-500 dark:text-[#b9c5d8]'
                             }`}
                           >
                             ~{mins} min timer
@@ -1444,13 +1447,13 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                 </div>
 
                 <div className="pt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E0D5]">
-                  <div className="text-xs text-slate-600">
+                  <div className="text-xs text-slate-600 dark:text-[#b9c5d8]">
                     Target benchmark: <strong className="text-[#0D1B2A]">70%+</strong> for VU distinction.
                   </div>
                   <button
                     type="button"
                     onClick={handleStartExam}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm transition-colors cursor-pointer min-h-[48px]"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--germ-green)] hover:bg-[var(--germ-deep)] text-white font-semibold text-sm transition-colors cursor-pointer min-h-[48px]"
                   >
                     <Timer className="w-4 h-4" />
                     <span>Begin Timed Mock Exam</span>
@@ -1486,7 +1489,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                           className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold border cursor-pointer ${
                             examFlagged.has(examActiveQuestion.id)
                               ? 'bg-amber-50 border-amber-300 text-amber-800'
-                              : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-600'
+                              : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-600 dark:text-[#b9c5d8]'
                           }`}
                         >
                           <Flag className="w-3.5 h-3.5" />
@@ -1502,7 +1505,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                           type="button"
                           disabled={examIndex <= 0}
                           onClick={() => setExamIndex((i) => Math.max(0, i - 1))}
-                          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#DDD6C8] bg-white hover:bg-[#FAF8F4] disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer min-h-[44px]"
+                          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#DDD6C8] bg-white hover:bg-[#FAF8F4] disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-semibold text-slate-700 dark:text-[#d8c9a8] cursor-pointer min-h-[44px]"
                         >
                           <ChevronLeft className="w-4 h-4" />
                           <span>Previous</span>
@@ -1513,7 +1516,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                             <button
                               type="button"
                               onClick={() => setExamIndex((i) => i + 1)}
-                              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold cursor-pointer min-h-[44px] transition-colors"
+                              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[var(--ink-deep)] hover:bg-[var(--germ-deep)] text-white text-xs sm:text-sm font-semibold cursor-pointer min-h-[44px] transition-colors"
                             >
                               <span>Save &amp; Next</span>
                               <ChevronRight className="w-4 h-4" />
@@ -1555,7 +1558,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                   </QuizShell>
                 </div>
 
-                <aside className="lg:col-span-4 bg-white rounded-2xl border border-[#E5E0D5] p-5 sm:p-6 space-y-5">
+                <aside className="lg:col-span-4 studio-card p-5 sm:p-6 space-y-5">
                   <QuizNavigator
                     items={examQuestions.map((q) => ({
                       state:
@@ -1588,14 +1591,14 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                               setExamStatus('submitted');
                               setConfirmSubmitExam(false);
                             }}
-                            className="flex-1 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold cursor-pointer"
+                            className="flex-1 py-2 min-h-[44px] rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold cursor-pointer"
                           >
                             Yes, Submit
                           </button>
                           <button
                             type="button"
                             onClick={() => setConfirmSubmitExam(false)}
-                            className="flex-1 py-2 rounded-lg bg-white border border-[#DDD6C8] text-slate-700 font-medium cursor-pointer"
+                            className="flex-1 py-2 min-h-[44px] rounded-lg bg-[var(--packet)] border border-[var(--twine)] text-[var(--ink)] font-medium cursor-pointer"
                           >
                             Keep Going
                           </button>
@@ -1628,7 +1631,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
 
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <h4 className="text-lg font-bold text-[#0D1B2A]">Detailed Answer Review</h4>
-                  <div className="inline-flex p-1 rounded-xl bg-[#F3EFE6] border border-[#DDD6C8]">
+                  <div className="studio-switcher inline-flex flex-wrap p-1">
                     {(
                       [
                         { id: 'all', label: `All (${examQuestions.length})` },
@@ -1642,8 +1645,8 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                         onClick={() => setExamReviewFilter(tab.id)}
                         className={`px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
                           examReviewFilter === tab.id
-                            ? 'bg-[#0D1B2A] text-white'
-                            : 'text-slate-700 hover:text-[#0D1B2A]'
+                            ? 'bg-[var(--germ-green)] text-[var(--packet)]'
+                            : 'text-slate-700 dark:text-[#d8c9a8] hover:text-[#0D1B2A]'
                         }`}
                       >
                         {tab.label}
@@ -1668,10 +1671,10 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                       return (
                         <div
                           key={q.id}
-                          className="bg-white rounded-2xl border border-[#E5E0D5] p-5 sm:p-6 space-y-3"
+                          className="studio-card p-5 sm:p-6 space-y-3"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-                            <span className="text-slate-500 font-semibold">
+                            <span className="text-slate-500 dark:text-[#b9c5d8] font-semibold">
                               Review #{idx + 1} · Paper Q{q.num}
                             </span>
                             <span
@@ -1694,7 +1697,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                             </span>
                           </div>
 
-                          <p className="text-sm sm:text-base font-semibold text-slate-900">
+                          <p className="text-sm sm:text-base font-semibold text-slate-900 dark:text-[#f0e7d3]">
                             {q.question}
                           </p>
 
@@ -1734,8 +1737,8 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
         {mode === 'revision' && (
           <section className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-              <div className="text-xs sm:text-sm text-slate-600 font-medium">
-                Showing <span className="font-mono font-bold text-slate-900 tabular-nums">{filteredQuestions.length}</span> verified MCQs for rapid last-minute review
+              <div className="text-xs sm:text-sm text-slate-600 dark:text-[#b9c5d8] font-medium">
+                Showing <span className="font-mono font-bold text-slate-900 dark:text-[#f0e7d3] tabular-nums">{filteredQuestions.length}</span> verified MCQs for rapid last-minute review
               </div>
 
               <button
@@ -1744,7 +1747,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                   setShowAllAnswers((v) => !v);
                   setRevealedIds(new Set());
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 dark:text-[#d8c9a8] cursor-pointer"
               >
                 {showAllAnswers ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                 <span>{showAllAnswers ? 'Hide All Answers (Self-Test)' : 'Reveal All Answers'}</span>
@@ -1752,7 +1755,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
             </div>
 
             {filteredQuestions.length === 0 ? (
-              <div className="bg-white rounded-2xl border border-[#E5E0D5] shadow-xs p-10 text-center text-sm text-slate-500">
+              <div className="hybrid-empty-drawer p-10 text-sm">
                 No questions match your search or topic filter.
               </div>
             ) : (
@@ -1814,7 +1817,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-xl font-bold text-slate-950">Other Subject MCQ Pages</h2>
-              <p className="text-xs sm:text-sm text-slate-500">
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-[#b9c5d8]">
                 Switch courses or copy a shareable quiz link for classmates.
               </p>
             </div>
@@ -1824,7 +1827,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                 e.preventDefault();
                 onSelectSetId(null);
               }}
-              className="text-xs font-semibold text-blue-700 hover:text-blue-800"
+              className="text-xs font-semibold text-[var(--germ-deep)] dark:text-[#9fc48d] hover:text-[var(--germ-deep)] inline-flex items-center min-h-[44px]"
             >
               View All Subjects →
             </a>
@@ -1836,7 +1839,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
               return (
                 <div
                   key={set.id}
-                  className="group bg-white rounded-xl border border-[#E5E0D5] hover:border-[#0D1B2A]/40 p-4 flex items-center justify-between gap-3 transition-all"
+                  className="group hybrid-packet hybrid-sight p-4 flex-row items-center justify-between gap-3"
                 >
                   <a
                     href={`/mcqs/${set.id}`}
@@ -1850,10 +1853,10 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                       {set.courseCode}
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[12px] font-mono font-semibold text-slate-500">
+                      <div className="text-[12px] font-mono font-semibold text-slate-500 dark:text-[#b9c5d8]">
                         {set.termLabel} · {set.questions.length} MCQs
                       </div>
-                      <div className="text-sm font-bold text-[#0D1B2A] group-hover:text-blue-700 truncate">
+                      <div className="text-sm font-bold text-[#0D1B2A] group-hover:text-[var(--germ-deep)] dark:text-[#9fc48d] truncate">
                         {set.courseTitle}
                       </div>
                     </div>
@@ -1866,7 +1869,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                     className={`px-3 py-1.5 min-h-[44px] rounded-lg border text-xs font-semibold shrink-0 cursor-pointer transition-colors ${
                       isCopied
                         ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
-                        : 'bg-[#FAF8F4] hover:bg-[#F3EFE6] border-[#DDD6C8] text-slate-600'
+                        : 'bg-[#FAF8F4] hover:bg-[#F3EFE6] border-[#DDD6C8] text-slate-600 dark:text-[#b9c5d8]'
                     }`}
                   >
                     {isCopied ? 'Copied' : 'Copy'}
