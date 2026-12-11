@@ -61,7 +61,7 @@ export const QuizResults: React.FC<QuizResultsProps> = ({
         : 'Needs additional practice — study missed concepts below and retake.';
 
   return (
-    <div className="qres">
+    <div className={`qres ${pct === 100 ? 'qres--complete' : ''}`} aria-live="polite">
       <div className="qres__hero">
         <div className="qres__hero-main">
           <div
@@ -81,6 +81,7 @@ export const QuizResults: React.FC<QuizResultsProps> = ({
               {correct} / {total} Correct
             </h3>
             <p className="qres__verdict">{verdict}</p>
+            {pct === 100 && <span className="hybrid-stamp qres__logged">Logged</span>}
           </div>
         </div>
 

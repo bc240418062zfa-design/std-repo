@@ -6,9 +6,18 @@ import { useEffect } from 'react';
  * route draw (--route-progress), the germination/root line
  * (--germ-progress) and overall scroll (--hybrid-scroll), lerped at 0.09.
  * Drawer-pull / waypoint reveals run through one IntersectionObserver
- * with a 900ms watchdog so content can never stay invisible. Counters
+ * with watchdogs so content can never stay invisible. Counters
  * ([data-count-to]) count to their true printed values; the final value
  * is already in the DOM, so no-JS and reduced-motion stay complete.
+ *
+ * Stage 3 reveal repair: reveal targets are registered continuously,
+ * not only on mount. Filtering, searching, resetting, or changing term
+ * can remount a Prep Hub section while it is off-screen; the old
+ * mount-only NodeList never observed that new section, so the global
+ * hidden state stranded it invisibly. A MutationObserver now registers
+ * every added [data-reveal] node (including descendants), reveals it
+ * immediately when it is already in/near the viewport, and gives every
+ * registered node its own absolute fallback.
  */
 export const HybridMotion: React.FC = () => {
   useEffect(() => {
@@ -18,9 +27,51 @@ export const HybridMotion: React.FC = () => {
     root.classList.add('hybrid-motion');
 
     // --- Reveals (drawer-pull + waypoint) with watchdog fallback ---
-    const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
     const reveal = (el: HTMLElement) => el.classList.add('is-visible');
+    const registered = new WeakSet<HTMLElement>();
+    const fallbackTimers = new Set<number>();
     let observer: IntersectionObserver | null = null;
+
+    const revealIfNearViewport = (el: HTMLElement) => {
+      const r = el.getBoundingClientRect();
+      // In/near the viewport, or already jumped past: both must reveal.
+      // A giant section can never reach a fractional threshold, and a
+      // jump-scroll can move a target from below to above without an
+      // intersecting frame for IntersectionObserver to report.
+      if (r.bottom < 0 || r.top < window.innerHeight * 1.15) {
+        reveal(el);
+        observer?.unobserve(el);
+        return true;
+      }
+      return false;
+    };
+
+    const registerReveal = (el: HTMLElement) => {
+      if (registered.has(el) || el.classList.contains('is-visible')) return;
+      registered.add(el);
+
+      if (observer) {
+        observer.observe(el);
+        // IntersectionObserver reports asynchronously. If a filter change
+        // remounts a section already on screen (or a jump-scroll lands on
+        // it before the first callback), do not leave even one blank frame
+        // dependent on that callback.
+        revealIfNearViewport(el);
+      } else {
+        reveal(el);
+      }
+
+      // Absolute fallback per element: a reveal target added at any time
+      // can remain in its pre-reveal state for at most six seconds, even
+      // if it was created off-screen and the observer is interrupted.
+      const fallback = window.setTimeout(() => {
+        fallbackTimers.delete(fallback);
+        reveal(el);
+        observer?.unobserve(el);
+      }, 6000);
+      fallbackTimers.add(fallback);
+    };
+
     if ('IntersectionObserver' in window) {
       observer = new IntersectionObserver(
         (entries) => {
@@ -31,21 +82,35 @@ export const HybridMotion: React.FC = () => {
             }
           }
         },
-        { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+        { threshold: 0, rootMargin: '0px 0px -6% 0px' }
       );
-      revealEls.forEach((el) => observer?.observe(el));
-    } else {
-      revealEls.forEach(reveal);
     }
-    // Watchdog: anything still hidden after 900ms in/near the viewport shows.
-    const watchdog = window.setTimeout(() => {
-      revealEls.forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.top < window.innerHeight * 1.15) reveal(el);
+
+    const registerRevealTree = (node: Node) => {
+      if (!(node instanceof HTMLElement)) return;
+      if (node.matches('[data-reveal]')) registerReveal(node);
+      node
+        .querySelectorAll<HTMLElement>('[data-reveal]')
+        .forEach(registerReveal);
+    };
+
+    document
+      .querySelectorAll<HTMLElement>('[data-reveal]')
+      .forEach(registerReveal);
+
+    // Dynamic sections/cards are the important case: React may replace a
+    // whole section after a filter/search/reset while HybridMotion stays
+    // mounted. Observe additions for the lifetime of the page.
+    let mutationObserver: MutationObserver | null = null;
+    if ('MutationObserver' in window) {
+      mutationObserver = new MutationObserver((mutations) => {
+        for (const mutation of mutations) {
+          mutation.addedNodes.forEach(registerRevealTree);
+        }
       });
-    }, 900);
-    // Absolute fallback: nothing remains invisible, ever.
-    const absolute = window.setTimeout(() => revealEls.forEach(reveal), 6000);
+      mutationObserver.observe(document.body, { childList: true, subtree: true });
+    }
+
     // Focus-into-unreached force-reveal (F14): keyboard focus must never
     // land on invisible content.
     const onFocusIn = (e: FocusEvent) => {
@@ -81,8 +146,20 @@ export const HybridMotion: React.FC = () => {
     };
     const germDayEls = Array.from(document.querySelectorAll<HTMLElement>('[data-germ-day]'));
     const sowingMonths = Array.from(document.querySelectorAll<HTMLElement>('[data-sowing-month]'));
+    let lastRevealScan = 0;
     const tick = (now: number) => {
       if (document.hidden) { raf = window.requestAnimationFrame(tick); return; }
+      // Safety scan (throttled): covers jump-over scrolling and any
+      // remounted reveal target the observer/mutation path missed.
+      if (now - lastRevealScan > 200) {
+        lastRevealScan = now;
+        document
+          .querySelectorAll<HTMLElement>('[data-reveal]:not(.is-visible)')
+          .forEach((el) => {
+            registerReveal(el);
+            revealIfNearViewport(el);
+          });
+      }
       const doc = document.documentElement;
       const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
       scrollP += (clamp01(window.scrollY / maxScroll) - scrollP) * 0.09;
@@ -118,8 +195,9 @@ export const HybridMotion: React.FC = () => {
 
     return () => {
       window.cancelAnimationFrame(raf);
-      window.clearTimeout(watchdog);
-      window.clearTimeout(absolute);
+      fallbackTimers.forEach((timer) => window.clearTimeout(timer));
+      fallbackTimers.clear();
+      mutationObserver?.disconnect();
       observer?.disconnect();
       document.removeEventListener('focusin', onFocusIn);
       root.classList.remove('hybrid-motion');
