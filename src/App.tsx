@@ -1709,6 +1709,10 @@ export default function App() {
                 id="catalog"
                 className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 w-full scroll-mt-[66px]"
               >
+                {/* Catalog section: the sticky filter toolbar is bounded to
+                    this wrapper so it unpins when the catalog ends instead
+                    of overlaying the FAQ/index sections below. */}
+                <div className="relative">
                 {/* Filter Control Surface */}
                 <FilterBar
                   filters={filters}
@@ -1868,6 +1872,8 @@ export default function App() {
                     </p>
                   </ScrollReveal>
                 )}
+                </div>
+                {/* /Catalog section (sticky toolbar bound) */}
 
                 <CelestialDivider className="mt-12" />
 
@@ -2953,7 +2959,10 @@ export default function App() {
         </footer>
 
         {/* Circular Scroll-Progress Back-to-Top Floating Button */}
-        <FloatingScrollTop liftForBar={selectedRLHs.size > 0} />
+        <FloatingScrollTop
+          liftForBar={selectedRLHs.size > 0}
+          liftForCompass={currentPage === 'home'}
+        />
       </div>
     </MotionConfig>
   );

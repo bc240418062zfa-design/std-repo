@@ -2002,17 +2002,31 @@ html.hybrid-motion [data-reveal='packet']:not(.is-visible) { transform: translat
 
 /* --- Sextant sighting ceremony (F1) --- */
 .sextant-sighting {
-  position: absolute; inset: 0 0 auto 0; height: 300px; max-height: 55%;
-  pointer-events: none; z-index: 1; overflow: hidden;
+  position: absolute; inset: 0 0 auto 0; height: 340px; max-height: 62%;
+  width: min(1120px, 100%); margin-inline: auto;
+  pointer-events: none; z-index: 2; overflow: hidden;
 }
 .sextant-svg { width: 100%; height: 100%; display: block; }
 .sextant-star-name {
-  font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.14em;
-  fill: #e6dcc0; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 16px; font-weight: 700;
+  letter-spacing: 0.18em; fill: #f3ead2; text-transform: uppercase;
+  paint-order: stroke; stroke: rgba(20, 32, 42, 0.85); stroke-width: 4px;
+}
+.sextant-degree {
+  font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+  fill: var(--brass-bright); paint-order: stroke;
+  stroke: rgba(20, 32, 42, 0.8); stroke-width: 3px;
 }
 .sextant-fix-readout {
-  position: absolute; top: 0.65rem; right: 1rem; margin: 0;
-  font-size: 0.6875rem; letter-spacing: 0.16em; color: var(--brass-bright);
+  position: absolute; top: 0.75rem; right: 1rem; margin: 0;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em;
+  color: var(--brass-bright); background: rgba(20, 32, 42, 0.85);
+  border: 1.5px solid var(--brass); border-radius: 4px;
+  padding: 0.35rem 0.7rem; white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .sextant-sighting { height: 250px; }
+  .sextant-fix-readout { font-size: 0.625rem; right: 0.6rem; top: 0.6rem; }
 }
 .sextant-mask {
   position: absolute; left: 50%; top: 46%; width: 340px; height: 340px;
@@ -2022,7 +2036,7 @@ html.hybrid-motion [data-reveal='packet']:not(.is-visible) { transform: translat
   opacity: 0.5;
 }
 .sextant-sighting.is-sighting .sextant-arc {
-  transform-origin: 500px 250px;
+  transform-origin: 500px 292px;
   animation: sextant-sweep var(--dur-sight) var(--ease-sight) both;
 }
 @keyframes sextant-sweep { from { transform: rotate(-40deg); } to { transform: rotate(0deg); } }
@@ -2038,7 +2052,7 @@ html.hybrid-motion [data-reveal='packet']:not(.is-visible) { transform: translat
 }
 @keyframes sextant-triangulate { from { opacity: 0; } to { opacity: 1; } }
 .sextant-sighting.is-sighting .sextant-cocked-hat {
-  transform-origin: 504px 200px;
+  transform-origin: 504px 218px;
   animation: sextant-fix 500ms var(--ease-settle) 1.7s both;
 }
 @keyframes sextant-fix { from { opacity: 0; transform: scale(1.8); } to { opacity: 1; transform: scale(1); } }
@@ -2104,6 +2118,14 @@ html.hybrid-motion [data-reveal='packet']:not(.is-visible) { transform: translat
   :root { --rose-size: 56px; }
   .course-instruments { right: 0.6rem; bottom: 0.6rem; }
   .course-readout { font-size: 0.625rem; padding: 0.35rem 0.5rem; }
+}
+/* Back-to-top sits ABOVE the compass stack on the homepage (Stage 2
+   defect fix): compass = bottom 1rem + rose 90px + gap + readout ≈
+   161px tall, so the 44/48px button bottoms at 11rem with clear air.
+   Mobile rose 56px stack ≈ 112px, button bottoms at 7.75rem. */
+.scroll-top-compass-lift { bottom: 11rem; }
+@media (max-width: 640px) {
+  .scroll-top-compass-lift { bottom: 7.75rem; }
 }
 
 /* --- Label-holder navigation, active proud -4px (103-3) --- */
@@ -2343,4 +2365,55 @@ html.hybrid-motion [data-reveal='packet']:not(.is-visible) { transform: translat
   .germination-root, .germination-shoot { stroke-dashoffset: 0 !important; }
   .hybrid-packet, .hybrid-register, .germination-scene { break-inside: avoid; box-shadow: none; }
   a { text-decoration: none; color: inherit; }
+}
+
+/* ==========================================================================
+   Stage 2 — Prep Hub hybrid (catalogue drawers × chart register).
+   Reuses Stage 1 tokens/classes; adds only Prep Hub composition.
+   ========================================================================== */
+.prep-register-cell {
+  background: linear-gradient(160deg, #22333c 0%, #14202a 100%);
+  border: 1.5px solid rgba(196, 154, 74, 0.45); border-radius: 6px;
+  box-shadow: inset 0 0 0 3px rgba(196, 154, 74, 0.08);
+}
+.prep-drawer { width: 100%; padding-top: 0.35rem; }
+.prep-drawer .hybrid-drawer-label { text-align: left; }
+.prep-drawer-open {
+  transform: translateY(-4px);
+  box-shadow: inset 0 1px 0 rgba(247, 239, 219, 0.3),
+    inset 0 -14px 24px rgba(0, 0, 0, 0.28),
+    0 0 0 2px var(--brass-bright), 0 22px 40px -20px rgba(30, 42, 48, 0.65);
+}
+.prep-drawer-open .hybrid-drawer-pull { transform: translateY(3px); }
+.prep-switcher {
+  background: var(--packet); border: 1.5px solid var(--twine);
+  border-radius: 6px; box-shadow: inset 0 0 0 2px var(--packet-bright);
+}
+.dark .prep-switcher { background: #322619; border-color: #4a3826; box-shadow: inset 0 0 0 2px #241c14; }
+.prep-switcher-active {
+  background: var(--ink-deep); color: #f3ead2;
+  box-shadow: inset 0 0 0 1.5px var(--brass);
+}
+.prep-select {
+  background: var(--packet-bright); color: var(--ink);
+  border: 1.5px solid var(--twine); border-radius: 6px;
+}
+.prep-select:focus { border-color: var(--germ-green); outline: none; }
+.dark .prep-select { background: #322619; color: #f0e7d3; border-color: #4a3826; }
+.prep-register-strip {
+  background: var(--packet-bright); border: 1.5px solid var(--twine);
+  border-radius: 6px; font-family: var(--font-mono); font-size: 0.75rem;
+  letter-spacing: 0.06em; color: var(--ink-soft);
+  box-shadow: 0 10px 26px -20px rgba(30, 42, 48, 0.5);
+}
+.dark .prep-register-strip { background: #322619; border-color: #4a3826; color: #b9c5d8; }
+.prep-hub-page .hybrid-packet { gap: 0.85rem; }
+@keyframes prep-packet-in {
+  from { opacity: 0; transform: translateY(26px) rotate(0.6deg); }
+  to { opacity: 1; transform: none; }
+}
+.prep-packet-in { animation: prep-packet-in 600ms var(--ease-settle) both; }
+@media (prefers-reduced-motion: reduce) {
+  .prep-packet-in { animation: none; }
+  .prep-drawer, .prep-drawer-open { transform: none; }
 }
