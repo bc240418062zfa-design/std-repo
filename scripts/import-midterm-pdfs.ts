@@ -788,7 +788,7 @@ async function main() {
   fs.writeFileSync(SERVER_MAP_OUT, JSON.stringify(serverMap, null, 2), 'utf-8');
   console.log(`🔒 Wrote private server map (${Object.keys(serverMap).length} items) to .secrets/midterm-server-map.json`);
 
-  // Step 1: Download all 664 PDFs into /tmp/midterm_pdfs
+  // Step 1: Download all 975 packs into /tmp/midterm_pdfs
   let downloadedCount = 0;
   const downloadFailures: string[] = [];
   await runPool(links, 10, async (item, idx) => {

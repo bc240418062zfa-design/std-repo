@@ -29,8 +29,8 @@ import {
   BASE_URL,
   GA4_MEASUREMENT_ID,
   HELD_BACK_CODES,
-  HUB_TITLE,
-  HUB_DESCRIPTION,
+  getHubTitle,
+  getHubDescription,
   StudyGuide,
   StudyGuideIndexEntry,
   buildGuideCanonical,
@@ -326,7 +326,7 @@ function renderGuideBody(
       </div>`
       : '';
 
-  return `<nav class="breadcrumb prerender-shell" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/study-guides">Study Guides</a> › ${esc(guide.code)}</nav>
+  return `<nav class="breadcrumb prerender-shell" aria-label="Breadcrumb"><a href="/">Library</a> › <a href="/study-guides">Study Guides</a> › ${esc(guide.code)}</nav>
 <main class="prerender-shell" id="top">
 <h1>${esc(buildGuideH1(guide))}</h1>
 <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">${esc(guide.code)}${guide.title ? ` – ${esc(guide.title)}` : ''} midterm study guide — scope, paper pattern, past-paper topics, videos and study plans, free on MIHORA VU.</p>
@@ -383,15 +383,15 @@ function buildHubPage(index: StudyGuideIndexEntry[], ctx: Ctx): string {
     .join('');
   return `<!doctype html>
 <html lang="en-PK">
-${head(HUB_TITLE, HUB_DESCRIPTION, canonical, jsonLd, 'mihora-guides-hub-jsonld', ctx)}
+${head(getHubTitle(index.length), getHubDescription(index.length), canonical, jsonLd, 'mihora-guides-hub-jsonld', ctx)}
 <body>
 ${NOSCRIPT}
 <div id="root">
 ${HEADER}
-<nav class="breadcrumb prerender-shell" aria-label="Breadcrumb"><a href="/">Home</a> › Study Guides</nav>
+<nav class="breadcrumb prerender-shell" aria-label="Breadcrumb"><a href="/">Library</a> › Study Guides</nav>
 <main class="prerender-shell">
 <div class="hub-hero">
-<p class="hub-eyebrow">MIHORA VU · Midterm Prep</p>
+<p class="hub-eyebrow">MIHORA VU · Prep Hub</p>
 <h1>VU Midterm Study Guides – ${index.length} Subjects</h1>
 <p data-speakable="true" style="color: #475569; font-size: 1.05rem; line-height: 1.6;">One midterm study guide per subject: scope, paper pattern, past-paper topics, videos and 1-day + 3-day study plans — free on MIHORA VU. Pick your course below, or start from the <a href="/prep-hub">Prep Hub</a> for solved MCQ &amp; subjective question banks.</p>
 <div class="hub-stats"><span class="hub-stat">${index.length} subjects</span><span class="hub-stat">1 guide per subject</span><span class="hub-stat">Free on MIHORA VU</span></div>

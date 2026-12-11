@@ -263,7 +263,7 @@ const fullHtml = `<!doctype html>
             {
               "@type": "ListItem",
               "position": 3,
-              "name": "Courses Directory (${courses.length})",
+              "name": "Courses (${courses.length})",
               "item": "https://study.mihora.tech/courses"
             },
             {

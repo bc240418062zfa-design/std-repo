@@ -168,7 +168,7 @@ export const Hero: React.FC<HeroProps> = ({
     { label: 'Moaaz Papers', query: 'moaaz' },
     { label: 'Waqar Siddhu', query: 'waqar' },
     { label: 'Midterms', query: 'midterm' },
-    { label: 'Final Term', query: 'finalterm' },
+    { label: 'Finalterm', query: 'finalterm' },
     { label: 'Handouts', query: 'handout' }
   ];
 
@@ -583,7 +583,7 @@ export const Hero: React.FC<HeroProps> = ({
                         Passing Marks Simulator
                       </h2>
                       <p className="text-xs text-slate-300 line-clamp-1">
-                        Compute exact Final-Term scores required to pass or hit target GPA.
+                        Compute exact Finalterm scores required to pass or hit target GPA.
                       </p>
                     </div>
                   </div>

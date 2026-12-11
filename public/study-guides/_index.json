@@ -178,7 +178,7 @@
   "code": "BNK601",
   "file": "BNK601",
   "slug": "BNK601",
-  "title": "Banking Laws and Practices",
+  "title": "Banking Laws & Practices",
   "sections": 8
  },
  {
@@ -206,7 +206,7 @@
   "code": "BT101",
   "file": "BT101",
   "slug": "BT101",
-  "title": "Ecology, Biodiversity & Evolution (UNVERIFIED working title)",
+  "title": "Ecology, Biodiversity & Evolution",
   "sections": 8
  },
  {
@@ -388,7 +388,7 @@
   "code": "BT614",
   "file": "BT614",
   "slug": "BT614",
-  "title": "[Title UNVERIFIED]",
+  "title": "Clinical Research in Biotechnology",
   "sections": 9
  },
  {
@@ -738,7 +738,7 @@
   "code": "CS608",
   "file": "CS608",
   "slug": "CS608",
-  "title": "Software Verification and Validation (title UNVERIFIED)",
+  "title": "Software Verification and Validation",
   "sections": 8
  },
  {
@@ -794,7 +794,7 @@
   "code": "CS625",
   "file": "CS625",
   "slug": "CS625",
-  "title": "Professional Practices (title UNVERIFIED)",
+  "title": "Professional Practices",
   "sections": 9
  },
  {
@@ -1256,7 +1256,7 @@
   "code": "EDU702",
   "file": "EDU702",
   "slug": "EDU702",
-  "title": null,
+  "title": "Advanced Seminar in Educational Leadership",
   "sections": 8
  },
  {
@@ -1480,7 +1480,7 @@
   "code": "ENG522",
   "file": "ENG522",
   "slug": "ENG522",
-  "title": "Applied Linguistics (UNVERIFIED working title)",
+  "title": "Applied Linguistics",
   "sections": 8
  },
  {
@@ -1536,7 +1536,7 @@
   "code": "ETH201",
   "file": "ETH201",
   "slug": "ETH201",
-  "title": "Ethics (for Non-Muslims) (title↔code pairing UNVERIFIED)",
+  "title": "Ethics (for Non-Muslims)",
   "sections": 8
  },
  {
@@ -1592,7 +1592,7 @@
   "code": "FIN722",
   "file": "FIN722",
   "slug": "FIN722",
-  "title": "Advanced Corporate Finance (UNVERIFIED working title)",
+  "title": "Advanced Corporate Finance",
   "sections": 8
  },
  {
@@ -2061,7 +2061,7 @@
   "code": "MTH101",
   "file": "MTH101",
   "slug": "MTH101",
-  "title": "Calculus And Analytical Geometry",
+  "title": "Calculus and Analytical Geometry",
   "sections": 8
  },
  {
@@ -2593,7 +2593,7 @@
   "code": "ZOO102",
   "file": "ZOO102",
   "slug": "ZOO102",
-  "title": "Principles of Animal Life II (UNVERIFIED)",
+  "title": "Principles of Animal Life II",
   "sections": 8
  },
  {
