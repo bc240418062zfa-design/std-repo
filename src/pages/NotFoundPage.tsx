@@ -153,7 +153,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold transition-colors cursor-pointer"
           >
             <BookOpen className="w-4 h-4" />
-            <span>Midterm Prep Hub</span>
+            <span>Prep Hub</span>
           </button>
           <button
             type="button"

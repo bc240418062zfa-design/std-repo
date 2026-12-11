@@ -136,7 +136,7 @@ export function buildGuideJsonLd(
         '@type': 'BreadcrumbList',
         '@id': `${canonical}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+          { '@type': 'ListItem', position: 1, name: 'Library', item: `${BASE_URL}/` },
           {
             '@type': 'ListItem',
             position: 2,
@@ -184,8 +184,8 @@ export function buildHubJsonLd(
         '@type': 'WebPage',
         '@id': `${canonical}#webpage`,
         url: canonical,
-        name: HUB_TITLE,
-        description: HUB_DESCRIPTION,
+        name: getHubTitle(index.length),
+        description: getHubDescription(index.length),
         inLanguage: 'en-PK',
         isPartOf: { '@id': `${BASE_URL}/#website` },
         speakable: {
@@ -197,7 +197,7 @@ export function buildHubJsonLd(
         '@type': 'BreadcrumbList',
         '@id': `${canonical}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+          { '@type': 'ListItem', position: 1, name: 'Library', item: `${BASE_URL}/` },
           { '@type': 'ListItem', position: 2, name: 'Study Guides', item: canonical }
         ]
       },
@@ -219,9 +219,13 @@ export function buildHubJsonLd(
 }
 
 // Hub meta — single source of truth for prerender + runtime.
-export const HUB_TITLE = 'VU Midterm Study Guides – 391 Subjects | MIHORA VU';
-export const HUB_DESCRIPTION =
-  'Midterm study guides for 391 Virtual University subjects — scope, paper pattern, past-paper topics, videos and study plans, free on MIHORA VU.';
+// Count is live (from the guides index), never a hardcoded number.
+export function getHubTitle(count: number): string {
+  return `VU Midterm Study Guides – ${count} Subjects | MIHORA VU`;
+}
+export function getHubDescription(count: number): string {
+  return `Midterm study guides for ${count} Virtual University subjects — scope, paper pattern, past-paper topics, videos and study plans, free on MIHORA VU.`;
+}
 
 // Linkify plain-text URLs inside RAW guide text, returning an HTML
 // string. Non-URL text is HTML-escaped; only two hosts ever become
@@ -558,8 +562,8 @@ export function syncStudyGuidesHubSeo(
   spaNavAt: number
 ): void {
   syncGuideMeta(
-    HUB_TITLE,
-    HUB_DESCRIPTION,
+    getHubTitle(index.length),
+    getHubDescription(index.length),
     `${BASE_URL}/study-guides`,
     'mihora-guides-hub-jsonld',
     buildHubJsonLd(index, new Date().toISOString().split('T')[0]),

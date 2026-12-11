@@ -3,9 +3,9 @@ import { McqSet } from '../../types';
 export const cs304Mid: McqSet = {
   id: 'cs304-midterm',
   courseCode: 'CS304',
-  courseTitle: 'Object Oriented Programming (OOP)',
+  courseTitle: 'Object Oriented Programming',
   term: 'midterm',
-  termLabel: 'Mid-Term',
+  termLabel: 'Midterm',
   description: 'Classes, objects, encapsulation, abstraction, inheritance, composition, aggregation, polymorphism, and operator overloading.',
   topics: [],
   questions: [

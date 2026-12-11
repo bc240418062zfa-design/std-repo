@@ -5,7 +5,7 @@ export const cs504Mid: McqSet = {
   courseCode: 'CS504',
   courseTitle: 'Software Engineering - I',
   term: 'midterm',
-  termLabel: 'Mid-Term',
+  termLabel: 'Midterm',
   description: 'Software requirements, functional & non-functional criteria, UML diagrams, domain modeling, architecture, cohesion & coupling.',
   topics: [],
   questions: [

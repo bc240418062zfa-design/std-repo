@@ -5,7 +5,7 @@ export const eng101midterm: McqSet = {
   courseCode: 'ENG101',
   courseTitle: 'English Comprehension',
   term: 'midterm',
-  termLabel: 'Mid-Term',
+  termLabel: 'Midterm',
   description: 'Verified onscreen MCQs for ENG101 Midterm examinations covering vocabulary, antonyms, roots, prefixes, suffixes, connectors, cause-and-effect, and reading comprehension.',
   topics: [
     "Vocabulary & Antonyms",

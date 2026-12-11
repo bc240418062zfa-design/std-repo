@@ -5,7 +5,7 @@ export const mgt301midterm: McqSet = {
   courseCode: 'MGT301',
   courseTitle: 'Principles of Marketing',
   term: 'midterm',
-  termLabel: 'Mid-Term',
+  termLabel: 'Midterm',
   description: 'Comprehensive onscreen practice MCQs for MGT301 Midterm examinations covering Core Concepts, 4Ps/4Cs, BCG Matrix, Segmentation, Consumer Behavior, and PLC.',
   topics: [
     "Marketing Concepts & Mix",

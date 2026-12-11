@@ -567,8 +567,8 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
   // =========================================================================
   if (!activeSet) {
     const termTabs = [
-      { id: 'midterm' as const, label: `Mid-Term (${bankSummary.midtermCount})` },
-      { id: 'finalterm' as const, label: `Final-Term (${bankSummary.finalCount})` },
+      { id: 'midterm' as const, label: `Midterm (${bankSummary.midtermCount})` },
+      { id: 'finalterm' as const, label: `Finalterm (${bankSummary.finalCount})` },
       { id: 'all' as const, label: `All (${bankSummary.totalCount})` }
     ];
 
@@ -697,9 +697,9 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
             <div>
               <h2 className="text-2xl sm:text-3xl font-semibold text-[#0D1B2A]">
                 {termFilter === 'midterm'
-                  ? 'Mid-Term Subject Studios'
+                  ? 'Midterm Subject Studios'
                   : termFilter === 'finalterm'
-                  ? 'Final-Term Subject Studios'
+                  ? 'Finalterm Subject Studios'
                   : 'All Interactive MCQ Subjects'}
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-1">

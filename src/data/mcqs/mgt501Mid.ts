@@ -5,7 +5,7 @@ export const mgt501midterm: McqSet = {
   courseCode: 'MGT501',
   courseTitle: 'Human Resource Management',
   term: 'midterm',
-  termLabel: 'Mid-Term',
+  termLabel: 'Midterm',
   description: 'Exam-focused onscreen solved MCQs for MGT501 Human Resource Management covering OB, HRIS, Job Analysis, Recruitment, Selection, and Employee Attitudes.',
   topics: [
     "Organizational Behavior & Attitudes",
