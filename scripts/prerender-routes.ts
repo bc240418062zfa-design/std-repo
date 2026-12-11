@@ -1210,7 +1210,7 @@ function buildMidtermDocRoutes(): void {
         <ol style="color: #334155; line-height: 1.7; margin-top: 1.5rem; padding-left: 1.25rem;">
           ${mcqs.map((q) => `
           <li style="margin-bottom: 1rem;">
-            <strong>${escapeHtmlAttr(q.question)}</strong>
+            <h2 style="font-size: 1rem; font-weight: 700; line-height: 1.5; margin: 0 0 0.25rem;">${escapeHtmlAttr(q.question)}</h2>
             ${q.topic ? `<div style="color: #64748b; font-size: 0.8rem;">Topic: ${escapeHtmlAttr(q.topic)}</div>` : ''}
             <ol type="A" style="margin-top: 0.35rem; padding-left: 1.25rem;">
               ${q.options.map((opt, i) => `<li${i === q.correctIndex ? ' style="font-weight: 700; color: #166534;"' : ''}>${escapeHtmlAttr(opt)}${i === q.correctIndex ? ' ✓ Correct answer' : ''}</li>`).join('')}
@@ -1230,7 +1230,7 @@ function buildMidtermDocRoutes(): void {
         <ol style="color: #334155; line-height: 1.7; margin-top: 1.5rem; padding-left: 1.25rem;">
           ${subs.map((q) => `
           <li style="margin-bottom: 1.25rem;">
-            <strong>${escapeHtmlAttr(q.question)}</strong>
+            <h2 style="font-size: 1rem; font-weight: 700; line-height: 1.5; margin: 0 0 0.25rem;">${escapeHtmlAttr(q.question)}</h2>
             ${q.topic ? `<div style="color: #64748b; font-size: 0.8rem;">Topic: ${escapeHtmlAttr(q.topic)}${q.marks ? ` • ${q.marks} marks` : ''}</div>` : ''}
             ${q.answer ? `<p style="margin-top: 0.35rem;">${escapeHtmlAttr(q.answer)}</p>` : `<p style="margin-top: 0.35rem; color: #b45309;"><em>Answer not available for this question yet.</em></p>`}
           </li>`).join('')}
