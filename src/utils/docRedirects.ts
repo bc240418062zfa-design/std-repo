@@ -3,7 +3,7 @@
 // fallback (src/pages/DocumentViewerPage.tsx, /doc/ slugs only).
 //
 // These are URLs Google remembers that have NO matching file in the
-// 28,328-document archive (0 occurrences in public/sitemap-docs.xml),
+// 28,328 document-page archive (0 occurrences in public/sitemap-docs.xml),
 // so they can never be fixed by prerendering a real page. They redirect
 // to the closest genuine page instead:
 //   - same-course, same-kind file where one exists (same author /
@@ -68,7 +68,7 @@ export const DOC_REDIRECTS: Readonly<Record<string, string>> = {
   'pak301-mcqs-solved-by-moazzam-mirza-pdf': '/doc/pak301-mcqs-solved-pdf',
   // Batch 2 addendum (29 Nov 2026): 10 NEW GSC 404 examples, rotated in
   // after PR #18 was pushed. Each re-verified live 404 + 0 occurrences
-  // in the 28,328-file archive before mapping.
+  // in the 28,328 document-page archive before mapping.
   // ACC501 mid-term papers: closest genuine ACC501 midterm file.
   'acc501-mid-term-papers-17-pdf': '/doc/acc501-midterm-solved-mcqs-mega-file-with-reference-by-shahzad-pdf',
   // MGT401 has zero files in the archive (course page exists) — hub.
@@ -91,7 +91,7 @@ export const DOC_REDIRECTS: Readonly<Record<string, string>> = {
   'eco401-handouts-2017-pdf': '/doc/eco401-handouts-1-45-pdf',
   // Batch 3 addendum (29 Nov 2026): 10 NEW GSC 404 examples, rotated in
   // after batch 2. Each re-verified live 404 + 0 occurrences in the
-  // 28,328-file archive before mapping.
+  // 28,328 document-page archive before mapping.
   // EDU201 midterm papers: the preparation mega file is the closest
   // collection of EDU201 midterm papers.
   'edu201-midterm-papers-2023-solved-by-usman-sani-pdf': '/doc/edu201-midterm-preparation-mega-file-pdf',
@@ -117,7 +117,7 @@ export const DOC_REDIRECTS: Readonly<Record<string, string>> = {
   // ECO401 grand quiz: exact-kind match (same title).
   'eco401-grand-quiz-2023-pdf': '/doc/eco401-grand-quiz-pdf',
   // Batch 5 addendum (29 Nov 2026): 3 NEW GSC 404 examples. Each
-  // re-verified live 404 + 0 occurrences in the 28,328-file archive
+  // re-verified live 404 + 0 occurrences in the 28,328 document-page archive
   // before mapping; every target is present in the archive.
   // CS502 final-term paper: same-course final-term file by Team Hadi.
   'cs502-final-term-paper-solved-by-kainat-moiz-muhammad-ali-imran-jabbar-and-maryam-khan-pdf': '/doc/cs502-final-term-file-1-solved-by-team-hadi-pdf',
@@ -127,7 +127,7 @@ export const DOC_REDIRECTS: Readonly<Record<string, string>> = {
   'cs401-mid-term-past-papers-solved-by-moaz-and-ch-muammar-hayat-1-pdf': '/doc/cs401-mid-term-past-papers-solved-pdf',
   // Batch 6 addendum (29 Nov 2026): 9 NEW GSC 404 examples, rotated in
   // during watchdog run 85. Each re-verified live 404 + 0 occurrences in
-  // the 28,328-file archive before mapping; every target is live 200.
+  // the 28,328 document-page archive before mapping; every target is live 200.
   // The 10th rotated example, sta301-handouts-pdf, is REAL (live 200,
   // 1 archive occurrence) — not a phantom, no redirect. All targets
   // present in the archive except the CS201 hub fallback below.
@@ -157,7 +157,7 @@ export const DOC_REDIRECTS: Readonly<Record<string, string>> = {
   // Batch 13 addendum (30 Nov 2026): 14 NEW GSC 404/5xx examples, rotated in
   // during watchdog run 104 — fresh /doc/ slugs in legacy WordPress
   // hyphenated style. Each re-verified live 404 + 0 occurrences in the
-  // 28,328-file archive before mapping; every target is live 200.
+  // 28,328 document-page archive before mapping; every target is live 200.
   // MTH242 does not exist in the catalog and has zero files in the
   // archive, so both MTH242 phantoms fall back to the midterm hub.
   // MGT501 / MGT402 are in the catalog but have no midterm / handouts
@@ -453,7 +453,7 @@ export const SITE_REDIRECTS: Readonly<Record<string, string>> = {
   // Batch 12 addendum (30 Nov 2026): the run-41 5xx set (10 slugs) as
   // ROOT-level URLs from GSC 5xx examples (watchdog run 102) — no
   // prefix. All 10 re-verified live 404 at root level + live 200 with
-  // a real H1 under /doc/ + present in the 28,328-file archive before
+  // a real H1 under /doc/ + present in the 28,328 document-page archive before
   // mapping; each maps 1:1 to its /doc/ <same-slug> page (their
   // /download/, /view-pdf/ and /wp-content/ variants were already
   // mapped in batches 7, 9 and 11; the root-level form was not).
@@ -486,7 +486,7 @@ export const SITE_REDIRECTS: Readonly<Record<string, string>> = {
   '/_next/image/': '/',
   '/images/ai-mindmaps.png': '/',
   // (b) /assets/images/<slug>/ legacy thumbnail paths (5xx set, 11):
-  // only eng503-treasure-pdf exists in the 28,328-file archive.
+  // only eng503-treasure-pdf exists in the 28,328 document-page archive.
   // eng401 is in the catalog but has zero files -> its course page.
   // eng402-407 are NOT in the catalog and have zero files -> the
   // midterm hub (same pattern as batch 13's MTH242). eng501/502

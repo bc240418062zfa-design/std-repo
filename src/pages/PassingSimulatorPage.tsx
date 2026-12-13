@@ -36,6 +36,7 @@ import {
   EASE_OUT_EXPO
 } from '../components/MotionPrimitives';
 import { CelestialPageHeader } from '../components/CelestialBackdrop';
+import { uniqueFilesForCourse } from '../utils/libraryStats';
 
 const allCourses = coursesData as Course[];
 
@@ -576,7 +577,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
             <p className="text-[12px] text-slate-600">
               Department: {selectedCourse.faculty}
               {(selectedCourse.fileCount ?? 0) > 0 && (
-                <> · Available Solved Files: {selectedCourse.fileCount}</>
+                <> · Available Unique Solved Files: {uniqueFilesForCourse(selectedCourse.code)}</>
               )}
             </p>
           </div>

@@ -69,7 +69,7 @@ import {
   getMidtermDocsForCourse,
   getPastPaperDocLinks
 } from './utils/midtermPrep';
-import { TOTAL_RESOURCES_FALLBACK, RESOURCE_TYPE_COUNTS_FALLBACK, STUDY_GUIDE_COUNT } from './utils/libraryStats';
+import { TOTAL_RESOURCES_FALLBACK, UNIQUE_RESOURCES_FALLBACK, UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK, STUDY_GUIDE_COUNT } from './utils/libraryStats';
 import { DEMO_EXAM_QUESTION_COUNT_TOTAL, DEMO_EXAM_SUBJECT_COUNT } from './components/demo-exam/stats';
 import {
   BookOpen,
@@ -396,10 +396,16 @@ export default function App() {
     // Catalog chunk loads only on home; on other routes (demo exam,
     // results, doc viewer) fall back to the build-generated counts so
     // the footer never shows 0. Same computed numbers everywhere.
+    // Unique-file type counts (repeat catalog listings collapsed by
+    // course + file name), matching the labels these counts sit under.
     const counts: Record<string, number> = resources.length
       ? {}
-      : { ...RESOURCE_TYPE_COUNTS_FALLBACK };
+      : { ...UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK };
+    const seenUnique = new Set<string>();
     for (const r of resources) {
+      const key = `${(r.course || '').toUpperCase()}\0${(r.name || '').toLowerCase()}`;
+      if (seenUnique.has(key)) continue;
+      seenUnique.add(key);
       counts[r.type] = (counts[r.type] || 0) + 1;
     }
     return {
@@ -818,7 +824,7 @@ export default function App() {
           activeFilterType: filters.type,
           pathnameOverride: currentPathname,
           courses,
-          totalResources: resources.length,
+          totalResources: UNIQUE_RESOURCES_FALLBACK,
           totalMcqQuestions,
           totalSubjectiveQuestions
         });
@@ -1561,7 +1567,7 @@ export default function App() {
                   scrollToSearch();
                 }}
                 onCourseClick={(code) => handleSelectCourse(code)}
-                totalResources={displayTotalResources}
+                totalUniqueFiles={UNIQUE_RESOURCES_FALLBACK}
                 totalCourses={courses.length}
                 courses={courses}
                 onOpenMcqs={() => handleSelectMcqSet(null)}
@@ -2774,7 +2780,7 @@ export default function App() {
                       }}
                       className="inline-block py-1.5 hover:text-white transition-colors"
                     >
-                      Search {displayTotalResources.toLocaleString()}+ Documents
+                      Search {UNIQUE_RESOURCES_FALLBACK.toLocaleString()} Unique Files
                     </a>
                   </li>
                   <li>

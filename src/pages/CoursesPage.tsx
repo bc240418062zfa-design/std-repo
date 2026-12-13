@@ -26,6 +26,7 @@ import {
   EASE_OUT_EXPO
 } from '../components/MotionPrimitives';
 import { CelestialPageHeader } from '../components/CelestialBackdrop';
+import { UNIQUE_RESOURCES_FALLBACK, uniqueFilesForCourse } from '../utils/libraryStats';
 
 interface CoursesPageProps {
   courses: Course[];
@@ -72,9 +73,9 @@ const CoursesDirectory: React.FC<CoursesPageProps> = ({ courses, onSelectCourse 
     });
   }, [courses, selectedFaculty, searchQuery]);
 
-  const totalFiles = useMemo(() => {
-    return courses.reduce((acc, c) => acc + (c.fileCount || 0), 0);
-  }, [courses]);
+  // Unique study files across all courses (repeat catalog listings
+  // collapsed); courses.json fileCount counts catalog records.
+  const totalFiles = UNIQUE_RESOURCES_FALLBACK;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
@@ -96,7 +97,7 @@ const CoursesDirectory: React.FC<CoursesPageProps> = ({ courses, onSelectCourse 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-2">
           {[
             { val: courses.length, suffix: '', color: 'text-white', label: 'Total VU Courses' },
-            { val: totalFiles, suffix: '', color: 'text-amber-300', label: 'Verified Documents' },
+            { val: totalFiles, suffix: '', color: 'text-amber-300', label: 'Unique Study Files' },
             { val: faculties.length - 1, suffix: '', color: 'text-emerald-300', label: 'Academic Faculties' },
             { val: 100, suffix: '% Free', color: 'text-sky-200', label: 'Open Student Access' }
           ].map((stat, idx) => (
@@ -216,7 +217,7 @@ const CoursesDirectory: React.FC<CoursesPageProps> = ({ courses, onSelectCourse 
                         <FileText className="w-3.5 h-3.5 text-slate-400" />
                         {/* Verified 13 Dec 2026: every 0-file course still has
                             Prep Hub packs, so never show a bare "0 files". */}
-                        <span>{c.fileCount ? `${c.fileCount} files` : 'Packs & guides inside'}</span>
+                        <span>{c.fileCount ? `${uniqueFilesForCourse(c.code)} unique files` : 'Packs & guides inside'}</span>
                       </span>
                     </div>
 
@@ -341,7 +342,9 @@ const CourseDetailPage: React.FC<CoursesPageProps> = ({
     );
   }
 
-  const fileCount = course.fileCount || 0;
+  // Unique files for this course (fileCount in courses.json counts
+  // catalog records, including repeat listings of the same file).
+  const fileCount = uniqueFilesForCourse(course.code);
   const sortedPacks = [...packs].sort((a, b) => {
     const rank = (pack: MidtermPrepIndexEntry) =>
       pack.kind === 'subjective' ? 2 : pack.term === 'finalterm' ? 1 : 0;
@@ -368,7 +371,7 @@ const CourseDetailPage: React.FC<CoursesPageProps> = ({
         }
         description={
           fileCount > 0
-            ? `${course.faculty} · ${fileCount.toLocaleString()} verified documents in the library${packs.length ? `, ${packs.length} Prep Hub pack${packs.length === 1 ? '' : 's'} (${packQuestionTotal.toLocaleString()} questions)` : ''}. Everything for ${course.code} in one place — files, packs, guide and demo exam.`
+            ? `${course.faculty} · ${fileCount.toLocaleString()} unique study files in the library${packs.length ? `, ${packs.length} Prep Hub pack${packs.length === 1 ? '' : 's'} (${packQuestionTotal.toLocaleString()} questions)` : ''}. Everything for ${course.code} in one place — files, packs, guide and demo exam.`
             : `${course.faculty} · ${packs.length} Prep Hub pack${packs.length === 1 ? '' : 's'} (${packQuestionTotal.toLocaleString()} questions) readable in full on-page. No library files for this course in the archive yet.`
         }
       />
@@ -399,7 +402,7 @@ const CourseDetailPage: React.FC<CoursesPageProps> = ({
                   <ArrowRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
                 </span>
                 <span className="block text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  {fileCount.toLocaleString()} verified documents — handouts, solved
+                  {fileCount.toLocaleString()} unique study files — handouts, solved
                   past papers, assignments and quiz files.
                 </span>
               </span>

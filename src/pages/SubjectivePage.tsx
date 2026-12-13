@@ -33,6 +33,7 @@ import coursesData from '../data/courses.json';
 import { reviewsIndex } from '../utils/reviewsClient';
 import { Course, SubjectiveMarks, SubjectiveQuestion, SubjectiveSet } from '../types';
 import { CelestialOrbitalRings, CelestialDivider } from '../components/CelestialBackdrop';
+import { uniqueFilesForCourse } from '../utils/libraryStats';
 import {
   MasteryRing,
   QuizNavigator,
@@ -795,7 +796,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                         {course.title}
                       </h3>
                       <div className="text-xs text-slate-500 font-mono tabular-nums">
-                        {course.fileCount || 0} Library Files
+                        {uniqueFilesForCourse(course.code)} Unique Library Files
                         {reviewEntry ? ` · ${reviewEntry.reviewCount} Student Reviews` : ''}
                       </div>
                     </div>

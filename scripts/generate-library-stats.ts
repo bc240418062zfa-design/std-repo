@@ -28,12 +28,17 @@ for (const r of resources) {
 const seenUniqueFiles = new Set<string>();
 const uniqueTypeCounts: Record<string, number> = {};
 const uniqueFormatCounts: Record<string, number> = {};
+const uniqueFilesByCourse: Record<string, number> = {};
 let uniqueTotal = 0;
 for (const r of resources) {
   const key = `${(r.course || '').toUpperCase()}\0${(r.name || '').toLowerCase()}`;
   if (seenUniqueFiles.has(key)) continue;
   seenUniqueFiles.add(key);
   uniqueTotal += 1;
+  const courseCode = (r.course || '').toUpperCase();
+  if (courseCode) {
+    uniqueFilesByCourse[courseCode] = (uniqueFilesByCourse[courseCode] || 0) + 1;
+  }
   if (r.type) uniqueTypeCounts[r.type] = (uniqueTypeCounts[r.type] || 0) + 1;
   if (r.format) {
     uniqueFormatCounts[r.format] = (uniqueFormatCounts[r.format] || 0) + 1;
@@ -63,6 +68,19 @@ export const UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK: Record<string, number> = ${JS
 export const UNIQUE_RESOURCE_FORMAT_COUNTS_FALLBACK: Record<string, number> = ${JSON.stringify(uniqueFormatCounts, null, 2)};
 
 export const STUDY_GUIDE_COUNT = ${guidesIndex.length};
+
+// Unique files per course (same course + file-name dedupe as above).
+// Per-course displays must use this, not courses.json fileCount, which
+// counts catalog records including repeat listings of the same file.
+export const UNIQUE_FILES_BY_COURSE: Record<string, number> = ${JSON.stringify(
+  Object.fromEntries(Object.entries(uniqueFilesByCourse).sort(([a], [b]) => a.localeCompare(b))),
+  null,
+  2
+)};
+
+export function uniqueFilesForCourse(courseCode: string): number {
+  return UNIQUE_FILES_BY_COURSE[courseCode.toUpperCase()] || 0;
+}
 `;
 
 fs.writeFileSync(path.resolve('src/utils/libraryStats.ts'), out, 'utf-8');

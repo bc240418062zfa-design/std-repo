@@ -53,15 +53,21 @@ interface RouteSEO {
 const coursesJsonPath = path.resolve('src/data/courses.json');
 const resourcesJsonPath = path.resolve('src/data/resources.json');
 let allCoursesList: Array<{ code: string; title: string; faculty: string; fileCount: number }> = [];
+// Two-number system (13 Dec 2026): totalResourceCount = catalog records
+// (= /doc/ document pages); uniqueResourceCount = unique files after
+// collapsing repeat listings by course + file name. Collection/course
+// counts use unique files; only archive/sitemap contexts use records.
 let totalResourceCount = 28328;
+let uniqueResourceCount = 20680;
+// Unique-file type counts (fallbacks; recomputed from resources.json).
 const typeCounts: Record<string, number> = {
-  FINALTERM: 7361,
-  QUIZ: 5733,
-  MIDTERM: 3877,
-  MCQFILE: 3256,
-  HANDOUT: 2625,
-  ASSIGNMENT: 419,
-  OTHER: 5057
+  FINALTERM: 5244,
+  QUIZ: 3827,
+  MIDTERM: 2976,
+  MCQFILE: 2035,
+  HANDOUT: 2169,
+  ASSIGNMENT: 393,
+  OTHER: 4036
 };
 
 if (fs.existsSync(coursesJsonPath)) {
@@ -73,7 +79,10 @@ if (fs.existsSync(coursesJsonPath)) {
   }
 }
 
+// Per-course UNIQUE-file counts by type (breakdowns sum to the unique
+// per-course total), plus the unique total per course.
 const perCourseCounts: Record<string, Record<string, number>> = {};
+const uniqueFilesByCourse: Record<string, number> = {};
 
 if (fs.existsSync(resourcesJsonPath)) {
   try {
@@ -81,7 +90,13 @@ if (fs.existsSync(resourcesJsonPath)) {
     if (Array.isArray(parsedResources)) {
       totalResourceCount = parsedResources.length;
       const computed: Record<string, number> = {};
-      for (const item of parsedResources as Array<{ type?: string; course?: string }>) {
+      const seenUniqueFiles = new Set<string>();
+      let uniqueTotal = 0;
+      for (const item of parsedResources as Array<{ type?: string; course?: string; name?: string }>) {
+        const key = `${(item.course || '').toUpperCase()}\0${(item.name || '').toLowerCase()}`;
+        if (seenUniqueFiles.has(key)) continue;
+        seenUniqueFiles.add(key);
+        uniqueTotal += 1;
         if (item.type) {
           computed[item.type] = (computed[item.type] || 0) + 1;
         }
@@ -92,8 +107,10 @@ if (fs.existsSync(resourcesJsonPath)) {
           }
           const t = item.type || 'OTHER';
           perCourseCounts[code][t] = (perCourseCounts[code][t] || 0) + 1;
+          uniqueFilesByCourse[code] = (uniqueFilesByCourse[code] || 0) + 1;
         }
       }
+      uniqueResourceCount = uniqueTotal;
       Object.assign(typeCounts, computed);
     }
   } catch (err) {
@@ -258,7 +275,7 @@ const ROUTES: RouteSEO[] = [
                 ${c.code} – ${c.title}
               </a>
               <div style="color: #64748b; font-size: 0.85rem; margin-top: 0.35rem;">
-                Faculty: <strong>${c.faculty}</strong> • ${c.fileCount > 0 ? `${c.fileCount} Verified File${c.fileCount === 1 ? '' : 's'}` : 'Midterm Prep 2026 Question Banks'}
+                Faculty: <strong>${c.faculty}</strong> • ${c.fileCount > 0 ? `${uniqueFilesByCourse[c.code.toUpperCase()] || 0} Unique File${(uniqueFilesByCourse[c.code.toUpperCase()] || 0) === 1 ? '' : 's'}` : 'Midterm Prep 2026 Question Banks'}
               </div>
               <div style="margin-top: 0.75rem; font-size: 0.8rem; color: #0284c7;">
                 <a href="/courses/${c.code.toLowerCase()}" style="text-decoration: underline; color: #0284c7; margin-right: 0.75rem;">Study Archive</a>
@@ -403,7 +420,7 @@ const ROUTES: RouteSEO[] = [
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
         <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">2026 Past Papers &amp; Verified Exam Reviews</h1>
         <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
-          Direct high-speed download for over 28,328+ Virtual University past exam files. Verified Moaaz midterm solved papers, Waqar Siddhu final term objective MCQs, subjective solutions, and grand quiz files for all ${allCoursesList.length} courses.
+          Direct high-speed download for ${uniqueResourceCount.toLocaleString()} unique Virtual University past exam files (${totalResourceCount.toLocaleString()} catalog records). Verified Moaaz midterm solved papers, Waqar Siddhu final term objective MCQs, subjective solutions, and grand quiz files for all ${allCoursesList.length} courses.
         </p>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Moaaz midterm solved papers</h2>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
@@ -421,7 +438,7 @@ const ROUTES: RouteSEO[] = [
                 ${c.code} Past Papers &amp; Solved Files
               </a>
               <div style="color: #64748b; font-size: 0.85rem; margin-top: 0.25rem;">
-                ${c.fileCount} Verified File${c.fileCount === 1 ? '' : 's'} • Midterm &amp; Final
+                ${uniqueFilesByCourse[c.code.toUpperCase()] || 0} Unique File${(uniqueFilesByCourse[c.code.toUpperCase()] || 0) === 1 ? '' : 's'} • Midterm &amp; Final
               </div>
             </div>
           `).join('')}
@@ -586,18 +603,18 @@ const ROUTES: RouteSEO[] = [
   {
     path: 'vu-handouts-pdf',
     title: `VU Lecture Handouts PDF Free Download | MIHORA VU`,
-    description: `Direct free download of ${typeCounts.HANDOUT.toLocaleString()}+ official Virtual University lecture handouts PDF, highlighted short notes, and syllabus books for CS, MTH, ENG, MGT, and all ${allCoursesList.length} VU courses.`,
+    description: `Direct free download of ${typeCounts.HANDOUT.toLocaleString()} unique official Virtual University lecture handouts PDF, highlighted short notes, and syllabus books for CS, MTH, ENG, MGT, and all ${allCoursesList.length} VU courses.`,
     canonical: 'https://study.mihora.tech/vu-handouts-pdf',
     keywords: 'vu handouts pdf, virtual university lecture handouts free download, vu highlighted handouts pdf, cs101 handouts pdf, cs201 handouts pdf, mth101 handouts pdf, eng101 handouts pdf, vu short notes pdf',
     extraJsonLd: {
       "@type": "CollectionPage",
       "@id": "https://study.mihora.tech/vu-handouts-pdf#collection",
       "name": "Virtual University Official Lecture Handouts PDF Archive",
-      "description": `${typeCounts.HANDOUT.toLocaleString()} official lecture handouts and highlighted study notes indexed across ${allCoursesList.length} subjects.`
+      "description": `${typeCounts.HANDOUT.toLocaleString()} unique official lecture handouts and highlighted study notes indexed across ${allCoursesList.length} subjects.`
     },
     preRenderedHtml: `
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">Official Virtual University Lecture Handouts PDF (${typeCounts.HANDOUT.toLocaleString()} Handouts &amp; Highlighted Notes)</h1>
+        <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">Official Virtual University Lecture Handouts PDF (${typeCounts.HANDOUT.toLocaleString()} Unique Handouts &amp; Highlighted Notes)</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
           Download complete official VU lecture handouts PDF, highlighted exam-focused short notes, and reference textbooks free with zero login across all ${allCoursesList.length} accredited subjects.
         </p>
@@ -609,7 +626,7 @@ const ROUTES: RouteSEO[] = [
                 ${c.code} – ${c.title} Handouts PDF
               </a>
               <div style="color: #64748b; font-size: 0.85rem; margin-top: 0.25rem;">
-                ${c.faculty} · ${c.fileCount} Total Files
+                ${c.faculty} · ${uniqueFilesByCourse[c.code.toUpperCase()] || 0} Unique Files
               </div>
             </div>
           `).join('')}
@@ -855,6 +872,8 @@ for (const course of allCoursesList) {
   const mcqCnt = cCounts['MCQFILE'] || 0;
   const handoutCnt = cCounts['HANDOUT'] || 0;
   const assignCnt = cCounts['ASSIGNMENT'] || 0;
+  const otherCnt = cCounts['OTHER'] || 0;
+  const uniqueFileCount = uniqueFilesByCourse[course.code.toUpperCase()] || 0;
   // 43 courses (e.g. MGT201, MTH102) have Midterm Prep 2026 packs but no
   // library files yet — their pages lead with the packs, never "0 files".
   const hasLibraryFiles = course.fileCount > 0;
@@ -879,7 +898,7 @@ for (const course of allCoursesList) {
       "name": `${course.code} - ${course.title}`,
       "courseCode": course.code,
       "description": hasLibraryFiles
-        ? `Complete study archive for ${course.code} (${course.title}) featuring ${course.fileCount} verified documents: ${finalCnt} Final-Term, ${midCnt} Midterm, ${quizCnt + mcqCnt} Quiz/MCQ files, ${handoutCnt} Handouts PDF, and 2026 Assignment 1 & 2 solutions.`
+        ? `Complete study archive for ${course.code} (${course.title}) featuring ${uniqueFileCount} unique study files: ${finalCnt} Final-Term, ${midCnt} Midterm, ${quizCnt + mcqCnt} Quiz/MCQ files, ${handoutCnt} Handouts PDF, ${assignCnt} Assignments, ${otherCnt} other files, and 2026 Assignment 1 & 2 solutions.`
         : `${course.code} (${course.title}) Midterm Prep 2026: ${courseMidterms.length} solved question banks (${courseMidtermTotal} questions) with verified answer keys and model answers, readable in full on-page.`,
       "provider": {
         "@type": "Organization",
@@ -900,7 +919,7 @@ for (const course of allCoursesList) {
         </h1>
         <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
           ${hasLibraryFiles
-            ? `Department: <strong>${course.faculty}</strong> • Total Verified Collection: <strong>${course.fileCount} Files</strong> (${finalCnt} Final-Term, ${midCnt} Midterm, ${quizCnt} Quizzes, ${mcqCnt} MCQ Banks, ${handoutCnt} Handouts PDF, ${assignCnt} Assignments).`
+            ? `Department: <strong>${course.faculty}</strong> • Total Unique Collection: <strong>${uniqueFileCount} Unique Files</strong> (${finalCnt} Final-Term, ${midCnt} Midterm, ${quizCnt} Quizzes, ${mcqCnt} MCQ Banks, ${handoutCnt} Handouts PDF, ${assignCnt} Assignments, ${otherCnt} Other Files).`
             : `Department: <strong>${course.faculty}</strong> • Midterm Prep 2026: <strong>${courseMidterms.length} solved question banks (${courseMidtermTotal} questions)</strong> — full text on-page. No library files for this course in the archive yet.`}
         </p>
         ${hasLibraryFiles ? `
@@ -915,7 +934,7 @@ for (const course of allCoursesList) {
           </ul>
           <div style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
             <a href="/courses?course=${course.code}" style="display: inline-block; padding: 0.75rem 1.25rem; background: #0066ff; color: #ffffff; font-weight: 700; text-decoration: none; border-radius: 8px;">
-              Download ${course.code} Files (${course.fileCount})
+              Download ${course.code} Unique Files (${uniqueFileCount})
             </a>
             <a href="/vu-assignment-solution-2026?course=${course.code}" style="display: inline-block; padding: 0.75rem 1.25rem; background: #f0fdf4; color: #166534; font-weight: 700; text-decoration: none; border-radius: 8px; border: 1px solid #bbf7d0;">
               ${course.code} 2026 Assignment Solutions
@@ -962,7 +981,7 @@ for (const course of allCoursesList) {
           return `
         <section style="margin-top: 2rem; padding: 1.5rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">
           <h2 style="font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-bottom: 0.75rem;">
-            All ${course.code} Verified Document Preview Pages (${courseDocs.length} Files)
+            All ${course.code} Verified Document Preview Pages (${courseDocs.length} Document Pages)
           </h2>
           <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.65rem;">
             ${courseDocs
@@ -1953,10 +1972,10 @@ ${midtermUrlEntries.join('\n')}
 
   const llmsTxt = `# MIHORA VU Study Library
 
-> Free, zero-telemetry academic study archive for students of the Virtual University of Pakistan (VU). Hosts ${totalResourceCount.toLocaleString()} verified study files across ${allCoursesList.length} courses, a VUTES-style demo exam sampling 28 timed MCQs per attempt from the subject packs, and ${subjectiveSets.length} Subjective Fast-Learning studios (${totalSubjectiveQuestions} high-yield 2/3/5-mark Q&As), engineered as an independent educational CSR initiative by MIHORA TECH.
+> Free, zero-telemetry academic study archive for students of the Virtual University of Pakistan (VU). Hosts ${uniqueResourceCount.toLocaleString()} unique study files (${totalResourceCount.toLocaleString()} catalog records / document pages) across ${allCoursesList.length} courses, a VUTES-style demo exam sampling 28 timed MCQs per attempt from the subject packs, and ${subjectiveSets.length} Subjective Fast-Learning studios (${totalSubjectiveQuestions} high-yield 2/3/5-mark Q&As), engineered as an independent educational CSR initiative by MIHORA TECH.
 
 ## Core Academic Studios
-- [Main Archive & Instant Search](https://study.mihora.tech/): Instant filterable catalog of ${totalResourceCount.toLocaleString()} study documents across handouts, midterms, final terms, and Moaaz/Waqar Siddhu solved archives.
+- [Main Archive & Instant Search](https://study.mihora.tech/): Instant filterable catalog of ${uniqueResourceCount.toLocaleString()} unique study files (${totalResourceCount.toLocaleString()} catalog records) across handouts, midterms, final terms, and Moaaz/Waqar Siddhu solved archives.
 - [All ${allCoursesList.length} VU Courses Directory](https://study.mihora.tech/courses): Complete index of Virtual University degree courses organized by faculty.
 - [VU Demo Exam](https://study.mihora.tech/mcqs): Timed 28-question demo exam in the real VUTES screens, sampled from Midterm and Finalterm subject MCQ packs, with results review and dashboard.
 - [Subjective Fast-Learning Studio](https://study.mihora.tech/subjective): Structured 2, 3, and 5-mark subjective preparation with 10-second memory hooks, examiner rubrics, cram sheets, and all ${allCoursesList.length} subject hubs.
@@ -1974,13 +1993,13 @@ ${midtermUrlEntries.join('\n')}
 - [Datesheet Seat Booking Strategy](https://study.mihora.tech/datesheet-guide): First-come, first-served VULMS exam seat booking workflow.
 - [CS619 Final Year Project Roadmap](https://study.mihora.tech/cs619-guide): Proposal, IEEE 830 SRS, ERD design, and viva defense checklist.
 
-## Live Exam Banks & Resource Breakdown (${totalResourceCount.toLocaleString()} Verified Documents)
+## Live Exam Banks & Resource Breakdown (${uniqueResourceCount.toLocaleString()} Unique Study Files)
 - [VU MCQs Bank — Demo Exam](https://study.mihora.tech/vu-mcqs-bank): The full MCQ bank as a timed demo exam in the real VUTES screens.
 - [Live Mids MCQs — Demo Exam](https://study.mihora.tech/live-mids-mcqs): Live midterm MCQs as a timed demo exam in the real VUTES screens.
-- [Official VU Lecture Handouts PDF (${typeCounts.HANDOUT.toLocaleString()} Files)](https://study.mihora.tech/vu-handouts-pdf): Complete official Virtual University lecture handouts, highlighted short notes, and syllabus PDF books.
-- [Solved Final-Term Past Papers (${typeCounts.FINALTERM.toLocaleString()} Files)](https://study.mihora.tech/past-papers): Verified Moaaz, Waqar Siddhu, and topper solved final-term archives.
+- [Official VU Lecture Handouts PDF (${typeCounts.HANDOUT.toLocaleString()} Unique Files)](https://study.mihora.tech/vu-handouts-pdf): Complete official Virtual University lecture handouts, highlighted short notes, and syllabus PDF books.
+- [Solved Final-Term Past Papers (${typeCounts.FINALTERM.toLocaleString()} Unique Files)](https://study.mihora.tech/past-papers): Verified Moaaz, Waqar Siddhu, and topper solved final-term archives.
 - [Solved 2, 3 & 5-Mark Subjective Questions (${totalSubjectiveQuestions} High-Yield Q&As + ${allCoursesList.length} Course Hubs)](https://study.mihora.tech/vu-subjective-solved): Fast-learning short & long answers with 10-second memory hooks and cram sheets.
-- [2026 Assignments & GDB Guides (${typeCounts.ASSIGNMENT.toLocaleString()} Files)](https://study.mihora.tech/vu-assignment-solution-2026): Verified templates under the Turnitin <19% rule and 24-hour grace period.
+- [2026 Assignments & GDB Guides (${typeCounts.ASSIGNMENT.toLocaleString()} Unique Files)](https://study.mihora.tech/vu-assignment-solution-2026): Verified templates under the Turnitin <19% rule and 24-hour grace period.
 
 ## Non-Branded Search & Topic Mapping
 - **"VU MCQs bank" / "VU solved MCQs" / "VU grand quiz MCQs"** -> https://study.mihora.tech/vu-mcqs-bank
@@ -2035,7 +2054,7 @@ ${allMidtermEntries
 ${allCoursesList
   .map((c) => {
     const cc = perCourseCounts[c.code.toUpperCase()] || {};
-    return `- [${c.code} – ${c.title}](https://study.mihora.tech/courses/${c.code.toLowerCase()}) (${c.faculty} · ${c.fileCount} files: ${cc['FINALTERM'] || 0} final, ${cc['MIDTERM'] || 0} midterm, ${(cc['QUIZ'] || 0) + (cc['MCQFILE'] || 0)} quiz/MCQ, ${cc['HANDOUT'] || 0} handouts, ${cc['ASSIGNMENT'] || 0} assignments)`;
+    return `- [${c.code} – ${c.title}](https://study.mihora.tech/courses/${c.code.toLowerCase()}) (${c.faculty} · ${uniqueFilesByCourse[c.code.toUpperCase()] || 0} unique files: ${cc['FINALTERM'] || 0} final, ${cc['MIDTERM'] || 0} midterm, ${(cc['QUIZ'] || 0) + (cc['MCQFILE'] || 0)} quiz/MCQ, ${cc['HANDOUT'] || 0} handouts, ${cc['ASSIGNMENT'] || 0} assignments, ${cc['OTHER'] || 0} other)`;
   })
   .join('\n')}
 `;

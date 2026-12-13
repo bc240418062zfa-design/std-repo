@@ -40,7 +40,7 @@ import {
 } from '../components/MotionPrimitives';
 import { CelestialOrbitalRings, CelestialPageHeader } from '../components/CelestialBackdrop';
 import coursesData from '../data/courses.json';
-import { TOTAL_RESOURCES_FALLBACK } from '../utils/libraryStats';
+import { UNIQUE_RESOURCES_FALLBACK } from '../utils/libraryStats';
 import { TOP_VU_FAQS, buildHandbookFaqJsonLd } from '../data/handbookFaqs';
 
 interface GuideItem {
@@ -1046,7 +1046,7 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 text-xs font-bold text-blue-700 uppercase tracking-wider">
                 <BookOpen className="w-4 h-4 text-blue-600" />
-                <span>{TOTAL_RESOURCES_FALLBACK.toLocaleString()}+ Verified Study Files</span>
+                <span>{UNIQUE_RESOURCES_FALLBACK.toLocaleString()} Unique Study Files</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
                 Explore All {coursesData.length} Real VU Courses
