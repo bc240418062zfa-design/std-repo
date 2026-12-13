@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BookOpen, CalendarCheck, Compass, GraduationCap, Loader2, Search } from 'lucide-react';
+import { BookOpen, CalendarCheck, Compass, GraduationCap, Loader2, Search, X } from 'lucide-react';
 import {
   StudyGuideIndexEntry,
   guideDeptPrefix,
@@ -68,15 +68,22 @@ export const StudyGuidesHubPage: React.FC<StudyGuidesHubPageProps> = ({
 
   const filtered = useMemo(() => {
     if (!index) return [];
-    const q = query.trim().toLowerCase();
+    // "CS 101" / "cs-101" must match CS101.
+    const normalize = (v: string) => v.toLowerCase().replace(/[\s-]+/g, '');
+    const q = normalize(query.trim());
     return index.filter(
       (e) =>
         (!dept || guideDeptPrefix(e.code) === dept) &&
         (!q ||
-          e.code.toLowerCase().includes(q) ||
-          (e.title || '').toLowerCase().includes(q))
+          normalize(e.code).includes(q) ||
+          normalize(e.title || '').includes(q))
     );
   }, [index, query, dept]);
+
+  const resetFilters = () => {
+    setQuery('');
+    setDept('');
+  };
 
   if (loading) {
     return (
@@ -178,8 +185,18 @@ export const StudyGuidesHubPage: React.FC<StudyGuidesHubPageProps> = ({
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search by course code or subject — e.g. CS101, Auditing…"
           aria-label="Search study guides"
-          className="w-full pl-10 pr-4 py-3 border border-slate-300 rounded-xl text-base focus:outline-none focus:ring-2 focus:ring-blue-600"
+          className="w-full pl-10 pr-12 py-3 min-h-[44px] border border-slate-300 rounded-xl text-base focus:outline-none focus:ring-2 focus:ring-blue-600"
         />
+        {query && (
+          <button
+            type="button"
+            onClick={() => setQuery('')}
+            className="absolute right-1 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+            aria-label="Clear search"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        )}
       </div>
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter by subject area">
         <button
@@ -187,8 +204,8 @@ export const StudyGuidesHubPage: React.FC<StudyGuidesHubPageProps> = ({
           onClick={() => setDept('')}
           className={
             dept === ''
-              ? 'px-3 py-1.5 rounded-full bg-blue-700 text-white text-sm font-semibold'
-              : 'px-3 py-1.5 rounded-full border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-blue-50'
+              ? 'inline-flex items-center min-h-[44px] px-3.5 py-2 rounded-full bg-blue-700 text-white text-sm font-semibold cursor-pointer'
+              : 'inline-flex items-center min-h-[44px] px-3.5 py-2 rounded-full border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-blue-50 cursor-pointer'
           }
         >
           All
@@ -200,8 +217,8 @@ export const StudyGuidesHubPage: React.FC<StudyGuidesHubPageProps> = ({
             onClick={() => setDept(dept === prefix ? '' : prefix)}
             className={
               dept === prefix
-                ? 'px-3 py-1.5 rounded-full bg-blue-700 text-white text-sm font-semibold'
-                : 'px-3 py-1.5 rounded-full border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-blue-50'
+                ? 'inline-flex items-center min-h-[44px] px-3.5 py-2 rounded-full bg-blue-700 text-white text-sm font-semibold cursor-pointer'
+                : 'inline-flex items-center min-h-[44px] px-3.5 py-2 rounded-full border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-blue-50 cursor-pointer'
             }
           >
             {prefix} · {count}
@@ -215,9 +232,23 @@ export const StudyGuidesHubPage: React.FC<StudyGuidesHubPageProps> = ({
       </p>
 
       {filtered.length === 0 ? (
-        <p className="mt-8 text-slate-600">
-          No study guide matches that search. Try a course code like CS101 or ACC311.
-        </p>
+        <div className="mt-8 bg-white border border-slate-200 rounded-2xl p-10 text-center space-y-3">
+          <BookOpen className="w-10 h-10 text-slate-400 mx-auto" />
+          <p className="text-base font-bold text-slate-900">
+            No study guide matches that search
+          </p>
+          <p className="text-sm text-slate-600 max-w-md mx-auto">
+            Try a course code like CS101 or ACC311, or clear the search to browse all{' '}
+            {index.length} study guides.
+          </p>
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="px-5 py-2.5 min-h-[44px] rounded-xl bg-[#0B1526] hover:bg-blue-700 text-white text-sm font-bold transition-colors cursor-pointer"
+          >
+            Clear search &amp; filters
+          </button>
+        </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
           {filtered.map((e) => (
@@ -231,7 +262,7 @@ export const StudyGuidesHubPage: React.FC<StudyGuidesHubPageProps> = ({
                   ev.preventDefault();
                   onOpenStudyGuide(e.slug);
                 }}
-                className="text-blue-700 font-bold hover:underline flex items-start gap-2"
+                className="text-blue-700 font-bold hover:underline flex items-start gap-2 min-h-[44px] py-1"
               >
                 <BookOpen className="w-5 h-5 shrink-0 mt-0.5 text-blue-700" />
                 <span>

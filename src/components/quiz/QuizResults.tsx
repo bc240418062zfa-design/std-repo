@@ -19,6 +19,11 @@ export interface QuizResultsProps {
   total: number;
   wrong: number;
   unanswered: number;
+  /** Questions actually attempted — the score denominator. Defaults
+   *  to correct + wrong. Not-attempted questions never lower the score. */
+  attempted?: number;
+  /** Questions not attempted, shown separately. Defaults to unanswered. */
+  notAttempted?: number;
   /** Seconds used, shown as mm:ss. */
   usedSecs: number;
   topics: QuizTopicBreakdown[];
@@ -43,6 +48,8 @@ export const QuizResults: React.FC<QuizResultsProps> = ({
   total,
   wrong,
   unanswered,
+  attempted,
+  notAttempted,
   usedSecs,
   topics,
   onRetryMissed,
@@ -51,8 +58,12 @@ export const QuizResults: React.FC<QuizResultsProps> = ({
   retakeLabel = 'Retake Mock Exam',
   heading = 'Mock Result'
 }) => {
-  const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
-  const missed = missedCount ?? wrong + unanswered;
+  const attemptedCount = attempted ?? correct + wrong;
+  const notAttemptedCount = notAttempted ?? unanswered;
+  const pct =
+    attemptedCount > 0 ? Math.round((correct / attemptedCount) * 100) : 0;
+  // Retry covers attempted-and-wrong only, never not-attempted.
+  const missed = missedCount ?? wrong;
   const verdict =
     pct >= 80
       ? 'Distinction readiness achieved.'
@@ -66,7 +77,7 @@ export const QuizResults: React.FC<QuizResultsProps> = ({
         <div className="qres__hero-main">
           <div
             className="qres__ring"
-            aria-label={`Score ${pct} percent`}
+            aria-label={`Score ${pct} percent of ${attemptedCount} attempted, ${total} scored questions in total`}
             style={{ '--qres-pct': pct } as React.CSSProperties}
           >
             <span className="qres__ring-pct">{pct}%</span>
@@ -78,9 +89,13 @@ export const QuizResults: React.FC<QuizResultsProps> = ({
               <span>{heading}</span>
             </div>
             <h3 className="qres__score">
-              {correct} / {total} Correct
+              {correct} / {attemptedCount} attempted correct
             </h3>
-            <p className="qres__verdict">{verdict}</p>
+            <p className="qres__verdict">
+              {verdict}
+              {notAttemptedCount > 0 &&
+                ` ${notAttemptedCount} not attempted — not counted in your score.`}
+            </p>
           </div>
         </div>
 
@@ -90,9 +105,15 @@ export const QuizResults: React.FC<QuizResultsProps> = ({
             <div className="qres__stat-label">Correct</div>
           </div>
           <div className="qres__stat">
-            <div className="qres__stat-value qres__stat-value--wrong">{wrong + unanswered}</div>
-            <div className="qres__stat-label">Missed</div>
+            <div className="qres__stat-value qres__stat-value--wrong">{wrong}</div>
+            <div className="qres__stat-label">Wrong</div>
           </div>
+          {notAttemptedCount > 0 && (
+            <div className="qres__stat">
+              <div className="qres__stat-value">{notAttemptedCount}</div>
+              <div className="qres__stat-label">Not attempted</div>
+            </div>
+          )}
           <div className="qres__stat">
             <div className="qres__stat-value qres__stat-value--time">{formatTimer(usedSecs)}</div>
             <div className="qres__stat-label">Time</div>

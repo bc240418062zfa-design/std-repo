@@ -95,26 +95,33 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
     setNotFound(false);
     setGuide(null);
     const upper = code.toUpperCase();
-    Promise.all([
-      fetch(`/study-guides/${encodeURIComponent(upper)}.json`).then((res) => {
+    fetch(`/study-guides/${encodeURIComponent(upper)}.json`)
+      .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json() as Promise<StudyGuide>;
-      }),
-      fetch('/study-guides/_index.json').then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json() as Promise<StudyGuideIndexEntry[]>;
       })
-    ])
-      .then(([g, idx]) => {
+      .then((g) => {
         if (!active) return;
         setGuide(g);
-        setIndex(idx);
         setLoading(false);
       })
       .catch(() => {
         if (!active) return;
         setNotFound(true);
         setLoading(false);
+      });
+    // Index loads independently so guide counts stay computed from it
+    // even on the not-found path.
+    fetch('/study-guides/_index.json')
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<StudyGuideIndexEntry[]>;
+      })
+      .then((idx) => {
+        if (active) setIndex(idx);
+      })
+      .catch(() => {
+        // Count simply stays unknown; copy omits the number then.
       });
     return () => {
       active = false;
@@ -129,8 +136,10 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
     () => (guide ? getMidtermDocsForCourse(guide.code) : []),
     [guide]
   );
-  const mcqsPack = packs.find((p) => p.kind === 'mcqs');
-  const subjPack = packs.find((p) => p.kind === 'subjective');
+  const mcqsPack = packs.find((p) => p.kind === 'mcqs' && p.term !== 'finalterm');
+  const subjPack = packs.find((p) => p.kind === 'subjective' && p.term !== 'finalterm');
+  const finaltermPack = packs.find((p) => p.kind === 'mcqs' && p.term === 'finalterm');
+  const guideCount = index?.length;
   const hasCoursePage = useMemo(
     () => (guide ? courses.some((c) => c.code === guide.code) : false),
     [guide, courses]
@@ -214,7 +223,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
     return (
       <NotFoundPage
         title="Midterm Study Guide Not Found"
-        message={`We couldn't find a midterm study guide for "${code.toUpperCase()}". Browse all 391 published study guides in the Study Guides hub.`}
+        message={`We couldn't find a midterm study guide for "${code.toUpperCase()}". Browse all ${guideCount ? `${guideCount} ` : ''}published study guides in the Study Guides hub.`}
         requestedPath={`/study-guide/${code.toUpperCase()}`}
         onNavigateHome={() => onNavigate('home')}
         onOpenMidtermPrep={() => onNavigate('prep-hub')}
@@ -241,6 +250,67 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
         {guide.title ? ` – ${guide.title}` : ''} midterm study guide — scope, paper
         pattern, past-paper topics, videos and study plans, free on MIHORA VU.
       </p>
+
+      {/* Cross-links strip: this guide (current), the subject's packs
+          by term, the Demo Exam, and its Prep Hub deep link. */}
+      <nav
+        aria-label={`More ${guide.code} study options`}
+        className="mt-5 flex flex-wrap items-center gap-2"
+      >
+        <span
+          aria-current="page"
+          className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full bg-[#0B1526] text-white text-xs font-bold"
+        >
+          <BookOpen className="w-3.5 h-3.5" />
+          {guide.code} Study Guide · current
+        </span>
+        {mcqsPack && (
+          <a
+            href={`/midterm-prep/${mcqsPack.filename}`}
+            title={mcqsPack.filename}
+            onClick={(e) => { e.preventDefault(); onOpenMidtermDoc(mcqsPack.filename); }}
+            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full border border-blue-300 bg-blue-50 text-blue-800 text-xs font-bold hover:bg-blue-100 transition-colors"
+          >
+            <ListChecks className="w-3.5 h-3.5" />
+            {guide.code} Midterm Important MCQs — {mcqsPack.itemCount.toLocaleString()} Qs
+          </a>
+        )}
+        {subjPack && (
+          <a
+            href={`/midterm-prep/${subjPack.filename}`}
+            title={subjPack.filename}
+            onClick={(e) => { e.preventDefault(); onOpenMidtermDoc(subjPack.filename); }}
+            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full border border-amber-300 bg-amber-50 text-amber-900 text-xs font-bold hover:bg-amber-100 transition-colors"
+          >
+            <FileText className="w-3.5 h-3.5" />
+            {guide.code} Midterm Subjective (Solved) — {subjPack.itemCount.toLocaleString()} Q&amp;As
+          </a>
+        )}
+        {finaltermPack && (
+          <a
+            href={`/midterm-prep/${finaltermPack.filename}`}
+            title={finaltermPack.filename}
+            onClick={(e) => { e.preventDefault(); onOpenMidtermDoc(finaltermPack.filename); }}
+            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full border border-emerald-300 bg-emerald-50 text-emerald-800 text-xs font-bold hover:bg-emerald-100 transition-colors"
+          >
+            <ListChecks className="w-3.5 h-3.5" />
+            {guide.code} Finalterm Important MCQs — {finaltermPack.itemCount.toLocaleString()} Qs
+          </a>
+        )}
+        <a
+          href="/mcqs"
+          className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full border border-slate-300 bg-white text-slate-800 text-xs font-bold hover:bg-slate-50 transition-colors"
+        >
+          <ListChecks className="w-3.5 h-3.5 text-emerald-700" />
+          Demo Exam
+        </a>
+        <a
+          href={`/prep-hub?q=${encodeURIComponent(guide.code)}`}
+          className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full border border-slate-300 bg-white text-slate-800 text-xs font-bold hover:bg-slate-50 transition-colors"
+        >
+          {guide.code} midterm packs
+        </a>
+      </nav>
 
       {glance.length > 0 && (
         <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
@@ -341,26 +411,38 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
       <section className="mt-10 p-5 bg-slate-50 border border-slate-200 rounded-2xl">
         <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
           <BookOpen className="w-5 h-5 text-blue-700" />
-          More {guide.code} midterm prep
+          More {guide.code} exam prep
         </h2>
-        {(mcqsPack || subjPack) && (
+        {(mcqsPack || subjPack || finaltermPack) && (
           <div className="flex flex-wrap gap-3 mt-4">
             {mcqsPack && (
               <a
                 href={`/midterm-prep/${mcqsPack.filename}`}
+                title={mcqsPack.filename}
                 onClick={(e) => { e.preventDefault(); onOpenMidtermDoc(mcqsPack.filename); }}
-                className="inline-block px-4 py-2.5 bg-blue-700 text-white font-bold rounded-lg text-sm break-words max-w-full"
+                className="inline-flex items-center min-h-[44px] px-4 py-2.5 bg-blue-700 text-white font-bold rounded-lg text-sm break-words max-w-full"
               >
-                {mcqsPack.filename} ({mcqsPack.itemCount} MCQs)
+                {guide.code} Midterm Important MCQs — {mcqsPack.itemCount.toLocaleString()} Qs
               </a>
             )}
             {subjPack && (
               <a
                 href={`/midterm-prep/${subjPack.filename}`}
+                title={subjPack.filename}
                 onClick={(e) => { e.preventDefault(); onOpenMidtermDoc(subjPack.filename); }}
-                className="inline-block px-4 py-2.5 bg-amber-700 text-white font-bold rounded-lg text-sm break-words max-w-full"
+                className="inline-flex items-center min-h-[44px] px-4 py-2.5 bg-amber-700 text-white font-bold rounded-lg text-sm break-words max-w-full"
               >
-                {subjPack.filename} ({subjPack.itemCount} Q&amp;As)
+                {guide.code} Midterm Subjective (Solved) — {subjPack.itemCount.toLocaleString()} Q&amp;As
+              </a>
+            )}
+            {finaltermPack && (
+              <a
+                href={`/midterm-prep/${finaltermPack.filename}`}
+                title={finaltermPack.filename}
+                onClick={(e) => { e.preventDefault(); onOpenMidtermDoc(finaltermPack.filename); }}
+                className="inline-flex items-center min-h-[44px] px-4 py-2.5 bg-emerald-700 text-white font-bold rounded-lg text-sm break-words max-w-full"
+              >
+                {guide.code} Finalterm Important MCQs — {finaltermPack.itemCount.toLocaleString()} Qs
               </a>
             )}
           </div>
@@ -371,7 +453,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
               <a
                 href={`/courses/${guide.code.toLowerCase()}`}
                 onClick={(e) => { e.preventDefault(); onSelectCourse(guide.code); }}
-                className="text-blue-700 font-semibold hover:underline"
+                className="inline-flex items-center min-h-[44px] px-2 text-blue-700 font-semibold hover:underline"
               >
                 {guide.code} course page &rarr;
               </a>
@@ -379,9 +461,8 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
             </>
           )}
           <a
-            href="/prep-hub"
-            onClick={(e) => { e.preventDefault(); onNavigate('prep-hub'); }}
-            className="text-blue-700 font-semibold hover:underline"
+            href={`/prep-hub?q=${encodeURIComponent(guide.code)}`}
+            className="inline-flex items-center min-h-[44px] px-2 text-blue-700 font-semibold hover:underline"
           >
             {guide.code} midterm packs
           </a>
@@ -389,9 +470,9 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
           <a
             href="/study-guides"
             onClick={(e) => { e.preventDefault(); onOpenStudyGuidesHub(); }}
-            className="text-blue-700 font-semibold hover:underline"
+            className="inline-flex items-center min-h-[44px] px-2 text-blue-700 font-semibold hover:underline"
           >
-            All 391 study guides
+            All {guideCount ? `${guideCount} ` : ''}study guides
           </a>
         </p>
       </section>
@@ -401,7 +482,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
           <a
             href={`/study-guide/${prev.slug}`}
             onClick={(e) => { e.preventDefault(); onOpenStudyGuide(prev.slug); }}
-            className="text-blue-700 font-bold hover:underline inline-flex items-center gap-1"
+            className="text-blue-700 font-bold hover:underline inline-flex items-center gap-1 min-h-[44px] px-2"
           >
             <ArrowLeft className="w-4 h-4" /> {prev.code}
             {prev.title ? ` – ${prev.title}` : ''}
@@ -413,7 +494,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
           <a
             href={`/study-guide/${next.slug}`}
             onClick={(e) => { e.preventDefault(); onOpenStudyGuide(next.slug); }}
-            className="text-blue-700 font-bold hover:underline inline-flex items-center gap-1"
+            className="text-blue-700 font-bold hover:underline inline-flex items-center gap-1 min-h-[44px] px-2"
           >
             {next.code}
             {next.title ? ` – ${next.title}` : ''} <ArrowRight className="w-4 h-4" />
@@ -422,7 +503,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
       </nav>
 
       <p className="mt-8 text-center text-sm">
-        <a href="#top" className="text-blue-700 font-semibold hover:underline">
+        <a href="#top" className="inline-flex items-center min-h-[44px] px-3 text-blue-700 font-semibold hover:underline">
           ↑ Back to top
         </a>
       </p>

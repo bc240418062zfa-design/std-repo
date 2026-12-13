@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import {
   Search,
@@ -33,6 +33,25 @@ type TrackFilter = 'all' | 'mcqs' | 'subjective';
 
 type GroupedCourse = ReturnType<typeof getMidtermCoursesGrouped>[number];
 
+/** "CS 201" / "cs-201" must match CS201 — strip spaces and hyphens on
+ *  both the query and the haystack before comparing. */
+const normalizeSearch = (value: string): string =>
+  value.toLowerCase().replace(/[\s-]+/g, '');
+
+/** Initial hub state from ?q=&term=&track= so Back from a pack (and
+ *  deep links like /prep-hub?q=CS101) restore the exact filtered view. */
+const readHubParams = (): { q: string; term: TermTab; track: TrackFilter } => {
+  if (typeof window === 'undefined') return { q: '', term: 'all', track: 'all' };
+  const params = new URLSearchParams(window.location.search);
+  const term = params.get('term');
+  const track = params.get('track');
+  return {
+    q: params.get('q') || '',
+    term: term === 'midterm' || term === 'finalterm' ? term : 'all',
+    track: track === 'mcqs' || track === 'subjective' ? track : 'all'
+  };
+};
+
 export const PrepHubPage: React.FC<PrepHubPageProps> = ({
   onOpenMidtermDoc,
   onSelectCourse
@@ -40,13 +59,37 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
   const allEntries = useMemo(() => getAllMidtermPrepEntries(), []);
   const groupedCourses = useMemo(() => getMidtermCoursesGrouped(), []);
 
-  const [searchQuery, setSearchQuery] = useState('');
-  const [termTab, setTermTab] = useState<TermTab>('all');
-  const [trackFilter, setTrackFilter] = useState<TrackFilter>('all');
+  const [initialParams] = useState(readHubParams);
+  const [searchQuery, setSearchQuery] = useState(initialParams.q);
+  const [termTab, setTermTab] = useState<TermTab>(initialParams.term);
+  const [trackFilter, setTrackFilter] = useState<TrackFilter>(initialParams.track);
   const [selectedFaculty, setSelectedFaculty] = useState<string>('ALL');
   const [selectedPrefix, setSelectedPrefix] = useState<string>('ALL');
   const [midtermLimit, setMidtermLimit] = useState<number>(48);
   const [finaltermLimit, setFinaltermLimit] = useState<number>(48);
+  const resultsRef = useRef<HTMLDivElement>(null);
+
+  const scrollToResults = () => {
+    requestAnimationFrame(() => {
+      resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  };
+
+  // Keep ?q=&term=&track= in the address bar (defaults omitted) so
+  // browser Back from a pack restores this exact view.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (!/^\/(prep-hub|midterm-prep|midterm-prep-2026)\/?$/.test(window.location.pathname)) return;
+    const params = new URLSearchParams();
+    if (searchQuery.trim()) params.set('q', searchQuery.trim());
+    if (termTab !== 'all') params.set('term', termTab);
+    if (trackFilter !== 'all') params.set('track', trackFilter);
+    const qs = params.toString();
+    const basePath = /^\/prep-hub\/?$/.test(window.location.pathname)
+      ? window.location.pathname
+      : '/prep-hub/';
+    window.history.replaceState(null, '', `${basePath}${qs ? `?${qs}` : ''}`);
+  }, [searchQuery, termTab, trackFilter]);
 
   // All counts are computed from the index — never hardcoded.
   const stats = useMemo(() => {
@@ -57,6 +100,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
     let midtermQuestions = 0;
     let finaltermQuestions = 0;
     let mcqsFiles = 0;
+    let midtermMcqsPacks = 0;
     let subjectiveFiles = 0;
 
     for (const item of allEntries) {
@@ -69,8 +113,10 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
         midtermPacks++;
         midtermQuestions += item.itemCount;
       }
-      if (item.kind === 'mcqs') mcqsFiles++;
-      else subjectiveFiles++;
+      if (item.kind === 'mcqs') {
+        mcqsFiles++;
+        if (item.term !== 'finalterm') midtermMcqsPacks++;
+      } else subjectiveFiles++;
     }
 
     const midtermCourses = groupedCourses.filter((c) => c.mcqsEntry || c.subjectiveEntry).length;
@@ -86,6 +132,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
       midtermCourses,
       finaltermCourses,
       mcqsFiles,
+      midtermMcqsPacks,
       subjectiveFiles,
       totalQuestions,
       totalPages
@@ -115,13 +162,13 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
       const prefix = course.courseCode.replace(/\d+.*$/, '').toUpperCase();
       if (prefix !== selectedPrefix) return false;
     }
-    const q = searchQuery.trim().toLowerCase();
+    const q = normalizeSearch(searchQuery.trim());
     if (!q) return true;
     return (
-      course.courseCode.toLowerCase().includes(q) ||
-      course.courseTitle.toLowerCase().includes(q) ||
-      course.faculty.toLowerCase().includes(q) ||
-      course.topics.some((t) => t.toLowerCase().includes(q))
+      normalizeSearch(course.courseCode).includes(q) ||
+      normalizeSearch(course.courseTitle).includes(q) ||
+      normalizeSearch(course.faculty).includes(q) ||
+      course.topics.some((t) => normalizeSearch(t).includes(q))
     );
   };
 
@@ -154,7 +201,10 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
     selectedFaculty !== 'ALL' ||
     selectedPrefix !== 'ALL';
 
-  const showMidtermSection = termTab !== 'finalterm' && trackFilter !== 'subjective';
+  // Subjective packs live in the midterm section, so the Subjective
+  // track must never hide it. Only the finalterm section (MCQs only)
+  // is hidden under the Subjective track.
+  const showMidtermSection = termTab !== 'finalterm';
   const showFinaltermSection = termTab !== 'midterm' && trackFilter !== 'subjective';
 
   const visibleMidtermCourses = useMemo(() => {
@@ -213,7 +263,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
                 e.preventDefault();
                 onOpenMidtermDoc(course.mcqsEntry!.filename);
               }}
-              className="group flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200/90 hover:border-blue-300 transition-colors"
+              className="group flex items-center justify-between gap-2 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200/90 hover:border-blue-300 transition-colors"
             >
               <span className="flex items-center gap-2 min-w-0">
                 <ListChecks className="w-4 h-4 text-blue-700 shrink-0" />
@@ -235,7 +285,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
                 e.preventDefault();
                 onOpenMidtermDoc(course.subjectiveEntry!.filename);
               }}
-              className="group flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-amber-50/70 border border-slate-200/90 hover:border-amber-300 transition-colors"
+              className="group flex items-center justify-between gap-2 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-slate-50 hover:bg-amber-50/70 border border-slate-200/90 hover:border-amber-300 transition-colors"
             >
               <span className="flex items-center gap-2 min-w-0">
                 <FileText className="w-4 h-4 text-amber-700 shrink-0" />
@@ -257,7 +307,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
                 e.preventDefault();
                 onOpenMidtermDoc(course.finaltermEntry!.filename);
               }}
-              className="group flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/90 hover:border-emerald-300 transition-colors"
+              className="group flex items-center justify-between gap-2 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/90 hover:border-emerald-300 transition-colors"
             >
               <span className="flex items-center gap-2 min-w-0">
                 <ListChecks className="w-4 h-4 text-emerald-700 shrink-0" />
@@ -276,7 +326,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
             {topPastPaper ? (
               <a
                 href={`/doc/${topPastPaper.slug}`}
-                className="inline-flex items-center gap-1 text-[12px] font-semibold text-blue-700 hover:text-blue-900 transition-colors"
+                className="inline-flex items-center gap-1 min-h-[44px] px-2 -ml-2 text-[12px] font-semibold text-blue-700 hover:text-blue-900 transition-colors"
               >
                 <FileText className="w-3 h-3" />
                 <span>Past papers</span>
@@ -290,7 +340,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
                 e.preventDefault();
                 onSelectCourse(course.courseCode);
               }}
-              className="inline-flex items-center gap-1 text-[12px] font-semibold text-slate-500 hover:text-blue-700 transition-colors"
+              className="inline-flex items-center gap-1 min-h-[44px] px-2 -mr-2 text-[12px] font-semibold text-slate-500 hover:text-blue-700 transition-colors"
             >
               <span>All {course.courseCode} Course Files</span>
               <ChevronRight className="w-3 h-3" />
@@ -339,12 +389,21 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
           <div className="bg-white border border-slate-200 rounded-2xl p-12 text-center space-y-3">
             <BookOpen className="w-10 h-10 text-slate-400 mx-auto" />
             <h3 className="text-base font-bold text-slate-900">
-              No {isMidterm ? 'midterm' : 'finalterm'} packs matched &ldquo;{searchQuery}&rdquo;
+              {searchQuery.trim()
+                ? <>No {isMidterm ? 'midterm' : 'finalterm'} packs matched &ldquo;{searchQuery}&rdquo;</>
+                : <>No {isMidterm ? 'midterm' : 'finalterm'} packs match these filters</>}
             </h3>
             <p className="text-xs text-slate-600 max-w-md mx-auto">
               Try searching by exact course code (e.g. ACC311, CS101, MTH101, ZOO516) or clear filters to browse all{' '}
               {courseCount} {isMidterm ? 'midterm' : 'finalterm'} courses.
             </p>
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="px-5 py-2.5 min-h-[44px] rounded-xl bg-[#0B1526] hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+            >
+              Clear search &amp; filters
+            </button>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -357,7 +416,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
             <button
               type="button"
               onClick={() => setLimit(limit + 60)}
-              className={`px-6 py-2.5 rounded-xl text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer shadow-xs ${
+              className={`px-6 py-2.5 min-h-[44px] rounded-xl text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer shadow-xs ${
                 isMidterm ? 'bg-[#0B1526] hover:bg-blue-700' : 'bg-[#052e1b] hover:bg-emerald-700'
               }`}
             >
@@ -366,7 +425,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
             <button
               type="button"
               onClick={() => setLimit(filtered.length)}
-              className="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+              className="px-5 py-2.5 min-h-[44px] rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
             >
               Show All {filtered.length} {isMidterm ? 'Midterm' : 'Finalterm'} Subjects
             </button>
@@ -416,6 +475,167 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
         </div>
       </CelestialPageHeader>
 
+      {/* Search & Filter Command Bar */}
+      <ScrollReveal
+        direction="up"
+        distance={14}
+        className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-6 space-y-4 shadow-xs"
+      >
+        <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center">
+          <div className="relative flex-1">
+            <Search className="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search ACC311, CS201, Auditing, OOP..."
+              className="w-full pl-11 pr-12 py-3 min-h-[44px] rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-blue-700 focus:outline-none text-base sm:text-sm text-slate-900 font-medium transition-colors"
+              aria-label="Search Prep Hub courses and topics"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="absolute right-1 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 cursor-pointer"
+                aria-label="Clear search"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+
+          {/* Term Switcher */}
+          <div
+            className="inline-flex flex-wrap p-1 rounded-xl bg-slate-100 border border-slate-200/90 shrink-0"
+            role="tablist"
+            aria-label="Filter by exam term"
+          >
+            {[
+              { id: 'all' as TermTab, label: `All packs (${stats.totalFiles})` },
+              { id: 'midterm' as TermTab, label: `Midterm packs (${stats.midtermPacks})` },
+              { id: 'finalterm' as TermTab, label: `Finalterm packs (${stats.finaltermPacks})` }
+            ].map((tab) => {
+              const active = termTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => { setTermTab(tab.id); scrollToResults(); }}
+                  className={`px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
+                    active
+                      ? 'bg-[#0B1526] text-white shadow-xs'
+                      : 'text-slate-600 hover:text-slate-950'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Track Switcher (midterm tracks only; finalterm is MCQs) */}
+          {termTab !== 'finalterm' && (
+            <div
+              className="inline-flex flex-wrap p-1 rounded-xl bg-slate-100 border border-slate-200/90 shrink-0"
+              role="tablist"
+              aria-label="Filter by preparation track"
+            >
+              {[
+                {
+                  id: 'all' as TrackFilter,
+                  label: `All subjects (${termTab === 'midterm' ? stats.midtermCourses : stats.totalCourses})`
+                },
+                {
+                  id: 'mcqs' as TrackFilter,
+                  label: `MCQ packs (${termTab === 'midterm' ? stats.midtermMcqsPacks : stats.mcqsFiles})`
+                },
+                { id: 'subjective' as TrackFilter, label: `Subjective packs (${stats.subjectiveFiles})` }
+              ].map((tab) => {
+                const active = trackFilter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => { setTrackFilter(tab.id); scrollToResults(); }}
+                    className={`px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
+                      active
+                        ? 'bg-[#0B1526] text-white shadow-xs'
+                        : 'text-slate-600 hover:text-slate-950'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {/* Department / Prefix & Faculty Filter Row */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-xs font-semibold text-slate-600 flex items-center gap-1 mr-1">
+              <Filter className="w-3.5 h-3.5 text-blue-700" />
+              <span>Code Prefix:</span>
+            </span>
+            <select
+              value={selectedPrefix}
+              onChange={(e) => setSelectedPrefix(e.target.value)}
+              className="h-11 px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:border-blue-700 focus:outline-none cursor-pointer"
+              aria-label="Filter by course code prefix"
+            >
+              {prefixes.map((p) => (
+                <option key={p} value={p}>
+                  {p === 'ALL' ? `All Departments (${prefixes.length - 1})` : `${p} Courses`}
+                </option>
+              ))}
+            </select>
+
+            <select
+              value={selectedFaculty}
+              onChange={(e) => setSelectedFaculty(e.target.value)}
+              className="h-11 px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:border-blue-700 focus:outline-none cursor-pointer max-w-[240px]"
+              aria-label="Filter by faculty"
+            >
+              {faculties.map((f) => (
+                <option key={f} value={f}>
+                  {f === 'ALL' ? 'All Faculties' : f}
+                </option>
+              ))}
+            </select>
+
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="h-11 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-semibold cursor-pointer transition-colors"
+              >
+                Reset
+              </button>
+            )}
+          </div>
+
+          {/* Popular Course Quick Jump */}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+            <span className="text-slate-500 font-medium">Popular:</span>
+            {quickCourses.map((code) => (
+              <button
+                key={code}
+                type="button"
+                onClick={() => { setSearchQuery(code); scrollToResults(); }}
+                className="inline-flex items-center min-h-[44px] px-2 font-mono font-bold text-blue-700 hover:text-blue-900 hover:underline cursor-pointer"
+              >
+                {code}
+              </button>
+            ))}
+          </div>
+        </div>
+      </ScrollReveal>
+
       {/* Term Picker — two big term cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4" role="tablist" aria-label="Choose exam term">
         {[
@@ -449,7 +669,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
               type="button"
               role="tab"
               aria-selected={active}
-              onClick={() => setTermTab(active ? 'all' : term.id)}
+              onClick={() => { setTermTab(active ? 'all' : term.id); scrollToResults(); }}
               className={`text-left rounded-2xl border p-5 flex items-start gap-4 transition-all cursor-pointer bg-white hover:shadow-sm ${
                 active ? term.activeClasses : 'border-slate-200/90 hover:border-slate-300'
               }`}
@@ -473,161 +693,6 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
         })}
       </div>
 
-      {/* Search & Filter Command Bar */}
-      <ScrollReveal
-        direction="up"
-        distance={14}
-        className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-6 space-y-4 shadow-xs"
-      >
-        <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center">
-          <div className="relative flex-1">
-            <Search className="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search ACC311, CS201, Auditing, OOP..."
-              className="w-full pl-11 pr-10 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-blue-700 focus:outline-none text-base sm:text-sm text-slate-900 font-medium transition-colors"
-              aria-label="Search Prep Hub courses and topics"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 cursor-pointer"
-                aria-label="Clear search"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
-          </div>
-
-          {/* Term Switcher */}
-          <div
-            className="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/90 shrink-0"
-            role="tablist"
-            aria-label="Filter by exam term"
-          >
-            {[
-              { id: 'all' as TermTab, label: `All (${stats.totalFiles})` },
-              { id: 'midterm' as TermTab, label: `Midterm (${stats.midtermPacks})` },
-              { id: 'finalterm' as TermTab, label: `Finalterm (${stats.finaltermPacks})` }
-            ].map((tab) => {
-              const active = termTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setTermTab(tab.id)}
-                  className={`px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
-                    active
-                      ? 'bg-[#0B1526] text-white shadow-xs'
-                      : 'text-slate-600 hover:text-slate-950'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Track Switcher (midterm tracks only; finalterm is MCQs) */}
-          {termTab !== 'finalterm' && (
-            <div
-              className="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/90 shrink-0"
-              role="tablist"
-              aria-label="Filter by preparation track"
-            >
-              {[
-                { id: 'all' as TrackFilter, label: `All (${stats.totalCourses})` },
-                { id: 'mcqs' as TrackFilter, label: `MCQs (${stats.mcqsFiles})` },
-                { id: 'subjective' as TrackFilter, label: `Subjective (${stats.subjectiveFiles})` }
-              ].map((tab) => {
-                const active = trackFilter === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setTrackFilter(tab.id)}
-                    className={`px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
-                      active
-                        ? 'bg-[#0B1526] text-white shadow-xs'
-                        : 'text-slate-600 hover:text-slate-950'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </div>
-
-        {/* Department / Prefix & Faculty Filter Row */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-slate-100">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs font-semibold text-slate-600 flex items-center gap-1 mr-1">
-              <Filter className="w-3.5 h-3.5 text-blue-700" />
-              <span>Code Prefix:</span>
-            </span>
-            <select
-              value={selectedPrefix}
-              onChange={(e) => setSelectedPrefix(e.target.value)}
-              className="h-11 sm:h-11 sm:h-9 px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:border-blue-700 focus:outline-none cursor-pointer"
-              aria-label="Filter by course code prefix"
-            >
-              {prefixes.map((p) => (
-                <option key={p} value={p}>
-                  {p === 'ALL' ? `All Departments (${prefixes.length - 1})` : `${p} Courses`}
-                </option>
-              ))}
-            </select>
-
-            <select
-              value={selectedFaculty}
-              onChange={(e) => setSelectedFaculty(e.target.value)}
-              className="h-11 sm:h-11 sm:h-9 px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:border-blue-700 focus:outline-none cursor-pointer max-w-[240px]"
-              aria-label="Filter by faculty"
-            >
-              {faculties.map((f) => (
-                <option key={f} value={f}>
-                  {f === 'ALL' ? 'All Faculties' : f}
-                </option>
-              ))}
-            </select>
-
-            {hasActiveFilters && (
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="h-11 sm:h-11 sm:h-9 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-semibold cursor-pointer transition-colors"
-              >
-                Reset
-              </button>
-            )}
-          </div>
-
-          {/* Popular Course Quick Jump */}
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-            <span className="text-slate-500 font-medium">Popular:</span>
-            {quickCourses.map((code) => (
-              <button
-                key={code}
-                type="button"
-                onClick={() => setSearchQuery(code)}
-                className="font-mono font-bold text-blue-700 hover:text-blue-900 hover:underline cursor-pointer"
-              >
-                {code}
-              </button>
-            ))}
-          </div>
-        </div>
-      </ScrollReveal>
-
       {/* Results Summary Bar */}
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-slate-600 px-1">
         <span className="tabular-nums">
@@ -639,7 +704,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
       </div>
 
       {/* Separate Midterm / Finalterm Sections */}
-      <div className="space-y-10">
+      <div ref={resultsRef} className="space-y-10 scroll-mt-24">
         {showMidtermSection &&
           renderSection('midterm', filteredMidtermCourses, visibleMidtermCourses, midtermLimit, setMidtermLimit)}
         {showFinaltermSection &&
@@ -654,13 +719,22 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
               The Subjective track has no finalterm packs. Switch the track back to All or MCQs to browse the{' '}
               {stats.finaltermPacks} finalterm packs.
             </p>
-            <button
-              type="button"
-              onClick={() => setTrackFilter('all')}
-              className="px-5 py-2.5 rounded-xl bg-[#0B1526] hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
-            >
-              Show All Tracks
-            </button>
+            <div className="flex flex-wrap justify-center gap-2">
+              <button
+                type="button"
+                onClick={() => setTrackFilter('all')}
+                className="px-5 py-2.5 min-h-[44px] rounded-xl bg-[#0B1526] hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+              >
+                Show All Tracks
+              </button>
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="px-5 py-2.5 min-h-[44px] rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+              >
+                Clear search &amp; filters
+              </button>
+            </div>
           </div>
         )}
       </div>
