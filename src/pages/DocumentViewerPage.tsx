@@ -14,7 +14,7 @@ import type { DocSlugEntry } from '../utils/docSlugBase';
 import { enrichDocumentMetadata, EnrichedDocMetadata } from '../utils/docEnricher';
 import { mcqSets } from '../data/mcqs';
 import { subjectiveSets } from '../data/subjective';
-import { TOTAL_RESOURCES_FALLBACK } from '../utils/libraryStats';
+import { TOTAL_RESOURCES_FALLBACK, UNIQUE_RESOURCES_FALLBACK, uniqueFilesForCourse } from '../utils/libraryStats';
 import { EASE_OUT_EXPO } from '../components/MotionPrimitives';
 import {
   Download,
@@ -378,7 +378,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
       return (
         <NotFoundPage
           title="Document Not Found"
-          message={`We couldn't locate a document matching "${requestedSlug}" in the library. It may have been renamed or removed — search the library or browse the ${TOTAL_RESOURCES_FALLBACK.toLocaleString()} past papers, handouts and MCQ banks instead.`}
+          message={`We couldn't locate a document matching "${requestedSlug}" in the library. It may have been renamed or removed — search the library or browse the ${UNIQUE_RESOURCES_FALLBACK.toLocaleString()} unique past papers, handouts and MCQ banks instead.`}
           requestedPath={`/doc/${requestedSlug}`}
           onNavigateHome={() => onNavigate('home')}
           onOpenMidtermPrep={() => onNavigate('prep-hub')}
@@ -399,7 +399,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
               Document Link Not Found in Index
             </h1>
             <p className="text-sm text-slate-600 max-w-lg mx-auto leading-relaxed">
-              The document path <span className="font-mono text-slate-900">/doc/{requestedSlug}</span> did not match a file in our {TOTAL_RESOURCES_FALLBACK.toLocaleString()}-document archive. Search by course code or keyword to open the exact file.
+              The document path <span className="font-mono text-slate-900">/doc/{requestedSlug}</span> did not match a file in our {TOTAL_RESOURCES_FALLBACK.toLocaleString()} catalog records (document pages). Search by course code or keyword to open the exact file.
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -409,7 +409,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs font-bold transition-colors cursor-pointer"
             >
               <Search className="w-4 h-4" />
-              <span>Search All {TOTAL_RESOURCES_FALLBACK.toLocaleString()} Documents</span>
+              <span>Search All {UNIQUE_RESOURCES_FALLBACK.toLocaleString()} Unique Files</span>
             </button>
             <button
               type="button"
@@ -795,7 +795,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                   <FolderOpen className="w-4 h-4 text-blue-700 shrink-0" />
                   <div className="min-w-0">
                     <div className="text-xs font-bold text-slate-900 group-hover:text-blue-700 truncate">
-                      All {resource.course} Files {courseInfo ? `(${courseInfo.fileCount})` : ''}
+                      All {resource.course} Unique Files {courseInfo ? `(${uniqueFilesForCourse(resource.course)})` : ''}
                     </div>
                     <div className="text-[12px] text-slate-500 truncate">
                       Past papers, handouts &amp; 2026 solutions

@@ -20,6 +20,7 @@ import {
   CelestialPageHeader,
   CelestialOrbitalRings
 } from '../components/CelestialBackdrop';
+import { TOTAL_RESOURCES_FALLBACK, UNIQUE_RESOURCES_FALLBACK } from '../utils/libraryStats';
 
 export const SecurityPage: React.FC<{ onNavigateHome: () => void }> = ({ onNavigateHome }) => {
   const pillars = [
@@ -35,7 +36,7 @@ export const SecurityPage: React.FC<{ onNavigateHome: () => void }> = ({ onNavig
       iconColor: 'text-emerald-700',
       glow: 'rgba(16, 185, 129, 0.08)',
       title: 'Verified & Clean Study Files',
-      desc: 'All 28,328 academic documents (handouts, solved past papers, MCQs, presentation slides) are verified educational files (PDF, DOCX, PPTX). No malicious executables, spam installers, or corrupted archives are ever served.'
+      desc: `All ${UNIQUE_RESOURCES_FALLBACK.toLocaleString()} unique study files (handouts, solved past papers, MCQs, presentation slides), catalogued across ${TOTAL_RESOURCES_FALLBACK.toLocaleString()} catalog records, are verified educational files (PDF, DOCX, PPTX). No malicious executables, spam installers, or corrupted archives are ever served.`
     },
     {
       icon: <Zap className="w-5 h-5" />,
@@ -150,7 +151,7 @@ export const SecurityPage: React.FC<{ onNavigateHome: () => void }> = ({ onNavig
         <div className="relative z-10 space-y-1">
           <h2 className="text-xl font-bold text-white font-sans">Ready to start studying?</h2>
           <p className="text-sm text-slate-300">
-            Search 28,328+ course handouts, midterm papers, final papers, and solved MCQs.
+            Search {UNIQUE_RESOURCES_FALLBACK.toLocaleString()} unique course handouts, midterm papers, final papers, and solved MCQs.
           </p>
         </div>
         <AnimatedButton

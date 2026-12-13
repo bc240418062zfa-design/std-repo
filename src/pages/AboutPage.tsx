@@ -25,7 +25,7 @@ import {
 } from '../components/MotionPrimitives';
 import { CelestialPageHeader } from '../components/CelestialBackdrop';
 import coursesData from '../data/courses.json';
-import { TOTAL_RESOURCES_FALLBACK } from '../utils/libraryStats';
+import { TOTAL_RESOURCES_FALLBACK, UNIQUE_RESOURCES_FALLBACK } from '../utils/libraryStats';
 
 interface AboutPageProps {
   onNavigateHome: () => void;
@@ -156,10 +156,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome, onNavigate
                   02
                 </div>
                 <h3 className="text-base font-bold text-slate-900">
-                  <AnimatedCounter value={TOTAL_RESOURCES_FALLBACK} suffix="+" /> Authentic Documents
+                  <AnimatedCounter value={UNIQUE_RESOURCES_FALLBACK} /> Unique Study Files
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Contains verified handouts, midterm solved past papers (Moaaz &amp; Waqar Siddhu collections), final term papers, short notes, solved objective MCQs, and presentation slides.
+                  Contains verified handouts, midterm solved past papers (Moaaz &amp; Waqar Siddhu collections), final term papers, short notes, solved objective MCQs, and presentation slides — {UNIQUE_RESOURCES_FALLBACK.toLocaleString()} unique files catalogued across {TOTAL_RESOURCES_FALLBACK.toLocaleString()} catalog records (repeat listings included).
                 </p>
               </div>
             </SpotlightCard>

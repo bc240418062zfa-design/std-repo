@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Course } from '../types';
+import { uniqueFilesForCourse } from '../utils/libraryStats';
 import { Search, X, ChevronRight, GraduationCap } from 'lucide-react';
 import { EASE_OUT_EXPO } from './MotionPrimitives';
 
@@ -168,7 +169,7 @@ export const CoursesBrowser: React.FC<CoursesBrowserProps> = ({
                     </div>
 
                     <div className="flex items-center justify-between text-[12px] text-slate-500 pt-2 border-t border-[#E5E0D5]">
-                      <span>{c.fileCount ? `${c.fileCount} files available` : 'Packs & guides inside'}</span>
+                      <span>{c.fileCount ? `${uniqueFilesForCourse(c.code)} unique files available` : 'Packs & guides inside'}</span>
                       <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-700 group-hover:translate-x-0.5 transition-all" />
                     </div>
                   </motion.a>

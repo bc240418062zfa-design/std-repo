@@ -24,7 +24,7 @@ import {
 import { ScrollReveal, StaggerGrid, StaggerItem, SpotlightCard, EASE_OUT_EXPO } from '../components/MotionPrimitives';
 import { CelestialPageHeader } from '../components/CelestialBackdrop';
 import { getAllMidtermPrepEntries, getMidtermCoursesGrouped } from '../utils/midtermPrep';
-import { TOTAL_RESOURCES_FALLBACK, RESOURCE_TYPE_COUNTS_FALLBACK } from '../utils/libraryStats';
+import { TOTAL_RESOURCES_FALLBACK, UNIQUE_RESOURCES_FALLBACK, UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK, uniqueFilesForCourse } from '../utils/libraryStats';
 import { DEMO_EXAM_QUESTION_COUNT_TOTAL, DEMO_EXAM_SUBJECT_COUNT } from '../components/demo-exam/stats';
 import { subjectiveSets } from '../data/subjective';
 import studyGuidesIndex from '../../public/study-guides/_index.json';
@@ -69,7 +69,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
     {
       id: 'home',
       title: 'Search Catalog & Library',
-      description: `Explore ${TOTAL_RESOURCES_FALLBACK.toLocaleString()}+ study documents with full-text search, filter by format, solved papers, and download.`,
+      description: `Explore ${UNIQUE_RESOURCES_FALLBACK.toLocaleString()} unique study files (${TOTAL_RESOURCES_FALLBACK.toLocaleString()} catalog records) with full-text search, filter by format, solved papers, and download.`,
       icon: Search,
       iconBg: 'bg-blue-50 text-blue-600',
       hoverBorder: 'hover:border-blue-400',
@@ -99,7 +99,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
     {
       id: 'mcqs',
       title: 'Demo Exam & Interactive MCQs Practice',
-      description: `Practice ${DEMO_EXAM_QUESTION_COUNT_TOTAL.toLocaleString()} MCQs across ${DEMO_EXAM_SUBJECT_COUNT} subjects in the Demo Exam (28-minute mock, Full Practice & Instant Feedback), and browse ${(RESOURCE_TYPE_COUNTS_FALLBACK.MCQFILE || 0).toLocaleString()} MCQ files & ${(RESOURCE_TYPE_COUNTS_FALLBACK.QUIZ || 0).toLocaleString()} live quiz files.`,
+      description: `Practice ${DEMO_EXAM_QUESTION_COUNT_TOTAL.toLocaleString()} MCQs across ${DEMO_EXAM_SUBJECT_COUNT} subjects in the Demo Exam (28-minute mock, Full Practice & Instant Feedback), and browse ${(UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK.MCQFILE || 0).toLocaleString()} unique MCQ files & ${(UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK.QUIZ || 0).toLocaleString()} unique live quiz files.`,
       icon: ListChecks,
       iconBg: 'bg-sky-50 text-blue-700',
       hoverBorder: 'hover:border-blue-700',
@@ -119,7 +119,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
     {
       id: 'past-papers',
       title: 'Solved Past Papers (Moaaz & Waqar Siddhu)',
-      description: `Access ${(RESOURCE_TYPE_COUNTS_FALLBACK.MIDTERM || 0).toLocaleString()} Midterm & ${(RESOURCE_TYPE_COUNTS_FALLBACK.FINALTERM || 0).toLocaleString()} Final-Term solved past paper archives plus student exam memories.`,
+      description: `Access ${(UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK.MIDTERM || 0).toLocaleString()} unique Midterm & ${(UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK.FINALTERM || 0).toLocaleString()} unique Final-Term solved past paper files plus student exam memories.`,
       icon: Files,
       iconBg: 'bg-emerald-50 text-emerald-700',
       hoverBorder: 'hover:border-emerald-700',
@@ -316,7 +316,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#E5E0D5] hover:border-blue-700 hover:text-blue-700 text-slate-700 font-mono transition-colors"
           >
-            <span>Documents Sitemap ({TOTAL_RESOURCES_FALLBACK.toLocaleString()} Docs)</span>
+            <span>Documents Sitemap ({TOTAL_RESOURCES_FALLBACK.toLocaleString()} Document Pages)</span>
             <ExternalLink className="w-3 h-3 text-slate-400" />
           </motion.a>
           <motion.a
@@ -416,7 +416,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
                     </span>
                     <span className="text-[12px] text-slate-400 mt-1 flex items-center gap-1">
                       <FileText className="w-2.5 h-2.5" />
-                      <span>{c.fileCount || 0} files</span>
+                      <span>{uniqueFilesForCourse(c.code)} unique files</span>
                     </span>
                   </motion.button>
                 ))}

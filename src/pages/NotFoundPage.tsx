@@ -12,7 +12,7 @@ import {
 import { deriveSearchQuery, resolveLegacyTarget } from '../utils/phantomFallback';
 import { trackFormSubmit, trackSearch } from '../utils/analytics';
 import { getAllMidtermPrepEntries } from '../utils/midtermPrep';
-import { TOTAL_RESOURCES_FALLBACK } from '../utils/libraryStats';
+import { UNIQUE_RESOURCES_FALLBACK } from '../utils/libraryStats';
 
 interface NotFoundPageProps {
   /** The path the visitor tried to open, shown back to them (e.g. "/psy101-notes"). */
@@ -132,7 +132,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
           </button>
         </form>
         <p className="text-xs text-slate-500">
-          Search {TOTAL_RESOURCES_FALLBACK.toLocaleString()} past papers, handouts and MCQ banks by course code or topic.
+          Search {UNIQUE_RESOURCES_FALLBACK.toLocaleString()} unique past papers, handouts and MCQ banks by course code or topic.
         </p>
       </section>
 

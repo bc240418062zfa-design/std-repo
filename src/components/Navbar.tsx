@@ -30,7 +30,7 @@ import { EASE_OUT_EXPO } from './MotionPrimitives';
 import { subjectiveSets } from '../data/subjective';
 import coursesData from '../data/courses.json';
 import { getAllMidtermPrepEntries } from '../utils/midtermPrep';
-import { TOTAL_RESOURCES_FALLBACK } from '../utils/libraryStats';
+import { UNIQUE_RESOURCES_FALLBACK } from '../utils/libraryStats';
 import { DEMO_EXAM_QUESTION_COUNT_TOTAL } from './demo-exam/stats';
 
 const TOTAL_SUB_QS = subjectiveSets.reduce((sum, s) => sum + s.questions.length, 0);
@@ -618,7 +618,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <Search className="w-4 h-4 text-slate-500" />
                       <span>Library</span>
                     </span>
-                    <span className="text-xs font-mono text-slate-500 tabular-nums">{TOTAL_RESOURCES_FALLBACK.toLocaleString()}</span>
+                    <span className="text-xs font-mono text-slate-500 tabular-nums">{UNIQUE_RESOURCES_FALLBACK.toLocaleString()}</span>
                   </a>
 
                   <a

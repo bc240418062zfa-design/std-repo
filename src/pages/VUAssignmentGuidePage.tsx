@@ -30,6 +30,7 @@ import {
   EASE_OUT_EXPO
 } from '../components/MotionPrimitives';
 import { CelestialOrbitalRings, CelestialDivider } from '../components/CelestialBackdrop';
+import { uniqueFilesForCourse } from '../utils/libraryStats';
 
 const allCourses = coursesData as Course[];
 
@@ -272,7 +273,7 @@ int main() {
                     {c.code}
                   </span>
                   <span className="text-[12px] font-mono text-slate-400">
-                    {c.fileCount} files
+                    {uniqueFilesForCourse(c.code)} unique files
                   </span>
                   {selectedCourseForTemplate === c.code && (
                     <span className="text-[12px] font-mono px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-bold">

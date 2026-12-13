@@ -12,6 +12,7 @@ import {
   Flame
 } from 'lucide-react';
 import { Course } from '../types';
+import { uniqueFilesForCourse } from '../utils/libraryStats';
 import { trackFormSubmit, trackSearch } from '../utils/analytics';
 import { subjectiveSets } from '../data/subjective';
 import {
@@ -33,7 +34,8 @@ interface HeroProps {
   onSearchSubmit?: () => void;
   onCategoryClick: (category: string) => void;
   onCourseClick: (course: string) => void;
-  totalResources: number;
+  /** Unique study files (repeat catalog listings collapsed). */
+  totalUniqueFiles: number;
   totalCourses: number;
   courses?: Course[];
   onOpenMcqs?: () => void;
@@ -55,7 +57,7 @@ export const Hero: React.FC<HeroProps> = ({
   onSearchSubmit,
   onCategoryClick,
   onCourseClick,
-  totalResources,
+  totalUniqueFiles,
   totalCourses,
   courses = [],
   onOpenMcqs,
@@ -281,7 +283,7 @@ export const Hero: React.FC<HeroProps> = ({
           >
             <p className="text-xs sm:text-sm font-mono text-sky-300/95 tracking-wide tabular-nums">
               Virtual University Academic Studio · <AnimatedCounter value={totalCourses} /> Courses ·{' '}
-              <AnimatedCounter value={totalResources} /> Verified Documents
+              <AnimatedCounter value={totalUniqueFiles} /> Unique Study Files
             </p>
 
             <h1
@@ -417,7 +419,7 @@ export const Hero: React.FC<HeroProps> = ({
                                 </p>
                               </div>
                               <span className="text-xs font-mono text-slate-500 shrink-0 tabular-nums">
-                                {c.fileCount || 0} files
+                                {uniqueFilesForCourse(c.code)} unique files
                               </span>
                             </motion.button>
                           ))}

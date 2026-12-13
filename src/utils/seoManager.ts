@@ -3,6 +3,7 @@ import { MidtermPrepIndexEntry } from '../types/midterm';
 import { enrichDocumentMetadata } from './docEnricher';
 import { getAllMidtermPrepEntries, getMidtermCoursesGrouped } from './midtermPrep';
 import { DEMO_EXAM_QUESTION_COUNT_TOTAL, DEMO_EXAM_SUBJECT_COUNT } from '../components/demo-exam/stats';
+import { UNIQUE_RESOURCES_FALLBACK, UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK } from './libraryStats';
 import {
   buildDocJsonLdGraph,
   buildDocMetaDescription,
@@ -127,7 +128,7 @@ export function syncRouteSeo({
   // the runtime overwrites document.title on hydration, so a longer title
   // here would undo the prerender's ≤60-char titles in search results.
   let title = 'MIHORA VU – VU Assignment Solution 2026 & Past Papers';
-  let desc = `MIHORA VU Study Library: VU Assignment Solution 2026, ${totalResources.toLocaleString()}+ solved past papers, handouts & quizzes for all ${courses.length}+ Virtual University courses.`;
+  let desc = `MIHORA VU Study Library: VU Assignment Solution 2026, ${totalResources.toLocaleString()} unique solved past papers, handouts & quizzes for all ${courses.length}+ Virtual University courses.`;
   let keywords = 'vu past papers, vu mcqs bank, vu live mids mcqs, vu live quiz bank, vu solved handouts pdf, vu midterm solved papers, vu final term solved papers, vu assignment solution 2026, virtual university passing marks calculator, vu subjective solved questions, moaaz past papers, waqar siddhu past papers, mihora vu';
   let canonicalPath = '/';
   const breadcrumbs: Array<{ name: string; item: string }> = [
@@ -214,7 +215,7 @@ export function syncRouteSeo({
     );
   } else if (page === 'home' && activeFilterType === 'HANDOUT' && !selectedCourseCode) {
     title = `VU Lecture Handouts PDF Free Download | MIHORA VU`;
-    desc = `Download 2,625+ official Virtual University lecture handouts PDF, highlighted short notes, and reference books across CS, MTH, ENG, MGT, and all ${courses.length} subjects free with zero login.`;
+    desc = `Download ${(UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK.HANDOUT || 0).toLocaleString()} unique official Virtual University lecture handouts PDF, highlighted short notes, and reference books across CS, MTH, ENG, MGT, and all ${courses.length} subjects free with zero login.`;
     keywords = 'vu handouts pdf, virtual university lecture handouts free download, vu highlighted handouts pdf, cs101 handouts pdf, cs201 handouts pdf, mth101 handouts pdf, vu short notes pdf';
     canonicalPath = '/vu-handouts-pdf';
     breadcrumbs.push({ name: 'VU Handouts PDF', item: `${BASE_URL}/vu-handouts-pdf` });
@@ -449,7 +450,7 @@ export function syncRouteSeo({
     );
   } else if (page === 'not-found') {
     title = 'Page Not Found | MIHORA VU';
-    desc = 'This page does not exist on MIHORA VU. Search 28,328 Virtual University past papers, midterm MCQs and solved subjective questions, or go back to the study library homepage.';
+    desc = `This page does not exist on MIHORA VU. Search ${UNIQUE_RESOURCES_FALLBACK.toLocaleString()} unique Virtual University past papers, midterm MCQs and solved subjective questions, or go back to the study library homepage.`;
     keywords = 'mihora vu 404, page not found, vu past papers, vu mcqs bank';
     canonicalPath = '/';
   }
