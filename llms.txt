@@ -1,11 +1,11 @@
 # MIHORA VU Study Library
 
-> Free, zero-telemetry academic study archive for students of the Virtual University of Pakistan (VU). Hosts 28,328 verified study files across 455 courses, 12 interactive MCQ studios (1,112 questions), and 6 Subjective Fast-Learning studios (36 high-yield 2/3/5-mark Q&As), engineered as an independent educational CSR initiative by MIHORA TECH.
+> Free, zero-telemetry academic study archive for students of the Virtual University of Pakistan (VU). Hosts 28,328 verified study files across 455 courses, a VUTES-style demo exam sampling 28 timed MCQs per attempt from the subject packs, and 6 Subjective Fast-Learning studios (36 high-yield 2/3/5-mark Q&As), engineered as an independent educational CSR initiative by MIHORA TECH.
 
 ## Core Academic Studios
 - [Main Archive & Instant Search](https://study.mihora.tech/): Instant filterable catalog of 28,328 study documents across handouts, midterms, final terms, and Moaaz/Waqar Siddhu solved archives.
 - [All 455 VU Courses Directory](https://study.mihora.tech/courses): Complete index of Virtual University degree courses organized by faculty.
-- [Interactive MCQ Practice Studio](https://study.mihora.tech/mcqs): 12 subject-specific MCQ banks totaling 1,112 questions with Practice, 45s Timed Mock Exam, and Quick Revision Sheet modes.
+- [VU Demo Exam](https://study.mihora.tech/mcqs): Timed 28-question demo exam in the real VUTES screens, sampled from Midterm and Finalterm subject MCQ packs, with results review and dashboard.
 - [Subjective Fast-Learning Studio](https://study.mihora.tech/subjective): Structured 2, 3, and 5-mark subjective preparation with 10-second memory hooks, examiner rubrics, cram sheets, and all 455 subject hubs.
 - [Solved Past Papers Hub](https://study.mihora.tech/past-papers): Curated Moaaz, Waqar Siddhu, and student exam memory archives.
 
@@ -22,8 +22,8 @@
 - [CS619 Final Year Project Roadmap](https://study.mihora.tech/cs619-guide): Proposal, IEEE 830 SRS, ERD design, and viva defense checklist.
 
 ## Live Exam Banks & Resource Breakdown (28,328 Verified Documents)
-- [VU MCQs Bank (1,112 Interactive + 3,256 Mega MCQ Files)](https://study.mihora.tech/vu-mcqs-bank): Subject-wise interactive quizzes with 45-second exam timers plus downloadable mega MCQ compilations.
-- [Live Mids MCQs & Current Midterm Quiz Bank (5,733 Quiz Files + 3,877 Midterms)](https://study.mihora.tech/live-mids-mcqs): Current semester quiz dumps, student-shared live midterm MCQs, and solved midterm past paper packets.
+- [VU MCQs Bank — Demo Exam](https://study.mihora.tech/vu-mcqs-bank): The full MCQ bank as a timed demo exam in the real VUTES screens.
+- [Live Mids MCQs — Demo Exam](https://study.mihora.tech/live-mids-mcqs): Live midterm MCQs as a timed demo exam in the real VUTES screens.
 - [Official VU Lecture Handouts PDF (2,625 Files)](https://study.mihora.tech/vu-handouts-pdf): Complete official Virtual University lecture handouts, highlighted short notes, and syllabus PDF books.
 - [Solved Final-Term Past Papers (7,361 Files)](https://study.mihora.tech/past-papers): Verified Moaaz, Waqar Siddhu, and topper solved final-term archives.
 - [Solved 2, 3 & 5-Mark Subjective Questions (36 High-Yield Q&As + 455 Course Hubs)](https://study.mihora.tech/vu-subjective-solved): Fast-learning short & long answers with 10-second memory hooks and cram sheets.
@@ -45,7 +45,7 @@
 - **Turnitin Originality Ceiling**: Submissions must remain strictly under 19% similarity to avoid automated zero marks.
 
 ## Optional Deep Context
-- [Full Catalog Dossier (llms-full.txt)](https://study.mihora.tech/llms-full.txt): Complete list of interactive MCQ studios, Subjective Fast-Learning sets, all 975 Midterm & Finalterm Prep packs, and top accredited VU courses.
+- [Full Catalog Dossier (llms-full.txt)](https://study.mihora.tech/llms-full.txt): Complete list of demo-exam subjects, Subjective Fast-Learning sets, all 975 Midterm & Finalterm Prep packs, and top accredited VU courses.
 - [XML Sitemap](https://study.mihora.tech/sitemap.xml): Full index of 30,189 canonical routes.
 - [Midterm Prep 2026 Sitemap](https://study.mihora.tech/sitemap-midterm.xml): Complete index of 975 full-text Objective MCQs and Solved Subjective Midterm Prep pages.
 - [Documents XML Sitemap](https://study.mihora.tech/sitemap-docs.xml): Complete index of 28,328 dedicated /doc/<slug> document reader & download pages.
