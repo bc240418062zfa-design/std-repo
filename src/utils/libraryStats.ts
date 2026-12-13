@@ -16,4 +16,28 @@ export const RESOURCE_TYPE_COUNTS_FALLBACK: Record<string, number> = {
   "QUIZ": 5733
 };
 
+// Unique files after collapsing repeat catalog listings by course +
+// file name. This is the population the homepage library grid shows.
+export const UNIQUE_RESOURCES_FALLBACK = 20680;
+
+export const UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK: Record<string, number> = {
+  "FINALTERM": 5244,
+  "HANDOUT": 2169,
+  "ASSIGNMENT": 393,
+  "MCQFILE": 2035,
+  "MIDTERM": 2976,
+  "OTHER": 4036,
+  "QUIZ": 3827
+};
+
+export const UNIQUE_RESOURCE_FORMAT_COUNTS_FALLBACK: Record<string, number> = {
+  "DOC": 1286,
+  "PDF": 16572,
+  "ARCHIVE": 179,
+  "PPT": 529,
+  "OTHER": 114,
+  "IMAGE": 1989,
+  "TXT": 11
+};
+
 export const STUDY_GUIDE_COUNT = 391;

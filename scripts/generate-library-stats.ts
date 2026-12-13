@@ -7,13 +7,37 @@ import fs from 'fs';
 import path from 'path';
 
 const resourcesPath = path.resolve('src/data/resources.json');
-const resources: Array<{ type?: string }> = JSON.parse(
-  fs.readFileSync(resourcesPath, 'utf-8')
-);
+const resources: Array<{
+  course?: string;
+  name?: string;
+  type?: string;
+  format?: string;
+}> = JSON.parse(fs.readFileSync(resourcesPath, 'utf-8'));
 
 const counts: Record<string, number> = {};
 for (const r of resources) {
   if (r.type) counts[r.type] = (counts[r.type] || 0) + 1;
+}
+
+// The catalog contains repeat listings of the same file under different
+// Drive IDs. The homepage grid collapses those by course + file name
+// (case-insensitive, matching src/search/searchEngine.ts), so its
+// unique-file total is smaller than the catalog-record total. Generate
+// both sets of counts from the same data so labels can name each one
+// honestly instead of presenting them as the same number.
+const seenUniqueFiles = new Set<string>();
+const uniqueTypeCounts: Record<string, number> = {};
+const uniqueFormatCounts: Record<string, number> = {};
+let uniqueTotal = 0;
+for (const r of resources) {
+  const key = `${(r.course || '').toUpperCase()}\0${(r.name || '').toLowerCase()}`;
+  if (seenUniqueFiles.has(key)) continue;
+  seenUniqueFiles.add(key);
+  uniqueTotal += 1;
+  if (r.type) uniqueTypeCounts[r.type] = (uniqueTypeCounts[r.type] || 0) + 1;
+  if (r.format) {
+    uniqueFormatCounts[r.format] = (uniqueFormatCounts[r.format] || 0) + 1;
+  }
 }
 
 const guidesIndex: unknown[] = JSON.parse(
@@ -30,10 +54,18 @@ export const TOTAL_RESOURCES_FALLBACK = ${resources.length};
 
 export const RESOURCE_TYPE_COUNTS_FALLBACK: Record<string, number> = ${JSON.stringify(counts, null, 2)};
 
+// Unique files after collapsing repeat catalog listings by course +
+// file name. This is the population the homepage library grid shows.
+export const UNIQUE_RESOURCES_FALLBACK = ${uniqueTotal};
+
+export const UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK: Record<string, number> = ${JSON.stringify(uniqueTypeCounts, null, 2)};
+
+export const UNIQUE_RESOURCE_FORMAT_COUNTS_FALLBACK: Record<string, number> = ${JSON.stringify(uniqueFormatCounts, null, 2)};
+
 export const STUDY_GUIDE_COUNT = ${guidesIndex.length};
 `;
 
 fs.writeFileSync(path.resolve('src/utils/libraryStats.ts'), out, 'utf-8');
 console.log(
-  `libraryStats generated: total=${resources.length} types=${JSON.stringify(counts)}`
+  `libraryStats generated: records=${resources.length} uniqueFiles=${uniqueTotal} types=${JSON.stringify(counts)} uniqueTypes=${JSON.stringify(uniqueTypeCounts)}`
 );
