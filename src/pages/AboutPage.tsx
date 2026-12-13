@@ -25,6 +25,7 @@ import {
 } from '../components/MotionPrimitives';
 import { CelestialPageHeader } from '../components/CelestialBackdrop';
 import coursesData from '../data/courses.json';
+import { TOTAL_RESOURCES_FALLBACK } from '../utils/libraryStats';
 
 interface AboutPageProps {
   onNavigateHome: () => void;
@@ -53,6 +54,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome, onNavigate
           </>
         }
       />
+
+      {/* Student next steps */}
+      <nav aria-label="Student next steps" className="flex flex-wrap items-center gap-2">
+        <span className="text-xs font-bold text-slate-500 uppercase tracking-wider mr-1">Start here:</span>
+        <a href="/prep-hub" className="inline-flex items-center px-4 min-h-[44px] rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs font-bold transition-colors">Prep Hub</a>
+        <a href="/mcqs" className="inline-flex items-center px-4 min-h-[44px] rounded-xl bg-white border border-[#DDD6C8] hover:border-blue-700 text-slate-800 text-xs font-bold transition-colors">Demo Exam</a>
+        <a href="/courses" className="inline-flex items-center px-4 min-h-[44px] rounded-xl bg-white border border-[#DDD6C8] hover:border-blue-700 text-slate-800 text-xs font-bold transition-colors">All Courses</a>
+      </nav>
 
       {/* Corporate Overview Card */}
       <ScrollReveal delay={0.05} className="bg-white rounded-2xl border border-[#E5E0D5] p-6 sm:p-10 space-y-6 shadow-xs">
@@ -147,7 +156,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome, onNavigate
                   02
                 </div>
                 <h3 className="text-base font-bold text-slate-900">
-                  <AnimatedCounter value={28328} suffix="+" /> Authentic Documents
+                  <AnimatedCounter value={TOTAL_RESOURCES_FALLBACK} suffix="+" /> Authentic Documents
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Contains verified handouts, midterm solved past papers (Moaaz &amp; Waqar Siddhu collections), final term papers, short notes, solved objective MCQs, and presentation slides.

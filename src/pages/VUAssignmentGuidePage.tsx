@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import { 
   FileText, 
   Clock, 
@@ -45,7 +45,9 @@ export const VUAssignmentGuidePage: React.FC<VUAssignmentGuidePageProps> = ({
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFaculty, setSelectedFaculty] = useState('ALL');
-  const [studentIdInput, setStudentIdInput] = useState('BC230400000');
+  const [studentIdInput, setStudentIdInput] = useState('');
+  const [visibleCourseCount, setVisibleCourseCount] = useState(24);
+  const templateRef = useRef<HTMLDivElement>(null);
   const [selectedCourseForTemplate, setSelectedCourseForTemplate] = useState('CS201');
   const [copiedTemplate, setCopiedTemplate] = useState(false);
 
@@ -174,14 +176,14 @@ int main() {
 
       {/* Interactive Code Header Template Generator */}
       <ScrollReveal className="bg-white rounded-2xl border border-[#E5E0D5] p-6 sm:p-10 space-y-6 shadow-xs">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <div ref={templateRef} className="scroll-mt-24 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="text-2xl font-black text-slate-900 flex items-center gap-2">
               <Code className="w-6 h-6 text-blue-700" />
-              2026 Solution Header &amp; Comment Generator
+              Programming Template (C++) — for CS/IT Courses
             </h2>
             <p className="text-slate-600 text-sm mt-1">
-              Add this official verification header to your source code or assignment document to prove original authorship.
+              2026 solution header &amp; comment generator for programming assignments. Add this verification header to your source code to prove original authorship. For theory/Word assignments, use the same details on your document cover page instead.
             </p>
           </div>
 
@@ -191,13 +193,13 @@ int main() {
               value={studentIdInput}
               onChange={(e) => setStudentIdInput(e.target.value.toUpperCase())}
               placeholder="e.g. BC230400000"
-              className="bg-[#FAF8F4] border border-[#DDD6C8] focus:border-blue-700 focus:outline-none px-3 py-1.5 rounded-lg font-mono text-xs font-bold text-slate-900 uppercase"
+              className="bg-[#FAF8F4] border border-[#DDD6C8] focus:border-blue-700 focus:outline-none px-3 min-h-[44px] rounded-lg font-mono text-base sm:text-sm font-bold text-slate-900 uppercase"
             />
             <AnimatedButton
               type="button"
               shimmer={false}
               onClick={handleCopyTemplate}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0D1B2A] hover:bg-blue-700 text-white font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3.5 min-h-[44px] rounded-lg bg-[#0D1B2A] hover:bg-blue-700 text-white font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap"
             >
               {copiedTemplate ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copiedTemplate ? 'Copied Header!' : 'Copy Template'}</span>
@@ -236,17 +238,17 @@ int main() {
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => { setSearchQuery(e.target.value); setVisibleCourseCount(24); }}
               placeholder="Search CS101, MTH101, MGT101 or title..."
-              className="celestial-input w-full pl-10 pr-4 py-2.5 rounded-xl text-slate-900 text-xs sm:text-sm font-medium"
+              className="celestial-input w-full pl-10 pr-4 min-h-[44px] rounded-xl text-slate-900 text-base sm:text-sm font-medium"
             />
           </div>
 
           <div className="sm:col-span-4">
             <select
               value={selectedFaculty}
-              onChange={(e) => setSelectedFaculty(e.target.value)}
-              className="celestial-input w-full px-3 py-2.5 rounded-xl text-slate-800 text-xs font-semibold cursor-pointer"
+              onChange={(e) => { setSelectedFaculty(e.target.value); setVisibleCourseCount(24); }}
+              className="celestial-input w-full px-3 min-h-[44px] rounded-xl text-slate-800 text-base sm:text-sm font-semibold cursor-pointer"
             >
               {faculties.map((f) => (
                 <option key={f} value={f}>
@@ -258,8 +260,8 @@ int main() {
         </div>
 
         {/* Courses Cards Grid */}
-        <div className="bg-[#FAF8F4] rounded-2xl p-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[500px] overflow-y-auto border border-[#E5E0D5]">
-          {filteredCourses.map((c) => (
+        <div className="bg-[#FAF8F4] rounded-2xl p-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 border border-[#E5E0D5]">
+          {filteredCourses.slice(0, visibleCourseCount).map((c) => (
             <div 
               key={c.code}
               className="bg-white p-4 rounded-xl border border-[#E5E0D5] hover:border-blue-700 transition-colors flex items-start justify-between gap-3 group"
@@ -292,9 +294,9 @@ int main() {
                   whileTap={{ scale: 0.94 }}
                   onClick={() => {
                     setSelectedCourseForTemplate(c.code);
-                    window.scrollTo({ top: 380, behavior: 'smooth' });
+                    templateRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                   }}
-                  className="px-2.5 py-1 rounded-lg text-[12px] font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white transition-colors border border-emerald-200/80 cursor-pointer text-center"
+                  className="px-3 min-h-[44px] inline-flex items-center justify-center rounded-lg text-[12px] font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white transition-colors border border-emerald-200/80 cursor-pointer text-center"
                   title={`Use ${c.code} in solution template`}
                 >
                   Template
@@ -307,7 +309,7 @@ int main() {
                       onSelectCourse(c.code);
                     }
                   }}
-                  className="px-2.5 py-1 rounded-lg text-[12px] font-semibold bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition-colors border border-slate-200/80 text-center cursor-pointer"
+                  className="px-3 min-h-[44px] inline-flex items-center justify-center rounded-lg text-[12px] font-semibold bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition-colors border border-slate-200/80 text-center cursor-pointer"
                   title={`Open ${c.code} study files`}
                 >
                   Files &rarr;
@@ -316,6 +318,21 @@ int main() {
             </div>
           ))}
         </div>
+        {filteredCourses.length === 0 ? (
+          <p className="text-sm text-slate-600 text-center py-4">
+            No courses match your search. Try a course code like CS101 or clear the faculty filter.
+          </p>
+        ) : visibleCourseCount < filteredCourses.length ? (
+          <div className="text-center">
+            <button
+              type="button"
+              onClick={() => setVisibleCourseCount((n) => n + 24)}
+              className="inline-flex items-center px-5 min-h-[44px] rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs font-bold transition-colors cursor-pointer"
+            >
+              Show more courses ({filteredCourses.length - visibleCourseCount} remaining)
+            </button>
+          </div>
+        ) : null}
       </section>
 
       <CelestialDivider />

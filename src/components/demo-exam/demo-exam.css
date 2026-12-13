@@ -51,7 +51,8 @@ html.dark .vutes-room {
 .vutes-room .vu-uni, .vutes-room .vu-exam-title { overflow-wrap: anywhere; }
 .vutes-room .vu-uni { color: var(--vu-blue); font-size: 1.35rem; font-weight: 800; line-height: 1.15; }
 html.dark .vutes-room .vu-uni { color: #7fb0f0; }
-.vutes-room .vu-tagline { color: var(--vu-green); font-size: 0.95rem; font-weight: 700; }
+.vutes-room .vu-tagline { color: #147a2d; font-size: 0.95rem; font-weight: 700; }
+html.dark .vutes-room .vu-tagline { color: #5fd68a; }
 .vutes-room .vu-exams-logo { margin-left: auto; text-align: right; flex: none; }
 .vutes-room .vu-exams-logo img { height: 56px; width: auto; }
 .vutes-room .vu-vutes-text {
@@ -102,12 +103,12 @@ html.dark .vutes-room .vu-vutes-text { color: #7fb0f0; }
 .vutes-room .vu-btn-start { background: linear-gradient(135deg, #6a11cb, #8a35cf); box-shadow: 0 5px 15px rgba(142, 68, 173, 0.4); }
 .vutes-room .vu-btn-red { background: linear-gradient(135deg, #e74c3c, #c0392b); box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4); }
 .vutes-room .vu-btn-flag { background: linear-gradient(135deg, #9b59b6, #8e44ad); box-shadow: 0 4px 15px rgba(142, 68, 173, 0.4); }
-.vutes-room .vu-btn-orange { background: linear-gradient(135deg, #f39c12, #e67e22); box-shadow: 0 4px 15px rgba(230, 126, 34, 0.4); }
-.vutes-room .vu-btn-last { background: linear-gradient(135deg, #d35400, #c0392b); box-shadow: 0 4px 15px rgba(211, 84, 0, 0.4); }
-.vutes-room .vu-btn-green { background: linear-gradient(135deg, #27ae60, #229954); box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4); }
+.vutes-room .vu-btn-orange { background: linear-gradient(135deg, #e67e22, #d35400); box-shadow: 0 4px 15px rgba(211, 84, 0, 0.4); }
+.vutes-room .vu-btn-last { background: linear-gradient(135deg, #ba4a00, #a93226); box-shadow: 0 4px 15px rgba(169, 50, 38, 0.4); }
+.vutes-room .vu-btn-green { background: linear-gradient(135deg, #229954, #1e8449); box-shadow: 0 4px 15px rgba(30, 132, 73, 0.4); }
 .vutes-room .vu-btn-pink { background: #ff8ea1; color: #4a1020; text-shadow: none; }
 .vutes-room .vu-btn-pink:hover:not(:disabled) { background: #ff6f87; }
-.vutes-room .vu-btn-grey { background: #95a5a6; }
+.vutes-room .vu-btn-grey { background: #707b7c; }
 
 .vutes-room .vu-timer-circle {
   border-radius: 50%; display: flex; align-items: center; justify-content: center;
@@ -116,9 +117,13 @@ html.dark .vutes-room .vu-vutes-text { color: #7fb0f0; }
 .vutes-room .vu-timer-lg { width: 80px; height: 80px; background: #213447; border: 6px solid #2bb3c0; font-size: 1.15rem; }
 .vutes-room .vu-timer-sm { width: 52px; height: 52px; background: #2f343a; border: 4px solid #20c0cd; font-size: 1.05rem; box-shadow: inset 0 2px 8px rgba(0,0,0,0.5); }
 .vutes-room .vu-timer-danger { border-color: #e74c3c !important; }
-/* Full Practice timers read H:MM:SS — shrink to fit the fixed circles. */
-.vutes-room .vu-timer-lg.vu-timer-long { font-size: 0.82rem; }
-.vutes-room .vu-timer-sm.vu-timer-long { font-size: 0.68rem; }
+/* Full Practice timers read H:MM:SS — a pill that grows with the text
+   instead of shrinking the digits inside a fixed circle. */
+.vutes-room .vu-timer-circle.vu-timer-long {
+  width: auto; border-radius: 999px; white-space: nowrap;
+}
+.vutes-room .vu-timer-lg.vu-timer-long { height: 80px; padding: 0 26px; font-size: 1.05rem; }
+.vutes-room .vu-timer-sm.vu-timer-long { height: 52px; padding: 0 16px; font-size: 0.95rem; }
 
 .vutes-room .vu-checkbox { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font-size: 0.92rem; min-height: 44px; }
 .vutes-room .vu-checkbox input { width: 22px; height: 22px; margin-top: 1px; accent-color: #8e44ad; flex: none; cursor: pointer; }
@@ -134,12 +139,16 @@ html.dark .vutes-room .vu-vutes-text { color: #7fb0f0; }
   position: sticky; bottom: 0; z-index: 50;
   box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.25);
   background:
-    linear-gradient(135deg, rgba(31, 78, 162, 0.94), rgba(30, 164, 58, 0.94)),
+    linear-gradient(135deg, rgba(31, 78, 162, 0.96), rgba(20, 122, 45, 0.96)),
     url('/demo-exam/header.jpeg') center / cover no-repeat,
-    linear-gradient(135deg, #1f4ea2, #1ea43a);
+    linear-gradient(135deg, #1f4ea2, #147a2d);
   border-top: 3px solid rgba(255, 255, 255, 0.25);
 }
-.vutes-room .vu-exam-foot .vu-btn { border: 2px solid rgba(255, 255, 255, 0.3); padding: 9px 14px; min-height: 44px; }
+.vutes-room .vu-exam-foot .vu-btn {
+  border: 2px solid rgba(255, 255, 255, 0.3); padding: 9px 14px; min-height: 44px;
+  white-space: nowrap; flex: none;
+}
+.vutes-room .vu-exam-foot .vu-btn:disabled { opacity: 0.55; filter: grayscale(0.35); }
 
 .vutes-room .vu-option {
   display: flex; align-items: flex-start; gap: 14px; width: 100%;
@@ -233,7 +242,7 @@ html.dark .vutes-room .vu-cell:hover { background: #2c1d42; }
 .vutes-room .vu-modal-backdrop {
   position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(4px); display: flex; align-items: flex-start; justify-content: center;
-  padding: 24px 14px; overflow-y: auto;
+  padding: 24px 14px; overflow-y: auto; overscroll-behavior: contain;
 }
 .vutes-room .vu-modal {
   background: var(--vu-card); color: var(--vu-text); border-radius: 12px;
@@ -258,10 +267,70 @@ html.dark .demo-exam-toast { background: #131c30; color: #e8edf7; border-color: 
 @keyframes demo-exam-toast-in { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 
 .demo-exam-autosave-pill {
-  position: fixed; left: 16px; bottom: 16px; z-index: 9000;
+  position: fixed; left: 16px; bottom: 84px; z-index: 9000;
   background: #213447; color: #fff; border-radius: 999px; padding: 8px 16px;
   font-size: 0.8rem; font-weight: 600; box-shadow: 0 6px 18px rgba(0,0,0,0.3);
 }
+
+/* Exit paths: discreet 44px text button (login/instructions) and
+   Save & Exit + Help in the exam head. */
+.vutes-room .vu-back-link {
+  display: inline-flex; align-items: center; min-height: 44px;
+  margin: -8px 0 6px; padding: 8px 6px; background: none; border: 0;
+  color: var(--vu-blue); font-size: 0.92rem; font-weight: 700; cursor: pointer;
+}
+html.dark .vutes-room .vu-back-link { color: #7fb0f0; }
+.vutes-room .vu-back-link:hover { text-decoration: underline; }
+.vutes-room .vu-head-help {
+  width: 44px; height: 44px; flex: none; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.45); background: rgba(0, 0, 0, 0.22);
+  color: #fff; font-size: 1.1rem; font-weight: 900; cursor: pointer;
+}
+.vutes-room .vu-save-exit {
+  min-height: 44px; padding: 9px 14px; border-radius: 8px; white-space: nowrap;
+  border: 2px solid rgba(255, 255, 255, 0.45); background: rgba(0, 0, 0, 0.22);
+  color: #fff; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+}
+.vutes-room .vu-head-help:hover, .vutes-room .vu-save-exit:hover { background: rgba(0, 0, 0, 0.38); }
+
+/* Palette legend under the summary palette (mode-aware in the TSX). */
+.vutes-room .vu-palette-legend {
+  display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 12px;
+  font-size: 0.78rem; font-weight: 600; color: var(--vu-muted);
+}
+.vutes-room .vu-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.vutes-room .vu-legend-dot {
+  width: 12px; height: 12px; flex: none; border-radius: 50%;
+  border: 2px solid var(--vu-border); background: var(--vu-card);
+}
+.vutes-room .vu-legend-dot.is-attempted, .vutes-room .vu-legend-dot.is-correct { background: #27ae60; border-color: #27ae60; }
+.vutes-room .vu-legend-dot.is-incorrect { background: #dc3545; border-color: #dc3545; }
+.vutes-room .vu-legend-dot.is-flagged { background: #8e44ad; border-color: #8e44ad; }
+.vutes-room .vu-legend-dot.is-current { background: #f1b600; border-color: #b8860b; }
+
+/* Staged-answer warning + Help headings: dark-safe colours. */
+.vutes-room .vu-staged-warning { color: #92400e; }
+html.dark .vutes-room .vu-staged-warning { color: #fbbf24; }
+.vutes-room .vu-help-heading { color: var(--vu-blue); }
+html.dark .vutes-room .vu-help-heading { color: #7fb0f0; }
+.vutes-room .vu-help-head {
+  position: sticky; top: -28px; z-index: 2; margin-top: -10px;
+  padding: 10px 0 8px; background: var(--vu-card);
+}
+
+/* Modal wrappers must not claim the room's flex/min-height (blank scroll). */
+.vutes-room.vu-modal-wrap { min-height: 0; flex: none; }
+
+/* Select-screen radio cards (shell screens, outside .vutes-room). */
+.vu-radio-card:focus-within { outline: 3px solid #f1b600; outline-offset: 2px; }
+
+/* Exam toasts: bottom-centre, above the sticky footer. */
+.demo-exam-toast-stack.is-exam {
+  top: auto; bottom: 84px; left: 50%; right: auto;
+  transform: translateX(-50%); align-items: center;
+  width: max-content; max-width: min(440px, calc(100vw - 32px));
+}
+.demo-exam-toast-stack.is-exam .demo-exam-toast { width: 100%; }
 
 @media (prefers-reduced-motion: reduce) {
   .vutes-room .vu-btn, .vutes-room .vu-option, .vutes-room .vu-cell { transition: none; }
@@ -272,10 +341,36 @@ html.dark .demo-exam-toast { background: #131c30; color: #e8edf7; border-color: 
   /* Summary below the question on phones/tablets so options + sticky
      footer are reachable without a long scroll past the palette. The
      palette box keeps its own scrollbar at every width. */
-  .vutes-room .vu-summary { max-width: 100% !important; }
+  .vutes-room .vu-summary { flex: 1 1 100% !important; max-width: 100% !important; }
   .vutes-room .vu-palette-scroll { height: 256px; }
   .vutes-room .vu-palette { gap: 8px; }
   .vutes-room .vu-exam-foot .vu-btn { padding: 8px 10px; font-size: 0.85rem; }
+  /* Two-row grid footer up to 820px (same layout as phones, full
+     labels fit at this width): Finish/Flag/Time/Save, then nav. */
+  .vutes-room .vu-exam-foot-inner {
+    display: grid !important; grid-template-columns: repeat(4, 1fr);
+    gap: 8px !important;
+  }
+  .vutes-room .vu-foot-group, .vutes-room .vu-foot-nav,
+  .vutes-room .vu-foot-right { display: contents !important; }
+  .vutes-room .vu-exam-foot .vu-btn,
+  .vutes-room .vu-exam-foot .vu-score-chip { width: 100%; }
+  .vutes-room .vu-foot-finish { order: 1; }
+  .vutes-room .vu-foot-flag { order: 2; }
+  .vutes-room .vu-foot-time { order: 3; }
+  .vutes-room .vu-foot-save { order: 4; }
+  .vutes-room .vu-foot-first { order: 5; }
+  .vutes-room .vu-foot-prev { order: 6; }
+  .vutes-room .vu-foot-next { order: 7; }
+  .vutes-room .vu-foot-last { order: 8; }
+  .vutes-room .vu-foot-time {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 44px; text-align: center;
+  }
+  .vutes-room .vu-foot-answered { display: none !important; }
+  /* 2-row footer is taller here, so toasts/pill clear it at 124px. */
+  .demo-exam-toast-stack.is-exam { bottom: 124px; }
+  .demo-exam-autosave-pill { bottom: 124px; }
   .vutes-room .vu-uni { font-size: 1.05rem; }
   .vutes-room .vu-vutes-text { font-size: 1.5rem; }
   .vutes-room .vu-wordmark img { height: 42px; }
@@ -285,7 +380,7 @@ html.dark .demo-exam-toast { background: #131c30; color: #e8edf7; border-color: 
 @media (max-width: 640px) {
   .vutes-room { padding: 12px 8px 16px; border-radius: 12px; }
   .vutes-room .vu-tagline { font-size: 0.82rem; }
-  .vutes-room .vu-vutes-sub { font-size: 0.58rem; letter-spacing: 0.08em; }
+  .vutes-room .vu-vutes-sub { font-size: 0.65rem; letter-spacing: 0.08em; }
   /* Login / instructions cards: reclaim the fixed desktop padding. */
   .vutes-room .vu-strip-pad { padding: 14px 16px !important; }
   .vutes-room .vu-card-pad { padding: 18px 16px !important; }
@@ -316,6 +411,7 @@ html.dark .demo-exam-toast { background: #131c30; color: #e8edf7; border-color: 
     width: 100%; min-height: 44px; padding: 8px 4px;
     font-size: 0.8rem; gap: 4px;
   }
+  .vutes-room .vu-exam-foot .vu-score-chip { font-size: 0.75rem; }
   .vutes-room .vu-foot-finish { order: 1; }
   .vutes-room .vu-foot-flag { order: 2; }
   .vutes-room .vu-foot-time { order: 3; }
@@ -334,5 +430,13 @@ html.dark .demo-exam-toast { background: #131c30; color: #e8edf7; border-color: 
   .vutes-room .vu-modal { padding: 20px 16px; margin-top: 2vh; }
   .vutes-room .vu-modal .vu-btn { flex: 1 1 auto; }
   .demo-exam-toast-stack { left: 12px; right: 12px; top: 12px; max-width: none; }
+  .demo-exam-toast-stack.is-exam {
+    top: auto; bottom: 124px; left: 12px; right: 12px;
+    transform: none; width: auto; max-width: none;
+  }
   .demo-exam-autosave-pill { left: 12px; bottom: 124px; }
+  /* Results review: no nested scroll trap on phones. */
+  .vu-review-scroll { max-height: none !important; overflow: visible !important; }
+  .vutes-room .vu-help-head { top: -20px; }
+  .vutes-room .vu-timer-sm.vu-timer-long { height: 48px; padding: 0 12px; font-size: 0.9rem; }
 }

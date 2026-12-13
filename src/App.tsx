@@ -68,7 +68,7 @@ import {
   getMidtermCoursesGrouped,
   getMidtermDocsForCourse
 } from './utils/midtermPrep';
-import { TOTAL_RESOURCES_FALLBACK, RESOURCE_TYPE_COUNTS_FALLBACK } from './utils/libraryStats';
+import { TOTAL_RESOURCES_FALLBACK, RESOURCE_TYPE_COUNTS_FALLBACK, STUDY_GUIDE_COUNT } from './utils/libraryStats';
 import { DEMO_EXAM_QUESTION_COUNT_TOTAL, DEMO_EXAM_SUBJECT_COUNT } from './components/demo-exam/stats';
 import {
   BookOpen,
@@ -191,22 +191,31 @@ function getPageFromPath(): AppPage {
   ) return 'past-papers';
   if (
     pathname === '/mcqs' ||
-    pathname.startsWith('/mcqs/') ||
     pathname === '/mcq' ||
-    pathname.startsWith('/mcq/') ||
     pathname === '/quiz' ||
-    pathname.startsWith('/quiz/') ||
     pathname === '/quizzes' ||
-    pathname.startsWith('/quizzes/') ||
     pathname === '/vu-mcqs-bank' ||
     pathname === '/live-mids-mcqs'
   ) return 'mcqs';
   if (
+    pathname.startsWith('/mcqs/') ||
+    pathname.startsWith('/mcq/') ||
+    pathname.startsWith('/quiz/') ||
+    pathname.startsWith('/quizzes/')
+  ) {
+    // A slug that resolves to no known set is a genuine 404 — never
+    // silently render the hub under a wrong URL (mistyped WhatsApp
+    // links must say so, like unknown courses/docs already do).
+    return getMcqSetIdFromPath() ? 'mcqs' : 'not-found';
+  }
+  if (
     pathname === '/subjective' ||
-    pathname.startsWith('/subjective/') ||
     pathname === '/fast-learning' ||
     pathname === '/vu-subjective-solved'
   ) return 'subjective';
+  if (pathname.startsWith('/subjective/')) {
+    return getSubjectiveSetIdFromPath() ? 'subjective' : 'not-found';
+  }
   if (pathname === '/security' || pathname === '/privacy') return 'security';
   if (pathname === '/about' || pathname === '/mission') return 'about';
   if (pathname === '/sitemap') return 'sitemap';
@@ -411,6 +420,15 @@ export default function App() {
       if (cleanPath === '/vu-handouts-pdf') {
         setFilters((prev) => ({ ...prev, course: '', type: 'HANDOUT' }));
       }
+      // Back/forward to a course URL restores that course's library
+      // filter (the URL is the course identity — see handleSelectCourse).
+      if (cleanPath.startsWith('/courses/')) {
+        const code = cleanPath.split('/')[2]?.toUpperCase();
+        if (code && courses.some((c) => c.code === code)) {
+          setFilters((prev) => ({ ...prev, course: code }));
+          setCurrentPage('home');
+        }
+      }
     };
     window.addEventListener('popstate', handleLocationChange);
     window.addEventListener('hashchange', handleLocationChange);
@@ -453,7 +471,14 @@ export default function App() {
       const courseParam = params.get('course');
       const qParam = params.get('q');
       if (courseParam) {
-        setFilters((prev) => ({ ...prev, course: courseParam.toUpperCase() }));
+        const upper = courseParam.toUpperCase();
+        // Only a real course code applies the filter, and it must be
+        // visible: land on the library with that course selected
+        // instead of leaving an invisible filter behind the directory.
+        if (courses.some((c) => c.code === upper)) {
+          setFilters((prev) => ({ ...prev, course: upper }));
+          setCurrentPage('home');
+        }
       }
       if (qParam) {
         setQuery(qParam);
@@ -502,7 +527,17 @@ export default function App() {
     if (window.location.pathname !== targetPath) {
       window.history.pushState(null, '', targetPath);
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Instant jump + focus the page heading: smooth-scrolling a whole
+    // page change feels like lag, and keyboard/screen-reader users
+    // must land at the top of the new page, not the old focus point.
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    setTimeout(() => {
+      const heading = document.querySelector<HTMLElement>('main h1, h1');
+      if (heading) {
+        heading.setAttribute('tabindex', '-1');
+        heading.focus({ preventScroll: true });
+      }
+    }, 60);
   };
 
   // Library search from any branded 404 (unknown routes, unknown /doc
@@ -564,9 +599,13 @@ export default function App() {
     setFilters((prev) => ({ ...prev, course: courseCode }));
     setQuery('');
     setCurrentPage('home');
-    setCurrentPathname('/');
-    if (window.location.pathname !== '/') {
-      window.history.pushState(null, '', '/');
+    // The course URL is the identity: bookmarkable, shareable to
+    // WhatsApp, and Back returns here. (Deep-link mount + popstate
+    // handlers restore the same filter from this URL.)
+    const targetPath = `/courses/${courseCode.toLowerCase()}`;
+    setCurrentPathname(targetPath);
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState(null, '', targetPath);
     }
     setTimeout(() => {
       scrollToSearch();
@@ -1019,9 +1058,9 @@ export default function App() {
     if (currentPage === 'prep-hub') {
       return {
         items: [homeCrumb, { label: `Prep Hub (${getAllMidtermPrepEntries().length.toLocaleString()} Packs)` }],
-        actionLabel: 'Passing Simulator',
-        actionHref: '/simulator',
-        onAction: () => handleNavigate('simulator')
+        actionLabel: 'Study Guides',
+        actionHref: '/study-guides',
+        onAction: () => handleNavigate('study-guides')
       };
     }
 
@@ -1040,7 +1079,7 @@ export default function App() {
               href: `/courses/${activeMidtermEntry.courseCode.toLowerCase()}`,
               onClick: () => handleSelectCourse(activeMidtermEntry.courseCode)
             },
-            { label: activeMidtermEntry.filename }
+            { label: `${activeMidtermEntry.courseCode} ${activeMidtermEntry.term === 'finalterm' ? 'Finalterm' : 'Midterm'} ${activeMidtermEntry.kind === 'subjective' ? 'Subjective' : 'MCQs'}` }
           ],
           actionLabel: `All ${getAllMidtermPrepEntries().length.toLocaleString()} Prep Packs`,
           actionHref: '/prep-hub',
@@ -1127,16 +1166,9 @@ export default function App() {
       return {
         items: [
           homeCrumb,
-          {
-            label:
-              cleanPath === '/live-mids-mcqs'
-                ? 'Live Mids MCQs — Demo Exam'
-                : cleanPath === '/vu-mcqs-bank'
-                ? 'VU MCQs Bank — Demo Exam'
-                : 'Demo Exam'
-          }
+          { label: 'Demo Exam' }
         ],
-        actionLabel: 'Subjective Fast-Learning',
+        actionLabel: 'Subjective',
         actionHref: '/subjective',
         onAction: () => handleSelectSubjectiveSet(null)
       };
@@ -1152,13 +1184,13 @@ export default function App() {
           items: [
             homeCrumb,
             {
-              label: 'Subjective Fast-Learning',
+              label: 'Subjective',
               href: '/subjective',
               onClick: () => handleSelectSubjectiveSet(null)
             },
             { label: `${activeSub.courseCode} – ${activeSub.courseTitle}` }
           ],
-          actionLabel: 'All Subjective Hubs',
+          actionLabel: 'All Subjective',
           actionHref: '/subjective',
           onAction: () => handleSelectSubjectiveSet(null)
         };
@@ -1379,8 +1411,11 @@ export default function App() {
           </div>
         )}
 
-        {/* Contextual Accessible Breadcrumb Rail */}
+        {/* Contextual Accessible Breadcrumb Rail. On home the rail
+            height is reserved even when empty, so typing in hero
+            search (which reveals the rail) never shifts the page. */}
         {!hideSiteChrome && (
+        <div className={currentPage === 'home' ? 'min-h-[55px]' : undefined}>
         <BreadcrumbBar
           items={breadcrumbConfig.items}
           actionLabel={breadcrumbConfig.actionLabel}
@@ -1388,6 +1423,7 @@ export default function App() {
           onAction={breadcrumbConfig.onAction}
           actionVariant={breadcrumbConfig.actionVariant}
         />
+        </div>
         )}
 
         <motion.div
@@ -1447,7 +1483,7 @@ export default function App() {
 
                     <div className="flex flex-wrap items-center gap-3 self-start lg:self-auto">
                       <div
-                        className="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/90 shadow-xs"
+                        className="grid grid-cols-2 w-full sm:w-auto sm:inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/90 shadow-xs"
                         role="tablist"
                         aria-label="Exam preparation track"
                       >
@@ -1468,7 +1504,7 @@ export default function App() {
                             />
                           )}
                           <ListChecks className={`relative z-10 w-3.5 h-3.5 ${examStudioTab === 'mcqs' ? 'text-sky-200' : 'text-slate-400'}`} />
-                          <span className="relative z-10 tabular-nums">Demo Exam ({demoExamStats.subjects.toLocaleString()} subjects)</span>
+                          <span className="relative z-10 tabular-nums">Demo Exam ({demoExamStats.subjects.toLocaleString()})</span>
                         </button>
 
                         <button
@@ -1484,11 +1520,11 @@ export default function App() {
                             <motion.span
                               layoutId="home-exam-track"
                               transition={{ type: 'spring', stiffness: 430, damping: 32 }}
-                              className="absolute inset-0 bg-amber-600 rounded-lg shadow-xs"
+                              className="absolute inset-0 bg-amber-700 rounded-lg shadow-xs"
                             />
                           )}
                           <Flame className={`relative z-10 w-3.5 h-3.5 ${examStudioTab === 'subjective' ? 'text-amber-100' : 'text-slate-400'}`} />
-                          <span className="relative z-10 tabular-nums">Subjective Fast-Learning ({subjectiveSets.length})</span>
+                          <span className="relative z-10 tabular-nums">Subjective ({subjectiveSets.length})</span>
                         </button>
                       </div>
 
@@ -1545,14 +1581,21 @@ export default function App() {
                             onClick={() => setExamStudioTab('subjective')}
                             className="w-full py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-amber-300 text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer"
                           >
-                            <span>Switch to Subjective Fast-Learning ({subjectiveSets.reduce((acc, s) => acc + s.questions.length, 0)} Q&amp;As)</span>
+                            <span>Switch to Subjective ({subjectiveSets.reduce((acc, s) => acc + s.questions.length, 0)} Q&amp;As)</span>
                             <Flame className="w-3.5 h-3.5" />
                           </button>
                         </div>
                       </div>
 
                       {/* Subject MCQ Launch Matrix */}
-                      <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+                      <div className="lg:col-span-8">
+                        <div className="flex items-center justify-between gap-3 pb-3">
+                          <h3 className="text-sm font-bold text-slate-900">Popular subjects</h3>
+                          <a href="/mcqs" onClick={(e) => { e.preventDefault(); handleSelectMcqSet(null); }} className="inline-flex items-center gap-1 min-h-[44px] text-xs font-semibold text-blue-700 hover:text-blue-900">
+                            All {demoExamStats.subjects.toLocaleString()} subjects <ArrowRight className="w-3.5 h-3.5" />
+                          </a>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
                         {mcqSets.map((set, idx) => {
                           const badgeColors: Record<string, string> = {
                             CS201: 'bg-blue-700 text-white',
@@ -1611,11 +1654,12 @@ export default function App() {
                             </motion.a>
                           );
                         })}
+                        </div>
                       </div>
                     </div>
                   ) : (
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-                      {/* Asymmetric Subjective Fast-Learning Lead Panel */}
+                      {/* Asymmetric Subjective Lead Panel */}
                       <div className="lg:col-span-4 rounded-2xl bg-studio-stage text-white p-6 border border-slate-800 relative overflow-hidden flex flex-col justify-between gap-5 shadow-[0_18px_40px_-15px_rgba(2,6,23,0.55)]">
                         <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-amber-400/70 to-transparent" />
                         <div className="space-y-3 relative z-10">
@@ -2095,15 +2139,15 @@ export default function App() {
                         onClick: () => handleNavigate('prep-hub')
                       },
                       {
-                        kicker: 'OBJECTIVE MCQS BANK',
-                        title: 'VU Interactive MCQs Bank',
-                        stat: `${resourceTypeCounts.interactiveMcqs.toLocaleString()} Interactive MCQs · ${resourceTypeCounts.mcqfile.toLocaleString()} MCQ Files`,
-                        desc: 'Practice subject-wise repeat MCQs with 45-second exam timer mock tests, instant verification, and downloadable mega MCQ files.',
-                        cta: 'Open MCQs Bank',
-                        href: '/vu-mcqs-bank',
+                        kicker: 'DEMO EXAM · VU MCQS BANK',
+                        title: 'Demo Exam — All Subjects',
+                        stat: `${demoExamStats.questions.toLocaleString()} MCQs · ${demoExamStats.subjects.toLocaleString()} Subjects`,
+                        desc: 'Sit a timed 28-question VUTES-style paper, practise every MCQ of your subject, or tap for instant right/wrong feedback.',
+                        cta: 'Open Demo Exam',
+                        href: '/mcqs',
                         icon: <ListChecks className="w-5 h-5 text-blue-700" />,
                         iconBg: 'bg-blue-50 border-blue-200/70',
-                        onClick: () => handleNavigate('mcqs', '/vu-mcqs-bank')
+                        onClick: () => handleNavigate('mcqs')
                       },
                       {
                         kicker: 'CURRENT MIDTERM & QUIZ',
@@ -2111,9 +2155,9 @@ export default function App() {
                         stat: `${resourceTypeCounts.quiz.toLocaleString()} Quiz Files · ${resourceTypeCounts.midterm.toLocaleString()} Midterm Papers`,
                         desc: 'Access current semester quiz screenshots, live midterm repeated MCQs, and recent student exam memory files across 455 subjects.',
                         cta: 'Filter Quiz & Midterm Files',
-                        href: '/live-mids-mcqs',
-                        secondaryCta: 'Launch Live Mock Quiz',
-                        onSecondaryClick: () => handleNavigate('mcqs', '/live-mids-mcqs'),
+                        href: '/',
+                        secondaryCta: 'Launch Demo Exam',
+                        onSecondaryClick: () => handleNavigate('mcqs'),
                         icon: <Zap className="w-5 h-5 text-sky-700" />,
                         iconBg: 'bg-sky-50 border-sky-200/70',
                         onClick: () => handleOpenCatalogFilter('QUIZ')
@@ -2141,15 +2185,15 @@ export default function App() {
                         onClick: () => handleOpenCatalogFilter('HANDOUT', '/vu-handouts-pdf')
                       },
                       {
-                        kicker: 'SUBJECTIVE FAST-PREP',
-                        title: 'Subjective 2, 3 & 5-Mark Fast-Prep',
-                        stat: `${resourceTypeCounts.interactiveSubjective} High-Yield Q&As · ${courses.length} Subject Hubs`,
+                        kicker: 'SUBJECTIVE',
+                        title: 'Subjective — 2, 3 & 5-Mark Solved',
+                        stat: `${resourceTypeCounts.interactiveSubjective} High-Yield Q&As · ${subjectiveSets.length} Subject Studios`,
                         desc: 'Memorize long and short subjective answers using 10-second hooks, rapid cram sheets, and VU examiner marking rubrics.',
-                        cta: 'Open Subjective Studio',
-                        href: '/vu-subjective-solved',
+                        cta: 'Open Subjective',
+                        href: '/subjective',
                         icon: <Flame className="w-5 h-5 text-amber-700" />,
                         iconBg: 'bg-amber-50 border-amber-200/70',
-                        onClick: () => handleNavigate('subjective', '/vu-subjective-solved')
+                        onClick: () => handleNavigate('subjective')
                       },
                       {
                         kicker: 'ASSIGNMENTS & GDB 2026',
@@ -2293,10 +2337,10 @@ export default function App() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
               <a
                 href="/study-guides"
-                onClick={(e) => { e.preventDefault(); handleOpenStudyGuidesHub(); }}
+                onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; e.preventDefault(); handleOpenStudyGuidesHub(); }}
                 className="inline-flex items-center gap-2 px-4 py-2.5 bg-blue-700 text-white font-bold rounded-xl text-sm shadow-sm hover:bg-blue-800"
               >
-                <BookOpen className="w-4 h-4" /> 391 Midterm Study Guides — one per subject →
+                <BookOpen className="w-4 h-4" /> {STUDY_GUIDE_COUNT} Midterm Study Guides — one per subject →
               </a>
             </div>
             <PrepHubPage
@@ -2585,9 +2629,9 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('home');
                       }}
-                      className="hover:text-white transition-colors"
+                      className="inline-block py-1.5 hover:text-white transition-colors"
                     >
-                      Search 28,328+ Documents
+                      Search {displayTotalResources.toLocaleString()}+ Documents
                     </a>
                   </li>
                   <li>
@@ -2597,7 +2641,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('courses');
                       }}
-                      className="hover:text-white transition-colors"
+                      className="inline-block py-1.5 hover:text-white transition-colors"
                     >
                       All {courses.length} VU Courses
                     </a>
@@ -2609,7 +2653,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('handbook');
                       }}
-                      className="hover:text-white transition-colors"
+                      className="inline-block py-1.5 hover:text-white transition-colors"
                     >
                       VU Student Handbook &amp; FAQs
                     </a>
@@ -2621,7 +2665,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('simulator');
                       }}
-                      className="hover:text-white transition-colors"
+                      className="inline-block py-1.5 hover:text-white transition-colors"
                     >
                       Exam Passing Marks Simulator
                     </a>
@@ -2633,9 +2677,9 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('sitemap');
                       }}
-                      className="hover:text-white transition-colors"
+                      className="inline-block py-1.5 hover:text-white transition-colors"
                     >
-                      Curriculum Directory
+                      Sitemap — All Subjects
                     </a>
                   </li>
                 </ul>
@@ -2653,7 +2697,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('prep-hub');
                       }}
-                      className="hover:text-white transition-colors font-semibold text-amber-300"
+                      className="inline-block py-1.5 hover:text-white transition-colors font-semibold text-amber-300"
                     >
                       Prep Hub ({getAllMidtermPrepEntries().length.toLocaleString()} Packs)
                     </a>
@@ -2665,9 +2709,9 @@ export default function App() {
                         e.preventDefault();
                         handleOpenStudyGuidesHub();
                       }}
-                      className="hover:text-white transition-colors font-medium text-sky-300"
+                      className="inline-block py-1.5 hover:text-white transition-colors font-medium text-sky-300"
                     >
-                      Midterm Study Guides (391 Subjects)
+                      Study Guides
                     </a>
                   </li>
                   <li>
@@ -2677,9 +2721,9 @@ export default function App() {
                         e.preventDefault();
                         handleSelectMcqSet(null);
                       }}
-                      className="hover:text-white transition-colors font-medium text-sky-300"
+                      className="inline-block py-1.5 hover:text-white transition-colors font-medium text-sky-300"
                     >
-                      Interactive Subject MCQ Pages
+                      Demo Exam ({demoExamStats.questions.toLocaleString()} MCQs)
                     </a>
                   </li>
                   <li>
@@ -2689,9 +2733,9 @@ export default function App() {
                         e.preventDefault();
                         handleSelectSubjectiveSet(null);
                       }}
-                      className="hover:text-white transition-colors font-medium text-amber-300"
+                      className="inline-block py-1.5 hover:text-white transition-colors font-medium text-amber-300"
                     >
-                      Subjective Fast-Learning Studios
+                      Subjective — Solved Q&As
                     </a>
                   </li>
                   <li>
@@ -2701,7 +2745,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('assignment-guide');
                       }}
-                      className="hover:text-white transition-colors"
+                      className="inline-block py-1.5 hover:text-white transition-colors"
                     >
                       VU Assignment Solution 2026
                     </a>
@@ -2713,7 +2757,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('past-papers');
                       }}
-                      className="hover:text-white transition-colors"
+                      className="inline-block py-1.5 hover:text-white transition-colors"
                     >
                       Solved Past Papers (Moaaz &amp; Waqar)
                     </a>
@@ -2725,7 +2769,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('gpa-calculator');
                       }}
-                      className="hover:text-white transition-colors"
+                      className="inline-block py-1.5 hover:text-white transition-colors"
                     >
                       VU GPA &amp; CGPA Calculator (4.0)
                     </a>
@@ -2737,7 +2781,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('datesheet-guide');
                       }}
-                      className="hover:text-white transition-colors"
+                      className="inline-block py-1.5 hover:text-white transition-colors"
                     >
                       Datesheet Maker Guide &amp; Tips
                     </a>
@@ -2749,33 +2793,9 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('cs619-guide');
                       }}
-                      className="hover:text-white transition-colors"
+                      className="inline-block py-1.5 hover:text-white transition-colors"
                     >
                       CS619 FYP Roadmap &amp; Viva Voce
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="/vu-mcqs-bank"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleNavigate('mcqs', '/vu-mcqs-bank');
-                      }}
-                      className="hover:text-white transition-colors"
-                    >
-                      VU MCQs Bank ({resourceTypeCounts.interactiveMcqs.toLocaleString()} Interactive Qs)
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="/live-mids-mcqs"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleNavigate('mcqs', '/live-mids-mcqs');
-                      }}
-                      className="hover:text-white transition-colors"
-                    >
-                      Live Mids MCQs &amp; Quiz Bank
                     </a>
                   </li>
                   <li>
@@ -2785,21 +2805,9 @@ export default function App() {
                         e.preventDefault();
                         handleOpenCatalogFilter('HANDOUT', '/vu-handouts-pdf');
                       }}
-                      className="hover:text-white transition-colors"
+                      className="inline-block py-1.5 hover:text-white transition-colors"
                     >
                       Official VU Handouts PDF ({resourceTypeCounts.handout.toLocaleString()})
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="/vu-subjective-solved"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleNavigate('subjective', '/vu-subjective-solved');
-                      }}
-                      className="hover:text-white transition-colors"
-                    >
-                      Solved Subjective Q&amp;As (2/3/5 Marks)
                     </a>
                   </li>
                 </ul>
@@ -2817,7 +2825,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('security');
                       }}
-                      className="hover:text-white transition-colors"
+                      className="inline-block py-1.5 hover:text-white transition-colors"
                     >
                       Trust &amp; Privacy Guarantee
                     </a>
@@ -2829,7 +2837,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('about');
                       }}
-                      className="hover:text-white transition-colors"
+                      className="inline-block py-1.5 hover:text-white transition-colors"
                     >
                       About MIHORA TECH Initiative
                     </a>
@@ -2841,7 +2849,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('disclaimer');
                       }}
-                      className="hover:text-white transition-colors"
+                      className="inline-block py-1.5 hover:text-white transition-colors"
                     >
                       Academic Notice &amp; Disclaimer
                     </a>

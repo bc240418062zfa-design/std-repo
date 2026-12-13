@@ -11,7 +11,8 @@ import {
   CheckCircle2, 
   Layers, 
   ChevronRight, 
-  ChevronLeft, 
+  ChevronLeft,
+  ChevronDown, 
   RotateCcw, 
   HelpCircle, 
   Lock, 
@@ -44,9 +45,15 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
   onSelectCourseInLibrary
 }) => {
   // Course Selection State
-  const [selectedCourseCode, setSelectedCourseCode] = useState<string>(
-    initialCourse.toUpperCase()
-  );
+  const [selectedCourseCode, setSelectedCourseCode] = useState<string>(() => {
+    if (typeof window !== 'undefined') {
+      const fromUrl = new URLSearchParams(window.location.search)
+        .get('course')
+        ?.toUpperCase();
+      if (fromUrl && reviewsIndex.some((c) => c.code === fromUrl)) return fromUrl;
+    }
+    return initialCourse.toUpperCase();
+  });
   const [courseSearch, setCourseSearch] = useState<string>('');
   const [facultyFilter, setFacultyFilter] = useState<string>('ALL');
 
@@ -121,6 +128,11 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
   // Handle course switch
   const handleSelectCourse = (code: string) => {
     setSelectedCourseCode(code);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      url.searchParams.set('course', code);
+      window.history.replaceState(null, '', url.toString());
+    }
     setCurrentPage(1);
     setKeywordFilter('');
   };
@@ -136,6 +148,21 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
     }, 2000);
   };
 
+  const totalReviewCount = useMemo(
+    () => reviewsIndex.reduce((acc, c) => acc + (c.reviewCount || 0), 0),
+    []
+  );
+
+  // Selected course pinned first so it never disappears from the picker
+  // when search/faculty filters exclude it.
+  const pickerCourses = useMemo(() => {
+    if (filteredCourses.some((c) => c.code === selectedCourseCode)) {
+      return filteredCourses;
+    }
+    const selected = reviewsIndex.find((c) => c.code === selectedCourseCode);
+    return selected ? [selected, ...filteredCourses] : filteredCourses;
+  }, [filteredCourses, selectedCourseCode]);
+
   // Curated quick course buttons
   const quickCourses = ['CS101', 'CS201', 'CS301', 'MTH101', 'ENG201', 'STA301', 'ISL202', 'PAK301', 'MGT101', 'ACC501'];
 
@@ -145,7 +172,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
       <CelestialPageHeader
         kickerIcon={<GraduationCap className="w-4 h-4" />}
         kickerText="2026 Midterm & Exam Papers Archive"
-        badgeText="Anti-Scraping Stream Active"
+        badgeText={`${totalReviewCount.toLocaleString()} Student Exam Reviews`}
         title={
           <>
             2026 Past Papers &amp;{' '}
@@ -154,31 +181,53 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
             </span>
           </>
         }
-        description="Ground-truth exam reviews, authentic memory-recalled questions, and subjective topics directly reported by Virtual University students across 265 courses."
+        description={`Ground-truth exam reviews, authentic memory-recalled questions, and subjective topics directly reported by Virtual University students across ${reviewsIndex.length} courses.`}
         rightSlot={
           <div className="grid grid-cols-2 gap-3 min-w-[240px]">
             <div className="bg-[#132238] border border-white/10 rounded-xl p-3.5 text-center">
               <div className="text-xl sm:text-2xl font-extrabold font-mono text-amber-300 tabular-nums">
-                <AnimatedCounter value={265} />
+                <AnimatedCounter value={reviewsIndex.length} />
               </div>
               <div className="text-[12px] text-slate-300 mt-0.5">VU Courses</div>
             </div>
             <div className="bg-[#132238] border border-white/10 rounded-xl p-3.5 text-center">
               <div className="text-xl sm:text-2xl font-extrabold font-mono text-white tabular-nums">
-                <AnimatedCounter value={1780} suffix="+" />
+                <AnimatedCounter value={totalReviewCount} suffix="+" />
               </div>
               <div className="text-[12px] text-slate-300 mt-0.5">Exam Reviews</div>
             </div>
           </div>
         }
-      >
-        <div className="bg-[#132238] border border-white/10 p-3.5 rounded-xl text-xs text-slate-300 flex items-start gap-3">
-          <Lock className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
-          <p className="leading-relaxed">
-            <strong className="text-white">Data Security &amp; Anti-Dumping Architecture:</strong> This archive enforces single-stream rate limiting and paginated access. Automated mass scraping and bulk extraction are restricted to preserve server availability and source integrity.
-          </p>
+      />
+
+      {/* Plain explainer + route to downloadable papers */}
+      <div className="flex flex-col sm:flex-row sm:items-center gap-3 px-1">
+        <p className="text-sm text-slate-700">
+          Student exam reviews — for downloadable solved papers, open your course files.
+        </p>
+        <div className="flex flex-wrap gap-2 sm:ml-auto shrink-0">
+          <a
+            href={`/courses/${selectedCourseCode.toLowerCase()}`}
+            onClick={(e) => {
+              if (onSelectCourseInLibrary && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                e.preventDefault();
+                onSelectCourseInLibrary(selectedCourseCode);
+              }
+            }}
+            className="inline-flex items-center gap-1.5 px-4 min-h-[44px] rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs font-bold transition-colors"
+          >
+            <FileText className="w-3.5 h-3.5 text-amber-300" />
+            <span>Open {selectedCourseCode} Course Files</span>
+          </a>
+          <a
+            href="/prep-hub"
+            className="inline-flex items-center gap-1.5 px-4 min-h-[44px] rounded-xl bg-white hover:bg-[#F3EFE6] border border-[#DDD6C8] text-slate-800 text-xs font-bold transition-colors"
+          >
+            <GraduationCap className="w-3.5 h-3.5 text-blue-700" />
+            <span>Prep Hub Packs</span>
+          </a>
         </div>
-      </CelestialPageHeader>
+      </div>
 
       {/* 2. Course Selection & Quick Shortcuts Cockpit */}
       <ScrollReveal delay={0.05} className="bg-white border border-[#E5E0D5] rounded-2xl p-6 sm:p-8 space-y-6 shadow-xs">
@@ -228,7 +277,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
               value={courseSearch}
               onChange={(e) => setCourseSearch(e.target.value)}
               placeholder="Filter CS101, MTH, English..."
-              className="w-full pl-9 pr-3 py-2 text-base sm:text-sm rounded-xl bg-[#FAF8F4] border border-[#DDD6C8] focus:border-blue-700 focus:outline-none text-slate-900"
+              className="w-full pl-9 pr-3 min-h-[44px] text-base sm:text-sm rounded-xl bg-[#FAF8F4] border border-[#DDD6C8] focus:border-blue-700 focus:outline-none text-slate-900"
             />
           </div>
 
@@ -237,7 +286,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
             <select
               value={facultyFilter}
               onChange={(e) => setFacultyFilter(e.target.value)}
-              className="w-full px-3 py-2 text-xs rounded-xl bg-[#FAF8F4] border border-[#DDD6C8] focus:border-blue-700 focus:outline-none text-slate-800 font-medium cursor-pointer appearance-none"
+              className="w-full pl-3 pr-9 min-h-[44px] text-base sm:text-sm rounded-xl bg-[#FAF8F4] border border-[#DDD6C8] focus:border-blue-700 focus:outline-none text-slate-800 font-medium cursor-pointer appearance-none"
             >
               <option value="ALL">All Academic Disciplines ({reviewsIndex.length})</option>
               {faculties.map((f) => (
@@ -246,6 +295,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
                 </option>
               ))}
             </select>
+            <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
 
           {/* Active Course Selector Dropdown */}
@@ -253,17 +303,26 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
             <select
               value={selectedCourseCode}
               onChange={(e) => handleSelectCourse(e.target.value)}
-              className="w-full px-3 py-2 text-xs rounded-xl border border-blue-700/40 bg-[#F3EFE6] text-[#0D1B2A] font-bold focus:outline-none focus:ring-2 focus:ring-blue-700 cursor-pointer appearance-none"
+              className="w-full pl-3 pr-9 min-h-[44px] text-base sm:text-sm rounded-xl border border-blue-700/40 bg-[#F3EFE6] text-[#0D1B2A] font-bold focus:outline-none focus:ring-2 focus:ring-blue-700 cursor-pointer appearance-none"
             >
-              {filteredCourses.map((c) => (
+              {pickerCourses.map((c) => (
                 <option key={c.code} value={c.code}>
                   {c.code} — {c.title} ({c.reviewCount} reviews)
                 </option>
               ))}
             </select>
+            <ChevronDown className="w-4 h-4 text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
         </div>
       </ScrollReveal>
+
+      {/* Anti-scraping notice (demoted below the picker, text unchanged) */}
+      <div className="flex items-start gap-2 px-1 text-[12px] text-slate-500">
+        <Lock className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
+        <p className="leading-relaxed">
+          <strong className="text-slate-700">Data Security &amp; Anti-Dumping Architecture:</strong> This archive enforces single-stream rate limiting and paginated access. Automated mass scraping and bulk extraction are restricted to preserve server availability and source integrity.
+        </p>
+      </div>
 
       {/* 3. Active Course Status & Topics Bar */}
       <ScrollReveal delay={0.08} className="bg-white border border-[#E5E0D5] rounded-2xl p-6 sm:p-7 space-y-5 shadow-xs">
@@ -315,7 +374,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
                   whileHover={{ y: -1, scale: 1.03 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => setKeywordFilter(topic)}
-                  className={`px-2.5 py-1 rounded-lg border text-xs transition-colors cursor-pointer ${
+                  className={`px-3 min-h-[44px] inline-flex items-center rounded-lg border text-xs transition-colors cursor-pointer ${
                     keywordFilter === topic
                       ? 'bg-blue-600 border-blue-600 text-white font-semibold'
                       : 'bg-slate-50 hover:bg-blue-50 border-slate-200 hover:border-blue-300 text-slate-700 hover:text-blue-800'
@@ -340,7 +399,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
                 setCurrentPage(1);
               }}
               placeholder={`Search reviews: MS Word, loop, MCQs...`}
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-600"
+              className="w-full pl-9 pr-3 min-h-[44px] text-base sm:text-sm rounded-xl border border-slate-200 bg-slate-50 text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-600"
             />
           </div>
           {keywordFilter && (
@@ -531,7 +590,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
                 whileTap={{ scale: 0.95 }}
                 disabled={reviewsData.page <= 1}
                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-slate-200 bg-white/90 hover:bg-blue-50/70 disabled:opacity-40 disabled:pointer-events-none text-xs font-semibold text-slate-700 transition-colors cursor-pointer shadow-2xs"
+                className="inline-flex items-center gap-1 px-3 min-h-[44px] rounded-xl border border-slate-200 bg-white/90 hover:bg-blue-50/70 disabled:opacity-40 disabled:pointer-events-none text-xs font-semibold text-slate-700 transition-colors cursor-pointer shadow-2xs"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 <span>Previous</span>
@@ -552,7 +611,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
                       type="button"
                       whileTap={{ scale: 0.92 }}
                       onClick={() => setCurrentPage(pageNum)}
-                      className={`w-8 h-8 rounded-lg text-xs font-mono font-bold transition-colors cursor-pointer ${
+                      className={`min-w-[44px] min-h-[44px] px-2 rounded-lg text-xs font-mono font-bold transition-colors cursor-pointer ${
                         reviewsData.page === pageNum
                           ? 'bg-[#0D1B2A] text-white'
                           : 'bg-[#FAF8F4] hover:bg-[#F3EFE6] text-slate-700 border border-[#E5E0D5]'
@@ -569,7 +628,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
                 whileTap={{ scale: 0.95 }}
                 disabled={reviewsData.page >= reviewsData.totalPages}
                 onClick={() => setCurrentPage((p) => Math.min(reviewsData.totalPages, p + 1))}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none text-xs font-semibold text-slate-700 transition-colors cursor-pointer shadow-2xs"
+                className="inline-flex items-center gap-1 px-3 min-h-[44px] rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none text-xs font-semibold text-slate-700 transition-colors cursor-pointer shadow-2xs"
               >
                 <span>Next</span>
                 <ChevronRight className="w-3.5 h-3.5" />

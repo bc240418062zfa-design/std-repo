@@ -57,11 +57,13 @@ function readJson<T>(key: string): T | null {
   }
 }
 
-function writeJson(key: string, value: unknown): void {
+function writeJson(key: string, value: unknown): boolean {
   try {
     window.localStorage.setItem(key, JSON.stringify(value));
+    return true;
   } catch {
     // Storage full/blocked — the exam itself must never crash over this.
+    return false;
   }
 }
 
@@ -108,8 +110,8 @@ export function recordStreakFinish(now = new Date()): DemoExamStreak {
   return next;
 }
 
-export function saveProgress(progress: DemoExamProgress): void {
-  writeJson(DEMO_EXAM_STORAGE_KEYS.progress, progress);
+export function saveProgress(progress: DemoExamProgress): boolean {
+  return writeJson(DEMO_EXAM_STORAGE_KEYS.progress, progress);
 }
 
 export function clearProgress(): void {

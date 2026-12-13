@@ -8,13 +8,12 @@ import './demo-exam.css';
 import {
   DEMO_EXAM_AUTOSAVE_MS, DEMO_EXAM_INACTIVITY_MS, DEMO_EXAM_INSTANT_FEEDBACK,
   DEMO_EXAM_MIN_QUESTIONS, DEMO_EXAM_QUESTION_COUNT,
-  DEMO_EXAM_SECONDS_PER_QUESTION,
+  DEMO_EXAM_RESTORE_MAX_AGE_MS, DEMO_EXAM_SECONDS_PER_QUESTION,
   DEMO_EXAM_WARNING_SECONDS, demoExamGrade,
 } from './config';
 import {
   OLD_MCQ_SET_PRESELECT, fetchDemoExamQuestions, fullPoolQuestions,
-  loadDemoExamSubjects, sampleQuestions, subjectTermCount,
-  subjectTermUniqueCount,
+  loadDemoExamSubjects, sampleQuestions, subjectTermUniqueCount,
   type DemoExamMode, type DemoExamQuestion, type DemoExamSubject,
   type DemoExamTerm,
 } from './data';
@@ -231,6 +230,7 @@ export function DemoExamPage({
   const [search, setSearch] = useState('');
   const [selectedCode, setSelectedCode] = useState<string>(preselect?.courseCode || '');
   const [proceeding, setProceeding] = useState(false);
+  const [retaking, setRetaking] = useState(false);
   const [paper, setPaper] = useState<Paper | null>(null);
   const [paperStartTime, setPaperStartTime] = useState('');
   const [confirmInstructions, setConfirmInstructions] = useState(false);
@@ -240,6 +240,7 @@ export function DemoExamPage({
   const [streak, setStreak] = useState<DemoExamStreak>({ current: 0, best: 0, lastActiveDate: '' });
   const [reviewFilter, setReviewFilter] = useState<'all' | 'correct' | 'incorrect' | 'unattempted'>('all');
   const [reviewLimit, setReviewLimit] = useState(100);
+  const [dashboardLimit, setDashboardLimit] = useState(20);
   const [showFinishModal, setShowFinishModal] = useState(false);
   const [confirmFinish, setConfirmFinish] = useState(false);
   const [showComingSoon, setShowComingSoon] = useState(false);
@@ -255,11 +256,15 @@ export function DemoExamPage({
   const lastActivityRef = useRef(Date.now());
   const warningsFiredRef = useRef<Set<number>>(new Set());
   const finishedRef = useRef(false);
+  const screenRef = useRef<Screen>('login');
+  const saveFailedRef = useRef(false);
+  const saveWarnedRef = useRef(false);
   const questionSinceRef = useRef(Date.now());
   const examRef = useRef<ExamState | null>(null);
   const paperRef = useRef<Paper | null>(null);
   examRef.current = exam;
   paperRef.current = paper;
+  screenRef.current = screen;
 
   const [subjects, setSubjects] = useState<DemoExamSubject[]>([]);
   const [subjectsError, setSubjectsError] = useState(false);
@@ -281,6 +286,7 @@ export function DemoExamPage({
     () => subjects.find((s) => s.courseCode === selectedCode),
     [subjects, selectedCode],
   );
+  const selectedInFiltered = filteredSubjects.some((s) => s.courseCode === selectedCode);
 
   useEffect(() => {
     setRestorable(loadRestorableProgress());
@@ -289,14 +295,15 @@ export function DemoExamPage({
   }, []);
 
   useEffect(() => {
-    if (filteredSubjects.length && !filteredSubjects.some((s) => s.courseCode === selectedCode)) {
-      setSelectedCode(filteredSubjects[0].courseCode);
+    if (subjects.length && !selectedCode) {
+      setSelectedCode(subjects[0].courseCode);
     }
-  }, [filteredSubjects, selectedCode]);
+  }, [subjects, selectedCode]);
 
   const toast = useCallback((kind: ToastKind, title: string, message: string) => {
     const id = Date.now() + Math.random();
-    setToasts((t) => [...t.slice(-3), { id, kind, title, message }]);
+    const cap = screenRef.current === 'exam' ? 2 : 4;
+    setToasts((t) => [...t.slice(-(cap - 1)), { id, kind, title, message }]);
     window.setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 5000);
   }, []);
 
@@ -318,6 +325,7 @@ export function DemoExamPage({
   };
 
   const handleProceed = async () => {
+    if (!selectedInFiltered) return;
     const subject = subjects.find((s) => s.courseCode === selectedCode);
     if (!subject) { setShowComingSoon(true); return; }
     setProceeding(true);
@@ -344,8 +352,8 @@ export function DemoExamPage({
     }
   };
 
-  const persistProgress = useCallback((state: ExamState, p: Paper) => {
-    saveProgress({
+  const persistProgress = useCallback((state: ExamState, p: Paper): boolean => {
+    const ok = saveProgress({
       username,
       courseCode: p.subject.courseCode,
       courseTitle: p.subject.courseTitle,
@@ -363,10 +371,20 @@ export function DemoExamPage({
       questionVisits: state.qVisits,
       savedAt: Date.now(),
     });
-  }, [username, loginTime]);
+    saveFailedRef.current = !ok;
+    if (!ok && !saveWarnedRef.current) {
+      saveWarnedRef.current = true;
+      toast('warning', 'Progress Not Saved',
+        'This device could not save your progress (storage full or blocked). Keep this tab open to avoid losing your answers.');
+    }
+    if (ok) saveWarnedRef.current = false;
+    return ok;
+  }, [username, loginTime, toast]);
 
   const beginExam = (p: Paper, initial: ExamState, startedAt: number) => {
     finishedRef.current = false;
+    saveFailedRef.current = false;
+    saveWarnedRef.current = false;
     warningsFiredRef.current = new Set(
       DEMO_EXAM_WARNING_SECONDS.filter((w) => initial.remaining <= w),
     );
@@ -539,16 +557,25 @@ export function DemoExamPage({
       const state = examRef.current;
       const p = paperRef.current;
       if (state && p && !finishedRef.current) {
-        persistProgress(state, p);
-        setAutosavePill(true);
-        window.setTimeout(() => setAutosavePill(false), 2000);
+        if (persistProgress(state, p)) {
+          setAutosavePill(true);
+          window.setTimeout(() => setAutosavePill(false), 2000);
+        } else {
+          setAutosavePill(false);
+        }
       }
     }, DEMO_EXAM_AUTOSAVE_MS);
     const activity = () => { lastActivityRef.current = Date.now(); };
     const events = ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll', 'click'] as const;
     events.forEach((e) => window.addEventListener(e, activity, { passive: true }));
     const guard = (e: BeforeUnloadEvent) => {
-      if (!finishedRef.current) { e.preventDefault(); e.returnValue = ''; }
+      if (finishedRef.current) return;
+      const state = examRef.current;
+      const p = paperRef.current;
+      // Autosave makes leaving safe: persist synchronously now and only
+      // warn when that save actually fails (progress would be lost).
+      const saved = state && p ? persistProgress(state, p) : !saveFailedRef.current;
+      if (!saved) { e.preventDefault(); e.returnValue = ''; }
     };
     window.addEventListener('beforeunload', guard);
     return () => {
@@ -633,8 +660,7 @@ export function DemoExamPage({
       if (target && (target.tagName === 'INPUT' && (target as HTMLInputElement).type === 'text')) return;
       const state = examRef.current;
       if (!state) return;
-      if (e.key === 'Escape') { setShowFinishModal(false); return; }
-      if (showFinishModal) return;
+      if (showFinishModal || showHelp || showComingSoon) return;
       if (e.key >= '1' && e.key <= '4') {
         const opt = Number(e.key) - 1;
         const q = paperRef.current?.questions[state.index];
@@ -646,7 +672,76 @@ export function DemoExamPage({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [screen, showFinishModal, stageAnswer, toggleFlag, saveAnswer, goToQuestion]);
+  }, [screen, showFinishModal, showHelp, showComingSoon, stageAnswer, toggleFlag, saveAnswer, goToQuestion]);
+
+  // Esc closes ALL modals, on every screen (shell help included).
+  useEffect(() => {
+    if (!showFinishModal && !showHelp && !showComingSoon) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setShowFinishModal(false);
+        setShowHelp(false);
+        setShowComingSoon(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showFinishModal, showHelp, showComingSoon]);
+
+  useEffect(() => {
+    if (screen === 'dashboard') setDashboardLimit(20);
+  }, [screen]);
+
+  const saveAndExit = () => {
+    const state = examRef.current;
+    const p = paperRef.current;
+    if (!state || !p) { setScreen('select'); return; }
+    const alreadyWarned = saveWarnedRef.current;
+    if (!persistProgress(state, p)) {
+      // Stay in the exam rather than lose answers; persistProgress has
+      // already toasted once unless that warning fired earlier.
+      if (alreadyWarned) {
+        toast('danger', 'Could Not Save',
+          'Your progress still cannot be saved on this device, so you have not been taken out of the exam.');
+      }
+      return;
+    }
+    setRestorable(loadRestorableProgress());
+    setScreen('select');
+    toast('success', 'Progress Saved', 'Resume this exam any time from the banner above.');
+  };
+
+  const retakeSameSubject = async () => {
+    if (!result || retaking) return;
+    const { subject, term: retakeTerm, mode: retakeMode } = result.paper;
+    setRetaking(true);
+    try {
+      const usable = await fetchDemoExamQuestions(subject, retakeTerm);
+      if (usable.length < DEMO_EXAM_MIN_QUESTIONS) {
+        setShowComingSoon(true);
+        return;
+      }
+      setSelectedCode(subject.courseCode);
+      setTerm(retakeTerm);
+      setMode(retakeMode);
+      setPaper({
+        subject,
+        term: retakeTerm,
+        mode: retakeMode,
+        poolCount: usable.length,
+        questions: retakeMode === 'demo' ? sampleQuestions(usable) : fullPoolQuestions(usable),
+      });
+      setPaperStartTime(new Date().toLocaleTimeString());
+      setConfirmInstructions(false);
+      setExam(null);
+      setResult(null);
+      setScreen('instructions');
+    } catch {
+      toast('danger', 'Could Not Load Questions', 'Please check your connection and try again.');
+    } finally {
+      setRetaking(false);
+    }
+  };
 
   const takeAnotherExam = () => {
     setResult(null);
@@ -716,7 +811,7 @@ export function DemoExamPage({
   const attemptedCount = exam ? Object.keys(exam.saved).length : 0;
 
   return (
-    <div className={inExamRoom ? 'mx-auto flex w-full max-w-none flex-1 flex-col px-2 py-3 sm:px-4 sm:py-4' : 'mx-auto w-full max-w-6xl px-3 py-6 sm:px-4'}>
+    <div className={inExamRoom ? 'mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-2 py-3 sm:px-4 sm:py-4' : 'mx-auto w-full max-w-6xl px-3 py-6 sm:px-4'}>
       {/* MIHORA shell header — hidden inside the exam room */}
       {!inExamRoom && (
       <header className="mb-5 flex flex-wrap items-start justify-between gap-3">
@@ -746,7 +841,7 @@ export function DemoExamPage({
       </header>
       )}
 
-      {restorable && screen === 'login' && (
+      {restorable && (screen === 'login' || screen === 'select') && (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 dark:border-amber-700 dark:bg-amber-950/40" role="alert">
           <p className="min-w-0 break-words text-sm font-semibold text-amber-900 dark:text-amber-100">
             You have an unfinished {restorable.courseCode}{' '}
@@ -756,7 +851,9 @@ export function DemoExamPage({
             {restorable.mode === 'instant'
               ? `${Object.keys(restorable.savedAnswers || {}).length} answered`
               : `${fmtClock(restorable.remainingSeconds)} left, ${Object.keys(restorable.savedAnswers || {}).length} saved`}
-            ). Resume it?
+            ). Saved only on this device; it expires{' '}
+            {Math.round(DEMO_EXAM_RESTORE_MAX_AGE_MS / 3600000)} hours after it
+            was last saved. Resume it?
           </p>
           <div className="flex gap-2">
             <button type="button" onClick={resumeExam}
@@ -764,7 +861,12 @@ export function DemoExamPage({
               Resume Exam
             </button>
             <button type="button"
-              onClick={() => { clearProgress(); setRestorable(null); }}
+              onClick={() => {
+                if (window.confirm('Discard your saved exam? It is stored only on this device and cannot be recovered.')) {
+                  clearProgress();
+                  setRestorable(null);
+                }
+              }}
               className="min-h-[44px] rounded-lg border border-amber-400 px-4 text-sm font-bold text-amber-900 dark:text-amber-100">
               Discard
             </button>
@@ -776,6 +878,9 @@ export function DemoExamPage({
       {screen === 'login' && (
         <section className="vutes-room" aria-label="Demo exam login">
           {vuHeader}
+          <button type="button" className="vu-back-link" onClick={() => setScreen('select')}>
+            ← Back to subjects
+          </button>
           <div className="vu-card" style={{ maxWidth: 500, margin: '10px auto 6px' }}>
             <div className="vu-strip vu-strip-pad" style={{ padding: '18px 25px', fontSize: '1.2rem' }}>
               Login Here
@@ -789,7 +894,14 @@ export function DemoExamPage({
               <label htmlFor="demo-exam-password" className="sr-only">Password</label>
               <input id="demo-exam-password" className="vu-input" type="password"
                 value={password} onChange={(e) => setPassword(e.target.value)}
-                placeholder="****" autoComplete="current-password" style={{ marginBottom: 20 }} />
+                placeholder="anything" autoComplete="off" style={{ marginBottom: 14 }} />
+              <p role="note" style={{
+                marginBottom: 16, padding: '10px 12px', borderRadius: 8,
+                background: 'var(--vu-panel)', border: '1px solid var(--vu-border)',
+                fontSize: '0.88rem', fontWeight: 700, lineHeight: 1.5, textAlign: 'center',
+              }}>
+                Demo only — do not enter your real VU password. Nothing is sent anywhere.
+              </p>
               <button type="submit" className="vu-btn vu-btn-purple" disabled={loggingIn}
                 style={{ width: '100%', padding: 15, fontSize: '1rem' }}>
                 <CalendarCheck className="h-5 w-5" />
@@ -818,7 +930,7 @@ export function DemoExamPage({
               placeholder="Search subject code..."
               className="mt-5 min-h-[48px] w-full rounded-xl border-2 border-slate-200 bg-white px-4 text-[16px] text-slate-900 sm:text-[15px] outline-none focus:border-[#6b39c6] focus:ring-4 focus:ring-[#6b39c6]/15 dark:border-slate-700 dark:bg-slate-900 dark:text-white" />
             <label htmlFor="demo-exam-subject" className="sr-only">Subject</label>
-            <select id="demo-exam-subject" value={selectedCode}
+            <select id="demo-exam-subject" value={selectedInFiltered ? selectedCode : ''}
               onChange={(e) => setSelectedCode(e.target.value)}
               className="mt-3 min-h-[48px] w-full rounded-xl border-2 border-slate-200 bg-white px-4 text-[16px] text-slate-900 sm:text-[15px] outline-none focus:border-[#6b39c6] focus:ring-4 focus:ring-[#6b39c6]/15 dark:border-slate-700 dark:bg-slate-900 dark:text-white">
               {subjects.length === 0 && (
@@ -829,18 +941,26 @@ export function DemoExamPage({
               {subjects.length > 0 && filteredSubjects.length === 0 && (
                 <option value="">No subject matches your search</option>
               )}
+              {subjects.length > 0 && filteredSubjects.length > 0 && !selectedInFiltered && (
+                <option value="">Select a subject</option>
+              )}
               {filteredSubjects.map((s) => (
                 <option key={s.courseCode} value={s.courseCode}>
-                  {s.courseCode} – {s.courseTitle} ({subjectTermCount(s, term).toLocaleString()} MCQs)
+                  {s.courseCode} – {s.courseTitle} ({subjectTermUniqueCount(s, term).toLocaleString()} MCQs)
                 </option>
               ))}
             </select>
+            {subjects.length > 0 && !selectedInFiltered && (
+              <p className="mt-2 text-sm font-bold text-amber-700 dark:text-amber-300" aria-live="polite">
+                Select a subject
+              </p>
+            )}
             <fieldset className="mt-5">
               <legend className="sr-only">Exam type</legend>
               <div className="flex flex-wrap gap-3">
                 {(['midterm', 'finalterm'] as DemoExamTerm[]).map((t) => (
                   <label key={t}
-                    className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border-2 px-4 text-sm font-bold ${
+                    className={`vu-radio-card inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border-2 px-4 text-sm font-bold ${
                       term === t
                         ? 'border-[#6b39c6] bg-[#6b39c6]/10 text-slate-950 dark:text-white'
                         : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-[#6b39c6] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
@@ -863,7 +983,7 @@ export function DemoExamPage({
               </legend>
               <div className="mt-2 grid gap-3 sm:grid-cols-2">
                 <label
-                  className={`block min-h-[44px] cursor-pointer rounded-2xl border-2 p-4 ${
+                  className={`vu-radio-card block min-h-[44px] cursor-pointer rounded-2xl border-2 p-4 ${
                     mode === 'demo'
                       ? 'border-[#6b39c6] bg-[#6b39c6]/10'
                       : 'border-slate-200 bg-slate-50 hover:border-[#6b39c6] dark:border-slate-700 dark:bg-slate-900'
@@ -879,7 +999,7 @@ export function DemoExamPage({
                   </span>
                 </label>
                 <label
-                  className={`block min-h-[44px] cursor-pointer rounded-2xl border-2 p-4 ${
+                  className={`vu-radio-card block min-h-[44px] cursor-pointer rounded-2xl border-2 p-4 ${
                     mode === 'full'
                       ? 'border-[#6b39c6] bg-[#6b39c6]/10'
                       : 'border-slate-200 bg-slate-50 hover:border-[#6b39c6] dark:border-slate-700 dark:bg-slate-900'
@@ -903,7 +1023,7 @@ export function DemoExamPage({
                   </span>
                 </label>
                 <label
-                  className={`block min-h-[44px] cursor-pointer rounded-2xl border-2 p-4 sm:col-span-2 ${
+                  className={`vu-radio-card block min-h-[44px] cursor-pointer rounded-2xl border-2 p-4 sm:col-span-2 ${
                     mode === 'instant'
                       ? 'border-[#6b39c6] bg-[#6b39c6]/10'
                       : 'border-slate-200 bg-slate-50 hover:border-[#6b39c6] dark:border-slate-700 dark:bg-slate-900'
@@ -929,7 +1049,7 @@ export function DemoExamPage({
                 </label>
               </div>
             </fieldset>
-            <button type="button" onClick={handleProceed} disabled={proceeding || !selectedCode || subjects.length === 0}
+            <button type="button" onClick={handleProceed} disabled={proceeding || !selectedCode || !selectedInFiltered || subjects.length === 0}
               className="mt-6 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1f4ea2] to-[#20c0cd] text-base font-bold text-white shadow-lg transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60">
               {proceeding ? 'Loading questions...' : 'Proceed'} <ArrowRight className="h-5 w-5" />
             </button>
@@ -946,6 +1066,9 @@ export function DemoExamPage({
       {screen === 'instructions' && paper && (
         <section className="vutes-room" aria-label="Conduct instructions">
           {vuHeader}
+          <button type="button" className="vu-back-link" onClick={() => setScreen('select')}>
+            ← Back to subjects
+          </button>
           <div className="vu-card" style={{ maxWidth: 620, margin: '6px auto' }}>
             <div className="vu-strip vu-strip-pad" style={{ padding: '16px 25px', fontSize: '1.25rem', textAlign: 'center' }}>
               Conduct Instructions
@@ -1063,7 +1186,12 @@ export function DemoExamPage({
                     {instant ? 'Tap an option — instant result' : 'Marks: 1 (Time 1 Min)!'}
                   </div>
                 </div>
-                <div className="vu-exam-user" style={{ display: 'flex', alignItems: 'center', gap: 10, flex: '1 1 180px', justifyContent: 'flex-end', minWidth: 0 }}>
+                <div className="vu-exam-user" style={{ display: 'flex', alignItems: 'center', gap: 10, flex: '1 1 180px', justifyContent: 'flex-end', minWidth: 0, flexWrap: 'wrap' }}>
+                  <button type="button" className="vu-head-help" onClick={() => setShowHelp(true)}
+                    aria-label="Help and keyboard shortcuts">?</button>
+                  <button type="button" className="vu-save-exit" onClick={saveAndExit}>
+                    Save &amp; Exit
+                  </button>
                   <div style={{ textAlign: 'right', minWidth: 0 }}>
                     <div className="vu-login-time" style={{ fontSize: '0.75rem', color: '#e8def5' }}>Login Time {loginTime}</div>
                     <div style={{ fontSize: '0.92rem', fontWeight: 700 }}>{username}</div>
@@ -1092,6 +1220,26 @@ export function DemoExamPage({
                     instant={instant}
                     onGo={goToQuestion}
                   />
+                  <div className="vu-palette-legend" aria-label="Palette colour guide">
+                    {(instant
+                      ? [
+                          ['is-correct', 'Correct'],
+                          ['is-incorrect', 'Incorrect'],
+                          ['is-flagged', 'Flagged'],
+                          ['is-current', 'Current'],
+                        ]
+                      : [
+                          ['is-attempted', 'Attempted'],
+                          ['is-flagged', 'Flagged'],
+                          ['is-current', 'Current'],
+                        ]
+                    ).map(([dot, label]) => (
+                      <span key={label} className="vu-legend-item">
+                        <span className={`vu-legend-dot ${dot}`} aria-hidden="true" />
+                        {label}
+                      </span>
+                    ))}
+                  </div>
                   <div style={{ textAlign: 'center', fontSize: '1.5rem', fontWeight: 900, margin: '16px 0 6px' }}
                     aria-label={`${pct} percent complete`}>
                     {pct}%
@@ -1162,7 +1310,7 @@ export function DemoExamPage({
                   </div>
                   {!instant && exam.pending[exam.index] !== undefined &&
                     exam.pending[exam.index] !== exam.saved[exam.index] && (
-                      <p style={{ marginTop: 14, fontSize: '0.88rem', fontWeight: 700, color: '#b45309' }}>
+                      <p className="vu-staged-warning" style={{ marginTop: 14, fontSize: '0.88rem', fontWeight: 700 }}>
                         Selected — press Save to commit this answer.
                       </p>
                     )}
@@ -1203,7 +1351,7 @@ export function DemoExamPage({
                 <div className="vu-foot-group" style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                   <button type="button" className="vu-btn vu-btn-red vu-foot-finish"
                     onClick={() => { setConfirmFinish(false); setShowFinishModal(true); }}>
-                    <CalendarCheck className="h-4 w-4" /> Finish<span className="vu-hide-phone">&nbsp;Exam</span>
+                    <CalendarCheck className="h-4 w-4" /><span>Finish<span className="vu-hide-phone">&nbsp;Exam</span></span>
                   </button>
                   <button type="button" className={`vu-btn vu-foot-flag ${isFlagged ? 'vu-btn-red' : 'vu-btn-flag'}`}
                     onClick={toggleFlag} aria-pressed={isFlagged}>
@@ -1212,18 +1360,18 @@ export function DemoExamPage({
                 </div>
                 <nav aria-label="Question navigation" className="vu-foot-nav"
                   style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center' }}>
-                  <button type="button" className="vu-btn vu-btn-orange vu-foot-first" onClick={() => goToQuestion(0)}>
+                  <button type="button" className="vu-btn vu-btn-orange vu-foot-first" disabled={exam.index === 0} onClick={() => goToQuestion(0)}>
                     <ChevronsLeft className="h-4 w-4" /> First
                   </button>
-                  <button type="button" className="vu-btn vu-btn-orange vu-foot-prev"
+                  <button type="button" className="vu-btn vu-btn-orange vu-foot-prev" disabled={exam.index === 0}
                     onClick={() => goToQuestion(exam.index - 1)}>
-                    <ChevronLeft className="h-4 w-4" /> Prev<span className="vu-hide-phone">ious</span>
+                    <ChevronLeft className="h-4 w-4" /><span>Prev<span className="vu-hide-phone">ious</span></span>
                   </button>
-                  <button type="button" className="vu-btn vu-btn-orange vu-foot-next"
+                  <button type="button" className="vu-btn vu-btn-orange vu-foot-next" disabled={exam.index >= paper.questions.length - 1}
                     onClick={() => goToQuestion(exam.index + 1)}>
                     Next <ChevronRight className="h-4 w-4" />
                   </button>
-                  <button type="button" className="vu-btn vu-btn-last vu-foot-last"
+                  <button type="button" className="vu-btn vu-btn-last vu-foot-last" disabled={exam.index >= paper.questions.length - 1}
                     onClick={() => goToQuestion(paper.questions.length - 1)}>
                     Last <ChevronsRight className="h-4 w-4" />
                   </button>
@@ -1231,17 +1379,17 @@ export function DemoExamPage({
                 <div className="vu-foot-right" style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center' }}>
                   <div className="vu-foot-time" style={{ color: '#fff', fontSize: '0.85rem', fontWeight: 700, lineHeight: 1.5 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, justifyContent: 'center' }}>
-                      <Clock className="h-4 w-4" style={{ color: '#f39c12' }} />
+                      <Clock className="h-4 w-4" style={{ color: '#ffe082' }} />
                       {instant ? fmtClock(exam.remaining) : <>Time: {fmtClock(exam.remaining)}</>}
                     </div>
                     <div className="vu-foot-answered" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                      <Check className="h-4 w-4" style={{ color: '#f39c12' }} /> Answered: {attemptedCount}
+                      <Check className="h-4 w-4" style={{ color: '#ffe082' }} /> Answered: {attemptedCount}
                     </div>
                   </div>
                   {instant ? (
                     <span className="vu-score-chip vu-foot-save" role="status"
                       aria-label={`Score ${correctCount} correct of ${attemptedCount} attempted`}>
-                      Score {correctCount}/{attemptedCount}
+                      <span className="vu-hide-phone">Score&nbsp;</span>{correctCount}/{attemptedCount}
                     </span>
                   ) : (
                     <button type="button" className="vu-btn vu-btn-green vu-foot-save" onClick={saveAnswer}>
@@ -1310,7 +1458,7 @@ export function DemoExamPage({
                   <div key={c.title}
                     className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 text-center dark:border-slate-700 dark:bg-slate-900 sm:p-5"
                     style={{ borderTop: `3px solid ${c.accent}` }}>
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">{c.title}</div>
+                    <div className="text-[12px] font-extrabold uppercase tracking-wider text-slate-500">{c.title}</div>
                     <div className="mt-1 break-words text-2xl font-black text-slate-950 dark:text-white sm:text-3xl">{c.value}</div>
                     <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">{c.sub}</div>
                   </div>
@@ -1361,7 +1509,7 @@ export function DemoExamPage({
                   </button>
                 ))}
               </div>
-              <div className="mt-4 flex max-h-[70dvh] flex-col gap-3 overflow-y-auto pr-1 sm:max-h-[560px]">
+              <div className="vu-review-scroll mt-4 flex max-h-[70dvh] flex-col gap-3 overflow-y-auto pr-1 sm:max-h-[560px]">
                 {review.length === 0 && (
                   <p className="py-6 text-center text-sm text-slate-500">No questions in this category.</p>
                 )}
@@ -1406,6 +1554,10 @@ export function DemoExamPage({
               )}
 
               <div className="mt-8 flex flex-wrap justify-center gap-3 border-t border-slate-200 pt-6 dark:border-slate-700">
+                <button type="button" onClick={retakeSameSubject} disabled={retaking}
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#1D4ED8] px-5 font-bold text-white hover:bg-[#1e40af] disabled:cursor-not-allowed disabled:opacity-60">
+                  <RotateCcw className="h-4 w-4" /> {retaking ? 'Loading questions...' : 'Retake Same Subject'}
+                </button>
                 <button type="button" onClick={printResults}
                   className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border-2 border-[#1D4ED8] px-5 font-bold text-[#1D4ED8] hover:bg-[#1D4ED8] hover:text-white dark:text-sky-300">
                   <Printer className="h-4 w-4" /> Print Results
@@ -1456,7 +1608,7 @@ export function DemoExamPage({
                     No exams recorded yet.
                   </td></tr>
                 )}
-                {history.map((h, i) => (
+                {history.slice(0, dashboardLimit).map((h, i) => (
                   <tr key={`${h.date}-${i}`} className="border-b border-slate-100 dark:border-slate-800">
                     <td className="px-3 py-2.5 dark:text-slate-200">{new Date(h.date).toLocaleDateString()}</td>
                     <td className="max-w-[220px] break-words px-3 py-2.5 font-semibold dark:text-white">{h.courseCode} – {h.courseTitle}</td>
@@ -1475,6 +1627,12 @@ export function DemoExamPage({
               </tbody>
             </table>
           </div>
+          {history.length > dashboardLimit && (
+            <button type="button" onClick={() => setDashboardLimit((n) => n + 20)}
+              className="mt-3 flex min-h-[48px] w-full items-center justify-center rounded-xl border-2 border-[#1D4ED8] px-5 font-bold text-[#1D4ED8] hover:bg-[#1D4ED8] hover:text-white dark:text-sky-300">
+              Show more exams ({(history.length - dashboardLimit).toLocaleString()} remaining)
+            </button>
+          )}
           <div className="mt-6 flex flex-wrap gap-3">
             {result && (
               <button type="button" onClick={() => setScreen('results')}
@@ -1500,8 +1658,9 @@ export function DemoExamPage({
 
       {/* ---------- Modals ---------- */}
       {showFinishModal && (
-        <div className="vutes-room" style={{ padding: 0, background: 'none' }}>
-          <div className="vu-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="finish-modal-title">
+        <div className="vutes-room vu-modal-wrap" style={{ padding: 0, background: 'none' }}>
+          <div className="vu-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="finish-modal-title"
+            onClick={(e) => { if (e.target === e.currentTarget) setShowFinishModal(false); }}>
             <div className="vu-modal">
               <h2 id="finish-modal-title" style={{ fontSize: '1.1rem', fontWeight: 800 }}>
                 Please make sure the following before FINISHING the exam
@@ -1512,7 +1671,7 @@ export function DemoExamPage({
                 <li>You have signed the attendance sheet.</li>
               </ul>
               <label className="vu-checkbox">
-                <input type="checkbox" checked={confirmFinish}
+                <input type="checkbox" autoFocus checked={confirmFinish}
                   onChange={(e) => setConfirmFinish(e.target.checked)} />
                 <span>I have read it carefully, I still want to finish the Test.</span>
               </label>
@@ -1532,15 +1691,16 @@ export function DemoExamPage({
       )}
 
       {showComingSoon && (
-        <div className="vutes-room" style={{ padding: 0, background: 'none' }}>
-          <div className="vu-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="coming-soon-title">
+        <div className="vutes-room vu-modal-wrap" style={{ padding: 0, background: 'none' }}>
+          <div className="vu-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="coming-soon-title"
+            onClick={(e) => { if (e.target === e.currentTarget) setShowComingSoon(false); }}>
             <div className="vu-modal">
               <h2 id="coming-soon-title" style={{ fontSize: '1.25rem', fontWeight: 800 }}>Coming Soon</h2>
               <p style={{ margin: '14px 0 20px', color: 'var(--vu-muted)', lineHeight: 1.65 }}>
                 Questions for the selected subject will be added soon. Please check back later.
               </p>
               <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                <button type="button" className="vu-btn vu-btn-pink"
+                <button type="button" className="vu-btn vu-btn-pink" autoFocus
                   onClick={() => setShowComingSoon(false)}>
                   <Check className="h-4 w-4" /> OK
                 </button>
@@ -1551,19 +1711,20 @@ export function DemoExamPage({
       )}
 
       {showHelp && (
-        <div className="vutes-room" style={{ padding: 0, background: 'none' }}>
-          <div className="vu-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <div className="vutes-room vu-modal-wrap" style={{ padding: 0, background: 'none' }}>
+          <div className="vu-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="help-title"
+            onClick={(e) => { if (e.target === e.currentTarget) setShowHelp(false); }}>
             <div className="vu-modal" style={{ maxWidth: 600 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div className="vu-help-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
                 <h2 id="help-title" style={{ fontSize: '1.2rem', fontWeight: 800 }}>
                   Keyboard Shortcuts &amp; Help
                 </h2>
-                <button type="button" aria-label="Close help" onClick={() => setShowHelp(false)}
+                <button type="button" aria-label="Close help" autoFocus onClick={() => setShowHelp(false)}
                   style={{ width: 44, height: 44, borderRadius: '50%', border: 0, background: 'var(--vu-panel)', color: 'var(--vu-text)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <X className="h-5 w-5" />
                 </button>
               </div>
-              <h3 style={{ fontWeight: 800, marginTop: 18, color: 'var(--vu-blue)' }}>Navigation</h3>
+              <h3 className="vu-help-heading" style={{ fontWeight: 800, marginTop: 18 }}>Navigation</h3>
               <ul style={{ lineHeight: 2, color: 'var(--vu-muted)' }}>
                 <li><kbd>←</kbd> <kbd>→</kbd> Previous / Next Question</li>
                 <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> Select Answer (Instant Feedback: answers and locks immediately)</li>
@@ -1571,7 +1732,7 @@ export function DemoExamPage({
                 <li><kbd>S</kbd> Save Answer (Demo Exam / Full Practice)</li>
                 <li><kbd>Esc</kbd> Close Modals</li>
               </ul>
-              <h3 style={{ fontWeight: 800, marginTop: 14, color: 'var(--vu-blue)' }}>Three ways to practise</h3>
+              <h3 className="vu-help-heading" style={{ fontWeight: 800, marginTop: 14 }}>Three ways to practise</h3>
               <p style={{ color: 'var(--vu-muted)', lineHeight: 1.65 }}>
                 <strong>Demo Exam</strong> is the real VU pattern — 28 MCQs in
                 28 minutes, sampled fresh each attempt. <strong>Full Practice</strong>{' '}
@@ -1583,7 +1744,7 @@ export function DemoExamPage({
                 with the correct answer revealed — the tapped answer locks, and
                 your running score stays on screen.
               </p>
-              <h3 style={{ fontWeight: 800, marginTop: 14, color: 'var(--vu-blue)' }}>How saving works</h3>
+              <h3 className="vu-help-heading" style={{ fontWeight: 800, marginTop: 14 }}>How saving works</h3>
               <p style={{ color: 'var(--vu-muted)', lineHeight: 1.65 }}>
                 In Demo Exam and Full Practice, selecting an option only stages
                 it — press <strong>Save</strong> to commit; only saved answers are
@@ -1591,7 +1752,7 @@ export function DemoExamPage({
                 once. Progress auto-saves every 30 seconds and can be resumed if
                 the page reloads.
               </p>
-              <h3 style={{ fontWeight: 800, marginTop: 14, color: 'var(--vu-blue)' }}>Notifications</h3>
+              <h3 className="vu-help-heading" style={{ fontWeight: 800, marginTop: 14 }}>Notifications</h3>
               <ul style={{ lineHeight: 1.9, color: 'var(--vu-muted)' }}>
                 <li>Demo Exam / Full Practice: time warnings at 5 minutes, 1 minute and 30 seconds remaining</li>
                 <li>Demo Exam / Full Practice auto-submit when time ends or after 15 minutes of inactivity</li>
@@ -1603,7 +1764,7 @@ export function DemoExamPage({
       )}
 
       {/* Toasts + auto-save pill */}
-      <div className="demo-exam-toast-stack" aria-live="polite">
+      <div className={`demo-exam-toast-stack${screen === 'exam' ? ' is-exam' : ''}`} aria-live="polite">
         {toasts.map((t) => (
           <div key={t.id} className={`demo-exam-toast is-${t.kind}`} role="status">
             <strong>{t.title}</strong>

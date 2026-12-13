@@ -55,7 +55,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ courses, onSelectCours
       <CelestialPageHeader
         kickerIcon={<BookOpen className="w-4 h-4" />}
         kickerText="Virtual University Academic Curriculum"
-        badgeText={`27 Faculties · ${courses.length} Accredited Courses`}
+        badgeText={`${faculties.length - 1} Faculties · ${courses.length} Courses`}
         title={
           <>
             Virtual University{' '}
@@ -64,7 +64,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ courses, onSelectCours
             </span>
           </>
         }
-        description={`Comprehensive curriculum index of all ${courses.length} accredited courses across 27 faculties. Select any course to access verified lecture handouts, Moaaz & Waqar Siddhu solved papers, and 2026 assignment solution templates.`}
+        description={`Comprehensive curriculum index of all ${courses.length} courses across ${faculties.length - 1} faculties. Select any course to access verified lecture handouts, Moaaz & Waqar Siddhu solved papers, and 2026 assignment solution templates.`}
       >
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-2">
           {[
@@ -165,8 +165,19 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ courses, onSelectCours
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {filteredCourses.map((c, idx) => (
               <div key={c.code}>
+                <a
+                  href={`/courses/${c.code.toLowerCase()}`}
+                  onClick={(e) => {
+                    // Plain left-click stays in the SPA; modified clicks
+                    // (new tab/window) follow the real href.
+                    if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                      e.preventDefault();
+                      onSelectCourse(c.code);
+                    }
+                  }}
+                  className="block h-full rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
+                >
                 <SpotlightCard
-                  onClick={() => onSelectCourse(c.code)}
                   className="group h-full p-5 rounded-2xl bg-white border border-[#E5E0D5] hover:border-blue-700 cursor-pointer transition-colors"
                 >
                   <div className="space-y-2.5">
@@ -176,7 +187,9 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ courses, onSelectCours
                       </span>
                       <span className="text-xs font-mono font-medium text-slate-500 flex items-center gap-1 tabular-nums">
                         <FileText className="w-3.5 h-3.5 text-slate-400" />
-                        <span>{c.fileCount || 0} files</span>
+                        {/* Verified 13 Dec 2026: every 0-file course still has
+                            Prep Hub packs, so never show a bare "0 files". */}
+                        <span>{c.fileCount ? `${c.fileCount} files` : 'Packs & guides inside'}</span>
                       </span>
                     </div>
 
@@ -190,13 +203,14 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ courses, onSelectCours
                   </div>
 
                   <div className="flex items-center justify-between pt-3 mt-4 border-t border-[#E5E0D5] text-xs text-slate-500">
-                    <span className="text-[12px] font-medium text-slate-500">Direct Download</span>
+                    <span className="text-[12px] font-medium text-slate-500">Open course files</span>
                     <span className="font-semibold text-blue-700 group-hover:translate-x-1 transition-transform flex items-center gap-1">
                       <span>Open Library</span>
                       <ChevronRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
                 </SpotlightCard>
+                </a>
               </div>
             ))}
           </div>

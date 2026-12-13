@@ -34,6 +34,7 @@ export const MultiDownloadBar: React.FC<MultiDownloadBarProps> = ({
     <AnimatePresence>
       {selectedCount > 0 && (
         <motion.div
+          id="multi-download-bar"
           initial={{ opacity: 0, y: 40, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 36, scale: 0.96 }}

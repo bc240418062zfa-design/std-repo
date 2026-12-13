@@ -15,3 +15,5 @@ export const RESOURCE_TYPE_COUNTS_FALLBACK: Record<string, number> = {
   "OTHER": 5057,
   "QUIZ": 5733
 };
+
+export const STUDY_GUIDE_COUNT = 391;

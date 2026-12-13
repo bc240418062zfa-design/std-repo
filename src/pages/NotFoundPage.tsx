@@ -12,6 +12,7 @@ import {
 import { deriveSearchQuery, resolveLegacyTarget } from '../utils/phantomFallback';
 import { trackFormSubmit, trackSearch } from '../utils/analytics';
 import { getAllMidtermPrepEntries } from '../utils/midtermPrep';
+import { TOTAL_RESOURCES_FALLBACK } from '../utils/libraryStats';
 
 interface NotFoundPageProps {
   /** The path the visitor tried to open, shown back to them (e.g. "/psy101-notes"). */
@@ -131,7 +132,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
           </button>
         </form>
         <p className="text-xs text-slate-500">
-          Search 28,328 past papers, handouts and MCQ banks by course code or topic.
+          Search {TOTAL_RESOURCES_FALLBACK.toLocaleString()} past papers, handouts and MCQ banks by course code or topic.
         </p>
       </section>
 
@@ -139,46 +140,30 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
       <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
         <h2 className="text-sm font-bold text-slate-950">Where to go next</h2>
         <div className="flex flex-col sm:flex-row flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={onNavigateHome}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0B1526] hover:bg-blue-700 text-white text-sm font-bold transition-colors cursor-pointer"
-          >
-            <Home className="w-4 h-4" />
-            <span>Go to Homepage</span>
-          </button>
-          <button
-            type="button"
-            onClick={onOpenMidtermPrep}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold transition-colors cursor-pointer"
-          >
-            <BookOpen className="w-4 h-4" />
-            <span>Prep Hub</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('mcqs')}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-300 hover:border-slate-400 bg-white text-slate-800 text-sm font-bold transition-colors cursor-pointer"
-          >
-            <ListChecks className="w-4 h-4" />
-            <span>MCQ Bank</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('courses')}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-300 hover:border-slate-400 bg-white text-slate-800 text-sm font-bold transition-colors cursor-pointer"
-          >
-            <GraduationCap className="w-4 h-4" />
-            <span>All Courses</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('gpa-calculator')}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-300 hover:border-slate-400 bg-white text-slate-800 text-sm font-bold transition-colors cursor-pointer"
-          >
-            <Calculator className="w-4 h-4" />
-            <span>GPA Calculator</span>
-          </button>
+          {(
+            [
+              { href: '/', label: 'Go to Homepage', Icon: Home, action: onNavigateHome, cls: 'bg-[#0B1526] hover:bg-blue-700 text-white' },
+              { href: '/prep-hub', label: 'Prep Hub', Icon: BookOpen, action: onOpenMidtermPrep, cls: 'bg-blue-600 hover:bg-blue-500 text-white' },
+              { href: '/mcqs', label: 'Demo Exam', Icon: ListChecks, action: () => onNavigate('mcqs'), cls: 'border border-slate-300 hover:border-slate-400 bg-white text-slate-800' },
+              { href: '/courses', label: 'All Courses', Icon: GraduationCap, action: () => onNavigate('courses'), cls: 'border border-slate-300 hover:border-slate-400 bg-white text-slate-800' },
+              { href: '/gpa-calculator', label: 'GPA Calculator', Icon: Calculator, action: () => onNavigate('gpa-calculator'), cls: 'border border-slate-300 hover:border-slate-400 bg-white text-slate-800' }
+            ] as const
+          ).map(({ href, label, Icon, action, cls }) => (
+            <a
+              key={href}
+              href={href}
+              onClick={(e) => {
+                if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  action();
+                }
+              }}
+              className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[44px] rounded-xl text-sm font-bold transition-colors cursor-pointer ${cls}`}
+            >
+              <Icon className="w-4 h-4" />
+              <span>{label}</span>
+            </a>
+          ))}
         </div>
       </section>
 
@@ -187,24 +172,34 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
         <h2 className="text-sm font-bold text-slate-950">Popular right now</h2>
         <div className="flex flex-wrap gap-2">
           {POPULAR_COURSES.map((code) => (
-            <button
+            <a
               key={code}
-              type="button"
-              onClick={() => onSelectCourse(code)}
-              className="px-4 py-2.5 rounded-full border border-slate-300 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 text-slate-800 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+              href={`/courses/${code.toLowerCase()}`}
+              onClick={(e) => {
+                if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  onSelectCourse(code);
+                }
+              }}
+              className="px-4 min-h-[44px] inline-flex items-center rounded-full border border-slate-300 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 text-slate-800 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
             >
               {code}
-            </button>
+            </a>
           ))}
         </div>
-        <button
-          type="button"
-          onClick={onOpenMidtermPrep}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:underline cursor-pointer"
+        <a
+          href="/prep-hub"
+          onClick={(e) => {
+            if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+              e.preventDefault();
+              onOpenMidtermPrep();
+            }
+          }}
+          className="inline-flex items-center gap-1.5 min-h-[44px] text-xs font-semibold text-blue-700 hover:underline cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Browse all {getAllMidtermPrepEntries().length.toLocaleString()} midterm packs</span>
-        </button>
+        </a>
       </section>
     </div>
   );

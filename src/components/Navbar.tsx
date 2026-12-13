@@ -26,13 +26,12 @@ import {
   Flame
 } from 'lucide-react';
 import { EASE_OUT_EXPO } from './MotionPrimitives';
-import { mcqSets } from '../data/mcqs';
 import { subjectiveSets } from '../data/subjective';
 import coursesData from '../data/courses.json';
 import { getAllMidtermPrepEntries } from '../utils/midtermPrep';
 import { TOTAL_RESOURCES_FALLBACK } from '../utils/libraryStats';
+import { DEMO_EXAM_QUESTION_COUNT_TOTAL } from './demo-exam/stats';
 
-const TOTAL_MCQ_QS = mcqSets.reduce((sum, s) => sum + s.questions.length, 0);
 const TOTAL_SUB_QS = subjectiveSets.reduce((sum, s) => sum + s.questions.length, 0);
 
 interface NavbarProps {
@@ -72,11 +71,43 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, []);
 
   const handleNavClick = (page: string, e?: React.MouseEvent) => {
+    // Only intercept a plain left click. Ctrl/Cmd/Shift/Alt-click and
+    // middle-click must keep their native open-in-new-tab behaviour.
+    if (e && (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) return;
     if (e) e.preventDefault();
     onNavigate(page);
     setMobileMenuOpen(false);
     setMoreDropdownOpen(false);
     setToolsDropdownOpen(false);
+  };
+
+  // Global search entry: go home (where the hero search lives), then
+  // focus the hero input. If already home, just focus it.
+  const handleSearchClick = () => {
+    const alreadyHome = currentPage === 'home';
+    if (!alreadyHome) onNavigate('home');
+    setMobileMenuOpen(false);
+    setMoreDropdownOpen(false);
+    setToolsDropdownOpen(false);
+    window.setTimeout(
+      () => {
+        const input = document.getElementById('hero-search-input');
+        input?.focus({ preventScroll: false });
+        input?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      },
+      alreadyHome ? 0 : 350
+    );
+  };
+
+  // Selected-count pill: jump to the multi-download bar (or page bottom
+  // if the bar has no id / is not mounted).
+  const handleSelectedPillClick = () => {
+    const bar = document.getElementById('multi-download-bar');
+    if (bar) {
+      bar.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    } else {
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+    }
   };
 
   useEffect(() => {
@@ -135,6 +166,18 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'past-papers', label: 'Past Papers', href: '/past-papers' }
   ];
 
+  // Secondary quick-nav strip shown below xl, where the primary nav is
+  // hidden — the main sections stay one tap away at every width.
+  const quickLinks = [
+    { id: 'prep-hub', label: 'Prep Hub', href: '/prep-hub' },
+    { id: 'mcqs', label: 'Demo Exam', href: '/mcqs' },
+    { id: 'study-guides', label: 'Study Guides', href: '/study-guides' },
+    { id: 'past-papers', label: 'Past Papers', href: '/past-papers' },
+    { id: 'courses', label: 'Courses', href: '/courses' },
+    { id: 'subjective', label: 'Subjective', href: '/subjective' },
+    { id: 'handbook', label: 'Handbook', href: '/handbook' }
+  ];
+
   const toolsItems = [
     {
       id: 'assignment-guide',
@@ -188,7 +231,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           : 'border-slate-200/80'
       }`}
     >
-      <div className="max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-6 h-16 flex items-center justify-between gap-3 xl:gap-3 2xl:gap-4">
+      <div className="max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1520px] mx-auto px-3 sm:px-6 lg:px-8 xl:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3 xl:gap-3 2xl:gap-4">
         {/* Zone 1: Brand Wordmark */}
         <motion.a
           href="/"
@@ -214,6 +257,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 key={link.id}
                 href={link.href}
                 onClick={(e) => handleNavClick(link.id, e)}
+                aria-current={active ? 'page' : undefined}
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.96 }}
                 className={`relative py-2 px-0.5 text-[13px] 2xl:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
@@ -281,6 +325,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       whileHover={{ x: 3 }}
                       href={item.href}
                       onClick={(e) => handleNavClick(item.id, e)}
+                      aria-current={currentPage === item.id ? 'page' : undefined}
                       className={`w-full p-2.5 rounded-lg flex items-start gap-3 transition-colors text-left ${
                         currentPage === item.id ? 'bg-slate-100 text-slate-950' : 'hover:bg-slate-50 text-slate-700'
                       }`}
@@ -341,6 +386,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     whileHover={{ x: 3 }}
                     href="/security"
                     onClick={(e) => handleNavClick('security', e)}
+                    aria-current={currentPage === 'security' ? 'page' : undefined}
                     className={`w-full p-2.5 rounded-lg flex items-start gap-3 transition-colors text-left ${
                       currentPage === 'security' ? 'bg-slate-100 text-slate-950' : 'hover:bg-slate-50 text-slate-700'
                     }`}
@@ -356,6 +402,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     whileHover={{ x: 3 }}
                     href="/about"
                     onClick={(e) => handleNavClick('about', e)}
+                    aria-current={currentPage === 'about' ? 'page' : undefined}
                     className={`w-full p-2.5 rounded-lg flex items-start gap-3 transition-colors text-left ${
                       currentPage === 'about' ? 'bg-slate-100 text-slate-950' : 'hover:bg-slate-50 text-slate-700'
                     }`}
@@ -371,6 +418,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     whileHover={{ x: 3 }}
                     href="/sitemap"
                     onClick={(e) => handleNavClick('sitemap', e)}
+                    aria-current={currentPage === 'sitemap' ? 'page' : undefined}
                     className={`w-full p-2.5 rounded-lg flex items-start gap-3 transition-colors text-left ${
                       currentPage === 'sitemap' ? 'bg-slate-100 text-slate-950' : 'hover:bg-slate-50 text-slate-700'
                     }`}
@@ -388,6 +436,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     whileHover={{ x: 3 }}
                     href="/disclaimer"
                     onClick={(e) => handleNavClick('disclaimer', e)}
+                    aria-current={currentPage === 'disclaimer' ? 'page' : undefined}
                     className={`w-full p-2 rounded-lg flex items-center gap-2.5 text-xs font-medium transition-colors text-slate-600 hover:text-slate-900 hover:bg-slate-50 ${
                       currentPage === 'disclaimer' ? 'text-slate-950 font-semibold bg-slate-100' : ''
                     }`}
@@ -402,21 +451,35 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         {/* Zone 3: Theme Toggle, Single Primary Action & Mobile Menu Button */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <AnimatePresence>
             {selectedCount > 0 && (
-              <motion.div
+              <motion.button
+                type="button"
+                onClick={handleSelectedPillClick}
                 initial={{ opacity: 0, scale: 0.85, y: 4 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.85, y: 4 }}
                 transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold tabular-nums"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold tabular-nums cursor-pointer"
+                aria-label={`${selectedCount} selected — go to download bar`}
               >
                 <Download className="w-3.5 h-3.5 text-amber-700" />
                 <span>{selectedCount}<span className="hidden sm:inline"> Selected</span></span>
-              </motion.div>
+              </motion.button>
             )}
           </AnimatePresence>
+
+          {/* Global search entry — visible at every width. */}
+          <motion.button
+            whileTap={{ scale: 0.94 }}
+            type="button"
+            onClick={handleSearchClick}
+            className="flex items-center justify-center min-h-[44px] min-w-[44px] rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-colors cursor-pointer shrink-0"
+            aria-label="Search subjects and files"
+          >
+            <Search className="w-5 h-5" />
+          </motion.button>
 
           {/* Fun animated sun/moon theme toggle — visible on desktop
               and phone; 44px tall for a thumb-friendly tap target. */}
@@ -446,6 +509,34 @@ export const Navbar: React.FC<NavbarProps> = ({
           </motion.button>
         </div>
       </div>
+
+      {/* Quick-nav strip (below xl only): primary nav is hidden there,
+          so the main sections stay visible and one tap away. */}
+      <nav className="xl:hidden border-t border-slate-200/80 bg-white" aria-label="Quick Navigation">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center gap-2 overflow-x-auto scrollbar-none">
+          {quickLinks.map((link) => {
+            const active =
+              currentPage === link.id ||
+              (link.id === 'prep-hub' && currentPage === 'midterm-doc') ||
+              (link.id === 'study-guides' && currentPage === 'study-guide');
+            return (
+              <a
+                key={link.id}
+                href={link.href}
+                onClick={(e) => handleNavClick(link.id, e)}
+                aria-current={active ? 'page' : undefined}
+                className={`inline-flex items-center min-h-[44px] px-3.5 rounded-full border text-[13px] whitespace-nowrap shrink-0 transition-colors ${
+                  active
+                    ? 'bg-blue-50 text-blue-800 border-blue-200 font-semibold'
+                    : 'bg-slate-50 text-slate-700 border-slate-200 font-medium hover:bg-slate-100 hover:text-slate-950'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
+        </div>
+      </nav>
 
       {/* Smooth Scroll Reading Progress Bar */}
       <motion.div
@@ -501,13 +592,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <a
                     href="/"
                     onClick={(e) => handleNavClick('home', e)}
+                    aria-current={(currentPage === 'home') ? 'page' : undefined}
                     className={`w-full min-h-[44px] px-3 py-2.5 rounded-lg text-sm font-medium flex items-center justify-between transition-colors ${
-                      currentPage === 'home' ? 'bg-slate-100 text-slate-950 font-semibold' : 'text-slate-700 hover:bg-slate-50'
+                      currentPage === 'home' ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]' : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     <span className="flex items-center gap-3">
                       <Search className="w-4 h-4 text-slate-500" />
-                      <span>Search Library</span>
+                      <span>Library</span>
                     </span>
                     <span className="text-xs font-mono text-slate-500 tabular-nums">{TOTAL_RESOURCES_FALLBACK.toLocaleString()}</span>
                   </a>
@@ -515,13 +607,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <a
                     href="/courses"
                     onClick={(e) => handleNavClick('courses', e)}
+                    aria-current={(currentPage === 'courses') ? 'page' : undefined}
                     className={`w-full min-h-[44px] px-3 py-2.5 rounded-lg text-sm font-medium flex items-center justify-between transition-colors ${
-                      currentPage === 'courses' ? 'bg-slate-100 text-slate-950 font-semibold' : 'text-slate-700 hover:bg-slate-50'
+                      currentPage === 'courses' ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]' : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     <span className="flex items-center gap-3">
                       <BookOpen className="w-4 h-4 text-slate-500" />
-                      <span>Course Directory</span>
+                      <span>Courses</span>
                     </span>
                     <span className="text-xs font-mono text-slate-500 tabular-nums">{coursesData.length}</span>
                   </a>
@@ -529,9 +622,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <a
                     href="/prep-hub"
                     onClick={(e) => handleNavClick('prep-hub', e)}
+                    aria-current={(currentPage === 'prep-hub' || currentPage === 'midterm-doc') ? 'page' : undefined}
                     className={`w-full min-h-[44px] px-3 py-2.5 rounded-lg text-sm font-medium flex items-center justify-between transition-colors ${
                       currentPage === 'prep-hub' || currentPage === 'midterm-doc'
-                        ? 'bg-slate-100 text-slate-950 font-semibold'
+                        ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]'
                         : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
@@ -543,10 +637,27 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </a>
 
                   <a
+                    href="/study-guides"
+                    onClick={(e) => handleNavClick('study-guides', e)}
+                    aria-current={(currentPage === 'study-guides' || currentPage === 'study-guide') ? 'page' : undefined}
+                    className={`w-full min-h-[44px] px-3 py-2.5 rounded-lg text-sm font-medium flex items-center justify-between transition-colors ${
+                      currentPage === 'study-guides' || currentPage === 'study-guide'
+                        ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]'
+                        : 'text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    <span className="flex items-center gap-3">
+                      <BookOpen className="w-4 h-4 text-blue-700" />
+                      <span>Study Guides</span>
+                    </span>
+                  </a>
+
+                  <a
                     href="/mcqs"
                     onClick={(e) => handleNavClick('mcqs', e)}
+                    aria-current={(currentPage === 'mcqs') ? 'page' : undefined}
                     className={`w-full min-h-[44px] px-3 py-2.5 rounded-lg text-sm font-medium flex items-center justify-between transition-colors ${
-                      currentPage === 'mcqs' ? 'bg-slate-100 text-slate-950 font-semibold' : 'text-slate-700 hover:bg-slate-50'
+                      currentPage === 'mcqs' ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]' : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     <span className="flex items-center gap-3">
@@ -554,20 +665,21 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <span>Demo Exam</span>
                     </span>
                     <span className="text-xs font-mono text-slate-500 tabular-nums">
-                      {TOTAL_MCQ_QS.toLocaleString()} Qs
+                      {DEMO_EXAM_QUESTION_COUNT_TOTAL.toLocaleString()} Qs
                     </span>
                   </a>
 
                   <a
                     href="/subjective"
                     onClick={(e) => handleNavClick('subjective', e)}
+                    aria-current={(currentPage === 'subjective') ? 'page' : undefined}
                     className={`w-full min-h-[44px] px-3 py-2.5 rounded-lg text-sm font-medium flex items-center justify-between transition-colors ${
-                      currentPage === 'subjective' ? 'bg-slate-100 text-slate-950 font-semibold' : 'text-slate-700 hover:bg-slate-50'
+                      currentPage === 'subjective' ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]' : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     <span className="flex items-center gap-3">
                       <Flame className="w-4 h-4 text-amber-600" />
-                      <span>Subjective Fast-Prep</span>
+                      <span>Subjective</span>
                     </span>
                     <span className="text-xs font-mono text-slate-500 tabular-nums">
                       {TOTAL_SUB_QS} Qs
@@ -577,8 +689,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <a
                     href="/past-papers"
                     onClick={(e) => handleNavClick('past-papers', e)}
+                    aria-current={(currentPage === 'past-papers') ? 'page' : undefined}
                     className={`w-full min-h-[44px] px-3 py-2.5 rounded-lg text-sm font-medium flex items-center justify-between transition-colors ${
-                      currentPage === 'past-papers' ? 'bg-slate-100 text-slate-950 font-semibold' : 'text-slate-700 hover:bg-slate-50'
+                      currentPage === 'past-papers' ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]' : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     <span className="flex items-center gap-3">
@@ -591,8 +704,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <a
                     href="/vu-assignment-solution-2026"
                     onClick={(e) => handleNavClick('assignment-guide', e)}
+                    aria-current={(currentPage === 'assignment-guide') ? 'page' : undefined}
                     className={`w-full min-h-[44px] px-3 py-2.5 rounded-lg text-sm font-medium flex items-center justify-between transition-colors ${
-                      currentPage === 'assignment-guide' ? 'bg-slate-100 text-slate-950 font-semibold' : 'text-slate-700 hover:bg-slate-50'
+                      currentPage === 'assignment-guide' ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]' : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     <span className="flex items-center gap-3">
@@ -611,8 +725,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <a
                     href="/handbook"
                     onClick={(e) => handleNavClick('handbook', e)}
+                    aria-current={(currentPage === 'handbook') ? 'page' : undefined}
                     className={`w-full min-h-[44px] px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-3 ${
-                      currentPage === 'handbook' ? 'bg-slate-100 text-slate-950 font-semibold' : 'text-slate-700 hover:bg-slate-50'
+                      currentPage === 'handbook' ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]' : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     <GraduationCap className="w-4 h-4 text-slate-500 shrink-0" />
@@ -622,8 +737,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <a
                     href="/simulator"
                     onClick={(e) => handleNavClick('simulator', e)}
+                    aria-current={(currentPage === 'simulator') ? 'page' : undefined}
                     className={`w-full min-h-[44px] px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-3 ${
-                      currentPage === 'simulator' ? 'bg-slate-100 text-slate-950 font-semibold' : 'text-slate-700 hover:bg-slate-50'
+                      currentPage === 'simulator' ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]' : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     <Calculator className="w-4 h-4 text-slate-500 shrink-0" />
@@ -633,8 +749,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <a
                     href="/gpa-calculator"
                     onClick={(e) => handleNavClick('gpa-calculator', e)}
+                    aria-current={(currentPage === 'gpa-calculator') ? 'page' : undefined}
                     className={`w-full min-h-[44px] px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-3 ${
-                      currentPage === 'gpa-calculator' ? 'bg-slate-100 text-slate-950 font-semibold' : 'text-slate-700 hover:bg-slate-50'
+                      currentPage === 'gpa-calculator' ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]' : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     <Award className="w-4 h-4 text-slate-500 shrink-0" />
@@ -644,8 +761,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <a
                     href="/datesheet-guide"
                     onClick={(e) => handleNavClick('datesheet-guide', e)}
+                    aria-current={(currentPage === 'datesheet-guide') ? 'page' : undefined}
                     className={`w-full min-h-[44px] px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-3 ${
-                      currentPage === 'datesheet-guide' ? 'bg-slate-100 text-slate-950 font-semibold' : 'text-slate-700 hover:bg-slate-50'
+                      currentPage === 'datesheet-guide' ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]' : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     <Calendar className="w-4 h-4 text-slate-500 shrink-0" />
@@ -655,8 +773,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <a
                     href="/cs619-guide"
                     onClick={(e) => handleNavClick('cs619-guide', e)}
+                    aria-current={(currentPage === 'cs619-guide') ? 'page' : undefined}
                     className={`w-full min-h-[44px] px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-3 ${
-                      currentPage === 'cs619-guide' ? 'bg-slate-100 text-slate-950 font-semibold' : 'text-slate-700 hover:bg-slate-50'
+                      currentPage === 'cs619-guide' ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]' : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     <FolderGit2 className="w-4 h-4 text-slate-500 shrink-0" />
@@ -672,8 +791,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <a
                     href="/security"
                     onClick={(e) => handleNavClick('security', e)}
+                    aria-current={(currentPage === 'security') ? 'page' : undefined}
                     className={`w-full min-h-[44px] px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-3 ${
-                      currentPage === 'security' ? 'bg-slate-100 text-slate-950 font-semibold' : 'text-slate-700 hover:bg-slate-50'
+                      currentPage === 'security' ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]' : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     <ShieldCheck className="w-4 h-4 text-slate-500 shrink-0" />
@@ -683,8 +803,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <a
                     href="/about"
                     onClick={(e) => handleNavClick('about', e)}
+                    aria-current={(currentPage === 'about') ? 'page' : undefined}
                     className={`w-full min-h-[44px] px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-3 ${
-                      currentPage === 'about' ? 'bg-slate-100 text-slate-950 font-semibold' : 'text-slate-700 hover:bg-slate-50'
+                      currentPage === 'about' ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]' : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     <Building2 className="w-4 h-4 text-slate-500 shrink-0" />
@@ -694,8 +815,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <a
                     href="/sitemap"
                     onClick={(e) => handleNavClick('sitemap', e)}
+                    aria-current={(currentPage === 'sitemap') ? 'page' : undefined}
                     className={`w-full min-h-[44px] px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-3 ${
-                      currentPage === 'sitemap' ? 'bg-slate-100 text-slate-950 font-semibold' : 'text-slate-700 hover:bg-slate-50'
+                      currentPage === 'sitemap' ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]' : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     <Network className="w-4 h-4 text-slate-500 shrink-0" />
@@ -705,8 +827,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <a
                     href="/disclaimer"
                     onClick={(e) => handleNavClick('disclaimer', e)}
+                    aria-current={(currentPage === 'disclaimer') ? 'page' : undefined}
                     className={`w-full min-h-[44px] px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-3 ${
-                      currentPage === 'disclaimer' ? 'bg-slate-100 text-slate-950 font-semibold' : 'text-slate-700 hover:bg-slate-50'
+                      currentPage === 'disclaimer' ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]' : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     <HelpCircle className="w-4 h-4 text-slate-500 shrink-0" />

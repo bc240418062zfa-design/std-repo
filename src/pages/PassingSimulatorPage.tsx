@@ -112,7 +112,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
       code: selectedCourseCode,
       title: 'Selected VU Course',
       faculty: 'Computer Science & IT',
-      fileCount: 50
+      fileCount: 0
     };
   }, [selectedCourseCode]);
 
@@ -452,7 +452,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.94 }}
               onClick={() => applyScorePreset('high')}
-              className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 transition-colors cursor-pointer border border-emerald-200"
+              className="px-3 min-h-[44px] inline-flex items-center rounded-lg text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 transition-colors cursor-pointer border border-emerald-200"
             >
               High Performer (4.0)
             </motion.button>
@@ -461,7 +461,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.94 }}
               onClick={() => applyScorePreset('average')}
-              className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-800 transition-colors cursor-pointer border border-blue-200"
+              className="px-3 min-h-[44px] inline-flex items-center rounded-lg text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-800 transition-colors cursor-pointer border border-blue-200"
             >
               Average Student
             </motion.button>
@@ -470,7 +470,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.94 }}
               onClick={() => applyScorePreset('borderline')}
-              className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 transition-colors cursor-pointer border border-amber-200"
+              className="px-3 min-h-[44px] inline-flex items-center rounded-lg text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 transition-colors cursor-pointer border border-amber-200"
             >
               Borderline Passing
             </motion.button>
@@ -479,7 +479,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.94 }}
               onClick={() => applyScorePreset('zeroMid')}
-              className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-800 transition-colors cursor-pointer border border-rose-200"
+              className="px-3 min-h-[44px] inline-flex items-center rounded-lg text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-800 transition-colors cursor-pointer border border-rose-200"
             >
               Missed Midterm
             </motion.button>
@@ -574,7 +574,10 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
               <h3 className="text-sm font-bold text-[#0D1B2A]">{selectedCourse.title}</h3>
             </div>
             <p className="text-[12px] text-slate-600">
-              Department: {selectedCourse.faculty} · Available Solved Files: {selectedCourse.fileCount || 50}+
+              Department: {selectedCourse.faculty}
+              {(selectedCourse.fileCount ?? 0) > 0 && (
+                <> · Available Solved Files: {selectedCourse.fileCount}</>
+              )}
             </p>
           </div>
 
@@ -1260,6 +1263,15 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
           </StaggerItem>
         </StaggerGrid>
       </ScrollReveal>
+
+      {/* Next steps */}
+      <nav aria-label="Next steps" className="flex flex-wrap items-center gap-2">
+        <span className="text-xs font-bold text-slate-500 uppercase tracking-wider mr-1">Next steps:</span>
+        <a href="/gpa-calculator" className="inline-flex items-center px-4 min-h-[44px] rounded-xl bg-white border border-[#DDD6C8] hover:border-blue-700 text-slate-800 text-xs font-bold transition-colors">GPA &amp; CGPA Calculator</a>
+        <a href="/handbook" className="inline-flex items-center px-4 min-h-[44px] rounded-xl bg-white border border-[#DDD6C8] hover:border-blue-700 text-slate-800 text-xs font-bold transition-colors">VU Student Handbook</a>
+        <a href="/prep-hub" className="inline-flex items-center px-4 min-h-[44px] rounded-xl bg-white border border-[#DDD6C8] hover:border-blue-700 text-slate-800 text-xs font-bold transition-colors">Prep Hub Packs</a>
+        <a href="/courses" className="inline-flex items-center px-4 min-h-[44px] rounded-xl bg-white border border-[#DDD6C8] hover:border-blue-700 text-slate-800 text-xs font-bold transition-colors">All Courses</a>
+      </nav>
     </div>
   );
 };

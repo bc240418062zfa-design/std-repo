@@ -243,7 +243,7 @@ const ROUTES: RouteSEO[] = [
                 ${c.code} – ${c.title}
               </a>
               <div style="color: #64748b; font-size: 0.85rem; margin-top: 0.35rem;">
-                Faculty: <strong>${c.faculty}</strong> • ${c.fileCount > 0 ? `${c.fileCount} Verified Files` : 'Midterm Prep 2026 Question Banks'}
+                Faculty: <strong>${c.faculty}</strong> • ${c.fileCount > 0 ? `${c.fileCount} Verified File${c.fileCount === 1 ? '' : 's'}` : 'Midterm Prep 2026 Question Banks'}
               </div>
               <div style="margin-top: 0.75rem; font-size: 0.8rem; color: #0284c7;">
                 <a href="/courses/${c.code.toLowerCase()}" style="text-decoration: underline; color: #0284c7; margin-right: 0.75rem;">Study Archive</a>
@@ -406,7 +406,7 @@ const ROUTES: RouteSEO[] = [
                 ${c.code} Past Papers &amp; Solved Files
               </a>
               <div style="color: #64748b; font-size: 0.85rem; margin-top: 0.25rem;">
-                ${c.fileCount} Verified Files • Midterm &amp; Final
+                ${c.fileCount} Verified File${c.fileCount === 1 ? '' : 's'} • Midterm &amp; Final
               </div>
             </div>
           `).join('')}

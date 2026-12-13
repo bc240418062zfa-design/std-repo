@@ -73,6 +73,8 @@ export const Hero: React.FC<HeroProps> = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [hintIndex, setHintIndex] = useState(0);
+  // Rotating hints are noise on touch / small screens — static there.
+  const [staticHint, setStaticHint] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -86,11 +88,20 @@ export const Hero: React.FC<HeroProps> = ({
   const contentOpacity = useTransform(scrollYProgress, [0, 0.92], [1, 0.85]);
 
   useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px), (pointer: coarse)');
+    const update = () => setStaticHint(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  useEffect(() => {
+    if (staticHint) return;
     const interval = setInterval(() => {
       setHintIndex((prev) => (prev + 1) % ROTATING_HINTS.length);
     }, 4200);
     return () => clearInterval(interval);
-  }, []);
+  }, [staticHint]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -316,6 +327,7 @@ export const Hero: React.FC<HeroProps> = ({
                 </motion.div>
 
                 <input
+                  id="hero-search-input"
                   ref={inputRef}
                   type="text"
                   value={query}
@@ -324,7 +336,7 @@ export const Hero: React.FC<HeroProps> = ({
                     setShowSuggestions(true);
                   }}
                   onFocus={() => setShowSuggestions(true)}
-                  placeholder={ROTATING_HINTS[hintIndex]}
+                  placeholder={staticHint ? 'Search subject code — e.g. CS201 midterm' : ROTATING_HINTS[hintIndex]}
                   className="w-full py-2.5 px-1 text-base text-slate-900 placeholder-slate-400 focus:outline-none bg-transparent font-medium"
                   aria-label="Search academic study resources"
                 />
@@ -473,8 +485,8 @@ export const Hero: React.FC<HeroProps> = ({
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-slate-500">
-              <span className="text-slate-500">Quick courses:</span>
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-slate-400">
+              <span className="text-slate-400">Quick courses:</span>
               {popularCourses.map((c) => (
                 <motion.button
                   key={c}
@@ -501,6 +513,7 @@ export const Hero: React.FC<HeroProps> = ({
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
               {onOpenMcqs && (
                 <SpotlightCard
+                  href="/mcqs"
                   onClick={onOpenMcqs}
                   spotlightColor="rgba(56, 189, 248, 0.16)"
                   className="group glass-panel-dark rounded-2xl p-5 sm:p-6 text-left transition-colors hover:border-sky-400/60 cursor-pointer flex flex-col justify-between min-h-[168px] sm:min-h-[188px]"
@@ -524,7 +537,7 @@ export const Hero: React.FC<HeroProps> = ({
                     </div>
                   </div>
                   <div className="pt-4 mt-4 border-t border-white/10 flex items-center justify-between text-xs">
-                    <span className="font-mono text-[12px] text-slate-500">28 MCQs · 28 Minutes · Free</span>
+                    <span className="font-mono text-[12px] text-slate-400">28 MCQs · 28 Minutes · Free</span>
                     <span className="font-semibold text-sky-300 group-hover:text-white inline-flex items-center gap-1">
                       <span>Launch</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1" />
@@ -535,6 +548,7 @@ export const Hero: React.FC<HeroProps> = ({
 
               {onOpenSubjective && (
                 <SpotlightCard
+                  href="/subjective"
                   onClick={onOpenSubjective}
                   spotlightColor="rgba(217, 119, 6, 0.18)"
                   className="group glass-panel-dark rounded-2xl p-5 sm:p-6 text-left transition-colors hover:border-amber-400/60 cursor-pointer flex flex-col justify-between min-h-[168px] sm:min-h-[188px]"
@@ -558,7 +572,7 @@ export const Hero: React.FC<HeroProps> = ({
                     </div>
                   </div>
                   <div className="pt-4 mt-4 border-t border-white/10 flex items-center justify-between text-xs">
-                    <span className="font-mono text-[12px] text-slate-500">Hooks · Rubric · Drill</span>
+                    <span className="font-mono text-[12px] text-slate-400">Hooks · Rubric · Drill</span>
                     <span className="font-semibold text-amber-300 group-hover:text-white inline-flex items-center gap-1">
                       <span>Fast-Prep</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1" />
@@ -572,6 +586,7 @@ export const Hero: React.FC<HeroProps> = ({
             <div className="lg:col-span-5 flex flex-col justify-between gap-4">
               {onOpenPastPapers && (
                 <SpotlightCard
+                  href="/past-papers"
                   onClick={onOpenPastPapers}
                   spotlightColor="rgba(52, 211, 153, 0.14)"
                   className="group glass-panel-dark rounded-2xl p-4 sm:p-5 text-left transition-colors hover:border-emerald-400/55 cursor-pointer flex items-center justify-between gap-4 flex-1 min-h-[168px] lg:min-h-0"
@@ -598,6 +613,7 @@ export const Hero: React.FC<HeroProps> = ({
 
               {onOpenSimulator && (
                 <SpotlightCard
+                  href="/simulator"
                   onClick={onOpenSimulator}
                   spotlightColor="rgba(56, 189, 248, 0.14)"
                   className="group glass-panel-dark rounded-2xl p-4 sm:p-5 text-left transition-colors hover:border-sky-400/55 cursor-pointer flex items-center justify-between gap-4 flex-1 min-h-[168px] lg:min-h-0"

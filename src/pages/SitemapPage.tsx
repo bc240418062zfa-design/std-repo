@@ -24,7 +24,9 @@ import {
 import { ScrollReveal, StaggerGrid, StaggerItem, SpotlightCard, EASE_OUT_EXPO } from '../components/MotionPrimitives';
 import { CelestialPageHeader } from '../components/CelestialBackdrop';
 import { getAllMidtermPrepEntries, getMidtermCoursesGrouped } from '../utils/midtermPrep';
-import { TOTAL_RESOURCES_FALLBACK } from '../utils/libraryStats';
+import { TOTAL_RESOURCES_FALLBACK, RESOURCE_TYPE_COUNTS_FALLBACK } from '../utils/libraryStats';
+import { DEMO_EXAM_QUESTION_COUNT_TOTAL, DEMO_EXAM_SUBJECT_COUNT } from '../components/demo-exam/stats';
+import { subjectiveSets } from '../data/subjective';
 import studyGuidesIndex from '../../public/study-guides/_index.json';
 
 interface SitemapPageProps {
@@ -52,6 +54,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
     return Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0]));
   }, [courses, sitemapSearch]);
 
+  const facultyCount = new Set(courses.map((c) => c.faculty || 'General Studies')).size;
   const midtermPackCount = getAllMidtermPrepEntries().length;
   const midtermCourseCount = getMidtermCoursesGrouped().length;
 
@@ -66,7 +69,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
     {
       id: 'home',
       title: 'Search Catalog & Library',
-      description: 'Explore 28,328+ study documents with full-text search, filter by format, solved papers, and download.',
+      description: `Explore ${TOTAL_RESOURCES_FALLBACK.toLocaleString()}+ study documents with full-text search, filter by format, solved papers, and download.`,
       icon: Search,
       iconBg: 'bg-blue-50 text-blue-600',
       hoverBorder: 'hover:border-blue-400',
@@ -76,7 +79,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
     {
       id: 'courses',
       title: `Course Directory (${courses.length})`,
-      description: 'Full directory of {courses.length} courses categorized by CS, Math, Management, Economics, and Mass Media.',
+      description: `Full directory of ${courses.length} courses categorized by CS, Math, Management, Economics, and Mass Media.`,
       icon: BookOpen,
       iconBg: 'bg-[#F3EFE6] text-[#0D1B2A]',
       hoverBorder: 'hover:border-blue-700',
@@ -95,8 +98,8 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
     },
     {
       id: 'mcqs',
-      title: 'Interactive MCQs Bank & Live Mids Practice',
-      description: 'Practice 1,112+ online subject MCQs, 45s mock exams, and browse 3,256 MCQ files & 5,733 live quiz files.',
+      title: 'Demo Exam & Interactive MCQs Practice',
+      description: `Practice ${DEMO_EXAM_QUESTION_COUNT_TOTAL.toLocaleString()} MCQs across ${DEMO_EXAM_SUBJECT_COUNT} subjects in the Demo Exam (28-minute mock, Full Practice & Instant Feedback), and browse ${(RESOURCE_TYPE_COUNTS_FALLBACK.MCQFILE || 0).toLocaleString()} MCQ files & ${(RESOURCE_TYPE_COUNTS_FALLBACK.QUIZ || 0).toLocaleString()} live quiz files.`,
       icon: ListChecks,
       iconBg: 'bg-sky-50 text-blue-700',
       hoverBorder: 'hover:border-blue-700',
@@ -106,7 +109,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
     {
       id: 'subjective',
       title: 'Subjective Fast-Learning Studio (2/3/5 Marks)',
-      description: '10-second memory hooks, examiner rubrics, cram sheets, and write-compare drills across {courses.length} subject hubs.',
+      description: `10-second memory hooks, examiner rubrics, cram sheets, and write-compare drills across ${subjectiveSets.length} subjective studios.`,
       icon: Flame,
       iconBg: 'bg-amber-50 text-amber-700',
       hoverBorder: 'hover:border-amber-600',
@@ -116,7 +119,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
     {
       id: 'past-papers',
       title: 'Solved Past Papers (Moaaz & Waqar Siddhu)',
-      description: 'Access 3,877 Midterm & 7,361 Final-Term solved past paper archives plus student exam memories.',
+      description: `Access ${(RESOURCE_TYPE_COUNTS_FALLBACK.MIDTERM || 0).toLocaleString()} Midterm & ${(RESOURCE_TYPE_COUNTS_FALLBACK.FINALTERM || 0).toLocaleString()} Final-Term solved past paper archives plus student exam memories.`,
       icon: Files,
       iconBg: 'bg-emerald-50 text-emerald-700',
       hoverBorder: 'hover:border-emerald-700',
@@ -222,7 +225,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
       <CelestialPageHeader
         kickerIcon={<Network className="w-4 h-4" />}
         kickerText="Portal & Curriculum Directory"
-        badgeText={`${courses.length} Courses · 27 Faculties`}
+        badgeText={`${courses.length} Courses · ${facultyCount} Faculties`}
         title={
           <>
             Academic Curriculum &amp;{' '}
@@ -231,7 +234,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
             </span>
           </>
         }
-        description="Quickly navigate all sections of the MIHORA STUDY LIBRARY, including the VU Student Handbook, all {courses.length}+ Virtual University courses, exam passing simulator, student trust guarantees, and academic guidelines."
+        description={`Quickly navigate all sections of the MIHORA STUDY LIBRARY, including the VU Student Handbook, all ${courses.length}+ Virtual University courses, exam passing simulator, student trust guarantees, and academic guidelines.`}
       />
 
       {/* Main Portal Section Links */}
@@ -313,7 +316,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#E5E0D5] hover:border-blue-700 hover:text-blue-700 text-slate-700 font-mono transition-colors"
           >
-            <span>Documents Sitemap (28,328 Docs)</span>
+            <span>Documents Sitemap ({TOTAL_RESOURCES_FALLBACK.toLocaleString()} Docs)</span>
             <ExternalLink className="w-3 h-3 text-slate-400" />
           </motion.a>
           <motion.a

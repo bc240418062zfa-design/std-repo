@@ -120,8 +120,11 @@ interface SpotlightCardProps {
   children: React.ReactNode;
   className?: string;
   spotlightColor?: string;
-  onClick?: () => void;
+  onClick?: (e: React.MouseEvent) => void;
   hoverLift?: number;
+  /** When given, the card renders as a real <a href> (keyboard-focusable,
+      open-in-new-tab works); onClick still runs on a plain left click. */
+  href?: string;
 }
 
 export const SpotlightCard: React.FC<SpotlightCardProps> = ({
@@ -129,12 +132,13 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   className = '',
   spotlightColor = 'rgba(37, 99, 235, 0.10)',
   onClick,
-  hoverLift = -5
+  hoverLift = -5,
+  href
 }) => {
   const mouseX = useMotionValue(-300);
   const mouseY = useMotionValue(-300);
 
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     mouseX.set(e.clientX - rect.left);
     mouseY.set(e.clientY - rect.top);
@@ -145,18 +149,20 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
     mouseY.set(-300);
   };
 
+  const handleClick = (e: React.MouseEvent) => {
+    if (href) {
+      // Modified / middle click: let the browser open a new tab and do
+      // not navigate the current page via onClick.
+      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      if (onClick) e.preventDefault();
+    }
+    onClick?.(e);
+  };
+
   const background = useMotionTemplate`radial-gradient(320px circle at ${mouseX}px ${mouseY}px, ${spotlightColor}, transparent 75%)`;
 
-  return (
-    <motion.div
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      onClick={onClick}
-      whileHover={{ y: hoverLift }}
-      whileTap={onClick ? { scale: 0.99 } : undefined}
-      transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
-      className={`celestial-top-glint relative overflow-hidden ${className}`}
-    >
+  const content = (
+    <>
       <motion.div
         className="pointer-events-none absolute inset-0 transition-opacity duration-300 opacity-0 group-hover:opacity-100"
         style={{ background }}
@@ -165,6 +171,39 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
       <div className="relative z-10 h-full flex flex-col justify-between">
         {children}
       </div>
+    </>
+  );
+
+  const sharedClassName = `celestial-top-glint relative overflow-hidden ${href ? 'block focus-visible:ring-2 focus-visible:ring-blue-600' : ''} ${className}`;
+
+  if (href) {
+    return (
+      <motion.a
+        href={href}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+        onClick={handleClick}
+        whileHover={{ y: hoverLift }}
+        whileTap={{ scale: 0.99 }}
+        transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
+        className={sharedClassName}
+      >
+        {content}
+      </motion.a>
+    );
+  }
+
+  return (
+    <motion.div
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      onClick={handleClick}
+      whileHover={{ y: hoverLift }}
+      whileTap={onClick ? { scale: 0.99 } : undefined}
+      transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
+      className={sharedClassName}
+    >
+      {content}
     </motion.div>
   );
 };

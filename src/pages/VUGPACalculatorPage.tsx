@@ -45,16 +45,12 @@ interface VUGPACalculatorPageProps {
 export const VUGPACalculatorPage: React.FC<VUGPACalculatorPageProps> = ({ onSelectCourse }) => {
   // Semester Calculator State
   const [courses, setCourses] = useState<SemesterCourse[]>([
-    { id: '1', name: 'CS101', creditHours: 3, grade: 'A' },
-    { id: '2', name: 'MTH101', creditHours: 3, grade: 'B+' },
-    { id: '3', name: 'ENG101', creditHours: 3, grade: 'A-' },
-    { id: '4', name: 'PAK301', creditHours: 2, grade: 'B' },
-    { id: '5', name: 'ISL202', creditHours: 1, grade: 'A' }
+    { id: '1', name: '', creditHours: 3, grade: '' }
   ]);
 
   // Cumulative CGPA Forecaster State
-  const [prevCgpa, setPrevCgpa] = useState<number>(3.15);
-  const [prevCreditHours, setPrevCreditHours] = useState<number>(36);
+  const [prevCgpa, setPrevCgpa] = useState<number | ''>('');
+  const [prevCreditHours, setPrevCreditHours] = useState<number | ''>('');
 
   // Calculations
   const semesterStats = useMemo(() => {
@@ -79,23 +75,24 @@ export const VUGPACalculatorPage: React.FC<VUGPACalculatorPageProps> = ({ onSele
 
   // Combined Cumulative CGPA
   const cumulativeStats = useMemo(() => {
-    const prevWeighted = (prevCgpa || 0) * (prevCreditHours || 0);
+    const prevCgpaNum = prevCgpa === '' ? 0 : prevCgpa;
+    const prevCreditsNum = prevCreditHours === '' ? 0 : prevCreditHours;
+    const prevWeighted = prevCgpaNum * prevCreditsNum;
     const newWeighted = semesterStats.totalGradePoints;
-    const combinedCredits = (prevCreditHours || 0) + semesterStats.totalCredits;
+    const combinedCredits = prevCreditsNum + semesterStats.totalCredits;
 
     const newCgpa = combinedCredits > 0 ? (prevWeighted + newWeighted) / combinedCredits : 0;
     return {
       combinedCredits,
       newCgpa: Math.round(newCgpa * 100) / 100,
-      diff: Math.round((newCgpa - prevCgpa) * 100) / 100
+      diff: Math.round((newCgpa - prevCgpaNum) * 100) / 100
     };
   }, [prevCgpa, prevCreditHours, semesterStats]);
 
   const addCourse = () => {
-    const nextNum = courses.length + 1;
     setCourses([
       ...courses,
-      { id: Date.now().toString(), name: `Course ${nextNum}`, creditHours: 3, grade: 'B' }
+      { id: Date.now().toString(), name: '', creditHours: 3, grade: '' }
     ]);
   };
 
@@ -109,14 +106,21 @@ export const VUGPACalculatorPage: React.FC<VUGPACalculatorPageProps> = ({ onSele
   };
 
   const resetToDefault = () => {
+    setCourses([{ id: '1', name: '', creditHours: 3, grade: '' }]);
+    setPrevCgpa('');
+    setPrevCreditHours('');
+  };
+
+  const loadExample = () => {
     setCourses([
-      { id: '1', name: 'CS201', creditHours: 3, grade: 'A' },
-      { id: '2', name: 'CS301', creditHours: 3, grade: 'B+' },
-      { id: '3', name: 'MTH202', creditHours: 3, grade: 'B' },
-      { id: '4', name: 'CS302', creditHours: 3, grade: 'A-' }
+      { id: '1', name: 'CS101', creditHours: 3, grade: 'A' },
+      { id: '2', name: 'MTH101', creditHours: 3, grade: 'B+' },
+      { id: '3', name: 'ENG101', creditHours: 3, grade: 'A-' },
+      { id: '4', name: 'PAK301', creditHours: 2, grade: 'B' },
+      { id: '5', name: 'ISL202', creditHours: 1, grade: 'A' }
     ]);
-    setPrevCgpa(3.0);
-    setPrevCreditHours(30);
+    setPrevCgpa(3.15);
+    setPrevCreditHours(36);
   };
 
   return (
@@ -157,8 +161,17 @@ export const VUGPACalculatorPage: React.FC<VUGPACalculatorPageProps> = ({ onSele
                 <motion.button
                   type="button"
                   whileTap={{ scale: 0.94 }}
+                  onClick={loadExample}
+                  className="inline-flex items-center gap-1.5 px-3 min-h-[44px] rounded-lg border border-[#DDD6C8] text-slate-700 hover:text-slate-900 hover:bg-[#FAF8F4] text-xs font-medium transition-colors cursor-pointer"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Load example
+                </motion.button>
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.94 }}
                   onClick={resetToDefault}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#DDD6C8] text-slate-700 hover:text-slate-900 hover:bg-[#FAF8F4] text-xs font-medium transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 min-h-[44px] rounded-lg border border-[#DDD6C8] text-slate-700 hover:text-slate-900 hover:bg-[#FAF8F4] text-xs font-medium transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   Reset
@@ -167,7 +180,7 @@ export const VUGPACalculatorPage: React.FC<VUGPACalculatorPageProps> = ({ onSele
                   type="button"
                   shimmer={false}
                   onClick={addCourse}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3.5 min-h-[44px] rounded-lg bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Add Course
@@ -205,7 +218,7 @@ export const VUGPACalculatorPage: React.FC<VUGPACalculatorPageProps> = ({ onSele
                           value={course.name}
                           onChange={(e) => updateCourse(course.id, 'name', e.target.value.toUpperCase())}
                           placeholder="e.g. CS101"
-                          className="celestial-input w-full px-3 py-1.5 rounded-lg text-slate-900 font-mono font-semibold text-sm"
+                          className="celestial-input w-full px-3 min-h-[44px] rounded-lg text-slate-900 font-mono font-semibold text-base sm:text-sm"
                         />
                       </div>
 
@@ -216,7 +229,7 @@ export const VUGPACalculatorPage: React.FC<VUGPACalculatorPageProps> = ({ onSele
                         <select
                           value={course.creditHours}
                           onChange={(e) => updateCourse(course.id, 'creditHours', parseInt(e.target.value, 10))}
-                          className="celestial-input w-full px-3 py-1.5 rounded-lg text-slate-900 font-semibold text-sm cursor-pointer"
+                          className="celestial-input w-full px-3 min-h-[44px] rounded-lg text-slate-900 font-semibold text-base sm:text-sm cursor-pointer"
                         >
                           <option value={1}>1 Credit Hour</option>
                           <option value={2}>2 Credit Hours</option>
@@ -232,8 +245,9 @@ export const VUGPACalculatorPage: React.FC<VUGPACalculatorPageProps> = ({ onSele
                         <select
                           value={course.grade}
                           onChange={(e) => updateCourse(course.id, 'grade', e.target.value)}
-                          className="celestial-input w-full px-3 py-1.5 rounded-lg text-slate-900 font-bold text-sm cursor-pointer"
+                          className="celestial-input w-full px-3 min-h-[44px] rounded-lg text-slate-900 font-bold text-base sm:text-sm cursor-pointer"
                         >
+                          <option value="">Select grade</option>
                           {Object.entries(VU_GRADE_POINTS).map(([code, meta]) => (
                             <option key={code} value={code}>
                               {code} ({meta.points.toFixed(2)}) – {meta.marksRange}
@@ -248,7 +262,8 @@ export const VUGPACalculatorPage: React.FC<VUGPACalculatorPageProps> = ({ onSele
                           whileTap={{ scale: 0.85 }}
                           onClick={() => removeCourse(course.id)}
                           disabled={courses.length <= 1}
-                          className="p-1.5 text-slate-400 hover:text-rose-600 disabled:opacity-30 disabled:hover:text-slate-400 rounded-lg transition-colors cursor-pointer"
+                          aria-label={`Remove course ${course.name || ''}`.trim()}
+                          className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-slate-400 hover:text-rose-600 disabled:opacity-30 disabled:hover:text-slate-400 rounded-lg transition-colors cursor-pointer"
                           title="Remove Course"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -306,8 +321,9 @@ export const VUGPACalculatorPage: React.FC<VUGPACalculatorPageProps> = ({ onSele
                   min="0"
                   max="4.00"
                   value={prevCgpa}
-                  onChange={(e) => setPrevCgpa(parseFloat(e.target.value) || 0)}
-                  className="celestial-input w-full px-3 py-2 rounded-xl text-slate-900 font-bold font-mono text-base"
+                  placeholder="e.g. 3.15"
+                  onChange={(e) => setPrevCgpa(e.target.value === '' ? '' : parseFloat(e.target.value) || 0)}
+                  className="celestial-input w-full px-3 min-h-[44px] rounded-xl text-slate-900 font-bold font-mono text-base sm:text-sm"
                 />
               </div>
 
@@ -321,8 +337,9 @@ export const VUGPACalculatorPage: React.FC<VUGPACalculatorPageProps> = ({ onSele
                   min="0"
                   max="140"
                   value={prevCreditHours}
-                  onChange={(e) => setPrevCreditHours(parseInt(e.target.value, 10) || 0)}
-                  className="celestial-input w-full px-3 py-2 rounded-xl text-slate-900 font-bold font-mono text-base"
+                  placeholder="e.g. 36"
+                  onChange={(e) => setPrevCreditHours(e.target.value === '' ? '' : parseInt(e.target.value, 10) || 0)}
+                  className="celestial-input w-full px-3 min-h-[44px] rounded-xl text-slate-900 font-bold font-mono text-base sm:text-sm"
                 />
               </div>
             </div>
@@ -472,6 +489,14 @@ export const VUGPACalculatorPage: React.FC<VUGPACalculatorPageProps> = ({ onSele
           </div>
         </div>
       </ScrollReveal>
+
+      {/* Next steps */}
+      <nav aria-label="Next steps" className="flex flex-wrap items-center gap-2">
+        <span className="text-xs font-bold text-slate-500 uppercase tracking-wider mr-1">Next steps:</span>
+        <a href="/handbook" className="inline-flex items-center px-4 min-h-[44px] rounded-xl bg-white border border-[#DDD6C8] hover:border-blue-700 text-slate-800 text-xs font-bold transition-colors">VU Student Handbook</a>
+        <a href="/simulator" className="inline-flex items-center px-4 min-h-[44px] rounded-xl bg-white border border-[#DDD6C8] hover:border-blue-700 text-slate-800 text-xs font-bold transition-colors">Passing Simulator</a>
+        <a href="/courses" className="inline-flex items-center px-4 min-h-[44px] rounded-xl bg-white border border-[#DDD6C8] hover:border-blue-700 text-slate-800 text-xs font-bold transition-colors">All Courses</a>
+      </nav>
     </div>
   );
 };

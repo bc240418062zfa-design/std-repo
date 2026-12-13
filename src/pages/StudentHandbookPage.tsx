@@ -40,6 +40,7 @@ import {
 } from '../components/MotionPrimitives';
 import { CelestialOrbitalRings, CelestialPageHeader } from '../components/CelestialBackdrop';
 import coursesData from '../data/courses.json';
+import { TOTAL_RESOURCES_FALLBACK } from '../utils/libraryStats';
 
 interface GuideItem {
   id: string;
@@ -1024,8 +1025,8 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
               {(
                 [
                   { id: 'both', label: 'All Content' },
-                  { id: 'faqs', label: `FAQs Only (${filteredFAQs.length})` },
-                  { id: 'guides', label: `Guides (${filteredGuides.length})` }
+                  { id: 'faqs', label: `FAQs Only (${TOP_VU_FAQS.length})` },
+                  { id: 'guides', label: `Guides (${GUIDE_ITEMS.length})` }
                 ] as const
               ).map((v) => {
                 const active = viewMode === v.id;
@@ -1034,7 +1035,7 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
                     key={v.id}
                     type="button"
                     onClick={() => setViewMode(v.id)}
-                    className={`relative px-3 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`relative px-3 min-h-[44px] inline-flex items-center rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                       active ? 'text-slate-900' : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
@@ -1055,7 +1056,7 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
               type="button"
               whileTap={{ scale: 0.94 }}
               onClick={expandAll}
-              className="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer"
+              className="px-3 min-h-[44px] inline-flex items-center rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer"
             >
               Expand All
             </motion.button>
@@ -1063,7 +1064,7 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
               type="button"
               whileTap={{ scale: 0.94 }}
               onClick={collapseAll}
-              className="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer"
+              className="px-3 min-h-[44px] inline-flex items-center rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer"
             >
               Collapse
             </motion.button>
@@ -1082,8 +1083,15 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
                 type="button"
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer border whitespace-nowrap ${
+                onClick={() => {
+                  setSelectedCategory(cat.id);
+                  // 'Official Helpdesk' (portals) has guide chapters but no
+                  // FAQs, and 'Top Student FAQs' has no guides — never leave
+                  // the visitor on a blank view.
+                  if (cat.id === 'portals' && viewMode === 'faqs') setViewMode('both');
+                  if (cat.id === 'faqs' && viewMode === 'guides') setViewMode('both');
+                }}
+                className={`relative inline-flex items-center gap-2 px-3.5 min-h-[44px] rounded-xl text-xs font-bold transition-colors cursor-pointer border whitespace-nowrap ${
                   isSelected
                     ? 'border-blue-600 text-white shadow-xs'
                     : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50'
@@ -1134,9 +1142,11 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
                   }`}
                 >
                   {/* FAQ Header Row */}
-                  <div
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
                     onClick={() => toggleFAQExpand(faq.id)}
-                    className="p-5 sm:p-6 flex items-start justify-between gap-4 cursor-pointer select-none"
+                    className="w-full min-h-[44px] text-left p-5 sm:p-6 flex items-start justify-between gap-4 cursor-pointer select-none"
                   >
                     <div className="space-y-2 flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
@@ -1174,7 +1184,7 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
                     >
                       <ChevronDown className="w-4 h-4" />
                     </motion.div>
-                  </div>
+                  </button>
 
                   {/* Expanded Detailed Points */}
                   <AnimatePresence initial={false}>
@@ -1250,9 +1260,11 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
                   }`}
                 >
                   {/* Header Row */}
-                  <div
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
                     onClick={() => toggleGuideExpand(item.id)}
-                    className="p-5 sm:p-6 flex items-start justify-between gap-4 cursor-pointer select-none"
+                    className="w-full min-h-[44px] text-left p-5 sm:p-6 flex items-start justify-between gap-4 cursor-pointer select-none"
                   >
                     <div className="space-y-1.5 flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
@@ -1282,7 +1294,7 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
                     >
                       <ChevronDown className="w-4 h-4" />
                     </motion.div>
-                  </div>
+                  </button>
 
                   {/* Expanded Details Body */}
                   <AnimatePresence initial={false}>
@@ -1472,7 +1484,7 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 text-xs font-bold text-blue-700 uppercase tracking-wider">
                 <BookOpen className="w-4 h-4 text-blue-600" />
-                <span>28,328+ Verified Study Files</span>
+                <span>{TOTAL_RESOURCES_FALLBACK.toLocaleString()}+ Verified Study Files</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
                 Explore All {coursesData.length} Real VU Courses
