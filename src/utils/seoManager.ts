@@ -252,51 +252,53 @@ export function syncRouteSeo({
       numberOfItems: courses.length
     });
   } else if (page === 'mcqs') {
+    // Demo Exam replaced the old MCQs section; old set URLs preselect the
+    // subject in the demo exam, so titles keep the course + term keywords.
     if (selectedMcqSet) {
-      title = `${selectedMcqSet.courseCode} ${selectedMcqSet.termLabel} MCQs (${selectedMcqSet.questions.length} Qs) | MIHORA VU`;
-      desc = `Practice ${selectedMcqSet.questions.length} verified ${selectedMcqSet.courseCode} (${selectedMcqSet.courseTitle}) ${selectedMcqSet.termLabel} MCQs online with instant answers and timed mock exam simulation.`;
+      title = `${selectedMcqSet.courseCode} ${selectedMcqSet.termLabel} Demo Exam & MCQs | MIHORA VU`;
+      desc = `Sit a timed ${selectedMcqSet.courseCode} (${selectedMcqSet.courseTitle}) ${selectedMcqSet.termLabel} demo exam in the real VUTES screens: 28 MCQs sampled from the verified bank, 1 mark and 1 minute per question, summary palette, Save and Flag.`;
       canonicalPath = `/mcqs/${selectedMcqSet.id}`;
       breadcrumbs.push(
-        { name: 'Interactive MCQs', item: `${BASE_URL}/mcqs` },
+        { name: 'Demo Exam', item: `${BASE_URL}/mcqs` },
         { name: `${selectedMcqSet.courseCode} ${selectedMcqSet.termLabel}`, item: `${BASE_URL}${canonicalPath}` }
       );
       graphNodes.push({
         '@type': 'Quiz',
         '@id': `${BASE_URL}${canonicalPath}#quiz`,
-        name: `${selectedMcqSet.courseCode} ${selectedMcqSet.termLabel} MCQs`,
+        name: `${selectedMcqSet.courseCode} ${selectedMcqSet.termLabel} Demo Exam`,
         about: selectedMcqSet.courseTitle,
-        description: selectedMcqSet.description,
-        numberOfQuestions: selectedMcqSet.questions.length,
+        description: desc,
+        numberOfQuestions: 28,
         educationalAlignment: {
           '@type': 'AlignmentObject',
           alignmentType: 'educationalSubject',
-          targetName: `${selectedMcqSet.courseCode} – ${selectedMcqSet.courseTitle}`
+          targetName: `${selectedMcqSet.courseCode} ${selectedMcqSet.termLabel}`
         }
       });
     } else if (cleanPath === '/live-mids-mcqs') {
-      title = `VU Live Mids MCQs & Midterm Quiz Bank | MIHORA VU`;
-      desc = `Practice live VU Midterm MCQs, current quiz solutions, and repeat objective exam questions online with instant answer keys, 45s mock timer, and flash-sheets.`;
-      keywords = 'vu live mids mcqs, vu live quiz mcqs, vu current midterm papers 2026, vu midterm mcqs quiz bank, vu grand quiz mcqs solved';
+      title = `VU Live Mids MCQs — Demo Exam & Midterm Quiz Bank | MIHORA VU`;
+      desc = `Practise live VU Midterm MCQs in a timed demo exam that mirrors the real VUTES paper: pick your subject, 28 questions, 28 minutes, summary palette, instant results review.`;
+      keywords = 'vu live mids mcqs, vu live quiz mcqs, vu current midterm papers 2026, vu midterm mcqs quiz bank, vu demo exam, vutes demo';
       canonicalPath = '/live-mids-mcqs';
-      breadcrumbs.push({ name: 'Live Mids MCQs', item: `${BASE_URL}/live-mids-mcqs` });
+      breadcrumbs.push({ name: 'Live Mids MCQs — Demo Exam', item: `${BASE_URL}/live-mids-mcqs` });
     } else if (cleanPath === '/vu-mcqs-bank') {
-      title = `VU MCQs Bank – ${totalMcqQuestions.toLocaleString()} Interactive MCQs | MIHORA VU`;
-      desc = `Complete Virtual University MCQs Bank for Mid-Term & Final-Term exams. Practice ${totalMcqQuestions.toLocaleString()} interactive online MCQs and download 8,989+ solved quiz & MCQ PDFs free.`;
-      keywords = 'vu mcqs bank, virtual university mcqs bank pdf, vu solved mcqs file, vu quiz bank, moaaz mcqs bank, waqar siddhu mcqs';
+      title = `VU MCQs Bank — Demo Exam with ${totalMcqQuestions.toLocaleString()} Interactive MCQs | MIHORA VU`;
+      desc = `Complete Virtual University MCQs Bank as a timed demo exam: 28 MCQs sampled per attempt from ${getAllMidtermPrepEntries().filter((e) => e.kind === 'mcqs').length} subject packs, in the real VUTES exam screens, with results review and dashboard.`;
+      keywords = 'vu mcqs bank, virtual university mcqs bank pdf, vu solved mcqs file, vu quiz bank, vu demo exam, vutes practice';
       canonicalPath = '/vu-mcqs-bank';
-      breadcrumbs.push({ name: 'VU MCQs Bank', item: `${BASE_URL}/vu-mcqs-bank` });
+      breadcrumbs.push({ name: 'VU MCQs Bank — Demo Exam', item: `${BASE_URL}/vu-mcqs-bank` });
     } else {
-      title = `Interactive VU Exam MCQs & Subject Practice Studios`;
+      title = `VU Demo Exam — Practice MCQs Like the Real VUTES Paper | MIHORA VU`;
       // Must match the prerendered description in scripts/prerender-routes.ts
       // exactly — the runtime overwrites the meta description on hydration.
-      desc = 'VU MCQ practice and timed mock quizzes for Midterm and Final-Term courses: CS201, CS301, CS304, CS403, CS504, CS601, ENG101, ENG201, MGT301, MGT501, PAK301.';
-      keywords = 'vu mcqs bank, vu live mids mcqs, vu online quiz practice, vu midterm solved mcqs, vu final term mcqs';
+      desc = 'Sit a free VU demo exam in the real VUTES screens: login, conduct instructions, 28 timed MCQs sampled from 643 Midterm and Finalterm subject packs, summary palette, Save and Flag, results review and dashboard.';
+      keywords = 'vu demo exam, vutes demo, vu mcqs bank, vu live mids mcqs, vu online quiz practice, vu midterm solved mcqs, vu final term mcqs';
       canonicalPath = '/mcqs';
-      breadcrumbs.push({ name: 'Interactive MCQs', item: `${BASE_URL}/mcqs` });
+      breadcrumbs.push({ name: 'Demo Exam', item: `${BASE_URL}/mcqs` });
       graphNodes.push({
         '@type': 'CollectionPage',
         '@id': `${BASE_URL}/mcqs#hub`,
-        name: 'Interactive VU Exam MCQ Studios',
+        name: 'VU Demo Exam',
         description: desc
       });
     }

@@ -1,0 +1,1185 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ArrowRight, CalendarCheck, Check, ChevronLeft, ChevronRight, ChevronsLeft,
+  ChevronsRight, Clock, Flag, HelpCircle, LayoutDashboard, Play, Printer,
+  RotateCcw, Save, Trophy, User, X,
+} from 'lucide-react';
+import './demo-exam.css';
+import {
+  DEMO_EXAM_AUTOSAVE_MS, DEMO_EXAM_INACTIVITY_MS, DEMO_EXAM_INSTANT_FEEDBACK,
+  DEMO_EXAM_MIN_QUESTIONS, DEMO_EXAM_SECONDS_PER_QUESTION,
+  DEMO_EXAM_WARNING_SECONDS, demoExamGrade,
+} from './config';
+import {
+  OLD_MCQ_SET_PRESELECT, fetchDemoExamPack, findDemoExamSubject,
+  getDemoExamSubjects, sampleQuestions, usableQuestions,
+  type DemoExamQuestion, type DemoExamSubject, type DemoExamTerm,
+} from './data';
+import {
+  appendHistory, clearProgress, loadHistory, loadRestorableProgress,
+  loadStreak, recordStreakFinish, saveProgress,
+  type DemoExamHistoryEntry, type DemoExamProgress, type DemoExamStreak,
+} from './storage';
+
+type Screen = 'login' | 'select' | 'instructions' | 'exam' | 'results' | 'dashboard';
+type ToastKind = 'success' | 'warning' | 'info' | 'danger';
+interface Toast { id: number; kind: ToastKind; title: string; message: string }
+
+interface Paper {
+  subject: DemoExamSubject;
+  term: DemoExamTerm;
+  questions: DemoExamQuestion[];
+}
+
+interface ExamState {
+  index: number;
+  saved: Record<number, number>;
+  pending: Record<number, number>;
+  flagged: number[];
+  remaining: number;
+  qTimes: Record<number, number>;
+  qVisits: Record<number, number>;
+}
+
+interface ResultSnapshot {
+  paper: Paper;
+  saved: Record<number, number>;
+  flagged: number[];
+  qTimes: Record<number, number>;
+  qVisits: Record<number, number>;
+  timeTakenSeconds: number;
+  finishedAt: Date;
+  earned: number;
+  attempted: number;
+}
+
+const fmtClock = (totalSeconds: number) => {
+  const s = Math.max(0, Math.floor(totalSeconds));
+  return `${Math.floor(s / 60)}:${`${s % 60}`.padStart(2, '0')}`;
+};
+const escapeHtml = (v: string) =>
+  v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+export function DemoExamPage({ preselectSetId }: { preselectSetId?: string | null }) {
+  const preselect = preselectSetId ? OLD_MCQ_SET_PRESELECT[preselectSetId] : undefined;
+
+  const [screen, setScreen] = useState<Screen>('login');
+  const [username, setUsername] = useState('GUEST');
+  const [password, setPassword] = useState('');
+  const [loggingIn, setLoggingIn] = useState(false);
+  const [loginTime, setLoginTime] = useState('');
+  const [term, setTerm] = useState<DemoExamTerm>(preselect?.term || 'midterm');
+  const [search, setSearch] = useState('');
+  const [selectedCode, setSelectedCode] = useState<string>(preselect?.courseCode || '');
+  const [proceeding, setProceeding] = useState(false);
+  const [paper, setPaper] = useState<Paper | null>(null);
+  const [paperStartTime, setPaperStartTime] = useState('');
+  const [confirmInstructions, setConfirmInstructions] = useState(false);
+  const [exam, setExam] = useState<ExamState | null>(null);
+  const [result, setResult] = useState<ResultSnapshot | null>(null);
+  const [history, setHistory] = useState<DemoExamHistoryEntry[]>([]);
+  const [streak, setStreak] = useState<DemoExamStreak>({ current: 0, best: 0, lastActiveDate: '' });
+  const [reviewFilter, setReviewFilter] = useState<'all' | 'correct' | 'incorrect' | 'unattempted'>('all');
+  const [showFinishModal, setShowFinishModal] = useState(false);
+  const [confirmFinish, setConfirmFinish] = useState(false);
+  const [showComingSoon, setShowComingSoon] = useState(false);
+  const [showHelp, setShowHelp] = useState(false);
+  const [toasts, setToasts] = useState<Toast[]>([]);
+  const [savedFlash, setSavedFlash] = useState(false);
+  const [autosavePill, setAutosavePill] = useState(false);
+  const [restorable, setRestorable] = useState<DemoExamProgress | null>(null);
+  const [logoOk, setLogoOk] = useState({ vu: true, exams: true });
+
+  const endAtRef = useRef(0);
+  const startedAtRef = useRef(0);
+  const lastActivityRef = useRef(Date.now());
+  const warningsFiredRef = useRef<Set<number>>(new Set());
+  const finishedRef = useRef(false);
+  const questionSinceRef = useRef(Date.now());
+  const examRef = useRef<ExamState | null>(null);
+  const paperRef = useRef<Paper | null>(null);
+  examRef.current = exam;
+  paperRef.current = paper;
+
+  const subjects = useMemo(() => getDemoExamSubjects(term), [term]);
+  const filteredSubjects = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return subjects;
+    return subjects.filter(
+      (s) => s.courseCode.toLowerCase().includes(q) || s.courseTitle.toLowerCase().includes(q),
+    );
+  }, [subjects, search]);
+  const shellStats = useMemo(() => {
+    const mid = getDemoExamSubjects('midterm');
+    const fin = getDemoExamSubjects('finalterm');
+    const packs = mid.length + fin.length;
+    const questions =
+      mid.reduce((a, s) => a + s.entry.itemCount, 0) +
+      fin.reduce((a, s) => a + s.entry.itemCount, 0);
+    return { packs, questions };
+  }, []);
+
+  useEffect(() => {
+    setRestorable(loadRestorableProgress());
+    setHistory(loadHistory());
+    setStreak(loadStreak());
+  }, []);
+
+  useEffect(() => {
+    if (filteredSubjects.length && !filteredSubjects.some((s) => s.courseCode === selectedCode)) {
+      setSelectedCode(filteredSubjects[0].courseCode);
+    }
+  }, [filteredSubjects, selectedCode]);
+
+  const toast = useCallback((kind: ToastKind, title: string, message: string) => {
+    const id = Date.now() + Math.random();
+    setToasts((t) => [...t.slice(-3), { id, kind, title, message }]);
+    window.setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 5000);
+  }, []);
+
+  /* ---------------- login / select / instructions ---------------- */
+
+  const handleLogin = () => {
+    const name = username.trim() || 'GUEST';
+    setUsername(name);
+    setLoggingIn(true);
+    window.setTimeout(() => {
+      setLoggingIn(false);
+      setLoginTime(new Date().toLocaleTimeString());
+      try {
+        window.sessionStorage.setItem('mihora_demo_exam_username', name);
+      } catch { /* ignore */ }
+      toast('success', 'Login Successful', `Welcome, ${name}!`);
+      setScreen('select');
+    }, 600);
+  };
+
+  const handleProceed = async () => {
+    const subject = subjects.find((s) => s.courseCode === selectedCode);
+    if (!subject) { setShowComingSoon(true); return; }
+    setProceeding(true);
+    try {
+      const payload = await fetchDemoExamPack(subject);
+      const usable = usableQuestions(payload);
+      if (usable.length < DEMO_EXAM_MIN_QUESTIONS) {
+        setShowComingSoon(true);
+        return;
+      }
+      setPaper({ subject, term, questions: sampleQuestions(usable) });
+      setPaperStartTime(new Date().toLocaleTimeString());
+      setConfirmInstructions(false);
+      setScreen('instructions');
+    } catch {
+      toast('danger', 'Could Not Load Questions', 'Please check your connection and try again.');
+    } finally {
+      setProceeding(false);
+    }
+  };
+
+  const persistProgress = useCallback((state: ExamState, p: Paper) => {
+    saveProgress({
+      username,
+      courseCode: p.subject.courseCode,
+      courseTitle: p.subject.courseTitle,
+      term: p.term,
+      questions: p.questions,
+      currentIndex: state.index,
+      savedAnswers: state.saved,
+      pendingAnswers: state.pending,
+      flagged: state.flagged,
+      remainingSeconds: state.remaining,
+      startedAt: startedAtRef.current,
+      loginTime,
+      questionTimes: state.qTimes,
+      questionVisits: state.qVisits,
+      savedAt: Date.now(),
+    });
+  }, [username, loginTime]);
+
+  const beginExam = (p: Paper, initial: ExamState, startedAt: number) => {
+    finishedRef.current = false;
+    warningsFiredRef.current = new Set(
+      DEMO_EXAM_WARNING_SECONDS.filter((w) => initial.remaining <= w),
+    );
+    startedAtRef.current = startedAt;
+    endAtRef.current = Date.now() + initial.remaining * 1000;
+    lastActivityRef.current = Date.now();
+    questionSinceRef.current = Date.now();
+    setPaper(p);
+    setExam(initial);
+    setShowFinishModal(false);
+    setConfirmFinish(false);
+    setScreen('exam');
+  };
+
+  const startExam = () => {
+    if (!paper) return;
+    const total = paper.questions.length * DEMO_EXAM_SECONDS_PER_QUESTION;
+    beginExam(paper, {
+      index: 0, saved: {}, pending: {}, flagged: [], remaining: total,
+      qTimes: {}, qVisits: { 0: 1 },
+    }, Date.now());
+    toast('info', 'Exam Started', 'Good luck! Your progress will be auto-saved.');
+  };
+
+  const resumeExam = () => {
+    if (!restorable) return;
+    const subject = findDemoExamSubject(restorable.courseCode, restorable.term) || {
+      courseCode: restorable.courseCode,
+      courseTitle: restorable.courseTitle,
+      faculty: '',
+      entry: undefined as never,
+    };
+    setUsername(restorable.username || 'GUEST');
+    setLoginTime(restorable.loginTime || new Date().toLocaleTimeString());
+    setRestorable(null);
+    beginExam(
+      { subject, term: restorable.term, questions: restorable.questions },
+      {
+        index: Math.min(restorable.currentIndex, restorable.questions.length - 1),
+        saved: restorable.savedAnswers || {},
+        pending: restorable.pendingAnswers || {},
+        flagged: restorable.flagged || [],
+        remaining: restorable.remainingSeconds,
+        qTimes: restorable.questionTimes || {},
+        qVisits: restorable.questionVisits || {},
+      },
+      restorable.startedAt || Date.now(),
+    );
+    toast('success', 'Exam Resumed', 'Your saved progress has been restored.');
+  };
+
+  /* ---------------- exam mechanics ---------------- */
+
+  const accumulateQuestionTime = useCallback((state: ExamState): ExamState => {
+    const now = Date.now();
+    const spent = Math.round((now - questionSinceRef.current) / 1000);
+    questionSinceRef.current = now;
+    if (spent <= 0) return state;
+    return {
+      ...state,
+      qTimes: { ...state.qTimes, [state.index]: (state.qTimes[state.index] || 0) + spent },
+    };
+  }, []);
+
+  const finishExam = useCallback((reason: 'manual' | 'timeout' | 'inactivity') => {
+    if (finishedRef.current) return;
+    const p = paperRef.current;
+    const state = examRef.current;
+    if (!p || !state) return;
+    finishedRef.current = true;
+    const finalState = accumulateQuestionTime(state);
+    const earned = p.questions.reduce(
+      (acc, q, i) => acc + (finalState.saved[i] === q.correctIndex ? 1 : 0), 0,
+    );
+    const attempted = Object.keys(finalState.saved).length;
+    const totalSeconds = p.questions.length * DEMO_EXAM_SECONDS_PER_QUESTION;
+    const snap: ResultSnapshot = {
+      paper: p,
+      saved: finalState.saved,
+      flagged: finalState.flagged,
+      qTimes: finalState.qTimes,
+      qVisits: finalState.qVisits,
+      timeTakenSeconds: Math.max(0, totalSeconds - finalState.remaining),
+      finishedAt: new Date(),
+      earned,
+      attempted,
+    };
+    setResult(snap);
+    setReviewFilter('all');
+    setShowFinishModal(false);
+    clearProgress();
+    setHistory(appendHistory({
+      username,
+      courseCode: p.subject.courseCode,
+      courseTitle: p.subject.courseTitle,
+      term: p.term,
+      date: snap.finishedAt.toISOString(),
+      earned,
+      total: p.questions.length,
+      percentage: Math.round((earned / p.questions.length) * 100),
+      attempted,
+      timeSeconds: snap.timeTakenSeconds,
+    }));
+    setStreak(recordStreakFinish(snap.finishedAt));
+    setScreen('results');
+    toast('success', 'Exam Completed',
+      reason === 'timeout' ? 'Time is up — your exam has been submitted.'
+        : reason === 'inactivity' ? 'Submitted after 15 minutes of inactivity.'
+        : 'Your exam has been submitted successfully!');
+  }, [accumulateQuestionTime, toast, username]);
+
+  // Countdown + warnings + inactivity + auto-save while the exam runs.
+  useEffect(() => {
+    if (screen !== 'exam') return;
+    const tick = window.setInterval(() => {
+      const state = examRef.current;
+      if (!state || finishedRef.current) return;
+      const remaining = Math.max(0, Math.round((endAtRef.current - Date.now()) / 1000));
+      if (remaining !== state.remaining) {
+        setExam({ ...state, remaining });
+        for (const w of DEMO_EXAM_WARNING_SECONDS) {
+          if (remaining <= w && !warningsFiredRef.current.has(w)) {
+            warningsFiredRef.current.add(w);
+            toast(w === 300 ? 'warning' : 'danger',
+              w === 300 ? 'Time Warning' : w === 60 ? 'Final Warning' : 'Almost Time!',
+              w === 300 ? '5 minutes remaining!' : w === 60 ? '1 minute remaining!' : '30 seconds remaining!');
+          }
+        }
+      }
+      if (Date.now() - lastActivityRef.current > DEMO_EXAM_INACTIVITY_MS) {
+        toast('danger', 'Exam Ended', '15 minutes of inactivity detected. Submitting your exam.');
+        finishExam('inactivity');
+        return;
+      }
+      if (remaining <= 0) {
+        toast('info', 'Time Up!', 'Exam time has ended. Submitting your answers...');
+        finishExam('timeout');
+      }
+    }, 500);
+    const autosave = window.setInterval(() => {
+      const state = examRef.current;
+      const p = paperRef.current;
+      if (state && p && !finishedRef.current) {
+        persistProgress(state, p);
+        setAutosavePill(true);
+        window.setTimeout(() => setAutosavePill(false), 2000);
+      }
+    }, DEMO_EXAM_AUTOSAVE_MS);
+    const activity = () => { lastActivityRef.current = Date.now(); };
+    const events = ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll', 'click'] as const;
+    events.forEach((e) => window.addEventListener(e, activity, { passive: true }));
+    const guard = (e: BeforeUnloadEvent) => {
+      if (!finishedRef.current) { e.preventDefault(); e.returnValue = ''; }
+    };
+    window.addEventListener('beforeunload', guard);
+    return () => {
+      window.clearInterval(tick);
+      window.clearInterval(autosave);
+      events.forEach((e) => window.removeEventListener(e, activity));
+      window.removeEventListener('beforeunload', guard);
+    };
+  }, [screen, finishExam, persistProgress, toast]);
+
+  const goToQuestion = useCallback((nextIndex: number) => {
+    setExam((state) => {
+      if (!state || !paperRef.current) return state;
+      const clamped = Math.max(0, Math.min(paperRef.current.questions.length - 1, nextIndex));
+      if (clamped === state.index) return state;
+      const timed = accumulateQuestionTime(state);
+      return {
+        ...timed,
+        index: clamped,
+        qVisits: { ...timed.qVisits, [clamped]: (timed.qVisits[clamped] || 0) + 1 },
+      };
+    });
+  }, [accumulateQuestionTime]);
+
+  const stageAnswer = useCallback((optionIndex: number) => {
+    setExam((state) => state && {
+      ...state,
+      pending: { ...state.pending, [state.index]: optionIndex },
+    });
+  }, []);
+
+  const saveAnswer = useCallback(() => {
+    const state = examRef.current;
+    const p = paperRef.current;
+    if (!state || !p) return;
+    const staged = state.pending[state.index];
+    if (staged === undefined) {
+      toast('warning', 'No Selection', 'Please select an option before saving.');
+      return;
+    }
+    const next: ExamState = {
+      ...state,
+      saved: { ...state.saved, [state.index]: staged },
+    };
+    setExam(next);
+    persistProgress(next, p);
+    setSavedFlash(true);
+    window.setTimeout(() => setSavedFlash(false), 2000);
+  }, [persistProgress, toast]);
+
+  const toggleFlag = useCallback(() => {
+    setExam((state) => {
+      if (!state) return state;
+      const flagged = state.flagged.includes(state.index)
+        ? state.flagged.filter((i) => i !== state.index)
+        : [...state.flagged, state.index];
+      return { ...state, flagged };
+    });
+  }, []);
+
+  // Keyboard: 1-4 stage, F flag, S save, arrows navigate, Esc closes modal.
+  useEffect(() => {
+    if (screen !== 'exam') return;
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === 'INPUT' && (target as HTMLInputElement).type === 'text')) return;
+      const state = examRef.current;
+      if (!state) return;
+      if (e.key === 'Escape') { setShowFinishModal(false); return; }
+      if (showFinishModal) return;
+      if (e.key >= '1' && e.key <= '4') {
+        const opt = Number(e.key) - 1;
+        const q = paperRef.current?.questions[state.index];
+        if (q && opt < q.options.length) { e.preventDefault(); stageAnswer(opt); }
+      } else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFlag(); }
+      else if (e.key === 's' || e.key === 'S') { e.preventDefault(); saveAnswer(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); goToQuestion(state.index - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); goToQuestion(state.index + 1); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [screen, showFinishModal, stageAnswer, toggleFlag, saveAnswer, goToQuestion]);
+
+  const takeAnotherExam = () => {
+    setResult(null);
+    setExam(null);
+    setPaper(null);
+    setScreen('select');
+  };
+
+  const printResults = () => {
+    if (!result) return;
+    const { paper: p } = result;
+    const pct = Math.round((result.earned / p.questions.length) * 100);
+    const rows = p.questions.map((q, i) => {
+      const mine = result.saved[i];
+      const status = mine === undefined ? 'Not attempted' : mine === q.correctIndex ? 'Correct' : 'Incorrect';
+      return `<div style="border:1px solid #ddd;border-radius:8px;padding:12px;margin:10px 0">
+        <strong>Question ${i + 1}:</strong> ${escapeHtml(q.question)}<br>
+        <strong>Your Answer:</strong> ${mine === undefined ? 'Not attempted' : escapeHtml(q.options[mine])}<br>
+        <strong>Correct Answer:</strong> ${escapeHtml(q.options[q.correctIndex])}<br>
+        <em>${status}</em></div>`;
+    }).join('');
+    const win = window.open('', '_blank', 'width=800,height=600');
+    if (!win) { toast('warning', 'Print Blocked', 'Please allow pop-ups to print your results.'); return; }
+    win.document.write(`<!doctype html><html><head><title>Demo Exam Results</title>
+      <style>body{font-family:Arial,sans-serif;margin:0.5in;color:#212529}h1{color:#1f4ea2;margin-bottom:0}
+      .tag{color:#1ea43a;font-weight:bold}</style></head><body>
+      <h1>Virtual University of Pakistan</h1><div class="tag">Federal Government University</div>
+      <h2>Practice Demo Exam Results Report</h2>
+      <p>${escapeHtml(p.subject.courseCode)} – ${escapeHtml(p.subject.courseTitle)}<br>
+      Student: ${escapeHtml(username)} (Practice Mode)<br>
+      Test Type: ${p.term === 'midterm' ? 'Mid' : 'Final'} Term Demo Exam<br>
+      Score: ${result.earned}/${p.questions.length} (${pct}%) · Grade ${demoExamGrade(pct).grade}<br>
+      Generated: ${result.finishedAt.toLocaleString()}</p>${rows}
+      <p><em>Practice demo exam on study.mihora.tech — not affiliated with Virtual University.</em></p>
+      </body></html>`);
+    win.document.close();
+    win.focus();
+    win.print();
+  };
+
+  /* ---------------- shared bits ---------------- */
+
+  const vuHeader = (
+    <div className="vu-wordmark" style={{ marginBottom: 18 }}>
+      {logoOk.vu && (
+        <img src="/demo-exam/vulogo.png" alt="" aria-hidden="true"
+          onError={() => setLogoOk((s) => ({ ...s, vu: false }))} />
+      )}
+      <div>
+        <div className="vu-uni">Virtual University of Pakistan</div>
+        <div className="vu-tagline">Federal Government University</div>
+      </div>
+      <div className="vu-exams-logo">
+        {logoOk.exams ? (
+          <img src="/demo-exam/examslogo.png" alt="VUTES"
+            onError={() => setLogoOk((s) => ({ ...s, exams: false }))} />
+        ) : (
+          <>
+            <div className="vu-vutes-text">vu<span>tes</span></div>
+            <div className="vu-vutes-sub">Online Examination System</div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+
+  const attemptedCount = exam ? Object.keys(exam.saved).length : 0;
+
+  return (
+    <div className="mx-auto w-full max-w-6xl px-3 py-6 sm:px-4">
+      {/* MIHORA shell header */}
+      <header className="mb-5 flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#1D4ED8] dark:text-sky-300">
+            MIHORA VU · Demo Exam
+          </p>
+          <h1 className="mt-1 text-3xl font-black text-slate-950 dark:text-white sm:text-4xl">
+            VU Demo Exam — Practice MCQs Like the Real VUTES Paper
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">
+            Sit a timed 28-question paper in the same screens as the real VU exam
+            software — login, conduct instructions, summary palette, Save and Flag —
+            sampled fresh from {shellStats.packs.toLocaleString()} subject packs
+            ({shellStats.questions.toLocaleString()} MCQs). Free, no sign-up.
+          </p>
+        </div>
+        <button type="button" onClick={() => setShowHelp(true)}
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-300 bg-white px-4 text-sm font-bold text-slate-700 hover:border-[#1D4ED8] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+          aria-label="Keyboard shortcuts and help">
+          <HelpCircle className="h-4 w-4" /> Help
+        </button>
+      </header>
+
+      {restorable && screen === 'login' && (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 dark:border-amber-700 dark:bg-amber-950/40" role="alert">
+          <p className="text-sm font-semibold text-amber-900 dark:text-amber-100">
+            You have an unfinished {restorable.courseCode}{' '}
+            {restorable.term === 'midterm' ? 'Mid Term' : 'Final Term'} demo exam
+            ({fmtClock(restorable.remainingSeconds)} left,{' '}
+            {Object.keys(restorable.savedAnswers || {}).length} saved). Resume it?
+          </p>
+          <div className="flex gap-2">
+            <button type="button" onClick={resumeExam}
+              className="min-h-[44px] rounded-lg bg-[#1D4ED8] px-4 text-sm font-bold text-white">
+              Resume Exam
+            </button>
+            <button type="button"
+              onClick={() => { clearProgress(); setRestorable(null); }}
+              className="min-h-[44px] rounded-lg border border-amber-400 px-4 text-sm font-bold text-amber-900 dark:text-amber-100">
+              Discard
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* ---------- Screen 1: Login (VUTES room) ---------- */}
+      {screen === 'login' && (
+        <section className="vutes-room" aria-label="Demo exam login">
+          {vuHeader}
+          <div className="vu-card" style={{ maxWidth: 500, margin: '10px auto 6px' }}>
+            <div className="vu-strip" style={{ padding: '18px 25px', fontSize: '1.2rem' }}>
+              Login Here
+            </div>
+            <form style={{ padding: '28px 25px' }}
+              onSubmit={(e) => { e.preventDefault(); handleLogin(); }}>
+              <label htmlFor="demo-exam-username" className="sr-only">Username</label>
+              <input id="demo-exam-username" className="vu-input" type="text"
+                value={username} onChange={(e) => setUsername(e.target.value)}
+                placeholder="GUEST" autoComplete="username" style={{ marginBottom: 16 }} />
+              <label htmlFor="demo-exam-password" className="sr-only">Password</label>
+              <input id="demo-exam-password" className="vu-input" type="password"
+                value={password} onChange={(e) => setPassword(e.target.value)}
+                placeholder="****" autoComplete="current-password" style={{ marginBottom: 20 }} />
+              <button type="submit" className="vu-btn vu-btn-purple" disabled={loggingIn}
+                style={{ width: '100%', padding: 15, fontSize: '1rem' }}>
+                <CalendarCheck className="h-5 w-5" />
+                {loggingIn ? 'Logging in...' : 'Login'}
+              </button>
+              <p style={{ marginTop: 14, fontSize: '0.85rem', color: 'var(--vu-muted)', textAlign: 'center' }}>
+                Demo login — any username and password works, just like the VU demo.
+              </p>
+            </form>
+          </div>
+        </section>
+      )}
+
+      {/* ---------- Screen 2: Select Subject (MIHORA shell) ---------- */}
+      {screen === 'select' && (
+        <section aria-label="Select subject"
+          className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#0A1328] sm:p-8">
+          <div className="mx-auto max-w-xl">
+            <h2 className="text-2xl font-black text-slate-950 dark:text-white">Select Subject</h2>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+              Welcome, <strong>{username}</strong>. Choose the subject to begin:
+            </p>
+            <label htmlFor="demo-exam-search" className="sr-only">Search subject code or title</label>
+            <input id="demo-exam-search" type="search" value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search subject code..."
+              className="mt-5 min-h-[48px] w-full rounded-xl border-2 border-slate-200 bg-white px-4 text-[15px] text-slate-900 outline-none focus:border-[#6b39c6] focus:ring-4 focus:ring-[#6b39c6]/15 dark:border-slate-700 dark:bg-slate-900 dark:text-white" />
+            <label htmlFor="demo-exam-subject" className="sr-only">Subject</label>
+            <select id="demo-exam-subject" value={selectedCode}
+              onChange={(e) => setSelectedCode(e.target.value)}
+              className="mt-3 min-h-[48px] w-full rounded-xl border-2 border-slate-200 bg-white px-4 text-[15px] text-slate-900 outline-none focus:border-[#6b39c6] focus:ring-4 focus:ring-[#6b39c6]/15 dark:border-slate-700 dark:bg-slate-900 dark:text-white">
+              {filteredSubjects.length === 0 && <option value="">No subject matches your search</option>}
+              {filteredSubjects.map((s) => (
+                <option key={s.courseCode} value={s.courseCode}>
+                  {s.courseCode} – {s.courseTitle} ({s.entry.itemCount.toLocaleString()} MCQs)
+                </option>
+              ))}
+            </select>
+            <fieldset className="mt-5">
+              <legend className="sr-only">Exam type</legend>
+              <div className="flex flex-wrap gap-3">
+                {(['midterm', 'finalterm'] as DemoExamTerm[]).map((t) => (
+                  <label key={t}
+                    className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border-2 px-4 text-sm font-bold ${
+                      term === t
+                        ? 'border-[#6b39c6] bg-[#6b39c6]/10 text-slate-950 dark:text-white'
+                        : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-[#6b39c6] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                    }`}>
+                    <input type="radio" name="demo-exam-term" value={t} checked={term === t}
+                      onChange={() => setTerm(t)} className="h-4 w-4 accent-[#6b39c6]" />
+                    {t === 'midterm' ? 'Mid Term' : 'Final Term'}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <button type="button" onClick={handleProceed} disabled={proceeding || !selectedCode}
+              className="mt-6 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1f4ea2] to-[#20c0cd] text-base font-bold text-white shadow-lg transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60">
+              {proceeding ? 'Loading questions...' : 'Proceed'} <ArrowRight className="h-5 w-5" />
+            </button>
+            <button type="button"
+              onClick={() => { setHistory(loadHistory()); setStreak(loadStreak()); setScreen('dashboard'); }}
+              className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-slate-300 text-sm font-bold text-slate-700 hover:border-[#1D4ED8] dark:border-slate-700 dark:text-slate-200">
+              <LayoutDashboard className="h-4 w-4" /> View Dashboard
+            </button>
+          </div>
+        </section>
+      )}
+
+      {/* ---------- Screen 3: Conduct Instructions (VUTES room) ---------- */}
+      {screen === 'instructions' && paper && (
+        <section className="vutes-room" aria-label="Conduct instructions">
+          {vuHeader}
+          <div className="vu-card" style={{ maxWidth: 620, margin: '6px auto' }}>
+            <div className="vu-strip" style={{ padding: '16px 25px', fontSize: '1.25rem', textAlign: 'center' }}>
+              Conduct Instructions
+            </div>
+            <div style={{ padding: 28 }}>
+              <p style={{ fontSize: '1rem' }}><strong>Paper Start Time:</strong> {paperStartTime}</p>
+              <div style={{ display: 'flex', justifyContent: 'center', margin: '20px 0' }}>
+                <div className="vu-timer-circle vu-timer-lg" aria-label={`Total time ${fmtClock(paper.questions.length * DEMO_EXAM_SECONDS_PER_QUESTION)}`}>
+                  {fmtClock(paper.questions.length * DEMO_EXAM_SECONDS_PER_QUESTION)}
+                </div>
+              </div>
+              <h2 style={{ fontSize: '1rem', fontWeight: 800 }}>General Instructions:</h2>
+              <p style={{ fontSize: '0.92rem', lineHeight: 1.65, color: 'var(--vu-muted)' }}>
+                This is a computer-based examination. Please ensure you have a stable
+                internet connection. You can go back to previous questions and change
+                your answers at any time. Each question carries equal marks. Select an
+                option, then press <strong>Save</strong> — only saved answers are scored.
+              </p>
+              <h2 style={{ fontSize: '1rem', fontWeight: 800, marginTop: 16 }}>Course Instructions:</h2>
+              <p style={{ fontSize: '0.92rem', lineHeight: 1.65, color: 'var(--vu-muted)' }}>
+                This examination is for {paper.subject.courseCode} – {paper.subject.courseTitle} (
+                {paper.term === 'midterm' ? 'Mid Term' : 'Final Term'}). The exam consists of{' '}
+                {paper.questions.length} multiple choice questions. You have{' '}
+                {paper.questions.length} minutes to complete the examination. Read each
+                question carefully before selecting your answer.
+              </p>
+              <label className="vu-checkbox" style={{ marginTop: 20 }}>
+                <input type="checkbox" checked={confirmInstructions}
+                  onChange={(e) => setConfirmInstructions(e.target.checked)} />
+                <span>I hereby confirm that I have read above instructions carefully.</span>
+              </label>
+              <button type="button" className="vu-btn vu-btn-start" disabled={!confirmInstructions}
+                onClick={startExam} style={{ width: '100%', padding: 15, fontSize: '1rem', marginTop: 8 }}>
+                <Play className="h-5 w-5" /> Start Paper
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ---------- Screen 4: Exam (VUTES room) ---------- */}
+      {screen === 'exam' && paper && exam && (() => {
+        const q = paper.questions[exam.index];
+        const staged = exam.pending[exam.index] ?? exam.saved[exam.index];
+        const isFlagged = exam.flagged.includes(exam.index);
+        const pct = Math.round((attemptedCount / paper.questions.length) * 100);
+        return (
+          <section className="vutes-room" aria-label="Demo exam paper" style={{ padding: 0, overflow: 'hidden' }}>
+            <div className="vu-strip vu-exam-head">
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 16, justifyContent: 'space-between' }}>
+                <div style={{ fontSize: '1.1rem', minWidth: 180, flex: '1 1 220px' }}>
+                  {paper.subject.courseCode} – {paper.subject.courseTitle}
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+                  <div className={`vu-timer-circle vu-timer-sm${exam.remaining <= 60 ? ' vu-timer-danger' : ''}`}
+                    role="timer" aria-label={`Time remaining ${fmtClock(exam.remaining)}`}>
+                    {fmtClock(exam.remaining)}
+                  </div>
+                  <div style={{ fontSize: '0.85rem', color: '#e8def5' }}>Marks: 1 (Time 1 Min)!</div>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: '1 1 180px', justifyContent: 'flex-end' }}>
+                  <div style={{ textAlign: 'right' }}>
+                    <div style={{ fontSize: '0.75rem', color: '#e8def5' }}>Login Time {loginTime}</div>
+                    <div style={{ fontSize: '0.92rem', fontWeight: 700 }}>{username}</div>
+                  </div>
+                  <div aria-hidden="true" style={{
+                    width: 38, height: 38, borderRadius: '50%', background: '#34495e',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none',
+                  }}>
+                    <User className="h-5 w-5" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 18, padding: 16 }}>
+              {/* Summary — above the question on phones */}
+              <aside className="vu-card vu-summary" aria-label="Summary"
+                style={{ flex: '1 1 260px', maxWidth: 320, order: 2, alignSelf: 'flex-start', width: '100%' }}>
+                <div className="vu-strip" style={{ padding: '13px 18px', textAlign: 'center' }}>Summary</div>
+                <div style={{ padding: 18 }}>
+                  <div className="vu-palette" role="group" aria-label="Question palette">
+                    {paper.questions.map((_, i) => {
+                      const savedOpt = exam.saved[i];
+                      let cls = 'vu-cell';
+                      if (DEMO_EXAM_INSTANT_FEEDBACK && savedOpt !== undefined) {
+                        cls += savedOpt === paper.questions[i].correctIndex ? ' is-correct' : ' is-incorrect';
+                      } else if (exam.flagged.includes(i)) cls += ' is-flagged';
+                      else if (savedOpt !== undefined) cls += ' is-attempted';
+                      if (i === exam.index) cls += ' is-current';
+                      const stateLabel = i === exam.index ? 'current'
+                        : exam.flagged.includes(i) ? 'flagged'
+                        : savedOpt !== undefined ? 'attempted' : 'unattempted';
+                      return (
+                        <button key={i} type="button" className={cls}
+                          onClick={() => goToQuestion(i)}
+                          aria-label={`Question ${i + 1}, ${stateLabel}`}
+                          aria-current={i === exam.index ? 'true' : undefined}>
+                          {`${i + 1}`.padStart(2, '0')}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div style={{ textAlign: 'center', fontSize: '1.5rem', fontWeight: 900, margin: '16px 0 6px' }}
+                    aria-label={`${pct} percent complete`}>
+                    {pct}%
+                  </div>
+                  {[
+                    ['Attempted', attemptedCount],
+                    ['Flagged', exam.flagged.length],
+                    ['Total', paper.questions.length],
+                  ].map(([label, value]) => (
+                    <div key={label as string} style={{
+                      display: 'flex', justifyContent: 'space-between', padding: '8px 2px',
+                      borderBottom: '1px solid var(--vu-border)', fontSize: '0.92rem',
+                    }}>
+                      <span style={{ color: 'var(--vu-muted)' }}>{label}</span>
+                      <strong>{value}</strong>
+                    </div>
+                  ))}
+                </div>
+              </aside>
+
+              {/* Question card */}
+              <div className="vu-card" style={{ flex: '2 1 340px', order: 1, alignSelf: 'flex-start', width: '100%' }}>
+                <div className="vu-strip" style={{ padding: '12px 20px' }}>
+                  Question No : {exam.index + 1} of {paper.questions.length}
+                </div>
+                <div style={{ padding: 20 }}>
+                  <p style={{ fontSize: '1.05rem', lineHeight: 1.65, whiteSpace: 'pre-wrap' }}>{q.question}</p>
+                  <div className="vu-strip" style={{ padding: '9px 15px', borderRadius: 6, margin: '18px 0 16px' }}>
+                    Answer
+                  </div>
+                  <div role="radiogroup" aria-label="Answer options"
+                    style={{ display: 'flex', flexDirection: 'column', gap: 13 }}>
+                    {q.options.map((option, oi) => {
+                      let cls = 'vu-option';
+                      if (staged === oi) cls += ' is-selected';
+                      if (DEMO_EXAM_INSTANT_FEEDBACK && staged !== undefined) {
+                        if (oi === q.correctIndex) cls += ' is-correct';
+                        else if (staged === oi) cls += ' is-wrong';
+                      }
+                      return (
+                        <label key={oi} className={cls}>
+                          <input type="radio" name={`demo-exam-q-${exam.index}`}
+                            checked={staged === oi} onChange={() => stageAnswer(oi)} />
+                          <span style={{ whiteSpace: 'pre-wrap' }}>{option}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                  {exam.pending[exam.index] !== undefined &&
+                    exam.pending[exam.index] !== exam.saved[exam.index] && (
+                      <p style={{ marginTop: 14, fontSize: '0.88rem', fontWeight: 700, color: '#b45309' }}>
+                        Selected — press Save to commit this answer.
+                      </p>
+                    )}
+                </div>
+              </div>
+            </div>
+
+            {/* Footer */}
+            <div className="vu-exam-foot">
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', justifyContent: 'space-between' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                  <button type="button" className="vu-btn vu-btn-red"
+                    onClick={() => { setConfirmFinish(false); setShowFinishModal(true); }}>
+                    <CalendarCheck className="h-4 w-4" /> Finish Exam
+                  </button>
+                  <button type="button" className={`vu-btn ${isFlagged ? 'vu-btn-red' : 'vu-btn-flag'}`}
+                    onClick={toggleFlag} aria-pressed={isFlagged}>
+                    <Flag className="h-4 w-4" /> {isFlagged ? 'Unflag' : 'Flag'}
+                  </button>
+                </div>
+                <nav aria-label="Question navigation"
+                  style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center' }}>
+                  <button type="button" className="vu-btn vu-btn-orange" onClick={() => goToQuestion(0)}>
+                    <ChevronsLeft className="h-4 w-4" /> First
+                  </button>
+                  <button type="button" className="vu-btn vu-btn-last"
+                    onClick={() => goToQuestion(paper.questions.length - 1)}>
+                    Last <ChevronsRight className="h-4 w-4" />
+                  </button>
+                  <button type="button" className="vu-btn vu-btn-orange"
+                    onClick={() => goToQuestion(exam.index - 1)}>
+                    <ChevronLeft className="h-4 w-4" /> Previous
+                  </button>
+                  <button type="button" className="vu-btn vu-btn-orange"
+                    onClick={() => goToQuestion(exam.index + 1)}>
+                    Next <ChevronRight className="h-4 w-4" />
+                  </button>
+                </nav>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center' }}>
+                  <div style={{ color: '#fff', fontSize: '0.85rem', fontWeight: 700, lineHeight: 1.5 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                      <Clock className="h-4 w-4" style={{ color: '#f39c12' }} /> Time: {fmtClock(exam.remaining)}
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                      <Check className="h-4 w-4" style={{ color: '#f39c12' }} /> Answered: {attemptedCount}
+                    </div>
+                  </div>
+                  <button type="button" className="vu-btn vu-btn-green" onClick={saveAnswer}>
+                    {savedFlash ? <><Check className="h-4 w-4" /> Saved!</> : <><Save className="h-4 w-4" /> Save</>}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      })()}
+
+      {/* ---------- Screen 5: Results (MIHORA shell) ---------- */}
+      {screen === 'results' && result && (() => {
+        const { paper: p } = result;
+        const total = p.questions.length;
+        const pct = Math.round((result.earned / total) * 100);
+        const { grade, label } = demoExamGrade(pct);
+        const incorrect = result.attempted - result.earned;
+        const unattempted = total - result.attempted;
+        const times = p.questions.map((_, i) => result.qTimes[i] || 0);
+        const activeSeconds = times.reduce((a, b) => a + b, 0);
+        const idleSeconds = Math.max(0, result.timeTakenSeconds - activeSeconds);
+        const slowest = times.indexOf(Math.max(...times));
+        const fastest = times.indexOf(Math.min(...times.filter((t) => t > 0).concat([Infinity])));
+        const review = p.questions.map((q, i) => ({ q, i })).filter(({ q, i }) => {
+          const mine = result.saved[i];
+          if (reviewFilter === 'correct') return mine === q.correctIndex;
+          if (reviewFilter === 'incorrect') return mine !== undefined && mine !== q.correctIndex;
+          if (reviewFilter === 'unattempted') return mine === undefined;
+          return true;
+        });
+        const cards = [
+          { title: 'Final Grade', value: grade, sub: label, accent: '#dc3545' },
+          { title: 'Score', value: `${pct}%`, sub: `Marks: ${result.earned}/${total}`, accent: '#28a745' },
+          { title: 'Time Taken', value: fmtClock(result.timeTakenSeconds), sub: `Total Time: ${total}:00`, accent: '#17a2b8' },
+          { title: 'Exam Date', value: result.finishedAt.toLocaleDateString(), sub: `Duration: ${total} minutes`, accent: '#6c757d' },
+        ];
+        return (
+          <section aria-label="Examination results"
+            className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-[#0A1328]">
+            <div className="bg-gradient-to-r from-[#050B18] via-[#132242] to-[#1D4ED8] px-5 py-8 text-center text-white sm:px-8">
+              <h2 className="flex items-center justify-center gap-2 text-3xl font-black">
+                <Trophy className="h-7 w-7 text-amber-300" /> Examination Results
+              </h2>
+              <p className="mt-2 text-sm text-slate-200">
+                {p.subject.courseCode} – {p.subject.courseTitle}
+              </p>
+              <div className="mt-4 flex flex-wrap justify-center gap-2 text-xs font-bold">
+                <span className="rounded-full bg-white/20 px-3 py-1.5">
+                  {p.term === 'midterm' ? 'Mid Term Exam' : 'Final Term Exam'}
+                </span>
+                <span className="rounded-full bg-white/20 px-3 py-1.5">Student: {username}</span>
+                {streak.current > 0 && (
+                  <span className="rounded-full bg-[#ffe082] px-3 py-1.5 text-[#5d4037]">
+                    Streak: {streak.current} day{streak.current === 1 ? '' : 's'} (Best: {streak.best})
+                  </span>
+                )}
+              </div>
+            </div>
+            <div className="p-5 sm:p-8">
+              <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                {cards.map((c) => (
+                  <div key={c.title}
+                    className="rounded-xl border border-slate-200 bg-white p-5 text-center dark:border-slate-700 dark:bg-slate-900"
+                    style={{ borderTop: `3px solid ${c.accent}` }}>
+                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">{c.title}</div>
+                    <div className="mt-1 text-3xl font-black text-slate-950 dark:text-white">{c.value}</div>
+                    <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">{c.sub}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-6 grid gap-4 md:grid-cols-2">
+                <div className="rounded-xl bg-slate-50 p-5 dark:bg-slate-900">
+                  <h3 className="font-black text-slate-950 dark:text-white">Performance Breakdown</h3>
+                  {[
+                    ['Total Questions', total], ['Attempted', result.attempted],
+                    ['Correct Answers', result.earned], ['Incorrect Answers', incorrect],
+                    ['Unattempted', unattempted], ['Flagged Questions', result.flagged.length],
+                  ].map(([k, v]) => (
+                    <div key={k as string} className="flex justify-between border-b border-slate-200 py-2 text-sm last:border-0 dark:border-slate-700">
+                      <span className="text-slate-600 dark:text-slate-300">{k}</span><strong className="dark:text-white">{v}</strong>
+                    </div>
+                  ))}
+                </div>
+                <div className="rounded-xl bg-slate-50 p-5 dark:bg-slate-900">
+                  <h3 className="font-black text-slate-950 dark:text-white">Time Analysis</h3>
+                  {[
+                    ['Average Time per Question', `${Math.round(result.timeTakenSeconds / total)}s`],
+                    ['Average Time per Attempted', result.attempted ? `${Math.round(result.timeTakenSeconds / result.attempted)}s` : '-'],
+                    ['Idle Time', `${idleSeconds}s`],
+                    ['Idle Percentage', result.timeTakenSeconds ? `${Math.round((idleSeconds / result.timeTakenSeconds) * 100)}%` : '0%'],
+                    ['Slowest Question', times[slowest] ? `Q${slowest + 1} (${times[slowest]}s)` : '-'],
+                    ['Fastest Question', times[fastest] ? `Q${fastest + 1} (${times[fastest]}s)` : '-'],
+                  ].map(([k, v]) => (
+                    <div key={k as string} className="flex justify-between border-b border-slate-200 py-2 text-sm last:border-0 dark:border-slate-700">
+                      <span className="text-slate-600 dark:text-slate-300">{k}</span><strong className="dark:text-white">{v}</strong>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <h3 className="mt-8 text-xl font-black text-slate-950 dark:text-white">Question Review</h3>
+              <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Review filter">
+                {(['all', 'correct', 'incorrect', 'unattempted'] as const).map((f) => (
+                  <button key={f} type="button" onClick={() => setReviewFilter(f)}
+                    aria-pressed={reviewFilter === f}
+                    className={`min-h-[44px] rounded-full border-2 px-4 text-sm font-bold capitalize ${
+                      reviewFilter === f
+                        ? 'border-[#667eea] bg-[#667eea] text-white'
+                        : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                    }`}>
+                    {f === 'all' ? 'All Questions' : f}
+                  </button>
+                ))}
+              </div>
+              <div className="mt-4 flex max-h-[560px] flex-col gap-3 overflow-y-auto pr-1">
+                {review.length === 0 && (
+                  <p className="py-6 text-center text-sm text-slate-500">No questions in this category.</p>
+                )}
+                {review.map(({ q, i }) => {
+                  const mine = result.saved[i];
+                  const status = mine === undefined ? 'unattempted' : mine === q.correctIndex ? 'correct' : 'incorrect';
+                  return (
+                    <article key={i}
+                      className={`rounded-xl border-l-4 p-4 ${
+                        status === 'correct' ? 'border-[#28a745] bg-green-50 dark:bg-green-950/30'
+                          : status === 'incorrect' ? 'border-[#dc3545] bg-red-50 dark:bg-red-950/30'
+                          : 'border-[#ffc107] bg-amber-50 dark:bg-amber-950/30'
+                      }`}>
+                      <p className="font-bold text-slate-900 dark:text-white" style={{ whiteSpace: 'pre-wrap' }}>
+                        Question {i + 1}: {q.question}
+                      </p>
+                      <p className="mt-2 text-sm text-slate-700 dark:text-slate-200">
+                        <strong>Your Answer:</strong>{' '}
+                        {mine === undefined ? 'Not attempted' : q.options[mine]}
+                      </p>
+                      <p className="text-sm text-slate-700 dark:text-slate-200">
+                        <strong>Correct Answer:</strong> {q.options[q.correctIndex]}
+                      </p>
+                      <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+                        <span>Time Spent: {result.qTimes[i] || 0}s</span>
+                        <span>Visits: {result.qVisits[i] || 0}</span>
+                        <span className={`rounded-full px-2.5 py-1 font-bold text-white ${
+                          status === 'correct' ? 'bg-[#28a745]' : status === 'incorrect' ? 'bg-[#dc3545]' : 'bg-[#ffc107] text-slate-900'
+                        }`}>
+                          {status === 'correct' ? '✓ Correct' : status === 'incorrect' ? '✗ Incorrect' : 'Not attempted'}
+                        </span>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+
+              <div className="mt-8 flex flex-wrap justify-center gap-3 border-t border-slate-200 pt-6 dark:border-slate-700">
+                <button type="button" onClick={printResults}
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border-2 border-[#1D4ED8] px-5 font-bold text-[#1D4ED8] hover:bg-[#1D4ED8] hover:text-white dark:text-sky-300">
+                  <Printer className="h-4 w-4" /> Print Results
+                </button>
+                <button type="button" onClick={() => setScreen('dashboard')}
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border-2 border-[#1D4ED8] px-5 font-bold text-[#1D4ED8] hover:bg-[#1D4ED8] hover:text-white dark:text-sky-300">
+                  <LayoutDashboard className="h-4 w-4" /> View Dashboard
+                </button>
+                <button type="button" onClick={takeAnotherExam}
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-slate-600 px-5 font-bold text-white hover:bg-slate-700">
+                  <RotateCcw className="h-4 w-4" /> Take Another Exam
+                </button>
+              </div>
+            </div>
+          </section>
+        );
+      })()}
+
+      {/* ---------- Screen 6: Dashboard (MIHORA shell) ---------- */}
+      {screen === 'dashboard' && (
+        <section aria-label="Performance dashboard"
+          className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#0A1328] sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-2xl font-black text-slate-950 dark:text-white">Performance Dashboard</h2>
+              <p className="text-sm text-slate-600 dark:text-slate-300">
+                Your exam history and progress
+                {streak.current > 0 && <> · Streak: {streak.current} day{streak.current === 1 ? '' : 's'} (Best: {streak.best})</>}
+              </p>
+            </div>
+            <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              Saved locally on this device
+            </span>
+          </div>
+          <h3 className="mt-6 font-black text-slate-950 dark:text-white">Recent Exams</h3>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[640px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500 dark:border-slate-700">
+                  {['Date', 'Subject', 'Type', 'Score', 'Percent', 'Time', 'Attempted'].map((h) => (
+                    <th key={h} className="px-3 py-2.5 font-extrabold">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {history.length === 0 && (
+                  <tr><td colSpan={7} className="px-3 py-8 text-center text-slate-500">
+                    No exams recorded yet.
+                  </td></tr>
+                )}
+                {history.map((h, i) => (
+                  <tr key={`${h.date}-${i}`} className="border-b border-slate-100 dark:border-slate-800">
+                    <td className="px-3 py-2.5 dark:text-slate-200">{new Date(h.date).toLocaleDateString()}</td>
+                    <td className="px-3 py-2.5 font-semibold dark:text-white">{h.courseCode} – {h.courseTitle}</td>
+                    <td className="px-3 py-2.5 dark:text-slate-200">{h.term === 'midterm' ? 'Mid' : 'Final'}</td>
+                    <td className="px-3 py-2.5 dark:text-slate-200">{h.earned}/{h.total}</td>
+                    <td className="px-3 py-2.5 dark:text-slate-200">{h.percentage}%</td>
+                    <td className="px-3 py-2.5 dark:text-slate-200">
+                      {Math.floor(h.timeSeconds / 60)}m {h.timeSeconds % 60}s
+                    </td>
+                    <td className="px-3 py-2.5 dark:text-slate-200">{h.attempted}/{h.total}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-6 flex flex-wrap gap-3">
+            {result && (
+              <button type="button" onClick={() => setScreen('results')}
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-slate-600 px-5 font-bold text-white hover:bg-slate-700">
+                <ChevronLeft className="h-4 w-4" /> Back to Results
+              </button>
+            )}
+            <button type="button" onClick={takeAnotherExam}
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border-2 border-[#1D4ED8] px-5 font-bold text-[#1D4ED8] hover:bg-[#1D4ED8] hover:text-white dark:text-sky-300">
+              <RotateCcw className="h-4 w-4" /> Take Another Exam
+            </button>
+          </div>
+        </section>
+      )}
+
+      <p className="mt-4 text-center text-xs text-slate-500 dark:text-slate-400">
+        Practice demo exam on study.mihora.tech — a replica for preparation, not
+        affiliated with Virtual University of Pakistan.
+      </p>
+
+      {/* ---------- Modals ---------- */}
+      {showFinishModal && (
+        <div className="vutes-room" style={{ padding: 0, background: 'none' }}>
+          <div className="vu-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="finish-modal-title">
+            <div className="vu-modal">
+              <h2 id="finish-modal-title" style={{ fontSize: '1.1rem', fontWeight: 800 }}>
+                Please make sure the following before FINISHING the exam
+              </h2>
+              <ul style={{ margin: '16px 0 16px 20px', lineHeight: 1.9, color: 'var(--vu-muted)', listStyle: 'disc' }}>
+                <li>You have attempted maximum number of questions. ({attemptedCount} of {paper?.questions.length} saved)</li>
+                <li>All the solved questions have been reviewed carefully.</li>
+                <li>You have signed the attendance sheet.</li>
+              </ul>
+              <label className="vu-checkbox">
+                <input type="checkbox" checked={confirmFinish}
+                  onChange={(e) => setConfirmFinish(e.target.checked)} />
+                <span>I have read it carefully, I still want to finish the Test.</span>
+              </label>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, marginTop: 18, flexWrap: 'wrap' }}>
+                <button type="button" className="vu-btn vu-btn-grey"
+                  onClick={() => setShowFinishModal(false)}>
+                  <X className="h-4 w-4" /> Cancel
+                </button>
+                <button type="button" className="vu-btn vu-btn-pink" disabled={!confirmFinish}
+                  onClick={() => finishExam('manual')}>
+                  <Check className="h-4 w-4" /> Finish
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showComingSoon && (
+        <div className="vutes-room" style={{ padding: 0, background: 'none' }}>
+          <div className="vu-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="coming-soon-title">
+            <div className="vu-modal">
+              <h2 id="coming-soon-title" style={{ fontSize: '1.25rem', fontWeight: 800 }}>Coming Soon</h2>
+              <p style={{ margin: '14px 0 20px', color: 'var(--vu-muted)', lineHeight: 1.65 }}>
+                Questions for the selected subject will be added soon. Please check back later.
+              </p>
+              <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                <button type="button" className="vu-btn vu-btn-pink"
+                  onClick={() => setShowComingSoon(false)}>
+                  <Check className="h-4 w-4" /> OK
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showHelp && (
+        <div className="vutes-room" style={{ padding: 0, background: 'none' }}>
+          <div className="vu-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="help-title">
+            <div className="vu-modal" style={{ maxWidth: 600, maxHeight: '80vh', overflowY: 'auto' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <h2 id="help-title" style={{ fontSize: '1.2rem', fontWeight: 800 }}>
+                  Keyboard Shortcuts &amp; Help
+                </h2>
+                <button type="button" aria-label="Close help" onClick={() => setShowHelp(false)}
+                  style={{ width: 44, height: 44, borderRadius: '50%', border: 0, background: 'var(--vu-panel)', color: 'var(--vu-text)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+              <h3 style={{ fontWeight: 800, marginTop: 18, color: 'var(--vu-blue)' }}>Navigation</h3>
+              <ul style={{ lineHeight: 2, color: 'var(--vu-muted)' }}>
+                <li><kbd>←</kbd> <kbd>→</kbd> Previous / Next Question</li>
+                <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> Select Answer</li>
+                <li><kbd>F</kbd> Flag / Unflag Question</li>
+                <li><kbd>S</kbd> Save Answer</li>
+                <li><kbd>Esc</kbd> Close Modals</li>
+              </ul>
+              <h3 style={{ fontWeight: 800, marginTop: 14, color: 'var(--vu-blue)' }}>How saving works</h3>
+              <p style={{ color: 'var(--vu-muted)', lineHeight: 1.65 }}>
+                Selecting an option only stages it — press <strong>Save</strong> to commit.
+                Only saved answers are scored. Progress auto-saves every 30 seconds and
+                can be resumed if the page reloads.
+              </p>
+              <h3 style={{ fontWeight: 800, marginTop: 14, color: 'var(--vu-blue)' }}>Notifications</h3>
+              <ul style={{ lineHeight: 1.9, color: 'var(--vu-muted)' }}>
+                <li>Time warnings at 5 minutes, 1 minute and 30 seconds remaining</li>
+                <li>Exam auto-submits when time ends or after 15 minutes of inactivity</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Toasts + auto-save pill */}
+      <div className="demo-exam-toast-stack" aria-live="polite">
+        {toasts.map((t) => (
+          <div key={t.id} className={`demo-exam-toast is-${t.kind}`} role="status">
+            <strong>{t.title}</strong>
+            <div style={{ fontSize: '0.88rem', opacity: 0.85 }}>{t.message}</div>
+          </div>
+        ))}
+      </div>
+      {autosavePill && screen === 'exam' && (
+        <div className="demo-exam-autosave-pill" role="status">Progress saved</div>
+      )}
+    </div>
+  );
+}
