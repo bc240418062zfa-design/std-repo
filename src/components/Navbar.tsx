@@ -232,7 +232,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           : 'border-slate-200/80'
       }`}
     >
-      <div className="site-shell mx-auto px-3 sm:px-6 lg:px-8 h-16 xl:h-[72px] flex items-center justify-between gap-1.5 sm:gap-3 xl:gap-2 2xl:gap-4">
+      <div className="site-shell mx-auto px-3 sm:px-6 lg:px-8 xl:px-5 2xl:px-8 h-16 xl:h-[72px] flex items-center justify-between gap-1.5 sm:gap-3 xl:gap-2 2xl:gap-4">
         {/* Zone 1: Brand Wordmark */}
         <motion.a
           href="/"
@@ -247,7 +247,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </motion.a>
 
         {/* Zone 2: Fluid Animated Navigation Links */}
-        <nav className="hidden xl:flex items-center gap-0.5 2xl:gap-1.5 min-w-0" aria-label="Primary Navigation">
+        <nav className="hidden xl:flex items-center gap-0 2xl:gap-0.5 shrink-0" aria-label="Primary Navigation">
           {primaryLinks.map((link) => {
             const active =
               currentPage === link.id ||
@@ -262,7 +262,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 aria-current={active ? 'page' : undefined}
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.96 }}
-                className={`relative py-2 px-2.5 2xl:px-3 rounded-full text-[13px] 2xl:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`relative py-2 px-2 2xl:px-2.5 rounded-full text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active ? 'text-blue-800 font-semibold bg-blue-50' : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100'
                 }`}
               >
@@ -279,7 +279,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           })}
 
           {/* Tools Dropdown */}
-          <div ref={toolsDropdownRef} className="relative">
+          <div ref={toolsDropdownRef} className="relative shrink-0">
             <motion.button
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.96 }}
@@ -288,7 +288,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setToolsDropdownOpen(!toolsDropdownOpen);
                 setMoreDropdownOpen(false);
               }}
-              className={`relative py-2 px-2.5 2xl:px-3 rounded-full text-[13px] 2xl:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1 ${
+              className={`relative py-2 px-2 2xl:px-2.5 rounded-full text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1 ${
                 isToolsActive ? 'text-blue-800 font-semibold bg-blue-50' : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100'
               }`}
               aria-expanded={toolsDropdownOpen}
@@ -345,7 +345,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Portal Info Dropdown */}
-          <div ref={dropdownRef} className="relative">
+          <div ref={dropdownRef} className="relative shrink-0">
             <motion.button
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.96 }}
@@ -354,7 +354,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setMoreDropdownOpen(!moreDropdownOpen);
                 setToolsDropdownOpen(false);
               }}
-              className={`relative py-2 px-2.5 2xl:px-3 rounded-full text-[13px] 2xl:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1 ${
+              className={`relative py-2 px-2 2xl:px-2.5 rounded-full text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1 ${
                 isMoreActive ? 'text-blue-800 font-semibold bg-blue-50' : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100'
               }`}
               aria-expanded={moreDropdownOpen}
@@ -463,7 +463,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.85, y: 4 }}
                 transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-                className="hidden sm:inline-flex xl:hidden 2xl:inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold tabular-nums cursor-pointer"
+                className="hidden sm:inline-flex xl:hidden min-[1700px]:inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold tabular-nums cursor-pointer"
                 aria-label={`${selectedCount} selected — go to download bar`}
               >
                 <Download className="w-3.5 h-3.5 text-amber-700" />
@@ -474,14 +474,14 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Global search entry — visible at every width, with a
               visible "Search" label wherever the header has room
-              (sm up to xl, and from 1440px incl. 1920px). At phone
+              (sm up to xl, and from 1600px incl. 1920px). At phone
               and tight-xl widths it stays a 44px icon button, but
               with a darker border/fill so it reads as a control. */}
           <motion.button
             whileTap={{ scale: 0.94 }}
             type="button"
             onClick={handleSearchClick}
-            className="flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-2.5 sm:px-3.5 xl:px-2.5 min-[1440px]:px-4 rounded-lg border border-slate-300 bg-slate-50 hover:bg-blue-50 hover:border-blue-400 text-slate-900 shadow-sm transition-colors cursor-pointer shrink-0"
+            className="flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-2.5 sm:px-3.5 xl:px-2.5 min-[1600px]:px-4 rounded-lg border border-slate-300 bg-slate-50 hover:bg-blue-50 hover:border-blue-400 text-slate-900 shadow-sm transition-colors cursor-pointer shrink-0"
             aria-label="Search subjects and files"
             title="Search subjects and files"
           >
@@ -490,7 +490,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 showing — both together would overflow the container. */}
             <span
               className={`hidden sm:inline xl:hidden ${
-                selectedCount > 0 ? '' : 'min-[1440px]:inline'
+                selectedCount > 0 ? '' : 'min-[1600px]:inline'
               } text-[13px] font-semibold whitespace-nowrap`}
             >
               Search

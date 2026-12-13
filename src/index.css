@@ -1735,10 +1735,10 @@ button.qopt:disabled {
   .site-shell { max-width: 90rem; }
 }
 @media (min-width: 1536px) {
-  .site-shell { max-width: 86rem; }
-}
-@media (min-width: 1920px) {
-  .site-shell { max-width: 90rem; }
+  /* Header shell runs wider than the content shell: logo + 10 nav
+     items + search/toggle/CTA need ~1520px, so capping the header at
+     the content width (86/90rem) squeezed the nav into Zone 3. */
+  .site-shell { max-width: 104rem; }
 }
 
 /* --- Typography rhythm ---------------------------------------------------
