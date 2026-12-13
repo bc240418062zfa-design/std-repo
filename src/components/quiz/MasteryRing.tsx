@@ -31,11 +31,6 @@ export const MasteryRing: React.FC<MasteryRingProps> = ({
   const circumference = 2 * Math.PI * radius;
   const clamped = Math.max(0, Math.min(100, percent));
   const offset = circumference - (clamped / 100) * circumference;
-  // Sublabel must fit INSIDE the ring interior (diameter size - 2*stroke):
-  // "MASTERY"/"ACCURACY" at a fixed 12px + tracking-wider is ~64px wide and
-  // touches the ring edge at the sizes in use (72/76/84). Scale the label
-  // with the ring and tighten tracking so it always clears the stroke.
-  const sublabelSize = Math.max(8, Math.min(11, Math.round(size * 0.125)));
 
   return (
     <div className="relative inline-flex items-center justify-center shrink-0" style={{ width: size, height: size }}>
@@ -64,14 +59,7 @@ export const MasteryRing: React.FC<MasteryRingProps> = ({
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
         <span className={`font-mono font-bold text-sm tabular-nums ${labelColor}`}>{clamped}%</span>
-        {sublabel && (
-          <span
-            className="uppercase text-slate-500 mt-0.5 whitespace-nowrap"
-            style={{ fontSize: sublabelSize, letterSpacing: '0.04em', lineHeight: 1.1 }}
-          >
-            {sublabel}
-          </span>
-        )}
+        {sublabel && <span className="text-[12px] uppercase tracking-wider text-slate-500 mt-0.5">{sublabel}</span>}
       </div>
     </div>
   );
