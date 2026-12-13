@@ -262,7 +262,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 aria-current={active ? 'page' : undefined}
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.96 }}
-                className={`relative py-2 px-2 2xl:px-2.5 rounded-full text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`relative py-2 px-2 2xl:px-2.5 min-h-[44px] inline-flex items-center rounded-full text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active ? 'text-blue-800 font-semibold bg-blue-50' : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100'
                 }`}
               >
@@ -288,7 +288,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setToolsDropdownOpen(!toolsDropdownOpen);
                 setMoreDropdownOpen(false);
               }}
-              className={`relative py-2 px-2 2xl:px-2.5 rounded-full text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1 ${
+              className={`relative py-2 px-2 2xl:px-2.5 min-h-[44px] inline-flex items-center rounded-full text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1 ${
                 isToolsActive ? 'text-blue-800 font-semibold bg-blue-50' : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100'
               }`}
               aria-expanded={toolsDropdownOpen}
@@ -335,7 +335,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       {item.icon}
                       <div>
                         <div className="text-xs font-semibold text-slate-900">{item.title}</div>
-                        <div className="text-[12px] text-slate-500 mt-0.5">{item.desc}</div>
+                        <div className="text-xs text-slate-500 mt-0.5">{item.desc}</div>
                       </div>
                     </motion.a>
                   ))}
@@ -354,7 +354,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setMoreDropdownOpen(!moreDropdownOpen);
                 setToolsDropdownOpen(false);
               }}
-              className={`relative py-2 px-2 2xl:px-2.5 rounded-full text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1 ${
+              className={`relative py-2 px-2 2xl:px-2.5 min-h-[44px] inline-flex items-center rounded-full text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1 ${
                 isMoreActive ? 'text-blue-800 font-semibold bg-blue-50' : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100'
               }`}
               aria-expanded={moreDropdownOpen}
@@ -396,7 +396,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
                     <div>
                       <div className="text-xs font-semibold text-slate-900">Privacy &amp; Safety</div>
-                      <div className="text-[12px] text-slate-500 mt-0.5">Zero tracking, verified documents</div>
+                      <div className="text-xs text-slate-500 mt-0.5">Zero tracking, verified documents</div>
                     </div>
                   </motion.a>
 
@@ -412,7 +412,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <Building2 className="w-4 h-4 text-slate-700 shrink-0 mt-0.5" />
                     <div>
                       <div className="text-xs font-semibold text-slate-900">About MIHORA TECH</div>
-                      <div className="text-[12px] text-slate-500 mt-0.5">Independent CSR study initiative</div>
+                      <div className="text-xs text-slate-500 mt-0.5">Independent CSR study initiative</div>
                     </div>
                   </motion.a>
 
@@ -428,7 +428,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <Network className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
                     <div>
                       <div className="text-xs font-semibold text-slate-900">Curriculum Directory</div>
-                      <div className="text-[12px] text-slate-500 mt-0.5">All {coursesData.length} subjects grouped by faculty</div>
+                      <div className="text-xs text-slate-500 mt-0.5">All {coursesData.length} subjects grouped by faculty</div>
                     </div>
                   </motion.a>
 
@@ -507,7 +507,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             transition={{ type: 'spring', stiffness: 420, damping: 24 }}
             href="/vu-assignment-solution-2026"
             onClick={(e) => handleNavClick('assignment-guide', e)}
-            className="btn-shimmer group hidden min-[1380px]:inline-flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 rounded-lg bg-[#0B1526] hover:bg-blue-700 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+            className="btn-shimmer group hidden min-[1380px]:inline-flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 min-h-[44px] inline-flex items-center rounded-lg bg-[#0B1526] hover:bg-blue-700 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
           >
             <span>Assignments 2026</span>
             <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -602,7 +602,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               <div className="flex-1 overflow-y-auto p-5 space-y-6">
                 <div className="space-y-1">
-                  <div className="text-[12px] font-mono font-semibold uppercase tracking-wider text-slate-500 px-2 pb-1">
+                  <div className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500 px-2 pb-1">
                     Study Archive
                   </div>
 
@@ -750,7 +750,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </div>
 
                 <div className="space-y-1 pt-4 border-t border-slate-200">
-                  <div className="text-[12px] font-mono font-semibold uppercase tracking-wider text-slate-500 px-2 pb-1">
+                  <div className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500 px-2 pb-1">
                     Tools &amp; Guides
                   </div>
 
@@ -804,7 +804,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </div>
 
                 <div className="space-y-1 pt-4 border-t border-slate-200">
-                  <div className="text-[12px] font-mono font-semibold uppercase tracking-wider text-slate-500 px-2 pb-1">
+                  <div className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500 px-2 pb-1">
                     Portal &amp; Trust
                   </div>
 
@@ -859,7 +859,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </div>
 
               <div className="p-4 border-t border-slate-200 text-center">
-                <p className="text-[12px] text-slate-500">
+                <p className="text-xs text-slate-500">
                   MIHORA TECH © 2026 · Free Academic Archive
                 </p>
               </div>

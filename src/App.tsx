@@ -1596,7 +1596,7 @@ export default function App() {
 
                     <div className="flex flex-wrap items-center gap-3 self-start lg:self-auto">
                       <div
-                        className="grid grid-cols-2 w-full sm:w-auto sm:inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/90 shadow-xs"
+                        className="grid grid-cols-1 min-[480px]:grid-cols-2 w-full sm:w-auto sm:inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/90 shadow-xs"
                         role="tablist"
                         aria-label="Exam preparation track"
                       >
@@ -1669,7 +1669,7 @@ export default function App() {
                       <div className="lg:col-span-4 rounded-2xl bg-studio-stage text-white p-6 border border-slate-800 relative overflow-hidden flex flex-col justify-between gap-5 shadow-[0_18px_40px_-15px_rgba(2,6,23,0.55)]">
                         <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-sky-400/60 to-transparent" />
                         <div className="space-y-3 relative z-10">
-                          <div className="text-[12px] font-mono uppercase tracking-wider text-sky-300 font-semibold tabular-nums">
+                          <div className="text-xs font-mono uppercase tracking-wider text-sky-300 font-semibold tabular-nums">
                             {demoExamStats.questions.toLocaleString()} MCQs · {demoExamStats.subjects.toLocaleString()} Subjects
                           </div>
                           <h3 className="text-xl font-extrabold tracking-tight leading-snug">
@@ -1751,7 +1751,7 @@ export default function App() {
                                   {set.courseCode}
                                 </div>
                                 <div className="min-w-0">
-                                  <div className="text-[12px] font-mono text-slate-500 tabular-nums truncate">
+                                  <div className="text-xs font-mono text-slate-500 tabular-nums truncate">
                                     <span className={set.term === 'finalterm' ? 'text-amber-700 font-semibold' : ''}>
                                       {set.termLabel}
                                     </span>{' '}
@@ -1776,7 +1776,7 @@ export default function App() {
                       <div className="lg:col-span-4 rounded-2xl bg-studio-stage text-white p-6 border border-slate-800 relative overflow-hidden flex flex-col justify-between gap-5 shadow-[0_18px_40px_-15px_rgba(2,6,23,0.55)]">
                         <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-amber-400/70 to-transparent" />
                         <div className="space-y-3 relative z-10">
-                          <div className="text-[12px] font-mono uppercase tracking-wider text-amber-300 font-semibold tabular-nums">
+                          <div className="text-xs font-mono uppercase tracking-wider text-amber-300 font-semibold tabular-nums">
                             {subjectiveSets.length} Starter Studios · {subjectiveSets.reduce((acc, s) => acc + s.questions.length, 0)} High-Yield Prompts
                           </div>
                           <h3 className="text-xl font-extrabold tracking-tight leading-snug">
@@ -1847,7 +1847,7 @@ export default function App() {
                                     {sub.courseCode}
                                   </div>
                                   <div className="min-w-0">
-                                    <div className="text-[12px] font-mono text-amber-700 font-semibold tabular-nums">
+                                    <div className="text-xs font-mono text-amber-700 font-semibold tabular-nums">
                                       2 / 3 / 5 Marks · {sub.questions.length} Q&amp;As
                                     </div>
                                     <h3 className="text-sm font-bold text-slate-950 group-hover:text-blue-700 transition-colors leading-snug">
@@ -1916,7 +1916,7 @@ export default function App() {
                     className="mt-6 rounded-2xl bg-[#0B1526] text-white border border-slate-800 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm"
                   >
                     <div className="space-y-1">
-                      <div className="text-[12px] font-mono font-semibold uppercase tracking-wider text-amber-300">
+                      <div className="text-xs font-mono font-semibold uppercase tracking-wider text-amber-300">
                         Midterm Prep 2026 · Complete Online Question Banks
                       </div>
                       <h2 className="text-lg sm:text-xl font-extrabold text-white">
@@ -1961,7 +1961,7 @@ export default function App() {
                 {/* Resource Cards Grid */}
                 <div className="mt-8">
                   {!catalogReady ? (
-                    <div className="card-celestial rounded-3xl border p-12 text-center space-y-3">
+                    <div className="card-celestial rounded-3xl border p-6 sm:p-12 text-center space-y-3">
                       <Loader2 className="w-7 h-7 animate-spin text-blue-700 mx-auto" />
                       <p className="text-sm font-semibold text-slate-800">
                         Loading the {TOTAL_RESOURCES_FALLBACK.toLocaleString()}-record library…
@@ -1974,7 +1974,7 @@ export default function App() {
                     <motion.div
                       initial={{ opacity: 0, scale: 0.98 }}
                       animate={{ opacity: 1, scale: 1 }}
-                      className="celestial-top-glint card-celestial rounded-3xl border p-12 text-center space-y-4"
+                      className="celestial-top-glint card-celestial rounded-3xl border p-6 sm:p-12 text-center space-y-4"
                     >
                       <div className="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-200/80 flex items-center justify-center mx-auto text-blue-600">
                         <BookOpen className="w-6 h-6" />
@@ -2009,7 +2009,7 @@ export default function App() {
                   ) : (
                     <Suspense
                       fallback={
-                        <div className="card-celestial rounded-3xl border p-12 text-center">
+                        <div className="card-celestial rounded-3xl border p-6 sm:p-12 text-center">
                           <Loader2 className="w-7 h-7 animate-spin text-blue-700 mx-auto" />
                           <p className="mt-3 text-sm font-semibold text-slate-800">Loading library cards…</p>
                         </div>
@@ -2045,7 +2045,7 @@ export default function App() {
                     >
                       Load More Resources ({totalMatchingCount - filteredResources.length} remaining)
                     </AnimatedButton>
-                    <p className="text-[12px] text-slate-400 tabular-nums">
+                    <p className="text-xs text-slate-400 tabular-nums">
                       Showing {filteredResources.length} of {totalMatchingCount.toLocaleString()} unique matching files
                     </p>
                   </ScrollReveal>
@@ -2128,7 +2128,7 @@ export default function App() {
                               <div className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-3 ${tool.iconBg}`}>
                                 {tool.icon}
                               </div>
-                              <span className="text-[12px] font-mono text-slate-500">
+                              <span className="text-xs font-mono text-slate-500">
                                 {tool.kicker}
                               </span>
                             </div>
@@ -2206,7 +2206,7 @@ export default function App() {
                         className="card-celestial rounded-2xl border border-slate-200/90 p-5 sm:p-6 flex flex-col justify-between gap-4"
                       >
                         <div className="space-y-2">
-                          <div className="text-[12px] font-mono font-semibold text-blue-700 tracking-wider">
+                          <div className="text-xs font-mono font-semibold text-blue-700 tracking-wider">
                             {item.code}
                           </div>
                           <h3 className="text-base font-bold text-slate-950 leading-snug">
@@ -2338,7 +2338,7 @@ export default function App() {
                             <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${bank.iconBg}`}>
                               {bank.icon}
                             </div>
-                            <span className="text-[12px] font-mono font-semibold text-slate-500 text-right tabular-nums">
+                            <span className="text-xs font-mono font-semibold text-slate-500 text-right tabular-nums">
                               {bank.kicker}
                             </span>
                           </div>
@@ -2346,7 +2346,7 @@ export default function App() {
                             <h3 className="text-base font-bold text-slate-950 leading-snug">
                               {bank.title}
                             </h3>
-                            <div className="text-[12px] font-mono font-semibold text-blue-700 mt-1 tabular-nums">
+                            <div className="text-xs font-mono font-semibold text-blue-700 mt-1 tabular-nums">
                               {bank.stat}
                             </div>
                           </div>
@@ -2371,7 +2371,7 @@ export default function App() {
                             <button
                               type="button"
                               onClick={bank.onSecondaryClick}
-                              className="text-[12px] font-semibold text-slate-600 hover:text-slate-950 underline underline-offset-2 cursor-pointer"
+                              className="text-xs font-semibold text-slate-600 hover:text-slate-950 underline underline-offset-2 cursor-pointer"
                             >
                               {bank.secondaryCta}
                             </button>
@@ -2435,7 +2435,7 @@ export default function App() {
                         loading="lazy"
                         className="w-full h-full object-cover"
                       />
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 px-3.5 py-2 bg-gradient-to-t from-[#050B18]/90 via-[#050B18]/50 to-transparent flex items-center justify-between text-[12px] font-mono text-slate-200">
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 px-3.5 py-2 bg-gradient-to-t from-[#050B18]/90 via-[#050B18]/50 to-transparent flex items-center justify-between text-xs font-mono text-slate-200">
                         <span>MIHORA VU ARCHIVE</span>
                         <span className="text-amber-300 tabular-nums">{displayTotalResources.toLocaleString()} RECORDS</span>
                       </div>
@@ -2736,7 +2736,7 @@ export default function App() {
 
         {/* Clean Institutional Celestial Footer — hidden in exam room */}
         {!hideSiteChrome && (
-        <footer className={`relative bg-studio-stage text-white border-t border-slate-800 mt-20 sm:mt-24 pt-14 sm:pt-16 ${selectedRLHs.size > 0 ? 'pb-36 sm:pb-28' : 'pb-12'} overflow-hidden`}>
+        <footer className={`relative bg-studio-stage text-white border-t border-slate-800 mt-12 sm:mt-16 pt-12 sm:pt-14 ${selectedRLHs.size > 0 ? 'pb-36 sm:pb-28' : 'pb-12'} overflow-hidden`}>
           <CelestialStarfield density={0.45} interactive={false} />
           <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-sky-400/50 to-transparent" aria-hidden="true" />
           <div className="absolute inset-0 bg-academic-grid opacity-30 pointer-events-none" />
@@ -2767,7 +2767,7 @@ export default function App() {
               </div>
 
               <div className="space-y-3 text-xs">
-                <div className="font-semibold text-white uppercase tracking-wider text-[12px]">
+                <div className="font-semibold text-white uppercase tracking-wider text-xs">
                   Academic Portal
                 </div>
                 <ul className="space-y-2 text-slate-300">
@@ -2778,7 +2778,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('home');
                       }}
-                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
                     >
                       Search {UNIQUE_RESOURCES_FALLBACK.toLocaleString()} Unique Files
                     </a>
@@ -2790,7 +2790,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('courses');
                       }}
-                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
                     >
                       All {courses.length} VU Courses
                     </a>
@@ -2802,7 +2802,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('handbook');
                       }}
-                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
                     >
                       VU Student Handbook &amp; FAQs
                     </a>
@@ -2814,7 +2814,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('simulator');
                       }}
-                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
                     >
                       Exam Passing Marks Simulator
                     </a>
@@ -2826,7 +2826,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('sitemap');
                       }}
-                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
                     >
                       Sitemap — All Subjects
                     </a>
@@ -2835,7 +2835,7 @@ export default function App() {
               </div>
 
               <div className="space-y-3 text-xs">
-                <div className="font-semibold text-white uppercase tracking-wider text-[12px]">
+                <div className="font-semibold text-white uppercase tracking-wider text-xs">
                   MCQs &amp; Study Tools
                 </div>
                 <ul className="space-y-2 text-slate-300">
@@ -2846,7 +2846,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('prep-hub');
                       }}
-                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors font-semibold text-amber-300"
+                      className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors font-semibold text-amber-300"
                     >
                       Prep Hub ({getAllMidtermPrepEntries().length.toLocaleString()} Packs)
                     </a>
@@ -2858,7 +2858,7 @@ export default function App() {
                         e.preventDefault();
                         handleOpenStudyGuidesHub();
                       }}
-                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors font-medium text-sky-300"
+                      className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors font-medium text-sky-300"
                     >
                       Study Guides
                     </a>
@@ -2870,7 +2870,7 @@ export default function App() {
                         e.preventDefault();
                         handleSelectMcqSet(null);
                       }}
-                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors font-medium text-sky-300"
+                      className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors font-medium text-sky-300"
                     >
                       Demo Exam ({demoExamStats.questions.toLocaleString()} MCQs)
                     </a>
@@ -2894,7 +2894,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('assignment-guide');
                       }}
-                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
                     >
                       VU Assignment Solution 2026
                     </a>
@@ -2906,7 +2906,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('past-papers');
                       }}
-                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
                     >
                       Solved Past Papers (Moaaz &amp; Waqar)
                     </a>
@@ -2918,7 +2918,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('gpa-calculator');
                       }}
-                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
                     >
                       VU GPA &amp; CGPA Calculator (4.0)
                     </a>
@@ -2930,7 +2930,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('datesheet-guide');
                       }}
-                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
                     >
                       Datesheet Maker Guide &amp; Tips
                     </a>
@@ -2942,7 +2942,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('cs619-guide');
                       }}
-                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
                     >
                       CS619 FYP Roadmap &amp; Viva Voce
                     </a>
@@ -2954,7 +2954,7 @@ export default function App() {
                         e.preventDefault();
                         handleOpenCatalogFilter('HANDOUT', '/vu-handouts-pdf');
                       }}
-                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
                     >
                       Official VU Handouts PDF ({resourceTypeCounts.handout.toLocaleString()})
                     </a>
@@ -2963,7 +2963,7 @@ export default function App() {
               </div>
 
               <div className="space-y-3 text-xs">
-                <div className="font-semibold text-white uppercase tracking-wider text-[12px]">
+                <div className="font-semibold text-white uppercase tracking-wider text-xs">
                   Trust &amp; Governance
                 </div>
                 <ul className="space-y-2 text-slate-300">
@@ -2974,7 +2974,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('security');
                       }}
-                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
                     >
                       Trust &amp; Privacy Guarantee
                     </a>
@@ -2986,7 +2986,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('about');
                       }}
-                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
                     >
                       About MIHORA TECH Initiative
                     </a>
@@ -2998,7 +2998,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('disclaimer');
                       }}
-                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
                     >
                       Academic Notice &amp; Disclaimer
                     </a>
@@ -3008,7 +3008,7 @@ export default function App() {
                       href="/sitemap.xml"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-white transition-colors font-mono text-[12px]"
+                      className="hover:text-white transition-colors font-mono text-xs"
                     >
                       XML Sitemap
                     </a>
@@ -3018,7 +3018,7 @@ export default function App() {
                       href="/robots.txt"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-white transition-colors font-mono text-[12px]"
+                      className="hover:text-white transition-colors font-mono text-xs"
                     >
                       Robots.txt
                     </a>
@@ -3028,7 +3028,7 @@ export default function App() {
                       href="/llms.txt"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-white transition-colors font-mono text-[12px] text-amber-300"
+                      className="hover:text-white transition-colors font-mono text-xs text-amber-300"
                     >
                       LLMs.txt (GEO Index)
                     </a>
@@ -3071,7 +3071,7 @@ export default function App() {
                     className="overflow-hidden"
                   >
                     <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 max-h-96 overflow-y-auto text-xs">
-                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">
+                      <div className="grid grid-cols-1 min-[480px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">
                         {courses.map((c) => (
                           <motion.a
                             key={c.code}
@@ -3084,10 +3084,10 @@ export default function App() {
                             className="p-2 rounded-lg bg-[#0B1526] hover:bg-slate-800 border border-slate-800 hover:border-blue-500/40 text-slate-300 hover:text-white transition-colors block text-left"
                             title={`${c.code} - ${c.title}`}
                           >
-                            <div className="font-mono font-semibold text-amber-300 text-[12px]">
+                            <div className="font-mono font-semibold text-amber-300 text-xs">
                               {c.code}
                             </div>
-                            <div className="text-[12px] text-slate-300 line-clamp-1">
+                            <div className="text-xs text-slate-300 line-clamp-1">
                               {c.title}
                             </div>
                           </motion.a>

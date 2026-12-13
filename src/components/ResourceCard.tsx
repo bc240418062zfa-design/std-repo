@@ -134,7 +134,7 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
             <div className="flex items-center gap-1.5 text-xs font-mono truncate">
               <span className="font-bold text-slate-900">{resource.course}</span>
               <span aria-hidden="true" className="text-slate-300">·</span>
-              <span className="uppercase text-[12px] font-semibold text-slate-500">{resource.format}</span>
+              <span className="uppercase text-xs font-semibold text-slate-500">{resource.format}</span>
             </div>
           </div>
 
@@ -206,7 +206,7 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
                 onOpenDocPage(docSlug);
               }
             }}
-            className="inline-flex items-center min-h-[44px] px-2 text-[12px] text-blue-700 hover:underline font-mono"
+            className="inline-flex items-center min-h-[44px] px-2 text-xs text-blue-700 hover:underline font-mono"
           >
             Read file
           </a>

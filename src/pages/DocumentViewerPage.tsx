@@ -350,7 +350,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
     if (redirectTarget) {
       return (
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="rounded-3xl bg-white border border-[#DDD6C8] p-8 sm:p-12 text-center space-y-5 shadow-xs">
+          <div className="rounded-3xl bg-white border border-[#DDD6C8] p-8 sm:p-6 sm:p-12 text-center space-y-5 shadow-xs">
             <div className="space-y-2">
               <h1 className="text-2xl font-extrabold text-slate-950" style={{ textWrap: 'balance' }}>
                 This page has moved
@@ -362,7 +362,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <a
                 href={redirectTarget}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs font-bold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs font-bold transition-colors cursor-pointer min-h-[44px]"
               >
                 <span>Continue to the file</span>
               </a>
@@ -390,7 +390,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
     }
     return (
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="rounded-3xl bg-white border border-[#DDD6C8] p-8 sm:p-12 text-center space-y-5 shadow-xs">
+        <div className="rounded-3xl bg-white border border-[#DDD6C8] p-8 sm:p-6 sm:p-12 text-center space-y-5 shadow-xs">
           <div className="w-14 h-14 mx-auto rounded-2xl bg-[#FAF8F4] border border-[#E5E0D5] flex items-center justify-center text-amber-700">
             <AlertCircle className="w-7 h-7" />
           </div>
@@ -406,7 +406,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs font-bold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs font-bold transition-colors cursor-pointer min-h-[44px]"
             >
               <Search className="w-4 h-4" />
               <span>Search All {UNIQUE_RESOURCES_FALLBACK.toLocaleString()} Unique Files</span>
@@ -414,7 +414,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('courses')}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FAF8F4] hover:bg-[#F3EFE6] border border-[#DDD6C8] text-slate-900 text-xs font-bold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FAF8F4] hover:bg-[#F3EFE6] border border-[#DDD6C8] text-slate-900 text-xs font-bold transition-colors cursor-pointer min-h-[44px]"
             >
               <FolderOpen className="w-4 h-4 text-blue-700" />
               <span>Browse {courses.length} Courses</span>
@@ -465,7 +465,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                   e.preventDefault();
                   onSelectCourse(resource.course);
                 }}
-                className="font-bold text-amber-300 hover:underline uppercase tracking-wider"
+                className="inline-flex min-h-[44px] items-center -my-2 font-bold text-amber-300 hover:underline uppercase tracking-wider"
               >
                 {resource.course}
               </a>
@@ -511,7 +511,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
               transition={{ duration: 0.16, ease: EASE_OUT_EXPO }}
               type="button"
               onClick={handleDirectDownloadClick}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors cursor-pointer whitespace-nowrap min-h-[44px]"
             >
               <Download className="w-4 h-4" />
               <span>Download File</span>
@@ -620,7 +620,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
           {/* Embedded Preview Viewport */}
           <div
             className={`relative bg-[#0D1B2A] w-full ${
-              isFullscreen ? 'flex-1' : 'h-[68vh] min-h-[520px] max-h-[820px]'
+              isFullscreen ? 'flex-1' : 'h-[60dvh] min-h-[420px] sm:min-h-[520px] max-h-[820px]'
             }`}
           >
             {!previewWanted && !previewUrl && !error && (
@@ -635,7 +635,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setPreviewWanted(true)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-colors cursor-pointer min-h-[44px]"
                 >
                   <BookOpen className="w-4 h-4" />
                   <span>Load Preview Now</span>
@@ -668,7 +668,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                   <button
                     type="button"
                     onClick={handleDirectDownloadClick}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs font-bold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs font-bold transition-colors cursor-pointer min-h-[44px]"
                   >
                     <Download className="w-4 h-4" />
                     <span>Download File</span>
@@ -679,7 +679,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                       setPreviewWanted(true);
                       setReloadNonce((n) => n + 1);
                     }}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-[#DDD6C8] hover:bg-[#F3EFE6] text-slate-800 text-xs font-bold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-[#DDD6C8] hover:bg-[#F3EFE6] text-slate-800 text-xs font-bold transition-colors cursor-pointer min-h-[44px]"
                   >
                     <RefreshCw className="w-4 h-4" />
                     <span>Try preview again</span>
@@ -689,7 +689,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                       href={driveViewUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-[#DDD6C8] hover:bg-[#F3EFE6] text-slate-800 text-xs font-bold transition-colors"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-[#DDD6C8] hover:bg-[#F3EFE6] text-slate-800 text-xs font-bold transition-colors min-h-[44px]"
                     >
                       <ExternalLink className="w-4 h-4" />
                       <span>Open External Viewer</span>
@@ -712,7 +712,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
             )}
           </div>
 
-          <div className="px-4 sm:px-5 py-2.5 bg-[#FAF8F4] border-t border-[#E5E0D5] flex flex-wrap items-center justify-between gap-2 text-[12px] text-slate-600 shrink-0">
+          <div className="px-4 sm:px-5 py-2.5 bg-[#FAF8F4] border-t border-[#E5E0D5] flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 shrink-0 min-h-[44px]">
             <span>
               Prefer reading offline? Use <strong>Download File</strong> to keep a local copy on phone or PC.
             </span>
@@ -797,7 +797,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                     <div className="text-xs font-bold text-slate-900 group-hover:text-blue-700 truncate">
                       All {resource.course} Unique Files {courseInfo ? `(${uniqueFilesForCourse(resource.course)})` : ''}
                     </div>
-                    <div className="text-[12px] text-slate-500 truncate">
+                    <div className="text-xs text-slate-500 truncate">
                       Past papers, handouts &amp; 2026 solutions
                     </div>
                   </div>
@@ -821,7 +821,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                         ? `${resource.course} Interactive MCQs (${matchingMcqSet.questions.length} Qs)`
                         : 'VU Demo Exam — Interactive MCQs'}
                     </div>
-                    <div className="text-[12px] text-slate-500 truncate">
+                    <div className="text-xs text-slate-500 truncate">
                       Demo Exam, Full Practice &amp; Instant Feedback
                     </div>
                   </div>
@@ -845,7 +845,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                         ? `${resource.course} Subjective Fast-Learning`
                         : 'Subjective Fast-Learning Studio'}
                     </div>
-                    <div className="text-[12px] text-slate-500 truncate">
+                    <div className="text-xs text-slate-500 truncate">
                       2, 3 &amp; 5-mark hooks &amp; examiner keys
                     </div>
                   </div>
@@ -867,7 +867,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                     <div className="text-xs font-bold text-slate-900 group-hover:text-emerald-700 truncate">
                       20% Passing Marks Simulator
                     </div>
-                    <div className="text-[12px] text-slate-500 truncate">
+                    <div className="text-xs text-slate-500 truncate">
                       Calculate target {resource.course} final marks
                     </div>
                   </div>
@@ -949,14 +949,14 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                 className="p-4 rounded-xl bg-[#FAF8F4] border border-[#E5E0D5] space-y-2.5 flex flex-col justify-between"
               >
                 <div className="space-y-1">
-                  <div className="flex items-center justify-between gap-2 text-[12px] font-mono text-slate-500">
+                  <div className="flex items-center justify-between gap-2 text-xs font-mono text-slate-500">
                     <span className="font-bold text-indigo-700">Module {m.moduleNumber}</span>
                     <span className="text-slate-600">{m.lectureSpan} · {m.pageRange}</span>
                   </div>
                   <h3 className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
                     {m.title}
                   </h3>
-                  <div className="text-[12px] font-medium text-emerald-800">
+                  <div className="text-xs font-medium text-emerald-800">
                     Exam Focus: {m.examWeightage}
                   </div>
                 </div>
@@ -1004,7 +1004,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('simulator')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold transition-colors cursor-pointer min-h-[44px] inline-flex items-center"
               >
                 <Calculator className="w-3.5 h-3.5" />
                 <span>Simulate 20% Passing Target</span>
@@ -1012,7 +1012,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenMcqSet(matchingMcqSet ? matchingMcqSet.id : null)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-[#DDD6C8] text-slate-800 text-xs font-bold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-[#DDD6C8] text-slate-800 text-xs font-bold transition-colors cursor-pointer min-h-[44px] inline-flex items-center"
               >
                 <ListChecks className="w-3.5 h-3.5 text-blue-700" />
                 <span>Practice {enriched.courseCode} MCQs</span>
@@ -1048,7 +1048,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                    className="w-full text-left flex items-center justify-between gap-4 py-1 group cursor-pointer"
+                    className="w-full text-left flex items-center justify-between gap-4 py-1 group cursor-pointer min-h-[44px] inline-flex items-center"
                     aria-expanded={isOpen}
                   >
                     <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-blue-700 transition-colors">
@@ -1091,7 +1091,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
             {enriched.targetKeywords.map((kw, idx) => (
               <span
                 key={idx}
-                className="px-2.5 py-1 rounded-md bg-[#FAF8F4] border border-[#E5E0D5] text-[12px] font-mono text-slate-700 select-all"
+                className="px-2.5 py-1 rounded-md bg-[#FAF8F4] border border-[#E5E0D5] text-xs font-mono text-slate-700 select-all"
               >
                 {kw}
               </span>
@@ -1139,7 +1139,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                 className="p-4 rounded-2xl bg-white border border-[#DDD6C8] hover:border-blue-500 hover:shadow-xs flex flex-col justify-between gap-3 transition-all group"
               >
                 <div className="space-y-1.5">
-                  <div className="text-[12px] font-mono text-slate-500 flex items-center gap-1.5">
+                  <div className="text-xs font-mono text-slate-500 flex items-center gap-1.5">
                     <span className="font-bold text-slate-900">{entry.resource.course}</span>
                     <span aria-hidden="true">·</span>
                     <span className="font-semibold">{entry.resource.format}</span>
@@ -1150,7 +1150,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                     {cleanDocumentDisplayTitle(entry.resource.name)}
                   </h3>
                 </div>
-                <div className="flex items-center justify-between text-[12px] font-semibold text-blue-700 pt-2 border-t border-slate-100">
+                <div className="flex items-center justify-between text-xs font-semibold text-blue-700 pt-2 border-t border-slate-100">
                   <span>Open Document Page</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                 </div>

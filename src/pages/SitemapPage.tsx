@@ -220,7 +220,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
   ];
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
       {/* Celestial Observatory Header */}
       <CelestialPageHeader
         kickerIcon={<Network className="w-4 h-4" />}
@@ -372,12 +372,18 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
               value={sitemapSearch}
               onChange={(e) => setSitemapSearch(e.target.value)}
               placeholder="Filter courses..."
-              className="w-full px-3.5 py-2 text-base sm:text-sm rounded-xl bg-white border border-[#DDD6C8] focus:border-blue-700 focus:outline-none text-slate-900"
+              className="w-full px-3.5 py-2 min-h-[44px] text-base sm:text-sm rounded-xl bg-white border border-[#DDD6C8] focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-600/30 text-slate-900"
             />
           </div>
         </ScrollReveal>
 
         <div className="space-y-6">
+          {facultyGroups.length === 0 && (
+            <div className="bg-white rounded-3xl border border-[#E5E0D5] p-6 sm:p-12 text-center space-y-3">
+              <h2 className="text-base sm:text-lg font-bold text-slate-900">No courses match your search</h2>
+              <p className="text-sm text-slate-600">Try a different course code or title.</p>
+            </div>
+          )}
           {facultyGroups.map(([faculty, facultyCourses], groupIdx) => (
             <motion.div
               key={faculty}
@@ -397,7 +403,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5">
+              <div className="grid grid-cols-1 min-[480px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5">
                 {facultyCourses.map((c) => (
                   <motion.button
                     key={c.code}
@@ -406,15 +412,15 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
                     whileTap={{ scale: 0.97 }}
                     transition={{ duration: 0.15, ease: EASE_OUT_EXPO }}
                     onClick={() => onSelectCourse(c.code)}
-                    className="p-2.5 rounded-xl bg-[#FAF8F4] border border-[#E5E0D5] hover:border-blue-700 hover:bg-white text-left transition-colors cursor-pointer group flex flex-col justify-between"
+                    className="p-3 min-h-[44px] rounded-2xl bg-[#FAF8F4] border border-[#E5E0D5] hover:border-blue-700 hover:bg-white text-left transition-colors cursor-pointer group flex flex-col justify-between"
                   >
                     <span className="font-mono text-xs font-bold text-[#0D1B2A] group-hover:text-blue-700">
                       {c.code}
                     </span>
-                    <span className="text-[12px] text-slate-600 line-clamp-1 mt-0.5 group-hover:text-slate-900">
+                    <span className="text-xs text-slate-600 line-clamp-2 mt-0.5 group-hover:text-slate-900">
                       {c.title}
                     </span>
-                    <span className="text-[12px] text-slate-400 mt-1 flex items-center gap-1">
+                    <span className="text-xs text-slate-400 mt-1 flex items-center gap-1">
                       <FileText className="w-2.5 h-2.5" />
                       <span>{uniqueFilesForCourse(c.code)} unique files</span>
                     </span>

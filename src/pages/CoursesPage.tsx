@@ -181,7 +181,7 @@ const CoursesDirectory: React.FC<CoursesPageProps> = ({ courses, onSelectCourse 
           <motion.div
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="p-12 text-center bg-white border border-[#E5E0D5] rounded-2xl space-y-3"
+            className="p-6 sm:p-12 text-center bg-white border border-[#E5E0D5] rounded-2xl space-y-3"
           >
             <BookOpen className="w-10 h-10 text-slate-400 mx-auto" />
             <h3 className="text-base font-bold text-slate-900">No matching courses found</h3>
@@ -206,7 +206,7 @@ const CoursesDirectory: React.FC<CoursesPageProps> = ({ courses, onSelectCourse 
                   className="block h-full rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
                 >
                 <SpotlightCard
-                  className="group h-full p-5 rounded-2xl bg-white border border-[#E5E0D5] hover:border-blue-700 cursor-pointer transition-colors"
+                  className="group h-full p-5 sm:p-6 rounded-3xl bg-white border border-[#E5E0D5] shadow-xs hover:border-blue-700 hover:shadow-sm hover:-translate-y-0.5 cursor-pointer transition"
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
@@ -231,7 +231,7 @@ const CoursesDirectory: React.FC<CoursesPageProps> = ({ courses, onSelectCourse 
                   </div>
 
                   <div className="flex items-center justify-between pt-3 mt-4 border-t border-[#E5E0D5] text-xs text-slate-500">
-                    <span className="text-[12px] font-medium text-slate-500">Files, packs &amp; guides</span>
+                    <span className="text-xs font-medium text-slate-500">Files, packs &amp; guides</span>
                     <span className="font-semibold text-blue-700 group-hover:translate-x-1 transition-transform flex items-center gap-1">
                       <span>Open Course</span>
                       <ChevronRight className="w-3.5 h-3.5" />
@@ -378,7 +378,7 @@ const CourseDetailPage: React.FC<CoursesPageProps> = ({
 
       {/* Verified destinations for this course */}
       <section aria-label={`${course.code} study options`} className="space-y-3">
-        <h2 className="text-lg sm:text-xl font-extrabold text-slate-950">
+        <h2 className="section-title">
           Study {course.code} — {course.title}
         </h2>
         {verifying && (
@@ -491,7 +491,7 @@ const CourseDetailPage: React.FC<CoursesPageProps> = ({
       {/* Prep Hub packs */}
       {sortedPacks.length > 0 && (
         <section aria-label={`${course.code} Prep Hub packs`} className="space-y-3">
-          <h2 className="text-lg sm:text-xl font-extrabold text-slate-950">
+          <h2 className="section-title">
             {course.code} Prep Packs ({sortedPacks.length})
           </h2>
           <div className="grid grid-cols-1 min-[560px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
@@ -520,7 +520,7 @@ const CourseDetailPage: React.FC<CoursesPageProps> = ({
       {/* Solved past-paper document pages */}
       {pastPaperDocs.length > 0 && (
         <section aria-label={`${course.code} solved past papers`} className="space-y-3">
-          <h2 className="text-lg sm:text-xl font-extrabold text-slate-950">
+          <h2 className="section-title">
             {course.code} Solved Past Papers
           </h2>
           <ul className="bg-white border border-[#E5E0D5] rounded-2xl divide-y divide-[#E5E0D5] overflow-hidden">

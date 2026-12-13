@@ -485,7 +485,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                 transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                 className="lg:col-span-7 space-y-4"
               >
-                <p className="text-[12px] sm:text-xs font-mono uppercase tracking-[0.14em] text-amber-300 font-semibold tabular-nums">
+                <p className="text-xs sm:text-xs font-mono uppercase tracking-[0.14em] text-amber-300 font-semibold tabular-nums">
                   Subjective Fast-Learning Studio · {summary.subjectCount} Active Subjects · {summary.totalQuestions} Structured Q&amp;As
                 </p>
 
@@ -527,7 +527,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
               >
                 <div className="flex items-center justify-between gap-4">
                   <div className="space-y-1">
-                    <div className="text-[12px] font-mono uppercase tracking-[0.14em] text-amber-300 font-semibold">
+                    <div className="text-xs font-mono uppercase tracking-[0.14em] text-amber-300 font-semibold">
                       Fast-Recall Progress
                     </div>
                     <div className="text-2xl font-bold text-white font-mono tabular-nums">
@@ -552,19 +552,19 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                     <div className="font-mono text-base font-bold text-white tabular-nums">
                       {summary.short2Count}
                     </div>
-                    <div className="text-[12px] text-slate-400">2-Mark Short</div>
+                    <div className="text-xs text-slate-400">2-Mark Short</div>
                   </div>
                   <div className="p-2.5 rounded-xl bg-[#0D1B2A] border border-white/5">
                     <div className="font-mono text-base font-bold text-amber-300 tabular-nums">
                       {summary.conceptual3Count}
                     </div>
-                    <div className="text-[12px] text-slate-400">3-Mark Concept</div>
+                    <div className="text-xs text-slate-400">3-Mark Concept</div>
                   </div>
                   <div className="p-2.5 rounded-xl bg-[#0D1B2A] border border-white/5">
                     <div className="font-mono text-base font-bold text-emerald-300 tabular-nums">
                       {summary.long5Count}
                     </div>
-                    <div className="text-[12px] text-slate-400">5-Mark Long</div>
+                    <div className="text-xs text-slate-400">5-Mark Long</div>
                   </div>
                 </div>
               </motion.div>
@@ -590,7 +590,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
             </div>
 
             {filteredHubSets.length === 0 ? (
-              <div className="bg-white rounded-2xl border border-[#E5E0D5] p-10 text-center space-y-3">
+              <div className="bg-white rounded-2xl border border-[#E5E0D5] p-6 sm:p-10 text-center space-y-3">
                 <p className="text-sm font-semibold text-[#0D1B2A]">
                   No active subjective studio matched &ldquo;{hubSearch}&rdquo;
                 </p>
@@ -748,7 +748,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                   onChange={(e) => setCourseFinderQuery(e.target.value)}
                   placeholder="Find CS101, MGT501, STA301..."
                   aria-label={`Search all ${coursesData.length} VU courses`}
-                  className="celestial-input h-10 w-full pl-10 pr-4 rounded-xl text-base sm:text-sm text-slate-900"
+                  className="celestial-input h-11 w-full pl-10 pr-4 rounded-xl text-base sm:text-sm text-slate-900"
                 />
               </div>
             </div>
@@ -760,7 +760,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                 : ''}
             </p>
             {explorerCourses.length === 0 ? (
-              <div className="bg-white rounded-2xl border border-[#E5E0D5] p-10 text-center space-y-3">
+              <div className="bg-white rounded-2xl border border-[#E5E0D5] p-6 sm:p-10 text-center space-y-3">
                 <p className="text-sm font-semibold text-[#0D1B2A]">
                   No courses match &ldquo;{courseFinderQuery}&rdquo;
                 </p>
@@ -806,7 +806,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                         <button
                           type="button"
                           onClick={() => onSelectSetId(subPack.id)}
-                          className="px-3 py-1.5 rounded-lg bg-[#0D1B2A] hover:bg-amber-700 text-white text-xs font-semibold transition-colors cursor-pointer"
+                          className="px-3 py-1.5 rounded-lg bg-[#0D1B2A] hover:bg-amber-700 text-white text-xs font-semibold transition-colors cursor-pointer min-h-[44px] inline-flex items-center"
                         >
                           Open Subjective Deck
                         </button>
@@ -815,7 +815,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                         <button
                           type="button"
                           onClick={() => onOpenPastPapers(course.code)}
-                          className="px-3 py-1.5 rounded-lg bg-[#F3EFE6] hover:bg-[#EAE4D7] text-[#0D1B2A] border border-[#DDD6C8] text-xs font-semibold transition-colors cursor-pointer"
+                          className="px-3 py-1.5 rounded-lg bg-[#F3EFE6] hover:bg-[#EAE4D7] text-[#0D1B2A] border border-[#DDD6C8] text-xs font-semibold transition-colors cursor-pointer min-h-[44px] inline-flex items-center"
                         >
                           Exam Questions ({reviewEntry.reviewCount})
                         </button>
@@ -824,7 +824,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                         <button
                           type="button"
                           onClick={() => onSelectCourseInLibrary(course.code)}
-                          className="px-3 py-1.5 rounded-lg bg-[#FAF8F4] hover:bg-[#F3EFE6] text-slate-700 border border-[#E5E0D5] text-xs font-semibold transition-colors cursor-pointer"
+                          className="px-3 py-1.5 rounded-lg bg-[#FAF8F4] hover:bg-[#F3EFE6] text-slate-700 border border-[#E5E0D5] text-xs font-semibold transition-colors cursor-pointer min-h-[44px] inline-flex items-center"
                         >
                           Notes Archive
                         </button>
@@ -888,7 +888,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenMcqSet(matchingMcqSet.id)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#132238] hover:bg-[#192D48] border border-white/15 text-amber-300 hover:text-white text-xs font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#132238] hover:bg-[#192D48] border border-white/15 text-amber-300 hover:text-white text-xs font-semibold transition-colors cursor-pointer min-h-[44px] inline-flex items-center"
                 >
                   <Zap className="w-3.5 h-3.5" />
                   <span>{activeSet.courseCode} MCQs ({matchingMcqSet.questions.length})</span>
@@ -911,7 +911,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
               <button
                 type="button"
                 onClick={() => handleNativeShare(activeSet)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-600 text-white text-xs font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-600 text-white text-xs font-semibold transition-colors cursor-pointer min-h-[44px] inline-flex items-center"
               >
                 <Share2 className="w-3.5 h-3.5" />
                 <span>Share</span>
@@ -921,7 +921,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                 <button
                   type="button"
                   onClick={() => onSelectCourseInLibrary(activeSet.courseCode)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-[#FAF8F4] text-[#0D1B2A] text-xs font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-[#FAF8F4] text-[#0D1B2A] text-xs font-semibold transition-colors cursor-pointer min-h-[44px] inline-flex items-center"
                 >
                   <FileText className="w-3.5 h-3.5 text-blue-700" />
                   <span>{activeSet.courseCode} Notes</span>
@@ -1003,7 +1003,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                     setCurrentIndex(0);
                   }}
                   placeholder={`Search ${activeSet.courseCode}...`}
-                  className="celestial-input h-11 sm:h-9 w-full pl-8 pr-3 text-base sm:text-sm rounded-xl text-slate-900"
+                  className="celestial-input h-11 w-full pl-8 pr-3 text-base sm:text-sm rounded-xl text-slate-900"
                   aria-label="Search subjective questions"
                 />
               </div>
@@ -1016,7 +1016,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                     setTopicFilter(e.target.value);
                     setCurrentIndex(0);
                   }}
-                  className="celestial-input h-11 sm:h-9 appearance-none pl-3 pr-8 text-xs rounded-xl text-slate-800 font-semibold cursor-pointer max-w-[165px] truncate"
+                  className="celestial-input h-11 appearance-none pl-3 pr-8 text-xs rounded-xl text-slate-800 font-semibold cursor-pointer max-w-[165px] truncate"
                   aria-label="Filter by topic"
                 >
                   <option value="ALL">All Topics ({activeSet.questions.length})</option>
@@ -1038,7 +1038,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                     setMarksFilter(v === 'ALL' ? 'ALL' : (Number(v) as SubjectiveMarks));
                     setCurrentIndex(0);
                   }}
-                  className="celestial-input h-11 sm:h-9 appearance-none pl-3 pr-8 text-xs rounded-xl text-slate-800 font-semibold cursor-pointer"
+                  className="celestial-input h-11 appearance-none pl-3 pr-8 text-xs rounded-xl text-slate-800 font-semibold cursor-pointer"
                   aria-label="Filter by marks weight"
                 >
                   <option value="ALL">All Marks (2/3/5)</option>
@@ -1058,7 +1058,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                       setDeckFilter(e.target.value as DeckFilter);
                       setCurrentIndex(0);
                     }}
-                    className="celestial-input h-11 sm:h-9 appearance-none pl-3 pr-8 text-xs rounded-xl text-slate-800 font-semibold cursor-pointer"
+                    className="celestial-input h-11 appearance-none pl-3 pr-8 text-xs rounded-xl text-slate-800 font-semibold cursor-pointer"
                     aria-label="Filter by mastery status"
                   >
                     <option value="all">All ({activeStats.total})</option>
@@ -1076,14 +1076,14 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                     <button
                       type="button"
                       onClick={handleResetProgress}
-                      className="h-11 sm:h-9 px-3 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer"
+                      className="h-11 px-3 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer"
                     >
                       Confirm Reset
                     </button>
                     <button
                       type="button"
                       onClick={() => setConfirmReset(false)}
-                      className="h-11 sm:h-9 px-3 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
+                      className="h-11 px-3 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
                     >
                       Cancel
                     </button>
@@ -1092,7 +1092,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                   <button
                     type="button"
                     onClick={() => setConfirmReset(true)}
-                    className="h-11 sm:h-9 inline-flex items-center gap-1.5 px-3 rounded-xl text-xs font-medium bg-slate-50 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-slate-600 hover:text-rose-700 transition-colors cursor-pointer"
+                    className="h-11 inline-flex items-center gap-1.5 px-3 rounded-xl text-xs font-medium bg-slate-50 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-slate-600 hover:text-rose-700 transition-colors cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span className="hidden sm:inline">Reset</span>
@@ -1108,8 +1108,8 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div className="lg:col-span-8 space-y-4">
               {!currentQuestion ? (
-                <div className="bg-white rounded-2xl border border-[#E5E0D5] p-12 text-center space-y-4">
-                  <BookOpen className="w-10 h-10 text-slate-300 mx-auto" />
+                <div className="bg-white rounded-2xl border border-[#E5E0D5] p-6 sm:p-12 text-center space-y-4">
+                  <BookOpen className="w-10 h-11 text-slate-300 mx-auto" />
                   <div className="space-y-1">
                     <h2 className="text-lg font-bold text-[#0D1B2A]">No subjective prompts match this filter</h2>
                     <p className="text-sm text-slate-600 max-w-md mx-auto">
@@ -1124,7 +1124,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                       setMarksFilter('ALL');
                       setDeckFilter('all');
                     }}
-                    className="px-5 py-2.5 rounded-xl bg-[#0D1B2A] hover:bg-amber-700 text-white text-xs font-semibold cursor-pointer transition-colors"
+                    className="px-5 py-2.5 rounded-xl bg-[#0D1B2A] hover:bg-amber-700 text-white text-xs font-semibold cursor-pointer transition-colors min-h-[44px]"
                   >
                     Show All {activeSet.courseCode} Prompts
                   </button>
@@ -1149,7 +1149,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                         <span>Previous</span>
                       </button>
 
-                      <div className="hidden sm:flex items-center gap-1.5 text-[12px] text-slate-400 font-mono">
+                      <div className="hidden sm:flex items-center gap-1.5 text-xs text-slate-400 font-mono">
                         <Keyboard className="w-3.5 h-3.5" />
                         <span>Space Flip · ← → Step · M Mastered · F Save</span>
                       </div>
@@ -1256,7 +1256,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                                 />
                                 {/* 10-Second Memory Hook */}
                                 <div className="rounded-xl bg-[#FAF8F4] border border-[#DDD6C8] p-4 sm:p-5 space-y-1.5">
-                                  <div className="flex items-center gap-2 text-[12px] font-mono font-bold uppercase tracking-[0.12em] text-amber-800">
+                                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.12em] text-amber-800">
                                     <Sparkles className="w-3.5 h-3.5 text-amber-700" />
                                     <span>10-Second Memory Hook</span>
                                   </div>
@@ -1452,7 +1452,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
             </div>
 
             {filteredQuestions.length === 0 ? (
-              <div className="bg-white rounded-2xl border border-[#E5E0D5] shadow-xs p-10 text-center text-sm text-slate-500">
+              <div className="bg-white rounded-2xl border border-[#E5E0D5] shadow-xs p-6 sm:p-10 text-center text-sm text-slate-500">
                 No questions match your current topic, marks, or search filters.
               </div>
             ) : (
@@ -1491,7 +1491,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                       {isItemVisible ? (
                         <div className="space-y-3">
                           <div className="p-3 rounded-xl bg-[#FAF8F4] border border-[#DDD6C8] text-sm sm:text-base font-semibold text-[#0D1B2A] leading-relaxed">
-                            <span className="font-mono text-[12px] uppercase tracking-wider text-amber-800 block mb-0.5">
+                            <span className="font-mono text-xs uppercase tracking-wider text-amber-800 block mb-0.5">
                               10-Sec Hook
                             </span>
                             {q.quickHook}
@@ -1545,7 +1545,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
         {mode === 'drill' && (
           <section className="space-y-4">
             {!currentQuestion ? (
-              <div className="bg-white rounded-2xl border border-[#E5E0D5] p-10 text-center text-sm text-slate-500">
+              <div className="bg-white rounded-2xl border border-[#E5E0D5] p-6 sm:p-10 text-center text-sm text-slate-500">
                 No questions match this filter.
               </div>
             ) : (
@@ -1585,7 +1585,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                       placeholder="Write 2–4 concise points, syntax, or key dates here before comparing with the examiner rubric..."
                       className="w-full p-4 rounded-xl celestial-input text-sm text-slate-900 leading-relaxed resize-y"
                     />
-                    <div className="flex items-center justify-between text-[12px] font-mono text-slate-400 tabular-nums">
+                    <div className="flex items-center justify-between text-xs font-mono text-slate-400 tabular-nums">
                       <span>
                         {(drillDrafts[currentQuestion.id] || '').trim()
                           ? `${(drillDrafts[currentQuestion.id] || '').trim().split(/\s+/).length} words drafted`
@@ -1658,7 +1658,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                   ) : (
                     <div className="space-y-4">
                       <div className="p-4 rounded-xl bg-[#FAF8F4] border border-[#DDD6C8] text-xs sm:text-sm font-semibold text-[#0D1B2A]">
-                        <span className="font-mono text-[12px] uppercase tracking-wider text-amber-800 block mb-1">
+                        <span className="font-mono text-xs uppercase tracking-wider text-amber-800 block mb-1">
                           10-Second Hook
                         </span>
                         {currentQuestion.quickHook}
@@ -1677,7 +1677,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                       </ul>
 
                       <div className="p-4 rounded-xl bg-[#F3EFE6] border border-[#DDD6C8] text-xs sm:text-sm text-slate-800 leading-relaxed">
-                        <span className="font-mono text-[12px] uppercase tracking-wider text-slate-600 block mb-1">
+                        <span className="font-mono text-xs uppercase tracking-wider text-slate-600 block mb-1">
                           Model Answer Reference
                         </span>
                         {currentQuestion.modelAnswer}
@@ -1735,11 +1735,11 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                     }}
                     className="flex items-center gap-3 min-w-0"
                   >
-                    <div className="w-12 min-w-12 h-10 px-1 rounded-lg bg-[#F3EFE6] border border-[#DDD6C8] group-hover:bg-amber-700 group-hover:border-amber-700 text-[#0D1B2A] group-hover:text-white font-mono font-bold text-[11px] leading-none whitespace-nowrap flex items-center justify-center shrink-0 transition-colors">
+                    <div className="w-12 min-w-12 h-11 px-1 rounded-lg bg-[#F3EFE6] border border-[#DDD6C8] group-hover:bg-amber-700 group-hover:border-amber-700 text-[#0D1B2A] group-hover:text-white font-mono font-bold text-[11px] leading-none whitespace-nowrap flex items-center justify-center shrink-0 transition-colors">
                       {set.courseCode}
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[12px] font-mono font-semibold text-slate-500 tabular-nums">
+                      <div className="text-xs font-mono font-semibold text-slate-500 tabular-nums">
                         {set.questions.length} Qs · {set.topics.length} Topics
                       </div>
                       <div className="text-sm font-bold text-[#0D1B2A] group-hover:text-blue-700 truncate">

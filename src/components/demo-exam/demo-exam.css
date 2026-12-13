@@ -67,7 +67,7 @@ html.dark .vutes-room .vu-vutes-text { color: #7fb0f0; }
 .vutes-room .vu-card {
   background: var(--vu-card);
   border: 1px solid var(--vu-border);
-  border-radius: 12px;
+  border-radius: 16px;
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
   overflow: hidden;
 }
