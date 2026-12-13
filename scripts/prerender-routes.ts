@@ -133,6 +133,11 @@ const finaltermHubQuestions = finaltermHubCourses.reduce(
   0
 );
 
+// Demo Exam stats (replaced the old MCQs section, 13 Dec 2026) — computed.
+const demoExamMcqPacks = allMidtermEntries.filter((e) => e.kind === 'mcqs');
+const demoExamPackCount = demoExamMcqPacks.length;
+const demoExamQuestionCount = demoExamMcqPacks.reduce((n, e) => n + e.itemCount, 0);
+
 const ROUTES: RouteSEO[] = [
   // 0. VU Prep Hub (replaces the old /midterm-prep hub, 11 Dec 2026):
   //    Midterm and Finalterm packs in two separate sections, with
@@ -407,31 +412,33 @@ const ROUTES: RouteSEO[] = [
     `
   },
 
-  // 2D. Interactive MCQs Directory Hub
+  // 2D. Demo Exam (replaces the old Interactive MCQs hub, 13 Dec 2026).
+  // Same URL, same sitemap entry; old /mcqs/<setId> URLs preselect the
+  // subject in the demo exam.
   {
     path: 'mcqs',
-    title: 'Interactive VU Exam MCQs & Subject Practice Studios',
-    description: 'VU MCQ practice and timed mock quizzes for Midterm and Finalterm courses: CS201, CS301, CS304, CS403, CS504, CS601, ENG101, ENG201, MGT301, MGT501, PAK301.',
+    title: 'VU Demo Exam — Practice MCQs Like the Real VUTES Paper | MIHORA VU',
+    description: `Sit a free VU demo exam in the real VUTES screens: login, conduct instructions, 28 timed MCQs sampled from ${demoExamPackCount} Midterm and Finalterm subject packs, summary palette, Save and Flag, results review and dashboard.`,
     canonical: 'https://study.mihora.tech/mcqs',
-    keywords: 'mihora vu, vu interactive mcqs, eng101 midterm mcqs, eng201 midterm mcqs, mgt301 midterm mcqs, mgt501 midterm mcqs, pak301 midterm mcqs, cs201 midterm mcqs, cs301 midterm mcqs, cs304 midterm mcqs, cs403 midterm mcqs, cs504 midterm mcqs, cs601 midterm mcqs, virtual university online quiz practice',
+    keywords: 'vu demo exam, vutes demo, vu mcqs bank, vu live mids mcqs, vu online quiz practice, vu midterm solved mcqs, vu final term mcqs, cs201 midterm mcqs, eng101 midterm mcqs, pak301 midterm mcqs',
     preRenderedHtml: `
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2.25rem; font-weight: 800; color: #0f172a;">Practice Subject MCQs, Timed Mock Exams &amp; Flash Sheets</h1>
+        <h1 style="font-size: 2.25rem; font-weight: 800; color: #0f172a;">VU Demo Exam — Practice MCQs Like the Real VUTES Paper</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
-          Open any subject below for its dedicated shareable MCQ practice quiz, timed mock exam simulator, and quick revision sheet.
+          Sit a timed 28-question paper in the same screens as the real VU exam software — login, conduct instructions, summary palette, Save and Flag — sampled fresh from ${demoExamPackCount} subject packs (${demoExamQuestionCount.toLocaleString()} MCQs). Free, no sign-up.
         </p>
         <p style="margin-top: 0.75rem; color: #475569; font-size: 0.95rem;">
-          Also: <a href="/live-mids-mcqs" style="color: #1d4ed8; font-weight: 700;">VU Live Mids MCQs – current midterm quiz bank</a> · <a href="/vu-mcqs-bank" style="color: #1d4ed8; font-weight: 700;">VU MCQs Bank – full library MCQ &amp; quiz file collection</a> · <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub – ${allMidtermEntries.length} solved packs</a>
+          Also: <a href="/live-mids-mcqs" style="color: #1d4ed8; font-weight: 700;">VU Live Mids MCQs – Demo Exam</a> · <a href="/vu-mcqs-bank" style="color: #1d4ed8; font-weight: 700;">VU MCQs Bank – Demo Exam</a> · <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub – ${allMidtermEntries.length} solved packs</a>
         </p>
-        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">MCQ practice studios by subject</h2>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Start a demo exam by subject</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
           ${mcqSets.map(s => `
             <div style="padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
               <a href="/mcqs/${s.id}" style="text-decoration: none; font-weight: 700; color: #1d4ed8; font-size: 1.1rem; display: block;">
-                ${s.courseCode} – ${s.courseTitle} (${s.termLabel})
+                ${s.courseCode} – ${s.courseTitle} (${s.termLabel} Demo Exam)
               </a>
               <div style="color: #64748b; font-size: 0.85rem; margin-top: 0.35rem;">
-                ${s.questions.length} Verified MCQs · Practice, Mock Exam &amp; Revision
+                28 timed MCQs · 28 minutes · Results review
               </div>
             </div>
           `).join('')}
@@ -477,34 +484,34 @@ const ROUTES: RouteSEO[] = [
     `
   },
 
-  // 2F. Dedicated Non-Branded VU MCQs Bank Hub
+  // 2F. VU MCQs Bank alias — same Demo Exam, bank keywords kept for SEO.
   {
     path: 'vu-mcqs-bank',
-    title: `VU MCQs Bank – ${mcqSets.reduce((s, x) => s + x.questions.length, 0).toLocaleString()} Interactive MCQs | MIHORA VU`,
-    description: `Complete Virtual University MCQs Bank: Practice ${mcqSets.reduce((s, x) => s + x.questions.length, 0).toLocaleString()}+ interactive midterm and final-term MCQs online, plus direct download for ${typeCounts.MCQFILE.toLocaleString()} Mega MCQ files and ${typeCounts.QUIZ.toLocaleString()} quiz compilations across all ${allCoursesList.length} courses.`,
+    title: `VU MCQs Bank — Demo Exam with ${demoExamQuestionCount.toLocaleString()} Interactive MCQs | MIHORA VU`,
+    description: `Complete Virtual University MCQs Bank as a timed demo exam: 28 MCQs sampled per attempt from ${demoExamPackCount} Midterm and Finalterm subject packs (${demoExamQuestionCount.toLocaleString()} MCQs), in the real VUTES exam screens, with results review and dashboard.`,
     canonical: 'https://study.mihora.tech/vu-mcqs-bank',
-    keywords: 'vu mcqs bank, virtual university mcqs bank, vu solved mcqs pdf, vu mega mcq files, vu grand quiz mcqs, vu midterm mcqs bank, vu finalterm mcqs bank, cs201 mcqs, cs301 mcqs, eng101 mcqs, pak301 mcqs',
+    keywords: 'vu mcqs bank, virtual university mcqs bank, vu solved mcqs, vu demo exam, vutes practice, vu midterm mcqs bank, vu finalterm mcqs bank, cs201 mcqs, cs301 mcqs, eng101 mcqs, pak301 mcqs',
     extraJsonLd: {
       "@type": "CollectionPage",
       "@id": "https://study.mihora.tech/vu-mcqs-bank#collection",
-      "name": "Virtual University Complete MCQs Bank",
-      "description": `Interactive quizzes (${mcqSets.length} studios) and ${typeCounts.MCQFILE.toLocaleString()} downloadable MCQ compilations for Virtual University exams.`
+      "name": "Virtual University MCQs Bank — Demo Exam",
+      "description": `Timed demo exams sampled from ${demoExamPackCount} subject MCQ packs (${demoExamQuestionCount.toLocaleString()} MCQs).`
     },
     preRenderedHtml: `
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">Virtual University Complete MCQs Bank (${mcqSets.reduce((s, x) => s + x.questions.length, 0).toLocaleString()}+ Interactive &amp; ${typeCounts.MCQFILE.toLocaleString()} Mega MCQ Files)</h1>
+        <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">VU MCQs Bank — Demo Exam (${demoExamQuestionCount.toLocaleString()} Interactive MCQs)</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
-          Practice high-frequency repeated Midterm and Final-Term MCQs with 45-second timed mock exams, instant answer explanations, and quick revision sheets. Plus browse ${typeCounts.MCQFILE.toLocaleString()} Mega MCQ files and ${typeCounts.QUIZ.toLocaleString()} quiz compilations across all ${allCoursesList.length} VU courses.
+          Practice high-frequency repeated Midterm and Finalterm MCQs as a timed demo exam in the real VUTES screens: 28 questions, 28 minutes, summary palette, Save and Flag, then a full results review.
         </p>
-        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">MCQ banks by subject</h2>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Demo exam by subject</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
           ${mcqSets.map(s => `
             <div style="padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
               <a href="/mcqs/${s.id}" style="text-decoration: none; font-weight: 700; color: #1d4ed8; font-size: 1.1rem; display: block;">
-                ${s.courseCode} ${s.termLabel} MCQs Bank (${s.questions.length} Qs)
+                ${s.courseCode} ${s.termLabel} Demo Exam
               </a>
               <div style="color: #64748b; font-size: 0.85rem; margin-top: 0.35rem;">
-                ${s.courseTitle} · Practice, Timed Exam &amp; Cram Sheet
+                ${s.courseTitle} · 28 timed MCQs · Results review
               </div>
             </div>
           `).join('')}
@@ -513,42 +520,42 @@ const ROUTES: RouteSEO[] = [
     `
   },
 
-  // 2G. Dedicated Non-Branded Live Mids MCQs & Quiz Bank Hub
+  // 2G. Live Mids alias — same Demo Exam, live-mids keywords kept for SEO.
   {
     path: 'live-mids-mcqs',
-    title: `VU Live Mids MCQs & Midterm Quiz Bank | MIHORA VU`,
-    description: `Access Virtual University Live Mids MCQs, ${typeCounts.QUIZ.toLocaleString()} verified quiz files, ${typeCounts.MIDTERM.toLocaleString()} solved midterm past papers, and timed midterm practice tests across all ${allCoursesList.length} VU courses.`,
+    title: `VU Live Mids MCQs — Demo Exam & Midterm Quiz Bank | MIHORA VU`,
+    description: `Practise live VU Midterm MCQs in a timed demo exam that mirrors the real VUTES paper: pick your subject, 28 questions, 28 minutes, summary palette, instant results review.`,
     canonical: 'https://study.mihora.tech/live-mids-mcqs',
-    keywords: 'vu live mids mcqs, vu live quiz bank, vu midterm mcqs quiz bank, vu current midterm papers, vu grand quiz solved mcqs, vu quiz 1 quiz 2 mcqs, vu midterm repeat mcqs',
+    keywords: 'vu live mids mcqs, vu live quiz bank, vu midterm mcqs quiz bank, vu current midterm papers, vu demo exam, vutes demo, vu midterm repeat mcqs',
     extraJsonLd: {
       "@type": "FAQPage",
       "@id": "https://study.mihora.tech/live-mids-mcqs#faqs",
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How does the VU Live Mids MCQs & Quiz Bank help during ongoing midterm exams?",
+          "name": "How does the VU Live Mids MCQs Demo Exam help during ongoing midterm exams?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": `It combines ${typeCounts.QUIZ.toLocaleString()} student-shared quiz dumps and ${typeCounts.MIDTERM.toLocaleString()} midterm solved papers with interactive 45-second timed mock MCQ sets so VU students can revise repeated midterm questions before entering the exam lab.`
+            "text": `It lets you sit a timed 28-question paper in the real VUTES exam screens, sampled from verified Midterm MCQ packs, so you revise repeated midterm questions under real exam pressure before entering the exam lab.`
           }
         }
       ]
     },
     preRenderedHtml: `
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">VU Live Mids MCQs &amp; Current Midterm Quiz Bank (${typeCounts.QUIZ.toLocaleString()} Quiz Files · ${typeCounts.MIDTERM.toLocaleString()} Midterms)</h1>
+        <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">VU Live Mids MCQs — Demo Exam &amp; Midterm Quiz Bank</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
-          Rapidly revise live quiz dumps, current midterm memory files, and verified Midterm MCQ banks across ${allCoursesList.length} Virtual University courses.
+          Sit a timed demo exam in the real VUTES screens with live midterm MCQs: 28 questions, 28 minutes, summary palette, Save and Flag, then a full results review.
         </p>
-        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Live midterm MCQ banks by subject</h2>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Live midterm demo exam by subject</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
           ${mcqSets.map(s => `
             <div style="padding: 1.25rem; border: 1px solid #bae6fd; border-radius: 12px; background: #ffffff;">
               <a href="/mcqs/${s.id}" style="text-decoration: none; font-weight: 700; color: #0369a1; font-size: 1.1rem; display: block;">
-                ${s.courseCode} Live Midterm &amp; Quiz MCQs (${s.questions.length} Qs)
+                ${s.courseCode} ${s.termLabel} Demo Exam
               </a>
               <div style="color: #64748b; font-size: 0.85rem; margin-top: 0.35rem;">
-                ${s.courseTitle} · Timed Practice &amp; Quick Flash Review
+                ${s.courseTitle} · 28 timed MCQs · Results review
               </div>
             </div>
           `).join('')}
@@ -1026,16 +1033,16 @@ for (const course of allCoursesList) {
 for (const set of mcqSets) {
   ROUTES.push({
     path: `mcqs/${set.id}`,
-    title: `${set.courseCode} ${set.termLabel} MCQs (${set.questions.length} Qs) | MIHORA VU`,
-    description: `Practice ${set.questions.length} verified ${set.courseCode} (${set.courseTitle}) ${set.termLabel} MCQs online with instant answers, timed mock exam mode, and quick revision flash-sheets on MIHORA VU.`,
+    title: `${set.courseCode} ${set.termLabel} Demo Exam & MCQs | MIHORA VU`,
+    description: `Sit a timed ${set.courseCode} (${set.courseTitle}) ${set.termLabel} demo exam in the real VUTES screens: 28 MCQs sampled from the verified bank, 1 mark and 1 minute per question, summary palette, Save and Flag.`,
     canonical: `https://study.mihora.tech/mcqs/${set.id}`,
     keywords: `mihora vu, ${set.courseCode} ${set.termLabel.toLowerCase()} mcqs, ${set.courseCode} solved mcqs, ${set.courseCode} quiz, ${set.courseTitle} mcqs`,
     extraJsonLd: {
       "@type": "Quiz",
       "@id": `https://study.mihora.tech/mcqs/${set.id}#quiz`,
-      "name": `${set.courseCode} ${set.termLabel} MCQs – ${set.courseTitle}`,
-      "description": set.description,
-      "numberOfQuestions": set.questions.length,
+      "name": `${set.courseCode} ${set.termLabel} Demo Exam – ${set.courseTitle}`,
+      "description": `Timed demo exam for ${set.courseCode} ${set.termLabel}, sampled from the verified MCQ bank.`,
+      "numberOfQuestions": 28,
       "educationalAlignment": {
         "@type": "AlignmentObject",
         "targetName": `${set.courseCode} ${set.termLabel}`
@@ -1050,10 +1057,10 @@ for (const set of mcqSets) {
     preRenderedHtml: `
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
         <h1 style="font-size: 2.25rem; font-weight: 800; color: #0f172a; margin-bottom: 0.5rem;">
-          ${set.courseCode} – ${set.courseTitle} (${set.termLabel} MCQs)
+          ${set.courseCode} – ${set.courseTitle} (${set.termLabel} Demo Exam)
         </h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
-          ${set.questions.length} Verified Questions · ${set.description}
+          Sit a timed ${set.courseCode} ${set.termLabel} demo exam in the real VUTES screens: 28 MCQs sampled from the verified bank, 28 minutes, summary palette, Save and Flag, then a full results review. <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">All subjects — Demo Exam</a>
         </p>
         <div style="margin-top: 1.5rem; padding: 1.25rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">
           <h2 style="font-size: 1.2rem; font-weight: 700; color: #0f172a;">Sample Practice Questions</h2>
@@ -1996,12 +2003,12 @@ ${midtermUrlEntries.join('\n')}
 
   const llmsTxt = `# MIHORA VU Study Library
 
-> Free, zero-telemetry academic study archive for students of the Virtual University of Pakistan (VU). Hosts ${totalResourceCount.toLocaleString()} verified study files across ${allCoursesList.length} courses, ${mcqSets.length} interactive MCQ studios (${totalMcqQuestions.toLocaleString()} questions), and ${subjectiveSets.length} Subjective Fast-Learning studios (${totalSubjectiveQuestions} high-yield 2/3/5-mark Q&As), engineered as an independent educational CSR initiative by MIHORA TECH.
+> Free, zero-telemetry academic study archive for students of the Virtual University of Pakistan (VU). Hosts ${totalResourceCount.toLocaleString()} verified study files across ${allCoursesList.length} courses, a VUTES-style demo exam sampling 28 timed MCQs per attempt from the subject packs, and ${subjectiveSets.length} Subjective Fast-Learning studios (${totalSubjectiveQuestions} high-yield 2/3/5-mark Q&As), engineered as an independent educational CSR initiative by MIHORA TECH.
 
 ## Core Academic Studios
 - [Main Archive & Instant Search](https://study.mihora.tech/): Instant filterable catalog of ${totalResourceCount.toLocaleString()} study documents across handouts, midterms, final terms, and Moaaz/Waqar Siddhu solved archives.
 - [All ${allCoursesList.length} VU Courses Directory](https://study.mihora.tech/courses): Complete index of Virtual University degree courses organized by faculty.
-- [Interactive MCQ Practice Studio](https://study.mihora.tech/mcqs): ${mcqSets.length} subject-specific MCQ banks totaling ${totalMcqQuestions.toLocaleString()} questions with Practice, 45s Timed Mock Exam, and Quick Revision Sheet modes.
+- [VU Demo Exam](https://study.mihora.tech/mcqs): Timed 28-question demo exam in the real VUTES screens, sampled from Midterm and Finalterm subject MCQ packs, with results review and dashboard.
 - [Subjective Fast-Learning Studio](https://study.mihora.tech/subjective): Structured 2, 3, and 5-mark subjective preparation with 10-second memory hooks, examiner rubrics, cram sheets, and all ${allCoursesList.length} subject hubs.
 - [Solved Past Papers Hub](https://study.mihora.tech/past-papers): Curated Moaaz, Waqar Siddhu, and student exam memory archives.
 
@@ -2018,8 +2025,8 @@ ${midtermUrlEntries.join('\n')}
 - [CS619 Final Year Project Roadmap](https://study.mihora.tech/cs619-guide): Proposal, IEEE 830 SRS, ERD design, and viva defense checklist.
 
 ## Live Exam Banks & Resource Breakdown (${totalResourceCount.toLocaleString()} Verified Documents)
-- [VU MCQs Bank (${totalMcqQuestions.toLocaleString()} Interactive + ${typeCounts.MCQFILE.toLocaleString()} Mega MCQ Files)](https://study.mihora.tech/vu-mcqs-bank): Subject-wise interactive quizzes with 45-second exam timers plus downloadable mega MCQ compilations.
-- [Live Mids MCQs & Current Midterm Quiz Bank (${typeCounts.QUIZ.toLocaleString()} Quiz Files + ${typeCounts.MIDTERM.toLocaleString()} Midterms)](https://study.mihora.tech/live-mids-mcqs): Current semester quiz dumps, student-shared live midterm MCQs, and solved midterm past paper packets.
+- [VU MCQs Bank — Demo Exam](https://study.mihora.tech/vu-mcqs-bank): The full MCQ bank as a timed demo exam in the real VUTES screens.
+- [Live Mids MCQs — Demo Exam](https://study.mihora.tech/live-mids-mcqs): Live midterm MCQs as a timed demo exam in the real VUTES screens.
 - [Official VU Lecture Handouts PDF (${typeCounts.HANDOUT.toLocaleString()} Files)](https://study.mihora.tech/vu-handouts-pdf): Complete official Virtual University lecture handouts, highlighted short notes, and syllabus PDF books.
 - [Solved Final-Term Past Papers (${typeCounts.FINALTERM.toLocaleString()} Files)](https://study.mihora.tech/past-papers): Verified Moaaz, Waqar Siddhu, and topper solved final-term archives.
 - [Solved 2, 3 & 5-Mark Subjective Questions (${totalSubjectiveQuestions} High-Yield Q&As + ${allCoursesList.length} Course Hubs)](https://study.mihora.tech/vu-subjective-solved): Fast-learning short & long answers with 10-second memory hooks and cram sheets.
@@ -2041,7 +2048,7 @@ ${midtermUrlEntries.join('\n')}
 - **Turnitin Originality Ceiling**: Submissions must remain strictly under 19% similarity to avoid automated zero marks.
 
 ## Optional Deep Context
-- [Full Catalog Dossier (llms-full.txt)](https://study.mihora.tech/llms-full.txt): Complete list of interactive MCQ studios, Subjective Fast-Learning sets, all ${allMidtermEntries.length} Midterm & Finalterm Prep packs, and top accredited VU courses.
+- [Full Catalog Dossier (llms-full.txt)](https://study.mihora.tech/llms-full.txt): Complete list of demo-exam subjects, Subjective Fast-Learning sets, all ${allMidtermEntries.length} Midterm & Finalterm Prep packs, and top accredited VU courses.
 - [XML Sitemap](https://study.mihora.tech/sitemap.xml): Full index of ${totalCanonicalRoutes.toLocaleString()} canonical routes.
 - [Midterm Prep 2026 Sitemap](https://study.mihora.tech/sitemap-midterm.xml): Complete index of ${allMidtermEntries.length} full-text Objective MCQs and Solved Subjective Midterm Prep pages.
 - [Documents XML Sitemap](https://study.mihora.tech/sitemap-docs.xml): Complete index of ${docSlugIndex.entries.length.toLocaleString()} dedicated /doc/<slug> document reader & download pages.
@@ -2050,11 +2057,11 @@ ${midtermUrlEntries.join('\n')}
   const llmsFullTxt = `${llmsTxt}
 ---
 
-## Interactive MCQ Studios (${mcqSets.length} Sets · ${totalMcqQuestions.toLocaleString()} MCQs)
+## Demo Exam by Subject (${mcqSets.length} Preselected Subjects)
 ${mcqSets
   .map(
     (s) =>
-      `- [${s.courseCode} ${s.termLabel} – ${s.courseTitle}](https://study.mihora.tech/mcqs/${s.id}): ${s.questions.length} verified MCQs`
+      `- [${s.courseCode} ${s.termLabel} – ${s.courseTitle}](https://study.mihora.tech/mcqs/${s.id}): timed 28-question demo exam`
   )
   .join('\n')}
 

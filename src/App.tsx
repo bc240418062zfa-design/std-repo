@@ -41,7 +41,10 @@ const VUDatesheetGuidePage = lazy(() => import('./pages/VUDatesheetGuidePage').t
 const VUCS619GuidePage = lazy(() => import('./pages/VUCS619GuidePage').then((m) => ({ default: m.VUCS619GuidePage })));
 const VUAssignmentGuidePage = lazy(() => import('./pages/VUAssignmentGuidePage').then((m) => ({ default: m.VUAssignmentGuidePage })));
 const PastPapersPage = lazy(() => import('./pages/PastPapersPage').then((m) => ({ default: m.PastPapersPage })));
-const MCQsPage = lazy(() => import('./pages/MCQsPage').then((m) => ({ default: m.MCQsPage })));
+// Demo Exam replaced the old MCQs section (13 Dec 2026): /mcqs and its
+// aliases render the VUTES-style demo exam; old /mcqs/<setId> URLs
+// preselect that subject. src/pages/MCQsPage.tsx is left unused.
+const DemoExamPage = lazy(() => import('./components/demo-exam/DemoExamPage').then((m) => ({ default: m.DemoExamPage })));
 const SubjectivePage = lazy(() => import('./pages/SubjectivePage').then((m) => ({ default: m.SubjectivePage })));
 const DocumentViewerPage = lazy(() => import('./pages/DocumentViewerPage').then((m) => ({ default: m.DocumentViewerPage })));
 const PrepHubPage = lazy(() => import('./pages/PrepHubPage').then((m) => ({ default: m.PrepHubPage })));
@@ -1092,13 +1095,13 @@ export default function App() {
           items: [
             homeCrumb,
             {
-              label: 'Interactive MCQs',
+              label: 'Demo Exam',
               href: '/mcqs',
               onClick: () => handleSelectMcqSet(null)
             },
             { label: `${activeSet.courseCode} ${activeSet.termLabel} (${activeSet.questions.length} Qs)` }
           ],
-          actionLabel: 'All MCQ Studios',
+          actionLabel: 'Demo Exam',
           actionHref: '/mcqs',
           onAction: () => handleSelectMcqSet(null)
         };
@@ -1109,10 +1112,10 @@ export default function App() {
           {
             label:
               cleanPath === '/live-mids-mcqs'
-                ? 'Live Mids MCQs & Quiz Bank'
+                ? 'Live Mids MCQs — Demo Exam'
                 : cleanPath === '/vu-mcqs-bank'
-                ? 'VU MCQs Bank'
-                : 'Interactive MCQs'
+                ? 'VU MCQs Bank — Demo Exam'
+                : 'Demo Exam'
           }
         ],
         actionLabel: 'Subjective Fast-Learning',
@@ -1152,7 +1155,7 @@ export default function App() {
                 : 'Subjective Fast-Learning'
           }
         ],
-        actionLabel: 'Interactive MCQs',
+        actionLabel: 'Demo Exam',
         actionHref: '/mcqs',
         onAction: () => handleSelectMcqSet(null)
       };
@@ -2400,14 +2403,9 @@ export default function App() {
           />
         )}
 
-        {/* Page: Interactive MCQs Hub & Dedicated Subject Pages */}
+        {/* Page: Demo Exam (replaces the old Interactive MCQs section) */}
         {currentPage === 'mcqs' && (
-          <MCQsPage
-            activeSetId={selectedMcqSetId}
-            onSelectSetId={handleSelectMcqSet}
-            onSelectCourseInLibrary={handleSelectCourse}
-            onOpenSubjectiveSet={handleSelectSubjectiveSet}
-          />
+          <DemoExamPage preselectSetId={selectedMcqSetId} />
         )}
 
         {/* Page: Subjective Fast-Learning Studio & 455 Course Hubs */}

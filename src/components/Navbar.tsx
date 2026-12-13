@@ -130,7 +130,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'courses', label: 'Courses', href: '/courses' },
     { id: 'prep-hub', label: 'Prep Hub', href: '/prep-hub' },
   { id: 'study-guides', label: 'Study Guides', href: '/study-guides' },
-    { id: 'mcqs', label: 'MCQs', href: '/mcqs' },
+    { id: 'mcqs', label: 'Demo Exam', href: '/mcqs' },
     { id: 'subjective', label: 'Subjective', href: '/subjective' },
     { id: 'past-papers', label: 'Past Papers', href: '/past-papers' }
   ];
@@ -551,7 +551,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   >
                     <span className="flex items-center gap-3">
                       <ListChecks className="w-4 h-4 text-blue-700" />
-                      <span>Interactive MCQs</span>
+                      <span>Demo Exam</span>
                     </span>
                     <span className="text-xs font-mono text-slate-500 tabular-nums">
                       {TOTAL_MCQ_QS.toLocaleString()} Qs
