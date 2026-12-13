@@ -14,6 +14,7 @@ import type { DocSlugEntry } from '../utils/docSlugBase';
 import { enrichDocumentMetadata, EnrichedDocMetadata } from '../utils/docEnricher';
 import { mcqSets } from '../data/mcqs';
 import { subjectiveSets } from '../data/subjective';
+import { TOTAL_RESOURCES_FALLBACK } from '../utils/libraryStats';
 import { EASE_OUT_EXPO } from '../components/MotionPrimitives';
 import {
   Download,
@@ -288,7 +289,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
 
         const activeDriveId = driveId || resolved?.driveId || '';
         if (!activeDriveId) {
-          throw new Error('Preview stream is temporarily unavailable for this format. Use Save File below.');
+          throw new Error('Preview stream is temporarily unavailable for this format. Use Download File below.');
         }
 
         setResolvedData(resolved);
@@ -377,7 +378,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
       return (
         <NotFoundPage
           title="Document Not Found"
-          message={`We couldn't locate a document matching "${requestedSlug}" in the library. It may have been renamed or removed — search the library or browse the 28,328 past papers, handouts and MCQ banks instead.`}
+          message={`We couldn't locate a document matching "${requestedSlug}" in the library. It may have been renamed or removed — search the library or browse the ${TOTAL_RESOURCES_FALLBACK.toLocaleString()} past papers, handouts and MCQ banks instead.`}
           requestedPath={`/doc/${requestedSlug}`}
           onNavigateHome={() => onNavigate('home')}
           onOpenMidtermPrep={() => onNavigate('prep-hub')}
@@ -398,7 +399,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
               Document Link Not Found in Index
             </h1>
             <p className="text-sm text-slate-600 max-w-lg mx-auto leading-relaxed">
-              The document path <span className="font-mono text-slate-900">/doc/{requestedSlug}</span> did not match a file in our 28,328-document archive. Search by course code or keyword to open the exact file.
+              The document path <span className="font-mono text-slate-900">/doc/{requestedSlug}</span> did not match a file in our {TOTAL_RESOURCES_FALLBACK.toLocaleString()}-document archive. Search by course code or keyword to open the exact file.
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -408,7 +409,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs font-bold transition-colors cursor-pointer"
             >
               <Search className="w-4 h-4" />
-              <span>Search All 28,328 Documents</span>
+              <span>Search All {TOTAL_RESOURCES_FALLBACK.toLocaleString()} Documents</span>
             </button>
             <button
               type="button"
@@ -416,7 +417,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FAF8F4] hover:bg-[#F3EFE6] border border-[#DDD6C8] text-slate-900 text-xs font-bold transition-colors cursor-pointer"
             >
               <FolderOpen className="w-4 h-4 text-blue-700" />
-              <span>Browse 411 Courses</span>
+              <span>Browse {courses.length} Courses</span>
             </button>
           </div>
         </div>
@@ -450,46 +451,6 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
-      {/* Visual Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumbs" className="flex items-center gap-1.5 text-xs text-slate-500 font-medium overflow-x-auto whitespace-nowrap py-1">
-        <a
-          href="/"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigate('home');
-          }}
-          className="text-slate-600 hover:text-blue-700 transition-colors"
-        >
-          Library
-        </a>
-        <span aria-hidden="true" className="text-slate-400">/</span>
-        <a
-          href="/courses"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigate('courses');
-          }}
-          className="text-slate-600 hover:text-blue-700 transition-colors"
-        >
-          Courses
-        </a>
-        <span aria-hidden="true" className="text-slate-400">/</span>
-        <a
-          href={`/courses/${enriched.courseCode.toLowerCase()}`}
-          onClick={(e) => {
-            e.preventDefault();
-            onSelectCourse(enriched.courseCode);
-          }}
-          className="font-bold text-blue-700 hover:underline uppercase"
-        >
-          {enriched.courseCode}
-        </a>
-        <span aria-hidden="true" className="text-slate-400">/</span>
-        <span className="text-slate-900 font-semibold truncate max-w-xs sm:max-w-md">
-          {displayTitle}
-        </span>
-      </nav>
-
       {/* Midnight Oxford Navy Document Hero Header */}
       <section className="relative overflow-hidden rounded-3xl bg-[#0D1B2A] text-white border border-slate-800 p-6 sm:p-8 shadow-[0_22px_50px_-15px_rgba(2,6,23,0.55)]">
         <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-sky-400/60 to-transparent" aria-hidden="true" />
@@ -553,7 +514,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors cursor-pointer whitespace-nowrap"
             >
               <Download className="w-4 h-4" />
-              <span>Save File</span>
+              <span>Download File</span>
             </motion.button>
 
             <button
@@ -650,7 +611,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Download className="w-3.5 h-3.5" />
-                  <span>Save File</span>
+                  <span>Download File</span>
                 </button>
               )}
             </div>
@@ -753,7 +714,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
 
           <div className="px-4 sm:px-5 py-2.5 bg-[#FAF8F4] border-t border-[#E5E0D5] flex flex-wrap items-center justify-between gap-2 text-[12px] text-slate-600 shrink-0">
             <span>
-              Prefer reading offline? Use <strong>Save File</strong> to keep a local copy on phone or PC.
+              Prefer reading offline? Use <strong>Download File</strong> to keep a local copy on phone or PC.
             </span>
             <span className="font-mono text-slate-700 tabular-nums">/doc/{canonicalSlug}</span>
           </div>
@@ -858,10 +819,10 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                     <div className="text-xs font-bold text-slate-900 group-hover:text-sky-700 truncate">
                       {matchingMcqSet
                         ? `${resource.course} Interactive MCQs (${matchingMcqSet.questions.length} Qs)`
-                        : 'VU Interactive MCQs Bank'}
+                        : 'VU Demo Exam — Interactive MCQs'}
                     </div>
                     <div className="text-[12px] text-slate-500 truncate">
-                      45s mock timer &amp; instant answer check
+                      Demo Exam, Full Practice &amp; Instant Feedback
                     </div>
                   </div>
                 </div>

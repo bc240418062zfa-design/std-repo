@@ -115,12 +115,36 @@ export const VUCS619GuidePage: React.FC<VUCS619GuidePageProps> = ({ onSelectCour
         </div>
       </ScrollReveal>
 
+      {/* Quick links */}
+      <div className="flex flex-wrap gap-2">
+        <a
+          href="/courses/cs619"
+          onClick={(e) => {
+            if (onSelectCourse && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+              e.preventDefault();
+              onSelectCourse('CS619');
+            }
+          }}
+          className="inline-flex items-center gap-1.5 px-4 min-h-[44px] rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs font-bold transition-colors"
+        >
+          <BookOpen className="w-3.5 h-3.5 text-amber-300" />
+          <span>All CS619 Files</span>
+        </a>
+        <a
+          href="/handbook"
+          className="inline-flex items-center gap-1.5 px-4 min-h-[44px] rounded-xl bg-white hover:bg-[#F3EFE6] border border-[#DDD6C8] text-slate-800 text-xs font-bold transition-colors"
+        >
+          <HelpCircle className="w-3.5 h-3.5 text-blue-700" />
+          <span>VU Student Handbook</span>
+        </a>
+      </div>
+
       {/* Tab Switcher */}
       <div className="bg-white p-1.5 rounded-2xl border border-[#E5E0D5] inline-flex max-w-full overflow-x-auto scrollbar-none gap-1.5 shadow-2xs">
         {(
           [
             { id: 'milestones', label: '5 Deliverable Phases', Icon: Layers },
-            { id: 'viva', label: 'Top 25 Viva Voce Defense Questions', Icon: Video },
+            { id: 'viva', label: `Top ${VIVA_QUESTIONS.length} Viva Questions`, Icon: Video },
             { id: 'srs', label: 'SRS & Design Architecture Standards', Icon: FileCode2 }
           ] as const
         ).map(({ id, label, Icon }) => {
@@ -130,7 +154,7 @@ export const VUCS619GuidePage: React.FC<VUCS619GuidePageProps> = ({ onSelectCour
               key={id}
               type="button"
               onClick={() => setActiveTab(id)}
-              className={`relative py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+              className={`relative min-h-[44px] px-4 rounded-xl font-bold text-xs sm:text-sm transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap ${
                 active ? 'bg-[#0D1B2A] text-white' : 'text-slate-600 hover:text-slate-950 hover:bg-[#FAF8F4]'
               }`}
             >

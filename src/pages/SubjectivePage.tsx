@@ -455,17 +455,19 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
 
     const allCourses = coursesData as Course[];
     const activeCodesSet = new Set(subjectiveSets.map((s) => s.courseCode.toUpperCase()));
-    const explorerCourses = allCourses
-      .filter((c) => {
-        const q = courseFinderQuery.trim().toLowerCase();
-        if (!q) return !activeCodesSet.has(c.code.toUpperCase());
-        return (
-          c.code.toLowerCase().includes(q) ||
-          c.title.toLowerCase().includes(q) ||
-          c.faculty.toLowerCase().includes(q)
-        );
-      })
-      .slice(0, courseFinderQuery.trim() ? 18 : 12);
+    const explorerMatches = allCourses.filter((c) => {
+      const q = courseFinderQuery.trim().toLowerCase();
+      if (!q) return !activeCodesSet.has(c.code.toUpperCase());
+      return (
+        c.code.toLowerCase().includes(q) ||
+        c.title.toLowerCase().includes(q) ||
+        c.faculty.toLowerCase().includes(q)
+      );
+    });
+    const explorerCourses = explorerMatches.slice(
+      0,
+      courseFinderQuery.trim() ? 18 : 12
+    );
 
     return (
       <div className="min-h-screen bg-[#FAF8F4]">
@@ -591,13 +593,27 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                 <p className="text-sm font-semibold text-[#0D1B2A]">
                   No active subjective studio matched &ldquo;{hubSearch}&rdquo;
                 </p>
-                <button
-                  type="button"
-                  onClick={() => setHubSearch('')}
-                  className="px-4 py-2 rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer transition-colors"
-                >
-                  Show All Subjective Studios
-                </button>
+                <div className="flex flex-wrap justify-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCourseFinderQuery(hubSearch);
+                      document
+                        .getElementById('subjective-explorer')
+                        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }}
+                    className="px-4 min-h-[44px] inline-flex items-center rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer transition-colors"
+                  >
+                    Search all courses for &ldquo;{hubSearch}&rdquo;
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setHubSearch('')}
+                    className="px-4 min-h-[44px] inline-flex items-center rounded-xl bg-white hover:bg-[#F3EFE6] border border-[#DDD6C8] text-slate-800 text-xs font-semibold cursor-pointer transition-colors"
+                  >
+                    Show All Subjective Studios
+                  </button>
+                </div>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -712,11 +728,11 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
           <CelestialDivider />
 
           {/* Curriculum Expansion Directory (All 455 Courses Linked to Real Files & Student Reviews) */}
-          <section className="space-y-6">
+          <section id="subjective-explorer" className="space-y-6 scroll-mt-24">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[#E5E0D5]">
               <div className="space-y-1">
                 <h2 className="text-xl sm:text-2xl font-semibold text-[#0D1B2A]">
-                  Full VU Curriculum Explorer ({allCourses.length} Subjects)
+                  Subjective Curriculum Explorer ({allCourses.length} Subjects)
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
                   Expanding subject-by-subject. Jump directly to any subject&apos;s verified exam reviews and solved notes archive below.
@@ -736,6 +752,26 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
               </div>
             </div>
 
+            <p className="text-xs font-mono text-slate-500 tabular-nums">
+              Showing {explorerCourses.length} of {explorerMatches.length} courses
+              {courseFinderQuery.trim()
+                ? ` matching \u201c${courseFinderQuery.trim()}\u201d`
+                : ''}
+            </p>
+            {explorerCourses.length === 0 ? (
+              <div className="bg-white rounded-2xl border border-[#E5E0D5] p-10 text-center space-y-3">
+                <p className="text-sm font-semibold text-[#0D1B2A]">
+                  No courses match &ldquo;{courseFinderQuery}&rdquo;
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setCourseFinderQuery('')}
+                  className="px-4 min-h-[44px] inline-flex items-center rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer transition-colors"
+                >
+                  Clear search
+                </button>
+              </div>
+            ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {explorerCourses.map((course) => {
                 const subPack = subjectiveSets.find(
@@ -797,6 +833,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                 );
               })}
             </div>
+            )}
           </section>
         </main>
       </div>

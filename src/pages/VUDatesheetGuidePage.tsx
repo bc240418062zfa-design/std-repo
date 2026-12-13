@@ -128,12 +128,14 @@ export const VUDatesheetGuidePage: React.FC<VUDatesheetGuidePageProps> = ({ onNa
             const isDone = !!completedSteps[idx];
             return (
               <StaggerItem key={idx}>
-                <motion.div
+                <motion.button
+                  type="button"
+                  aria-pressed={isDone}
                   whileHover={{ x: 4 }}
                   whileTap={{ scale: 0.99 }}
                   transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
                   onClick={() => toggleStep(idx)}
-                  className={`p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer ${
+                  className={`w-full min-h-[44px] text-left p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer ${
                     isDone 
                       ? 'bg-gradient-to-r from-blue-50/90 to-sky-50/80 border-blue-300 shadow-2xs' 
                       : 'surface-frosted border-slate-200/80 hover:border-blue-300'
@@ -163,7 +165,7 @@ export const VUDatesheetGuidePage: React.FC<VUDatesheetGuidePageProps> = ({ onNa
                       </div>
                     </div>
                   </div>
-                </motion.div>
+                </motion.button>
               </StaggerItem>
             );
           })}
@@ -183,7 +185,7 @@ export const VUDatesheetGuidePage: React.FC<VUDatesheetGuidePageProps> = ({ onNa
         </div>
 
         <div className="overflow-x-auto rounded-xl border border-[#E5E0D5]">
-          <table className="w-full text-left text-xs sm:text-sm border-collapse">
+          <table className="w-full min-w-[560px] text-left text-xs sm:text-sm border-collapse">
             <thead>
               <tr className="bg-[#0D1B2A] text-white font-bold">
                 <th className="py-3.5 px-4">Session</th>
