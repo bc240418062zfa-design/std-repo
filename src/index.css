@@ -1706,3 +1706,156 @@ button.qopt:disabled {
 .dark .qshell__footer {
   border-top-color: #1e293b;
 }
+
+/* ==========================================================================
+   UI UPGRADE WAVE 1 (13 Dec 2026, user order: beautiful UI + excellent
+   phone responsiveness + heavy PC upgrade). ELEVATE, don't replace: the
+   current identity, white/light default, labels, counts and URLs are all
+   unchanged. This section is append-only and unlayered (same convention
+   as the dark theme + quiz sections above) so it reliably refines the
+   layered Tailwind utilities without per-file churn. Every rule that
+   sets colour carries an explicit dark value; layout/type rules are
+   theme-neutral.
+   ========================================================================== */
+
+/* --- PC shell: use the screen -------------------------------------------
+   Content was capped at max-w-7xl (80rem/1280px) at every width, so on
+   1440–1920px monitors the site floated in a narrow column. The shell
+   now steps wider on large screens; the header (.site-shell) steps in
+   sync so header and content edges stay aligned. Reading measures
+   (max-w-2xl/3xl/4xl inside pages) are untouched. */
+@media (min-width: 1536px) {
+  .max-w-7xl { max-width: 86rem; }
+}
+@media (min-width: 1920px) {
+  .max-w-7xl { max-width: 90rem; }
+}
+.site-shell { max-width: 80rem; }
+@media (min-width: 1280px) {
+  .site-shell { max-width: 90rem; }
+}
+@media (min-width: 1536px) {
+  .site-shell { max-width: 86rem; }
+}
+@media (min-width: 1920px) {
+  .site-shell { max-width: 90rem; }
+}
+
+/* --- Typography rhythm ---------------------------------------------------
+   Balanced headings (no orphan word on the last line), pretty paragraph
+   wrapping, and a touch more air in long-form copy on desktop. */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+::selection { background: rgba(29, 78, 216, 0.18); }
+html.dark ::selection { background: rgba(96, 165, 250, 0.35); }
+
+/* Stronger, softer focus ring everywhere (keyboard + switch access). */
+:focus-visible {
+  outline: 2px solid #1D4ED8;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+html.dark :focus-visible { outline-color: #60A5FA; }
+
+/* --- Section rhythm utilities (home + hub section headers) -------------- */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #1D4ED8;
+}
+.dark .section-eyebrow { color: #7AA7F0; }
+.section-title {
+  font-size: 1.5rem;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.028em;
+  color: #020617;
+}
+@media (min-width: 640px) { .section-title { font-size: 1.875rem; } }
+@media (min-width: 1280px) { .section-title { font-size: 2.125rem; } }
+.dark .section-title { color: #F1F5F9; }
+.section-lede {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: #475569;
+  max-width: 42rem;
+}
+@media (min-width: 640px) { .section-lede { font-size: 0.9375rem; } }
+.dark .section-lede { color: #9AA8BF; }
+
+/* --- Card + surface elevation refinement ---------------------------------
+   Softer, deeper layered shadows and a hairline top highlight so cards
+   read as crafted objects on white, not flat boxes. Hover lift stays
+   with the existing motion transforms. */
+.card-celestial {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 10px 28px -12px rgba(15, 23, 42, 0.10);
+}
+.card-celestial:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 4px rgba(15, 23, 42, 0.05),
+    0 22px 44px -16px rgba(15, 23, 42, 0.16),
+    0 6px 16px -6px rgba(29, 78, 216, 0.10);
+}
+.dark .card-celestial {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 10px 28px -12px rgba(0, 0, 0, 0.5);
+}
+.dark .card-celestial:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 22px 44px -16px rgba(0, 0, 0, 0.65),
+    0 6px 16px -6px rgba(96, 165, 250, 0.12);
+}
+.surface-frosted {
+  box-shadow:
+    0 1px 0 rgba(15, 23, 42, 0.04),
+    0 14px 34px -16px rgba(15, 23, 42, 0.14);
+}
+.dark .surface-frosted {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04),
+    0 14px 34px -16px rgba(0, 0, 0, 0.6);
+}
+
+/* Tactile press feedback on every real button/link-button. */
+button, a { -webkit-tap-highlight-color: transparent; }
+button:active, a:active { transition-duration: 60ms; }
+
+/* --- Phone excellence ---------------------------------------------------- */
+/* iOS Safari auto-zooms when a focused input's font is < 16px. Force the
+   floor on touch widths; desktop keeps the designed sizes. */
+@media (max-width: 767px) {
+  input, select, textarea { font-size: 16px !important; }
+}
+/* Long unbroken strings (URLs, file names, codes) can never push the
+   phone layout sideways. */
+@media (max-width: 767px) {
+  body { overflow-x: clip; }
+  h1, h2, h3, h4, p, li, td, th { overflow-wrap: break-word; }
+}
+/* Sticky bottom bars clear the iPhone home indicator. */
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+/* Scrollbar: slightly wider + softer on desktop, hidden-track on phone. */
+@media (min-width: 1024px) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid #eff3fa;
+    background: #b6c4d8;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #8fa5c0; }
+  html.dark ::-webkit-scrollbar-thumb { border-color: #0A1328; background: #24344D; }
+  html.dark ::-webkit-scrollbar-thumb:hover { background: #334155; }
+}

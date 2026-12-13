@@ -78,7 +78,7 @@ const CoursesDirectory: React.FC<CoursesPageProps> = ({ courses, onSelectCourse 
   const totalFiles = UNIQUE_RESOURCES_FALLBACK;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14 space-y-8 sm:space-y-10">
       {/* Celestial Observatory Page Header */}
       <CelestialPageHeader
         kickerIcon={<BookOpen className="w-4 h-4" />}
@@ -190,7 +190,7 @@ const CoursesDirectory: React.FC<CoursesPageProps> = ({ courses, onSelectCourse 
             </p>
           </motion.div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 min-[560px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
             {filteredCourses.map((c, idx) => (
               <div key={c.code}>
                 <a
@@ -359,7 +359,7 @@ const CourseDetailPage: React.FC<CoursesPageProps> = ({
     'group flex items-start gap-3 min-h-[44px] p-4 sm:p-5 rounded-2xl bg-white border border-[#E5E0D5] hover:border-blue-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700';
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14 space-y-8 sm:space-y-10">
       <CelestialPageHeader
         kickerIcon={<GraduationCap className="w-4 h-4" />}
         kickerText={`${course.code} · Virtual University Course`}
@@ -494,7 +494,7 @@ const CourseDetailPage: React.FC<CoursesPageProps> = ({
           <h2 className="text-lg sm:text-xl font-extrabold text-slate-950">
             {course.code} Prep Packs ({sortedPacks.length})
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 min-[560px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
             {sortedPacks.map((pack) => (
               <a
                 key={pack.filename}

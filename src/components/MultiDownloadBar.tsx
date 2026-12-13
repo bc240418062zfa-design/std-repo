@@ -39,7 +39,7 @@ export const MultiDownloadBar: React.FC<MultiDownloadBarProps> = ({
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 36, scale: 0.96 }}
           transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-2xl"
+          className="fixed left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-2xl" style={{ bottom: 'calc(1.25rem + env(safe-area-inset-bottom, 0px))' }}
         >
           {/* Batch download error — sits right above the action bar */}
           {zipError && (

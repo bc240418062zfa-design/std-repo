@@ -61,7 +61,7 @@ export const CoursesBrowser: React.FC<CoursesBrowserProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
-            className="w-full max-w-4xl bg-[#FAF8F4] rounded-2xl shadow-2xl border border-[#DDD6C8] flex flex-col max-h-[85vh] overflow-hidden"
+            className="w-full max-w-4xl lg:max-w-5xl bg-[#FAF8F4] rounded-3xl shadow-2xl border border-[#DDD6C8] flex flex-col max-h-[88dvh] overflow-hidden"
           >
             {/* Modal Header */}
             <div className="relative p-4 sm:p-6 bg-[#0D1B2A] text-white border-b border-white/10 flex items-center justify-between gap-4">
@@ -101,7 +101,7 @@ export const CoursesBrowser: React.FC<CoursesBrowserProps> = ({
                   value={courseSearch}
                   onChange={(e) => setCourseSearch(e.target.value)}
                   placeholder="Search CS302, Digital Logic, Calculus..."
-                  className="w-full pl-9 pr-4 py-2 text-base sm:text-sm bg-[#FAF8F4] border border-[#DDD6C8] focus:border-blue-700 focus:outline-none rounded-xl text-slate-900 placeholder-slate-400"
+                  className="w-full pl-10 pr-4 py-3 min-h-[48px] text-base bg-[#FAF8F4] border border-[#DDD6C8] focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700/15 rounded-xl text-slate-900 placeholder-slate-400"
                 />
               </div>
 
@@ -129,7 +129,7 @@ export const CoursesBrowser: React.FC<CoursesBrowserProps> = ({
             </div>
 
             {/* Course Grid */}
-            <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-[#FAF8F4] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-[#FAF8F4] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 content-start">
               {filteredCourses.length === 0 ? (
                 <div className="col-span-full py-12 text-center text-slate-500 text-sm">
                   No courses matching your filter.
@@ -152,7 +152,7 @@ export const CoursesBrowser: React.FC<CoursesBrowserProps> = ({
                         onClose();
                       }
                     }}
-                    className="text-left bg-white border border-[#E5E0D5] hover:border-blue-700 rounded-xl p-3.5 group flex flex-col justify-between gap-2 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
+                    className="text-left bg-white border border-[#E5E0D5] hover:border-blue-700 rounded-2xl p-4 group flex flex-col justify-between gap-2 cursor-pointer transition-all hover:shadow-[0_14px_30px_-14px_rgba(15,23,42,0.18)] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-1 mb-1.5">

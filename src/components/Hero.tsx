@@ -208,7 +208,7 @@ export const Hero: React.FC<HeroProps> = ({
     <>
       <section
         ref={sectionRef}
-        className="relative overflow-hidden bg-studio-stage text-white pt-12 pb-16 sm:pt-18 sm:pb-22 border-b border-slate-800/80"
+        className="relative overflow-hidden bg-studio-stage text-white pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24 border-b border-slate-800/80"
       >
         {/* Interactive Celestial Starfield & Constellation Threads */}
         <CelestialStarfield density={1.1} />
@@ -241,7 +241,7 @@ export const Hero: React.FC<HeroProps> = ({
 
         <motion.div
           style={{ y: contentY, opacity: contentOpacity }}
-          className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-9"
+          className="relative z-10 max-w-6xl 2xl:max-w-[80rem] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10"
         >
           {/* New-content announcement — top of the hero, above the headline.
               Counts come from the generated demo-exam stats (never
@@ -256,7 +256,7 @@ export const Hero: React.FC<HeroProps> = ({
           >
             <a
               href="/mcqs"
-              className="group inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-amber-300/40 bg-amber-400/10 px-4 py-2 text-center text-xs text-amber-100 transition-colors hover:border-amber-300/70 hover:bg-amber-400/20 sm:text-sm"
+              className="group inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-amber-300/40 bg-amber-400/10 px-4 py-2.5 min-h-[44px] text-center text-xs text-amber-100 transition-colors hover:border-amber-300/70 hover:bg-amber-400/20 sm:text-sm"
             >
               <span className="rounded-full bg-amber-400 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-950">
                 New
@@ -287,7 +287,7 @@ export const Hero: React.FC<HeroProps> = ({
             </p>
 
             <h1
-              className="text-3xl sm:text-5xl lg:text-[58px] font-extrabold tracking-tight text-white leading-[1.06] max-w-4xl mx-auto drop-shadow-[0_4px_24px_rgba(2,6,23,0.65)]"
+              className="text-[34px] sm:text-5xl lg:text-[64px] 2xl:text-[72px] font-extrabold tracking-tight text-white leading-[1.05] max-w-4xl 2xl:max-w-5xl mx-auto drop-shadow-[0_4px_24px_rgba(2,6,23,0.65)]"
               style={{ textWrap: 'balance' }}
             >
               Solved Past Papers, Handouts &amp;{' '}
@@ -300,7 +300,7 @@ export const Hero: React.FC<HeroProps> = ({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.46, delay: 0.08, ease: EASE_OUT_EXPO }}
-              className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto"
+              className="text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto"
             >
               Instant downloads for Virtual University solved papers (Moaaz &amp; Waqar Siddhu), official handouts, 2026 assignment guides, and interactive subject MCQ quizzes.
             </motion.p>
@@ -312,13 +312,13 @@ export const Hero: React.FC<HeroProps> = ({
             initial={{ opacity: 0, y: 18, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.48, delay: 0.12, ease: EASE_OUT_EXPO }}
-            className="max-w-3xl mx-auto relative"
+            className="max-w-3xl lg:max-w-4xl mx-auto relative"
           >
             <div className="p-[1px] rounded-[17px] bg-gradient-to-r from-sky-400/45 via-slate-300/30 to-amber-300/45 shadow-[0_24px_60px_-14px_rgba(2,6,23,0.75)] transition-all duration-200 focus-within:from-sky-400 focus-within:via-blue-500 focus-within:to-amber-400 focus-within:shadow-[0_24px_68px_-12px_rgba(29,78,216,0.45)]">
               <div className="bg-white dark:ring-1 dark:ring-white/10 rounded-2xl overflow-hidden">
               <form
                 onSubmit={handleFormSubmit}
-                className="flex items-center p-1.5 sm:p-2 gap-2"
+                className="flex items-center p-1.5 sm:p-2.5 gap-2"
               >
                 <motion.div
                   whileHover={{ rotate: -10, scale: 1.08 }}
@@ -339,7 +339,7 @@ export const Hero: React.FC<HeroProps> = ({
                   }}
                   onFocus={() => setShowSuggestions(true)}
                   placeholder={staticHint ? 'Search subject code — e.g. CS201 midterm' : ROTATING_HINTS[hintIndex]}
-                  className="w-full py-2.5 px-1 text-base text-slate-900 placeholder-slate-400 focus:outline-none bg-transparent font-medium"
+                  className="w-full py-3 px-1 text-base sm:text-lg text-slate-900 placeholder-slate-400 focus:outline-none bg-transparent font-medium min-w-0"
                   aria-label="Search academic study resources"
                 />
 
@@ -368,7 +368,7 @@ export const Hero: React.FC<HeroProps> = ({
                     magnetic
                     shimmer
                     type="submit"
-                    className="group inline-flex items-center gap-1.5 px-5 py-3 min-h-[44px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap shadow-sm shadow-blue-600/25"
+                    className="group inline-flex items-center gap-1.5 px-5 sm:px-7 py-3 min-h-[48px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-colors cursor-pointer whitespace-nowrap shadow-md shadow-blue-600/30"
                   >
                     <span>Search</span>
                     <ArrowRight className="w-3.5 h-3.5 hidden sm:inline transition-transform duration-200 group-hover:translate-x-1" />
@@ -487,7 +487,7 @@ export const Hero: React.FC<HeroProps> = ({
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-slate-400">
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 text-xs text-slate-400">
               <span className="text-slate-400">Quick courses:</span>
               {popularCourses.map((c) => (
                 <motion.button
@@ -496,7 +496,7 @@ export const Hero: React.FC<HeroProps> = ({
                   whileTap={{ scale: 0.94 }}
                   type="button"
                   onClick={() => onCourseClick(c)}
-                  className="font-mono font-semibold text-slate-300 hover:text-sky-300 transition-colors cursor-pointer"
+                  className="font-mono font-semibold text-slate-300 hover:text-sky-300 transition-colors cursor-pointer inline-flex items-center min-h-[44px] px-2 -mx-1 rounded-lg"
                 >
                   {c}
                 </motion.button>
@@ -518,7 +518,7 @@ export const Hero: React.FC<HeroProps> = ({
                   href="/mcqs"
                   onClick={onOpenMcqs}
                   spotlightColor="rgba(56, 189, 248, 0.16)"
-                  className="group glass-panel-dark rounded-2xl p-5 sm:p-6 text-left transition-colors hover:border-sky-400/60 cursor-pointer flex flex-col justify-between min-h-[168px] sm:min-h-[188px]"
+                  className="group glass-panel-dark rounded-3xl p-5 sm:p-7 text-left transition-colors hover:border-sky-400/60 cursor-pointer flex flex-col justify-between min-h-[168px] sm:min-h-[200px]"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
@@ -553,7 +553,7 @@ export const Hero: React.FC<HeroProps> = ({
                   href="/subjective"
                   onClick={onOpenSubjective}
                   spotlightColor="rgba(217, 119, 6, 0.18)"
-                  className="group glass-panel-dark rounded-2xl p-5 sm:p-6 text-left transition-colors hover:border-amber-400/60 cursor-pointer flex flex-col justify-between min-h-[168px] sm:min-h-[188px]"
+                  className="group glass-panel-dark rounded-3xl p-5 sm:p-7 text-left transition-colors hover:border-amber-400/60 cursor-pointer flex flex-col justify-between min-h-[168px] sm:min-h-[200px]"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
@@ -591,7 +591,7 @@ export const Hero: React.FC<HeroProps> = ({
                   href="/past-papers"
                   onClick={onOpenPastPapers}
                   spotlightColor="rgba(52, 211, 153, 0.14)"
-                  className="group glass-panel-dark rounded-2xl p-4 sm:p-5 text-left transition-colors hover:border-emerald-400/55 cursor-pointer flex items-center justify-between gap-4 flex-1 min-h-[168px] lg:min-h-0"
+                  className="group glass-panel-dark rounded-3xl p-5 sm:p-6 text-left transition-colors hover:border-emerald-400/55 cursor-pointer flex items-center justify-between gap-4 flex-1 min-h-[120px] lg:min-h-0"
                 >
                   <div className="flex items-start gap-3.5 min-w-0">
                     <div className="w-10 h-10 rounded-xl bg-emerald-500/18 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0 transition-transform duration-150 group-hover:scale-105">
@@ -618,7 +618,7 @@ export const Hero: React.FC<HeroProps> = ({
                   href="/simulator"
                   onClick={onOpenSimulator}
                   spotlightColor="rgba(56, 189, 248, 0.14)"
-                  className="group glass-panel-dark rounded-2xl p-4 sm:p-5 text-left transition-colors hover:border-sky-400/55 cursor-pointer flex items-center justify-between gap-4 flex-1 min-h-[168px] lg:min-h-0"
+                  className="group glass-panel-dark rounded-3xl p-5 sm:p-6 text-left transition-colors hover:border-sky-400/55 cursor-pointer flex items-center justify-between gap-4 flex-1 min-h-[120px] lg:min-h-0"
                 >
                   <div className="flex items-start gap-3.5 min-w-0">
                     <div className="w-10 h-10 rounded-xl bg-teal-500/18 border border-teal-400/30 flex items-center justify-center text-teal-300 shrink-0 transition-transform duration-150 group-hover:scale-105">
