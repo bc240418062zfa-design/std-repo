@@ -11,10 +11,13 @@ import {
   DEMO_EXAM_WARNING_SECONDS, demoExamGrade,
 } from './config';
 import {
-  OLD_MCQ_SET_PRESELECT, fetchDemoExamPack, findDemoExamSubject,
-  getDemoExamSubjects, sampleQuestions, usableQuestions,
+  OLD_MCQ_SET_PRESELECT, fetchDemoExamQuestions, loadDemoExamSubjects,
+  sampleQuestions, subjectTermCount,
   type DemoExamQuestion, type DemoExamSubject, type DemoExamTerm,
 } from './data';
+import {
+  DEMO_EXAM_QUESTION_COUNT_TOTAL, DEMO_EXAM_SUBJECT_COUNT,
+} from './stats';
 import {
   appendHistory, clearProgress, loadHistory, loadRestorableProgress,
   loadStreak, recordStreakFinish, saveProgress,
@@ -124,7 +127,15 @@ export function DemoExamPage({
   examRef.current = exam;
   paperRef.current = paper;
 
-  const subjects = useMemo(() => getDemoExamSubjects(term), [term]);
+  const [subjects, setSubjects] = useState<DemoExamSubject[]>([]);
+  const [subjectsError, setSubjectsError] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    loadDemoExamSubjects()
+      .then((list) => { if (!cancelled) setSubjects(list); })
+      .catch(() => { if (!cancelled) setSubjectsError(true); });
+    return () => { cancelled = true; };
+  }, []);
   const filteredSubjects = useMemo(() => {
     const q = search.trim().toLowerCase();
     if (!q) return subjects;
@@ -132,15 +143,6 @@ export function DemoExamPage({
       (s) => s.courseCode.toLowerCase().includes(q) || s.courseTitle.toLowerCase().includes(q),
     );
   }, [subjects, search]);
-  const shellStats = useMemo(() => {
-    const mid = getDemoExamSubjects('midterm');
-    const fin = getDemoExamSubjects('finalterm');
-    const packs = mid.length + fin.length;
-    const questions =
-      mid.reduce((a, s) => a + s.entry.itemCount, 0) +
-      fin.reduce((a, s) => a + s.entry.itemCount, 0);
-    return { packs, questions };
-  }, []);
 
   useEffect(() => {
     setRestorable(loadRestorableProgress());
@@ -182,8 +184,7 @@ export function DemoExamPage({
     if (!subject) { setShowComingSoon(true); return; }
     setProceeding(true);
     try {
-      const payload = await fetchDemoExamPack(subject);
-      const usable = usableQuestions(payload);
+      const usable = await fetchDemoExamQuestions(subject, term);
       if (usable.length < DEMO_EXAM_MIN_QUESTIONS) {
         setShowComingSoon(true);
         return;
@@ -247,11 +248,14 @@ export function DemoExamPage({
 
   const resumeExam = () => {
     if (!restorable) return;
-    const subject = findDemoExamSubject(restorable.courseCode, restorable.term) || {
+    const subject = subjects.find(
+      (s) => s.courseCode.toUpperCase() === restorable.courseCode.toUpperCase(),
+    ) || {
       courseCode: restorable.courseCode,
       courseTitle: restorable.courseTitle,
-      faculty: '',
-      entry: undefined as never,
+      midCount: 0,
+      finalCount: 0,
+      midCutUnit: null,
     };
     setUsername(restorable.username || 'GUEST');
     setLoginTime(restorable.loginTime || new Date().toLocaleTimeString());
@@ -539,8 +543,8 @@ export function DemoExamPage({
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">
             Sit a timed 28-question paper in the same screens as the real VU exam
             software — login, conduct instructions, summary palette, Save and Flag —
-            sampled fresh from {shellStats.packs.toLocaleString()} subject packs
-            ({shellStats.questions.toLocaleString()} MCQs). Free, no sign-up.
+            sampled fresh from {DEMO_EXAM_SUBJECT_COUNT.toLocaleString()} subjects
+            ({DEMO_EXAM_QUESTION_COUNT_TOTAL.toLocaleString()} MCQs). Free, no sign-up.
           </p>
         </div>
         <button type="button" onClick={() => setShowHelp(true)}
@@ -622,10 +626,17 @@ export function DemoExamPage({
             <select id="demo-exam-subject" value={selectedCode}
               onChange={(e) => setSelectedCode(e.target.value)}
               className="mt-3 min-h-[48px] w-full rounded-xl border-2 border-slate-200 bg-white px-4 text-[15px] text-slate-900 outline-none focus:border-[#6b39c6] focus:ring-4 focus:ring-[#6b39c6]/15 dark:border-slate-700 dark:bg-slate-900 dark:text-white">
-              {filteredSubjects.length === 0 && <option value="">No subject matches your search</option>}
+              {subjects.length === 0 && (
+                <option value="">
+                  {subjectsError ? 'Could not load subjects — check your connection' : 'Loading subjects...'}
+                </option>
+              )}
+              {subjects.length > 0 && filteredSubjects.length === 0 && (
+                <option value="">No subject matches your search</option>
+              )}
               {filteredSubjects.map((s) => (
                 <option key={s.courseCode} value={s.courseCode}>
-                  {s.courseCode} – {s.courseTitle} ({s.entry.itemCount.toLocaleString()} MCQs)
+                  {s.courseCode} – {s.courseTitle} ({subjectTermCount(s, term).toLocaleString()} MCQs)
                 </option>
               ))}
             </select>
@@ -646,7 +657,12 @@ export function DemoExamPage({
                 ))}
               </div>
             </fieldset>
-            <button type="button" onClick={handleProceed} disabled={proceeding || !selectedCode}
+            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+              Mid Term follows the Fall 2026 midterm syllabus where known
+              (otherwise the first half of lectures); Final Term covers the
+              remaining lectures.
+            </p>
+            <button type="button" onClick={handleProceed} disabled={proceeding || !selectedCode || subjects.length === 0}
               className="mt-6 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1f4ea2] to-[#20c0cd] text-base font-bold text-white shadow-lg transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60">
               {proceeding ? 'Loading questions...' : 'Proceed'} <ArrowRight className="h-5 w-5" />
             </button>
@@ -710,7 +726,7 @@ export function DemoExamPage({
         const isFlagged = exam.flagged.includes(exam.index);
         const pct = Math.round((attemptedCount / paper.questions.length) * 100);
         return (
-          <section className="vutes-room" aria-label="Demo exam paper" style={{ padding: 0, overflow: 'hidden' }}>
+          <section className="vutes-room vu-exam-room" aria-label="Demo exam paper" style={{ padding: 0 }}>
             <div className="vu-strip vu-exam-head">
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 16, justifyContent: 'space-between' }}>
                 <div style={{ fontSize: '1.1rem', minWidth: 180, flex: '1 1 220px' }}>
@@ -738,7 +754,7 @@ export function DemoExamPage({
               </div>
             </div>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 18, padding: 16 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, padding: 12 }}>
               {/* Summary — above the question on phones */}
               <aside className="vu-card vu-summary" aria-label="Summary"
                 style={{ flex: '1 1 260px', maxWidth: 320, order: 2, alignSelf: 'flex-start', width: '100%' }}>
@@ -791,13 +807,13 @@ export function DemoExamPage({
                 <div className="vu-strip" style={{ padding: '12px 20px' }}>
                   Question No : {exam.index + 1} of {paper.questions.length}
                 </div>
-                <div style={{ padding: 20 }}>
-                  <p style={{ fontSize: '1.05rem', lineHeight: 1.65, whiteSpace: 'pre-wrap' }}>{q.question}</p>
-                  <div className="vu-strip" style={{ padding: '9px 15px', borderRadius: 6, margin: '18px 0 16px' }}>
+                <div style={{ padding: 14 }}>
+                  <p style={{ fontSize: '1.02rem', lineHeight: 1.65, whiteSpace: 'pre-wrap' }}>{q.question}</p>
+                  <div className="vu-strip" style={{ padding: '9px 15px', borderRadius: 6, margin: '12px 0 12px' }}>
                     Answer
                   </div>
                   <div role="radiogroup" aria-label="Answer options"
-                    style={{ display: 'flex', flexDirection: 'column', gap: 13 }}>
+                    style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                     {q.options.map((option, oi) => {
                       let cls = 'vu-option';
                       if (staged === oi) cls += ' is-selected';

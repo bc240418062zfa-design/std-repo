@@ -15,7 +15,7 @@ import { Course } from '../types';
 import { trackFormSubmit, trackSearch } from '../utils/analytics';
 import { subjectiveSets } from '../data/subjective';
 import { getAllMidtermPrepEntries } from '../utils/midtermPrep';
-import { getDemoExamSubjects } from './demo-exam/data';
+import { DEMO_EXAM_QUESTION_COUNT_TOTAL } from './demo-exam/stats';
 import {
   AnimatedButton,
   AnimatedCounter,
@@ -66,14 +66,7 @@ export const Hero: React.FC<HeroProps> = ({
   onOpenPastPapers,
   onOpenSimulator
 }) => {
-  const totalMcqQuestions = useMemo(
-    () =>
-      [...getDemoExamSubjects('midterm'), ...getDemoExamSubjects('finalterm')].reduce(
-        (sum, x) => sum + x.entry.itemCount,
-        0,
-      ),
-    []
-  );
+  const totalMcqQuestions = DEMO_EXAM_QUESTION_COUNT_TOTAL;
   const totalSubjectiveQuestions = useMemo(
     () => subjectiveSets.reduce((sum, s) => sum + s.questions.length, 0),
     []

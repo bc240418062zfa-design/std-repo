@@ -2,6 +2,7 @@ import { Course, McqSet, Resource, SubjectiveSet } from '../types';
 import { MidtermPrepIndexEntry } from '../types/midterm';
 import { enrichDocumentMetadata } from './docEnricher';
 import { getAllMidtermPrepEntries, getMidtermCoursesGrouped } from './midtermPrep';
+import { DEMO_EXAM_QUESTION_COUNT_TOTAL, DEMO_EXAM_SUBJECT_COUNT } from '../components/demo-exam/stats';
 import {
   buildDocJsonLdGraph,
   buildDocMetaDescription,
@@ -282,8 +283,8 @@ export function syncRouteSeo({
       canonicalPath = '/live-mids-mcqs';
       breadcrumbs.push({ name: 'Live Mids MCQs — Demo Exam', item: `${BASE_URL}/live-mids-mcqs` });
     } else if (cleanPath === '/vu-mcqs-bank') {
-      title = `VU MCQs Bank — Demo Exam with ${totalMcqQuestions.toLocaleString()} Interactive MCQs | MIHORA VU`;
-      desc = `Complete Virtual University MCQs Bank as a timed demo exam: 28 MCQs sampled per attempt from ${getAllMidtermPrepEntries().filter((e) => e.kind === 'mcqs').length} subject packs, in the real VUTES exam screens, with results review and dashboard.`;
+      title = `VU MCQs Bank — Demo Exam with ${DEMO_EXAM_QUESTION_COUNT_TOTAL.toLocaleString()} Interactive MCQs | MIHORA VU`;
+      desc = `Complete Virtual University MCQs Bank as a timed demo exam: 28 MCQs sampled per attempt from ${DEMO_EXAM_SUBJECT_COUNT} subjects (${DEMO_EXAM_QUESTION_COUNT_TOTAL.toLocaleString()} MCQs), in the real VUTES exam screens, with results review and dashboard.`;
       keywords = 'vu mcqs bank, virtual university mcqs bank pdf, vu solved mcqs file, vu quiz bank, vu demo exam, vutes practice';
       canonicalPath = '/vu-mcqs-bank';
       breadcrumbs.push({ name: 'VU MCQs Bank — Demo Exam', item: `${BASE_URL}/vu-mcqs-bank` });
@@ -291,7 +292,7 @@ export function syncRouteSeo({
       title = `VU Demo Exam — Practice MCQs Like the Real VUTES Paper | MIHORA VU`;
       // Must match the prerendered description in scripts/prerender-routes.ts
       // exactly — the runtime overwrites the meta description on hydration.
-      desc = 'Sit a free VU demo exam in the real VUTES screens: login, conduct instructions, 28 timed MCQs sampled from 643 Midterm and Finalterm subject packs, summary palette, Save and Flag, results review and dashboard.';
+      desc = `Sit a free VU demo exam in the real VUTES screens: login, conduct instructions, 28 timed MCQs sampled from ${DEMO_EXAM_SUBJECT_COUNT} subjects, summary palette, Save and Flag, results review and dashboard.`;
       keywords = 'vu demo exam, vutes demo, vu mcqs bank, vu live mids mcqs, vu online quiz practice, vu midterm solved mcqs, vu final term mcqs';
       canonicalPath = '/mcqs';
       breadcrumbs.push({ name: 'Demo Exam', item: `${BASE_URL}/mcqs` });

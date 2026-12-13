@@ -68,8 +68,8 @@ import {
   getMidtermCoursesGrouped,
   getMidtermDocsForCourse
 } from './utils/midtermPrep';
-import { TOTAL_RESOURCES_FALLBACK } from './utils/libraryStats';
-import { getDemoExamSubjects } from './components/demo-exam/data';
+import { TOTAL_RESOURCES_FALLBACK, RESOURCE_TYPE_COUNTS_FALLBACK } from './utils/libraryStats';
+import { DEMO_EXAM_QUESTION_COUNT_TOTAL, DEMO_EXAM_SUBJECT_COUNT } from './components/demo-exam/stats';
 import {
   BookOpen,
   ExternalLink,
@@ -311,16 +311,10 @@ export default function App() {
   // header/footer for a real-exam feel; shell screens keep them.
   const [demoExamRoom, setDemoExamRoom] = useState(false);
   const hideSiteChrome = currentPage === 'mcqs' && demoExamRoom;
-  const demoExamStats = useMemo(() => {
-    const mid = getDemoExamSubjects('midterm');
-    const fin = getDemoExamSubjects('finalterm');
-    return {
-      packs: mid.length + fin.length,
-      questions:
-        mid.reduce((a, x) => a + x.entry.itemCount, 0) +
-        fin.reduce((a, x) => a + x.entry.itemCount, 0),
-    };
-  }, []);
+  const demoExamStats = {
+    subjects: DEMO_EXAM_SUBJECT_COUNT,
+    questions: DEMO_EXAM_QUESTION_COUNT_TOTAL,
+  };
   const [pastPapersCourse, setPastPapersCourse] = useState<string>('CS101');
 
   const [query, setQuery] = useState('');
@@ -371,7 +365,12 @@ export default function App() {
   const searchResultsRef = useRef<HTMLDivElement>(null);
 
   const resourceTypeCounts = useMemo(() => {
-    const counts: Record<string, number> = {};
+    // Catalog chunk loads only on home; on other routes (demo exam,
+    // results, doc viewer) fall back to the build-generated counts so
+    // the footer never shows 0. Same computed numbers everywhere.
+    const counts: Record<string, number> = resources.length
+      ? {}
+      : { ...RESOURCE_TYPE_COUNTS_FALLBACK };
     for (const r of resources) {
       counts[r.type] = (counts[r.type] || 0) + 1;
     }
@@ -1438,7 +1437,7 @@ export default function App() {
                         Dual-Track Demo Exam &amp; Subjective Studio
                       </h2>
                       <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
-                        Sit a timed 28-question VUTES-style demo exam sampled from verified Mid/Final MCQ packs — login, instructions, summary palette, Save and Flag — or switch to structured 2/3/5-mark subjective fast-learning decks designed for rapid exam recall.
+                        Sit a timed 28-question VUTES-style demo exam sampled lecture-wise from the full MCQ bank — login, instructions, summary palette, Save and Flag — or switch to structured 2/3/5-mark subjective fast-learning decks designed for rapid exam recall.
                       </p>
                     </div>
 
@@ -1465,7 +1464,7 @@ export default function App() {
                             />
                           )}
                           <ListChecks className={`relative z-10 w-3.5 h-3.5 ${examStudioTab === 'mcqs' ? 'text-sky-200' : 'text-slate-400'}`} />
-                          <span className="relative z-10 tabular-nums">Demo Exam ({demoExamStats.packs.toLocaleString()} packs)</span>
+                          <span className="relative z-10 tabular-nums">Demo Exam ({demoExamStats.subjects.toLocaleString()} subjects)</span>
                         </button>
 
                         <button
@@ -1518,7 +1517,7 @@ export default function App() {
                         <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-sky-400/60 to-transparent" />
                         <div className="space-y-3 relative z-10">
                           <div className="text-[12px] font-mono uppercase tracking-wider text-sky-300 font-semibold tabular-nums">
-                            {demoExamStats.questions.toLocaleString()} Verified MCQs · {demoExamStats.packs.toLocaleString()} Subject Packs
+                            {demoExamStats.questions.toLocaleString()} MCQs · {demoExamStats.subjects.toLocaleString()} Subjects
                           </div>
                           <h3 className="text-xl font-extrabold tracking-tight leading-snug">
                             Real VUTES Screens, Timed 28-Question Papers
