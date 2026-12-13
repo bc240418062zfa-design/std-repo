@@ -439,7 +439,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
             </p>
           </div>
           <span
-            className={`text-xs font-bold px-2.5 py-1 rounded-full border tabular-nums ${
+            className={`text-xs font-bold px-2 py-1 rounded-lg border tabular-nums ${
               isMidterm
                 ? 'bg-blue-50 border-blue-200 text-blue-800'
                 : 'bg-emerald-50 border-emerald-200 text-emerald-800'

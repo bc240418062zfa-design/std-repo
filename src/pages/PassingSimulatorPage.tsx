@@ -505,7 +505,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                     setSelectedCourseCode(code);
                     setCourseSearchQuery('');
                   }}
-                  className={`relative px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer border ${
+                  className={`relative px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-bold transition-colors cursor-pointer border ${
                     isSelected
                       ? 'border-blue-600 text-white shadow-xs'
                       : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-blue-400 hover:bg-blue-50/50'
@@ -569,7 +569,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
         <div className="p-4 rounded-xl bg-[#FAF8F4] border border-[#DDD6C8] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="space-y-0.5">
             <div className="flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded-md bg-[#0D1B2A] text-white font-mono font-bold text-xs">
+              <span className="px-2 py-0.5 rounded-lg bg-[#0D1B2A] text-white font-mono font-bold text-xs">
                 {selectedCourse.code}
               </span>
               <h3 className="text-sm font-bold text-[#0D1B2A]">{selectedCourse.title}</h3>
@@ -616,7 +616,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                   key={threshold}
                   type="button"
                   onClick={() => setPassingThreshold(threshold)}
-                  className={`relative px-3 py-1.5 text-xs font-bold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`relative px-3 py-1.5 min-h-[44px] text-xs font-bold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                     active ? 'text-blue-700' : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -913,7 +913,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                 type="button"
                 whileTap={{ scale: 0.94 }}
                 onClick={() => setFinalTotalMarks(t)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                   finalTotalMarks === t
                     ? 'bg-[#0D1B2A] text-white shadow-xs'
                     : 'bg-[#FAF8F4] text-slate-700 border border-[#DDD6C8] hover:border-blue-600'
@@ -1010,7 +1010,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
               <strong className="text-xs font-bold text-slate-800 block">
                 First-Half Collective Rate: {calculations.firstHalfRate.toFixed(1)}%
               </strong>
-              <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full inline-block ${
+              <span className={`text-xs font-bold px-2 py-0.5 rounded-lg inline-block ${
                 calculations.firstHalfPassed ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
               }`}>
                 {calculations.firstHalfPassed ? '✓ 20% First-Half Rule Met' : '⚠ First-Half Rule Failed (<20%)'}
@@ -1027,7 +1027,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                   <Award className="w-4 h-4 text-amber-300" />
                   <span>Passing Target for {passingThreshold}% Aggregate</span>
                 </span>
-                <span className="px-3 py-1 rounded-xl bg-[#132238] border border-white/10 text-white text-xs font-bold font-mono">
+                <span className="px-3 py-1 rounded-lg bg-[#132238] border border-white/10 text-white text-xs font-bold font-mono">
                   Final Exam: {finalTotalMarks} Marks
                 </span>
               </div>
@@ -1087,7 +1087,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
               </p>
             </div>
 
-            <div className="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-mono font-bold text-slate-900 shadow-2xs">
+            <div className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-mono font-bold text-slate-900 shadow-2xs">
               Simulated: <span className="text-blue-600">{simulatedFinalScore}</span> / {finalTotalMarks} Marks ({( (simulatedFinalScore/finalTotalMarks)*100 ).toFixed(1)}%)
             </div>
           </div>

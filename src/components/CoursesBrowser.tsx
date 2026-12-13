@@ -156,7 +156,7 @@ export const CoursesBrowser: React.FC<CoursesBrowserProps> = ({
                   >
                     <div>
                       <div className="flex items-center justify-between gap-1 mb-1.5">
-                        <span className="font-mono font-bold text-xs px-2 py-0.5 rounded-md bg-[#F3EFE6] text-[#0D1B2A] border border-[#DDD6C8] group-hover:bg-blue-700 group-hover:text-white group-hover:border-blue-700 transition-colors">
+                        <span className="font-mono font-bold text-xs px-2 py-0.5 rounded-lg bg-[#F3EFE6] text-[#0D1B2A] border border-[#DDD6C8] group-hover:bg-blue-700 group-hover:text-white group-hover:border-blue-700 transition-colors">
                           {c.code}
                         </span>
                         <span className="text-xs text-slate-500 font-medium truncate">

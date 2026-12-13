@@ -629,7 +629,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
                       {/* Review Header */}
                       <div className="flex items-center justify-between pb-3 border-b border-slate-100 text-xs">
                         <div className="flex items-center gap-2 min-w-0">
-                          <span className="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 font-mono font-bold text-xs border border-blue-100 shrink-0">
+                          <span className="px-2 py-0.5 rounded-lg bg-blue-50 text-blue-700 font-mono font-bold text-xs border border-blue-100 shrink-0">
                             Review #{rev.reviewNum}
                           </span>
                           <span className="font-semibold text-slate-800 truncate max-w-[130px] sm:max-w-[180px]">

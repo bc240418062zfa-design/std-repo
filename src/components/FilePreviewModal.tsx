@@ -262,7 +262,7 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
                         onOpenDedicatedPage(docSlug);
                       }
                     }}
-                    className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#132238] hover:bg-white/10 text-slate-200 font-semibold text-xs transition-colors cursor-pointer border border-white/15 whitespace-nowrap"
+                    className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#132238] hover:bg-white/10 text-slate-200 font-semibold text-xs transition-colors cursor-pointer border border-white/15 whitespace-nowrap min-h-[44px]"
                     title="Open dedicated SEO reader URL for this file"
                   >
                     <BookOpen className="w-3.5 h-3.5 text-sky-300" />
@@ -277,7 +277,7 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
                     href={driveViewUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#132238] hover:bg-white/10 text-slate-200 font-semibold text-xs transition-colors cursor-pointer border border-white/15 whitespace-nowrap"
+                    className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#132238] hover:bg-white/10 text-slate-200 font-semibold text-xs transition-colors cursor-pointer border border-white/15 whitespace-nowrap min-h-[44px]"
                     title="Open in separate tab"
                   >
                     <ExternalLink className="w-3.5 h-3.5 text-amber-300" />
@@ -290,7 +290,7 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
                   whileTap={{ scale: 0.96 }}
                   type="button"
                   onClick={handleDownload}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-600 text-white font-bold text-xs transition-colors cursor-pointer shadow-xs"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-600 text-white font-bold text-xs transition-colors cursor-pointer shadow-xs min-h-[44px]"
                   title="Save document directly to your device"
                 >
                   <Download className="w-3.5 h-3.5" />

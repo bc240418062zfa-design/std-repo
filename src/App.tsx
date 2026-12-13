@@ -1746,7 +1746,7 @@ export default function App() {
                             >
                               <div className="flex items-center gap-2.5 min-w-0">
                                 <div
-                                  className={`w-12 min-w-12 h-10 px-1 rounded-xl ${badgeCls} font-mono font-bold text-[11px] leading-none whitespace-nowrap flex items-center justify-center shrink-0 shadow-xs transition-transform duration-150 group-hover:scale-105`}
+                                  className={`w-12 min-w-12 h-10 px-1 rounded-lg ${badgeCls} font-mono font-bold text-[11px] leading-none whitespace-nowrap flex items-center justify-center shrink-0 shadow-xs transition-transform duration-150 group-hover:scale-105`}
                                 >
                                   {set.courseCode}
                                 </div>
@@ -1842,7 +1842,7 @@ export default function App() {
                               <div className="flex items-start justify-between gap-3">
                                 <div className="flex items-center gap-3 min-w-0">
                                   <div
-                                    className={`w-12 min-w-12 h-11 px-1 rounded-xl ${badgeCls} font-mono font-bold text-[11px] leading-none whitespace-nowrap flex items-center justify-center shrink-0 shadow-xs transition-transform duration-150 group-hover:scale-105`}
+                                    className={`w-12 min-w-12 h-11 px-1 rounded-lg ${badgeCls} font-mono font-bold text-[11px] leading-none whitespace-nowrap flex items-center justify-center shrink-0 shadow-xs transition-transform duration-150 group-hover:scale-105`}
                                   >
                                     {sub.courseCode}
                                   </div>

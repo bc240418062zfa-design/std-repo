@@ -350,7 +350,7 @@ export const CourseMarquee: React.FC<CourseMarqueeProps> = ({ items, onSelectCou
             whileHover={{ y: -2, scale: 1.03 }}
             whileTap={{ scale: 0.96 }}
             onClick={() => onSelectCourse(item.code)}
-            className="inline-flex items-center gap-2 sm:gap-2.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-white hover:bg-blue-50/70 border border-slate-200/90 hover:border-blue-400/70 text-xs transition-all cursor-pointer shrink-0 shadow-[0_2px_8px_-3px_rgba(15,23,42,0.06)] hover:shadow-[0_6px_16px_-4px_rgba(37,99,235,0.14)]"
+            className="inline-flex items-center gap-2 sm:gap-2.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg bg-white hover:bg-blue-50/70 border border-slate-200/90 hover:border-blue-400/70 text-xs transition-all cursor-pointer shrink-0 shadow-[0_2px_8px_-3px_rgba(15,23,42,0.06)] hover:shadow-[0_6px_16px_-4px_rgba(37,99,235,0.14)] min-h-[44px]"
           >
             <span className="font-mono font-bold text-blue-700">{item.code}</span>
             <span className="text-slate-700 font-medium whitespace-nowrap">{item.label}</span>
