@@ -23,7 +23,8 @@ import {
 } from 'lucide-react';
 import { MasteryRing, QuizOption, QuizFeedback, QuizProgress, QuizResults, QuizReveal, QuizShell } from '../components/quiz';
 import type { QuizOptionState, QuizTopicBreakdown } from '../components/quiz';
-import { MidtermDocPayload } from '../types/midterm';
+import { MidtermDocPayload, MidtermMcqItem, MidtermSubjectiveItem } from '../types/midterm';
+import { OLD_MCQ_SET_PRESELECT } from '../components/demo-exam/data';
 import { NotFoundPage } from './NotFoundPage';
 import {
   findMidtermEntryBySlug,
@@ -45,6 +46,45 @@ interface MidtermDocPageProps {
 }
 
 const LETTERS = ['a', 'b', 'c', 'd', 'e', 'f'] as const;
+
+/** Topic + in-file search filter, shared by the rendered list and the
+ *  PDF download so the PDF always contains exactly what is on screen
+ *  (including when the PDF button fetches the payload itself). */
+const filterMcqs = (
+  mcqs: MidtermMcqItem[] | undefined,
+  selectedTopic: string,
+  searchQuery: string
+): MidtermMcqItem[] => {
+  if (!mcqs) return [];
+  const qLower = searchQuery.trim().toLowerCase();
+  return mcqs.filter((item) => {
+    if (selectedTopic !== 'ALL' && item.topic !== selectedTopic) return false;
+    if (!qLower) return true;
+    return (
+      item.question.toLowerCase().includes(qLower) ||
+      item.topic.toLowerCase().includes(qLower) ||
+      item.options.some((o) => o.toLowerCase().includes(qLower))
+    );
+  });
+};
+
+const filterSubjective = (
+  subjective: MidtermSubjectiveItem[] | undefined,
+  selectedTopic: string,
+  searchQuery: string
+): MidtermSubjectiveItem[] => {
+  if (!subjective) return [];
+  const qLower = searchQuery.trim().toLowerCase();
+  return subjective.filter((item) => {
+    if (selectedTopic !== 'ALL' && item.topic !== selectedTopic) return false;
+    if (!qLower) return true;
+    return (
+      item.question.toLowerCase().includes(qLower) ||
+      item.answer.toLowerCase().includes(qLower) ||
+      item.topic.toLowerCase().includes(qLower)
+    );
+  });
+};
 
 export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
   requestedSlug,
@@ -78,9 +118,16 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
   // (same lightweight index the guides hub reads; link stays hidden
   // until existence is confirmed).
   const [guideSlug, setGuideSlug] = useState<string | null>(null);
+  // Demo Exam link for this subject, only if the subject actually
+  // exists in the demo-exam data (public/demo-exam-data/index.json —
+  // a few pack courses, e.g. BT613T/MGT703/PAK303, are not in it and
+  // must not get a demo link). href preselects the subject where an
+  // old /mcqs/<setId> route exists for it, else the demo hub.
+  const [demoExam, setDemoExam] = useState<{ href: string; count: number } | null>(null);
   useEffect(() => {
     if (!entry) {
       setGuideSlug(null);
+      setDemoExam(null);
       return;
     }
     let active = true;
@@ -95,6 +142,30 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
       })
       .catch(() => {
         if (active) setGuideSlug(null);
+      });
+    // Index rows: [code, title, midCount, finalCount, midCutUnit,
+    // midUniqueCount, finalUniqueCount] (see demo-exam/data.ts).
+    fetch('/demo-exam-data/index.json')
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .then((rows: Array<[string, string, number, number, number | null, number?, number?]>) => {
+        if (!active) return;
+        const row = rows.find(
+          (r) => r[0].toUpperCase() === entry.courseCode.toUpperCase()
+        );
+        if (!row) {
+          setDemoExam(null);
+          return;
+        }
+        const isFinal = entry.term === 'finalterm';
+        const count = isFinal ? row[6] ?? row[3] : row[5] ?? row[2];
+        const preselectId = `${entry.courseCode.toLowerCase()}-${isFinal ? 'finalterm' : 'midterm'}`;
+        setDemoExam({
+          href: OLD_MCQ_SET_PRESELECT[preselectId] ? `/mcqs/${preselectId}` : '/mcqs',
+          count
+        });
+      })
+      .catch(() => {
+        if (active) setDemoExam(null);
       });
     return () => {
       active = false;
@@ -186,19 +257,10 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
     };
   }, [entry, reloadNonce]);
 
-  const filteredMcqs = useMemo(() => {
-    if (!docData?.mcqs) return [];
-    const qLower = searchQuery.trim().toLowerCase();
-    return docData.mcqs.filter((item) => {
-      if (selectedTopic !== 'ALL' && item.topic !== selectedTopic) return false;
-      if (!qLower) return true;
-      return (
-        item.question.toLowerCase().includes(qLower) ||
-        item.topic.toLowerCase().includes(qLower) ||
-        item.options.some((o) => o.toLowerCase().includes(qLower))
-      );
-    });
-  }, [docData, selectedTopic, searchQuery]);
+  const filteredMcqs = useMemo(
+    () => filterMcqs(docData?.mcqs, selectedTopic, searchQuery),
+    [docData, selectedTopic, searchQuery]
+  );
 
   const visibleMcqs = useMemo(
     () =>
@@ -208,19 +270,10 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
     [filteredMcqs, missedNumbers]
   );
 
-  const filteredSubjective = useMemo(() => {
-    if (!docData?.subjective) return [];
-    const qLower = searchQuery.trim().toLowerCase();
-    return docData.subjective.filter((item) => {
-      if (selectedTopic !== 'ALL' && item.topic !== selectedTopic) return false;
-      if (!qLower) return true;
-      return (
-        item.question.toLowerCase().includes(qLower) ||
-        item.answer.toLowerCase().includes(qLower) ||
-        item.topic.toLowerCase().includes(qLower)
-      );
-    });
-  }, [docData, selectedTopic, searchQuery]);
+  const filteredSubjective = useMemo(
+    () => filterSubjective(docData?.subjective, selectedTopic, searchQuery),
+    [docData, selectedTopic, searchQuery]
+  );
 
   const quizStats = useMemo(() => {
     const list = docData?.mcqs || [];
@@ -395,23 +448,50 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
   // opened the Windows print dialog instead of giving the visitor a file.
   // jsPDF is loaded lazily here so it stays out of the main bundle.
   const handleDownloadNotesPdf = async () => {
-    if (!entry || !docData || downloadingPdf) return;
+    if (!entry || downloadingPdf) return;
     setPdfError(null);
     setDownloadingPdf(true);
     try {
+      // The button is never disabled just because the pack payload
+      // has not loaded yet (that greyed-out primary action is what
+      // made subjective packs look like PDF was unavailable): fetch
+      // the payload here if needed, then generate from it.
+      let payload = docData;
+      if (!payload) {
+        const res = await fetch(`/midterm-data/${encodeURIComponent(entry.dataKey)}.json`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        payload = (await res.json()) as MidtermDocPayload;
+        setDocData(payload);
+        setError(null);
+        setLoading(false);
+      }
+      const mcqs =
+        entry.kind === 'mcqs'
+          ? filterMcqs(payload.mcqs, selectedTopic, searchQuery)
+          : undefined;
+      const subjective =
+        entry.kind === 'mcqs'
+          ? undefined
+          : filterSubjective(payload.subjective, selectedTopic, searchQuery);
+      if ((mcqs?.length ?? subjective?.length ?? 0) === 0) {
+        setPdfError(
+          'No questions match the current topic/search filter, so there is nothing to put in the PDF. Clear the filter to download the full pack.'
+        );
+        return;
+      }
       const { generateMidtermNotesPDF } = await import('../utils/pdfGenerator');
       await generateMidtermNotesPDF({
         dataKey: entry.dataKey,
         courseCode: entry.courseCode,
         courseTitle: entry.courseTitle,
-        headerTitle: docData.headerTitle,
-        subtitle: docData.subtitle,
+        headerTitle: payload.headerTitle,
+        subtitle: payload.subtitle,
         kind: entry.kind,
         term: entry.term,
         topicFilter: selectedTopic === 'ALL' ? null : selectedTopic,
         pageUrl: window.location.href,
-        mcqs: entry.kind === 'mcqs' ? filteredMcqs : undefined,
-        subjective: entry.kind === 'mcqs' ? undefined : filteredSubjective
+        mcqs,
+        subjective
       });
     } catch {
       setPdfError('PDF download failed. Please try again.');
@@ -492,35 +572,40 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
           </div>
 
           {/* Action Toolbar — wraps on phones (no horizontal-scroll
-              mask hiding buttons). Self-Test and PDF are primary and
-              visible at every width; JSON is a small secondary link. */}
+              mask hiding buttons, long labels wrap inside their
+              button instead of overflowing a 360px screen). PDF is
+              the clear primary action: first, solid blue, never
+              greyed out (it fetches the pack itself if needed, so
+              it is only ever disabled while a PDF is generating).
+              JSON is a small secondary outline link at the end. */}
           <div className="flex flex-wrap items-center gap-2.5 pt-1">
             <button
               type="button"
-              onClick={handleStartSelfTest}
-              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-extrabold transition-colors shadow-xs cursor-pointer"
-            >
-              <EyeOff className="w-4 h-4" />
-              <span>
-                {isMcq
-                  ? 'Self-Test — hide answers, test yourself'
-                  : 'Hide answers & recall — test yourself'}
-              </span>
-            </button>
-
-            <button
-              type="button"
               onClick={handleDownloadNotesPdf}
-              disabled={!docData || downloadingPdf || notesCount === 0}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              disabled={downloadingPdf}
+              aria-busy={downloadingPdf}
+              className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] max-w-full rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-extrabold transition-colors shadow-md ring-1 ring-blue-300/60 cursor-pointer disabled:cursor-wait"
             >
-              {downloadingPdf ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
-              <span>
+              {downloadingPdf ? <Loader2 className="w-4 h-4 shrink-0 animate-spin" /> : <Download className="w-4 h-4 shrink-0" />}
+              <span className="min-w-0 text-left">
                 {downloadingPdf
                   ? 'Preparing PDF…'
                   : pdfIsFiltered
                     ? `Download these ${notesCount.toLocaleString()} as PDF`
                     : 'Download Notes (.pdf)'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleStartSelfTest}
+              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] max-w-full rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-extrabold transition-colors shadow-xs cursor-pointer"
+            >
+              <EyeOff className="w-4 h-4 shrink-0" />
+              <span className="min-w-0 text-left">
+                {isMcq
+                  ? 'Self-Test — hide answers, test yourself'
+                  : 'Hide answers & recall — test yourself'}
               </span>
             </button>
 
@@ -574,7 +659,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                     : `${entry.courseCode} Midterm Subjective (${pack.itemCount.toLocaleString()})`;
               const isCurrent = pack.filename === entry.filename;
               const chipClass =
-                'inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full text-xs font-bold transition-colors';
+                'inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] max-w-full rounded-full text-xs font-bold transition-colors';
               return isCurrent ? (
                 <span
                   key={pack.filename}
@@ -610,19 +695,23 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
             {guideSlug && (
               <a
                 href={`/study-guide/${guideSlug}`}
-                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-slate-100 text-xs font-bold transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] max-w-full rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-slate-100 text-xs font-bold transition-colors"
               >
                 <BookOpen className="w-3.5 h-3.5 text-sky-300" />
                 {entry.courseCode} Study Guide
               </a>
             )}
-            <a
-              href="/mcqs"
-              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-slate-100 text-xs font-bold transition-colors"
-            >
-              <ListChecks className="w-3.5 h-3.5 text-emerald-300" />
-              Demo Exam
-            </a>
+            {demoExam && (
+              <a
+                href={demoExam.href}
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] max-w-full rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-slate-100 text-xs font-bold transition-colors"
+              >
+                <ListChecks className="w-3.5 h-3.5 shrink-0 text-emerald-300" />
+                <span className="min-w-0">
+                  {entry.courseCode} Demo Exam ({demoExam.count.toLocaleString()} MCQs)
+                </span>
+              </a>
+            )}
           </nav>
         </div>
       </header>

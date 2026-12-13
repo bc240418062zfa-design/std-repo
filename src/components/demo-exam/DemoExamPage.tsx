@@ -398,6 +398,9 @@ export function DemoExamPage({
     questionSinceRef.current = Date.now();
     setPaper(p);
     setExam(initial);
+    // This attempt supersedes any previously saved one: drop the stale
+    // banner state so it cannot resurrect on return to Select.
+    setRestorable(null);
     setShowFinishModal(false);
     setConfirmFinish(false);
     setScreen('exam');
@@ -499,6 +502,7 @@ export function DemoExamPage({
     setReviewLimit(100);
     setShowFinishModal(false);
     clearProgress();
+    setRestorable(null);
     setHistory(appendHistory({
       username,
       courseCode: p.subject.courseCode,
@@ -711,6 +715,34 @@ export function DemoExamPage({
     toast('success', 'Progress Saved', 'Resume this exam any time from the banner above.');
   };
 
+  /**
+   * Discard the saved attempt. One click, no window.confirm: the native
+   * dialog was the trap — when the browser suppresses it (or it is
+   * dismissed), confirm() returns false and the banner simply never
+   * cleared, however many times Discard was tapped. Clearing is
+   * verified in storage, the banner state drops immediately, and the
+   * stale exam/paper state is dropped too so no pending autosave or
+   * beforeunload guard can re-persist the discarded attempt
+   * (finishedRef blocks both; beginExam resets it for the next exam).
+   */
+  const discardSavedExam = () => {
+    const cleared = clearProgress();
+    setRestorable(null);
+    setExam(null);
+    setPaper(null);
+    finishedRef.current = true;
+    if (cleared) {
+      toast('success', 'Saved Exam Discarded',
+        'Your saved progress on this device has been cleared.');
+    } else {
+      // Storage refused the removal: restore the banner truthfully
+      // rather than pretend the saved exam is gone.
+      setRestorable(loadRestorableProgress());
+      toast('danger', 'Could Not Discard',
+        'This device would not clear the saved exam (storage blocked). It is still saved — try again, or clear this site\'s storage in your browser settings.');
+    }
+  };
+
   const retakeSameSubject = async () => {
     if (!result || retaking) return;
     const { subject, term: retakeTerm, mode: retakeMode } = result.paper;
@@ -855,19 +887,13 @@ export function DemoExamPage({
             {Math.round(DEMO_EXAM_RESTORE_MAX_AGE_MS / 3600000)} hours after it
             was last saved. Resume it?
           </p>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <button type="button" onClick={resumeExam}
-              className="min-h-[44px] rounded-lg bg-[#1D4ED8] px-4 text-sm font-bold text-white">
+              className="min-h-[44px] whitespace-nowrap rounded-lg bg-[#1D4ED8] px-4 text-sm font-bold text-white">
               Resume Exam
             </button>
-            <button type="button"
-              onClick={() => {
-                if (window.confirm('Discard your saved exam? It is stored only on this device and cannot be recovered.')) {
-                  clearProgress();
-                  setRestorable(null);
-                }
-              }}
-              className="min-h-[44px] rounded-lg border border-amber-400 px-4 text-sm font-bold text-amber-900 dark:text-amber-100">
+            <button type="button" onClick={discardSavedExam}
+              className="min-h-[44px] whitespace-nowrap rounded-lg border border-amber-400 px-4 text-sm font-bold text-amber-900 dark:text-amber-100">
               Discard
             </button>
           </div>
@@ -1764,7 +1790,8 @@ export function DemoExamPage({
       )}
 
       {/* Toasts + auto-save pill */}
-      <div className={`demo-exam-toast-stack${screen === 'exam' ? ' is-exam' : ''}`} aria-live="polite">
+      <div className={`demo-exam-toast-stack${screen === 'exam' ? ' is-exam' : ''}`} aria-live="polite"
+        style={{ pointerEvents: 'none' }}>
         {toasts.map((t) => (
           <div key={t.id} className={`demo-exam-toast is-${t.kind}`} role="status">
             <strong>{t.title}</strong>
@@ -1773,7 +1800,7 @@ export function DemoExamPage({
         ))}
       </div>
       {autosavePill && screen === 'exam' && (
-        <div className="demo-exam-autosave-pill" role="status">Progress saved</div>
+        <div className="demo-exam-autosave-pill" role="status" style={{ pointerEvents: 'none' }}>Progress saved</div>
       )}
     </div>
   );

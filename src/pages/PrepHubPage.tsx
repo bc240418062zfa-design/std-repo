@@ -45,11 +45,18 @@ const readHubParams = (): { q: string; term: TermTab; track: TrackFilter } => {
   const params = new URLSearchParams(window.location.search);
   const term = params.get('term');
   const track = params.get('track');
-  return {
-    q: params.get('q') || '',
-    term: term === 'midterm' || term === 'finalterm' ? term : 'all',
-    track: track === 'mcqs' || track === 'subjective' ? track : 'all'
-  };
+  const parsedTerm: TermTab =
+    term === 'midterm' || term === 'finalterm' ? term : 'all';
+  const parsedTrack: TrackFilter =
+    track === 'mcqs' || track === 'subjective' ? track : 'all';
+  // Finalterm packs are MCQs only, so ?term=finalterm&track=subjective
+  // can never match a pack. Subjective is the more specific intent in a
+  // deep link, so keep it and widen the term to All — the existing
+  // midterm subjective packs show instead of a dead-end empty state.
+  if (parsedTerm === 'finalterm' && parsedTrack === 'subjective') {
+    return { q: params.get('q') || '', term: 'all', track: 'subjective' };
+  }
+  return { q: params.get('q') || '', term: parsedTerm, track: parsedTrack };
 };
 
 export const PrepHubPage: React.FC<PrepHubPageProps> = ({
@@ -227,6 +234,20 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
     setSelectedPrefix('ALL');
   };
 
+  // Switching to Finalterm while the Subjective track is on used to
+  // strand the visitor on a "Finalterm packs are MCQs only" dead end
+  // (the track switcher is hidden in the finalterm view, so the stale
+  // subjective filter could not even be seen or undone there). The
+  // term click is the latest intent: clear the impossible track so
+  // the finalterm packs themselves show.
+  const selectTerm = (tab: TermTab) => {
+    if (tab === 'finalterm' && trackFilter === 'subjective') {
+      setTrackFilter('all');
+    }
+    setTermTab(tab);
+    scrollToResults();
+  };
+
   const renderCourseCard = (course: GroupedCourse, section: 'midterm' | 'finalterm') => {
     const topPastPaper = getPastPaperDocLinks(course.courseCode)[0];
     return (
@@ -362,6 +383,49 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
     const packCount = isMidterm ? stats.midtermPacks : stats.finaltermPacks;
     const courseCount = isMidterm ? stats.midtermCourses : stats.finaltermCourses;
     const questionCount = isMidterm ? stats.midtermQuestions : stats.finaltermQuestions;
+    // Name the exact pack type the filters asked for, so an empty
+    // result never reads as "this subject has no packs at all".
+    const packTypeLabel = isMidterm
+      ? trackFilter === 'subjective'
+        ? 'midterm subjective'
+        : trackFilter === 'mcqs'
+          ? 'midterm MCQ'
+          : 'midterm'
+      : 'finalterm MCQ';
+    // Rescue path when this section is empty but matching packs exist
+    // under the other track (midterm) or the other term (finalterm):
+    // computed from the same index, never guessed.
+    const rescue =
+      visible.length > 0
+        ? null
+        : isMidterm && trackFilter !== 'all'
+          ? (() => {
+              const other = trackFilter === 'subjective' ? 'mcqs' : 'subjective';
+              const n = groupedCourses.filter(
+                (c) =>
+                  (other === 'mcqs' ? c.mcqsEntry : c.subjectiveEntry) &&
+                  matchesCommonFilters(c)
+              ).length;
+              return n > 0
+                ? {
+                    label: `Show ${n} matching midterm ${other === 'mcqs' ? 'MCQ' : 'subjective'} ${n === 1 ? 'pack' : 'packs'} instead`,
+                    action: () => setTrackFilter(other)
+                  }
+                : null;
+            })()
+          : !isMidterm
+            ? (() => {
+                const n = groupedCourses.filter(
+                  (c) => (c.mcqsEntry || c.subjectiveEntry) && matchesCommonFilters(c)
+                ).length;
+                return n > 0
+                  ? {
+                      label: `Show ${n} matching midterm ${n === 1 ? 'subject' : 'subjects'} instead`,
+                      action: () => selectTerm('midterm')
+                    }
+                  : null;
+              })()
+            : null;
     return (
       <section aria-label={isMidterm ? 'Midterm packs' : 'Finalterm packs'} className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-2 px-1">
@@ -386,24 +450,35 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
         </div>
 
         {visible.length === 0 ? (
-          <div className="bg-white border border-slate-200 rounded-2xl p-12 text-center space-y-3">
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-12 text-center space-y-3">
             <BookOpen className="w-10 h-10 text-slate-400 mx-auto" />
             <h3 className="text-base font-bold text-slate-900">
               {searchQuery.trim()
-                ? <>No {isMidterm ? 'midterm' : 'finalterm'} packs matched &ldquo;{searchQuery}&rdquo;</>
-                : <>No {isMidterm ? 'midterm' : 'finalterm'} packs match these filters</>}
+                ? <>No {packTypeLabel} packs matched &ldquo;{searchQuery}&rdquo;</>
+                : <>No {packTypeLabel} packs match these filters</>}
             </h3>
             <p className="text-xs text-slate-600 max-w-md mx-auto">
               Try searching by exact course code (e.g. ACC311, CS101, MTH101, ZOO516) or clear filters to browse all{' '}
               {courseCount} {isMidterm ? 'midterm' : 'finalterm'} courses.
             </p>
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="px-5 py-2.5 min-h-[44px] rounded-xl bg-[#0B1526] hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
-            >
-              Clear search &amp; filters
-            </button>
+            <div className="flex flex-wrap justify-center gap-2">
+              {rescue && (
+                <button
+                  type="button"
+                  onClick={rescue.action}
+                  className="px-5 py-2.5 min-h-[44px] rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                >
+                  {rescue.label}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="px-5 py-2.5 min-h-[44px] rounded-xl bg-[#0B1526] hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+              >
+                Clear search &amp; filters
+              </button>
+            </div>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -522,7 +597,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  onClick={() => { setTermTab(tab.id); scrollToResults(); }}
+                  onClick={() => selectTerm(tab.id)}
                   className={`px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
                     active
                       ? 'bg-[#0B1526] text-white shadow-xs'
@@ -585,7 +660,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
             <select
               value={selectedPrefix}
               onChange={(e) => setSelectedPrefix(e.target.value)}
-              className="h-11 px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:border-blue-700 focus:outline-none cursor-pointer"
+              className="h-11 px-3 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-xs font-semibold text-slate-800 focus:border-blue-700 focus:outline-none cursor-pointer"
               aria-label="Filter by course code prefix"
             >
               {prefixes.map((p) => (
@@ -598,7 +673,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
             <select
               value={selectedFaculty}
               onChange={(e) => setSelectedFaculty(e.target.value)}
-              className="h-11 px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:border-blue-700 focus:outline-none cursor-pointer max-w-[240px]"
+              className="h-11 px-3 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-xs font-semibold text-slate-800 focus:border-blue-700 focus:outline-none cursor-pointer max-w-[240px]"
               aria-label="Filter by faculty"
             >
               {faculties.map((f) => (
@@ -669,7 +744,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
               type="button"
               role="tab"
               aria-selected={active}
-              onClick={() => { setTermTab(active ? 'all' : term.id); scrollToResults(); }}
+              onClick={() => selectTerm(active ? 'all' : term.id)}
               className={`text-left rounded-2xl border p-5 flex items-start gap-4 transition-all cursor-pointer bg-white hover:shadow-sm ${
                 active ? term.activeClasses : 'border-slate-200/90 hover:border-slate-300'
               }`}
@@ -709,23 +784,57 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
           renderSection('midterm', filteredMidtermCourses, visibleMidtermCourses, midtermLimit, setMidtermLimit)}
         {showFinaltermSection &&
           renderSection('finalterm', filteredFinaltermCourses, visibleFinaltermCourses, finaltermLimit, setFinaltermLimit)}
+        {/* All-terms + Subjective: the midterm subjective packs above
+            ARE the result; the finalterm section is hidden only
+            because finalterm packs are MCQs only. Say so in one slim
+            bar instead of letting the section vanish silently (which
+            read as "no subjective packs exist"). */}
+        {termTab === 'all' && trackFilter === 'subjective' && (
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3">
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <strong className="text-slate-950">Finalterm packs are MCQs only</strong>, so
+              they are hidden while the Subjective track is on. Subjective packs are
+              midterm packs — shown above.
+            </p>
+            <button
+              type="button"
+              onClick={() => setTrackFilter('all')}
+              className="shrink-0 px-4 py-2.5 min-h-[44px] rounded-xl bg-[#0B1526] hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+            >
+              Show finalterm MCQs too
+            </button>
+          </div>
+        )}
+        {/* Defensive fallback: selectTerm/readHubParams now prevent
+            the finalterm+subjective dead end, but if that state is
+            ever reached the text must still be accurate and offer
+            the subjective packs that do exist. */}
         {!showMidtermSection && !showFinaltermSection && (
-          <div className="bg-white border border-slate-200 rounded-2xl p-12 text-center space-y-3">
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-12 text-center space-y-3">
             <BookOpen className="w-10 h-10 text-slate-400 mx-auto" />
             <h2 className="text-base font-bold text-slate-900">
-              Finalterm packs are MCQs only
+              No finalterm subjective packs
+              {searchQuery.trim() ? <> for &ldquo;{searchQuery}&rdquo;</> : null}
             </h2>
             <p className="text-xs text-slate-600 max-w-md mx-auto">
-              The Subjective track has no finalterm packs. Switch the track back to All or MCQs to browse the{' '}
-              {stats.finaltermPacks} finalterm packs.
+              Finalterm packs are MCQs only; subjective packs are midterm packs
+              ({stats.subjectiveFiles} of them). Show those, or browse the{' '}
+              {stats.finaltermPacks} finalterm MCQ packs.
             </p>
             <div className="flex flex-wrap justify-center gap-2">
+              <button
+                type="button"
+                onClick={() => { setTermTab('midterm'); setTrackFilter('subjective'); }}
+                className="px-5 py-2.5 min-h-[44px] rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+              >
+                Show midterm subjective packs
+              </button>
               <button
                 type="button"
                 onClick={() => setTrackFilter('all')}
                 className="px-5 py-2.5 min-h-[44px] rounded-xl bg-[#0B1526] hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
               >
-                Show All Tracks
+                Show finalterm MCQs
               </button>
               <button
                 type="button"

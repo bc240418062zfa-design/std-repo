@@ -1,12 +1,23 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Course } from '../types';
+import type { MidtermPrepIndexEntry } from '../types/midterm';
+import type { PastPaperDocLink } from '../utils/midtermPrep';
+import {
+  loadDemoExamSubjects,
+  type DemoExamSubject
+} from '../components/demo-exam/data';
 import {
   Search,
   BookOpen,
   ChevronRight,
   Filter,
-  FileText
+  FileText,
+  ArrowLeft,
+  ArrowRight,
+  GraduationCap,
+  ListChecks,
+  Library
 } from 'lucide-react';
 import {
   ScrollReveal,
@@ -19,9 +30,25 @@ import { CelestialPageHeader } from '../components/CelestialBackdrop';
 interface CoursesPageProps {
   courses: Course[];
   onSelectCourse: (courseCode: string) => void;
+  /** Set only on the dedicated /courses/<code> course page. */
+  courseCode?: string | null;
+  onOpenLibrary?: (courseCode: string) => void;
+  onOpenMidtermDoc?: (filename: string) => void;
+  onOpenStudyGuide?: (courseCode: string) => void;
+  onOpenDemoExam?: (setId: string | null) => void;
+  onOpenSubjectiveSet?: (setId: string) => void;
+  onOpenDocSlug?: (slug: string) => void;
+  onOpenAllCourses?: () => void;
+  /** Verified Prep Hub packs for this course (from the pack index). */
+  packs?: MidtermPrepIndexEntry[];
+  /** Verified /doc/ past-paper pages for this course. */
+  pastPaperDocs?: PastPaperDocLink[];
+  /** Old MCQ-set id that preselects this subject in the Demo Exam. */
+  demoPreselectSetId?: string | null;
+  subjectiveSet?: { id: string; questionCount: number } | null;
 }
 
-export const CoursesPage: React.FC<CoursesPageProps> = ({ courses, onSelectCourse }) => {
+const CoursesDirectory: React.FC<CoursesPageProps> = ({ courses, onSelectCourse }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFaculty, setSelectedFaculty] = useState<string>('ALL');
 
@@ -142,7 +169,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ courses, onSelectCours
               whileTap={{ scale: 0.95 }}
               type="button"
               onClick={() => setSearchQuery('')}
-              className="text-blue-700 hover:text-blue-800 font-semibold cursor-pointer"
+              className="text-blue-700 hover:text-blue-800 font-semibold cursor-pointer min-h-[44px] px-2 inline-flex items-center"
             >
               Clear search filter
             </motion.button>
@@ -203,9 +230,9 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ courses, onSelectCours
                   </div>
 
                   <div className="flex items-center justify-between pt-3 mt-4 border-t border-[#E5E0D5] text-xs text-slate-500">
-                    <span className="text-[12px] font-medium text-slate-500">Open course files</span>
+                    <span className="text-[12px] font-medium text-slate-500">Files, packs &amp; guides</span>
                     <span className="font-semibold text-blue-700 group-hover:translate-x-1 transition-transform flex items-center gap-1">
-                      <span>Open Library</span>
+                      <span>Open Course</span>
                       <ChevronRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
@@ -219,3 +246,307 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ courses, onSelectCours
     </div>
   );
 };
+
+/** Plain left-click stays in the SPA; modified clicks follow the href. */
+function spaClick(e: React.MouseEvent, action?: () => void) {
+  if (!action) return;
+  if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+    e.preventDefault();
+    action();
+  }
+}
+
+const packLabel = (pack: MidtermPrepIndexEntry): string => {
+  const term = pack.term === 'finalterm' ? 'Finalterm' : 'Midterm';
+  return pack.kind === 'subjective'
+    ? `${term} Subjective (${pack.itemCount.toLocaleString()} Q&As)`
+    : `${term} Important MCQs (${pack.itemCount.toLocaleString()} Qs)`;
+};
+
+/**
+ * Dedicated course page for /courses/<code> — the same URL the
+ * prerender emits for every catalog course. Every link here is
+ * verified against its data source before it renders: packs and
+ * /doc/ pages come from their indexes (passed in by App), the study
+ * guide is checked against /study-guides/_index.json, and the demo
+ * exam against the demo-exam subject index. Nothing is guessed.
+ */
+const CourseDetailPage: React.FC<CoursesPageProps> = ({
+  courses,
+  courseCode,
+  onOpenLibrary,
+  onOpenMidtermDoc,
+  onOpenStudyGuide,
+  onOpenDemoExam,
+  onOpenSubjectiveSet,
+  onOpenDocSlug,
+  onOpenAllCourses,
+  packs = [],
+  pastPaperDocs = [],
+  demoPreselectSetId = null,
+  subjectiveSet = null
+}) => {
+  const course = courses.find((c) => c.code === courseCode) || null;
+  // undefined = still verifying; null = verified absent.
+  const [hasGuide, setHasGuide] = useState<boolean | undefined>(undefined);
+  const [demoSubject, setDemoSubject] = useState<DemoExamSubject | null | undefined>(
+    undefined
+  );
+
+  useEffect(() => {
+    if (!course) return;
+    let active = true;
+    setHasGuide(undefined);
+    setDemoSubject(undefined);
+    fetch('/study-guides/_index.json')
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<Array<{ code: string }>>;
+      })
+      .then((index) => {
+        if (active) setHasGuide(index.some((entry) => entry.code === course.code));
+      })
+      .catch(() => {
+        if (active) setHasGuide(false);
+      });
+    loadDemoExamSubjects()
+      .then((subjects) => {
+        if (active) {
+          setDemoSubject(subjects.find((s) => s.courseCode === course.code) || null);
+        }
+      })
+      .catch(() => {
+        if (active) setDemoSubject(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [course]);
+
+  if (!course) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-4 text-center">
+        <h1 className="text-2xl font-extrabold text-slate-950">Course not found</h1>
+        <p className="text-sm text-slate-600">
+          This course code is not in the Virtual University catalog.
+        </p>
+        <a
+          href="/courses"
+          onClick={(e) => spaClick(e, onOpenAllCourses)}
+          className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-bold"
+        >
+          <ArrowLeft className="w-4 h-4" /> All Courses
+        </a>
+      </div>
+    );
+  }
+
+  const fileCount = course.fileCount || 0;
+  const sortedPacks = [...packs].sort((a, b) => {
+    const rank = (pack: MidtermPrepIndexEntry) =>
+      pack.kind === 'subjective' ? 2 : pack.term === 'finalterm' ? 1 : 0;
+    return rank(a) - rank(b);
+  });
+  const packQuestionTotal = packs.reduce((sum, pack) => sum + pack.itemCount, 0);
+  const verifying = hasGuide === undefined || demoSubject === undefined;
+  const hasAnyAction =
+    fileCount > 0 || hasGuide === true || !!demoSubject || !!subjectiveSet;
+
+  const actionCardClass =
+    'group flex items-start gap-3 min-h-[44px] p-4 sm:p-5 rounded-2xl bg-white border border-[#E5E0D5] hover:border-blue-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700';
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+      <CelestialPageHeader
+        kickerIcon={<GraduationCap className="w-4 h-4" />}
+        kickerText={`${course.code} · Virtual University Course`}
+        badgeText={course.faculty}
+        title={
+          fileCount > 0
+            ? `${course.code} – ${course.title}: Assignment 1 & 2 Solution 2026, Past Papers & Handouts PDF`
+            : `${course.code} – ${course.title}: Midterm Prep 2026 Solved Question Banks`
+        }
+        description={
+          fileCount > 0
+            ? `${course.faculty} · ${fileCount.toLocaleString()} verified documents in the library${packs.length ? `, ${packs.length} Prep Hub pack${packs.length === 1 ? '' : 's'} (${packQuestionTotal.toLocaleString()} questions)` : ''}. Everything for ${course.code} in one place — files, packs, guide and demo exam.`
+            : `${course.faculty} · ${packs.length} Prep Hub pack${packs.length === 1 ? '' : 's'} (${packQuestionTotal.toLocaleString()} questions) readable in full on-page. No library files for this course in the archive yet.`
+        }
+      />
+
+      {/* Verified destinations for this course */}
+      <section aria-label={`${course.code} study options`} className="space-y-3">
+        <h2 className="text-lg sm:text-xl font-extrabold text-slate-950">
+          Study {course.code} — {course.title}
+        </h2>
+        {verifying && (
+          <p className="text-xs text-slate-500" role="status">
+            Checking study guide and demo exam availability for {course.code}…
+          </p>
+        )}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {fileCount > 0 && (
+            <a
+              href={`/?course=${course.code}`}
+              onClick={(e) => spaClick(e, () => onOpenLibrary?.(course.code))}
+              className={actionCardClass}
+            >
+              <span className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200/70 flex items-center justify-center shrink-0">
+                <Library className="w-5 h-5 text-blue-700" />
+              </span>
+              <span className="min-w-0 space-y-1">
+                <span className="flex items-center gap-1 text-sm sm:text-base font-bold text-slate-950 group-hover:text-blue-700">
+                  {course.code} Library Files
+                  <ArrowRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
+                </span>
+                <span className="block text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {fileCount.toLocaleString()} verified documents — handouts, solved
+                  past papers, assignments and quiz files.
+                </span>
+              </span>
+            </a>
+          )}
+
+          {hasGuide === true && (
+            <a
+              href={`/study-guide/${course.code}`}
+              onClick={(e) => spaClick(e, () => onOpenStudyGuide?.(course.code))}
+              className={actionCardClass}
+            >
+              <span className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200/70 flex items-center justify-center shrink-0">
+                <BookOpen className="w-5 h-5 text-sky-700" />
+              </span>
+              <span className="min-w-0 space-y-1">
+                <span className="flex items-center gap-1 text-sm sm:text-base font-bold text-slate-950 group-hover:text-blue-700">
+                  {course.code} Midterm Study Guide
+                  <ArrowRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
+                </span>
+                <span className="block text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  What to study first, lecture scope and a revision plan for{' '}
+                  {course.title}.
+                </span>
+              </span>
+            </a>
+          )}
+
+          {demoSubject && (
+            <a
+              href={demoPreselectSetId ? `/mcqs/${demoPreselectSetId}` : '/mcqs'}
+              onClick={(e) => spaClick(e, () => onOpenDemoExam?.(demoPreselectSetId))}
+              className={actionCardClass}
+            >
+              <span className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/70 flex items-center justify-center shrink-0">
+                <ListChecks className="w-5 h-5 text-emerald-700" />
+              </span>
+              <span className="min-w-0 space-y-1">
+                <span className="flex items-center gap-1 text-sm sm:text-base font-bold text-slate-950 group-hover:text-blue-700">
+                  {course.code} Demo Exam
+                  <ArrowRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
+                </span>
+                <span className="block text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {(demoSubject.midCount + demoSubject.finalCount).toLocaleString()}{' '}
+                  MCQs ({demoSubject.midCount.toLocaleString()} midterm ·{' '}
+                  {demoSubject.finalCount.toLocaleString()} finalterm) in the
+                  VUTES-style demo exam
+                  {demoPreselectSetId
+                    ? `, ${course.code} preselected.`
+                    : ` — pick ${course.code} from the subject list.`}
+                </span>
+              </span>
+            </a>
+          )}
+
+          {subjectiveSet && (
+            <a
+              href={`/subjective/${subjectiveSet.id}`}
+              onClick={(e) => spaClick(e, () => onOpenSubjectiveSet?.(subjectiveSet.id))}
+              className={actionCardClass}
+            >
+              <span className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/70 flex items-center justify-center shrink-0">
+                <FileText className="w-5 h-5 text-amber-700" />
+              </span>
+              <span className="min-w-0 space-y-1">
+                <span className="flex items-center gap-1 text-sm sm:text-base font-bold text-slate-950 group-hover:text-blue-700">
+                  {course.code} Subjective Studio
+                  <ArrowRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
+                </span>
+                <span className="block text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {subjectiveSet.questionCount.toLocaleString()} high-yield 2/3/5-mark
+                  questions with memory hooks and marking keys.
+                </span>
+              </span>
+            </a>
+          )}
+        </div>
+        {!verifying && !hasAnyAction && sortedPacks.length === 0 && (
+          <p className="text-sm text-slate-600 bg-white border border-[#E5E0D5] rounded-2xl p-4 sm:p-5">
+            No files, packs, guide or demo exam for {course.code} yet — browse the
+            full directory for related courses.
+          </p>
+        )}
+      </section>
+
+      {/* Prep Hub packs */}
+      {sortedPacks.length > 0 && (
+        <section aria-label={`${course.code} Prep Hub packs`} className="space-y-3">
+          <h2 className="text-lg sm:text-xl font-extrabold text-slate-950">
+            {course.code} Prep Packs ({sortedPacks.length})
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {sortedPacks.map((pack) => (
+              <a
+                key={pack.filename}
+                href={`/midterm-prep/${pack.filename}`}
+                onClick={(e) => spaClick(e, () => onOpenMidtermDoc?.(pack.filename))}
+                className={actionCardClass}
+              >
+                <span className="min-w-0 space-y-1">
+                  <span className="flex items-center gap-1 text-sm sm:text-base font-bold text-slate-950 group-hover:text-blue-700">
+                    {packLabel(pack)}
+                    <ChevronRight className="w-4 h-4 shrink-0" />
+                  </span>
+                  <span className="block text-xs text-slate-500 break-all">
+                    {pack.filename}
+                  </span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Solved past-paper document pages */}
+      {pastPaperDocs.length > 0 && (
+        <section aria-label={`${course.code} solved past papers`} className="space-y-3">
+          <h2 className="text-lg sm:text-xl font-extrabold text-slate-950">
+            {course.code} Solved Past Papers
+          </h2>
+          <ul className="bg-white border border-[#E5E0D5] rounded-2xl divide-y divide-[#E5E0D5] overflow-hidden">
+            {pastPaperDocs.map((doc) => (
+              <li key={doc.slug}>
+                <a
+                  href={`/doc/${doc.slug}`}
+                  onClick={(e) => spaClick(e, () => onOpenDocSlug?.(doc.slug))}
+                  className="flex items-center justify-between gap-3 min-h-[44px] px-4 py-3 text-sm font-medium text-slate-800 hover:text-blue-700 hover:bg-[#FAF8F4] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-700"
+                >
+                  <span className="min-w-0 break-words">{doc.title}</span>
+                  <ChevronRight className="w-4 h-4 shrink-0 text-slate-400" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <a
+        href="/courses"
+        onClick={(e) => spaClick(e, onOpenAllCourses)}
+        className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-white border border-[#E5E0D5] hover:border-blue-700 text-sm font-bold text-slate-800 hover:text-blue-700"
+      >
+        <ArrowLeft className="w-4 h-4" /> All {courses.length} Courses
+      </a>
+    </div>
+  );
+};
+
+export const CoursesPage: React.FC<CoursesPageProps> = (props) =>
+  props.courseCode ? <CourseDetailPage {...props} /> : <CoursesDirectory {...props} />;

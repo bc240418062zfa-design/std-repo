@@ -135,17 +135,23 @@ export const CoursesBrowser: React.FC<CoursesBrowserProps> = ({
                 </div>
               ) : (
                 filteredCourses.map((c) => (
-                  <motion.button
+                  <motion.a
                     key={c.code}
-                    type="button"
+                    href={`/courses/${c.code.toLowerCase()}`}
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.98 }}
                     transition={{ duration: 0.16, ease: EASE_OUT_EXPO }}
-                    onClick={() => {
-                      onSelectCourse(c.code);
-                      onClose();
+                    onClick={(e) => {
+                      // Plain left-click opens the course page in the
+                      // SPA; modified clicks follow the real href
+                      // (new tab) and leave the browser open.
+                      if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                        e.preventDefault();
+                        onSelectCourse(c.code);
+                        onClose();
+                      }
                     }}
-                    className="text-left bg-white border border-[#E5E0D5] hover:border-blue-700 rounded-xl p-3.5 group flex flex-col justify-between gap-2 cursor-pointer transition-colors"
+                    className="text-left bg-white border border-[#E5E0D5] hover:border-blue-700 rounded-xl p-3.5 group flex flex-col justify-between gap-2 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-1 mb-1.5">
@@ -162,17 +168,17 @@ export const CoursesBrowser: React.FC<CoursesBrowserProps> = ({
                     </div>
 
                     <div className="flex items-center justify-between text-[12px] text-slate-500 pt-2 border-t border-[#E5E0D5]">
-                      <span>{c.fileCount ? `${c.fileCount} files available` : 'Explore files'}</span>
+                      <span>{c.fileCount ? `${c.fileCount} files available` : 'Packs & guides inside'}</span>
                       <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-700 group-hover:translate-x-0.5 transition-all" />
                     </div>
-                  </motion.button>
+                  </motion.a>
                 ))
               )}
             </div>
 
             {/* Modal Footer */}
             <div className="p-3 bg-white border-t border-[#E5E0D5] text-center text-xs text-slate-500">
-              Click any course to load its dedicated resource archive.
+              Click any course to open its course page — files, packs &amp; guides.
             </div>
           </motion.div>
         </motion.div>

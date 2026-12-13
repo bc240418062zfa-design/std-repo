@@ -6,8 +6,6 @@ import {
   useSpring,
   useMotionValue,
   useMotionTemplate,
-  useInView,
-  animate,
   AnimatePresence,
   HTMLMotionProps
 } from 'motion/react';
@@ -266,6 +264,15 @@ export const AnimatedButton: React.FC<AnimatedButtonProps> = ({
 
 interface AnimatedCounterProps {
   value: number;
+  /**
+   * @deprecated Counters no longer count up: a mid-animation glance
+   * (or a screenshot / prerender taken mid-count) showed a wrong,
+   * smaller number next to the correct headline figures. The final
+   * computed value now renders immediately and always — identical
+   * for prefers-reduced-motion, no-JS/prerender, and normal browsing,
+   * with no interrupted-animation state to get stuck in. The prop is
+   * kept only so existing call sites keep compiling.
+   */
   duration?: number;
   suffix?: string;
   prefix?: string;
@@ -274,33 +281,16 @@ interface AnimatedCounterProps {
 
 export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
   value,
-  duration = 1.15,
   suffix = '',
   prefix = '',
   className = ''
-}) => {
-  const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 'some' });
-  const [displayValue, setDisplayValue] = useState(value);
-
-  useEffect(() => {
-    if (!isInView) return;
-    const controls = animate(0, value, {
-      duration,
-      ease: [0.16, 1, 0.3, 1],
-      onUpdate: (latest) => setDisplayValue(Math.round(latest))
-    });
-    return () => controls.stop();
-  }, [isInView, value, duration]);
-
-  return (
-    <span ref={ref} className={`tabular-nums ${className}`}>
-      {prefix}
-      {displayValue.toLocaleString()}
-      {suffix}
-    </span>
-  );
-};
+}) => (
+  <span className={`tabular-nums ${className}`}>
+    {prefix}
+    {value.toLocaleString()}
+    {suffix}
+  </span>
+);
 
 interface ParallaxLayerProps {
   children: React.ReactNode;

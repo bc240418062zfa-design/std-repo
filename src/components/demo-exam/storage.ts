@@ -114,11 +114,19 @@ export function saveProgress(progress: DemoExamProgress): boolean {
   return writeJson(DEMO_EXAM_STORAGE_KEYS.progress, progress);
 }
 
-export function clearProgress(): void {
+/**
+ * Remove saved progress and VERIFY it is gone. Returns false when the
+ * key is still present afterwards (storage blocked/full), so callers
+ * can tell the student instead of silently leaving a banner that
+ * resurrects on the next visit. Only the progress key is touched —
+ * history and streak are separate keys and must survive a discard.
+ */
+export function clearProgress(): boolean {
   try {
     window.localStorage.removeItem(DEMO_EXAM_STORAGE_KEYS.progress);
+    return window.localStorage.getItem(DEMO_EXAM_STORAGE_KEYS.progress) === null;
   } catch {
-    /* ignore */
+    return false;
   }
 }
 
