@@ -1846,7 +1846,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                     }}
                     className="flex items-center gap-3 min-w-0"
                   >
-                    <div className="w-10 h-10 rounded-lg bg-[#F3EFE6] border border-[#DDD6C8] group-hover:bg-[#0D1B2A] group-hover:border-[#0D1B2A] text-[#0D1B2A] group-hover:text-amber-300 font-mono font-bold text-xs flex items-center justify-center shrink-0 transition-colors">
+                    <div className="w-12 min-w-12 h-10 px-1 rounded-lg bg-[#F3EFE6] border border-[#DDD6C8] group-hover:bg-[#0D1B2A] group-hover:border-[#0D1B2A] text-[#0D1B2A] group-hover:text-amber-300 font-mono font-bold text-[11px] leading-none whitespace-nowrap flex items-center justify-center shrink-0 transition-colors">
                       {set.courseCode}
                     </div>
                     <div className="min-w-0">
