@@ -123,10 +123,23 @@ async function decodeSubjectPayload(encoded: string): Promise<SubjectPayload> {
   const binary = atob(encoded.trim());
   const bytes = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-  const stream = new Blob([bytes])
-    .stream()
-    .pipeThrough(new DecompressionStream('gzip'));
-  const text = await new Response(stream).text();
+  let text: string;
+  if (
+    typeof DecompressionStream !== 'undefined' &&
+    typeof Blob !== 'undefined' &&
+    typeof Blob.prototype.stream === 'function'
+  ) {
+    const stream = new Blob([bytes])
+      .stream()
+      .pipeThrough(new DecompressionStream('gzip'));
+    text = await new Response(stream).text();
+  } else {
+    // Safari < 16.4 and older in-app webviews have no
+    // DecompressionStream — lazy-load the pure-JS gzip decoder.
+    // Modern browsers never download this chunk.
+    const { gunzipToText } = await import('./inflateFallback');
+    text = gunzipToText(bytes);
+  }
   return JSON.parse(text) as SubjectPayload;
 }
 
