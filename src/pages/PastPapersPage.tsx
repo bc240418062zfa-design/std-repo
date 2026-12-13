@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useId } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { 
   FileText, 
   Search, 
@@ -35,6 +35,11 @@ import {
 } from '../components/MotionPrimitives';
 import { CelestialPageHeader } from '../components/CelestialBackdrop';
 
+// Course codes are typed many ways ("cs201", "CS 201", "cs-201") —
+// compare them stripped of case, spaces and dashes.
+const normalizeCourseCode = (value: string) =>
+  value.toUpperCase().replace(/[\s-]/g, '');
+
 interface PastPapersPageProps {
   initialCourse?: string;
   onSelectCourseInLibrary?: (courseCode: string) => void;
@@ -47,10 +52,13 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
   // Course Selection State
   const [selectedCourseCode, setSelectedCourseCode] = useState<string>(() => {
     if (typeof window !== 'undefined') {
-      const fromUrl = new URLSearchParams(window.location.search)
-        .get('course')
-        ?.toUpperCase();
-      if (fromUrl && reviewsIndex.some((c) => c.code === fromUrl)) return fromUrl;
+      const fromUrl = new URLSearchParams(window.location.search).get('course');
+      const match = fromUrl
+        ? reviewsIndex.find(
+            (c) => normalizeCourseCode(c.code) === normalizeCourseCode(fromUrl)
+          )
+        : undefined;
+      if (match) return match.code;
     }
     return initialCourse.toUpperCase();
   });
@@ -65,6 +73,23 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
 
   // Copied indicator state
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  // Live-typing machinery: a short debounce so content follows a typed
+  // course code without a chip/dropdown click, plus refs so the pending
+  // timer always compares against the latest selection/filter.
+  const liveSearchTimerRef = useRef<number | null>(null);
+  const selectedCourseCodeRef = useRef(selectedCourseCode);
+  selectedCourseCodeRef.current = selectedCourseCode;
+  const facultyFilterRef = useRef(facultyFilter);
+  facultyFilterRef.current = facultyFilter;
+  useEffect(
+    () => () => {
+      if (liveSearchTimerRef.current !== null) {
+        window.clearTimeout(liveSearchTimerRef.current);
+      }
+    },
+    []
+  );
 
   // Available faculties for filtering
   const faculties = useMemo(() => {
@@ -125,16 +150,83 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
     };
   }, [selectedCourseCode, currentPage, keywordFilter]);
 
-  // Handle course switch
+  // Handle course switch (chip, dropdown, live typing, Enter — one path,
+  // so ?course= in the URL always follows the course on screen).
   const handleSelectCourse = (code: string) => {
-    setSelectedCourseCode(code);
+    if (liveSearchTimerRef.current !== null) {
+      window.clearTimeout(liveSearchTimerRef.current);
+      liveSearchTimerRef.current = null;
+    }
     if (typeof window !== 'undefined') {
       const url = new URL(window.location.href);
       url.searchParams.set('course', code);
       window.history.replaceState(null, '', url.toString());
     }
+    // Re-selecting the course already on screen must not wipe the
+    // in-course keyword/page the student is looking at.
+    if (code === selectedCourseCodeRef.current) return;
+    setSelectedCourseCode(code);
     setCurrentPage(1);
     setKeywordFilter('');
+  };
+
+  // Exact course-code match for typed text, ignoring the faculty filter:
+  // typing a full code is an unambiguous instruction to open that course.
+  const findExactCourse = (value: string) => {
+    const typed = normalizeCourseCode(value.trim());
+    if (!typed) return undefined;
+    return reviewsIndex.find((c) => normalizeCourseCode(c.code) === typed);
+  };
+
+  const applyTypedCourse = (course: (typeof reviewsIndex)[number]) => {
+    // A typed code wins over a faculty filter that would hide it.
+    if (
+      facultyFilterRef.current !== 'ALL' &&
+      course.faculty !== facultyFilterRef.current
+    ) {
+      setFacultyFilter('ALL');
+    }
+    handleSelectCourse(course.code);
+  };
+
+  // Typing applies live: once the typed text is a complete course code
+  // (debounced 350ms so mid-typing states never thrash the reviews
+  // fetch), the page content switches to that course on its own.
+  const handleCourseSearchChange = (value: string) => {
+    setCourseSearch(value);
+    if (liveSearchTimerRef.current !== null) {
+      window.clearTimeout(liveSearchTimerRef.current);
+      liveSearchTimerRef.current = null;
+    }
+    const exact = findExactCourse(value);
+    if (!exact || exact.code === selectedCourseCodeRef.current) return;
+    liveSearchTimerRef.current = window.setTimeout(() => {
+      liveSearchTimerRef.current = null;
+      if (exact.code !== selectedCourseCodeRef.current) {
+        applyTypedCourse(exact);
+      }
+    }, 350);
+  };
+
+  // Enter commits the best match for partial codes / titles too:
+  // exact code first, then a code starting with the typed text, then
+  // the first course the filter is showing.
+  const handleCourseSearchKeyDown = (
+    e: React.KeyboardEvent<HTMLInputElement>
+  ) => {
+    if (e.key !== 'Enter' || !courseSearch.trim()) return;
+    e.preventDefault();
+    const exact = findExactCourse(courseSearch);
+    if (exact) {
+      applyTypedCourse(exact);
+      return;
+    }
+    const typed = normalizeCourseCode(courseSearch.trim());
+    const best =
+      filteredCourses.find((c) =>
+        normalizeCourseCode(c.code).startsWith(typed)
+      ) || filteredCourses[0];
+    if (best) applyTypedCourse(best);
   };
 
   // Handle copy review text with ethical watermark
@@ -162,6 +254,20 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
     const selected = reviewsIndex.find((c) => c.code === selectedCourseCode);
     return selected ? [selected, ...filteredCourses] : filteredCourses;
   }, [filteredCourses, selectedCourseCode]);
+
+  // Best match for the typed text (for the live status hint below the
+  // filter row): exact code, else code-prefix, else first filtered.
+  const bestSearchMatch = useMemo(() => {
+    const typed = normalizeCourseCode(courseSearch.trim());
+    if (!typed) return undefined;
+    return (
+      reviewsIndex.find((c) => normalizeCourseCode(c.code) === typed) ||
+      filteredCourses.find((c) =>
+        normalizeCourseCode(c.code).startsWith(typed)
+      ) ||
+      filteredCourses[0]
+    );
+  }, [courseSearch, filteredCourses]);
 
   // Curated quick course buttons
   const quickCourses = ['CS101', 'CS201', 'CS301', 'MTH101', 'ENG201', 'STA301', 'ISL202', 'PAK301', 'MGT101', 'ACC501'];
@@ -275,8 +381,15 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
             <input
               type="text"
               value={courseSearch}
-              onChange={(e) => setCourseSearch(e.target.value)}
-              placeholder="Filter CS101, MTH, English..."
+              onChange={(e) => handleCourseSearchChange(e.target.value)}
+              onKeyDown={handleCourseSearchKeyDown}
+              placeholder="Type a course code — CS201, MTH101..."
+              aria-label="Type a course code to open its past papers"
+              enterKeyHint="search"
+              autoComplete="off"
+              autoCorrect="off"
+              autoCapitalize="characters"
+              spellCheck={false}
               className="w-full pl-9 pr-3 min-h-[44px] text-base sm:text-sm rounded-xl bg-[#FAF8F4] border border-[#DDD6C8] focus:border-blue-700 focus:outline-none text-slate-900"
             />
           </div>
@@ -314,6 +427,33 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
             <ChevronDown className="w-4 h-4 text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
         </div>
+
+        {/* Live typing status: content follows a typed course code. */}
+        {courseSearch.trim() && (
+          <p className="text-xs text-slate-600" aria-live="polite">
+            {bestSearchMatch ? (
+              bestSearchMatch.code === selectedCourseCode ? (
+                <>
+                  Showing <strong>{selectedCourseCode}</strong> reviews below.
+                </>
+              ) : normalizeCourseCode(bestSearchMatch.code) ===
+                normalizeCourseCode(courseSearch.trim()) ? (
+                <>
+                  Opening <strong>{bestSearchMatch.code}</strong> reviews below…
+                </>
+              ) : (
+                <>
+                  {filteredCourses.length}{' '}
+                  {filteredCourses.length === 1 ? 'course matches' : 'courses match'}{' '}
+                  — press Enter to open <strong>{bestSearchMatch.code}</strong>, or
+                  keep typing the full code and it opens on its own.
+                </>
+              )
+            ) : (
+              <>No course matches &ldquo;{courseSearch.trim()}&rdquo; — check the code and try again.</>
+            )}
+          </p>
+        )}
       </ScrollReveal>
 
       {/* Anti-scraping notice (demoted below the picker, text unchanged) */}
@@ -351,10 +491,10 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
               type="button"
               shimmer={false}
               onClick={() => onSelectCourseInLibrary(selectedCourseSummary.code)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer border border-slate-200 shadow-2xs self-start sm:self-auto whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer border border-slate-200 shadow-2xs self-start sm:self-auto whitespace-nowrap"
             >
               <FileText className="w-3.5 h-3.5 text-blue-600" />
-              <span>Browse All {selectedCourseSummary.code} Files in Library</span>
+              <span>{selectedCourseSummary.code} Course Page — Files, Packs & Guides</span>
               <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
             </AnimatedButton>
           )}
@@ -399,6 +539,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
                 setCurrentPage(1);
               }}
               placeholder={`Search reviews: MS Word, loop, MCQs...`}
+              enterKeyHint="search"
               className="w-full pl-9 pr-3 min-h-[44px] text-base sm:text-sm rounded-xl border border-slate-200 bg-slate-50 text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-600"
             />
           </div>
@@ -410,7 +551,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
                 setKeywordFilter('');
                 setCurrentPage(1);
               }}
-              className="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors cursor-pointer"
+              className="px-3 py-2 min-h-[44px] rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors cursor-pointer"
             >
               Clear Filter
             </motion.button>
@@ -548,7 +689,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
                         type="button"
                         whileTap={{ scale: 0.92 }}
                         onClick={() => handleCopyReview(rev)}
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[12px] font-medium transition-colors cursor-pointer ${
+                        className={`inline-flex items-center gap-1 px-3 min-h-[44px] rounded-lg text-[12px] font-medium transition-colors cursor-pointer ${
                           copiedId === rev.id
                             ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                             : 'text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200'
@@ -584,7 +725,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
               {reviewsData.totalReviews} total
             </span>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-2">
               <motion.button
                 type="button"
                 whileTap={{ scale: 0.95 }}

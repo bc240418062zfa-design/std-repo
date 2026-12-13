@@ -66,7 +66,8 @@ import {
   findMidtermEntryBySlug,
   getAllMidtermPrepEntries,
   getMidtermCoursesGrouped,
-  getMidtermDocsForCourse
+  getMidtermDocsForCourse,
+  getPastPaperDocLinks
 } from './utils/midtermPrep';
 import { TOTAL_RESOURCES_FALLBACK, RESOURCE_TYPE_COUNTS_FALLBACK, STUDY_GUIDE_COUNT } from './utils/libraryStats';
 import { DEMO_EXAM_QUESTION_COUNT_TOTAL, DEMO_EXAM_SUBJECT_COUNT } from './components/demo-exam/stats';
@@ -104,8 +105,9 @@ function PageFallback() {
 }
 
 export type AppPage = 
-  | 'home' 
-  | 'courses' 
+  | 'home'
+  | 'courses'
+  | 'course'
   | 'doc'
   | 'prep-hub'
   | 'midterm-doc'
@@ -129,6 +131,8 @@ export type AppPage =
 const pagePathMap: Record<AppPage, string> = {
   home: '/',
   courses: '/courses',
+  // Fallback only — course navigation always passes /courses/<code>.
+  course: '/courses',
   doc: '/doc',
   'prep-hub': '/prep-hub',
   'midterm-doc': '/midterm-prep',
@@ -165,12 +169,11 @@ function getPageFromPath(): AppPage {
   if (pathname.startsWith('/study-guide/')) return 'study-guide';
   if (pathname === '/courses' || pathname === '/vu-course-list' || pathname === '/course-list') return 'courses';
   if (pathname.startsWith('/courses/')) {
-    // A /courses/<code> deep link is only a real page when the code
-    // exists in the catalog. An unknown code is a genuine 404 — it must
-    // never silently land on the homepage (see the deep-link effect
-    // below, which only applies the home filter for valid codes).
-    const code = pathname.split('/')[2]?.toUpperCase();
-    return code && courses.some((c) => c.code === code) ? 'courses' : 'not-found';
+    // /courses/<code> is the dedicated course page (prerendered for
+    // every catalog course at the lowercase path). An unknown code —
+    // or extra path segments — is a genuine 404; it must never
+    // silently land on the homepage or the directory.
+    return getCourseCodeFromPath() ? 'course' : 'not-found';
   }
   if (pathname === '/simulator' || pathname === '/calculator' || pathname === '/mid-calculator' || pathname === '/vu-mid-calculator') return 'simulator';
   if (pathname === '/handbook' || pathname === '/guide' || pathname === '/rules' || pathname === '/vu-student-handbook') return 'handbook';
@@ -244,6 +247,15 @@ function getPageFromPath(): AppPage {
   return 'not-found';
 }
 
+/** Valid catalog course code from /courses/<code>, else null. */
+function getCourseCodeFromPath(): string | null {
+  if (typeof window === 'undefined') return null;
+  const parts = window.location.pathname.toLowerCase().split('/').filter(Boolean);
+  if (parts.length !== 2 || parts[0] !== 'courses') return null;
+  const code = parts[1].toUpperCase();
+  return courses.some((c) => c.code === code) ? code : null;
+}
+
 function getMcqSetIdFromPath(): string | null {
   if (typeof window === 'undefined') return null;
   const pathname = window.location.pathname.toLowerCase().replace(/\/$/, '') || '/';
@@ -311,6 +323,9 @@ export default function App() {
   );
   const [selectedStudyGuideCode, setSelectedStudyGuideCode] = useState<string | null>(() =>
     typeof window !== 'undefined' ? getStudyGuideCodeFromPath() : null
+  );
+  const [selectedCourseCode, setSelectedCourseCode] = useState<string | null>(() =>
+    typeof window !== 'undefined' ? getCourseCodeFromPath() : null
   );
   // Timestamp of the last client-side navigation — guide pages fire their
   // GA4 page_view only for SPA navigations (see studyGuideSeo.ts).
@@ -417,17 +432,30 @@ export default function App() {
       setSelectedDocSlug(extractDocSlugFromPath(nextPath));
       setSelectedMidtermSlug(extractMidtermSlugFromPath(nextPath));
       setSelectedStudyGuideCode(getStudyGuideCodeFromPath());
+      // Back/forward to /courses/<code> restores the dedicated course
+      // page (never the filtered homepage). The prerendered canonical
+      // is lowercase, so /courses/CS201/ is corrected in place.
+      const courseCode = getCourseCodeFromPath();
+      setSelectedCourseCode(courseCode);
+      if (courseCode) {
+        const canonicalPath = `/courses/${courseCode.toLowerCase()}`;
+        if (nextPath !== canonicalPath) {
+          window.history.replaceState(null, '', canonicalPath);
+          setCurrentPathname(canonicalPath);
+        }
+      }
       if (cleanPath === '/vu-handouts-pdf') {
         setFilters((prev) => ({ ...prev, course: '', type: 'HANDOUT' }));
       }
-      // Back/forward to a course URL restores that course's library
-      // filter (the URL is the course identity — see handleSelectCourse).
-      if (cleanPath.startsWith('/courses/')) {
-        const code = cleanPath.split('/')[2]?.toUpperCase();
-        if (code && courses.some((c) => c.code === code)) {
-          setFilters((prev) => ({ ...prev, course: code }));
-          setCurrentPage('home');
-        }
+      // Back/forward to the course-filtered library (/?course=CODE)
+      // restores that filter; plain / clears it.
+      if (cleanPath === '/') {
+        const courseParam = new URLSearchParams(window.location.search).get('course');
+        const upper = courseParam?.toUpperCase() || '';
+        setFilters((prev) => ({
+          ...prev,
+          course: courses.some((c) => c.code === upper) ? upper : ''
+        }));
       }
     };
     window.addEventListener('popstate', handleLocationChange);
@@ -453,16 +481,20 @@ export default function App() {
         setFilters((prev) => ({ ...prev, type: 'HANDOUT' }));
         setCurrentPage('home');
       } else if (pathname.startsWith('/courses/')) {
-        const parts = pathname.split('/');
-        const code = parts[2];
+        // Dedicated course page. Unknown codes are already routed to
+        // 'not-found' by getPageFromPath() — never override that with
+        // a silent hop to the homepage. Valid codes keep the course
+        // view; only the address-bar case is corrected to the
+        // prerendered lowercase canonical (/courses/CS201/ ->
+        // /courses/cs201), with no reload.
+        const code = getCourseCodeFromPath();
         if (code) {
-          const upper = code.toUpperCase();
-          // Only a real course code applies the home filter. An unknown
-          // code is already routed to 'not-found' by getPageFromPath() —
-          // never override it with a silent hop to the homepage.
-          if (courses.some((c) => c.code === upper)) {
-            setFilters((prev) => ({ ...prev, course: upper }));
-            setCurrentPage('home');
+          setSelectedCourseCode(code);
+          setCurrentPage('course');
+          const canonicalPath = `/courses/${code.toLowerCase()}`;
+          if (window.location.pathname !== canonicalPath) {
+            window.history.replaceState(null, '', canonicalPath);
+            setCurrentPathname(canonicalPath);
           }
         }
       }
@@ -470,14 +502,20 @@ export default function App() {
       const params = new URLSearchParams(window.location.search);
       const courseParam = params.get('course');
       const qParam = params.get('q');
-      if (courseParam) {
+      // ?course=CODE is the course-filtered LIBRARY view (distinct
+      // from the /courses/<code> course page). It only applies on /
+      // and the legacy /courses?course=CODE prerender CTA, whose URL
+      // is normalized to /?course=CODE.
+      if (courseParam && (pathname === '' || pathname === '/' || pathname === '/courses')) {
         const upper = courseParam.toUpperCase();
-        // Only a real course code applies the filter, and it must be
-        // visible: land on the library with that course selected
-        // instead of leaving an invisible filter behind the directory.
         if (courses.some((c) => c.code === upper)) {
           setFilters((prev) => ({ ...prev, course: upper }));
           setCurrentPage('home');
+          const libraryPath = `/?course=${upper}`;
+          if (`${window.location.pathname}${window.location.search}` !== libraryPath) {
+            window.history.replaceState(null, '', libraryPath);
+            setCurrentPathname('/');
+          }
         }
       }
       if (qParam) {
@@ -521,10 +559,18 @@ export default function App() {
     if (page === 'subjective') {
       setSelectedSubjectiveSetId(null);
     }
+    if (page !== 'course') {
+      setSelectedCourseCode(null);
+    }
+    if (page === 'home' && !customPath) {
+      // Plain home navigation drops any course-library filter, so the
+      // view always matches the bare / URL it pushes.
+      setFilters((prev) => (prev.course ? { ...prev, course: '' } : prev));
+    }
     const targetPath = customPath || pagePathMap[page] || '/';
-    setCurrentPathname(targetPath);
+    setCurrentPathname(targetPath.split('?')[0]);
     setLastSpaNavAt(Date.now());
-    if (window.location.pathname !== targetPath) {
+    if (`${window.location.pathname}${window.location.search}` !== targetPath) {
       window.history.pushState(null, '', targetPath);
     }
     // Instant jump + focus the page heading: smooth-scrolling a whole
@@ -595,16 +641,48 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  // Course identity: /courses/<code> is the dedicated course page
+  // (title, packs, guide, demo exam, library link) — never the
+  // filtered homepage. The filtered library lives at /?course=CODE
+  // (handleOpenCourseLibrary below).
   const handleSelectCourse = (courseCode: string) => {
-    setFilters((prev) => ({ ...prev, course: courseCode }));
+    const upper = courseCode.toUpperCase();
+    if (!courses.some((c) => c.code === upper)) {
+      // Codes outside the catalog (e.g. CS403P packs, EDU408+ guides)
+      // have no prerendered course page, so /courses/<code> would 404
+      // on refresh. Keep the legacy filtered-library landing for
+      // those instead of inventing a course page for them.
+      handleOpenCourseLibrary(upper);
+      return;
+    }
+    setSelectedCourseCode(upper);
     setQuery('');
-    setCurrentPage('home');
-    // The course URL is the identity: bookmarkable, shareable to
-    // WhatsApp, and Back returns here. (Deep-link mount + popstate
-    // handlers restore the same filter from this URL.)
-    const targetPath = `/courses/${courseCode.toLowerCase()}`;
+    setCurrentPage('course');
+    const targetPath = `/courses/${upper.toLowerCase()}`;
     setCurrentPathname(targetPath);
-    if (window.location.pathname !== targetPath) {
+    setLastSpaNavAt(Date.now());
+    if (`${window.location.pathname}${window.location.search}` !== targetPath) {
+      window.history.pushState(null, '', targetPath);
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    setTimeout(() => {
+      const heading = document.querySelector<HTMLElement>('main h1, h1');
+      if (heading) {
+        heading.setAttribute('tabindex', '-1');
+        heading.focus({ preventScroll: true });
+      }
+    }, 60);
+  };
+
+  const handleOpenCourseLibrary = (courseCode: string) => {
+    const upper = courseCode.toUpperCase();
+    setFilters((prev) => ({ ...prev, course: upper }));
+    setQuery('');
+    setSelectedCourseCode(null);
+    setCurrentPage('home');
+    const targetPath = `/?course=${upper}`;
+    setCurrentPathname('/');
+    if (`${window.location.pathname}${window.location.search}` !== targetPath) {
       window.history.pushState(null, '', targetPath);
     }
     setTimeout(() => {
@@ -723,13 +801,20 @@ export default function App() {
       .then(({ syncRouteSeo }) => {
         if (!active) return;
         syncRouteSeo({
-          page: currentPage,
+          // seoManager's course branch is keyed on
+          // page==='home' + selectedCourseCode (the old filtered-
+          // homepage identity). The dedicated course page must keep
+          // that exact title/canonical/breadcrumb/JSON-LD, so map
+          // 'course' onto it instead of falling through to the
+          // homepage defaults (canonical '/').
+          page: currentPage === 'course' ? 'home' : currentPage,
           selectedMcqSet: activeMcqSet,
           selectedSubjectiveSet: activeSubjectiveSet,
           selectedDocSlug: activeDocEntry?.slug || selectedDocSlug,
           selectedDoc: activeDocEntry?.resource || null,
           selectedMidtermEntry: activeMidtermEntry,
-          selectedCourseCode: filters.course,
+          selectedCourseCode:
+            currentPage === 'course' ? selectedCourseCode || '' : filters.course,
           activeFilterType: filters.type,
           pathnameOverride: currentPathname,
           courses,
@@ -752,6 +837,7 @@ export default function App() {
     selectedMcqSetId,
     selectedSubjectiveSetId,
     selectedDocSlug,
+    selectedCourseCode,
     activeDocEntry,
     activeMidtermEntry,
     resources
@@ -993,13 +1079,15 @@ export default function App() {
               onClick: () => handleNavigate('courses')
             },
             {
-              label: match ? `${filters.course} – ${match.title}` : filters.course
+              label: match ? `${filters.course} – ${match.title}` : filters.course,
+              href: `/courses/${filters.course.toLowerCase()}`,
+              onClick: () => handleSelectCourse(filters.course)
             }
           ],
           actionLabel: `Clear ${filters.course}`,
           onAction: () => {
             setFilters((prev) => ({ ...prev, course: '' }));
-            if (window.location.pathname !== '/') {
+            if (`${window.location.pathname}${window.location.search}` !== '/') {
               window.history.pushState(null, '', '/');
               setCurrentPathname('/');
             }
@@ -1024,7 +1112,7 @@ export default function App() {
           actionLabel: 'Clear Filter',
           onAction: () => {
             setFilters((prev) => ({ ...prev, type: '' }));
-            if (window.location.pathname !== '/') {
+            if (`${window.location.pathname}${window.location.search}` !== '/') {
               window.history.pushState(null, '', '/');
               setCurrentPathname('/');
             }
@@ -1052,6 +1140,28 @@ export default function App() {
         actionLabel: 'Back to Library',
         actionHref: '/',
         onAction: () => handleNavigate('home')
+      };
+    }
+
+    if (currentPage === 'course' && selectedCourseCode) {
+      const match = courses.find((c) => c.code === selectedCourseCode);
+      return {
+        items: [
+          homeCrumb,
+          {
+            label: `Courses (${courses.length})`,
+            href: '/courses',
+            onClick: () => handleNavigate('courses')
+          },
+          {
+            label: match
+              ? `${selectedCourseCode} – ${match.title}`
+              : selectedCourseCode
+          }
+        ],
+        actionLabel: 'All Courses',
+        actionHref: '/courses',
+        onAction: () => handleNavigate('courses')
       };
     }
 
@@ -1120,7 +1230,7 @@ export default function App() {
             },
             { label: cleanDocumentDisplayTitle(docRes.name) }
           ],
-          actionLabel: `All ${docRes.course} Files`,
+          actionLabel: `${docRes.course} Course Page`,
           actionHref: `/courses/${docRes.course.toLowerCase()}`,
           onAction: () => handleSelectCourse(docRes.course)
         };
@@ -1373,6 +1483,7 @@ export default function App() {
     selectedMcqSetId,
     selectedSubjectiveSetId,
     selectedStudyGuideCode,
+    selectedCourseCode,
     activeDocEntry,
     activeMidtermEntry
   ]);
@@ -1427,7 +1538,7 @@ export default function App() {
         )}
 
         <motion.div
-          key={`${currentPage}-${selectedDocSlug || selectedMidtermSlug || selectedMcqSetId || selectedSubjectiveSetId || 'hub'}`}
+          key={`${currentPage}-${selectedCourseCode || selectedDocSlug || selectedMidtermSlug || selectedMcqSetId || selectedSubjectiveSetId || 'hub'}`}
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
@@ -1449,11 +1560,7 @@ export default function App() {
                   setQuery(cat);
                   scrollToSearch();
                 }}
-                onCourseClick={(code) => {
-                  setFilters((prev) => ({ ...prev, course: code }));
-                  setQuery('');
-                  scrollToSearch();
-                }}
+                onCourseClick={(code) => handleSelectCourse(code)}
                 totalResources={displayTotalResources}
                 totalCourses={courses.length}
                 courses={courses}
@@ -1776,6 +1883,14 @@ export default function App() {
                     if (currentPathname.toLowerCase().replace(/\/$/, '') === '/vu-handouts-pdf' && next.type !== 'HANDOUT') {
                       window.history.pushState(null, '', '/');
                       setCurrentPathname('/');
+                    } else if (next.course !== filters.course) {
+                      // Keep the address bar honest: the filtered
+                      // library is /?course=CODE, plain / when cleared.
+                      const targetPath = next.course ? `/?course=${next.course}` : '/';
+                      if (`${window.location.pathname}${window.location.search}` !== targetPath) {
+                        window.history.pushState(null, '', targetPath);
+                        setCurrentPathname('/');
+                      }
                     }
                   }}
                   courses={courses}
@@ -2329,6 +2444,33 @@ export default function App() {
         {/* 2. Page: Course Directory */}
         {currentPage === 'courses' && (
           <CoursesPage courses={courses} onSelectCourse={handleSelectCourse} />
+        )}
+
+        {/* 2B. Page: Dedicated Course Page (/courses/<code>) */}
+        {currentPage === 'course' && selectedCourseCode && (
+          <CoursesPage
+            courses={courses}
+            courseCode={selectedCourseCode}
+            onSelectCourse={handleSelectCourse}
+            onOpenLibrary={handleOpenCourseLibrary}
+            onOpenMidtermDoc={handleOpenMidtermDoc}
+            onOpenStudyGuide={handleOpenStudyGuide}
+            onOpenDemoExam={handleSelectMcqSet}
+            onOpenSubjectiveSet={handleSelectSubjectiveSet}
+            onOpenDocSlug={handleOpenDocSlug}
+            onOpenAllCourses={() => handleNavigate('courses')}
+            packs={getMidtermDocsForCourse(selectedCourseCode)}
+            pastPaperDocs={getPastPaperDocLinks(selectedCourseCode)}
+            demoPreselectSetId={
+              mcqSets.find((set) => set.courseCode === selectedCourseCode)?.id || null
+            }
+            subjectiveSet={(() => {
+              const set = subjectiveSets.find(
+                (item) => item.courseCode === selectedCourseCode
+              );
+              return set ? { id: set.id, questionCount: set.questions.length } : null;
+            })()}
+          />
         )}
 
         {/* 2A. Page: VU Prep Hub (/prep-hub) — replaces the old /midterm-prep hub */}
@@ -2927,7 +3069,7 @@ export default function App() {
                           <motion.a
                             key={c.code}
                             whileHover={{ y: -2 }}
-                            href={`/courses?course=${c.code}`}
+                            href={`/courses/${c.code.toLowerCase()}`}
                             onClick={(e) => {
                               e.preventDefault();
                               handleSelectCourse(c.code);
