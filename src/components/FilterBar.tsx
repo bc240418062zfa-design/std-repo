@@ -3,6 +3,12 @@ import { motion, AnimatePresence } from 'motion/react';
 import { FilterState, Course } from '../types';
 import { Filter, RotateCcw, Check, ChevronDown } from 'lucide-react';
 import { EASE_OUT_EXPO } from './MotionPrimitives';
+import {
+  TOTAL_RESOURCES_FALLBACK,
+  UNIQUE_RESOURCES_FALLBACK,
+  UNIQUE_RESOURCE_FORMAT_COUNTS_FALLBACK,
+  UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK
+} from '../utils/libraryStats';
 
 interface FilterBarProps {
   filters: FilterState;
@@ -12,6 +18,10 @@ interface FilterBarProps {
   onLimitChange: (limit: number) => void;
   totalFiltered: number;
   totalMatching: number;
+  // All catalog records, including repeat listings that the grid
+  // collapses into unique files. Shown beside the unique-file count so
+  // the two totals are never mistaken for one another.
+  totalCatalogRecords?: number;
   // Unique-file counts per type/format (after collapsing repeat listings).
   // When provided, dropdown labels show these truthful counts instead of
   // the old hardcoded archive totals.
@@ -27,30 +37,31 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   onLimitChange,
   totalFiltered,
   totalMatching,
+  totalCatalogRecords = TOTAL_RESOURCES_FALLBACK,
   typeCounts,
   formatCounts
 }) => {
   const fmt = (n: number) => n.toLocaleString();
   const resourceTypes = [
     { label: 'All Types', value: '' },
-    { label: `Midterms (${fmt(typeCounts?.MIDTERM ?? 3877)})`, value: 'MIDTERM' },
-    { label: `Finalterm (${fmt(typeCounts?.FINALTERM ?? 7361)})`, value: 'FINALTERM' },
-    { label: `Quizzes (${fmt(typeCounts?.QUIZ ?? 5733)})`, value: 'QUIZ' },
-    { label: `MCQ Files (${fmt(typeCounts?.MCQFILE ?? 3256)})`, value: 'MCQFILE' },
-    { label: `Handouts & Books (${fmt(typeCounts?.HANDOUT ?? 2625)})`, value: 'HANDOUT' },
-    { label: `Assignments & GDBs (${fmt(typeCounts?.ASSIGNMENT ?? 419)})`, value: 'ASSIGNMENT' },
-    { label: `Other Course Files (${fmt(typeCounts?.OTHER ?? 5057)})`, value: 'OTHER' }
+    { label: `Midterms (${fmt(typeCounts?.MIDTERM ?? UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK.MIDTERM)})`, value: 'MIDTERM' },
+    { label: `Finalterm (${fmt(typeCounts?.FINALTERM ?? UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK.FINALTERM)})`, value: 'FINALTERM' },
+    { label: `Quizzes (${fmt(typeCounts?.QUIZ ?? UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK.QUIZ)})`, value: 'QUIZ' },
+    { label: `MCQ Files (${fmt(typeCounts?.MCQFILE ?? UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK.MCQFILE)})`, value: 'MCQFILE' },
+    { label: `Handouts & Books (${fmt(typeCounts?.HANDOUT ?? UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK.HANDOUT)})`, value: 'HANDOUT' },
+    { label: `Assignments & GDBs (${fmt(typeCounts?.ASSIGNMENT ?? UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK.ASSIGNMENT)})`, value: 'ASSIGNMENT' },
+    { label: `Other Course Files (${fmt(typeCounts?.OTHER ?? UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK.OTHER)})`, value: 'OTHER' }
   ];
 
   const formats = [
     { label: 'All Formats', value: '' },
-    { label: `PDF Documents (${fmt(formatCounts?.PDF ?? 22865)})`, value: 'PDF' },
-    { label: `Images / Screenshots (${fmt(formatCounts?.IMAGE ?? 3069)})`, value: 'IMAGE' },
-    { label: `Word DOC/DOCX (${fmt(formatCounts?.DOC ?? 1540)})`, value: 'DOC' },
-    { label: `PowerPoint PPT (${fmt(formatCounts?.PPT ?? 529)})`, value: 'PPT' },
-    { label: `ZIP Archives (${fmt(formatCounts?.ARCHIVE ?? 185)})`, value: 'ARCHIVE' },
-    { label: `Other Formats (${fmt(formatCounts?.OTHER ?? 123)})`, value: 'OTHER' },
-    { label: `Text Notes (${fmt(formatCounts?.TXT ?? 17)})`, value: 'TXT' }
+    { label: `PDF Documents (${fmt(formatCounts?.PDF ?? UNIQUE_RESOURCE_FORMAT_COUNTS_FALLBACK.PDF)})`, value: 'PDF' },
+    { label: `Images / Screenshots (${fmt(formatCounts?.IMAGE ?? UNIQUE_RESOURCE_FORMAT_COUNTS_FALLBACK.IMAGE)})`, value: 'IMAGE' },
+    { label: `Word DOC/DOCX (${fmt(formatCounts?.DOC ?? UNIQUE_RESOURCE_FORMAT_COUNTS_FALLBACK.DOC)})`, value: 'DOC' },
+    { label: `PowerPoint PPT (${fmt(formatCounts?.PPT ?? UNIQUE_RESOURCE_FORMAT_COUNTS_FALLBACK.PPT)})`, value: 'PPT' },
+    { label: `ZIP Archives (${fmt(formatCounts?.ARCHIVE ?? UNIQUE_RESOURCE_FORMAT_COUNTS_FALLBACK.ARCHIVE)})`, value: 'ARCHIVE' },
+    { label: `Other Formats (${fmt(formatCounts?.OTHER ?? UNIQUE_RESOURCE_FORMAT_COUNTS_FALLBACK.OTHER)})`, value: 'OTHER' },
+    { label: `Text Notes (${fmt(formatCounts?.TXT ?? UNIQUE_RESOURCE_FORMAT_COUNTS_FALLBACK.TXT)})`, value: 'TXT' }
   ];
 
   const isMcqActive = filters.tags.includes('MCQ');
@@ -96,23 +107,25 @@ export const FilterBar: React.FC<FilterBarProps> = ({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.36, ease: EASE_OUT_EXPO }}
-      className="surface-frosted border border-slate-200/90 rounded-2xl sticky top-[66px] z-20 shadow-[0_12px_28px_-14px_rgba(15,23,42,0.14)]"
+      className="surface-frosted border border-slate-200/90 rounded-2xl lg:sticky lg:top-[66px] z-20 shadow-[0_12px_28px_-14px_rgba(15,23,42,0.14)]"
     >
       <div className="py-3 px-4 sm:px-5">
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        {/* Filters Selectors */}
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 mr-0.5 select-none">
+      <div className="flex flex-col gap-3">
+        {/* Filters Selectors: full-width first row. Keeping the count /
+            per-page controls in their own row below prevents that meta
+            block from squeezing the filters into a narrow column. */}
+        <div className="grid grid-cols-1 min-[480px]:grid-cols-2 xl:flex xl:flex-wrap xl:items-center gap-2 w-full min-w-0">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 mr-0.5 select-none min-[480px]:col-span-2 xl:col-span-1 min-h-[44px] xl:min-h-0">
             <Filter className="w-3.5 h-3.5 text-blue-600" />
             <span>Find files</span>
           </div>
 
           {/* Course Selector */}
-          <div className="relative">
+          <div className="relative min-w-0">
             <select
               value={filters.course}
               onChange={(e) => onFilterChange({ ...filters, course: e.target.value })}
-              className="h-11 appearance-none celestial-input text-slate-800 text-xs font-semibold rounded-xl pl-3 pr-8 cursor-pointer max-w-[200px] truncate"
+              className="h-11 w-full xl:w-auto xl:max-w-[220px] appearance-none celestial-input text-slate-800 text-xs font-semibold rounded-xl pl-3 pr-8 cursor-pointer truncate"
               aria-label="Filter by course"
             >
               <option value="">All Courses ({courses.length})</option>
@@ -126,11 +139,11 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           </div>
 
           {/* Type Selector */}
-          <div className="relative">
+          <div className="relative min-w-0">
             <select
               value={filters.type}
               onChange={(e) => onFilterChange({ ...filters, type: e.target.value })}
-              className="h-11 appearance-none celestial-input text-slate-800 text-xs font-semibold rounded-xl pl-3 pr-8 cursor-pointer"
+              className="h-11 w-full xl:w-auto appearance-none celestial-input text-slate-800 text-xs font-semibold rounded-xl pl-3 pr-8 cursor-pointer truncate"
               aria-label="Filter by type"
             >
               {resourceTypes.map((t) => (
@@ -143,11 +156,11 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           </div>
 
           {/* Format Selector */}
-          <div className="relative">
+          <div className="relative min-w-0">
             <select
               value={filters.format}
               onChange={(e) => onFilterChange({ ...filters, format: e.target.value })}
-              className="h-11 appearance-none celestial-input text-slate-800 text-xs font-semibold rounded-xl pl-3 pr-8 cursor-pointer"
+              className="h-11 w-full xl:w-auto appearance-none celestial-input text-slate-800 text-xs font-semibold rounded-xl pl-3 pr-8 cursor-pointer truncate"
               aria-label="Filter by format"
             >
               {formats.map((f) => (
@@ -159,7 +172,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
 
-          <div className="h-4 w-px bg-slate-200/80 mx-0.5 hidden sm:block" aria-hidden="true" />
+          <div className="h-4 w-px bg-slate-200/80 mx-0.5 hidden xl:block" aria-hidden="true" />
 
           {/* Fast Toggle Buttons with spring tap & check animation */}
           <motion.button
@@ -167,7 +180,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             whileTap={{ scale: 0.94 }}
             type="button"
             onClick={() => onFilterChange({ ...filters, solvedOnly: !filters.solvedOnly })}
-            className={`h-11 inline-flex items-center gap-1.5 px-3 text-xs font-semibold rounded-xl transition-all cursor-pointer border whitespace-nowrap ${
+            className={`h-11 inline-flex items-center justify-center xl:justify-start gap-1.5 px-3 text-xs font-semibold rounded-xl transition-all cursor-pointer border whitespace-nowrap ${
               filters.solvedOnly
                 ? 'bg-blue-700 border-blue-700 text-white shadow-xs'
                 : 'bg-white/95 border-slate-200/90 text-slate-700 hover:bg-sky-50/70 hover:border-sky-300'
@@ -193,7 +206,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             whileTap={{ scale: 0.94 }}
             type="button"
             onClick={() => onFilterChange({ ...filters, pastPapersOnly: !filters.pastPapersOnly })}
-            className={`h-11 inline-flex items-center gap-1.5 px-3 text-xs font-semibold rounded-xl transition-all cursor-pointer border whitespace-nowrap ${
+            className={`h-11 inline-flex items-center justify-center xl:justify-start gap-1.5 px-3 text-xs font-semibold rounded-xl transition-all cursor-pointer border whitespace-nowrap ${
               filters.pastPapersOnly
                 ? 'bg-blue-700 border-blue-700 text-white shadow-xs'
                 : 'bg-white/95 border-slate-200/90 text-slate-700 hover:bg-sky-50/70 hover:border-sky-300'
@@ -219,7 +232,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             whileTap={{ scale: 0.94 }}
             type="button"
             onClick={handleToggleMcq}
-            className={`h-11 inline-flex items-center gap-1.5 px-3 text-xs font-semibold rounded-xl transition-all cursor-pointer border whitespace-nowrap ${
+            className={`h-11 inline-flex items-center justify-center xl:justify-start gap-1.5 px-3 text-xs font-semibold rounded-xl transition-all cursor-pointer border whitespace-nowrap ${
               isMcqActive
                 ? 'bg-blue-700 border-blue-700 text-white shadow-xs'
                 : 'bg-white/95 border-slate-200/90 text-slate-700 hover:bg-sky-50/70 hover:border-sky-300'
@@ -250,7 +263,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                 whileTap={{ scale: 0.94 }}
                 type="button"
                 onClick={handleReset}
-                className="h-11 inline-flex items-center gap-1 px-3 text-xs font-semibold text-rose-700 hover:text-rose-800 bg-rose-50 hover:bg-rose-100 rounded-xl transition-colors cursor-pointer border border-rose-200 whitespace-nowrap"
+                className="h-11 inline-flex items-center justify-center xl:justify-start gap-1 px-3 text-xs font-semibold text-rose-700 hover:text-rose-800 bg-rose-50 hover:bg-rose-100 rounded-xl transition-colors cursor-pointer border border-rose-200 whitespace-nowrap"
                 title="Reset all filters"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -260,14 +273,23 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           </AnimatePresence>
         </div>
 
-        {/* Results per page / limit with sliding layoutId pill */}
-        <div className="flex items-center justify-between sm:justify-end gap-3 text-xs text-slate-500 shrink-0">
-          <span className="hidden xl:block text-slate-500 font-normal">
+        {/* Count + results per page: separate full-width row so the tip,
+            count and page-size controls stay connected to the filters
+            above instead of floating in leftover space. */}
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 border-t border-slate-200/70 pt-3 text-xs text-slate-500">
+          <span className="hidden sm:block text-slate-500 font-normal leading-relaxed">
             Tip: pick your course, then a type — or type a course code like CS101 in the search above.
           </span>
-          <span className="text-slate-600 font-medium tabular-nums">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 md:justify-end">
+          <span className="text-slate-600 font-medium tabular-nums leading-relaxed">
             <strong className="text-slate-900 font-mono font-bold">{totalFiltered}</strong> of{' '}
-            <strong className="text-slate-900 font-mono font-bold">{totalMatching.toLocaleString()}</strong> files
+            <strong className="text-slate-900 font-mono font-bold">
+              {(totalMatching || UNIQUE_RESOURCES_FALLBACK).toLocaleString()}
+            </strong>{' '}
+            unique files
+            <span className="block sm:inline text-slate-500">
+              {' '}({totalCatalogRecords.toLocaleString()} catalog records incl. repeat listings)
+            </span>
           </span>
           <span className="text-slate-600 font-medium whitespace-nowrap">Show per page:</span>
           <div className="flex items-center gap-1 bg-slate-100/90 p-1 rounded-xl border border-slate-200/80" role="group" aria-label="Show per page">
@@ -293,6 +315,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                 </button>
               );
             })}
+          </div>
           </div>
         </div>
       </div>

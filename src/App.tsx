@@ -1644,7 +1644,7 @@ export default function App() {
                           if (examStudioTab === 'mcqs') handleSelectMcqSet(null);
                           else handleSelectSubjectiveSet(null);
                         }}
-                        className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-blue-700 hover:text-blue-900 transition-colors whitespace-nowrap"
+                        className="group inline-flex min-h-[44px] items-center gap-1.5 text-xs sm:text-sm font-semibold text-blue-700 hover:text-blue-900 transition-colors sm:whitespace-nowrap"
                       >
                         <span>
                           {examStudioTab === 'mcqs'
@@ -1678,7 +1678,7 @@ export default function App() {
                           <button
                             type="button"
                             onClick={() => handleSelectMcqSet(null)}
-                            className="surface-inverse w-full py-2.5 px-4 rounded-xl bg-white hover:bg-sky-50 text-slate-950 text-xs font-bold flex items-center justify-between transition-colors cursor-pointer"
+                            className="surface-inverse w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-white hover:bg-sky-50 text-slate-950 text-xs font-bold flex items-center justify-between gap-2 transition-colors cursor-pointer"
                           >
                             <span>Start a Demo Exam</span>
                             <ArrowRight className="w-4 h-4 text-blue-700" />
@@ -1686,7 +1686,7 @@ export default function App() {
                           <button
                             type="button"
                             onClick={() => setExamStudioTab('subjective')}
-                            className="w-full py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-amber-300 text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer"
+                            className="w-full min-h-[44px] py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-amber-300 text-xs font-semibold flex items-center justify-between gap-2 transition-colors cursor-pointer"
                           >
                             <span>Switch to Subjective ({subjectiveSets.reduce((acc, s) => acc + s.questions.length, 0)} Q&amp;As)</span>
                             <Flame className="w-3.5 h-3.5" />
@@ -1740,7 +1740,7 @@ export default function App() {
                             >
                               <div className="flex items-center gap-2.5 min-w-0">
                                 <div
-                                  className={`w-10 h-10 rounded-xl ${badgeCls} font-mono font-bold text-[12px] flex items-center justify-center shrink-0 shadow-xs transition-transform duration-150 group-hover:scale-105`}
+                                  className={`w-12 min-w-12 h-10 px-1 rounded-xl ${badgeCls} font-mono font-bold text-[11px] leading-none whitespace-nowrap flex items-center justify-center shrink-0 shadow-xs transition-transform duration-150 group-hover:scale-105`}
                                 >
                                   {set.courseCode}
                                 </div>
@@ -1771,7 +1771,7 @@ export default function App() {
                         <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-amber-400/70 to-transparent" />
                         <div className="space-y-3 relative z-10">
                           <div className="text-[12px] font-mono uppercase tracking-wider text-amber-300 font-semibold tabular-nums">
-                            {subjectiveSets.length} Starter Studios · {subjectiveSets.reduce((acc, s) => acc + s.questions.length, 0)} High-Yield Prompts · {subjectiveSets.length} Subject Hubs
+                            {subjectiveSets.length} Starter Studios · {subjectiveSets.reduce((acc, s) => acc + s.questions.length, 0)} High-Yield Prompts
                           </div>
                           <h3 className="text-xl font-extrabold tracking-tight leading-snug">
                             10-Second Memory Hooks, Marking Keys &amp; Write-Compare Drills
@@ -1785,15 +1785,15 @@ export default function App() {
                           <button
                             type="button"
                             onClick={() => handleSelectSubjectiveSet(null)}
-                            className="w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold flex items-center justify-between transition-colors cursor-pointer"
+                            className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold flex items-center justify-between gap-2 transition-colors cursor-pointer"
                           >
-                            <span>Open Subjective Studio &amp; {subjectiveSets.length} Hubs</span>
+                            <span>Open All {subjectiveSets.length} Subjective Studios</span>
                             <ArrowRight className="w-4 h-4" />
                           </button>
                           <button
                             type="button"
                             onClick={() => setExamStudioTab('mcqs')}
-                            className="w-full py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sky-300 text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer"
+                            className="w-full min-h-[44px] py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sky-300 text-xs font-semibold flex items-center justify-between gap-2 transition-colors cursor-pointer"
                           >
                             <span>Switch to Demo Exam ({demoExamStats.questions.toLocaleString()} MCQs)</span>
                             <ListChecks className="w-3.5 h-3.5" />
@@ -1836,7 +1836,7 @@ export default function App() {
                               <div className="flex items-start justify-between gap-3">
                                 <div className="flex items-center gap-3 min-w-0">
                                   <div
-                                    className={`w-11 h-11 rounded-xl ${badgeCls} font-mono font-bold text-[12px] flex items-center justify-center shrink-0 shadow-xs transition-transform duration-150 group-hover:scale-105`}
+                                    className={`w-12 min-w-12 h-11 px-1 rounded-xl ${badgeCls} font-mono font-bold text-[11px] leading-none whitespace-nowrap flex items-center justify-center shrink-0 shadow-xs transition-transform duration-150 group-hover:scale-105`}
                                   >
                                     {sub.courseCode}
                                   </div>
@@ -1898,6 +1898,7 @@ export default function App() {
                   onLimitChange={setLimit}
                   totalFiltered={filteredResources.length}
                   totalMatching={totalMatchingCount}
+                  totalCatalogRecords={displayTotalResources}
                   typeCounts={dedupedCounts.byType}
                   formatCounts={dedupedCounts.byFormat}
                 />
@@ -1957,7 +1958,7 @@ export default function App() {
                     <div className="card-celestial rounded-3xl border p-12 text-center space-y-3">
                       <Loader2 className="w-7 h-7 animate-spin text-blue-700 mx-auto" />
                       <p className="text-sm font-semibold text-slate-800">
-                        Loading the {TOTAL_RESOURCES_FALLBACK.toLocaleString()}-file library…
+                        Loading the {TOTAL_RESOURCES_FALLBACK.toLocaleString()}-record library…
                       </p>
                       <p className="text-xs text-slate-500 max-w-md mx-auto">
                         The search index is downloading now — filters and results appear as soon as it arrives.
@@ -2039,7 +2040,7 @@ export default function App() {
                       Load More Resources ({totalMatchingCount - filteredResources.length} remaining)
                     </AnimatedButton>
                     <p className="text-[12px] text-slate-400 tabular-nums">
-                      Showing {filteredResources.length} of {totalMatchingCount.toLocaleString()} matching documents
+                      Showing {filteredResources.length} of {totalMatchingCount.toLocaleString()} unique matching files
                     </p>
                   </ScrollReveal>
                 )}
@@ -2229,7 +2230,7 @@ export default function App() {
                   <ScrollReveal direction="up" distance={18} className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                     <div>
                       <div className="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700">
-                        Verified Document Banks · {displayTotalResources.toLocaleString()} Files Indexed
+                        Verified Document Banks · {displayTotalResources.toLocaleString()} Catalog Records Indexed
                       </div>
                       <h2 id="exam-banks-directory-heading" className="text-2xl sm:text-3xl font-bold text-slate-950 mt-0.5">
                         Complete VU Exam Banks, Live Mids &amp; Handouts Index
@@ -2430,7 +2431,7 @@ export default function App() {
                       />
                       <div className="pointer-events-none absolute inset-x-0 bottom-0 px-3.5 py-2 bg-gradient-to-t from-[#050B18]/90 via-[#050B18]/50 to-transparent flex items-center justify-between text-[12px] font-mono text-slate-200">
                         <span>MIHORA VU ARCHIVE</span>
-                        <span className="text-amber-300 tabular-nums">{displayTotalResources.toLocaleString()} FILES</span>
+                        <span className="text-amber-300 tabular-nums">{displayTotalResources.toLocaleString()} RECORDS</span>
                       </div>
                     </div>
                   </div>
