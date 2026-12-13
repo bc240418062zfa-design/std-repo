@@ -312,14 +312,14 @@ const fullHtml = `<!doctype html>
           </a>
           <span class="shell-nav-links" style="display: inline-flex; align-items: center; gap: 1.1rem; font-size: 13px; font-weight: 600;">
             <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; white-space: nowrap;">Prep Hub</a>
-            <a href="/mcqs" style="color: #475569; text-decoration: none; white-space: nowrap;">MCQs</a>
+            <a href="/mcqs" style="color: #475569; text-decoration: none; white-space: nowrap;">Demo Exam</a>
             <a href="/subjective" style="color: #475569; text-decoration: none; white-space: nowrap;">Subjective</a>
             <a href="/past-papers" style="color: #475569; text-decoration: none; white-space: nowrap;">Past Papers</a>
             <a href="/courses" style="color: #475569; text-decoration: none; white-space: nowrap;">Courses</a>
             <a href="/vu-assignment-solution-2026" style="color: #475569; text-decoration: none; white-space: nowrap;">Assignments</a>
             <a href="/handbook" style="color: #475569; text-decoration: none; white-space: nowrap;">Handbook</a>
           </span>
-          <span style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; min-height: 44px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff; color: #1e293b; font-size: 12px; font-weight: 600;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>Menu</span>
+          <a href="/courses" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; min-height: 44px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff; color: #1e293b; font-size: 12px; font-weight: 600; text-decoration: none;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>Menu</a>
         </nav>
         <div style="height: 2px; background: linear-gradient(to right, #1d4ed8, #0ea5e9, #f59e0b);"></div>
       </header>
@@ -341,7 +341,7 @@ const fullHtml = `<!doctype html>
           Solved Past Papers, Handouts &amp; Interactive Exam Practice
         </h1>
         <p style="font-size: 1.15rem; color: #475569; max-width: 850px; line-height: 1.6;">
-          Official MIHORA TECH academic repository offering 28,328+ verified study documents for all ${courses.length}+ Virtual University of Pakistan courses. Access <strong>VU Assignment Solution 2026 (Latest Session)</strong>, Moaaz &amp; Waqar Siddhu solved midterm &amp; final papers, lecture handouts, and quizzes with 100% direct high-speed links.
+          Official MIHORA TECH academic repository offering ${TOTAL_RESOURCES.toLocaleString()}+ verified study documents for all ${courses.length}+ Virtual University of Pakistan courses. Access <strong>VU Assignment Solution 2026 (Latest Session)</strong>, Moaaz &amp; Waqar Siddhu solved midterm &amp; final papers, lecture handouts, and quizzes with 100% direct high-speed links.
         </p>
         <p style="font-size: 1rem; color: #475569; max-width: 850px; line-height: 1.6; margin-top: 0.75rem;">
           Instant downloads for Virtual University solved papers (Moaaz &amp; Waqar Siddhu), official handouts, 2026 assignment guides, and interactive subject MCQ quizzes.
@@ -360,13 +360,13 @@ const fullHtml = `<!doctype html>
         <!-- Hero studio dock (prerendered from Hero.tsx) -->
         <div style="margin-top: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
           <div style="padding: 1.25rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">
-            <p style="font-size: 0.8rem; font-weight: 700; color: #0284c7;">${totalMcqQuestions.toLocaleString()} MCQs</p>
-            <h2 style="font-size: 1.15rem; font-weight: 800; color: #0f172a; margin-top: 0.35rem;"><a href="/mcqs" style="color: #0f172a; text-decoration: none;">Interactive MCQ Studio</a></h2>
-            <p style="color: #475569; line-height: 1.6; font-size: 0.95rem; margin-top: 0.35rem;">Practice ${mcqSets.length} verified subject banks with 45s timed mock exams and rapid flash-sheets.</p>
+            <p style="font-size: 0.8rem; font-weight: 700; color: #0284c7;">${DEMO_EXAM_QUESTION_COUNT_TOTAL.toLocaleString()} MCQs · ${DEMO_EXAM_SUBJECT_COUNT.toLocaleString()} Subjects</p>
+            <h2 style="font-size: 1.15rem; font-weight: 800; color: #0f172a; margin-top: 0.35rem;"><a href="/mcqs" style="color: #0f172a; text-decoration: none;">VU Demo Exam</a></h2>
+            <p style="color: #475569; line-height: 1.6; font-size: 0.95rem; margin-top: 0.35rem;">Sit a timed 28-question paper in the real VUTES screens, practise every MCQ, or tap for instant feedback.</p>
           </div>
           <div style="padding: 1.25rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">
             <p style="font-size: 0.8rem; font-weight: 700; color: #b45309;">${totalSubjectiveQuestions.toLocaleString()} Q&amp;As</p>
-            <h2 style="font-size: 1.15rem; font-weight: 800; color: #0f172a; margin-top: 0.35rem;"><a href="/subjective" style="color: #0f172a; text-decoration: none;">Subjective Fast-Learning</a></h2>
+            <h2 style="font-size: 1.15rem; font-weight: 800; color: #0f172a; margin-top: 0.35rem;"><a href="/subjective" style="color: #0f172a; text-decoration: none;">Subjective</a></h2>
             <p style="color: #475569; line-height: 1.6; font-size: 0.95rem; margin-top: 0.35rem;">Master 2, 3 &amp; 5-mark prompts via 10-second memory hooks, cram sheets, and marking keys.</p>
           </div>
           <div style="padding: 1.25rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">
@@ -496,7 +496,7 @@ const fullHtml = `<!doctype html>
         <p style="font-size: 0.9rem; color: #cbd5e1;">
           <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> ·
           <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> ·
-          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> ·
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">Demo Exam</a> ·
           <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> ·
           <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> ·
           <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> ·

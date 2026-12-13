@@ -400,6 +400,16 @@
   background: #94a3b8;
 }
 
+/* Hide the scrollbar on horizontally scrollable strips (breadcrumb
+   trail, quick-nav chips) while keeping them scrollable. */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
 /* ==========================================================================
    DARK THEME — premium STUDY MODE (8 Dec 2026)
    --------------------------------------------------------------------------
@@ -535,6 +545,27 @@ html.dark ::-webkit-scrollbar-thumb:hover {
    rows — same unmapped-variant gap as the backgrounds above. */
 .dark .hover\:bg-blue-50\/30:hover { background-color: rgba(29, 78, 216, 0.16); }
 .dark .hover\:bg-blue-50\/60:hover { background-color: rgba(29, 78, 216, 0.16); }
+/* Nav/breadcrumb shim gaps (13 Dec 2026): opacity + hover + group-hover
+   variants used by Navbar, BreadcrumbBar, Hero dock and cards that the
+   shim never mapped — in dark mode they kept light values. Each maps to
+   its base utility's dark value above (hover = the hover strength). */
+.dark .hover\:bg-sky-50\/80:hover { background-color: rgba(14, 165, 233, 0.16); }
+.dark .hover\:bg-emerald-50:hover { background-color: rgba(16, 185, 129, 0.14); }
+.dark .hover\:bg-rose-100:hover { background-color: rgba(225, 29, 72, 0.20); }
+.dark .hover\:bg-blue-50\/70:hover { background-color: rgba(29, 78, 216, 0.16); }
+.dark .hover\:bg-emerald-50\/70:hover { background-color: rgba(16, 185, 129, 0.14); }
+.dark .hover\:bg-amber-50\/70:hover { background-color: rgba(217, 119, 6, 0.14); }
+.dark .bg-blue-50\/40 { background-color: rgba(29, 78, 216, 0.12); }
+.dark .bg-blue-50\/60 { background-color: rgba(29, 78, 216, 0.12); }
+.dark .bg-blue-50\/90 { background-color: rgba(29, 78, 216, 0.12); }
+.dark .bg-emerald-50\/60 { background-color: rgba(16, 185, 129, 0.10); }
+.dark .bg-amber-50\/80 { background-color: rgba(217, 119, 6, 0.10); }
+.dark .bg-slate-100\/90 { background-color: rgba(19, 34, 66, 0.90); }
+.dark .border-slate-200\/85 { border-color: #1E293B; }
+.dark .hover\:text-slate-950:hover { color: #F1F5F9; }
+.dark .group:hover .group-hover\:text-blue-800 { color: #93C5FD; }
+.dark .group:hover .group-hover\:text-amber-900 { color: #FDE68A; }
+.dark .group:hover .group-hover\:text-emerald-800 { color: #6EE7B7; }
 .dark .text-slate-950 { color: #F1F5F9; }
 .dark .text-slate-900 { color: #E8EEF7; }
 .dark .text-slate-800 { color: #D5DEEB; }
