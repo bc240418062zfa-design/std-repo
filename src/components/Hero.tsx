@@ -359,7 +359,7 @@ export const Hero: React.FC<HeroProps> = ({
                       <X className="w-4 h-4" />
                     </motion.button>
                   ) : (
-                    <kbd className="hidden sm:inline-block px-2.5 py-1 text-xs font-mono bg-slate-100 border border-slate-200 rounded-md text-slate-500 select-none">
+                    <kbd className="hidden sm:inline-block px-2.5 py-1 text-xs font-mono bg-slate-100 border border-slate-200 rounded-lg text-slate-500 select-none">
                       /
                     </kbd>
                   )}

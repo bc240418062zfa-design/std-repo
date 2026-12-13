@@ -276,7 +276,7 @@ int main() {
                     {uniqueFilesForCourse(c.code)} unique files
                   </span>
                   {selectedCourseForTemplate === c.code && (
-                    <span className="text-xs font-mono px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-bold">
+                    <span className="text-xs font-mono px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-bold">
                       ACTIVE
                     </span>
                   )}

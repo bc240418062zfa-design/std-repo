@@ -160,7 +160,7 @@ export const VUDatesheetGuidePage: React.FC<VUDatesheetGuidePageProps> = ({ onNa
                       <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                         {step.desc}
                       </p>
-                      <div className="inline-block mt-1 text-xs font-medium text-blue-700 bg-blue-50/90 border border-blue-200/70 px-2.5 py-0.5 rounded-lg">
+                      <div className="inline-block mt-1 text-xs font-medium text-blue-700 bg-blue-50/90 border border-blue-200/70 px-2 py-0.5 rounded-lg">
                         <strong>Pro-Tip:</strong> {step.tip}
                       </div>
                     </div>

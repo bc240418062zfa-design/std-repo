@@ -898,7 +898,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
               <button
                 type="button"
                 onClick={() => handleCopyShareLink(activeSet.id)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                   isCopiedActive
                     ? 'bg-emerald-600 border-emerald-500 text-white'
                     : 'bg-[#132238] hover:bg-[#192D48] border-white/15 text-white'
@@ -1198,7 +1198,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                                 type="button"
                                 onClick={() => handleToggleBookmark(currentQuestion.id)}
                                 aria-pressed={isBookmarked}
-                                className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                                className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                                   isBookmarked
                                     ? 'bg-amber-50 border-amber-300 text-amber-800'
                                     : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-600'
@@ -1212,7 +1212,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                                 type="button"
                                 onClick={() => handleToggleMastered(currentQuestion.id)}
                                 aria-pressed={isMastered}
-                                className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                                className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                                   isMastered
                                     ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
                                     : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700'
@@ -1635,7 +1635,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                     <button
                       type="button"
                       onClick={() => handleToggleMastered(currentQuestion.id)}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 min-h-[44px] rounded-lg text-xs font-semibold border cursor-pointer ${
                         activeProgress.mastered.includes(currentQuestion.id)
                           ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
                           : 'bg-[#FAF8F4] border-[#DDD6C8] text-slate-700'
@@ -1752,7 +1752,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                     type="button"
                     onClick={(e) => handleCopyShareLink(set.id, e)}
                     aria-label={`Copy link for ${set.courseCode} subjective studio`}
-                    className={`px-3 py-1.5 rounded-lg border text-xs font-semibold shrink-0 cursor-pointer transition-colors ${
+                    className={`px-3 py-1.5 min-h-[44px] rounded-lg border text-xs font-semibold shrink-0 cursor-pointer transition-colors ${
                       isCopied
                         ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
                         : 'bg-[#FAF8F4] hover:bg-[#F3EFE6] border-[#DDD6C8] text-slate-600'

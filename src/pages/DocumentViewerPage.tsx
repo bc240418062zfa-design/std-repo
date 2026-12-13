@@ -1091,7 +1091,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
             {enriched.targetKeywords.map((kw, idx) => (
               <span
                 key={idx}
-                className="px-2.5 py-1 rounded-md bg-[#FAF8F4] border border-[#E5E0D5] text-xs font-mono text-slate-700 select-all"
+                className="px-2.5 py-1 rounded-lg bg-[#FAF8F4] border border-[#E5E0D5] text-xs font-mono text-slate-700 select-all"
               >
                 {kw}
               </span>

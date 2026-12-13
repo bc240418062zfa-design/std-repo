@@ -173,7 +173,7 @@ export const MidtermHubPage: React.FC<MidtermHubPageProps> = ({
             <div className="flex items-center gap-1 p-1 bg-slate-900 border border-slate-800 rounded-xl shrink-0">
               <button
                 onClick={() => setSelectedType('ALL')}
-                className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 min-h-[44px] text-xs font-medium rounded-lg transition-colors cursor-pointer ${
                   selectedType === 'ALL'
                     ? 'bg-cyan-500 text-slate-950 font-bold shadow-sm'
                     : 'text-slate-400 hover:text-slate-200'
@@ -183,7 +183,7 @@ export const MidtermHubPage: React.FC<MidtermHubPageProps> = ({
               </button>
               <button
                 onClick={() => setSelectedType('OBJECTIVE')}
-                className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 min-h-[44px] text-xs font-medium rounded-lg transition-colors cursor-pointer ${
                   selectedType === 'OBJECTIVE'
                     ? 'bg-cyan-500 text-slate-950 font-bold shadow-sm'
                     : 'text-slate-400 hover:text-slate-200'
@@ -193,7 +193,7 @@ export const MidtermHubPage: React.FC<MidtermHubPageProps> = ({
               </button>
               <button
                 onClick={() => setSelectedType('SUBJECTIVE')}
-                className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 min-h-[44px] text-xs font-medium rounded-lg transition-colors cursor-pointer ${
                   selectedType === 'SUBJECTIVE'
                     ? 'bg-amber-500 text-slate-950 font-bold shadow-sm'
                     : 'text-slate-400 hover:text-slate-200'

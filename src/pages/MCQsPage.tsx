@@ -1237,7 +1237,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                               type="button"
                               onClick={() => handleToggleBookmark(currentQuestion.id)}
                               aria-pressed={isBookmarked}
-                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                                 isBookmarked
                                   ? 'bg-amber-50 border-amber-300 text-amber-800'
                                   : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-600'
@@ -1483,7 +1483,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                           type="button"
                           onClick={() => handleToggleExamFlag(examActiveQuestion.id)}
                           aria-pressed={examFlagged.has(examActiveQuestion.id)}
-                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold border cursor-pointer ${
+                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-semibold border cursor-pointer ${
                             examFlagged.has(examActiveQuestion.id)
                               ? 'bg-amber-50 border-amber-300 text-amber-800'
                               : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-600'
