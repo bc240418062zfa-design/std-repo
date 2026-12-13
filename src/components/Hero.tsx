@@ -13,9 +13,9 @@ import {
 } from 'lucide-react';
 import { Course } from '../types';
 import { trackFormSubmit, trackSearch } from '../utils/analytics';
-import { mcqSets } from '../data/mcqs';
 import { subjectiveSets } from '../data/subjective';
 import { getAllMidtermPrepEntries } from '../utils/midtermPrep';
+import { getDemoExamSubjects } from './demo-exam/data';
 import {
   AnimatedButton,
   AnimatedCounter,
@@ -67,7 +67,11 @@ export const Hero: React.FC<HeroProps> = ({
   onOpenSimulator
 }) => {
   const totalMcqQuestions = useMemo(
-    () => mcqSets.reduce((sum, s) => sum + s.questions.length, 0),
+    () =>
+      [...getDemoExamSubjects('midterm'), ...getDemoExamSubjects('finalterm')].reduce(
+        (sum, x) => sum + x.entry.itemCount,
+        0,
+      ),
     []
   );
   const totalSubjectiveQuestions = useMemo(
@@ -532,15 +536,15 @@ export const Hero: React.FC<HeroProps> = ({
                     </div>
                     <div className="space-y-1.5 mt-4">
                       <h2 className="text-base sm:text-lg font-bold text-white group-hover:text-sky-200 transition-colors">
-                        Interactive MCQ Studio
+                        VU Demo Exam
                       </h2>
                       <p className="text-sm text-slate-300 leading-relaxed">
-                        Practice {mcqSets.length} verified subject banks with 45s timed mock exams and rapid flash-sheets.
+                        Sit a timed 28-question paper in the real VUTES screens — login, instructions, summary palette, Save and Flag.
                       </p>
                     </div>
                   </div>
                   <div className="pt-4 mt-4 border-t border-white/10 flex items-center justify-between text-xs">
-                    <span className="font-mono text-[12px] text-slate-500">Practice · Mock · Sheet</span>
+                    <span className="font-mono text-[12px] text-slate-500">28 MCQs · 28 Minutes · Free</span>
                     <span className="font-semibold text-sky-300 group-hover:text-white inline-flex items-center gap-1">
                       <span>Launch</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1" />

@@ -188,7 +188,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           : 'border-slate-200/80'
       }`}
     >
-      <div className="max-w-7xl xl:max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-4 h-16 flex items-center justify-between gap-3 xl:gap-4">
+      <div className="max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-6 h-16 flex items-center justify-between gap-3 xl:gap-3 2xl:gap-4">
         {/* Zone 1: Brand Wordmark */}
         <motion.a
           href="/"
@@ -203,7 +203,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </motion.a>
 
         {/* Zone 2: Fluid Animated Navigation Links */}
-        <nav className="hidden xl:flex items-center gap-2 xl:gap-3" aria-label="Primary Navigation">
+        <nav className="hidden xl:flex items-center gap-2 xl:gap-2.5 2xl:gap-3.5 min-w-0" aria-label="Primary Navigation">
           {primaryLinks.map((link) => {
             const active =
               currentPage === link.id ||
@@ -216,7 +216,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={(e) => handleNavClick(link.id, e)}
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.96 }}
-                className={`relative py-2 px-0.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`relative py-2 px-0.5 text-[13px] 2xl:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active ? 'text-slate-950 font-semibold' : 'text-slate-600 hover:text-slate-950'
                 }`}
               >
@@ -242,7 +242,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setToolsDropdownOpen(!toolsDropdownOpen);
                 setMoreDropdownOpen(false);
               }}
-              className={`relative py-2 px-0.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1 ${
+              className={`relative py-2 px-0.5 text-[13px] 2xl:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1 ${
                 isToolsActive ? 'text-slate-950 font-semibold' : 'text-slate-600 hover:text-slate-950'
               }`}
               aria-expanded={toolsDropdownOpen}
@@ -307,7 +307,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setMoreDropdownOpen(!moreDropdownOpen);
                 setToolsDropdownOpen(false);
               }}
-              className={`relative py-2 px-0.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1 ${
+              className={`relative py-2 px-0.5 text-[13px] 2xl:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1 ${
                 isMoreActive ? 'text-slate-950 font-semibold' : 'text-slate-600 hover:text-slate-950'
               }`}
               aria-expanded={moreDropdownOpen}
@@ -428,7 +428,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             transition={{ type: 'spring', stiffness: 420, damping: 24 }}
             href="/vu-assignment-solution-2026"
             onClick={(e) => handleNavClick('assignment-guide', e)}
-            className="btn-shimmer group hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#0B1526] hover:bg-blue-700 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+            className="btn-shimmer group hidden lg:inline-flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 rounded-lg bg-[#0B1526] hover:bg-blue-700 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
           >
             <span>Assignments 2026</span>
             <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />

@@ -22,6 +22,8 @@
   color: var(--vu-text);
   border-radius: 16px;
   padding: 18px 14px 22px;
+  flex: 1;
+  min-height: calc(100dvh - 2rem);
   background:
     linear-gradient(rgba(247, 249, 252, 0.88), rgba(247, 249, 252, 0.94)),
     repeating-linear-gradient(115deg, rgba(31, 78, 162, 0.10) 0 46px, rgba(142, 68, 173, 0.08) 46px 92px),

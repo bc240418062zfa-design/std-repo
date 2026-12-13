@@ -69,6 +69,7 @@ import {
   getMidtermDocsForCourse
 } from './utils/midtermPrep';
 import { TOTAL_RESOURCES_FALLBACK } from './utils/libraryStats';
+import { getDemoExamSubjects } from './components/demo-exam/data';
 import {
   BookOpen,
   ExternalLink,
@@ -306,6 +307,20 @@ export default function App() {
   // GA4 page_view only for SPA navigations (see studyGuideSeo.ts).
   const [lastSpaNavAt, setLastSpaNavAt] = useState<number>(0);
   const [examStudioTab, setExamStudioTab] = useState<'mcqs' | 'subjective'>('mcqs');
+  // Exam-room screens (demo login/instructions/exam) hide the site
+  // header/footer for a real-exam feel; shell screens keep them.
+  const [demoExamRoom, setDemoExamRoom] = useState(false);
+  const hideSiteChrome = currentPage === 'mcqs' && demoExamRoom;
+  const demoExamStats = useMemo(() => {
+    const mid = getDemoExamSubjects('midterm');
+    const fin = getDemoExamSubjects('finalterm');
+    return {
+      packs: mid.length + fin.length,
+      questions:
+        mid.reduce((a, x) => a + x.entry.itemCount, 0) +
+        fin.reduce((a, x) => a + x.entry.itemCount, 0),
+    };
+  }, []);
   const [pastPapersCourse, setPastPapersCourse] = useState<string>('CS101');
 
   const [query, setQuery] = useState('');
@@ -1336,12 +1351,14 @@ export default function App() {
           <div className="absolute top-1/2 -right-32 w-[420px] h-[380px] rounded-full bg-blue-600/[0.045] blur-[120px]" />
           <div className="absolute -bottom-32 -left-24 w-[420px] h-[340px] rounded-full bg-amber-400/[0.045] blur-[110px]" />
         </div>
-        {/* Top Bar Navigation */}
-        <Navbar
-          currentPage={currentPage}
-          onNavigate={(p) => handleNavigate(p as AppPage)}
-          selectedCount={selectedRLHs.size}
-        />
+        {/* Top Bar Navigation — hidden inside the demo exam room */}
+        {!hideSiteChrome && (
+          <Navbar
+            currentPage={currentPage}
+            onNavigate={(p) => handleNavigate(p as AppPage)}
+            selectedCount={selectedRLHs.size}
+          />
+        )}
 
         {/* Offline banner — appears/disappears automatically with connectivity */}
         {isOffline && (
@@ -1360,6 +1377,7 @@ export default function App() {
         )}
 
         {/* Contextual Accessible Breadcrumb Rail */}
+        {!hideSiteChrome && (
         <BreadcrumbBar
           items={breadcrumbConfig.items}
           actionLabel={breadcrumbConfig.actionLabel}
@@ -1367,6 +1385,7 @@ export default function App() {
           onAction={breadcrumbConfig.onAction}
           actionVariant={breadcrumbConfig.actionVariant}
         />
+        )}
 
         <motion.div
           key={`${currentPage}-${selectedDocSlug || selectedMidtermSlug || selectedMcqSetId || selectedSubjectiveSetId || 'hub'}`}
@@ -1416,10 +1435,10 @@ export default function App() {
                         <span>Interactive Exam Preparation</span>
                       </div>
                       <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">
-                        Dual-Track Objective &amp; Subjective Studio
+                        Dual-Track Demo Exam &amp; Subjective Studio
                       </h2>
                       <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
-                        Switch between verified Mid/Final MCQ quizzes and structured 2/3/5-mark subjective fast-learning decks designed for rapid exam recall.
+                        Sit a timed 28-question VUTES-style demo exam sampled from verified Mid/Final MCQ packs — login, instructions, summary palette, Save and Flag — or switch to structured 2/3/5-mark subjective fast-learning decks designed for rapid exam recall.
                       </p>
                     </div>
 
@@ -1446,7 +1465,7 @@ export default function App() {
                             />
                           )}
                           <ListChecks className={`relative z-10 w-3.5 h-3.5 ${examStudioTab === 'mcqs' ? 'text-sky-200' : 'text-slate-400'}`} />
-                          <span className="relative z-10 tabular-nums">Objective MCQs ({mcqSets.length})</span>
+                          <span className="relative z-10 tabular-nums">Demo Exam ({demoExamStats.packs.toLocaleString()} packs)</span>
                         </button>
 
                         <button
@@ -1483,7 +1502,7 @@ export default function App() {
                       >
                         <span>
                           {examStudioTab === 'mcqs'
-                            ? `Open All ${mcqSets.length} MCQ Studios`
+                            ? 'Open Demo Exam — All Subjects'
                             : `Open All ${subjectiveSets.length} Subjective Studios`}
                         </span>
                         <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -1499,13 +1518,13 @@ export default function App() {
                         <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-sky-400/60 to-transparent" />
                         <div className="space-y-3 relative z-10">
                           <div className="text-[12px] font-mono uppercase tracking-wider text-sky-300 font-semibold tabular-nums">
-                            {mcqSets.reduce((acc, s) => acc + s.questions.length, 0).toLocaleString()} Verified Questions · {new Set(mcqSets.map((s) => s.courseCode)).size} Subjects
+                            {demoExamStats.questions.toLocaleString()} Verified MCQs · {demoExamStats.packs.toLocaleString()} Subject Packs
                           </div>
                           <h3 className="text-xl font-extrabold tracking-tight leading-snug">
-                            Practice, Timed Mock Exams &amp; Quick Flash Sheets
+                            Real VUTES Screens, Timed 28-Question Papers
                           </h3>
                           <p className="text-xs text-slate-300 leading-relaxed">
-                            Instant answer checks, 45-second-per-question exam timer simulation, topic filtering, and local mastery tracking with zero sign-up.
+                            The same login, conduct instructions, summary palette and Save/Flag footer as the real VU exam software — 1 mark and 1 minute per question, results review and streak tracking, zero sign-up.
                           </p>
                         </div>
 
@@ -1515,7 +1534,7 @@ export default function App() {
                             onClick={() => handleSelectMcqSet(null)}
                             className="surface-inverse w-full py-2.5 px-4 rounded-xl bg-white hover:bg-sky-50 text-slate-950 text-xs font-bold flex items-center justify-between transition-colors cursor-pointer"
                           >
-                            <span>Browse Full MCQ Studio Directory</span>
+                            <span>Start a Demo Exam</span>
                             <ArrowRight className="w-4 h-4 text-blue-700" />
                           </button>
                           <button
@@ -1622,7 +1641,7 @@ export default function App() {
                             onClick={() => setExamStudioTab('mcqs')}
                             className="w-full py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sky-300 text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer"
                           >
-                            <span>Switch to Objective MCQs ({mcqSets.reduce((acc, s) => acc + s.questions.length, 0).toLocaleString()} Qs)</span>
+                            <span>Switch to Demo Exam ({demoExamStats.questions.toLocaleString()} MCQs)</span>
                             <ListChecks className="w-3.5 h-3.5" />
                           </button>
                         </div>
@@ -2405,7 +2424,7 @@ export default function App() {
 
         {/* Page: Demo Exam (replaces the old Interactive MCQs section) */}
         {currentPage === 'mcqs' && (
-          <DemoExamPage preselectSetId={selectedMcqSetId} />
+          <DemoExamPage preselectSetId={selectedMcqSetId} onExamRoomChange={setDemoExamRoom} />
         )}
 
         {/* Page: Subjective Fast-Learning Studio & 455 Course Hubs */}
@@ -2513,7 +2532,8 @@ export default function App() {
           onDownloadResource={handleDownload}
         />
 
-        {/* Clean Institutional Celestial Footer */}
+        {/* Clean Institutional Celestial Footer — hidden in exam room */}
+        {!hideSiteChrome && (
         <footer className={`relative bg-studio-stage text-white border-t border-slate-800 mt-20 pt-14 ${selectedRLHs.size > 0 ? 'pb-36 sm:pb-28' : 'pb-12'} overflow-hidden`}>
           <CelestialStarfield density={0.45} interactive={false} />
           <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-sky-400/50 to-transparent" aria-hidden="true" />
@@ -2923,6 +2943,7 @@ export default function App() {
             </div>
           </motion.div>
         </footer>
+        )}
 
         {/* Circular Scroll-Progress Back-to-Top Floating Button */}
         <FloatingScrollTop liftForBar={selectedRLHs.size > 0} />

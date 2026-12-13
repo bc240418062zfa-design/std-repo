@@ -60,10 +60,33 @@ const fmtClock = (totalSeconds: number) => {
 const escapeHtml = (v: string) =>
   v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-export function DemoExamPage({ preselectSetId }: { preselectSetId?: string | null }) {
+export function DemoExamPage({
+  preselectSetId,
+  onExamRoomChange,
+}: {
+  preselectSetId?: string | null;
+  /** Reports exam-room screens (login/instructions/exam) so the site
+   *  shell can hide its header/footer there — real-exam feel, no branding. */
+  onExamRoomChange?: (inExamRoom: boolean) => void;
+}) {
   const preselect = preselectSetId ? OLD_MCQ_SET_PRESELECT[preselectSetId] : undefined;
 
   const [screen, setScreen] = useState<Screen>('login');
+  const inExamRoom = screen === 'login' || screen === 'instructions' || screen === 'exam';
+  const onExamRoomChangeRef = useRef(onExamRoomChange);
+  onExamRoomChangeRef.current = onExamRoomChange;
+  useEffect(() => {
+    onExamRoomChangeRef.current?.(inExamRoom);
+  }, [inExamRoom]);
+  useEffect(
+    () => () => {
+      onExamRoomChangeRef.current?.(false);
+    },
+    [],
+  );
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [screen]);
   const [username, setUsername] = useState('GUEST');
   const [password, setPassword] = useState('');
   const [loggingIn, setLoggingIn] = useState(false);
@@ -502,8 +525,9 @@ export function DemoExamPage({ preselectSetId }: { preselectSetId?: string | nul
   const attemptedCount = exam ? Object.keys(exam.saved).length : 0;
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-3 py-6 sm:px-4">
-      {/* MIHORA shell header */}
+    <div className={inExamRoom ? 'mx-auto flex w-full max-w-none flex-1 flex-col px-2 py-3 sm:px-4 sm:py-4' : 'mx-auto w-full max-w-6xl px-3 py-6 sm:px-4'}>
+      {/* MIHORA shell header — hidden inside the exam room */}
+      {!inExamRoom && (
       <header className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#1D4ED8] dark:text-sky-300">
@@ -525,6 +549,7 @@ export function DemoExamPage({ preselectSetId }: { preselectSetId?: string | nul
           <HelpCircle className="h-4 w-4" /> Help
         </button>
       </header>
+      )}
 
       {restorable && screen === 'login' && (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 dark:border-amber-700 dark:bg-amber-950/40" role="alert">
