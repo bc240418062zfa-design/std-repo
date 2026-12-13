@@ -4,8 +4,11 @@
  * DEMO_EXAM_INSTANT_FEEDBACK: when true, clicking an option immediately
  * shows right/wrong colours (and the Summary palette turns green/red),
  * like the original practice program. When false (default, user decision
- * 13 Dec 2026) the exam is silent like real VUTES — correctness is only
- * revealed in the Results review after finishing.
+ * 13 Dec 2026) the Demo Exam and Full Practice modes stay silent like
+ * real VUTES — correctness is only revealed in the Results review after
+ * finishing. The separate Instant Feedback mode (user order 13 Dec 2026
+ * 09:05 PKT) always reveals right/wrong on tap and locks the answer;
+ * that is a per-mode behaviour and does not flip this global flag.
  */
 export const DEMO_EXAM_INSTANT_FEEDBACK = false;
 
