@@ -73,10 +73,23 @@ function upsertJsonLd(id: string, data: Record<string, unknown>) {
         const existing = JSON.parse(script.textContent || '{}') as {
           '@graph'?: Array<Record<string, unknown>>;
         };
-        const kept = (existing['@graph'] || []).filter(
-          (n) => n['@type'] === 'Organization' || n['@type'] === 'WebSite'
-        );
         const incoming = (data['@graph'] as Array<Record<string, unknown>> | undefined) || [];
+        // Keep the site-wide nodes, plus a prerendered FAQPage node that
+        // belongs to THIS page (its @id sits under the incoming canonical)
+        // when the runtime graph does not supply one — otherwise hydration
+        // would silently drop the handbook FAQ schema. The canonical guard
+        // stops a previous route's FAQPage leaking onto the next page.
+        const canonicalUrl = incoming.find((n) => n['@type'] === 'WebPage')?.url;
+        const kept = (existing['@graph'] || []).filter(
+          (n) =>
+            n['@type'] === 'Organization' ||
+            n['@type'] === 'WebSite' ||
+            (n['@type'] === 'FAQPage' &&
+              typeof canonicalUrl === 'string' &&
+              typeof n['@id'] === 'string' &&
+              (n['@id'] as string).startsWith(canonicalUrl) &&
+              !incoming.some((i) => i['@type'] === 'FAQPage'))
+        );
         data = { ...data, '@graph': [...kept, ...incoming] };
       } catch {
         // Unparseable existing block: overwrite it below.
@@ -361,7 +374,7 @@ export function syncRouteSeo({
     );
   } else if (page === 'handbook') {
     title = 'VU Student Handbook 2026 – FAQs, Rules & Grading';
-    desc = 'Virtual University Student Handbook 2026: 33 Q&As on the 20% passing rule, paper rechecking (PKR 500), grading, scholarships, datesheet & rescheduling.';
+    desc = 'Virtual University Student Handbook 2026: 34 Q&As on the 20% passing rule, paper rechecking (PKR 500), grading, scholarships, datesheet & rescheduling.';
     keywords = 'vu student handbook, handbook vu edu pk guide, virtual university student handbook, vu 20 percent passing rule, vu paper rechecking fee 500, vu merit scholarship cgpa, vu grading scale, vu paper reschedule fee';
     canonicalPath = '/handbook';
     breadcrumbs.push({ name: 'VU Handbook', item: `${BASE_URL}/handbook` });

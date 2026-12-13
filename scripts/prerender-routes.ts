@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { mcqSets } from '../src/data/mcqs/index';
+import { TOP_VU_FAQS, buildHandbookFaqJsonLd } from '../src/data/handbookFaqs';
 import { subjectiveSets } from '../src/data/subjective/index';
 import {
   buildSlimDocPage,
@@ -23,6 +24,20 @@ import {
   getMidtermSiblingEntry,
   getPastPaperDocLinks
 } from '../src/utils/midtermPrep';
+
+// Handbook FAQ body for the prerendered page: every FAQ from the canonical
+// data module, words verbatim (mirrors the runtime accordion content), so
+// crawlers see the full Q&A set instead of only the intro paragraph.
+const handbookFaqsHtml = TOP_VU_FAQS.map((faq) => `
+        <section style="margin-top: 1.75rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.15rem; font-weight: 800; color: #0f172a; margin: 0;">${escapeHtmlAttr(faq.question)}</h2>
+          <p style="color: #64748b; font-style: italic; margin-top: 0.35rem;">${escapeHtmlAttr(faq.urduQuestion)}</p>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem;"><strong>Answer:</strong> ${escapeHtmlAttr(faq.shortAnswer)}</p>
+          <ul style="color: #334155; line-height: 1.65; margin-top: 0.5rem; padding-left: 1.25rem;">
+            ${faq.detailedPoints.map((point) => `<li>${escapeHtmlAttr(point)}</li>`).join('')}
+          </ul>${faq.actionAdvice ? `
+          <p style="color: #78350f; line-height: 1.65; margin-top: 0.5rem;"><strong>Student Action Tip / Mashwara:</strong> ${escapeHtmlAttr(faq.actionAdvice)}</p>` : ''}
+        </section>`).join('');
 
 interface RouteSEO {
   path: string;
@@ -643,88 +658,20 @@ const ROUTES: RouteSEO[] = [
   {
     path: 'handbook',
     title: 'VU Student Handbook 2026 – FAQs, Rules & Grading',
-    description: 'Virtual University Student Handbook 2026: 33 Q&As on the 20% passing rule, paper rechecking (PKR 500), grading, scholarships, datesheet & rescheduling.',
+    description: 'Virtual University Student Handbook 2026: 34 Q&As on the 20% passing rule, paper rechecking (PKR 500), grading, scholarships, datesheet & rescheduling.',
     canonical: 'https://study.mihora.tech/handbook',
     keywords: 'mihora vu, vu student handbook, handbook vu edu pk guide, virtual university student handbook, VU 20 percent rule, vu passing rules, vu paper rechecking fee 500, vu merit scholarship cgpa, vu grading scheme, vu date sheet schedule, vu academic probation, vu fee installment, vu paper reschedule fee',
-    extraJsonLd: {
-      "@type": "FAQPage",
-      "@id": "https://study.mihora.tech/handbook#faqs",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is the 20% Two-Half Passing Rule in Virtual University?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Virtual University mandates scoring at least 20% in the First Half (Quizzes, Assignments, GDBs, and Midterm exam combined) AND independently at least 20% in the Final Term Exam paper. Even if a student has high sessional marks, scoring under 20% in the Final Term results in an automatic F grade."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Why must students make their Date Sheet within the first 1 to 2 hours of opening?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Exam seats and preferred computer lab slots in every VU center are strictly allocated on a first-come, first-served basis. Morning and afternoon slots fill up within minutes. Missing the initial window may force students into distant campuses or difficult late evening timings."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does the Assignment 24-Hour Grace Period work?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Virtual University provides an automatic 24-hour grace period following the regular assignment deadline. Submitting during this grace window carries zero marks deduction. After the grace period expires, the LMS upload link closes permanently."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What happens if a student misses a Midterm or Final Term exam?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Students can apply for a Rescheduled Paper through VULMS Student Services within the announced window. A reschedule fee of PKR 2,000 per paper is charged, and all rescheduled papers are held on a designated makeup day."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How much is the VU Paper Rechecking fee and when should I apply?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Apply via VULMS > Student Services > Examinations Department within the announced 5 to 7 day window after result publication. The non-refundable fee is PKR 500 per paper (local) or $20 USD per paper (overseas), covering marks totalling and unmarked question verification."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What are the eligibility requirements for VU Merit-Based and Need-Based Scholarships?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Continuing students qualify automatically for Merit Scholarships with at least 3.00 CGPA, 3.25 Semester GPA, and full prescribed credits (1 scholarship per 50 students, max 10 per program). Need-Based Scholarships are applied per semester via VULMS > Student Services > Accounts."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is the official Virtual University grading scheme and is a D grade Pass?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, a D grade (50% to 60%, 1.00 to 1.99 GPA) is passing and unlocks prerequisite courses, though it may be repeated optionally to improve CGPA. Top grades are A+ (90-100%, 4.00), A (85-89%, 4.00), A- (80-84%), B+ (75-79%), B (71-74%), B- (68-70%), and C (61-67%)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What happens if a student misses Course Selection or wants to Add/Drop courses?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Courses can be added, dropped, or replaced via VULMS Course Selection up to the academic calendar Add/Drop deadline before fee vouchers lock. Skipping enrollment entirely marks a continuing student as Inactive, triggering re-admission requirements."
-          }
-        }
-      ]
-    },
+    extraJsonLd: buildHandbookFaqJsonLd(),
     preRenderedHtml: `
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">Virtual University Academic Handbook &amp; 33 Essential Student FAQs (2026)</h1>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">Virtual University Academic Handbook &amp; 34 Essential Student FAQs (2026)</h1>
         <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
           This VU student handbook covers the authoritative academic policies of Virtual University of Pakistan: The 20% Two-Half evaluation rule, paper rechecking (PKR 500), merit &amp; need-based scholarships, official A+ to F grading scheme, Zero Semester &amp; credit transfer rules, 24-hour assignment grace period, fee installments, and missed paper rescheduling (PKR 2,000).
         </p>
         <p style="margin-top: 0.75rem; color: #475569; font-size: 0.95rem;">
           Related guides: <a href="/datesheet-guide" style="color: #1d4ed8; font-weight: 700;">VU Datesheet Maker &amp; Seat Booking Guide 2026</a> · <a href="/cs619-guide" style="color: #1d4ed8; font-weight: 700;">CS619 Final Year Project (FYP) Guide</a> · <a href="/vu-assignment-solution-2026" style="color: #1d4ed8; font-weight: 700;">VU Assignment Solution 2026</a>
         </p>
+              ${handbookFaqsHtml}
       </div>
     `
   },
