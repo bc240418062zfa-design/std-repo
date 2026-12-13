@@ -26,9 +26,12 @@ export type DemoExamTerm = 'midterm' | 'finalterm';
  * demo = 28-question VU-pattern paper sampled from the pool;
  * full = Full Practice — EVERY unique MCQ in the subject+term pool
  * (user order 13 Dec 2026: mids/finals ki tayyari walay ko sab ke sab
- * MCQs milne chahiyein, sirf 28 de kar nahi tarkana).
+ * MCQs milne chahiyein, sirf 28 de kar nahi tarkana);
+ * instant = Instant Feedback — the same full subject+term pool, but
+ * tapping an option immediately reveals right/wrong and locks it
+ * (user order 13 Dec 2026 09:05 PKT). No countdown in instant mode.
  */
-export type DemoExamMode = 'demo' | 'full';
+export type DemoExamMode = 'demo' | 'full' | 'instant';
 
 export interface DemoExamSubject {
   courseCode: string;
@@ -86,7 +89,7 @@ export function subjectTermCount(subject: DemoExamSubject, term: DemoExamTerm): 
   return term === 'midterm' ? subject.midCount : subject.finalCount;
 }
 
-/** Full Practice session size: every distinct question text in the pool. */
+/** Full-pool session size (Full Practice + Instant Feedback): every distinct question text in the pool. */
 export function subjectTermUniqueCount(subject: DemoExamSubject, term: DemoExamTerm): number {
   return term === 'midterm' ? subject.midUniqueCount : subject.finalUniqueCount;
 }
@@ -196,7 +199,8 @@ export function sampleQuestions(usable: DemoExamQuestion[]): DemoExamQuestion[] 
 }
 
 /**
- * Full Practice paper: EVERY unique question in the subject+term pool,
+ * Full-pool paper (Full Practice + Instant Feedback): EVERY unique
+ * question in the subject+term pool,
  * in dataset (lecture) order so a student can work through the whole
  * syllabus systematically. Repeated question texts appear once — the
  * first occurrence, words verbatim — so the session size equals the

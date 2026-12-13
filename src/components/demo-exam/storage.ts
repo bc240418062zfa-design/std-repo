@@ -10,7 +10,7 @@ export interface DemoExamHistoryEntry {
   courseCode: string;
   courseTitle: string;
   term: DemoExamTerm;
-  /** Absent on entries saved before Full Practice existed (= demo). */
+  /** Absent on entries saved before Full Practice existed (= demo). 'instant' = Instant Feedback mode. */
   mode?: DemoExamMode;
   /** ISO timestamp of finishing. */
   date: string;
@@ -32,13 +32,14 @@ export interface DemoExamProgress {
   courseCode: string;
   courseTitle: string;
   term: DemoExamTerm;
-  /** Absent on progress saved before Full Practice existed (= demo). */
+  /** Absent on progress saved before Full Practice existed (= demo). 'instant' = Instant Feedback mode. */
   mode?: DemoExamMode;
   questions: DemoExamQuestion[];
   currentIndex: number;
   savedAnswers: Record<number, number>;
   pendingAnswers: Record<number, number>;
   flagged: number[];
+  /** Countdown seconds left (demo/full). In instant mode this stores ELAPSED seconds instead — there is no countdown. */
   remainingSeconds: number;
   startedAt: number;
   loginTime: string;
@@ -124,6 +125,8 @@ export function loadRestorableProgress(): DemoExamProgress | null {
   const p = readJson<DemoExamProgress>(DEMO_EXAM_STORAGE_KEYS.progress);
   if (!p || !Array.isArray(p.questions) || p.questions.length === 0) return null;
   if (Date.now() - p.savedAt > DEMO_EXAM_RESTORE_MAX_AGE_MS) return null;
-  if (!p.remainingSeconds || p.remainingSeconds <= 0) return null;
+  // Instant Feedback has no countdown: remainingSeconds is elapsed time
+  // and may legitimately be 0 in a just-started saved session.
+  if (p.mode !== 'instant' && (!p.remainingSeconds || p.remainingSeconds <= 0)) return null;
   return p;
 }
