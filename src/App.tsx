@@ -1577,7 +1577,7 @@ export default function App() {
               />
 
               {/* Dual-Track Interactive Exam Studio Showcase (Objective MCQs + Subjective Fast-Learning) */}
-              <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-2 w-full">
+              <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 lg:pt-20 pb-2 w-full">
                 <ScrollReveal direction="up" distance={20} className="space-y-6">
                   {/* Editorial Section Header & Dual-Track Segmented Switcher */}
                   <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
@@ -1586,10 +1586,10 @@ export default function App() {
                         <Zap className="w-3.5 h-3.5" />
                         <span>Interactive Exam Preparation</span>
                       </div>
-                      <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">
+                      <h2 className="section-title">
                         Dual-Track Demo Exam &amp; Subjective Studio
                       </h2>
-                      <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
+                      <p className="section-lede">
                         Sit a timed 28-question VUTES-style demo exam sampled lecture-wise from the full MCQ bank — login, instructions, summary palette, Save and Flag — or switch to structured 2/3/5-mark subjective fast-learning decks designed for rapid exam recall.
                       </p>
                     </div>
@@ -1879,7 +1879,7 @@ export default function App() {
               <main
                 ref={searchResultsRef}
                 id="catalog"
-                className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 w-full scroll-mt-[66px]"
+                className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 flex-1 w-full scroll-mt-[76px] xl:scroll-mt-[84px]"
               >
                 {/* Filter Control Surface */}
                 <FilterBar
@@ -2015,7 +2015,7 @@ export default function App() {
                         </div>
                       }
                     >
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+                    <div className="grid grid-cols-1 min-[560px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 xl:gap-6">
                       {filteredResources.map((res, idx) => (
                         <ResourceCard
                           key={res.rlh}
@@ -2041,7 +2041,7 @@ export default function App() {
                       shimmer
                       type="button"
                       onClick={() => setLimit((prev) => prev + 24)}
-                      className="px-6 py-2.5 rounded-xl card-celestial border border-sky-300/70 hover:border-blue-500 text-slate-800 hover:text-blue-700 font-semibold text-xs sm:text-sm cursor-pointer"
+                      className="px-7 py-3 min-h-[48px] rounded-xl card-celestial border border-sky-300/70 hover:border-blue-500 text-slate-800 hover:text-blue-700 font-semibold text-sm cursor-pointer"
                     >
                       Load More Resources ({totalMatchingCount - filteredResources.length} remaining)
                     </AnimatedButton>
@@ -2054,13 +2054,13 @@ export default function App() {
                 <CelestialDivider className="mt-12" />
 
                 {/* Scroll-Animated VU Student Toolkit Showcase */}
-                <section className="mt-10 space-y-5">
+                <section className="mt-12 sm:mt-16 space-y-6">
                   <ScrollReveal direction="up" distance={18} className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                     <div>
                       <div className="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700">
                         Academic Toolkit &amp; Exam Planning
                       </div>
-                      <h2 className="text-2xl sm:text-3xl font-bold text-slate-950 mt-0.5">
+                      <h2 className="section-title mt-0.5">
                         Essential Virtual University Tools
                       </h2>
                     </div>
@@ -2069,7 +2069,7 @@ export default function App() {
                     </p>
                   </ScrollReveal>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <div className="grid grid-cols-1 min-[560px]:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
                     {[
                       {
                         page: 'assignment-guide' as AppPage,
@@ -2736,7 +2736,7 @@ export default function App() {
 
         {/* Clean Institutional Celestial Footer — hidden in exam room */}
         {!hideSiteChrome && (
-        <footer className={`relative bg-studio-stage text-white border-t border-slate-800 mt-20 pt-14 ${selectedRLHs.size > 0 ? 'pb-36 sm:pb-28' : 'pb-12'} overflow-hidden`}>
+        <footer className={`relative bg-studio-stage text-white border-t border-slate-800 mt-20 sm:mt-24 pt-14 sm:pt-16 ${selectedRLHs.size > 0 ? 'pb-36 sm:pb-28' : 'pb-12'} overflow-hidden`}>
           <CelestialStarfield density={0.45} interactive={false} />
           <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-sky-400/50 to-transparent" aria-hidden="true" />
           <div className="absolute inset-0 bg-academic-grid opacity-30 pointer-events-none" />
@@ -2747,10 +2747,10 @@ export default function App() {
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10"
           >
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+            <div className="grid grid-cols-1 min-[560px]:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 pb-12 border-b border-slate-800">
               <div className="space-y-3">
                 <MihoraLogo variant="white" size="md" />
-                <p className="text-xs text-slate-300 max-w-sm leading-relaxed">
+                <p className="text-sm text-slate-300 max-w-sm leading-relaxed">
                   MIHORA STUDY LIBRARY is an independent, non-commercial educational CSR initiative engineered by <strong>MIHORA TECH</strong> for students of the Virtual University of Pakistan.
                 </p>
                 <div className="pt-1">
@@ -2778,7 +2778,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('home');
                       }}
-                      className="inline-block py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
                     >
                       Search {UNIQUE_RESOURCES_FALLBACK.toLocaleString()} Unique Files
                     </a>
@@ -2790,7 +2790,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('courses');
                       }}
-                      className="inline-block py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
                     >
                       All {courses.length} VU Courses
                     </a>
@@ -2802,7 +2802,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('handbook');
                       }}
-                      className="inline-block py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
                     >
                       VU Student Handbook &amp; FAQs
                     </a>
@@ -2814,7 +2814,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('simulator');
                       }}
-                      className="inline-block py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
                     >
                       Exam Passing Marks Simulator
                     </a>
@@ -2826,7 +2826,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('sitemap');
                       }}
-                      className="inline-block py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
                     >
                       Sitemap — All Subjects
                     </a>
@@ -2846,7 +2846,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('prep-hub');
                       }}
-                      className="inline-block py-1.5 hover:text-white transition-colors font-semibold text-amber-300"
+                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors font-semibold text-amber-300"
                     >
                       Prep Hub ({getAllMidtermPrepEntries().length.toLocaleString()} Packs)
                     </a>
@@ -2858,7 +2858,7 @@ export default function App() {
                         e.preventDefault();
                         handleOpenStudyGuidesHub();
                       }}
-                      className="inline-block py-1.5 hover:text-white transition-colors font-medium text-sky-300"
+                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors font-medium text-sky-300"
                     >
                       Study Guides
                     </a>
@@ -2870,7 +2870,7 @@ export default function App() {
                         e.preventDefault();
                         handleSelectMcqSet(null);
                       }}
-                      className="inline-block py-1.5 hover:text-white transition-colors font-medium text-sky-300"
+                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors font-medium text-sky-300"
                     >
                       Demo Exam ({demoExamStats.questions.toLocaleString()} MCQs)
                     </a>
@@ -2894,7 +2894,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('assignment-guide');
                       }}
-                      className="inline-block py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
                     >
                       VU Assignment Solution 2026
                     </a>
@@ -2906,7 +2906,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('past-papers');
                       }}
-                      className="inline-block py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
                     >
                       Solved Past Papers (Moaaz &amp; Waqar)
                     </a>
@@ -2918,7 +2918,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('gpa-calculator');
                       }}
-                      className="inline-block py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
                     >
                       VU GPA &amp; CGPA Calculator (4.0)
                     </a>
@@ -2930,7 +2930,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('datesheet-guide');
                       }}
-                      className="inline-block py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
                     >
                       Datesheet Maker Guide &amp; Tips
                     </a>
@@ -2942,7 +2942,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('cs619-guide');
                       }}
-                      className="inline-block py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
                     >
                       CS619 FYP Roadmap &amp; Viva Voce
                     </a>
@@ -2954,7 +2954,7 @@ export default function App() {
                         e.preventDefault();
                         handleOpenCatalogFilter('HANDOUT', '/vu-handouts-pdf');
                       }}
-                      className="inline-block py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
                     >
                       Official VU Handouts PDF ({resourceTypeCounts.handout.toLocaleString()})
                     </a>
@@ -2974,7 +2974,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('security');
                       }}
-                      className="inline-block py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
                     >
                       Trust &amp; Privacy Guarantee
                     </a>
@@ -2986,7 +2986,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('about');
                       }}
-                      className="inline-block py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
                     >
                       About MIHORA TECH Initiative
                     </a>
@@ -2998,7 +2998,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('disclaimer');
                       }}
-                      className="inline-block py-1.5 hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[40px] sm:min-h-0 py-1.5 hover:text-white transition-colors"
                     >
                       Academic Notice &amp; Disclaimer
                     </a>

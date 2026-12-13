@@ -481,7 +481,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 min-[560px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
             {visible.map((course) => renderCourseCard(course, section))}
           </div>
         )}
@@ -511,7 +511,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14 space-y-8 sm:space-y-10">
       {/* Dark Architectural Observatory Header */}
       <CelestialPageHeader
         kickerIcon={<GraduationCap className="w-4 h-4" />}

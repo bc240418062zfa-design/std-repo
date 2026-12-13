@@ -148,6 +148,12 @@ html.dark .vutes-room .vu-vutes-text { color: #7fb0f0; }
   border: 2px solid rgba(255, 255, 255, 0.3); padding: 9px 14px; min-height: 44px;
   white-space: nowrap; flex: none;
 }
+/* Label spans (e.g. Prev + ious) are flex items: without this they can
+   shrink to min-content and break between the two inline spans, wrapping
+   "Previous" as "Prev / ious" when the footer row is squeezed. */
+.vutes-room .vu-exam-foot .vu-btn > span {
+  white-space: nowrap; flex: none;
+}
 .vutes-room .vu-exam-foot .vu-btn:disabled { opacity: 0.55; filter: grayscale(0.35); }
 
 .vutes-room .vu-option {

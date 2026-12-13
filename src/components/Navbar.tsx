@@ -232,7 +232,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           : 'border-slate-200/80'
       }`}
     >
-      <div className="max-w-7xl xl:max-w-[1440px] 2xl:max-w-[1520px] mx-auto px-2 sm:px-6 lg:px-8 xl:px-4 2xl:px-6 h-16 flex items-center justify-between gap-1.5 sm:gap-3 xl:gap-2 2xl:gap-4">
+      <div className="site-shell mx-auto px-3 sm:px-6 lg:px-8 h-16 xl:h-[72px] flex items-center justify-between gap-1.5 sm:gap-3 xl:gap-2 2xl:gap-4">
         {/* Zone 1: Brand Wordmark */}
         <motion.a
           href="/"
@@ -247,7 +247,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </motion.a>
 
         {/* Zone 2: Fluid Animated Navigation Links */}
-        <nav className="hidden xl:flex items-center gap-2 2xl:gap-3.5 min-w-0" aria-label="Primary Navigation">
+        <nav className="hidden xl:flex items-center gap-0.5 2xl:gap-1.5 min-w-0" aria-label="Primary Navigation">
           {primaryLinks.map((link) => {
             const active =
               currentPage === link.id ||
@@ -262,8 +262,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 aria-current={active ? 'page' : undefined}
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.96 }}
-                className={`relative py-2 px-0.5 text-[13px] 2xl:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  active ? 'text-slate-950 font-semibold' : 'text-slate-600 hover:text-slate-950'
+                className={`relative py-2 px-2.5 2xl:px-3 rounded-full text-[13px] 2xl:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  active ? 'text-blue-800 font-semibold bg-blue-50' : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100'
                 }`}
               >
                 <span>{link.label}</span>
@@ -271,7 +271,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <motion.span
                     layoutId="navbar-active-underline"
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute inset-x-0 -bottom-[1px] h-0.5 bg-blue-700 rounded-full"
+                    className="absolute inset-x-3 -bottom-[1px] h-0.5 bg-blue-700 rounded-full"
                   />
                 )}
               </motion.a>
@@ -288,8 +288,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setToolsDropdownOpen(!toolsDropdownOpen);
                 setMoreDropdownOpen(false);
               }}
-              className={`relative py-2 px-0.5 text-[13px] 2xl:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1 ${
-                isToolsActive ? 'text-slate-950 font-semibold' : 'text-slate-600 hover:text-slate-950'
+              className={`relative py-2 px-2.5 2xl:px-3 rounded-full text-[13px] 2xl:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1 ${
+                isToolsActive ? 'text-blue-800 font-semibold bg-blue-50' : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100'
               }`}
               aria-expanded={toolsDropdownOpen}
               aria-haspopup="true"
@@ -304,7 +304,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <motion.span
                   layoutId="navbar-active-underline"
                   transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  className="absolute inset-x-0 -bottom-[1px] h-0.5 bg-blue-700 rounded-full"
+                  className="absolute inset-x-3 -bottom-[1px] h-0.5 bg-blue-700 rounded-full"
                 />
               )}
             </motion.button>
@@ -316,7 +316,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.97 }}
                   transition={{ duration: 0.18, ease: EASE_OUT_EXPO }}
-                  className="absolute left-0 top-full mt-2 w-80 p-2 bg-white rounded-xl border border-slate-200 shadow-xl z-50 space-y-0.5 origin-top-left"
+                  className="absolute left-0 top-full mt-2.5 w-80 p-2 bg-white rounded-2xl border border-slate-200 shadow-[0_24px_50px_-16px_rgba(15,23,42,0.28)] z-50 space-y-0.5 origin-top-left"
                 >
                   {toolsItems.map((item, idx) => (
                     <motion.a
@@ -354,8 +354,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setMoreDropdownOpen(!moreDropdownOpen);
                 setToolsDropdownOpen(false);
               }}
-              className={`relative py-2 px-0.5 text-[13px] 2xl:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1 ${
-                isMoreActive ? 'text-slate-950 font-semibold' : 'text-slate-600 hover:text-slate-950'
+              className={`relative py-2 px-2.5 2xl:px-3 rounded-full text-[13px] 2xl:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1 ${
+                isMoreActive ? 'text-blue-800 font-semibold bg-blue-50' : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100'
               }`}
               aria-expanded={moreDropdownOpen}
               aria-haspopup="true"
@@ -370,7 +370,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <motion.span
                   layoutId="navbar-active-underline"
                   transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  className="absolute inset-x-0 -bottom-[1px] h-0.5 bg-blue-700 rounded-full"
+                  className="absolute inset-x-3 -bottom-[1px] h-0.5 bg-blue-700 rounded-full"
                 />
               )}
             </motion.button>
@@ -382,7 +382,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.97 }}
                   transition={{ duration: 0.18, ease: EASE_OUT_EXPO }}
-                  className="absolute right-0 top-full mt-2 w-72 p-2 bg-white rounded-xl border border-slate-200 shadow-xl z-50 space-y-0.5 origin-top-right"
+                  className="absolute right-0 top-full mt-2.5 w-72 p-2 bg-white rounded-2xl border border-slate-200 shadow-[0_24px_50px_-16px_rgba(15,23,42,0.28)] z-50 space-y-0.5 origin-top-right"
                 >
                   <motion.a
                     whileHover={{ x: 3 }}
@@ -529,7 +529,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* Quick-nav strip (below xl only): primary nav is hidden there,
           so the main sections stay visible and one tap away. */}
       <nav className="xl:hidden border-t border-slate-200/80 bg-white" aria-label="Quick Navigation">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center gap-2 overflow-x-auto scrollbar-none">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-2 overflow-x-auto scrollbar-none">
           {quickLinks.map((link) => {
             const active =
               currentPage === link.id ||
@@ -542,7 +542,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 href={link.href}
                 onClick={(e) => handleNavClick(link.id, e)}
                 aria-current={active ? 'page' : undefined}
-                className={`inline-flex items-center min-h-[44px] px-3.5 rounded-full border text-[13px] whitespace-nowrap shrink-0 transition-colors ${
+                className={`inline-flex items-center min-h-[44px] px-4 rounded-full border text-[13px] whitespace-nowrap shrink-0 transition-colors shadow-xs ${
                   active
                     ? 'bg-blue-50 text-blue-800 border-blue-200 font-semibold'
                     : 'bg-slate-50 text-slate-700 border-slate-200 font-medium hover:bg-slate-100 hover:text-slate-950'

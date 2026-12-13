@@ -110,7 +110,7 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
       }}
       whileHover={{ y: -5 }}
       onPointerMove={handlePointerMove}
-      className={`celestial-top-glint group relative overflow-hidden card-celestial border rounded-2xl p-5 flex flex-col justify-between gap-4 ${
+      className={`celestial-top-glint group relative overflow-hidden card-celestial border rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4 ${
         isSelected
           ? 'border-blue-600 ring-2 ring-blue-600/20 bg-blue-50/40'
           : 'border-slate-200/80 hover:border-sky-400/70'
@@ -127,7 +127,7 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
             <div
-              className={`w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-3 shadow-2xs ${fmtVisual.box}`}
+              className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-3 shadow-2xs ${fmtVisual.box}`}
             >
               {fmtVisual.icon}
             </div>
@@ -153,7 +153,7 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
           </label>
         </div>
 
-        <h3 className="font-semibold text-slate-900 text-sm sm:text-[15px] leading-snug line-clamp-2 group-hover:text-blue-700 transition-colors">
+        <h3 className="font-semibold text-slate-900 text-[15px] sm:text-base leading-snug line-clamp-2 group-hover:text-blue-700 transition-colors">
           <a
             href={docHref}
             onClick={(e) => {
@@ -192,7 +192,7 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
             whileTap={{ scale: 0.94 }}
             type="button"
             onClick={() => onPreview(resource)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-white/90 hover:bg-blue-50/70 text-slate-700 hover:text-blue-700 transition-colors cursor-pointer border border-slate-200/90 hover:border-blue-300 whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-white/90 hover:bg-blue-50/70 text-slate-700 hover:text-blue-700 text-sm font-medium transition-colors cursor-pointer border border-slate-200/90 hover:border-blue-300 whitespace-nowrap"
           >
             <Eye className="w-3.5 h-3.5 text-slate-500" />
             <span>Preview</span>
@@ -218,7 +218,7 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
           type="button"
           disabled={isDownloading}
           onClick={() => onDownload(resource)}
-          className="btn-shimmer group/dl inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] text-xs font-semibold rounded-xl bg-[#0B1526] hover:bg-blue-700 text-white transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap shadow-xs"
+          className="btn-shimmer group/dl inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] text-sm font-semibold rounded-xl bg-[#0B1526] hover:bg-blue-700 text-white transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap shadow-sm"
         >
           <Download className="w-3.5 h-3.5 transition-transform duration-200 group-hover/dl:translate-y-0.5" />
           <span>{isDownloading ? 'Preparing download...' : 'Download'}</span>

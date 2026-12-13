@@ -107,9 +107,9 @@ export const FilterBar: React.FC<FilterBarProps> = ({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.36, ease: EASE_OUT_EXPO }}
-      className="surface-frosted border border-slate-200/90 rounded-2xl lg:sticky lg:top-[66px] z-20 shadow-[0_12px_28px_-14px_rgba(15,23,42,0.14)]"
+      className="surface-frosted border border-slate-200/90 rounded-3xl lg:sticky lg:top-[76px] xl:top-[84px] z-20 shadow-[0_12px_28px_-14px_rgba(15,23,42,0.14)]"
     >
-      <div className="py-3 px-4 sm:px-5">
+      <div className="py-3.5 px-4 sm:px-5">
       <div className="flex flex-col gap-3">
         {/* Filters Selectors: full-width first row. Keeping the count /
             per-page controls in their own row below prevents that meta
@@ -125,7 +125,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             <select
               value={filters.course}
               onChange={(e) => onFilterChange({ ...filters, course: e.target.value })}
-              className="h-11 w-full xl:w-auto xl:max-w-[220px] appearance-none celestial-input text-slate-800 text-xs font-semibold rounded-xl pl-3 pr-8 cursor-pointer truncate"
+              className="h-12 w-full xl:w-auto xl:max-w-[220px] appearance-none celestial-input text-slate-800 text-xs font-semibold rounded-xl pl-3 pr-8 cursor-pointer truncate"
               aria-label="Filter by course"
             >
               <option value="">All Courses ({courses.length})</option>
@@ -143,7 +143,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             <select
               value={filters.type}
               onChange={(e) => onFilterChange({ ...filters, type: e.target.value })}
-              className="h-11 w-full xl:w-auto appearance-none celestial-input text-slate-800 text-xs font-semibold rounded-xl pl-3 pr-8 cursor-pointer truncate"
+              className="h-12 w-full xl:w-auto appearance-none celestial-input text-slate-800 text-xs font-semibold rounded-xl pl-3 pr-8 cursor-pointer truncate"
               aria-label="Filter by type"
             >
               {resourceTypes.map((t) => (
@@ -160,7 +160,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             <select
               value={filters.format}
               onChange={(e) => onFilterChange({ ...filters, format: e.target.value })}
-              className="h-11 w-full xl:w-auto appearance-none celestial-input text-slate-800 text-xs font-semibold rounded-xl pl-3 pr-8 cursor-pointer truncate"
+              className="h-12 w-full xl:w-auto appearance-none celestial-input text-slate-800 text-xs font-semibold rounded-xl pl-3 pr-8 cursor-pointer truncate"
               aria-label="Filter by format"
             >
               {formats.map((f) => (
@@ -180,7 +180,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             whileTap={{ scale: 0.94 }}
             type="button"
             onClick={() => onFilterChange({ ...filters, solvedOnly: !filters.solvedOnly })}
-            className={`h-11 inline-flex items-center justify-center xl:justify-start gap-1.5 px-3 text-xs font-semibold rounded-xl transition-all cursor-pointer border whitespace-nowrap ${
+            className={`h-12 inline-flex items-center justify-center xl:justify-start gap-1.5 px-3 text-xs font-semibold rounded-xl transition-all cursor-pointer border whitespace-nowrap ${
               filters.solvedOnly
                 ? 'bg-blue-700 border-blue-700 text-white shadow-xs'
                 : 'bg-white/95 border-slate-200/90 text-slate-700 hover:bg-sky-50/70 hover:border-sky-300'
@@ -206,7 +206,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             whileTap={{ scale: 0.94 }}
             type="button"
             onClick={() => onFilterChange({ ...filters, pastPapersOnly: !filters.pastPapersOnly })}
-            className={`h-11 inline-flex items-center justify-center xl:justify-start gap-1.5 px-3 text-xs font-semibold rounded-xl transition-all cursor-pointer border whitespace-nowrap ${
+            className={`h-12 inline-flex items-center justify-center xl:justify-start gap-1.5 px-3 text-xs font-semibold rounded-xl transition-all cursor-pointer border whitespace-nowrap ${
               filters.pastPapersOnly
                 ? 'bg-blue-700 border-blue-700 text-white shadow-xs'
                 : 'bg-white/95 border-slate-200/90 text-slate-700 hover:bg-sky-50/70 hover:border-sky-300'
@@ -232,7 +232,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             whileTap={{ scale: 0.94 }}
             type="button"
             onClick={handleToggleMcq}
-            className={`h-11 inline-flex items-center justify-center xl:justify-start gap-1.5 px-3 text-xs font-semibold rounded-xl transition-all cursor-pointer border whitespace-nowrap ${
+            className={`h-12 inline-flex items-center justify-center xl:justify-start gap-1.5 px-3 text-xs font-semibold rounded-xl transition-all cursor-pointer border whitespace-nowrap ${
               isMcqActive
                 ? 'bg-blue-700 border-blue-700 text-white shadow-xs'
                 : 'bg-white/95 border-slate-200/90 text-slate-700 hover:bg-sky-50/70 hover:border-sky-300'
@@ -263,7 +263,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                 whileTap={{ scale: 0.94 }}
                 type="button"
                 onClick={handleReset}
-                className="h-11 inline-flex items-center justify-center xl:justify-start gap-1 px-3 text-xs font-semibold text-rose-700 hover:text-rose-800 bg-rose-50 hover:bg-rose-100 rounded-xl transition-colors cursor-pointer border border-rose-200 whitespace-nowrap"
+                className="h-12 inline-flex items-center justify-center xl:justify-start gap-1 px-3 text-xs font-semibold text-rose-700 hover:text-rose-800 bg-rose-50 hover:bg-rose-100 rounded-xl transition-colors cursor-pointer border border-rose-200 whitespace-nowrap"
                 title="Reset all filters"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
