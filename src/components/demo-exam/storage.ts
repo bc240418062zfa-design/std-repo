@@ -3,13 +3,15 @@ import {
   DEMO_EXAM_RESTORE_MAX_AGE_MS,
   DEMO_EXAM_STORAGE_KEYS,
 } from './config';
-import type { DemoExamQuestion, DemoExamTerm } from './data';
+import type { DemoExamMode, DemoExamQuestion, DemoExamTerm } from './data';
 
 export interface DemoExamHistoryEntry {
   username: string;
   courseCode: string;
   courseTitle: string;
   term: DemoExamTerm;
+  /** Absent on entries saved before Full Practice existed (= demo). */
+  mode?: DemoExamMode;
   /** ISO timestamp of finishing. */
   date: string;
   earned: number;
@@ -30,6 +32,8 @@ export interface DemoExamProgress {
   courseCode: string;
   courseTitle: string;
   term: DemoExamTerm;
+  /** Absent on progress saved before Full Practice existed (= demo). */
+  mode?: DemoExamMode;
   questions: DemoExamQuestion[];
   currentIndex: number;
   savedAnswers: Record<number, number>;

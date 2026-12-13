@@ -22,6 +22,14 @@ import { DEMO_EXAM_QUESTION_COUNT } from './config';
 
 export type DemoExamTerm = 'midterm' | 'finalterm';
 
+/**
+ * demo = 28-question VU-pattern paper sampled from the pool;
+ * full = Full Practice — EVERY unique MCQ in the subject+term pool
+ * (user order 13 Dec 2026: mids/finals ki tayyari walay ko sab ke sab
+ * MCQs milne chahiyein, sirf 28 de kar nahi tarkana).
+ */
+export type DemoExamMode = 'demo' | 'full';
+
 export interface DemoExamSubject {
   courseCode: string;
   courseTitle: string;
@@ -29,6 +37,9 @@ export interface DemoExamSubject {
   finalCount: number;
   /** Exact midterm lecture cutoff when known, else null (half split). */
   midCutUnit: number | null;
+  /** Distinct question texts in each pool = Full Practice session size. */
+  midUniqueCount: number;
+  finalUniqueCount: number;
 }
 
 export interface DemoExamQuestion {
@@ -40,7 +51,7 @@ export interface DemoExamQuestion {
   correctIndex: number;
 }
 
-type IndexRow = [string, string, number, number, number | null];
+type IndexRow = [string, string, number, number, number | null, number?, number?];
 
 let indexPromise: Promise<DemoExamSubject[]> | null = null;
 
@@ -53,12 +64,14 @@ export function loadDemoExamSubjects(): Promise<DemoExamSubject[]> {
         return res.json() as Promise<IndexRow[]>;
       })
       .then((rows) =>
-        rows.map(([courseCode, courseTitle, midCount, finalCount, midCutUnit]) => ({
+        rows.map(([courseCode, courseTitle, midCount, finalCount, midCutUnit, midUniqueCount, finalUniqueCount]) => ({
           courseCode,
           courseTitle,
           midCount,
           finalCount,
           midCutUnit: midCutUnit ?? null,
+          midUniqueCount: midUniqueCount ?? midCount,
+          finalUniqueCount: finalUniqueCount ?? finalCount,
         })),
       )
       .catch((err) => {
@@ -71,6 +84,11 @@ export function loadDemoExamSubjects(): Promise<DemoExamSubject[]> {
 
 export function subjectTermCount(subject: DemoExamSubject, term: DemoExamTerm): number {
   return term === 'midterm' ? subject.midCount : subject.finalCount;
+}
+
+/** Full Practice session size: every distinct question text in the pool. */
+export function subjectTermUniqueCount(subject: DemoExamSubject, term: DemoExamTerm): number {
+  return term === 'midterm' ? subject.midUniqueCount : subject.finalUniqueCount;
 }
 
 /**
@@ -175,4 +193,22 @@ export function sampleQuestions(usable: DemoExamQuestion[]): DemoExamQuestion[] 
     if (picked.length >= DEMO_EXAM_QUESTION_COUNT) break;
   }
   return picked;
+}
+
+/**
+ * Full Practice paper: EVERY unique question in the subject+term pool,
+ * in dataset (lecture) order so a student can work through the whole
+ * syllabus systematically. Repeated question texts appear once — the
+ * first occurrence, words verbatim — so the session size equals the
+ * unique count shown on the mode choice. Nothing is withheld.
+ */
+export function fullPoolQuestions(usable: DemoExamQuestion[]): DemoExamQuestion[] {
+  const seen = new Set<string>();
+  const out: DemoExamQuestion[] = [];
+  for (const q of usable) {
+    if (seen.has(q.question)) continue;
+    seen.add(q.question);
+    out.push(q);
+  }
+  return out;
 }
