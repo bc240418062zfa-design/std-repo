@@ -65,10 +65,7 @@ import {
   getMidtermCoursesGrouped,
   getMidtermDocsForCourse
 } from './utils/midtermPrep';
-import { LIBRARY_STATS, TOTAL_RESOURCES_FALLBACK, fmt } from './utils/libraryStats';
-import { HybridLanding } from './components/hybrid/HybridLanding';
-import { HybridMotion } from './components/hybrid/HybridMotion';
-import { CourseInstruments } from './components/hybrid/CourseInstruments';
+import { TOTAL_RESOURCES_FALLBACK } from './utils/libraryStats';
 import {
   BookOpen,
   ExternalLink,
@@ -1330,6 +1327,12 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen flex flex-col bg-celestial-canvas bg-star-dust text-slate-900 font-sans">
+        {/* Subtle fixed ambient ivory-sky and warm brass washes across light sections */}
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden z-0">
+          <div className="absolute -top-40 left-1/4 w-[520px] h-[360px] rounded-full bg-sky-400/[0.055] blur-[110px]" />
+          <div className="absolute top-1/2 -right-32 w-[420px] h-[380px] rounded-full bg-blue-600/[0.045] blur-[120px]" />
+          <div className="absolute -bottom-32 -left-24 w-[420px] h-[340px] rounded-full bg-amber-400/[0.045] blur-[110px]" />
+        </div>
         {/* Top Bar Navigation */}
         <Navbar
           currentPage={currentPage}
@@ -1367,9 +1370,7 @@ export default function App() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
-          id="main-content"
-          tabIndex={-1}
-          className="hybrid-page relative z-10 flex-1 flex flex-col"
+          className="relative z-10 flex-1 flex flex-col"
         >
           {/* 1. Page: Home / Search Catalog */}
           {currentPage === 'home' && (
@@ -1399,17 +1400,6 @@ export default function App() {
                 onOpenSubjective={() => handleSelectSubjectiveSet(null)}
                 onOpenPastPapers={() => handleNavigate('past-papers')}
                 onOpenSimulator={() => handleNavigate('simulator')}
-              />
-
-              <HybridMotion />
-              <CourseInstruments />
-              <HybridLanding
-                onCourseClick={(code) => {
-                  setFilters((prev) => ({ ...prev, course: code }));
-                  setQuery('');
-                  scrollToSearch();
-                }}
-                onNavigate={(page) => handleNavigate(page as AppPage)}
               />
 
               {/* Dual-Track Interactive Exam Studio Showcase (Objective MCQs + Subjective Fast-Learning) */}
@@ -1505,7 +1495,7 @@ export default function App() {
                       <div className="lg:col-span-4 rounded-2xl bg-studio-stage text-white p-6 border border-slate-800 relative overflow-hidden flex flex-col justify-between gap-5 shadow-[0_18px_40px_-15px_rgba(2,6,23,0.55)]">
                         <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-sky-400/60 to-transparent" />
                         <div className="space-y-3 relative z-10">
-                          <div className="text-[12px] font-mono uppercase tracking-wider text-[#7fb069] font-semibold tabular-nums">
+                          <div className="text-[12px] font-mono uppercase tracking-wider text-sky-300 font-semibold tabular-nums">
                             {mcqSets.reduce((acc, s) => acc + s.questions.length, 0).toLocaleString()} Verified Questions · {new Set(mcqSets.map((s) => s.courseCode)).size} Subjects
                           </div>
                           <h3 className="text-xl font-extrabold tracking-tight leading-snug">
@@ -1528,7 +1518,7 @@ export default function App() {
                           <button
                             type="button"
                             onClick={() => setExamStudioTab('subjective')}
-                            className="w-full py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[#c49a4a] text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer"
+                            className="w-full py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-amber-300 text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer"
                           >
                             <span>Switch to Subjective Fast-Learning ({subjectiveSets.reduce((acc, s) => acc + s.questions.length, 0)} Q&amp;As)</span>
                             <Flame className="w-3.5 h-3.5" />
@@ -1604,7 +1594,7 @@ export default function App() {
                       <div className="lg:col-span-4 rounded-2xl bg-studio-stage text-white p-6 border border-slate-800 relative overflow-hidden flex flex-col justify-between gap-5 shadow-[0_18px_40px_-15px_rgba(2,6,23,0.55)]">
                         <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-amber-400/70 to-transparent" />
                         <div className="space-y-3 relative z-10">
-                          <div className="text-[12px] font-mono uppercase tracking-wider text-[#c49a4a] font-semibold tabular-nums">
+                          <div className="text-[12px] font-mono uppercase tracking-wider text-amber-300 font-semibold tabular-nums">
                             {subjectiveSets.length} Starter Studios · {subjectiveSets.reduce((acc, s) => acc + s.questions.length, 0)} High-Yield Prompts · {subjectiveSets.length} Subject Hubs
                           </div>
                           <h3 className="text-xl font-extrabold tracking-tight leading-snug">
@@ -1627,7 +1617,7 @@ export default function App() {
                           <button
                             type="button"
                             onClick={() => setExamStudioTab('mcqs')}
-                            className="w-full py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[#7fb069] text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer"
+                            className="w-full py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sky-300 text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer"
                           >
                             <span>Switch to Objective MCQs ({mcqSets.reduce((acc, s) => acc + s.questions.length, 0).toLocaleString()} Qs)</span>
                             <ListChecks className="w-3.5 h-3.5" />
@@ -1709,10 +1699,6 @@ export default function App() {
                 id="catalog"
                 className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 w-full scroll-mt-[66px]"
               >
-                {/* Catalog section: the sticky filter toolbar is bounded to
-                    this wrapper so it unpins when the catalog ends instead
-                    of overlaying the FAQ/index sections below. */}
-                <div className="relative">
                 {/* Filter Control Surface */}
                 <FilterBar
                   filters={filters}
@@ -1739,7 +1725,7 @@ export default function App() {
                     className="mt-6 rounded-2xl bg-[#0B1526] text-white border border-slate-800 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm"
                   >
                     <div className="space-y-1">
-                      <div className="text-[12px] font-mono font-semibold uppercase tracking-wider text-[#c49a4a]">
+                      <div className="text-[12px] font-mono font-semibold uppercase tracking-wider text-amber-300">
                         Midterm Prep 2026 · Complete Online Question Banks
                       </div>
                       <h2 className="text-lg sm:text-xl font-extrabold text-white">
@@ -1860,6 +1846,7 @@ export default function App() {
                 {filteredResources.length < totalMatchingCount && (
                   <ScrollReveal direction="up" distance={16} className="mt-12 text-center space-y-2">
                     <AnimatedButton
+                      magnetic
                       shimmer
                       type="button"
                       onClick={() => setLimit((prev) => prev + 24)}
@@ -1872,8 +1859,6 @@ export default function App() {
                     </p>
                   </ScrollReveal>
                 )}
-                </div>
-                {/* /Catalog section (sticky toolbar bound) */}
 
                 <CelestialDivider className="mt-12" />
 
@@ -2214,9 +2199,10 @@ export default function App() {
                 >
                   <CelestialOrbitalRings compact />
                   <div className="absolute inset-0 bg-academic-grid opacity-30 pointer-events-none" aria-hidden="true" />
+                  <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-sky-400/50 to-transparent" aria-hidden="true" />
 
                   <div className="lg:col-span-7 relative z-10 space-y-4">
-                    <div className="text-xs font-mono font-semibold uppercase tracking-wider text-[#c49a4a]">
+                    <div className="text-xs font-mono font-semibold uppercase tracking-wider text-amber-300">
                       Curriculum Archive · {courses.length} Accredited Subjects
                     </div>
                     <h3
@@ -2230,6 +2216,7 @@ export default function App() {
                     </p>
                     <div className="pt-1 flex flex-wrap items-center gap-3">
                       <AnimatedButton
+                        magnetic
                         shimmer
                         type="button"
                         onClick={() => handleNavigate('courses')}
@@ -2249,20 +2236,19 @@ export default function App() {
                   </div>
 
                   <div className="lg:col-span-5 relative z-10">
-                    <figure className="hybrid-plate">
-                      <div className="relative aspect-video overflow-hidden">
-                        <img
-                          src={observatoryArt}
-                          alt="Architectural illustration of MIHORA Academic Study Observatory"
-                          referrerPolicy="no-referrer"
-                          loading="lazy"
-                        />
+                    <div className="relative aspect-video rounded-2xl overflow-hidden border border-white/15 bg-[#081226] shadow-2xl">
+                      <img
+                        src={observatoryArt}
+                        alt="Architectural illustration of MIHORA Academic Study Observatory"
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 px-3.5 py-2 bg-gradient-to-t from-[#050B18]/90 via-[#050B18]/50 to-transparent flex items-center justify-between text-[12px] font-mono text-slate-200">
+                        <span>MIHORA VU ARCHIVE</span>
+                        <span className="text-amber-300 tabular-nums">{displayTotalResources.toLocaleString()} FILES</span>
                       </div>
-                      <figcaption className="hybrid-plate-caption">
-                        <span>PLATE I · MIHORA VU ARCHIVE</span>
-                        <span className="tabular-nums">{displayTotalResources.toLocaleString()} FILES</span>
-                      </figcaption>
-                    </figure>
+                    </div>
                   </div>
                 </ScrollReveal>
               </main>
@@ -2285,7 +2271,7 @@ export default function App() {
                 onClick={(e) => { e.preventDefault(); handleOpenStudyGuidesHub(); }}
                 className="inline-flex items-center gap-2 px-4 py-2.5 bg-blue-700 text-white font-bold rounded-xl text-sm shadow-sm hover:bg-blue-800"
               >
-                <BookOpen className="w-4 h-4" /> {fmt(LIBRARY_STATS.guides)} Midterm Study Guides — one per subject →
+                <BookOpen className="w-4 h-4" /> 391 Midterm Study Guides — one per subject →
               </a>
             </div>
             <PrepHubPage
@@ -2532,7 +2518,7 @@ export default function App() {
         {/* Clean Institutional Celestial Footer */}
         <footer className={`relative bg-studio-stage text-white border-t border-slate-800 mt-20 pt-14 ${selectedRLHs.size > 0 ? 'pb-36 sm:pb-28' : 'pb-12'} overflow-hidden`}>
           <CelestialStarfield density={0.45} interactive={false} />
-          <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#c49a4a]/60 to-transparent" aria-hidden="true" />
+          <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-sky-400/50 to-transparent" aria-hidden="true" />
           <div className="absolute inset-0 bg-academic-grid opacity-30 pointer-events-none" />
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -2541,24 +2527,6 @@ export default function App() {
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10"
           >
-            {/* Colophon (F7) + footer drawer label (103-7): brass rule,
-                Cormorant italic sign-off, course totals third printing
-                from the register. */}
-            <div className="hybrid-colophon">
-              <span className="hybrid-label-holder hybrid-footer-drawer-label">
-                Drawer · MIHORA Study Library
-              </span>
-              <div className="hybrid-colophon-rule" aria-hidden="true" />
-              <p className="hybrid-colophon-signoff">
-                Plotted, sighted and corrected by hand — sail well, and sit the paper calm.
-              </p>
-              <p className="hybrid-colophon-totals hybrid-mono">
-                {fmt(LIBRARY_STATS.packMcqs)} MCQs · {fmt(LIBRARY_STATS.packs)} packs ·{' '}
-                {fmt(LIBRARY_STATS.courses)} courses · {fmt(LIBRARY_STATS.guides)} guides ·{' '}
-                {fmt(LIBRARY_STATS.documents)} documents
-              </p>
-              <p className="hybrid-colophon-edition">Colophon · Celestial chart × seed drawer</p>
-            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
               <div className="space-y-3">
                 <MihoraLogo variant="white" size="md" />
@@ -2592,7 +2560,7 @@ export default function App() {
                       }}
                       className="hover:text-white transition-colors"
                     >
-                      Search {fmt(displayTotalResources)}+ Documents
+                      Search 28,328+ Documents
                     </a>
                   </li>
                   <li>
@@ -2658,7 +2626,7 @@ export default function App() {
                         e.preventDefault();
                         handleNavigate('prep-hub');
                       }}
-                      className="hover:text-white transition-colors font-semibold text-[#c49a4a]"
+                      className="hover:text-white transition-colors font-semibold text-amber-300"
                     >
                       Prep Hub ({getAllMidtermPrepEntries().length.toLocaleString()} Packs)
                     </a>
@@ -2670,9 +2638,9 @@ export default function App() {
                         e.preventDefault();
                         handleOpenStudyGuidesHub();
                       }}
-                      className="hover:text-white transition-colors font-medium text-[#7fb069]"
+                      className="hover:text-white transition-colors font-medium text-sky-300"
                     >
-                      Midterm Study Guides ({fmt(LIBRARY_STATS.guides)} Subjects)
+                      Midterm Study Guides (391 Subjects)
                     </a>
                   </li>
                   <li>
@@ -2682,7 +2650,7 @@ export default function App() {
                         e.preventDefault();
                         handleSelectMcqSet(null);
                       }}
-                      className="hover:text-white transition-colors font-medium text-[#7fb069]"
+                      className="hover:text-white transition-colors font-medium text-sky-300"
                     >
                       Interactive Subject MCQ Pages
                     </a>
@@ -2694,7 +2662,7 @@ export default function App() {
                         e.preventDefault();
                         handleSelectSubjectiveSet(null);
                       }}
-                      className="hover:text-white transition-colors font-medium text-[#c49a4a]"
+                      className="hover:text-white transition-colors font-medium text-amber-300"
                     >
                       Subjective Fast-Learning Studios
                     </a>
@@ -2876,7 +2844,7 @@ export default function App() {
                       href="/llms.txt"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-white transition-colors font-mono text-[12px] text-[#c49a4a]"
+                      className="hover:text-white transition-colors font-mono text-[12px] text-amber-300"
                     >
                       LLMs.txt (GEO Index)
                     </a>
@@ -2929,10 +2897,10 @@ export default function App() {
                               e.preventDefault();
                               handleSelectCourse(c.code);
                             }}
-                            className="p-2 rounded-lg bg-[#0B1526] hover:bg-slate-800 border border-slate-800 hover:border-[#c49a4a]/60 text-slate-300 hover:text-white transition-colors block text-left"
+                            className="p-2 rounded-lg bg-[#0B1526] hover:bg-slate-800 border border-slate-800 hover:border-blue-500/40 text-slate-300 hover:text-white transition-colors block text-left"
                             title={`${c.code} - ${c.title}`}
                           >
-                            <div className="font-mono font-semibold text-[#c49a4a] text-[12px]">
+                            <div className="font-mono font-semibold text-amber-300 text-[12px]">
                               {c.code}
                             </div>
                             <div className="text-[12px] text-slate-300 line-clamp-1">
@@ -2959,10 +2927,7 @@ export default function App() {
         </footer>
 
         {/* Circular Scroll-Progress Back-to-Top Floating Button */}
-        <FloatingScrollTop
-          liftForBar={selectedRLHs.size > 0}
-          liftForCompass={currentPage === 'home'}
-        />
+        <FloatingScrollTop liftForBar={selectedRLHs.size > 0} />
       </div>
     </MotionConfig>
   );

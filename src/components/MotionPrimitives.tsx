@@ -246,10 +246,6 @@ export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
 
   useEffect(() => {
     if (!isInView) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setDisplayValue(value);
-      return;
-    }
     const controls = animate(0, value, {
       duration,
       ease: [0.16, 1, 0.3, 1],
@@ -260,16 +256,9 @@ export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
 
   return (
     <span ref={ref} className={`tabular-nums ${className}`}>
-      <span aria-hidden="true">
-        {prefix}
-        {displayValue.toLocaleString()}
-        {suffix}
-      </span>
-      <span className="sr-only">
-        {prefix}
-        {value.toLocaleString()}
-        {suffix}
-      </span>
+      {prefix}
+      {displayValue.toLocaleString()}
+      {suffix}
     </span>
   );
 };
@@ -346,15 +335,9 @@ export const CourseMarquee: React.FC<CourseMarqueeProps> = ({ items, onSelectCou
 
 interface FloatingScrollTopProps {
   liftForBar?: boolean;
-  // Homepage only: the fixed compass widget (CourseInstruments) owns the
-  // bottom-right corner, so the button sits above it instead of on it.
-  liftForCompass?: boolean;
 }
 
-export const FloatingScrollTop: React.FC<FloatingScrollTopProps> = ({
-  liftForBar = false,
-  liftForCompass = false
-}) => {
+export const FloatingScrollTop: React.FC<FloatingScrollTopProps> = ({ liftForBar = false }) => {
   const { scrollY, scrollYProgress } = useScroll();
   const [visible, setVisible] = useState(false);
 
@@ -400,9 +383,7 @@ export const FloatingScrollTop: React.FC<FloatingScrollTopProps> = ({
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Scroll back to top"
           title="Back to top"
-          className={`fixed right-4 sm:right-5 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#060D1F]/95 hover:bg-blue-700 text-white shadow-[0_10px_30px_-6px_rgba(37,99,235,0.45)] border border-sky-400/25 backdrop-blur-md flex items-center justify-center cursor-pointer transition-colors ${
-            liftForCompass ? 'scroll-top-compass-lift' : 'bottom-4 sm:bottom-5'
-          }`}
+          className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#060D1F]/95 hover:bg-blue-700 text-white shadow-[0_10px_30px_-6px_rgba(37,99,235,0.45)] border border-sky-400/25 backdrop-blur-md flex items-center justify-center cursor-pointer transition-colors"
         >
           <svg
             width="48"

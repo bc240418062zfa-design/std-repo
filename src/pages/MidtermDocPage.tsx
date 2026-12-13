@@ -22,8 +22,6 @@ import {
   X,
 } from 'lucide-react';
 import { MasteryRing, QuizOption, QuizFeedback, QuizProgress, QuizResults, QuizReveal, QuizShell } from '../components/quiz';
-import { CelestialOrbitalRings, CelestialStarfield } from '../components/CelestialBackdrop';
-import { HybridMotion } from '../components/hybrid/HybridMotion';
 import type { QuizOptionState, QuizTopicBreakdown } from '../components/quiz';
 import { MidtermDocPayload } from '../types/midterm';
 import { NotFoundPage } from './NotFoundPage';
@@ -71,19 +69,6 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
     () => (entry ? getPastPaperDocLinks(entry.courseCode) : []),
     [entry]
   );
-  // Neighbouring packs in filename order — the detail page's two-leg
-  // mini-route exits (Celestial detail map), computed from the index.
-  const neighbouringPacks = useMemo(() => {
-    if (!entry) return { prev: null, next: null };
-    const sorted = [...getAllMidtermPrepEntries()].sort((a, b) =>
-      a.filename.localeCompare(b.filename)
-    );
-    const idx = sorted.findIndex((e) => e.filename === entry.filename);
-    return {
-      prev: idx > 0 ? sorted[idx - 1] : null,
-      next: idx >= 0 && idx < sorted.length - 1 ? sorted[idx + 1] : null
-    };
-  }, [entry]);
 
   const [docData, setDocData] = useState<MidtermDocPayload | null>(() =>
     entry ? readInlineSsrMidtermDoc(entry.dataKey) : null
@@ -376,12 +361,11 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
   const topicsList = docData?.topics?.length ? docData.topics : entry.topics;
 
   return (
-    <div className="pack-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-7">
-      <HybridMotion />
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-7">
       {/* Dark Observatory Document Header */}
-      <header className="pack-header hybrid-chart-frame hybrid-sight relative overflow-hidden bg-studio-stage text-white p-5 pt-12 sm:p-8 sm:pt-14">
-        <CelestialStarfield density={0.45} safeLabels />
-        <CelestialOrbitalRings compact />
+      <header className="relative overflow-hidden rounded-3xl bg-studio-stage text-white border border-slate-800 p-5 sm:p-8 shadow-[0_20px_50px_-15px_rgba(4,8,20,0.65)]">
+        <div className="absolute inset-0 bg-academic-grid opacity-30 pointer-events-none" aria-hidden="true" />
+        <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-sky-400/50 to-transparent" aria-hidden="true" />
 
         <div className="relative z-10 space-y-4 sm:space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -391,13 +375,13 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                 e.preventDefault();
                 onOpenMidtermHub();
               }}
-              className="hybrid-label-holder pack-breadcrumb min-h-[44px] cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300 hover:text-white transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Prep Hub</span>
             </a>
 
-            <div className="pack-readout hybrid-mono">
+            <div className="text-[12px] font-mono font-semibold text-amber-300 uppercase tracking-wider tabular-nums">
               {entry.courseCode} · {entry.term === 'finalterm' ? 'FINALTERM MCQS BANK' : isMcq ? 'OBJECTIVE MCQS BANK' : 'SOLVED SUBJECTIVE Q&AS'} · {entry.itemCount}{' '}
               {isMcq ? 'QUESTIONS' : 'SOLVED Q&AS'}{entry.pageCount > 0 ? ` · ${entry.pageCount} PAGES` : ''}
             </div>
@@ -406,48 +390,21 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
           <div className="space-y-2">
             <h1
               data-speakable="true"
-              className="hybrid-display text-3xl sm:text-5xl text-[#f7efdb] leading-[1.08]"
+              className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight"
               style={{ textWrap: 'balance' }}
             >
               {entry.courseCode} — {entry.courseTitle}:{' '}
-              <span className="italic text-[var(--brass-bright)]">
+              <span className={isMcq ? 'text-sky-300' : 'text-amber-300'}>
                 {entry.term === 'finalterm' ? 'Finalterm Important MCQs' : isMcq ? 'Midterm Important MCQs' : 'Midterm Important Subjective (Solved)'}
               </span>
             </h1>
-            <p className="text-sm sm:text-base text-[#e6dcc0] max-w-3xl leading-relaxed">
-              Department: <strong className="text-[#f7efdb]">{entry.faculty}</strong>. Complete extracted{' '}
+            <p className="text-sm text-slate-300 max-w-3xl leading-relaxed">
+              Department: <strong className="text-white">{entry.faculty}</strong>. Complete extracted{' '}
               {isMcq
                 ? 'multiple-choice question bank with verified bold answer keys and interactive self-test mode.'
                 : 'solved midterm subjective questions and model answers organized by syllabus topic.'}
             </p>
           </div>
-
-          {/* Catalogue entry: the pack as a chart sheet / enlarged seed
-              packet. Every figure is computed from the entry and the
-              loaded payload — no invented coordinates or counts. */}
-          <table className="pack-register-table">
-            <caption>Catalogue entry · {entry.courseCode} pack register</caption>
-            <tbody>
-              <tr>
-                <th scope="row">Course</th>
-                <td>{entry.courseCode} — {entry.courseTitle}</td>
-                <th scope="row">Faculty</th>
-                <td>{entry.faculty}</td>
-              </tr>
-              <tr>
-                <th scope="row">Term</th>
-                <td>{entry.term === 'finalterm' ? 'Finalterm' : 'Midterm'}</td>
-                <th scope="row">Pack</th>
-                <td>{isMcq ? 'Important MCQs' : 'Subjective (Solved)'}</td>
-              </tr>
-              <tr>
-                <th scope="row">{isMcq ? 'Questions' : 'Solved Q&As'}</th>
-                <td>{entry.itemCount.toLocaleString()}</td>
-                <th scope="row">Topics</th>
-                <td>{topicsList.length.toLocaleString()}{entry.pageCount > 0 ? ` · ${entry.pageCount.toLocaleString()} pages` : ''}</td>
-              </tr>
-            </tbody>
-          </table>
 
           {/* Action Toolbar — one horizontally scrollable row on phones
               (was 3 wrapped rows of 44px buttons = ~140px of hero height) */}
@@ -459,12 +416,12 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                   e.preventDefault();
                   onOpenMidtermDoc(siblingEntry.filename);
                 }}
-                className="pack-action pack-action--primary"
+                className="inline-flex shrink-0 items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-white hover:bg-sky-50 text-slate-950 text-sm font-bold transition-colors shadow-xs"
               >
                 {siblingEntry.kind === 'mcqs' ? (
-                  <ListChecks className="w-4 h-4 text-[var(--germ-deep)]" />
+                  <ListChecks className="w-4 h-4 text-blue-700" />
                 ) : (
-                  <FileText className="w-4 h-4 text-[var(--brass-deep)]" />
+                  <FileText className="w-4 h-4 text-amber-700" />
                 )}
                 <span>
                   Switch to {siblingEntry.kind === 'mcqs' ? `${siblingEntry.term === 'finalterm' ? 'Finalterm' : 'Midterm'} Important MCQs (${siblingEntry.itemCount})` : `Solved Subjective (${siblingEntry.itemCount})`}
@@ -476,7 +433,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
             <a
               href={`/midterm-data/${encodeURIComponent(entry.dataKey)}.json`}
               download={`${entry.dataKey}.json`}
-              className="pack-action pack-action--brass"
+              className="inline-flex shrink-0 items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download Questions (.json)</span>
@@ -485,7 +442,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
             <button
               type="button"
               onClick={handleCopyLink}
-              className="pack-action pack-action--ghost"
+              className="inline-flex shrink-0 items-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 text-sm font-semibold transition-colors cursor-pointer"
             >
               {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Share2 className="w-3.5 h-3.5" />}
               <span>{copiedLink ? 'Link Copied' : 'Copy Share Link'}</span>
@@ -495,7 +452,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
               type="button"
               onClick={handleDownloadNotesPdf}
               disabled={!docData || downloadingPdf || notesCount === 0}
-              className="pack-action pack-action--ghost disabled:opacity-50 disabled:cursor-not-allowed"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {downloadingPdf ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
               <span>{downloadingPdf ? 'Preparing PDF…' : 'Download Notes (.pdf)'}</span>
@@ -507,13 +464,13 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                 e.preventDefault();
                 onSelectCourse(entry.courseCode);
               }}
-              className="pack-action pack-action--ghost"
+              className="inline-flex shrink-0 items-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-sky-200 text-sm font-semibold transition-colors"
             >
               <BookOpen className="w-3.5 h-3.5" />
               <span>All {entry.courseCode} Files</span>
             </a>
           </div>
-          {pdfError && <p className="pack-pdf-error" role="alert">{pdfError}</p>}
+          {pdfError && <p className="text-xs text-rose-300 pt-2">{pdfError}</p>}
         </div>
       </header>
 
@@ -527,10 +484,10 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
             type="button"
             onClick={() => setMobileRailOpen((v) => !v)}
             aria-expanded={mobileRailOpen}
-            className="pack-rail-toggle lg:hidden"
+            className="lg:hidden w-full min-h-[44px] px-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex items-center justify-between text-xs font-bold text-slate-900 cursor-pointer"
           >
             <span className="flex items-center gap-2">
-              <SlidersHorizontal className="w-4 h-4 text-[var(--germ-deep)]" />
+              <SlidersHorizontal className="w-4 h-4 text-blue-700" />
               <span>Study Controls &amp; Topics</span>
             </span>
             <ChevronDown
@@ -539,11 +496,13 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
           </button>
           <div className={`${mobileRailOpen ? 'block' : 'hidden'} lg:block space-y-4`}>
           {/* Study Mode Control Card */}
-          <div className="hybrid-borrow-slip prep-filter-slip pack-rail-card p-4 sm:p-5 space-y-4">
+          <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 space-y-4 shadow-xs">
             <div className="flex items-center justify-between">
-              <span className="hybrid-label-holder">Study Controls</span>
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500">
+                Study Controls
+              </span>
               {isMcq && mcqMode === 'quiz' && (
-                <span className="hybrid-mono text-xs font-bold text-[var(--germ-deep)] dark:text-[#9fc48d] tabular-nums">
+                <span className="text-xs font-mono font-bold text-blue-700 tabular-nums">
                   Score: {quizStats.correct}/{quizStats.answered} ({quizStats.accuracy}%)
                 </span>
               )}
@@ -551,14 +510,14 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
 
             {isMcq ? (
               <div className="space-y-2.5">
-                <div className="prep-switcher grid grid-cols-2 gap-1 p-1">
+                <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 border border-slate-200">
                   <button
                     type="button"
                     onClick={() => setMcqMode('study')}
                     className={`py-2 px-2.5 min-h-[44px] rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                       mcqMode === 'study'
-                        ? 'prep-switcher-active'
-                        : 'text-[var(--ink-soft)] hover:text-[var(--ink)] dark:text-[#b9c5d8]'
+                        ? 'bg-[#0B1526] text-white shadow-xs'
+                        : 'text-slate-600 hover:text-slate-950'
                     }`}
                   >
                     Study Key View
@@ -568,8 +527,8 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                     onClick={() => setMcqMode('quiz')}
                     className={`py-2 px-2.5 min-h-[44px] rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                       mcqMode === 'quiz'
-                        ? 'prep-switcher-active'
-                        : 'text-[var(--ink-soft)] hover:text-[var(--ink)] dark:text-[#b9c5d8]'
+                        ? 'bg-blue-700 text-white shadow-xs'
+                        : 'text-slate-600 hover:text-slate-950'
                     }`}
                   >
                     Self-Test Quiz
@@ -578,7 +537,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
 
                 {mcqMode === 'quiz' && (
                   <>
-                    <div className="flex items-center justify-between pt-1 text-xs text-[var(--ink-soft)] dark:text-[#b9c5d8]">
+                    <div className="flex items-center justify-between pt-1 text-xs text-slate-600">
                       <span className="tabular-nums">
                         Answered {quizStats.answered} of {quizStats.total}
                       </span>
@@ -588,7 +547,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                           setQuizAnswers({});
                           setSelfTestFinished(false);
                         }}
-                        className="pack-text-action"
+                        className="inline-flex items-center gap-1 text-blue-700 hover:underline font-semibold cursor-pointer"
                       >
                         <RotateCcw className="w-3 h-3" />
                         <span>Reset</span>
@@ -598,7 +557,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                       <button
                         type="button"
                         onClick={handleFinishSelfTest}
-                        className="hybrid-start w-full min-h-[44px] justify-center cursor-pointer"
+                        className="w-full min-h-[44px] px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold transition-colors cursor-pointer"
                       >
                         Finish Self-Test — See Results
                       </button>
@@ -608,14 +567,14 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
               </div>
             ) : (
               <div className="space-y-2.5">
-                <div className="prep-switcher grid grid-cols-2 gap-1 p-1">
+                <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 border border-slate-200">
                   <button
                     type="button"
                     onClick={() => setSubMode('transcript')}
                     className={`py-2 px-2.5 min-h-[44px] rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                       subMode === 'transcript'
-                        ? 'prep-switcher-active'
-                        : 'text-[var(--ink-soft)] hover:text-[var(--ink)] dark:text-[#b9c5d8]'
+                        ? 'bg-[#0B1526] text-white shadow-xs'
+                        : 'text-slate-600 hover:text-slate-950'
                     }`}
                   >
                     Full Transcript
@@ -625,8 +584,8 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                     onClick={() => setSubMode('recall')}
                     className={`py-2 px-2.5 min-h-[44px] rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                       subMode === 'recall'
-                        ? 'prep-switcher-active'
-                        : 'text-[var(--ink-soft)] hover:text-[var(--ink)] dark:text-[#b9c5d8]'
+                        ? 'bg-amber-600 text-white shadow-xs'
+                        : 'text-slate-600 hover:text-slate-950'
                     }`}
                   >
                     Recall Flash Mode
@@ -639,7 +598,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                       onClick={() =>
                         setRevealedSubIds(new Set((docData?.subjective || []).map((q) => q.number)))
                       }
-                      className="pack-text-action"
+                      className="inline-flex items-center gap-1 text-blue-700 hover:underline font-semibold cursor-pointer"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span>Reveal All</span>
@@ -647,7 +606,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                     <button
                       type="button"
                       onClick={() => setRevealedSubIds(new Set())}
-                      className="pack-text-action pack-text-action--muted"
+                      className="inline-flex items-center gap-1 text-slate-600 hover:underline font-semibold cursor-pointer"
                     >
                       <EyeOff className="w-3.5 h-3.5" />
                       <span>Hide All</span>
@@ -657,21 +616,21 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                 {/* Subjective mastery — the shared MasteryRing, same system
                     as the MCQ/subjective studios, so the pack page shows
                     mastery progress instead of only a linear bar. */}
-                <div className="hidden lg:flex items-center gap-4 pt-3 border-t border-dashed border-[var(--twine)]">
+                <div className="flex items-center gap-4 pt-2 border-t border-slate-100">
                   <MasteryRing
                     percent={subMasteryPct}
                     size={72}
                     strokeWidth={6}
-                    trackColor="#e2d5b8"
-                    strokeColor={subMasteryPct >= 70 ? '#4c7a3f' : '#a97e2f'}
-                    labelColor="text-[var(--ink)] dark:text-[#f0e7d3]"
-                    sublabel="Mastery"
+                    trackColor="#E2E8F0"
+                    strokeColor={subMasteryPct >= 70 ? '#059669' : '#D97706'}
+                    labelColor="text-slate-950"
+                    sublabel="Revealed"
                   />
                   <div className="min-w-0">
-                    <div className="text-xs font-bold text-[var(--ink)] dark:text-[#f0e7d3] tabular-nums">
+                    <div className="text-xs font-bold text-slate-900 tabular-nums">
                       {subRevealedCount} of {subTotal} answers revealed
                     </div>
-                    <p className="text-[12px] text-[var(--ink-soft)] dark:text-[#b9c5d8] leading-snug">
+                    <p className="text-[12px] text-slate-500 leading-snug">
                       Reveal answers to build mastery — same ring as the MCQ studio.
                     </p>
                   </div>
@@ -681,20 +640,20 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
 
             {/* In-File Search Input */}
             <div className="relative">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--brass-deep)]" />
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Filter questions in this file..."
-                className="hybrid-search-input pack-search-input w-full pl-9 pr-12 py-2.5 min-h-[48px] text-base sm:text-sm"
+                className="w-full pl-9 pr-8 py-2.5 min-h-[44px] rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-blue-700 focus:outline-none text-base sm:text-sm text-slate-900"
                 aria-label="Filter questions inside this midterm file"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-1 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center text-[var(--ink-soft)] hover:text-[var(--vermilion)] cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
                   aria-label="Clear question filter"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -705,17 +664,17 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
 
           {/* Extracted Syllabus Topic Filter */}
           {topicsList.length > 0 && (
-            <div className="hybrid-register pack-rail-card p-4 sm:p-5 space-y-3">
+            <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 space-y-3 shadow-xs">
               <div className="flex items-center justify-between">
-                <h2 className="hybrid-label-holder">
-                  <Layers className="w-3.5 h-3.5 text-[var(--germ-deep)]" />
+                <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                  <Layers className="w-3.5 h-3.5 text-blue-700" />
                   <span>Topics Covered ({topicsList.length})</span>
                 </h2>
                 {selectedTopic !== 'ALL' && (
                   <button
                     type="button"
                     onClick={() => setSelectedTopic('ALL')}
-                    className="pack-text-action"
+                    className="text-[12px] font-semibold text-blue-700 hover:underline cursor-pointer"
                   >
                     Show All
                   </button>
@@ -726,7 +685,11 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setSelectedTopic('ALL')}
-                  className={`pack-topic-row ${selectedTopic === 'ALL' ? 'pack-topic-row--active' : ''}`}
+                  className={`w-full text-left px-3 py-2 min-h-[44px] rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
+                    selectedTopic === 'ALL'
+                      ? 'bg-[#0B1526] text-white'
+                      : 'text-slate-700 hover:bg-slate-100'
+                  }`}
                 >
                   All Syllabus Topics ({entry.itemCount})
                 </button>
@@ -737,7 +700,11 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                       key={topic}
                       type="button"
                       onClick={() => setSelectedTopic(topic)}
-                      className={`pack-topic-row ${active ? 'pack-topic-row--active' : ''}`}
+                      className={`w-full text-left px-3 py-2 min-h-[44px] rounded-lg text-sm transition-colors cursor-pointer leading-snug ${
+                        active
+                          ? 'bg-blue-700 text-white font-semibold'
+                          : 'text-slate-700 hover:bg-slate-100'
+                      }`}
                     >
                       {topic}
                     </button>
@@ -748,23 +715,22 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
           )}
 
           {/* Passing Calculator Link Card */}
-          <div className="hybrid-drawer pack-simulator p-5 pt-3 space-y-2.5">
-            <div className="hybrid-drawer-pull mx-auto mb-3" aria-hidden="true" />
-            <div className="hybrid-mono text-[12px] text-[var(--brass-bright)] uppercase tracking-[0.14em] font-bold">
+          <div className="bg-slate-900 text-white rounded-2xl p-5 space-y-2.5 border border-slate-800">
+            <div className="text-[12px] font-mono text-amber-300 uppercase tracking-wider font-semibold">
               VU 20% Two-Half Rule
             </div>
-            <h2 className="hybrid-display text-xl font-bold leading-snug text-[#f7efdb]">
+            <h2 className="text-sm font-bold leading-snug">
               Check Your {entry.courseCode} Midterm &amp; Final Passing Target
             </h2>
-            <p className="text-xs text-[#e6dcc0] leading-relaxed">
+            <p className="text-xs text-slate-300 leading-relaxed">
               Simulate your quiz, assignment, and midterm marks to calculate the exact Final-Term score needed.
             </p>
             <button
               type="button"
               onClick={() => onNavigate('simulator')}
-              className="hybrid-start w-full min-h-[44px] justify-center cursor-pointer mt-1"
+              className="w-full py-2 px-3 min-h-[44px] rounded-xl bg-white hover:bg-sky-50 text-slate-950 text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer mt-1"
             >
-              <Calculator className="w-3.5 h-3.5 text-[var(--germ-deep)]" />
+              <Calculator className="w-3.5 h-3.5 text-blue-700" />
               <span>Open Passing Simulator</span>
             </button>
           </div>
@@ -772,27 +738,24 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
         </aside>
 
         {/* Complete Question Bank / Transcript Main Column */}
-        <main className="pack-main lg:col-span-8 space-y-4">
+        <main className="lg:col-span-8 space-y-4">
           {loading ? (
-            <div className="pack-loading" aria-busy="true">
-              <div className="pack-skeleton-line pack-skeleton-line--wide" aria-hidden="true" />
-              <div className="pack-skeleton-line" aria-hidden="true" />
-              <div className="pack-skeleton-line pack-skeleton-line--short" aria-hidden="true" />
-              <p className="text-sm font-semibold text-[var(--ink)] dark:text-[#f0e7d3]">
-                Loading full {entry.courseCode} {entry.term === 'finalterm' ? 'finalterm' : 'midterm'} bank...
+            <div className="bg-white border border-slate-200 rounded-2xl p-12 text-center space-y-3">
+              <Loader2 className="w-7 h-7 animate-spin text-blue-700 mx-auto" />
+              <p className="text-sm font-semibold text-slate-800">
+                Loading full {entry.courseCode} midterm bank...
               </p>
             </div>
           ) : error ? (
-            <div className="hybrid-empty-drawer space-y-4">
-              <div className="hybrid-drawer-pull mx-auto" aria-hidden="true" />
-              <div className="w-12 h-12 mx-auto rounded-full border border-[var(--brass)] flex items-center justify-center text-[var(--brass-deep)]">
+            <div className="bg-white border border-slate-200 rounded-2xl p-8 sm:p-10 text-center space-y-4 shadow-xs">
+              <div className="w-12 h-12 mx-auto rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600">
                 <AlertTriangle className="w-6 h-6" />
               </div>
               <div className="space-y-2">
-                <h2 className="hybrid-display text-2xl font-bold text-[var(--ink)] dark:text-[#f0e7d3]">
+                <h2 className="text-lg font-extrabold text-slate-950">
                   Couldn&rsquo;t load this question bank
                 </h2>
-                <p className="text-sm leading-relaxed max-w-md mx-auto">
+                <p className="text-sm text-slate-600 leading-relaxed max-w-md mx-auto">
                   The file couldn&rsquo;t be fetched right now. Your connection
                   may have dropped, or the file is temporarily unavailable.
                   Nothing is lost &mdash; try again, or head back to the hub.
@@ -802,7 +765,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setReloadNonce((n) => n + 1)}
-                  className="hybrid-start w-full sm:w-auto min-h-[48px] justify-center cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0B1526] hover:bg-blue-700 text-white text-sm font-bold transition-colors cursor-pointer"
                 >
                   <RefreshCw className="w-4 h-4" />
                   <span>Try again</span>
@@ -810,7 +773,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                 <button
                   type="button"
                   onClick={onOpenMidtermHub}
-                  className="hybrid-label-holder w-full sm:w-auto min-h-[48px] justify-center cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-300 hover:border-slate-400 bg-white text-slate-800 text-sm font-bold transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Back to Midterm Hub</span>
@@ -819,18 +782,18 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
             </div>
           ) : isMcq ? (
             <>
-              <div className="prep-register-strip flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-3">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-1 text-xs text-slate-600">
                 <span className="tabular-nums">
-                  Showing <strong className="font-mono text-[var(--ink)] dark:text-[#f0e7d3]">{filteredMcqs.length}</strong> of{' '}
-                  <strong className="font-mono text-[var(--ink)] dark:text-[#f0e7d3]">{docData?.mcqs?.length || 0}</strong> verified MCQs
+                  Showing <strong className="text-slate-950 font-mono">{filteredMcqs.length}</strong> of{' '}
+                  <strong className="text-slate-950 font-mono">{docData?.mcqs?.length || 0}</strong> verified MCQs
                 </span>
-                <span className="hybrid-mono text-[12px] font-bold text-[var(--brass-deep)] dark:text-[var(--brass-bright)]">
+                <span className="font-mono text-[12px] text-slate-500">
                   {mcqMode === 'study' ? 'Verified Correct Answers Marked' : 'Interactive Self-Test Active'}
                 </span>
               </div>
 
               {mcqMode === 'quiz' && quizStats.total > 0 && (
-                <div className="pack-progress">
+                <div className="px-1">
                   <QuizProgress
                     current={quizStats.answered}
                     total={quizStats.total}
@@ -862,16 +825,15 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
               )}
 
               {filteredMcqs.length === 0 ? (
-                <div className="hybrid-empty-drawer space-y-3">
-                  <div className="hybrid-drawer-pull mx-auto" aria-hidden="true" />
-                  <p className="hybrid-display text-xl font-bold text-[var(--ink)] dark:text-[#f0e7d3]">No questions matched your filter.</p>
+                <div className="bg-white border border-slate-200 rounded-2xl p-12 text-center space-y-2">
+                  <p className="text-sm font-bold text-slate-900">No questions matched your filter.</p>
                   <button
                     type="button"
                     onClick={() => {
                       setSelectedTopic('ALL');
                       setSearchQuery('');
                     }}
-                    className="hybrid-start min-h-[44px] cursor-pointer"
+                    className="text-xs font-semibold text-blue-700 hover:underline cursor-pointer"
                   >
                     Reset Question Filter
                   </button>
@@ -886,7 +848,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                       <div
                         id={`q-${q.number}`}
                         key={`${q.number}-${q.question.slice(0, 24)}`}
-                        className="pack-question scroll-mt-24"
+                        className="scroll-mt-24"
                       >
                         <QuizShell
                           kicker={
@@ -971,14 +933,6 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                               correctLetter={LETTERS[q.correctIndex] || String(q.correctIndex + 1)}
                             />
                           )}
-                        {(q.correctIndex === null || q.correctIndex === undefined) && (
-                          <p className="pack-provisional" role="note">
-                            <span className="hybrid-stamp">Provisional</span>
-                            <span>
-                              Answer not in record{mcqMode === 'quiz' && hasPicked ? ' — your pick is not scored.' : '.'}
-                            </span>
-                          </p>
-                        )}
                         </QuizShell>
                       </div>
                     );
@@ -988,7 +942,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                       <button
                         type="button"
                         onClick={handleFinishSelfTest}
-                        className="hybrid-start w-full min-h-[44px] justify-center cursor-pointer"
+                        className="w-full min-h-[44px] px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold transition-colors cursor-pointer"
                       >
                         Finish Self-Test — See Results
                       </button>
@@ -999,42 +953,19 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
             </>
           ) : (
             <>
-              {/* Subjective mastery in the main column below lg — the rail
-                  copy is inside the collapsed Study Controls rail there, so
-                  without this the ring is invisible on phones/tablets. */}
-              <div className="lg:hidden hybrid-borrow-slip pack-rail-card flex items-center gap-4 p-4">
-                <MasteryRing
-                  percent={subMasteryPct}
-                  size={72}
-                  strokeWidth={6}
-                  trackColor="#e2d5b8"
-                  strokeColor={subMasteryPct >= 70 ? '#4c7a3f' : '#a97e2f'}
-                  labelColor="text-[var(--ink)] dark:text-[#f0e7d3]"
-                  sublabel="Mastery"
-                />
-                <div className="min-w-0">
-                  <div className="hybrid-label-holder">Mastery</div>
-                  <div className="mt-1.5 text-xs font-bold text-[var(--ink)] dark:text-[#f0e7d3] tabular-nums">
-                    {subRevealedCount} of {subTotal} answers revealed
-                  </div>
-                  <p className="text-[12px] text-[var(--ink-soft)] dark:text-[#b9c5d8] leading-snug">
-                    Reveal answers to build mastery — same ring as the MCQ studio.
-                  </p>
-                </div>
-              </div>
-              <div className="prep-register-strip flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-3">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-1 text-xs text-slate-600">
                 <span className="tabular-nums">
-                  Showing <strong className="font-mono text-[var(--ink)] dark:text-[#f0e7d3]">{filteredSubjective.length}</strong> of{' '}
-                  <strong className="font-mono text-[var(--ink)] dark:text-[#f0e7d3]">{docData?.subjective?.length || 0}</strong> solved subjective questions
+                  Showing <strong className="text-slate-950 font-mono">{filteredSubjective.length}</strong> of{' '}
+                  <strong className="text-slate-950 font-mono">{docData?.subjective?.length || 0}</strong> solved subjective questions
                 </span>
-                <span className="hybrid-mono text-[12px] font-bold text-[var(--brass-deep)] dark:text-[var(--brass-bright)]">
+                <span className="font-mono text-[12px] text-slate-500">
                   {subMode === 'transcript' ? 'Complete Solved Answers' : 'Tap Card to Reveal Answer'}
                 </span>
               </div>
 
               {/* Recall progress — how many answers have been revealed */}
               {subMode === 'recall' && docData?.subjective && docData.subjective.length > 0 && (
-                <div className="pack-progress">
+                <div className="px-1">
                   <QuizProgress
                     current={revealedSubIds.size}
                     total={docData.subjective.length}
@@ -1045,16 +976,15 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
               )}
 
               {filteredSubjective.length === 0 ? (
-                <div className="hybrid-empty-drawer space-y-3">
-                  <div className="hybrid-drawer-pull mx-auto" aria-hidden="true" />
-                  <p className="hybrid-display text-xl font-bold text-[var(--ink)] dark:text-[#f0e7d3]">No subjective questions matched your filter.</p>
+                <div className="bg-white border border-slate-200 rounded-2xl p-12 text-center space-y-2">
+                  <p className="text-sm font-bold text-slate-900">No subjective questions matched your filter.</p>
                   <button
                     type="button"
                     onClick={() => {
                       setSelectedTopic('ALL');
                       setSearchQuery('');
                     }}
-                    className="hybrid-start min-h-[44px] cursor-pointer"
+                    className="text-xs font-semibold text-blue-700 hover:underline cursor-pointer"
                   >
                     Reset Question Filter
                   </button>
@@ -1069,7 +999,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                       <div
                         id={`q-${item.number}`}
                         key={`${item.number}-${item.question.slice(0, 24)}`}
-                        className="pack-question scroll-mt-24"
+                        className="scroll-mt-24"
                       >
                         <QuizShell
                           kicker={
@@ -1095,23 +1025,21 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                                   return next;
                                 })
                               }
-                              className="pack-reveal"
                               revealLabel="Reveal Solved Answer"
                               hideLabel="Hide Solved Answer"
                             />
                           )}
 
                         {isRevealed && item.answer && (
-                          <div className="pack-answer">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span className="hybrid-eyebrow">Verified Answer</span>
-                              <span className="hybrid-stamp">Revealed</span>
+                          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-base text-slate-800 leading-relaxed space-y-1.5">
+                            <div className="text-[12px] font-mono font-bold uppercase tracking-wider text-emerald-700">
+                              Verified Answer
                             </div>
                             <p className="whitespace-pre-line break-words">{item.answer}</p>
                           </div>
                         )}
                         {isRevealed && !item.answer && (
-                          <p className="pack-provisional" role="note">
+                          <p className="text-xs text-slate-500 italic">
                             Answer not available for this question yet.
                           </p>
                         )}
@@ -1126,11 +1054,11 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
 
           {/* Supplemental / Unstructured lines if present in source PDF */}
           {docData?.extraLines && docData.extraLines.length > 0 && (
-            <section className="hybrid-borrow-slip prep-filter-slip p-5 sm:p-6 space-y-2" data-reveal="waypoint">
-              <h2 className="hybrid-display text-xl font-bold text-[var(--ink)] dark:text-[#f0e7d3]">
+            <section className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 space-y-2">
+              <h2 className="text-sm font-bold text-slate-900">
                 Additional Reference Notes from {entry.courseCode} PDF
               </h2>
-              <div className="space-y-1.5 text-sm sm:text-base text-[var(--ink)] dark:text-[#e8dfca] leading-relaxed">
+              <div className="space-y-1.5 text-sm sm:text-base text-slate-700 leading-relaxed">
                 {docData.extraLines.map((line, i) => (
                   <p key={i} className="break-words">{line}</p>
                 ))}
@@ -1138,64 +1066,12 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
             </section>
           )}
 
-          {/* Neighbouring packs: two-leg mini-route exits. */}
-          {(neighbouringPacks.prev || neighbouringPacks.next) && (
-            <nav className="pack-neighbour-route" aria-label="Neighbouring prep packs" data-reveal="waypoint">
-              <div className="hybrid-section-holder">
-                <span className="hybrid-label-holder">Neighbouring Packs</span>
-              </div>
-              <div className="pack-neighbour-grid">
-                {neighbouringPacks.prev ? (
-                  <a
-                    href={`/midterm-prep/${neighbouringPacks.prev.filename}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onOpenMidtermDoc(neighbouringPacks.prev!.filename);
-                    }}
-                    className="hybrid-packet hybrid-sight pack-related-card group"
-                  >
-                    <span className="hybrid-label-holder">← Previous pack</span>
-                    <span className="hybrid-display pack-related-title">{neighbouringPacks.prev.courseCode} — {neighbouringPacks.prev.courseTitle}</span>
-                    <span className="hybrid-mono pack-related-meta">
-                      {neighbouringPacks.prev.term === 'finalterm' ? 'Finalterm MCQs' : neighbouringPacks.prev.kind === 'mcqs' ? 'Midterm MCQs' : 'Subjective'} · {neighbouringPacks.prev.itemCount.toLocaleString()} Qs
-                    </span>
-                  </a>
-                ) : (
-                  <div className="hybrid-empty-drawer pack-related-card">First pack in the series</div>
-                )}
-                <span className="pack-route-link" aria-hidden="true" />
-                {neighbouringPacks.next ? (
-                  <a
-                    href={`/midterm-prep/${neighbouringPacks.next.filename}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onOpenMidtermDoc(neighbouringPacks.next!.filename);
-                    }}
-                    className="hybrid-packet hybrid-sight pack-related-card group"
-                  >
-                    <span className="hybrid-label-holder">Next pack →</span>
-                    <span className="hybrid-display pack-related-title">{neighbouringPacks.next.courseCode} — {neighbouringPacks.next.courseTitle}</span>
-                    <span className="hybrid-mono pack-related-meta">
-                      {neighbouringPacks.next.term === 'finalterm' ? 'Finalterm MCQs' : neighbouringPacks.next.kind === 'mcqs' ? 'Midterm MCQs' : 'Subjective'} · {neighbouringPacks.next.itemCount.toLocaleString()} Qs
-                    </span>
-                  </a>
-                ) : (
-                  <div className="hybrid-empty-drawer pack-related-card">Last pack in the series</div>
-                )}
-              </div>
-            </nav>
-          )}
-
           {/* Related Same-Department Midterm Prep Packs */}
           {neighborEntries.length > 0 && (
-            <section className="pt-4 space-y-3" data-reveal="waypoint">
-              <div className="hybrid-section-holder">
-                <span className="hybrid-label-holder">Same Drawer</span>
-                <h2 className="hybrid-display text-2xl font-bold text-[var(--ink)] dark:text-[#f0e7d3] mt-2">
-                  Related Midterm Prep 2026 Packs
-                </h2>
-              </div>
-              <div className="hybrid-twine-rule" aria-hidden="true" />
+            <section className="pt-4 space-y-3">
+              <h2 className="text-lg font-bold text-slate-950">
+                Related Midterm Prep 2026 Packs
+              </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {neighborEntries.map((n) => (
                   <a
@@ -1205,14 +1081,17 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                       e.preventDefault();
                       onOpenMidtermDoc(n.filename);
                     }}
-                    className="hybrid-packet hybrid-sight pack-related-card group"
+                    className="group p-4 rounded-xl bg-white border border-slate-200 hover:border-blue-400 transition-colors flex items-center justify-between gap-3"
                   >
-                    <span className="hybrid-label-holder">{n.courseCode}</span>
-                    <span className="hybrid-display pack-related-title">{n.courseTitle}</span>
-                    <span className="hybrid-mono pack-related-meta">
-                      {n.term === 'finalterm' ? 'Finalterm MCQs' : n.kind === 'mcqs' ? 'Midterm MCQs' : 'Subjective'} · {n.itemCount.toLocaleString()} Qs
-                      <ArrowRight className="inline w-4 h-4 ml-1 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                    </span>
+                    <div className="min-w-0">
+                      <div className="text-[12px] font-mono font-semibold text-blue-700 tabular-nums">
+                        {n.courseCode} · {n.term === 'finalterm' ? 'Finalterm MCQs' : n.kind === 'mcqs' ? 'Midterm MCQs' : 'Subjective'} · {n.itemCount} Qs
+                      </div>
+                      <div className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-blue-700 leading-snug mt-0.5">
+                        {n.courseTitle}
+                      </div>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-700 group-hover:translate-x-0.5 transition-all shrink-0" />
                   </a>
                 ))}
               </div>
@@ -1222,30 +1101,29 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
               archive. Plain hrefs (no SPA interception) so the links are
               real crawlable anchors and work with JS off. */}
           {pastPaperLinks.length > 0 && (
-            <section className="pt-4 space-y-3" data-reveal="waypoint">
-              <div className="hybrid-section-holder">
-                <span className="hybrid-label-holder">Archive Drawer</span>
-                <h2 className="hybrid-display text-2xl font-bold text-[var(--ink)] dark:text-[#f0e7d3] mt-2">
-                  Past Papers for {entry.courseCode}
-                </h2>
-              </div>
-              <p className="text-xs sm:text-sm text-[var(--ink-soft)] dark:text-[#b9c5d8] leading-relaxed">
+            <section className="pt-4 space-y-3">
+              <h2 className="text-lg font-bold text-slate-950">
+                Past Papers for {entry.courseCode}
+              </h2>
+              <p className="-mt-1 text-xs text-slate-600 leading-relaxed">
                 Solved past papers and study files for {entry.courseTitle} from the study library.
               </p>
-              <div className="hybrid-twine-rule" aria-hidden="true" />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {pastPaperLinks.map((doc) => (
                   <a
                     key={doc.slug}
                     href={`/doc/${doc.slug}`}
-                    className="hybrid-packet hybrid-sight pack-related-card group"
+                    className="group p-4 rounded-xl bg-white border border-slate-200 hover:border-blue-400 transition-colors flex items-center justify-between gap-3"
                   >
-                    <span className="hybrid-label-holder">{entry.courseCode} · Document</span>
-                    <span className="hybrid-display pack-related-title">{doc.title}</span>
-                    <span className="hybrid-mono pack-related-meta">
-                      Open document page
-                      <ArrowRight className="inline w-4 h-4 ml-1 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                    </span>
+                    <div className="min-w-0">
+                      <div className="text-[12px] font-mono font-semibold text-blue-700 tabular-nums">
+                        {entry.courseCode} · Document Page
+                      </div>
+                      <div className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-blue-700 leading-snug mt-0.5">
+                        {doc.title}
+                      </div>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-700 group-hover:translate-x-0.5 transition-all shrink-0" />
                   </a>
                 ))}
               </div>
@@ -1256,7 +1134,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                     e.preventDefault();
                     onSelectCourse(entry.courseCode);
                   }}
-                  className="pack-text-action"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-900"
                 >
                   <span>View all {entry.courseCode} files</span>
                   <ArrowRight className="w-3.5 h-3.5" />
