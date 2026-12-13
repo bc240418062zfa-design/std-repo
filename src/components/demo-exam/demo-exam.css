@@ -112,6 +112,9 @@ html.dark .vutes-room .vu-vutes-text { color: #7fb0f0; }
 .vutes-room .vu-timer-lg { width: 80px; height: 80px; background: #213447; border: 6px solid #2bb3c0; font-size: 1.15rem; }
 .vutes-room .vu-timer-sm { width: 52px; height: 52px; background: #2f343a; border: 4px solid #20c0cd; font-size: 1.05rem; box-shadow: inset 0 2px 8px rgba(0,0,0,0.5); }
 .vutes-room .vu-timer-danger { border-color: #e74c3c !important; }
+/* Full Practice timers read H:MM:SS — shrink to fit the fixed circles. */
+.vutes-room .vu-timer-lg.vu-timer-long { font-size: 0.82rem; }
+.vutes-room .vu-timer-sm.vu-timer-long { font-size: 0.68rem; }
 
 .vutes-room .vu-checkbox { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font-size: 0.92rem; min-height: 44px; }
 .vutes-room .vu-checkbox input { width: 22px; height: 22px; margin-top: 1px; accent-color: #8e44ad; flex: none; cursor: pointer; }

@@ -4,7 +4,9 @@
 Usage: python3 scripts/generate-demo-exam-data.py <path-to-zip>
 
 Output (all inside the repo):
-  public/demo-exam-data/index.json   [code, title, midCount, finalCount, midCutUnit|null] rows
+  public/demo-exam-data/index.json   [code, title, midCount, finalCount,
+                                      midCutUnit|null, midUniqueCount,
+                                      finalUniqueCount] rows
   public/demo-exam-data/<CODE>.txt   base64(gzip(minified JSON)) per subject
   src/components/demo-exam/stats.ts  generated totals for shell stats
 
@@ -23,6 +25,11 @@ computed with the same rule the client applies to the payload.
 
 Malformed items (empty question, missing/blank options, answer letter out
 of range) are excluded and reported; answers are never guessed.
+
+Unique counts: the dataset repeats some question texts within a subject.
+midUniqueCount/finalUniqueCount count distinct question texts in each
+term pool — the honest "sab ke sab" number a Full Practice session
+contains (a session never repeats the same question text twice).
 """
 import base64
 import gzip
@@ -105,13 +112,23 @@ def main():
         exact = MIDTERM_LECTURE_CUTOFFS.get(code)
         if exact is not None and distinct and distinct[-1] >= 30 and exact < distinct[-1]:
             mid_cut = exact
-            mid = sum(1 for r in rows if not isinstance(r[3], int) or r[3] <= mid_cut)
+
+            def in_mid(r):
+                return not isinstance(r[3], int) or r[3] <= mid_cut
         else:
             mid_cut = None
             cut = distinct[len(distinct) // 2] if len(distinct) > 1 else None
-            mid = sum(1 for r in rows if cut is None or not isinstance(r[3], int) or r[3] < cut)
-        final = len(rows) - mid
-        index.append([code, title, mid, final, mid_cut])
+
+            def in_mid(r):
+                return cut is None or not isinstance(r[3], int) or r[3] < cut
+
+        mid_rows = [r for r in rows if in_mid(r)]
+        final_rows = [r for r in rows if not in_mid(r)]
+        mid = len(mid_rows)
+        final = len(final_rows)
+        mid_unique = len({r[0] for r in mid_rows})
+        final_unique = len({r[0] for r in final_rows})
+        index.append([code, title, mid, final, mid_cut, mid_unique, final_unique])
 
         payload = json.dumps(
             {"u": units, "q": rows}, ensure_ascii=False, separators=(",", ":")

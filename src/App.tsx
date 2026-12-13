@@ -309,8 +309,12 @@ export default function App() {
   const [examStudioTab, setExamStudioTab] = useState<'mcqs' | 'subjective'>('mcqs');
   // Exam-room screens (demo login/instructions/exam) hide the site
   // header/footer for a real-exam feel; shell screens keep them.
-  const [demoExamRoom, setDemoExamRoom] = useState(false);
-  const hideSiteChrome = currentPage === 'mcqs' && demoExamRoom;
+  // null = demo page not reported yet (lazy chunk still loading, or
+  // unmounted): chrome stays hidden on the demo route so the header/
+  // footer never flash before the login screen appears. Only an
+  // explicit false (select/results/dashboard) brings chrome back.
+  const [demoExamRoom, setDemoExamRoom] = useState<boolean | null>(null);
+  const hideSiteChrome = currentPage === 'mcqs' && demoExamRoom !== false;
   const demoExamStats = {
     subjects: DEMO_EXAM_SUBJECT_COUNT,
     questions: DEMO_EXAM_QUESTION_COUNT_TOTAL,
@@ -2484,7 +2488,8 @@ export default function App() {
         </Suspense>
         </motion.div>
 
-        {/* Floating Multi-Download Action Bar */}
+        {/* Floating Multi-Download Action Bar — never over the exam room */}
+        {!hideSiteChrome && (
         <MultiDownloadBar
           selectedCount={selectedRLHs.size}
           totalVisible={filteredResources.length}
@@ -2496,8 +2501,10 @@ export default function App() {
           onRetryZip={handleDownloadZip}
           onDismissZipError={() => setZipError(null)}
         />
+        )}
 
-        {/* Two-Stage Download Status Dialog */}
+        {/* Two-Stage Download Status Dialog — never over the exam room */}
+        {!hideSiteChrome && (
         <DownloadModal
           session={downloadSession}
           onClose={() => setDownloadSession(null)}
@@ -2522,14 +2529,17 @@ export default function App() {
             }
           }}
         />
+        )}
 
-        {/* Online File Reading & Preview Modal */}
+        {/* Online File Reading & Preview Modal — never over the exam room */}
+        {!hideSiteChrome && (
         <FilePreviewModal
           resource={previewResource}
           onClose={() => setPreviewResource(null)}
           onOpenDedicatedPage={handleOpenDocSlug}
           onDownloadResource={handleDownload}
         />
+        )}
 
         {/* Clean Institutional Celestial Footer — hidden in exam room */}
         {!hideSiteChrome && (
@@ -2944,8 +2954,10 @@ export default function App() {
         </footer>
         )}
 
-        {/* Circular Scroll-Progress Back-to-Top Floating Button */}
-        <FloatingScrollTop liftForBar={selectedRLHs.size > 0} />
+        {/* Circular Scroll-Progress Back-to-Top Floating Button — hidden in exam room */}
+        {!hideSiteChrome && (
+          <FloatingScrollTop liftForBar={selectedRLHs.size > 0} />
+        )}
       </div>
     </MotionConfig>
   );
