@@ -239,7 +239,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
   return (
     <div
       id="top"
-      className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10"
+      className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14"
       onClick={handleContentClick}
     >
       <h1 data-speakable="true" className="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">
@@ -313,7 +313,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
       </nav>
 
       {glance.length > 0 && (
-        <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+        <div className="mt-6 rounded-3xl border border-slate-200 bg-slate-50 p-5">
           <p className="text-sm font-bold text-slate-900">How to use this guide</p>
           <p className="mt-1 text-sm text-slate-600">Jump to what you need:</p>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -341,7 +341,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
         <section
           key={sec.n}
           id={sec.n !== 0 ? `guide-sec-${sec.n}` : undefined}
-          className={sec.n !== 0 ? `mt-8 scroll-mt-24 rounded-2xl border p-5 sm:p-6 ${KIND_CARD[meta.kind]}` : 'mt-8'}
+          className={sec.n !== 0 ? `mt-8 scroll-mt-24 rounded-3xl border p-5 sm:p-6 ${KIND_CARD[meta.kind]}` : 'mt-8'}
         >
           {sec.n !== 0 && meta.eyebrow && (
             <p className={`flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider ${KIND_EYEBROW_COLOR[meta.kind]}`}>
@@ -408,7 +408,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
         );
       })}
 
-      <section className="mt-10 p-5 bg-slate-50 border border-slate-200 rounded-2xl">
+      <section className="mt-10 p-5 bg-slate-50 border border-slate-200 rounded-3xl">
         <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
           <BookOpen className="w-5 h-5 text-blue-700" />
           More {guide.code} exam prep

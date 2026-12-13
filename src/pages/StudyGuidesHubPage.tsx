@@ -100,7 +100,7 @@ export const StudyGuidesHubPage: React.FC<StudyGuidesHubPageProps> = ({
         <p className="text-lg font-bold text-slate-900">Study guides could not be loaded</p>
         <p className="text-slate-600">
           Please reload the page, or open the{' '}
-          <button type="button" onClick={onOpenMidtermPrep} className="text-blue-700 font-semibold hover:underline">
+          <button type="button" onClick={onOpenMidtermPrep} className="inline-flex items-center min-h-[44px] px-1 -mx-1 text-blue-700 font-semibold hover:underline">
             Prep Hub
           </button>{' '}
           instead.
@@ -110,7 +110,7 @@ export const StudyGuidesHubPage: React.FC<StudyGuidesHubPageProps> = ({
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14 space-y-8 sm:space-y-10">
       <CelestialPageHeader
         kickerIcon={<GraduationCap className="w-4 h-4" />}
         kickerText="MIHORA VU · Prep Hub"
@@ -123,7 +123,7 @@ export const StudyGuidesHubPage: React.FC<StudyGuidesHubPageProps> = ({
             <button
               type="button"
               onClick={onOpenMidtermPrep}
-              className="text-sky-300 font-semibold hover:underline"
+              className="inline-flex items-center min-h-[44px] px-1 -mx-1 text-sky-300 font-semibold hover:underline"
             >
               Prep Hub
             </button>{' '}
@@ -232,7 +232,7 @@ export const StudyGuidesHubPage: React.FC<StudyGuidesHubPageProps> = ({
       </p>
 
       {filtered.length === 0 ? (
-        <div className="mt-8 bg-white border border-slate-200 rounded-2xl p-10 text-center space-y-3">
+        <div className="mt-8 bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 text-center space-y-3">
           <BookOpen className="w-10 h-10 text-slate-400 mx-auto" />
           <p className="text-base font-bold text-slate-900">
             No study guide matches that search
@@ -250,11 +250,11 @@ export const StudyGuidesHubPage: React.FC<StudyGuidesHubPageProps> = ({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+        <div className="grid grid-cols-1 min-[560px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
           {filtered.map((e) => (
             <div
               key={e.code}
-              className="p-4 border border-slate-200 rounded-xl bg-white hover:border-blue-300 hover:shadow-sm transition-shadow"
+              className="p-5 sm:p-6 border border-slate-200 rounded-3xl bg-white shadow-xs hover:border-blue-300 hover:shadow-sm hover:-translate-y-0.5 transition"
             >
               <a
                 href={`/study-guide/${e.slug}`}

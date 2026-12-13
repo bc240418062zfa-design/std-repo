@@ -1859,3 +1859,79 @@ button:active, a:active { transition-duration: 60ms; }
   html.dark ::-webkit-scrollbar-thumb { border-color: #0A1328; background: #24344D; }
   html.dark ::-webkit-scrollbar-thumb:hover { background: #334155; }
 }
+
+/* ==========================================================================
+   UI UPGRADE WAVE 2 (13 Dec 2026) — deep per-page polish. Append-only,
+   unlayered (same convention as Wave 1). Presentation only: identity,
+   white default, words, counts, URLs unchanged. Dark values explicit.
+   ========================================================================== */
+
+/* Quiz surfaces join the Wave-1 card language (rounded-3xl / 24px). */
+.qshell, .qres__hero, .qres__topics { border-radius: 24px; }
+.qshell {
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.9),
+    0 1px 2px rgba(15,23,42,.04),
+    0 14px 34px -16px rgba(15,23,42,.14);
+}
+.dark .qshell { box-shadow: 0 14px 34px -16px rgba(0,0,0,.6); }
+.qopt { border-radius: 16px; }
+.qres__ring-label { font-size: 12px; }
+/* Retry was a ~20px text button — full 44px tap target now. */
+.qfb__retry {
+  min-height: 44px; padding: 8px 12px; margin: -8px -12px;
+  display: inline-flex; align-items: center;
+}
+/* Progress label must not squeeze the track on a 390px phone. */
+@media (max-width: 639px) {
+  .qprog__text { white-space: normal; }
+  .qshell__body { padding: 20px; gap: 20px; }
+  .qshell__stem { font-size: 17px; }
+}
+
+/* One focus language for every input/select/textarea, even where a
+   utility removed the outline: soft blue ring + border shift. */
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(29,78,216,.28);
+}
+html.dark input:focus-visible, html.dark select:focus-visible,
+html.dark textarea:focus-visible { box-shadow: 0 0 0 3px rgba(96,165,250,.35); }
+
+/* Wide tables scroll with a right-edge fade hint instead of crushing. */
+.table-scroll {
+  -webkit-mask-image: linear-gradient(to right, black 94%, transparent);
+          mask-image: linear-gradient(to right, black 94%, transparent);
+}
+@media (min-width: 768px) {
+  .table-scroll { -webkit-mask-image: none; mask-image: none; }
+}
+
+/* Long-form reading measure + rhythm (handbook / guides / about prose
+   blocks that opt in); 17px/1.75 on PC, 16px on phone. */
+.reading-measure { max-width: 46rem; font-size: 1rem; line-height: 1.75; }
+@media (min-width: 1024px) { .reading-measure { font-size: 1.0625rem; } }
+
+/* Skeleton shimmer for loading states (respect reduced motion). */
+.skeleton {
+  background: linear-gradient(100deg,#eef2f7 40%,#f8fafc 50%,#eef2f7 60%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+  border-radius: 16px;
+}
+.dark .skeleton {
+  background: linear-gradient(100deg,#0f1b2e 40%,#16263f 50%,#0f1b2e 60%);
+  background-size: 200% 100%;
+}
+@keyframes skeleton-shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
+
+/* Phone: sticky filter bars and bottom bars clear safe areas; images
+   and embeds never exceed the column. */
+@media (max-width: 767px) {
+  img, iframe, video { max-width: 100%; }
+  .safe-bottom { padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px); }
+}

@@ -296,14 +296,14 @@ export const MidtermPrepHubPage: React.FC<MidtermPrepHubPageProps> = ({
           Showing <strong className="text-slate-950 font-mono">{visibleCourses.length}</strong> of{' '}
           <strong className="text-slate-950 font-mono">{filteredCourses.length}</strong> subjects
         </span>
-        <span className="font-mono text-[12px] text-slate-500">
+        <span className="font-mono text-xs text-slate-500">
           Direct Full-Text Question Banks · Zero Login Required
         </span>
       </div>
 
       {/* Course Cards Directory */}
       {visibleCourses.length === 0 ? (
-        <div className="bg-white border border-slate-200 rounded-2xl p-12 text-center space-y-3">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-12 text-center space-y-3">
           <BookOpen className="w-10 h-10 text-slate-400 mx-auto" />
           <h2 className="text-base font-bold text-slate-900">
             No midterm prep packs matched &ldquo;{searchQuery}&rdquo;
@@ -328,7 +328,7 @@ export const MidtermPrepHubPage: React.FC<MidtermPrepHubPageProps> = ({
                   <span className="font-mono text-sm font-extrabold text-[#050B18] tracking-tight">
                     {course.courseCode}
                   </span>
-                  <span className="text-[12px] font-mono text-slate-500 truncate max-w-[68%] text-right">
+                  <span className="text-xs font-mono text-slate-500 truncate max-w-[68%] text-right">
                     {course.faculty}
                   </span>
                 </div>
@@ -360,7 +360,7 @@ export const MidtermPrepHubPage: React.FC<MidtermPrepHubPageProps> = ({
                         Midterm Important MCQs
                       </span>
                     </span>
-                    <span className="flex items-center gap-1 text-[12px] font-mono font-semibold text-blue-700 shrink-0 tabular-nums">
+                    <span className="flex items-center gap-1 text-xs font-mono font-semibold text-blue-700 shrink-0 tabular-nums">
                       <span>{course.mcqsEntry.itemCount} Qs</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
                     </span>
@@ -382,7 +382,7 @@ export const MidtermPrepHubPage: React.FC<MidtermPrepHubPageProps> = ({
                         Finalterm Important MCQs
                       </span>
                     </span>
-                    <span className="flex items-center gap-1 text-[12px] font-mono font-semibold text-emerald-700 shrink-0 tabular-nums">
+                    <span className="flex items-center gap-1 text-xs font-mono font-semibold text-emerald-700 shrink-0 tabular-nums">
                       <span>{course.finaltermEntry.itemCount} Qs</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
                     </span>
@@ -404,7 +404,7 @@ export const MidtermPrepHubPage: React.FC<MidtermPrepHubPageProps> = ({
                         Midterm Subjective (Solved)
                       </span>
                     </span>
-                    <span className="flex items-center gap-1 text-[12px] font-mono font-semibold text-amber-800 shrink-0 tabular-nums">
+                    <span className="flex items-center gap-1 text-xs font-mono font-semibold text-amber-800 shrink-0 tabular-nums">
                       <span>{course.subjectiveEntry.itemCount} Q&amp;As</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
                     </span>
@@ -415,7 +415,7 @@ export const MidtermPrepHubPage: React.FC<MidtermPrepHubPageProps> = ({
                   {topPastPaper ? (
                     <a
                       href={`/doc/${topPastPaper.slug}`}
-                      className="inline-flex items-center gap-1 text-[12px] font-semibold text-blue-700 hover:text-blue-900 transition-colors"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-900 transition-colors"
                     >
                       <FileText className="w-3 h-3" />
                       <span>Past papers</span>
@@ -429,7 +429,7 @@ export const MidtermPrepHubPage: React.FC<MidtermPrepHubPageProps> = ({
                       e.preventDefault();
                       onSelectCourse(course.courseCode);
                     }}
-                    className="inline-flex items-center gap-1 text-[12px] font-semibold text-slate-500 hover:text-blue-700 transition-colors"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-blue-700 transition-colors"
                   >
                     <span>All {course.courseCode} Course Files</span>
                     <ChevronRight className="w-3 h-3" />

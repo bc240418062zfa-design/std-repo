@@ -586,7 +586,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                 transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                 className="lg:col-span-7 space-y-4"
               >
-                <p className="text-[12px] sm:text-xs font-mono uppercase tracking-[0.14em] text-amber-300 font-semibold tabular-nums">
+                <p className="text-xs sm:text-xs font-mono uppercase tracking-[0.14em] text-amber-300 font-semibold tabular-nums">
                   Interactive Assessment Studio · {bankSummary.totalSubjects} Subjects · {bankSummary.totalCount.toLocaleString()} Verified MCQs
                 </p>
 
@@ -646,7 +646,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
               >
                 <div className="flex items-center justify-between gap-4">
                   <div className="space-y-1">
-                    <div className="text-[12px] font-mono uppercase tracking-[0.14em] text-amber-300 font-semibold">
+                    <div className="text-xs font-mono uppercase tracking-[0.14em] text-amber-300 font-semibold">
                       Your Readiness Overview
                     </div>
                     <div className="text-2xl font-bold text-white font-mono tabular-nums">
@@ -671,19 +671,19 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                     <div className="font-mono text-base font-bold text-white tabular-nums">
                       {mcqSets.length}
                     </div>
-                    <div className="text-[12px] text-slate-500">Subject Pages</div>
+                    <div className="text-xs text-slate-500">Subject Pages</div>
                   </div>
                   <div className="p-2.5 rounded-xl bg-[#0D1B2A] border border-white/5">
                     <div className="font-mono text-base font-bold text-emerald-300 tabular-nums">
                       {bankSummary.correctTotal}
                     </div>
-                    <div className="text-[12px] text-slate-500">Verified Right</div>
+                    <div className="text-xs text-slate-500">Verified Right</div>
                   </div>
                   <div className="p-2.5 rounded-xl bg-[#0D1B2A] border border-white/5">
                     <div className="font-mono text-base font-bold text-amber-300 tabular-nums">
                       3 Modes
                     </div>
-                    <div className="text-[12px] text-slate-500">Study &amp; Exam</div>
+                    <div className="text-xs text-slate-500">Study &amp; Exam</div>
                   </div>
                 </div>
               </motion.div>
@@ -1145,7 +1145,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
             {/* Left Focus Question Canvas */}
             <div className="lg:col-span-8 space-y-4">
               {!currentQuestion ? (
-                <div className="bg-white rounded-2xl border border-[#E5E0D5] p-12 text-center space-y-4">
+                <div className="bg-white rounded-2xl border border-[#E5E0D5] p-6 sm:p-12 text-center space-y-4">
                   <BookOpen className="w-10 h-10 text-slate-300 mx-auto" />
                   <div className="space-y-1">
                     <h3 className="text-lg font-bold text-[#0D1B2A]">No matching questions in this filter</h3>
@@ -1186,7 +1186,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                         <span>Previous</span>
                       </button>
 
-                      <div className="hidden sm:flex items-center gap-1.5 text-[12px] text-slate-500 font-mono">
+                      <div className="hidden sm:flex items-center gap-1.5 text-xs text-slate-500 font-mono">
                         <Keyboard className="w-3.5 h-3.5" />
                         <span>A–D / 1–4 Answer · ← → Step · F Save</span>
                       </div>
@@ -1390,7 +1390,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
             {examStatus === 'setup' && (
               <div className="bg-white rounded-2xl border border-[#E5E0D5] max-w-3xl mx-auto p-6 sm:p-10 space-y-7">
                 <div className="space-y-2">
-                  <div className="inline-flex items-center gap-2 text-[12px] font-mono font-semibold uppercase tracking-[0.14em] text-blue-700">
+                  <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.14em] text-blue-700">
                     <Timer className="w-4 h-4" />
                     <span>VU Exam Simulation</span>
                   </div>
@@ -1752,7 +1752,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
             </div>
 
             {filteredQuestions.length === 0 ? (
-              <div className="bg-white rounded-2xl border border-[#E5E0D5] shadow-xs p-10 text-center text-sm text-slate-500">
+              <div className="bg-white rounded-2xl border border-[#E5E0D5] shadow-xs p-6 sm:p-10 text-center text-sm text-slate-500">
                 No questions match your search or topic filter.
               </div>
             ) : (
@@ -1850,7 +1850,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                       {set.courseCode}
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[12px] font-mono font-semibold text-slate-500">
+                      <div className="text-xs font-mono font-semibold text-slate-500">
                         {set.termLabel} · {set.questions.length} MCQs
                       </div>
                       <div className="text-sm font-bold text-[#0D1B2A] group-hover:text-blue-700 truncate">

@@ -843,7 +843,7 @@ export function DemoExamPage({
   const attemptedCount = exam ? Object.keys(exam.saved).length : 0;
 
   return (
-    <div className={inExamRoom ? 'mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-2 py-3 sm:px-4 sm:py-4' : 'mx-auto w-full max-w-6xl px-3 py-6 sm:px-4'}>
+    <div className={inExamRoom ? 'mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-2 py-3 sm:px-4 sm:py-4' : 'mx-auto w-full max-w-7xl px-3 py-6 sm:px-4'}>
       {/* MIHORA shell header — hidden inside the exam room */}
       {!inExamRoom && (
       <header className="mb-5 flex flex-wrap items-start justify-between gap-3">
@@ -945,7 +945,7 @@ export function DemoExamPage({
       {screen === 'select' && (
         <section aria-label="Select subject"
           className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-[#0A1328] sm:p-8">
-          <div className="mx-auto max-w-xl">
+          <div className="mx-auto max-w-2xl">
             <h2 className="text-2xl font-black text-slate-950 dark:text-white">Select Subject</h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
               Welcome, <strong>{username}</strong>. Choose the subject to begin:
@@ -957,6 +957,7 @@ export function DemoExamPage({
               className="mt-5 min-h-[48px] w-full rounded-xl border-2 border-slate-200 bg-white px-4 text-[16px] text-slate-900 sm:text-[15px] outline-none focus:border-[#6b39c6] focus:ring-4 focus:ring-[#6b39c6]/15 dark:border-slate-700 dark:bg-slate-900 dark:text-white" />
             <label htmlFor="demo-exam-subject" className="sr-only">Subject</label>
             <select id="demo-exam-subject" value={selectedInFiltered ? selectedCode : ''}
+              disabled={subjects.length === 0} aria-busy={subjects.length === 0 && !subjectsError}
               onChange={(e) => setSelectedCode(e.target.value)}
               className="mt-3 min-h-[48px] w-full rounded-xl border-2 border-slate-200 bg-white px-4 text-[16px] text-slate-900 sm:text-[15px] outline-none focus:border-[#6b39c6] focus:ring-4 focus:ring-[#6b39c6]/15 dark:border-slate-700 dark:bg-slate-900 dark:text-white">
               {subjects.length === 0 && (
@@ -1484,7 +1485,7 @@ export function DemoExamPage({
                   <div key={c.title}
                     className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 text-center dark:border-slate-700 dark:bg-slate-900 sm:p-5"
                     style={{ borderTop: `3px solid ${c.accent}` }}>
-                    <div className="text-[12px] font-extrabold uppercase tracking-wider text-slate-500">{c.title}</div>
+                    <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500">{c.title}</div>
                     <div className="mt-1 break-words text-2xl font-black text-slate-950 dark:text-white sm:text-3xl">{c.value}</div>
                     <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">{c.sub}</div>
                   </div>

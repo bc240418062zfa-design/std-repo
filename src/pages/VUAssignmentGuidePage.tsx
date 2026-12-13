@@ -272,11 +272,11 @@ int main() {
                   <span className="font-mono font-bold text-slate-900 text-xs px-2 py-0.5 rounded-lg bg-slate-100/90 group-hover:bg-emerald-50 group-hover:text-emerald-800 transition-colors">
                     {c.code}
                   </span>
-                  <span className="text-[12px] font-mono text-slate-400">
+                  <span className="text-xs font-mono text-slate-400">
                     {uniqueFilesForCourse(c.code)} unique files
                   </span>
                   {selectedCourseForTemplate === c.code && (
-                    <span className="text-[12px] font-mono px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-bold">
+                    <span className="text-xs font-mono px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-bold">
                       ACTIVE
                     </span>
                   )}
@@ -284,7 +284,7 @@ int main() {
                 <div className="text-xs font-bold text-slate-900 truncate" title={c.title}>
                   {c.title}
                 </div>
-                <div className="text-[12px] text-slate-500 truncate">
+                <div className="text-xs text-slate-500 truncate">
                   {c.faculty}
                 </div>
               </div>
@@ -297,7 +297,7 @@ int main() {
                     setSelectedCourseForTemplate(c.code);
                     templateRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                   }}
-                  className="px-3 min-h-[44px] inline-flex items-center justify-center rounded-lg text-[12px] font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white transition-colors border border-emerald-200/80 cursor-pointer text-center"
+                  className="px-3 min-h-[44px] inline-flex items-center justify-center rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white transition-colors border border-emerald-200/80 cursor-pointer text-center"
                   title={`Use ${c.code} in solution template`}
                 >
                   Template
@@ -310,7 +310,7 @@ int main() {
                       onSelectCourse(c.code);
                     }
                   }}
-                  className="px-3 min-h-[44px] inline-flex items-center justify-center rounded-lg text-[12px] font-semibold bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition-colors border border-slate-200/80 text-center cursor-pointer"
+                  className="px-3 min-h-[44px] inline-flex items-center justify-center rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition-colors border border-slate-200/80 text-center cursor-pointer"
                   title={`Open ${c.code} study files`}
                 >
                   Files &rarr;
