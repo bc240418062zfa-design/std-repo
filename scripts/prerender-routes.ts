@@ -809,15 +809,15 @@ const ROUTES: RouteSEO[] = [
   // 8. Privacy & Trust Guarantee
   {
     path: 'security',
-    title: 'Privacy & Trust – Zero Data Collection | MIHORA VU',
-    description: 'Our student safety commitment: zero cookies, zero telemetry, verified clean academic files, and instant direct downloads without login on MIHORA VU.',
+    title: 'Privacy, Security & Resource Safety | MIHORA VU',
+    description: 'Our student safety commitment: no accounts, verified clean academic files, and instant direct downloads without login on MIHORA VU. See our Privacy Policy for analytics and review-submission details.',
     canonical: 'https://study.mihora.tech/security',
-    keywords: 'mihora vu, mihora tech privacy, virtual university safe past papers, zero telemetry study portal',
+    keywords: 'mihora vu, mihora tech privacy, virtual university safe past papers, safe study portal',
     preRenderedHtml: `
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
         <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">Privacy, Safety &amp; Trust Guarantee</h1>
         <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
-          MIHORA STUDY LIBRARY operates as a zero-telemetry, non-commercial educational public service for Pakistani students.
+          MIHORA STUDY LIBRARY is a non-commercial educational public service for Pakistani students: no accounts, no payments, verified clean files. Read our <a href="/privacy-policy">Privacy Policy</a> for how analytics and review submissions work.
         </p>
       </div>
     `
@@ -946,7 +946,9 @@ const ROUTES: RouteSEO[] = [
           <h2 style="font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-top: 1.5rem;">About &amp; Legal</h2>
           <p style="color: #475569; line-height: 2; margin-top: 0.5rem;">
             <a href="/about" style="color: #1d4ed8; font-weight: 700;">About MIHORA TECH</a> ·
-            <a href="/security" style="color: #1d4ed8; font-weight: 700;">Privacy &amp; Trust – Zero Data Collection</a> ·
+            <a href="/privacy-policy" style="color: #1d4ed8; font-weight: 700;">Privacy Policy</a> ·
+            <a href="/terms" style="color: #1d4ed8; font-weight: 700;">Terms of Use</a> ·
+            <a href="/contact" style="color: #1d4ed8; font-weight: 700;">Contact Us</a> ·
             <a href="/disclaimer" style="color: #1d4ed8; font-weight: 700;">Academic Disclaimer &amp; Fair Use Notice</a>
           </p>
         </section>
@@ -967,6 +969,45 @@ const ROUTES: RouteSEO[] = [
         <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
           MIHORA STUDY LIBRARY is an independent educational indexing utility created for student revision purposes under international fair use doctrines.
         </p>
+      </div>
+    `
+  },
+  {
+    path: 'privacy-policy',
+    title: 'Privacy Policy | MIHORA VU Study',
+    description: 'How study.mihora.tech handles Google Analytics, cookies, and student-submitted midterm reviews stored on Cloudflare. No accounts, no payments, no selling data.',
+    canonical: 'https://study.mihora.tech/privacy-policy',
+    keywords: 'mihora vu privacy policy, study.mihora.tech privacy, vu study site cookies analytics',
+    preRenderedHtml: `
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">Privacy Policy</h1>
+        <p style="color: #475569; line-height: 1.7;">Effective 14 December 2026. MIHORA VU Study is a free study-resource website with no user accounts and no payments. We use Google Analytics 4 to measure visits in aggregate. When you submit a midterm paper review, the subject, review text, optional name, and a hashed IP address for spam prevention are stored on Cloudflare and published only after admin approval. We do not sell personal data. For removal requests or privacy questions, email hr@mihora.tech.</p>
+      </div>
+    `
+  },
+  {
+    path: 'terms',
+    title: 'Terms of Use | MIHORA VU Study',
+    description: 'Terms for using study.mihora.tech: free VU study material, demo exam, and student reviews. Independent website, not affiliated with Virtual University of Pakistan.',
+    canonical: 'https://study.mihora.tech/terms',
+    keywords: 'mihora vu terms of use, study.mihora.tech terms',
+    preRenderedHtml: `
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">Terms of Use</h1>
+        <p style="color: #475569; line-height: 1.7;">Effective 14 December 2026. This free study website is independent and not affiliated with the Virtual University of Pakistan; confirm official announcements from VU sources. Material is for your own study. Submitted reviews may be published after approval and can be removed on request. Rights holders may contact hr@mihora.tech for takedown requests.</p>
+      </div>
+    `
+  },
+  {
+    path: 'contact',
+    title: 'Contact Us | MIHORA VU Study',
+    description: 'Contact MIHORA VU Study for corrections, broken links, review removal, or copyright requests: hr@mihora.tech.',
+    canonical: 'https://study.mihora.tech/contact',
+    keywords: 'contact mihora vu, mihora study contact email',
+    preRenderedHtml: `
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">Contact Us</h1>
+        <p style="color: #475569; line-height: 1.7;">Email <a href="mailto:hr@mihora.tech">hr@mihora.tech</a> for corrections, broken links, review removal requests, or copyright concerns. Please include the page link and subject code. For admissions, fees, LMS, or results, contact the Virtual University of Pakistan directly.</p>
       </div>
     `
   }

@@ -28,8 +28,8 @@ export const SecurityPage: React.FC<{ onNavigateHome: () => void }> = ({ onNavig
       icon: <EyeOff className="w-5 h-5" />,
       iconColor: 'text-blue-700',
       glow: 'rgba(37, 99, 235, 0.08)',
-      title: 'Zero Personal Data Collection',
-      desc: 'We never require student account registration, LMS credentials, university roll numbers, or personal contact info. You can freely search, browse, practice MCQs, and download study files without tracking cookies or personal profile tracking.'
+      title: 'No Accounts, No Personal Profiles',
+      desc: 'We never require student account registration, LMS credentials, university roll numbers, or payment details. We use Google Analytics to count visits in aggregate, and review submissions are stored on Cloudflare only after you choose to submit one — full details are in our Privacy Policy.'
     },
     {
       icon: <FileCheck2 className="w-5 h-5" />,
@@ -60,7 +60,7 @@ export const SecurityPage: React.FC<{ onNavigateHome: () => void }> = ({ onNavig
       <CelestialPageHeader
         kickerIcon={<ShieldCheck className="w-4 h-4" />}
         kickerText="Student Trust & Safety Guarantee"
-        badgeText="Zero Tracking · Verified Clean Files"
+        badgeText="No Accounts · Verified Clean Files"
         title={
           <>
             Privacy, Security &amp;{' '}
@@ -69,7 +69,7 @@ export const SecurityPage: React.FC<{ onNavigateHome: () => void }> = ({ onNavig
             </span>
           </>
         }
-        description="MIHORA STUDY LIBRARY is built with a student-first philosophy. We prioritize absolute user privacy, verified document safety, and zero commercial interruptions for every Virtual University student across Pakistan."
+        description="MIHORA STUDY LIBRARY is built with a student-first philosophy. We prioritize student privacy, verified document safety, and zero commercial interruptions for every Virtual University student across Pakistan."
       />
 
       {/* Trust Pillars Grid */}
