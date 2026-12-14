@@ -13,7 +13,7 @@ import {
   DEMO_EXAM_WARNING_SECONDS, demoExamGrade,
 } from './config';
 import {
-  OLD_MCQ_SET_PRESELECT, fetchDemoExamQuestions, fullPoolQuestions,
+  resolveDemoPreselect, fetchDemoExamQuestions, fullPoolQuestions,
   loadDemoExamSubjects, sampleQuestions, subjectTermUniqueCount,
   type DemoExamMode, type DemoExamQuestion, type DemoExamSubject,
   type DemoExamTerm,
@@ -204,7 +204,7 @@ export function DemoExamPage({
    *  false, so the header/footer never flash during lazy loading. */
   onExamRoomChange?: (inExamRoom: boolean | null) => void;
 }) {
-  const preselect = preselectSetId ? OLD_MCQ_SET_PRESELECT[preselectSetId] : undefined;
+  const preselect = resolveDemoPreselect(preselectSetId);
 
   const [screen, setScreen] = useState<Screen>('login');
   const inExamRoom = screen === 'login' || screen === 'instructions' || screen === 'exam';

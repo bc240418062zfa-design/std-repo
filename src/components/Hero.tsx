@@ -114,7 +114,15 @@ export const Hero: React.FC<HeroProps> = ({
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const isCmdK = (e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K');
-      const isSlash = e.key === '/' && document.activeElement !== inputRef.current;
+      const active = document.activeElement as HTMLElement | null;
+      const typingElsewhere =
+        !!active &&
+        active !== inputRef.current &&
+        (active.tagName === 'INPUT' ||
+          active.tagName === 'TEXTAREA' ||
+          active.tagName === 'SELECT' ||
+          active.isContentEditable);
+      const isSlash = e.key === '/' && !typingElsewhere && active !== inputRef.current;
 
       if (isCmdK || isSlash) {
         e.preventDefault();

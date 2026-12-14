@@ -8,6 +8,8 @@ export interface SearchMatch {
 export interface SearchResult {
   resources: Resource[];
   totalCount: number;
+  /** "Did you mean …?" correction, only on zero/weak results. */
+  suggestion?: string | null;
 }
 
 // Common synonym mapping based on VU Bot Spec and student terminology
@@ -145,6 +147,96 @@ export function countDedupedResources(resources: Resource[]): {
   return { byType, byFormat };
 }
 
+// --- Typo tolerance ---------------------------------------------------
+// Hand-rolled Levenshtein (no library): only consulted when exact/prefix
+// search came back empty or weak, so good queries never pay for it and
+// never get "corrected" away from what the student typed.
+export function levenshtein(a: string, b: string): number {
+  if (a === b) return 0;
+  if (!a.length) return b.length;
+  if (!b.length) return a.length;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(
+        prev[j] + 1,
+        cur[j - 1] + 1,
+        prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+    }
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+function maxDistance(token: string): number {
+  return token.length <= 4 ? 1 : 2;
+}
+
+/**
+ * Best correction for a query that found nothing (or almost nothing):
+ * course codes first (CS210 -> CS201), then known search words
+ * (midtrm -> midterm). Returns the full corrected query, or null.
+ */
+export function suggestQuery(resources: Resource[], query: string): string | null {
+  const parsed = parseQuery(query);
+  const courseCodes = [...new Set(resources.map((r) => r.course.toUpperCase()))];
+
+  if (parsed.course && !courseCodes.includes(parsed.course)) {
+    let best: string | null = null;
+    let bestDist = Infinity;
+    for (const code of courseCodes) {
+      const d = levenshtein(parsed.course, code);
+      if (d < bestDist) {
+        bestDist = d;
+        best = code;
+      }
+    }
+    if (best && bestDist <= maxDistance(parsed.course)) {
+      const rest = query.replace(/\b[a-z]{2,4}\s*-?\s*[0-9]{3}[a-z]?\b/i, best).trim();
+      return rest || best;
+    }
+  }
+
+  // Code-ish typo the parser missed (CS20I, CS-20l): compare the
+  // normalised token against real course codes.
+  for (const term of parsed.terms) {
+    const norm = normalizeCourseCode(term);
+    if (!/^[A-Z]{2,4}[0-9A-Z]{3,4}$/.test(norm) || courseCodes.includes(norm)) continue;
+    let best: string | null = null;
+    let bestDist = Infinity;
+    for (const code of courseCodes) {
+      const d = levenshtein(norm, code);
+      if (d < bestDist) {
+        bestDist = d;
+        best = code;
+      }
+    }
+    if (best && bestDist <= maxDistance(norm)) {
+      return query.toLowerCase().replace(term, best);
+    }
+  }
+
+  const knownWords = Object.keys(SYNONYM_MAP);
+  for (const term of parsed.terms) {
+    if (term.length < 4) continue;
+    let best: string | null = null;
+    let bestDist = Infinity;
+    for (const word of knownWords) {
+      const d = levenshtein(term, word);
+      if (d < bestDist) {
+        bestDist = d;
+        best = word;
+      }
+    }
+    if (best && bestDist > 0 && bestDist <= maxDistance(term)) {
+      return query.toLowerCase().replace(term, best);
+    }
+  }
+  return null;
+}
+
 export function searchResources(
   resources: Resource[],
   query: string,
@@ -272,8 +364,19 @@ export function searchResources(
   // Show each unique file once (highest-scored copy wins); totalCount is
   // the unique-file count so pagination stays consistent.
   const uniqueScored = dedupeResources(scoredList.map(item => item.resource));
+  // Typo fallback: only when the student got nothing (or a near-empty
+  // shelf) for a typed query — never second-guess a working search.
+  // Quality bonuses (SOLVED/CURRENT/…) give unrelated files a small
+  // positive score, so "weak" is judged by the best real match score,
+  // not by result count alone.
+  const bestScore = scoredList.length ? scoredList[0].score : 0;
+  const suggestion =
+    trimmed && (uniqueScored.length < 3 || bestScore < 35)
+      ? suggestQuery(resources, trimmed)
+      : null;
   return {
     resources: uniqueScored.slice(0, limit),
-    totalCount: uniqueScored.length
+    totalCount: uniqueScored.length,
+    suggestion
   };
 }

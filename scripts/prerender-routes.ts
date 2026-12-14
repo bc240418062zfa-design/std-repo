@@ -170,9 +170,27 @@ const finaltermHubQuestions = finaltermHubCourses.reduce(
 // (mihora's MEGA MCQ dataset; see scripts/generate-demo-exam-data.py).
 const demoExamIndex = JSON.parse(
   fs.readFileSync(path.resolve('public/demo-exam-data/index.json'), 'utf-8')
-) as [string, string, number, number, number | null][];
+) as [string, string, number, number, number | null, number?, number?][];
 const demoExamSubjectCount = demoExamIndex.length;
 const demoExamQuestionCount = demoExamIndex.reduce((n, r) => n + r[2] + r[3], 0);
+const demoExamCodes = new Set(demoExamIndex.map((r) => r[0].toUpperCase()));
+
+// Prerendered Demo Exam banner for subject doc pages. The React banner
+// only appears after JS hydration — YouTube/WhatsApp in-app browsers
+// (a top traffic source) may never run it, so the referral must exist
+// in the static HTML itself. Same words/counts as the React banner.
+function demoExamBannerHtml(courseCode: string, term: 'midterm' | 'finalterm'): string {
+  const code = courseCode.toUpperCase();
+  const href = demoExamCodes.has(code)
+    ? `/mcqs/${code.toLowerCase()}-${term}`
+    : '/mcqs';
+  return `
+        <section aria-label="Demo Exam" style="margin-top: 1.25rem; padding: 1.25rem; border-radius: 16px; background: linear-gradient(90deg, #1d4ed8, #1e40af, #0D1B2A); color: #ffffff; box-shadow: 0 10px 25px rgba(30,64,175,0.25); border: 2px solid rgba(252,211,77,0.7);">
+          <p style="font-weight: 800; font-size: 1.05rem; margin: 0;">🎯 Demo Exam added — ${demoExamQuestionCount.toLocaleString()} MCQs, ${demoExamSubjectCount} subjects!</p>
+          <p style="color: #dbeafe; line-height: 1.6; margin: 0.4rem 0 0.9rem;">Real VUTES-style paper attend karna hai? ${escapeHtmlAttr(code)} samait har subject ka timed Demo Exam, Full Practice aur Instant Feedback — bilkul free.</p>
+          <a href="${href}" style="display: inline-block; padding: 0.8rem 1.4rem; background: #fcd34d; color: #0D1B2A; font-weight: 800; text-decoration: none; border-radius: 12px;">Demo Exam Attend Karein →</a>
+        </section>`;
+}
 
 // Student Offers prerender body: intro + every category with its top offers
 // (name + offer + claim link) so crawlers see real content, not a shell.
@@ -1243,6 +1261,52 @@ for (const set of mcqSets) {
   });
 }
 
+// Dedicated Demo Exam route for EVERY demo subject + term
+// (/mcqs/<code>-midterm, /mcqs/<code>-finalterm — 435 subjects), so
+// YouTube descriptions/comments can link straight to a subject paper.
+// Counts come from the generated demo index, never hardcoded. Existing
+// hand-written set routes above win; unknown codes get no route (404).
+{
+  const existingPaths = new Set(ROUTES.map((r) => r.path));
+  for (const [code, title, midCount, finalCount, , midUnique, finalUnique] of demoExamIndex) {
+    for (const term of ['midterm', 'finalterm'] as const) {
+      const slug = `${code.toLowerCase()}-${term}`;
+      if (existingPaths.has(`mcqs/${slug}`)) continue;
+      const termLabel = term === 'midterm' ? 'Midterm' : 'Finalterm';
+      const pool = term === 'midterm' ? midUnique ?? midCount : finalUnique ?? finalCount;
+      ROUTES.push({
+        path: `mcqs/${slug}`,
+        title: `${code} ${termLabel} Demo Exam & MCQs (${pool.toLocaleString()} Qs) | MIHORA VU`,
+        description: `Sit a timed ${code} (${title}) ${termLabel} demo exam in the real VUTES screens: 28 MCQs sampled from ${pool.toLocaleString()} verified ${termLabel} questions, or Full Practice and Instant Feedback with every MCQ. Free, no login.`,
+        canonical: `https://study.mihora.tech/mcqs/${slug}`,
+        keywords: `mihora vu, ${code.toLowerCase()} ${term} mcqs, ${code.toLowerCase()} demo exam, ${code.toLowerCase()} solved mcqs, ${title} mcqs`,
+        extraJsonLd: {
+          "@type": "Quiz",
+          "@id": `https://study.mihora.tech/mcqs/${slug}#quiz`,
+          "name": `${code} ${termLabel} Demo Exam – ${title}`,
+          "description": `Timed demo exam for ${code} ${termLabel}, sampled from ${pool.toLocaleString()} verified MCQs.`,
+          "numberOfQuestions": 28,
+          "educationalAlignment": {
+            "@type": "AlignmentObject",
+            "targetName": `${code} ${termLabel}`
+          }
+        },
+        preRenderedHtml: `
+      <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <h1 style="font-size: 2.25rem; font-weight: 800; color: #0f172a; margin-bottom: 0.5rem;">
+          ${escapeHtmlAttr(code)} – ${escapeHtmlAttr(title)} (${termLabel} Demo Exam)
+        </h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          Sit a timed ${escapeHtmlAttr(code)} ${termLabel} demo exam in the real VUTES screens: 28 MCQs sampled from ${pool.toLocaleString()} verified ${termLabel} questions, 28 minutes, summary palette, Save and Flag, then a full results review. Full Practice and Instant Feedback cover every one of the ${pool.toLocaleString()} MCQs. <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">All ${demoExamSubjectCount} subjects — Demo Exam</a> · <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a>
+        </p>
+        ${demoExamBannerHtml(code, term)}
+      </div>
+    `
+      });
+    }
+  }
+}
+
 // Add Dedicated Shareable Route for Every Subjective Fast-Learning Studio (/subjective/<setId>)
 for (const sub of subjectiveSets) {
   ROUTES.push({
@@ -1382,6 +1446,7 @@ function buildMidtermDocRoutes(): void {
         <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">${escapeHtmlAttr(entry.courseCode)} — ${escapeHtmlAttr(entry.courseTitle)}: ${isFinalterm ? 'Finalterm' : 'Midterm'} Important MCQs</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">${escapeHtmlAttr(entry.faculty)} • Read every solved MCQ with its verified answer key directly on this page. Free, no login required.</p>
         <p style="margin-top: 0.75rem;"><a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">All ${allMidtermEntries.length} Midterm &amp; Finalterm Packs</a> · <a href="/courses/${courseLower}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} Course Page</a>${sibling ? ` · <a href="/midterm-prep/${escapeHtmlAttr(sibling.filename)}" style="color: ${sibling.kind === 'mcqs' ? '#1d4ed8' : '#b45309'}; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} ${sibling.kind === 'subjective' ? 'Subjective Pack' : sibling.term === 'finalterm' ? 'Finalterm MCQ Pack' : 'Midterm MCQ Pack'} (${sibling.itemCount} ${sibling.kind === 'mcqs' ? 'MCQs' : 'Q&As'})</a>` : ''}</p>
+        ${demoExamBannerHtml(entry.courseCode, isFinalterm ? 'finalterm' : 'midterm')}
         ${packNavHtml}
         ${pastPapersHtml}
         <ol style="color: #334155; line-height: 1.7; margin-top: 1.5rem; padding-left: 1.25rem;">
@@ -1402,6 +1467,7 @@ function buildMidtermDocRoutes(): void {
         <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">${escapeHtmlAttr(entry.courseCode)} — ${escapeHtmlAttr(entry.courseTitle)}: Midterm Important Subjective (Solved)</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">${escapeHtmlAttr(entry.faculty)} • Read every solved subjective question with its model answer directly on this page. Free, no login required.</p>
         <p style="margin-top: 0.75rem;"><a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">All ${allMidtermEntries.length} Midterm &amp; Finalterm Packs</a> · <a href="/courses/${courseLower}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} Course Page</a>${sibling ? ` · <a href="/midterm-prep/${escapeHtmlAttr(sibling.filename)}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} MCQ Pack (${sibling.itemCount} MCQs)</a>` : ''}</p>
+        ${demoExamBannerHtml(entry.courseCode, 'midterm')}
         ${packNavHtml}
         ${pastPapersHtml}
         <ol style="color: #334155; line-height: 1.7; margin-top: 1.5rem; padding-left: 1.25rem;">

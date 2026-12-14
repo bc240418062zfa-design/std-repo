@@ -69,3 +69,13 @@ export function trackShareClick(method: string, pageType: string): void {
 export function trackYoutubeClick(source: string): void {
   trackEvent('youtube_click', { source });
 }
+
+/** PWA install pill: shown | click | accepted | dismissed | ios-hint */
+export function trackPwaInstall(action: string): void {
+  trackEvent('pwa_install_click', { action });
+}
+
+/** Zero/weak-result searches, so real student typos drive synonyms. */
+export function trackSearchNoResults(term: string, suggestion: string): void {
+  trackEvent('search_no_results', { search_term: term, suggestion });
+}

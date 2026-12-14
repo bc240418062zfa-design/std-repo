@@ -1,4 +1,5 @@
 import { DEMO_EXAM_QUESTION_COUNT } from './config';
+import { DEMO_EXAM_SUBJECT_CODES } from './subjectCodes';
 
 /**
  * Demo exam data — mihora's MEGA MCQ dataset (435 subjects, 269,224 usable
@@ -113,6 +114,24 @@ export const OLD_MCQ_SET_PRESELECT: Record<string, { courseCode: string; term: D
   'mgt501-midterm': { courseCode: 'MGT501', term: 'midterm' },
   'pak301-midterm': { courseCode: 'PAK301', term: 'midterm' },
 };
+
+/**
+ * Resolve a /mcqs/<slug> preselect: old hand-written set ids first,
+ * then any demo subject's <code>-midterm / <code>-finalterm (all 435).
+ * Unknown slugs return undefined — routing already 404s them.
+ */
+export function resolveDemoPreselect(
+  slug: string | null | undefined
+): { courseCode: string; term: DemoExamTerm } | undefined {
+  if (!slug) return undefined;
+  const old = OLD_MCQ_SET_PRESELECT[slug];
+  if (old) return old;
+  const m = slug.toLowerCase().match(/^([a-z]{2,4}[0-9]{3}[a-z]?)-(midterm|finalterm)$/);
+  if (m && DEMO_EXAM_SUBJECT_CODES.has(m[1].toUpperCase())) {
+    return { courseCode: m[1].toUpperCase(), term: m[2] as DemoExamTerm };
+  }
+  return undefined;
+}
 
 interface SubjectPayload {
   u: Record<string, string>;
