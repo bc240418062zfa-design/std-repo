@@ -25,7 +25,8 @@ import {
   Files,
   ArrowRight,
   Flame,
-  BookMarked
+  BookMarked,
+  MessageSquareQuote
 } from 'lucide-react';
 import { EASE_OUT_EXPO } from './MotionPrimitives';
 import { subjectiveSets } from '../data/subjective';
@@ -155,7 +156,8 @@ export const Navbar: React.FC<NavbarProps> = ({
     'datesheet-guide',
     'cs619-guide',
     'assignment-guide',
-    'student-offers'
+    'student-offers',
+    'midterm-reviews'
   ].includes(currentPage);
 
   const primaryLinks = [
@@ -223,6 +225,13 @@ export const Navbar: React.FC<NavbarProps> = ({
       icon: <FolderGit2 className="w-4 h-4 text-sky-700 shrink-0 mt-0.5" />,
       title: 'CS619 FYP Capstone Hub',
       desc: 'Project milestones & viva preparation'
+    },
+    {
+      id: 'midterm-reviews',
+      href: '/midterm-reviews',
+      icon: <MessageSquareQuote className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />,
+      title: 'Current Midterm Reviews',
+      desc: '1,842 Fall 2026 paper reviews, 260 subjects'
     },
     {
       id: 'student-offers',
@@ -813,6 +822,21 @@ export const Navbar: React.FC<NavbarProps> = ({
                   >
                     <FolderGit2 className="w-4 h-4 text-slate-500 shrink-0" />
                     <span>CS619 FYP Capstone Hub</span>
+                  </a>
+
+                  <a
+                    href="/midterm-reviews"
+                    onClick={(e) => handleNavClick('midterm-reviews', e)}
+                    aria-current={(currentPage === 'midterm-reviews') ? 'page' : undefined}
+                    className={`w-full min-h-[44px] px-3 py-2 rounded-lg text-xs font-medium flex items-center justify-between gap-3 ${
+                      currentPage === 'midterm-reviews' ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]' : 'text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    <span className="flex items-center gap-3">
+                      <MessageSquareQuote className="w-4 h-4 text-amber-600 shrink-0" />
+                      <span>Current Midterm Reviews</span>
+                    </span>
+                    <span className="text-xs font-mono text-slate-500 tabular-nums">1,842 reviews</span>
                   </a>
 
                   <a

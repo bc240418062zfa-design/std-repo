@@ -345,6 +345,12 @@ const fullHtml = `<!doctype html>
             <strong style="color: #ffffff;">${DEMO_EXAM_QUESTION_COUNT_TOTAL.toLocaleString()}</strong> MCQs now live in the Demo Exam — <strong style="color: #ffffff;">${DEMO_EXAM_SUBJECT_COUNT.toLocaleString()}</strong> subjects, three ways to practise: Demo Exam, Full Practice &amp; Instant Feedback &rarr; Start practising
           </a>
         </div>
+        <div style="text-align: center; margin-bottom: 1rem;">
+          <a href="/midterm-reviews" style="display: inline-block; max-width: 48rem; width: 100%; box-sizing: border-box; padding: 0.75rem 1rem; background: #0B1526; border: 1px solid rgba(125, 211, 252, 0.4); border-radius: 16px; color: #e0f2fe; font-size: 0.95rem; font-weight: 600; text-decoration: none; line-height: 1.5; text-align: left;">
+            <span style="display: inline-block; padding: 0.1rem 0.5rem; background: #38bdf8; color: #020617; font-size: 0.7rem; font-weight: 800; border-radius: 9999px; letter-spacing: 0.08em; margin-right: 0.5rem;">NEW</span>
+            <strong style="color: #ffffff;">1,842</strong> current midterm paper reviews — <strong style="color: #ffffff;">260</strong> subjects, what actually came in Fall 2026 papers &rarr; Read reviews
+          </a>
+        </div>
         <p style="font-size: 0.85rem; font-weight: 700; letter-spacing: 0.12em; color: #1d4ed8; margin-bottom: 0.5rem;">
           VIRTUAL UNIVERSITY ACADEMIC STUDIO &middot; ${courses.length} COURSES &middot; ${UNIQUE_RESOURCES.toLocaleString()} UNIQUE STUDY FILES
         </p>
