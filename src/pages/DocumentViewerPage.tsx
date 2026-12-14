@@ -350,7 +350,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
     if (redirectTarget) {
       return (
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="rounded-3xl bg-white border border-[#DDD6C8] p-8 sm:p-6 sm:p-12 text-center space-y-5 shadow-xs">
+          <div className="rounded-3xl bg-white border border-[#DDD6C8] p-5 sm:p-12 text-center space-y-5 shadow-xs">
             <div className="space-y-2">
               <h1 className="text-2xl font-extrabold text-slate-950" style={{ textWrap: 'balance' }}>
                 This page has moved
@@ -390,7 +390,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
     }
     return (
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="rounded-3xl bg-white border border-[#DDD6C8] p-8 sm:p-6 sm:p-12 text-center space-y-5 shadow-xs">
+        <div className="rounded-3xl bg-white border border-[#DDD6C8] p-5 sm:p-12 text-center space-y-5 shadow-xs">
           <div className="w-14 h-14 mx-auto rounded-2xl bg-[#FAF8F4] border border-[#E5E0D5] flex items-center justify-center text-amber-700">
             <AlertCircle className="w-7 h-7" />
           </div>
@@ -399,7 +399,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
               Document Link Not Found in Index
             </h1>
             <p className="text-sm text-slate-600 max-w-lg mx-auto leading-relaxed">
-              The document path <span className="font-mono text-slate-900">/doc/{requestedSlug}</span> did not match a file in our {TOTAL_RESOURCES_FALLBACK.toLocaleString()} catalog records (document pages). Search by course code or keyword to open the exact file.
+              The document path <span className="font-mono text-slate-900 break-all">/doc/{requestedSlug}</span> did not match a file in our {TOTAL_RESOURCES_FALLBACK.toLocaleString()} catalog records (document pages). Search by course code or keyword to open the exact file.
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -452,7 +452,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
       {/* Midnight Oxford Navy Document Hero Header */}
-      <section className="relative overflow-hidden rounded-3xl bg-[#0D1B2A] text-white border border-slate-800 p-6 sm:p-8 shadow-[0_22px_50px_-15px_rgba(2,6,23,0.55)]">
+      <section className="relative overflow-hidden rounded-3xl bg-[#0D1B2A] text-white border border-slate-800 p-5 sm:p-8 shadow-[0_22px_50px_-15px_rgba(2,6,23,0.55)]">
         <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-sky-400/60 to-transparent" aria-hidden="true" />
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -621,7 +621,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
           {/* Embedded Preview Viewport */}
           <div
             className={`relative bg-[#0D1B2A] w-full ${
-              isFullscreen ? 'flex-1' : 'h-[60dvh] min-h-[420px] sm:min-h-[520px] max-h-[820px]'
+              isFullscreen ? 'flex-1' : 'h-[60dvh] min-h-[320px] sm:min-h-[520px] max-h-[820px]'
             }`}
           >
             {!previewWanted && !previewUrl && !error && (
@@ -717,7 +717,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
             <span>
               Prefer reading offline? Use <strong>Download File</strong> to keep a local copy on phone or PC.
             </span>
-            <span className="font-mono text-slate-700 tabular-nums">/doc/{canonicalSlug}</span>
+            <span className="font-mono text-slate-700 tabular-nums break-all min-w-0">/doc/{canonicalSlug}</span>
           </div>
         </section>
 
@@ -885,7 +885,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
         {/* Section 1: Academic Overview & Syllabus Highlights */}
         <section
           aria-labelledby="academic-overview-heading"
-          className="rounded-2xl bg-white border border-[#DDD6C8] p-6 sm:p-8 space-y-5 shadow-xs"
+          className="rounded-2xl bg-white border border-[#DDD6C8] p-5 sm:p-8 space-y-5 shadow-xs"
         >
           <div className="flex items-start gap-3.5">
             <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 text-blue-700 flex items-center justify-center shrink-0">
@@ -922,7 +922,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
         {/* Section 1.5: Comprehensive Document Chapter & Lecture Roadmap (Thousands of Pages Depth) */}
         <section
           aria-labelledby="chapter-roadmap-heading"
-          className="rounded-2xl bg-white border border-[#DDD6C8] p-6 sm:p-8 space-y-5 shadow-xs"
+          className="rounded-2xl bg-white border border-[#DDD6C8] p-5 sm:p-8 space-y-5 shadow-xs"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#EFECE4] pb-4">
             <div className="flex items-start gap-3.5">
@@ -978,7 +978,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
         {/* Section 2: Exam Preparation & VU 20% Two-Half Rule Strategy */}
         <section
           aria-labelledby="exam-strategy-heading"
-          className="rounded-2xl bg-gradient-to-br from-blue-50/70 via-indigo-50/40 to-[#FAF8F4] border border-blue-200/80 p-6 sm:p-8 space-y-4 shadow-xs"
+          className="rounded-2xl bg-gradient-to-br from-blue-50/70 via-indigo-50/40 to-[#FAF8F4] border border-blue-200/80 p-5 sm:p-8 space-y-4 shadow-xs"
         >
           <div className="flex items-start gap-3.5">
             <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-xs">
@@ -1025,7 +1025,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
         {/* Section 3: Frequently Asked Questions (Interactive Accordion + Schema Matching) */}
         <section
           aria-labelledby="doc-faqs-heading"
-          className="rounded-2xl bg-white border border-[#DDD6C8] p-6 sm:p-8 space-y-5 shadow-xs"
+          className="rounded-2xl bg-white border border-[#DDD6C8] p-5 sm:p-8 space-y-5 shadow-xs"
         >
           <div className="flex items-start gap-3.5">
             <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center shrink-0">
@@ -1080,7 +1080,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
         {/* Section 4: Target Academic Keywords & Student Search Queries */}
         <section
           aria-labelledby="doc-keywords-heading"
-          className="rounded-2xl bg-white border border-[#DDD6C8] p-6 sm:p-8 space-y-3.5 shadow-xs"
+          className="rounded-2xl bg-white border border-[#DDD6C8] p-5 sm:p-8 space-y-3.5 shadow-xs"
         >
           <div className="flex items-center gap-2">
             <Tag className="w-4 h-4 text-slate-500" />
@@ -1119,7 +1119,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                 e.preventDefault();
                 onSelectCourse(resource.course);
               }}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-900 whitespace-nowrap"
+              className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-900 whitespace-nowrap"
             >
               <span>View All {resource.course} Files</span>
               <ArrowRight className="w-3.5 h-3.5" />

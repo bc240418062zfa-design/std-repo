@@ -67,14 +67,14 @@ export const StudentOffersPage: React.FC = () => {
             className="w-full min-h-[52px] rounded-2xl border border-slate-300 bg-white py-3 pl-12 pr-4 text-base text-slate-900 placeholder:text-slate-400"
           />
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-nowrap gap-2 overflow-x-auto scrollbar-none -mx-4 px-4 pb-1 max-sm:[mask-image:linear-gradient(to_right,#000_88%,transparent)] max-sm:[-webkit-mask-image:linear-gradient(to_right,#000_88%,transparent)] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
           {['All', ...STUDENT_OFFER_CATEGORIES].map((c) => (
             <button
               key={c}
               type="button"
               onClick={() => { setCategory(c); setVisible(PAGE_SIZE); }}
               aria-pressed={category === c}
-              className={`min-h-[44px] rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${category === c ? 'bg-blue-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
+              className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${category === c ? 'bg-blue-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
             >
               {c}
             </button>
@@ -152,11 +152,11 @@ export const StudentOffersPage: React.FC = () => {
       <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
         <h2 className="font-bold text-slate-900">Also free on MIHORA VU</h2>
         <p className="mt-1 text-sm leading-6 text-slate-600">
-          <a href="/mcqs" className="font-semibold text-blue-700 hover:underline">Demo Exam — 269,224 MCQs</a> ·{' '}
-          <a href="/prep-hub" className="font-semibold text-blue-700 hover:underline">Prep Hub solved packs</a> ·{' '}
-          <a href="/past-papers" className="font-semibold text-blue-700 hover:underline">Solved Past Papers</a> ·{' '}
-          <a href="/handbook" className="font-semibold text-blue-700 hover:underline">VU Handbook &amp; FAQs</a> ·{' '}
-          <a href="/courses" className="font-semibold text-blue-700 hover:underline">All 455 Courses</a>
+          <a href="/mcqs" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">Demo Exam — 269,224 MCQs</a> ·{' '}
+          <a href="/prep-hub" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">Prep Hub solved packs</a> ·{' '}
+          <a href="/past-papers" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">Solved Past Papers</a> ·{' '}
+          <a href="/handbook" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">VU Handbook &amp; FAQs</a> ·{' '}
+          <a href="/courses" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">All 455 Courses</a>
         </p>
       </section>
 
@@ -173,7 +173,7 @@ export const StudentOffersPage: React.FC = () => {
           ))}
         </div>
         <p className="text-sm leading-6 text-slate-500">
-          Offers synced from <a href="https://www.studentoffers.co/" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-700 hover:underline">studentoffers.co</a> on {STUDENT_OFFERS_SYNCED}. Offers change — always verify price and eligibility on the official provider website before claiming or paying.
+          Offers synced from <a href="https://www.studentoffers.co/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">studentoffers.co</a> on {STUDENT_OFFERS_SYNCED}. Offers change — always verify price and eligibility on the official provider website before claiming or paying.
         </p>
       </section>
     </div>

@@ -450,3 +450,9 @@ html.dark .vutes-room .vu-help-heading { color: #7fb0f0; }
   .vutes-room .vu-help-head { top: -20px; }
   .vutes-room .vu-timer-sm.vu-timer-long { height: 48px; padding: 0 12px; font-size: 0.9rem; }
 }
+
+/* Very small phones: entry wordmark must not crush the VUTES logo. */
+@media (max-width: 400px) {
+  .vutes-room .vu-tagline { display: none; }
+  .vutes-room .vu-vutes-text { font-size: 1.25rem; }
+}

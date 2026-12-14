@@ -185,7 +185,7 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
         </div>
       </div>
 
-      <div className="relative z-10 pt-3 border-t border-slate-200/70 flex items-center justify-between gap-2">
+      <div className="relative z-10 pt-3 border-t border-slate-200/70 flex flex-wrap items-center justify-between gap-2">
         {onPreview ? (
           <motion.button
             whileHover={{ y: -1.5, scale: 1.02 }}

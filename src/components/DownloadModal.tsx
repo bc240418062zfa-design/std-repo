@@ -151,7 +151,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                       whileTap={{ scale: 0.97 }}
                       type="button"
                       onClick={onClose}
-                      className="w-full py-2.5 text-xs font-semibold rounded-xl bg-white border border-[#DDD6C8] hover:bg-[#F3EFE6] text-slate-800 transition-colors cursor-pointer"
+                      className="w-full min-h-[44px] py-2.5 text-xs font-semibold rounded-xl bg-white border border-[#DDD6C8] hover:bg-[#F3EFE6] text-slate-800 transition-colors cursor-pointer"
                     >
                       Done
                     </motion.button>
@@ -170,7 +170,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                           whileTap={{ scale: 0.97 }}
                           type="button"
                           onClick={onRetry}
-                          className="w-full inline-flex items-center justify-center gap-2 py-2.5 text-xs font-bold rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white transition-colors cursor-pointer"
+                          className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 py-2.5 text-xs font-bold rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white transition-colors cursor-pointer"
                         >
                           <RefreshCw className="w-3.5 h-3.5" />
                           <span>Try again</span>
@@ -179,7 +179,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                           whileTap={{ scale: 0.97 }}
                           type="button"
                           onClick={onClose}
-                          className="w-full py-2 text-xs font-semibold rounded-xl bg-white border border-[#DDD6C8] hover:bg-[#F3EFE6] text-slate-800 transition-colors cursor-pointer"
+                          className="w-full min-h-[44px] py-2 text-xs font-semibold rounded-xl bg-white border border-[#DDD6C8] hover:bg-[#F3EFE6] text-slate-800 transition-colors cursor-pointer"
                         >
                           Dismiss
                         </motion.button>
@@ -189,7 +189,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                         whileTap={{ scale: 0.97 }}
                         type="button"
                         onClick={onClose}
-                        className="w-full py-2 text-xs font-semibold rounded-xl bg-white border border-[#DDD6C8] hover:bg-[#F3EFE6] text-slate-800 transition-colors cursor-pointer"
+                        className="w-full min-h-[44px] py-2 text-xs font-semibold rounded-xl bg-white border border-[#DDD6C8] hover:bg-[#F3EFE6] text-slate-800 transition-colors cursor-pointer"
                       >
                         Dismiss
                       </motion.button>

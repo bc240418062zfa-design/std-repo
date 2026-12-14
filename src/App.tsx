@@ -1542,19 +1542,18 @@ export default function App() {
           </div>
         )}
 
-        {/* Contextual Accessible Breadcrumb Rail. On home the rail
-            height is reserved even when empty, so typing in hero
-            search (which reveals the rail) never shifts the page. */}
+        {/* Contextual Accessible Breadcrumb Rail. On home it renders
+            only when a search/filter is active (no reserved empty
+            band above the hero) and merges into the dark hero stage. */}
         {!hideSiteChrome && (
-        <div className={currentPage === 'home' ? 'min-h-[55px]' : undefined}>
         <BreadcrumbBar
+          onDark={currentPage === 'home'}
           items={breadcrumbConfig.items}
           actionLabel={breadcrumbConfig.actionLabel}
           actionHref={breadcrumbConfig.actionHref}
           onAction={breadcrumbConfig.onAction}
           actionVariant={breadcrumbConfig.actionVariant}
         />
-        </div>
         )}
 
         <motion.div
@@ -1591,7 +1590,7 @@ export default function App() {
               />
 
               {/* Dual-Track Interactive Exam Studio Showcase (Objective MCQs + Subjective Fast-Learning) */}
-              <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 lg:pt-20 pb-2 w-full">
+              <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 lg:pt-14 pb-2 w-full">
                 <ScrollReveal direction="up" distance={20} className="space-y-6">
                   {/* Editorial Section Header & Dual-Track Segmented Switcher */}
                   <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
@@ -1893,7 +1892,7 @@ export default function App() {
               <main
                 ref={searchResultsRef}
                 id="catalog"
-                className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 flex-1 w-full scroll-mt-[76px] xl:scroll-mt-[84px]"
+                className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 flex-1 w-full scroll-mt-[136px] xl:scroll-mt-[84px]"
               >
                 {/* Filter Control Surface */}
                 <FilterBar
@@ -2015,7 +2014,7 @@ export default function App() {
                             currentOnly: false
                           });
                         }}
-                        className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors cursor-pointer"
+                        className="inline-flex min-h-[44px] items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors cursor-pointer"
                       >
                         <span>Reset All Filters</span>
                       </button>
@@ -2755,7 +2754,7 @@ export default function App() {
 
         {/* Clean Institutional Celestial Footer — hidden in exam room */}
         {!hideSiteChrome && (
-        <footer className={`relative bg-studio-stage text-white border-t border-slate-800 mt-12 sm:mt-16 pt-12 sm:pt-14 ${selectedRLHs.size > 0 ? 'pb-36 sm:pb-28' : 'pb-12'} overflow-hidden`}>
+        <footer className={`relative bg-studio-stage text-white border-t border-slate-800 mt-12 sm:mt-16 pt-10 sm:pt-14 ${selectedRLHs.size > 0 ? 'pb-36 sm:pb-28' : 'pb-8 sm:pb-12'} overflow-hidden`}>
           <CelestialStarfield density={0.45} interactive={false} />
           <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-sky-400/50 to-transparent" aria-hidden="true" />
           <div className="absolute inset-0 bg-academic-grid opacity-30 pointer-events-none" />
@@ -2764,9 +2763,9 @@ export default function App() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10"
+            className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10"
           >
-            <div className="grid grid-cols-1 min-[560px]:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 pb-12 border-b border-slate-800">
+            <div className="grid grid-cols-1 min-[560px]:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-8 lg:gap-12 pb-8 sm:pb-12 border-b border-slate-800">
               <div className="space-y-3">
                 <MihoraLogo variant="white" size="md" />
                 <p className="text-sm text-slate-300 max-w-sm leading-relaxed">
@@ -2789,7 +2788,7 @@ export default function App() {
                 <div className="font-semibold text-white uppercase tracking-wider text-xs">
                   Academic Portal
                 </div>
-                <ul className="space-y-2 text-slate-300">
+                <ul className="space-y-0.5 text-slate-300">
                   <li>
                     <a
                       href="/"
@@ -2857,7 +2856,7 @@ export default function App() {
                 <div className="font-semibold text-white uppercase tracking-wider text-xs">
                   MCQs &amp; Study Tools
                 </div>
-                <ul className="space-y-2 text-slate-300">
+                <ul className="space-y-0.5 text-slate-300">
                   <li>
                     <a
                       href="/prep-hub"
@@ -2997,7 +2996,7 @@ export default function App() {
                 <div className="font-semibold text-white uppercase tracking-wider text-xs">
                   Trust &amp; Governance
                 </div>
-                <ul className="space-y-2 text-slate-300">
+                <ul className="space-y-0.5 text-slate-300">
                   <li>
                     <a
                       href="/security"

@@ -523,7 +523,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-                className="lg:col-span-5 bg-[#132238] border border-white/10 rounded-2xl p-6 space-y-5"
+                className="lg:col-span-5 bg-[#132238] border border-white/10 rounded-2xl p-5 sm:p-6 space-y-5"
               >
                 <div className="flex items-center justify-between gap-4">
                   <div className="space-y-1">
@@ -640,7 +640,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                     >
                       <div className={`h-1 w-full ${theme.accentBar}`} />
 
-                      <div className="p-6 flex-1 flex flex-col justify-between gap-6">
+                      <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-6">
                         <div className="space-y-4">
                           <div className="flex items-start justify-between gap-3">
                             <div className="flex items-center gap-3 min-w-0">
@@ -729,7 +729,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
           <CelestialDivider />
 
           {/* Curriculum Expansion Directory (All 455 Courses Linked to Real Files & Student Reviews) */}
-          <section id="subjective-explorer" className="space-y-6 scroll-mt-24">
+          <section id="subjective-explorer" className="space-y-6 scroll-mt-[136px] xl:scroll-mt-24">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[#E5E0D5]">
               <div className="space-y-1">
                 <h2 className="text-xl sm:text-2xl font-semibold text-[#0D1B2A]">
@@ -954,7 +954,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
         <section className="bg-white rounded-2xl border border-[#E5E0D5] p-3 sm:p-4 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
           {/* Fast-Learning Mode Segmented Switcher */}
           <div
-            className="inline-flex flex-wrap p-1 rounded-xl bg-[#F3EFE6] border border-[#DDD6C8] self-start xl:self-auto"
+            className="grid grid-cols-3 w-full xl:w-auto p-1 rounded-xl bg-[#F3EFE6] border border-[#DDD6C8] self-start xl:self-auto"
             role="tablist"
             aria-label="Fast learning study mode"
           >
@@ -973,7 +973,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setMode(id)}
-                  className={`relative inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`relative inline-flex items-center justify-center gap-1.5 px-1.5 sm:px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-semibold transition-colors cursor-pointer sm:whitespace-nowrap text-center leading-tight ${
                     isActive ? 'text-white' : 'text-slate-700 hover:text-[#0D1B2A]'
                   }`}
                 >
@@ -1275,7 +1275,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                                     {currentQuestion.keyPoints.map((pt, idx) => (
                                       <li
                                         key={idx}
-                                        className="flex items-start gap-3 p-3 rounded-xl bg-[#FAF8F4] border border-[#E5E0D5] text-xs sm:text-sm text-slate-800 leading-relaxed"
+                                        className="flex items-start gap-3 p-3 rounded-xl bg-[#FAF8F4] border border-[#E5E0D5] text-[13px] sm:text-sm text-slate-800 leading-relaxed"
                                       >
                                         <span className="w-5 h-5 rounded-md bg-[#0D1B2A] text-amber-300 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
                                           {idx + 1}
@@ -1297,7 +1297,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                                       <button
                                         type="button"
                                         onClick={() => handleCopySnippet(currentQuestion.id, currentQuestion.codeSnippet!)}
-                                        className="inline-flex items-center gap-1 text-slate-300 hover:text-white cursor-pointer"
+                                        className="inline-flex min-h-[44px] items-center gap-1 px-2 -my-2 text-slate-300 hover:text-white cursor-pointer"
                                       >
                                         {copiedCodeId === currentQuestion.id ? (
                                           <>
@@ -1426,7 +1426,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                   type="button"
                   onClick={() => setHooksOnlyMode((v) => !v)}
                   aria-pressed={hooksOnlyMode}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`inline-flex min-h-[44px] items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
                     hooksOnlyMode
                       ? 'bg-amber-50 border-amber-300 text-amber-900'
                       : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-700'
@@ -1443,7 +1443,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                     setCramRevealedIds(new Set());
                   }}
                   aria-pressed={cramBlindMode}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer"
                 >
                   {cramBlindMode ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
                   <span>{cramBlindMode ? 'Reveal All Answers' : 'Hide Answers (Self-Test)'}</span>

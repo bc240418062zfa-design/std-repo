@@ -581,7 +581,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
 
           {/* Term Switcher */}
           <div
-            className="inline-flex flex-wrap p-1 rounded-xl bg-slate-100 border border-slate-200/90 shrink-0"
+            className="grid grid-cols-3 w-full p-1 rounded-xl bg-slate-100 border border-slate-200/90 shrink-0"
             role="tablist"
             aria-label="Filter by exam term"
           >
@@ -598,7 +598,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
                   role="tab"
                   aria-selected={active}
                   onClick={() => selectTerm(tab.id)}
-                  className={`px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
+                  className={`px-1.5 sm:px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-semibold transition-colors cursor-pointer sm:whitespace-nowrap tabular-nums text-center leading-tight ${
                     active
                       ? 'bg-[#0B1526] text-white shadow-xs'
                       : 'text-slate-600 hover:text-slate-950'
@@ -613,7 +613,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
           {/* Track Switcher (midterm tracks only; finalterm is MCQs) */}
           {termTab !== 'finalterm' && (
             <div
-              className="inline-flex flex-wrap p-1 rounded-xl bg-slate-100 border border-slate-200/90 shrink-0"
+              className="grid grid-cols-3 w-full p-1 rounded-xl bg-slate-100 border border-slate-200/90 shrink-0"
               role="tablist"
               aria-label="Filter by preparation track"
             >
@@ -636,7 +636,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
                     role="tab"
                     aria-selected={active}
                     onClick={() => { setTrackFilter(tab.id); scrollToResults(); }}
-                    className={`px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
+                    className={`px-1.5 sm:px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-semibold transition-colors cursor-pointer sm:whitespace-nowrap tabular-nums text-center leading-tight ${
                       active
                         ? 'bg-[#0B1526] text-white shadow-xs'
                         : 'text-slate-600 hover:text-slate-950'
@@ -779,7 +779,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
       </div>
 
       {/* Separate Midterm / Finalterm Sections */}
-      <div ref={resultsRef} className="space-y-10 scroll-mt-24">
+      <div ref={resultsRef} className="space-y-10 scroll-mt-[136px] xl:scroll-mt-24">
         {showMidtermSection &&
           renderSection('midterm', filteredMidtermCourses, visibleMidtermCourses, midtermLimit, setMidtermLimit)}
         {showFinaltermSection &&

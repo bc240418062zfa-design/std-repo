@@ -605,7 +605,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                 {/* Term Filter Switcher */}
                 <div className="pt-2">
                   <div
-                    className="inline-flex p-1 rounded-xl bg-[#132238] border border-white/10"
+                    className="flex w-full sm:inline-flex sm:w-auto p-1 rounded-xl bg-[#132238] border border-white/10"
                     role="tablist"
                     aria-label="Filter MCQ subjects by term"
                   >
@@ -618,7 +618,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                           role="tab"
                           aria-selected={active}
                           onClick={() => setTermFilter(tab.id)}
-                          className={`relative min-h-[44px] px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                          className={`relative flex-1 sm:flex-none min-h-[44px] px-2 sm:px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap inline-flex items-center justify-center ${
                             active ? 'text-[#0D1B2A]' : 'text-slate-300 hover:text-white'
                           }`}
                         >
@@ -642,7 +642,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-                className="lg:col-span-5 bg-[#132238] border border-white/10 rounded-2xl p-6 space-y-5"
+                className="lg:col-span-5 bg-[#132238] border border-white/10 rounded-2xl p-5 sm:p-6 space-y-5"
               >
                 <div className="flex items-center justify-between gap-4">
                   <div className="space-y-1">
@@ -739,7 +739,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                   {/* Semantic Term Rule (Cobalt = Midterm, Warm Brass = Finalterm) */}
                   <div className={`h-1 w-full ${theme.accentBar}`} />
 
-                  <div className="p-6 flex-1 flex flex-col justify-between gap-6">
+                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-6">
                     <div className="space-y-4">
                       {/* Monogram Plate + Unboxed Term Info */}
                       <div className="flex items-start justify-between gap-3">
@@ -866,7 +866,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                   e.preventDefault();
                   onSelectSetId(null);
                 }}
-                className="inline-flex items-center gap-1.5 text-slate-200 hover:text-white font-semibold transition-colors"
+                className="inline-flex min-h-[44px] items-center gap-1.5 text-slate-200 hover:text-white font-semibold transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>All Subjects</span>
@@ -965,7 +965,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
         <section className="bg-white rounded-2xl border border-[#E5E0D5] p-3 sm:p-4 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
           {/* Study Mode Segmented Switcher */}
           <div
-            className="inline-flex flex-wrap p-1 rounded-xl bg-[#F3EFE6] border border-[#DDD6C8] self-start xl:self-auto"
+            className="grid grid-cols-3 w-full xl:w-auto p-1 rounded-xl bg-[#F3EFE6] border border-[#DDD6C8] self-start xl:self-auto"
             role="tablist"
             aria-label="Study mode"
           >
@@ -984,7 +984,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setMode(id)}
-                  className={`relative inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`relative inline-flex items-center justify-center gap-1.5 px-1.5 sm:px-3.5 py-2 min-h-[44px] rounded-lg text-xs font-semibold transition-colors cursor-pointer sm:whitespace-nowrap text-center leading-tight ${
                     isActive ? 'text-white' : 'text-slate-700 hover:text-[#0D1B2A]'
                   }`}
                 >
@@ -1588,14 +1588,14 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                               setExamStatus('submitted');
                               setConfirmSubmitExam(false);
                             }}
-                            className="flex-1 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold cursor-pointer"
+                            className="flex-1 min-h-[44px] py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold cursor-pointer"
                           >
                             Yes, Submit
                           </button>
                           <button
                             type="button"
                             onClick={() => setConfirmSubmitExam(false)}
-                            className="flex-1 py-2 rounded-lg bg-white border border-[#DDD6C8] text-slate-700 font-medium cursor-pointer"
+                            className="flex-1 min-h-[44px] py-2 rounded-lg bg-white border border-[#DDD6C8] text-slate-700 font-medium cursor-pointer"
                           >
                             Keep Going
                           </button>
@@ -1824,7 +1824,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                 e.preventDefault();
                 onSelectSetId(null);
               }}
-              className="text-xs font-semibold text-blue-700 hover:text-blue-800"
+              className="inline-flex min-h-[44px] items-center text-xs font-semibold text-blue-700 hover:text-blue-800"
             >
               View All Subjects →
             </a>

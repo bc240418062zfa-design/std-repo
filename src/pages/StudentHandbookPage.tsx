@@ -567,7 +567,7 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
       </CelestialPageHeader>
 
       {/* 2. Search & Filter Bar */}
-      <ScrollReveal delay={0.05} className="bg-white rounded-2xl border border-[#E5E0D5] p-6 sm:p-8 space-y-6 shadow-xs">
+      <ScrollReveal delay={0.05} className="bg-white rounded-2xl border border-[#E5E0D5] p-5 sm:p-8 space-y-6 shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           {/* Live Search Box */}
           <div className="relative flex-1 max-w-xl">
@@ -582,8 +582,8 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
           </div>
 
           {/* Section View Tabs & Expand All */}
-          <div className="flex items-center gap-2 flex-wrap">
-            <div className="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 text-xs font-semibold">
+          <div className="flex items-center gap-2 flex-wrap w-full md:w-auto">
+            <div className="grid grid-cols-3 w-full sm:inline-flex sm:w-auto p-1 rounded-xl bg-slate-100 border border-slate-200 text-xs font-semibold">
               {(
                 [
                   { id: 'both', label: 'All Content' },
@@ -597,7 +597,7 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
                     key={v.id}
                     type="button"
                     onClick={() => setViewMode(v.id)}
-                    className={`relative px-3 min-h-[44px] inline-flex items-center rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`relative px-2 sm:px-3 min-h-[44px] inline-flex items-center justify-center rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                       active ? 'text-slate-900' : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
@@ -634,7 +634,7 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
         </div>
 
         {/* Category Pills */}
-        <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+        <div className="flex flex-nowrap gap-2 overflow-x-auto scrollbar-none -mx-5 px-5 pb-1 max-sm:[mask-image:linear-gradient(to_right,#000_88%,transparent)] max-sm:[-webkit-mask-image:linear-gradient(to_right,#000_88%,transparent)] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 pt-2 border-t border-slate-100">
           {CATEGORIES.map((cat) => {
             const Icon = cat.icon;
             const isSelected = selectedCategory === cat.id;
@@ -653,7 +653,7 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
                   if (cat.id === 'portals' && viewMode === 'faqs') setViewMode('both');
                   if (cat.id === 'faqs' && viewMode === 'guides') setViewMode('both');
                 }}
-                className={`relative inline-flex items-center gap-2 px-3.5 min-h-[44px] rounded-xl text-xs font-bold transition-colors cursor-pointer border whitespace-nowrap ${
+                className={`relative inline-flex shrink-0 items-center gap-2 px-3.5 min-h-[44px] rounded-xl text-xs font-bold transition-colors cursor-pointer border whitespace-nowrap ${
                   isSelected
                     ? 'border-blue-600 text-white shadow-xs'
                     : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50'
@@ -677,7 +677,7 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
       {/* 3. SECTION A: Top Important Student FAQs */}
       {(viewMode === 'both' || viewMode === 'faqs') && filteredFAQs.length > 0 && (
         <div className="space-y-6">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="space-y-1">
               <div className="inline-flex items-center gap-2 text-xs font-bold text-blue-700 uppercase tracking-wider">
                 <MessageSquare className="w-4 h-4 text-blue-700" />
@@ -687,7 +687,7 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
                 Most Important VU Questions & Direct Answers
               </h2>
             </div>
-            <span className="text-xs font-mono font-bold px-3 py-1 rounded-lg bg-[#F3EFE6] text-[#0D1B2A] border border-[#DDD6C8]">
+            <span className="shrink-0 whitespace-nowrap text-xs font-mono font-bold px-3 py-1 rounded-lg bg-[#F3EFE6] text-[#0D1B2A] border border-[#DDD6C8]">
               {filteredFAQs.length} Critical FAQs
             </span>
           </div>
@@ -795,7 +795,7 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
       {/* 4. SECTION B: Comprehensive Guide Cards */}
       {(viewMode === 'both' || viewMode === 'guides') && filteredGuides.length > 0 && (
         <div className="space-y-6">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="space-y-1">
               <div className="inline-flex items-center gap-2 text-xs font-bold text-blue-700 uppercase tracking-wider">
                 <BookOpen className="w-4 h-4 text-blue-600" />
@@ -805,7 +805,7 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
                 In-Depth Policy &amp; Procedure Encyclopedia
               </h2>
             </div>
-            <span className="text-xs font-bold px-3 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200">
+            <span className="shrink-0 whitespace-nowrap text-xs font-bold px-3 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200">
               {filteredGuides.length} Guide Chapters
             </span>
           </div>
@@ -948,7 +948,7 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
               setSelectedCategory('all');
               setViewMode('both');
             }}
-            className="px-4 py-2 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold hover:bg-blue-100 transition-colors cursor-pointer"
+            className="min-h-[44px] px-4 py-2 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold hover:bg-blue-100 transition-colors cursor-pointer"
           >
             Reset Filters
           </button>
@@ -956,7 +956,7 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
       )}
 
       {/* 4B. Official VU Grading Scale & Credit Thresholds Quick Reference */}
-      <ScrollReveal className="bg-white rounded-2xl border border-[#E5E0D5] p-6 sm:p-8 space-y-5 shadow-xs">
+      <ScrollReveal className="bg-white rounded-2xl border border-[#E5E0D5] p-5 sm:p-8 space-y-5 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
             <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-blue-700 uppercase tracking-wider">
@@ -1013,7 +1013,7 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
       {/* 5. Interactive Callout Banners */}
       <ScrollReveal className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Banner 1: Passing Simulator */}
-        <div className="relative overflow-hidden p-6 sm:p-8 rounded-2xl bg-[#0D1B2A] text-white space-y-4 shadow-xl flex flex-col justify-between border border-white/10">
+        <div className="relative overflow-hidden p-5 sm:p-8 rounded-2xl bg-[#0D1B2A] text-white space-y-4 shadow-xl flex flex-col justify-between border border-white/10">
           <CelestialOrbitalRings compact />
           <div className="relative z-10 space-y-2">
             <div className="inline-flex items-center gap-2 text-xs font-bold text-amber-300 uppercase tracking-wider">
@@ -1041,7 +1041,7 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
         </div>
 
         {/* Banner 2: 455 Course Library */}
-        <SpotlightCard className="group p-6 sm:p-8 rounded-2xl bg-white border border-[#E5E0D5]">
+        <SpotlightCard className="group p-5 sm:p-8 rounded-2xl bg-white border border-[#E5E0D5]">
           <div className="space-y-4 h-full flex flex-col justify-between">
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 text-xs font-bold text-blue-700 uppercase tracking-wider">
