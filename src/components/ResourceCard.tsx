@@ -218,7 +218,7 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
           type="button"
           disabled={isDownloading}
           onClick={() => onDownload(resource)}
-          className="btn-shimmer group/dl inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] text-sm font-semibold rounded-xl bg-[#0B1526] hover:bg-blue-700 text-white transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap shadow-sm"
+          className="up-btn group/dl inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] text-sm font-semibold rounded-xl bg-[#0B1526] hover:bg-blue-700 text-white transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap shadow-sm"
         >
           <Download className="w-3.5 h-3.5 transition-transform duration-200 group-hover/dl:translate-y-0.5" />
           <span>{isDownloading ? 'Preparing download...' : 'Download'}</span>

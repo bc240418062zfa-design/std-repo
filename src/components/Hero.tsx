@@ -256,9 +256,9 @@ export const Hero: React.FC<HeroProps> = ({
           >
             <a
               href="/mcqs"
-              className="group inline-flex w-full max-w-3xl sm:w-auto flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-2xl sm:rounded-full border border-amber-300/40 bg-amber-400/10 px-4 py-3 sm:py-2.5 min-h-[44px] text-left sm:text-center text-xs text-amber-100 transition-colors hover:border-amber-300/70 hover:bg-amber-400/20 sm:text-sm"
+              className="up-banner group inline-flex w-full max-w-3xl sm:w-auto flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-2xl sm:rounded-full border border-amber-300/40 bg-amber-400/10 px-4 py-3 sm:py-2.5 min-h-[44px] text-left sm:text-center text-xs text-amber-100 transition-colors hover:border-amber-300/70 hover:bg-amber-400/20 sm:text-sm"
             >
-              <span className="shrink-0 rounded-full bg-amber-400 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-950">
+              <span className="up-pulse shrink-0 rounded-full bg-amber-400 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-950">
                 New
               </span>
               <span>
@@ -371,7 +371,7 @@ export const Hero: React.FC<HeroProps> = ({
                     magnetic
                     shimmer
                     type="submit"
-                    className="group inline-flex items-center gap-1.5 px-4 sm:px-7 py-3 min-h-[48px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-colors cursor-pointer whitespace-nowrap shadow-md shadow-blue-600/30"
+                    className="up-btn group inline-flex items-center gap-1.5 px-4 sm:px-7 py-3 min-h-[48px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm cursor-pointer whitespace-nowrap"
                   >
                     <span>Search</span>
                     <ArrowRight className="w-3.5 h-3.5 hidden sm:inline transition-transform duration-200 group-hover:translate-x-1" />
@@ -506,7 +506,7 @@ export const Hero: React.FC<HeroProps> = ({
                   whileTap={{ scale: 0.95 }}
                   type="button"
                   onClick={() => onCategoryClick(cat.query)}
-                  className="btn-shimmer inline-flex shrink-0 items-center px-3.5 py-2.5 min-h-[44px] text-xs font-medium rounded-xl glass-panel-dark hover:bg-slate-800/95 hover:border-sky-400/40 text-slate-200 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                  className="up-chip btn-shimmer inline-flex shrink-0 items-center px-3.5 py-2.5 min-h-[44px] text-xs font-medium rounded-xl glass-panel-dark hover:bg-slate-800/95 hover:border-sky-400/40 text-slate-200 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
                 >
                   {cat.label}
                 </motion.button>

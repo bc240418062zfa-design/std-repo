@@ -580,7 +580,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
         {/* Loading Spinner */}
         {loading && (
           <div className="p-6 sm:p-12 text-center bg-white rounded-3xl border border-slate-200 space-y-3">
-            <div className="w-7 h-7 border-2 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto" />
+            <div className="up-ring w-7 h-7 mx-auto" role="status" aria-label="Loading" />
             <p className="text-xs text-slate-500 font-mono">Loading verified exam reviews...</p>
           </div>
         )}
