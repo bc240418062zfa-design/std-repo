@@ -584,7 +584,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
               onClick={handleDownloadNotesPdf}
               disabled={downloadingPdf}
               aria-busy={downloadingPdf}
-              className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] max-w-full rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-extrabold transition-colors shadow-md ring-1 ring-blue-300/60 cursor-pointer disabled:cursor-wait"
+              className="inline-flex w-full sm:w-auto justify-center items-center gap-2 px-5 py-2.5 min-h-[44px] max-w-full rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-extrabold transition-colors shadow-md ring-1 ring-blue-300/60 cursor-pointer disabled:cursor-wait"
             >
               {downloadingPdf ? <Loader2 className="w-4 h-4 shrink-0 animate-spin" /> : <Download className="w-4 h-4 shrink-0" />}
               <span className="min-w-0 text-left">
@@ -599,7 +599,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
             <button
               type="button"
               onClick={handleStartSelfTest}
-              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] max-w-full rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-extrabold transition-colors shadow-xs cursor-pointer"
+              className="inline-flex w-full sm:w-auto justify-center items-center gap-2 px-4 py-2.5 min-h-[44px] max-w-full rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-extrabold transition-colors shadow-xs cursor-pointer"
             >
               <EyeOff className="w-4 h-4 shrink-0" />
               <span className="min-w-0 text-left">
@@ -1073,7 +1073,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
               )}
 
               {selfTestComplete && (
-                <div ref={resultsRef} className="scroll-mt-24">
+                <div ref={resultsRef} className="scroll-mt-[136px] xl:scroll-mt-24">
                   <QuizResults
                     correct={quizStats.correct}
                     total={quizStats.scoredTotal}
@@ -1118,7 +1118,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                       <div
                         id={`q-${q.number}`}
                         key={`${q.number}-${q.question.slice(0, 24)}`}
-                        className="scroll-mt-24"
+                        className="scroll-mt-[136px] xl:scroll-mt-24"
                       >
                         <QuizShell
                           kicker={
@@ -1269,7 +1269,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                       <div
                         id={`q-${item.number}`}
                         key={`${item.number}-${item.question.slice(0, 24)}`}
-                        className="scroll-mt-24"
+                        className="scroll-mt-[136px] xl:scroll-mt-24"
                       >
                         <QuizShell
                           kicker={

@@ -17,7 +17,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
       aria-labelledby="about-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4 transition-all duration-150"
     >
-      <div className="w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 sm:p-8 space-y-6 text-slate-900 relative max-h-[90vh] overflow-y-auto">
+      <div className="w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-slate-200 p-5 sm:p-8 space-y-6 text-slate-900 relative max-h-[90dvh] overflow-y-auto">
         <button
           type="button"
           onClick={onClose}

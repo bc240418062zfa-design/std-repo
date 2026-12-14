@@ -177,7 +177,7 @@ int main() {
 
       {/* Interactive Code Header Template Generator */}
       <ScrollReveal className="bg-white rounded-2xl border border-[#E5E0D5] p-6 sm:p-10 space-y-6 shadow-xs">
-        <div ref={templateRef} className="scroll-mt-24 flex flex-wrap items-center justify-between gap-4">
+        <div ref={templateRef} className="scroll-mt-[136px] xl:scroll-mt-24 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="text-2xl font-black text-slate-900 flex items-center gap-2">
               <Code className="w-6 h-6 text-blue-700" />

@@ -324,7 +324,7 @@ export const CelestialPageHeader: React.FC<CelestialPageHeaderProps> = ({
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className="relative overflow-hidden bg-studio-stage text-white rounded-3xl p-6 sm:p-9 lg:p-10 border border-slate-800/90 shadow-[0_24px_56px_-18px_rgba(4,8,20,0.65)]"
+      className="relative overflow-hidden bg-studio-stage text-white rounded-3xl p-5 sm:p-9 lg:p-10 border border-slate-800/90 shadow-[0_24px_56px_-18px_rgba(4,8,20,0.65)]"
     >
       <CelestialStarfield density={0.45} />
       <CelestialOrbitalRings compact />

@@ -208,7 +208,7 @@ export const Hero: React.FC<HeroProps> = ({
     <>
       <section
         ref={sectionRef}
-        className="relative overflow-hidden bg-studio-stage text-white pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24 border-b border-slate-800/80"
+        className="relative overflow-hidden bg-studio-stage text-white pt-6 pb-10 sm:pt-10 sm:pb-14 lg:pt-12 lg:pb-16"
       >
         {/* Interactive Celestial Starfield & Constellation Threads */}
         <CelestialStarfield density={1.1} />
@@ -226,12 +226,12 @@ export const Hero: React.FC<HeroProps> = ({
         {/* Ambient floating + scroll-parallaxed aurora light orbs */}
         <motion.div
           style={{ y: orbLeftY }}
-          className="pointer-events-none absolute -top-28 -left-24 w-[420px] h-[420px] rounded-full bg-blue-700/20 blur-3xl animate-aurora-breathe"
+          className="pointer-events-none absolute -top-28 -left-24 w-[280px] h-[280px] sm:w-[420px] sm:h-[420px] rounded-full bg-blue-700/20 blur-3xl animate-aurora-breathe"
           aria-hidden="true"
         />
         <motion.div
           style={{ y: orbRightY }}
-          className="pointer-events-none absolute top-10 -right-24 w-[340px] h-[340px] rounded-full bg-amber-500/10 blur-3xl animate-float-reverse"
+          className="pointer-events-none absolute top-10 -right-24 w-[220px] h-[220px] sm:w-[340px] sm:h-[340px] rounded-full bg-amber-500/10 blur-3xl animate-float-reverse"
           aria-hidden="true"
         />
         <div
@@ -241,7 +241,7 @@ export const Hero: React.FC<HeroProps> = ({
 
         <motion.div
           style={{ y: contentY, opacity: contentOpacity }}
-          className="relative z-10 max-w-6xl 2xl:max-w-[80rem] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10"
+          className="relative z-10 max-w-6xl 2xl:max-w-[80rem] mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8"
         >
           {/* New-content announcement — top of the hero, above the headline.
               Counts come from the generated demo-exam stats (never
@@ -256,9 +256,9 @@ export const Hero: React.FC<HeroProps> = ({
           >
             <a
               href="/mcqs"
-              className="group inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-amber-300/40 bg-amber-400/10 px-4 py-2.5 min-h-[44px] text-center text-xs text-amber-100 transition-colors hover:border-amber-300/70 hover:bg-amber-400/20 sm:text-sm"
+              className="group inline-flex w-full max-w-3xl sm:w-auto flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-2xl sm:rounded-full border border-amber-300/40 bg-amber-400/10 px-4 py-3 sm:py-2.5 min-h-[44px] text-left sm:text-center text-xs text-amber-100 transition-colors hover:border-amber-300/70 hover:bg-amber-400/20 sm:text-sm"
             >
-              <span className="rounded-full bg-amber-400 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-950">
+              <span className="shrink-0 rounded-full bg-amber-400 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-950">
                 New
               </span>
               <span>
@@ -268,7 +268,7 @@ export const Hero: React.FC<HeroProps> = ({
                 {' '}subjects, three ways to practise: Demo Exam, Full Practice
                 &amp; Instant Feedback
               </span>
-              <span className="font-semibold text-amber-300 transition-transform duration-150 group-hover:translate-x-0.5">
+              <span className="whitespace-nowrap font-semibold text-amber-300 transition-transform duration-150 group-hover:translate-x-0.5">
                 Start practising →
               </span>
             </a>
@@ -279,19 +279,22 @@ export const Hero: React.FC<HeroProps> = ({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, ease: EASE_OUT_EXPO }}
-            className="text-center space-y-4"
+            className="text-center space-y-3"
           >
-            <p className="text-xs sm:text-sm font-mono text-sky-300/95 tracking-wide tabular-nums">
-              Virtual University Academic Studio · <AnimatedCounter value={totalCourses} /> Courses ·{' '}
-              <AnimatedCounter value={totalUniqueFiles} /> Unique Study Files
+            <p className="inline-flex flex-wrap items-center justify-center gap-x-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs sm:text-sm font-mono text-sky-300/95 tracking-wide tabular-nums">
+              <span>Virtual University Academic Studio ·</span>
+              <span className="font-bold text-white tabular-nums"><AnimatedCounter value={totalCourses} /></span>
+              <span>Courses ·</span>
+              <span className="font-bold text-white tabular-nums"><AnimatedCounter value={totalUniqueFiles} /></span>
+              <span>Unique Study Files</span>
             </p>
 
             <h1
-              className="text-[34px] sm:text-5xl lg:text-[64px] 2xl:text-[72px] font-extrabold tracking-tight text-white leading-[1.05] max-w-4xl 2xl:max-w-5xl mx-auto drop-shadow-[0_4px_24px_rgba(2,6,23,0.65)]"
+              className="text-[38px] leading-[1.02] sm:text-6xl lg:text-[68px] 2xl:text-[72px] font-extrabold tracking-tight text-white max-w-4xl 2xl:max-w-5xl mx-auto drop-shadow-[0_4px_24px_rgba(2,6,23,0.65)]"
               style={{ textWrap: 'balance' }}
             >
               Solved Past Papers, Handouts &amp;{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-sky-300 to-amber-200 animate-gradient-text">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-sky-200 to-amber-200 animate-gradient-text">
                 Interactive Exam Practice
               </span>
             </h1>
@@ -322,7 +325,7 @@ export const Hero: React.FC<HeroProps> = ({
               >
                 <motion.div
                   whileHover={{ rotate: -10, scale: 1.08 }}
-                  className="pl-3.5 text-slate-400 shrink-0"
+                  className="pl-2.5 sm:pl-3.5 text-slate-400 shrink-0"
                   aria-hidden="true"
                 >
                   <Search className="w-5 h-5" />
@@ -368,7 +371,7 @@ export const Hero: React.FC<HeroProps> = ({
                     magnetic
                     shimmer
                     type="submit"
-                    className="group inline-flex items-center gap-1.5 px-5 sm:px-7 py-3 min-h-[48px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-colors cursor-pointer whitespace-nowrap shadow-md shadow-blue-600/30"
+                    className="group inline-flex items-center gap-1.5 px-4 sm:px-7 py-3 min-h-[48px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-colors cursor-pointer whitespace-nowrap shadow-md shadow-blue-600/30"
                   >
                     <span>Search</span>
                     <ArrowRight className="w-3.5 h-3.5 hidden sm:inline transition-transform duration-200 group-hover:translate-x-1" />
@@ -376,6 +379,9 @@ export const Hero: React.FC<HeroProps> = ({
                 </div>
               </form>
 
+
+              </div>
+            </div>
               <AnimatePresence>
                 {hasSuggestions && (
                   <motion.div
@@ -383,7 +389,7 @@ export const Hero: React.FC<HeroProps> = ({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.18, ease: EASE_OUT_EXPO }}
-                    className="border-t border-slate-200 p-3 sm:p-4 bg-slate-50 space-y-3 text-left"
+                    className="absolute inset-x-0 top-full z-30 mt-2 rounded-2xl border border-slate-200 shadow-[0_24px_50px_-16px_rgba(2,6,23,0.55)] p-3 sm:p-4 bg-slate-50 space-y-3 text-left"
                   >
                     {matchingCourses.length > 0 && (
                       <div className="space-y-1.5">
@@ -392,7 +398,7 @@ export const Hero: React.FC<HeroProps> = ({
                           <button
                             type="button"
                             onClick={() => setShowSuggestions(false)}
-                            className="text-xs text-slate-500 hover:text-slate-700 cursor-pointer"
+                            className="inline-flex min-h-[44px] items-center px-2 text-xs text-slate-500 hover:text-slate-700 cursor-pointer"
                           >
                             ESC to close
                           </button>
@@ -408,7 +414,7 @@ export const Hero: React.FC<HeroProps> = ({
                               whileTap={{ scale: 0.98 }}
                               type="button"
                               onClick={() => handleSelectCourseSuggestion(c.code)}
-                              className="flex items-center justify-between p-2.5 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 transition-colors text-left cursor-pointer"
+                              className="flex items-center justify-between min-h-[44px] p-2.5 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 transition-colors text-left cursor-pointer"
                             >
                               <div className="min-w-0 pr-2">
                                 <div className="font-mono text-xs font-bold text-blue-700">
@@ -443,7 +449,7 @@ export const Hero: React.FC<HeroProps> = ({
                               whileTap={{ scale: 0.98 }}
                               type="button"
                               onClick={() => handleSelectQuerySuggestion(s.value)}
-                              className="flex items-center justify-between px-3 py-2 rounded-xl text-xs text-slate-700 hover:text-slate-950 bg-white hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer text-left"
+                              className="flex items-center justify-between min-h-[44px] px-3 py-2 rounded-xl text-xs text-slate-700 hover:text-slate-950 bg-white hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer text-left"
                             >
                               <span className="flex items-center gap-2 truncate">
                                 <BookOpen className="w-3.5 h-3.5 text-slate-400 shrink-0" />
@@ -458,7 +464,27 @@ export const Hero: React.FC<HeroProps> = ({
                   </motion.div>
                 )}
               </AnimatePresence>
-              </div>
+          </motion.div>
+
+          {/* 3-up stat row — headline counts at a glance (same verbatim
+              figures as the eyebrow / banner, computed values only). */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.42, delay: 0.15, ease: EASE_OUT_EXPO }}
+            className="grid grid-cols-3 max-w-xl mx-auto divide-x divide-white/10 text-center"
+          >
+            <div className="px-2">
+              <p className="text-xl sm:text-2xl font-extrabold text-white tabular-nums">{totalCourses.toLocaleString()}</p>
+              <p className="mt-0.5 text-[11px] uppercase tracking-wider text-slate-400">Courses</p>
+            </div>
+            <div className="px-2">
+              <p className="text-xl sm:text-2xl font-extrabold text-white tabular-nums">{totalUniqueFiles.toLocaleString()}</p>
+              <p className="mt-0.5 text-[11px] uppercase tracking-wider text-slate-400">Unique Study Files</p>
+            </div>
+            <div className="px-2">
+              <p className="text-xl sm:text-2xl font-extrabold text-white tabular-nums">{totalMcqQuestions.toLocaleString()}</p>
+              <p className="mt-0.5 text-[11px] uppercase tracking-wider text-slate-400">MCQs</p>
             </div>
           </motion.div>
 
@@ -467,9 +493,9 @@ export const Hero: React.FC<HeroProps> = ({
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.18, ease: EASE_OUT_EXPO }}
-            className="max-w-4xl mx-auto space-y-4 text-center"
+            className="max-w-4xl mx-auto space-y-2.5 text-center"
           >
-            <div className="flex flex-wrap items-center justify-center gap-2">
+            <div className="flex flex-nowrap items-center gap-2 overflow-x-auto scrollbar-none -mx-4 px-4 pb-1 max-sm:[mask-image:linear-gradient(to_right,#000_88%,transparent)] max-sm:[-webkit-mask-image:linear-gradient(to_right,#000_88%,transparent)] sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:pb-0">
               {quickCollections.map((cat, idx) => (
                 <motion.button
                   key={cat.label}
@@ -480,14 +506,14 @@ export const Hero: React.FC<HeroProps> = ({
                   whileTap={{ scale: 0.95 }}
                   type="button"
                   onClick={() => onCategoryClick(cat.query)}
-                  className="btn-shimmer inline-flex items-center px-3.5 py-2.5 min-h-[44px] text-xs font-medium rounded-xl glass-panel-dark hover:bg-slate-800/95 hover:border-sky-400/40 text-slate-200 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                  className="btn-shimmer inline-flex shrink-0 items-center px-3.5 py-2.5 min-h-[44px] text-xs font-medium rounded-xl glass-panel-dark hover:bg-slate-800/95 hover:border-sky-400/40 text-slate-200 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
                 >
                   {cat.label}
                 </motion.button>
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 text-xs text-slate-400">
+            <div className="hidden sm:flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 text-xs text-slate-400">
               <span className="text-slate-400">Quick courses:</span>
               {popularCourses.map((c) => (
                 <motion.button
@@ -518,7 +544,7 @@ export const Hero: React.FC<HeroProps> = ({
                   href="/mcqs"
                   onClick={onOpenMcqs}
                   spotlightColor="rgba(56, 189, 248, 0.16)"
-                  className="group glass-panel-dark rounded-3xl p-5 sm:p-7 text-left transition-colors hover:border-sky-400/60 cursor-pointer flex flex-col justify-between min-h-[168px] sm:min-h-[200px]"
+                  className="group glass-panel-dark rounded-3xl p-4 sm:p-7 text-left transition-colors hover:border-sky-400/60 cursor-pointer flex flex-col justify-between min-h-[140px] sm:min-h-[200px]"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
@@ -553,7 +579,7 @@ export const Hero: React.FC<HeroProps> = ({
                   href="/subjective"
                   onClick={onOpenSubjective}
                   spotlightColor="rgba(217, 119, 6, 0.18)"
-                  className="group glass-panel-dark rounded-3xl p-5 sm:p-7 text-left transition-colors hover:border-amber-400/60 cursor-pointer flex flex-col justify-between min-h-[168px] sm:min-h-[200px]"
+                  className="group glass-panel-dark rounded-3xl p-4 sm:p-7 text-left transition-colors hover:border-amber-400/60 cursor-pointer flex flex-col justify-between min-h-[140px] sm:min-h-[200px]"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
@@ -591,7 +617,7 @@ export const Hero: React.FC<HeroProps> = ({
                   href="/past-papers"
                   onClick={onOpenPastPapers}
                   spotlightColor="rgba(52, 211, 153, 0.14)"
-                  className="group glass-panel-dark rounded-3xl p-5 sm:p-6 text-left transition-colors hover:border-emerald-400/55 cursor-pointer flex items-center justify-between gap-4 flex-1 min-h-[120px] lg:min-h-0"
+                  className="group glass-panel-dark rounded-3xl p-4 sm:p-6 text-left transition-colors hover:border-emerald-400/55 cursor-pointer flex items-center justify-between gap-4 flex-1 min-h-[96px] lg:min-h-0"
                 >
                   <div className="flex items-start gap-3.5 min-w-0">
                     <div className="w-10 h-10 rounded-xl bg-emerald-500/18 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0 transition-transform duration-150 group-hover:scale-105">
@@ -604,7 +630,7 @@ export const Hero: React.FC<HeroProps> = ({
                       <h2 className="text-sm sm:text-base font-bold text-white group-hover:text-emerald-200 transition-colors">
                         Solved Past Paper Bank
                       </h2>
-                      <p className="text-xs text-slate-300 line-clamp-1">
+                      <p className="text-[13px] leading-snug text-slate-300 line-clamp-2">
                         Verified student exam memories, repeat MCQs &amp; subjective solutions.
                       </p>
                     </div>
@@ -618,7 +644,7 @@ export const Hero: React.FC<HeroProps> = ({
                   href="/simulator"
                   onClick={onOpenSimulator}
                   spotlightColor="rgba(56, 189, 248, 0.14)"
-                  className="group glass-panel-dark rounded-3xl p-5 sm:p-6 text-left transition-colors hover:border-sky-400/55 cursor-pointer flex items-center justify-between gap-4 flex-1 min-h-[120px] lg:min-h-0"
+                  className="group glass-panel-dark rounded-3xl p-4 sm:p-6 text-left transition-colors hover:border-sky-400/55 cursor-pointer flex items-center justify-between gap-4 flex-1 min-h-[96px] lg:min-h-0"
                 >
                   <div className="flex items-start gap-3.5 min-w-0">
                     <div className="w-10 h-10 rounded-xl bg-teal-500/18 border border-teal-400/30 flex items-center justify-center text-teal-300 shrink-0 transition-transform duration-150 group-hover:scale-105">
@@ -631,7 +657,7 @@ export const Hero: React.FC<HeroProps> = ({
                       <h2 className="text-sm sm:text-base font-bold text-white group-hover:text-teal-200 transition-colors">
                         Passing Marks Simulator
                       </h2>
-                      <p className="text-xs text-slate-300 line-clamp-1">
+                      <p className="text-[13px] leading-snug text-slate-300 line-clamp-2">
                         Compute exact Finalterm scores required to pass or hit target GPA.
                       </p>
                     </div>

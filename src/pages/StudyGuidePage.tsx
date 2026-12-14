@@ -259,7 +259,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
       >
         <span
           aria-current="page"
-          className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full bg-[#0B1526] text-white text-xs font-bold"
+          className="inline-flex max-w-full items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full bg-[#0B1526] text-white text-xs font-bold"
         >
           <BookOpen className="w-3.5 h-3.5" />
           {guide.code} Study Guide · current
@@ -269,7 +269,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
             href={`/midterm-prep/${mcqsPack.filename}`}
             title={mcqsPack.filename}
             onClick={(e) => { e.preventDefault(); onOpenMidtermDoc(mcqsPack.filename); }}
-            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full border border-blue-300 bg-blue-50 text-blue-800 text-xs font-bold hover:bg-blue-100 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full border border-blue-300 bg-blue-50 max-w-full text-blue-800 text-xs font-bold hover:bg-blue-100 transition-colors"
           >
             <ListChecks className="w-3.5 h-3.5" />
             {guide.code} Midterm Important MCQs — {mcqsPack.itemCount.toLocaleString()} Qs
@@ -280,7 +280,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
             href={`/midterm-prep/${subjPack.filename}`}
             title={subjPack.filename}
             onClick={(e) => { e.preventDefault(); onOpenMidtermDoc(subjPack.filename); }}
-            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full border border-amber-300 bg-amber-50 text-amber-900 text-xs font-bold hover:bg-amber-100 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full border border-amber-300 bg-amber-50 max-w-full text-amber-900 text-xs font-bold hover:bg-amber-100 transition-colors"
           >
             <FileText className="w-3.5 h-3.5" />
             {guide.code} Midterm Subjective (Solved) — {subjPack.itemCount.toLocaleString()} Q&amp;As
@@ -291,7 +291,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
             href={`/midterm-prep/${finaltermPack.filename}`}
             title={finaltermPack.filename}
             onClick={(e) => { e.preventDefault(); onOpenMidtermDoc(finaltermPack.filename); }}
-            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full border border-emerald-300 bg-emerald-50 text-emerald-800 text-xs font-bold hover:bg-emerald-100 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full border border-emerald-300 bg-emerald-50 max-w-full text-emerald-800 text-xs font-bold hover:bg-emerald-100 transition-colors"
           >
             <ListChecks className="w-3.5 h-3.5" />
             {guide.code} Finalterm Important MCQs — {finaltermPack.itemCount.toLocaleString()} Qs
@@ -299,14 +299,14 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
         )}
         <a
           href="/mcqs"
-          className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full border border-slate-300 bg-white text-slate-800 text-xs font-bold hover:bg-slate-50 transition-colors"
+          className="inline-flex max-w-full items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full border border-slate-300 bg-white text-slate-800 text-xs font-bold hover:bg-slate-50 transition-colors"
         >
           <ListChecks className="w-3.5 h-3.5 text-emerald-700" />
           Demo Exam
         </a>
         <a
           href={`/prep-hub?q=${encodeURIComponent(guide.code)}`}
-          className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full border border-slate-300 bg-white text-slate-800 text-xs font-bold hover:bg-slate-50 transition-colors"
+          className="inline-flex max-w-full items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full border border-slate-300 bg-white text-slate-800 text-xs font-bold hover:bg-slate-50 transition-colors"
         >
           {guide.code} midterm packs
         </a>
@@ -341,7 +341,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
         <section
           key={sec.n}
           id={sec.n !== 0 ? `guide-sec-${sec.n}` : undefined}
-          className={sec.n !== 0 ? `mt-8 scroll-mt-24 rounded-3xl border p-5 sm:p-6 ${KIND_CARD[meta.kind]}` : 'mt-8'}
+          className={sec.n !== 0 ? `mt-8 scroll-mt-[136px] xl:scroll-mt-24 rounded-3xl border p-5 sm:p-6 ${KIND_CARD[meta.kind]}` : 'mt-8'}
         >
           {sec.n !== 0 && meta.eyebrow && (
             <p className={`flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider ${KIND_EYEBROW_COLOR[meta.kind]}`}>
@@ -367,8 +367,8 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
               if (rows.length === 0) return null;
               const [headerRow, ...bodyRows] = rows;
               return (
-                <div key={bi} className="overflow-x-auto my-4">
-                  <table className="w-full border-collapse text-sm">
+                <div key={bi} className="table-scroll overflow-x-auto my-4">
+                  <table className="w-full min-w-[520px] border-collapse text-sm">
                     <thead>
                       <tr>
                         {headerRow.map((cell, ci) => (

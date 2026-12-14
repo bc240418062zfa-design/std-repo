@@ -336,7 +336,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
       </div>
 
       {/* 2. Course Selection & Quick Shortcuts Cockpit */}
-      <ScrollReveal delay={0.05} className="bg-white border border-[#E5E0D5] rounded-2xl p-6 sm:p-8 space-y-6 shadow-xs">
+      <ScrollReveal delay={0.05} className="bg-white border border-[#E5E0D5] rounded-2xl p-5 sm:p-8 space-y-6 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#E5E0D5]">
           <div>
             <h2 className="section-title flex items-center gap-2">
@@ -668,7 +668,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
                             {rev.keyPoints.map((point, pIdx) => (
                               <li
                                 key={pIdx}
-                                className="text-xs text-slate-800 flex items-start gap-2 bg-slate-50/50 p-2 rounded-lg border border-slate-100/80 leading-snug"
+                                className="text-[13px] sm:text-sm text-slate-800 flex items-start gap-2 bg-slate-50/50 p-2 rounded-lg border border-slate-100/80 leading-relaxed"
                               >
                                 <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0 mt-1.5" />
                                 <span>{point}</span>
@@ -752,7 +752,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
                       type="button"
                       whileTap={{ scale: 0.92 }}
                       onClick={() => setCurrentPage(pageNum)}
-                      className={`min-w-[44px] min-h-[44px] px-2 rounded-lg text-xs font-mono font-bold transition-colors cursor-pointer ${
+                      className={`min-w-[44px] min-h-[44px] px-2 rounded-lg text-xs font-mono font-bold transition-colors cursor-pointer ${Math.abs(pageNum - reviewsData.page) > 1 ? 'hidden sm:block' : ''} ${
                         reviewsData.page === pageNum
                           ? 'bg-[#0D1B2A] text-white'
                           : 'bg-[#FAF8F4] hover:bg-[#F3EFE6] text-slate-700 border border-[#E5E0D5]'

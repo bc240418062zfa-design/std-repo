@@ -332,13 +332,13 @@ export const CourseMarquee: React.FC<CourseMarqueeProps> = ({ items, onSelectCou
   const doubled = [...items, ...items];
 
   return (
-    <div className="marquee-wrapper relative overflow-hidden py-3 border-y border-slate-200/85 bg-white select-none">
+    <div className="marquee-wrapper relative overflow-hidden py-3 border-y border-slate-200/85 bg-white dark:bg-[#070D1A] dark:border-slate-800 select-none">
       <div
-        className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[#F7F9FC] via-[#F7F9FC]/80 to-transparent z-10"
+        className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[#F7F9FC] via-[#F7F9FC]/80 dark:from-[#070D1A] dark:via-[#070D1A]/80 to-transparent z-10"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[#F7F9FC] via-[#F7F9FC]/80 to-transparent z-10"
+        className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[#F7F9FC] via-[#F7F9FC]/80 dark:from-[#070D1A] dark:via-[#070D1A]/80 to-transparent z-10"
         aria-hidden="true"
       />
 
@@ -369,6 +369,15 @@ interface FloatingScrollTopProps {
 export const FloatingScrollTop: React.FC<FloatingScrollTopProps> = ({ liftForBar = false }) => {
   const { scrollY, scrollYProgress } = useScroll();
   const [visible, setVisible] = useState(false);
+  // MultiDownloadBar is taller on phones (stacked), so lift further.
+  const [liftY, setLiftY] = useState(-74);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 639px)');
+    const update = () => setLiftY(mq.matches ? -142 : -74);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 220,
@@ -404,9 +413,9 @@ export const FloatingScrollTop: React.FC<FloatingScrollTopProps> = ({ liftForBar
         <motion.button
           type="button"
           initial={{ opacity: 0, scale: 0.75, y: 16 }}
-          animate={{ opacity: 1, scale: 1, y: liftForBar ? -74 : 0 }}
+          animate={{ opacity: 1, scale: 1, y: liftForBar ? liftY : 0 }}
           exit={{ opacity: 0, scale: 0.75, y: 16 }}
-          whileHover={{ scale: 1.08, y: liftForBar ? -77 : -3 }}
+          whileHover={{ scale: 1.08, y: liftForBar ? liftY - 3 : -3 }}
           whileTap={{ scale: 0.93 }}
           transition={{ type: 'spring', stiffness: 360, damping: 25 }}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

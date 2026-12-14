@@ -144,7 +144,7 @@ export const StudyGuidesHubPage: React.FC<StudyGuidesHubPageProps> = ({
         </div>
       </CelestialPageHeader>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="p-4 border border-slate-200 rounded-xl bg-white">
           <p className="flex items-center gap-2 text-sm font-bold text-slate-900">
             <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-700 text-white text-xs font-bold shrink-0">1</span>
@@ -177,7 +177,7 @@ export const StudyGuidesHubPage: React.FC<StudyGuidesHubPageProps> = ({
         </div>
       </div>
 
-      <div className="mt-6 max-w-xl relative">
+      <div className="max-w-xl relative">
         <Search className="w-5 h-5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
         <input
           type="search"
@@ -198,14 +198,14 @@ export const StudyGuidesHubPage: React.FC<StudyGuidesHubPageProps> = ({
           </button>
         )}
       </div>
-      <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter by subject area">
+      <div className="flex flex-nowrap gap-2 overflow-x-auto scrollbar-none -mx-4 px-4 pb-1 max-sm:[mask-image:linear-gradient(to_right,#000_88%,transparent)] max-sm:[-webkit-mask-image:linear-gradient(to_right,#000_88%,transparent)] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0" role="group" aria-label="Filter by subject area">
         <button
           type="button"
           onClick={() => setDept('')}
           className={
             dept === ''
-              ? 'inline-flex items-center min-h-[44px] px-3.5 py-2 rounded-full bg-blue-700 text-white text-sm font-semibold cursor-pointer'
-              : 'inline-flex items-center min-h-[44px] px-3.5 py-2 rounded-full border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-blue-50 cursor-pointer'
+              ? 'inline-flex shrink-0 whitespace-nowrap items-center min-h-[44px] px-3.5 py-2 rounded-full bg-blue-700 text-white text-sm font-semibold cursor-pointer'
+              : 'inline-flex shrink-0 whitespace-nowrap items-center min-h-[44px] px-3.5 py-2 rounded-full border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-blue-50 cursor-pointer'
           }
         >
           All
@@ -217,22 +217,22 @@ export const StudyGuidesHubPage: React.FC<StudyGuidesHubPageProps> = ({
             onClick={() => setDept(dept === prefix ? '' : prefix)}
             className={
               dept === prefix
-                ? 'inline-flex items-center min-h-[44px] px-3.5 py-2 rounded-full bg-blue-700 text-white text-sm font-semibold cursor-pointer'
-                : 'inline-flex items-center min-h-[44px] px-3.5 py-2 rounded-full border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-blue-50 cursor-pointer'
+                ? 'inline-flex shrink-0 whitespace-nowrap items-center min-h-[44px] px-3.5 py-2 rounded-full bg-blue-700 text-white text-sm font-semibold cursor-pointer'
+                : 'inline-flex shrink-0 whitespace-nowrap items-center min-h-[44px] px-3.5 py-2 rounded-full border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-blue-50 cursor-pointer'
             }
           >
             {prefix} · {count}
           </button>
         ))}
       </div>
-      <p className="mt-3 text-sm text-slate-500" aria-live="polite">
+      <p className="text-sm text-slate-500" aria-live="polite">
         Showing {filtered.length} of {index.length} study guides
         {query.trim() ? ` for “${query.trim()}”` : ''}
         {dept ? ` in ${dept}` : ''}.
       </p>
 
       {filtered.length === 0 ? (
-        <div className="mt-8 bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 text-center space-y-3">
+        <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-10 text-center space-y-3">
           <BookOpen className="w-10 h-10 text-slate-400 mx-auto" />
           <p className="text-base font-bold text-slate-900">
             No study guide matches that search
@@ -252,28 +252,26 @@ export const StudyGuidesHubPage: React.FC<StudyGuidesHubPageProps> = ({
       ) : (
         <div className="grid grid-cols-1 min-[560px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
           {filtered.map((e) => (
-            <div
+            <a
               key={e.code}
-              className="p-5 sm:p-6 border border-slate-200 rounded-3xl bg-white shadow-xs hover:border-blue-300 hover:shadow-sm hover:-translate-y-0.5 transition"
+              href={`/study-guide/${e.slug}`}
+              onClick={(ev) => {
+                ev.preventDefault();
+                onOpenStudyGuide(e.slug);
+              }}
+              className="block p-5 sm:p-6 border border-slate-200 rounded-3xl bg-white shadow-xs hover:border-blue-300 hover:shadow-sm hover:-translate-y-0.5 transition"
             >
-              <a
-                href={`/study-guide/${e.slug}`}
-                onClick={(ev) => {
-                  ev.preventDefault();
-                  onOpenStudyGuide(e.slug);
-                }}
-                className="text-blue-700 font-bold hover:underline flex items-start gap-2 min-h-[44px] py-1"
-              >
+              <span className="text-blue-700 font-bold flex items-start gap-2 min-h-[44px] py-1">
                 <BookOpen className="w-5 h-5 shrink-0 mt-0.5 text-blue-700" />
                 <span>
                   {e.code}
                   {e.title ? ` – ${e.title}` : ''}
                 </span>
-              </a>
+              </span>
               <div className="text-slate-500 text-xs mt-1.5 ml-7">
                 {guideDeptPrefix(e.code)} · {e.sections} sections · Midterm Study Guide
               </div>
-            </div>
+            </a>
           ))}
         </div>
       )}

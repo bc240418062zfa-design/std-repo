@@ -490,7 +490,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             whileTap={{ scale: 0.94 }}
             type="button"
             onClick={handleSearchClick}
-            className="flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-2.5 sm:px-3.5 xl:px-2.5 min-[1600px]:px-4 rounded-lg border border-slate-300 bg-slate-50 hover:bg-blue-50 hover:border-blue-400 text-slate-900 shadow-sm transition-colors cursor-pointer shrink-0"
+            className={`${currentPage === 'home' ? 'hidden sm:flex' : 'flex'} items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-2.5 sm:px-3.5 xl:px-2.5 min-[1600px]:px-4 rounded-lg border border-slate-300 bg-slate-50 hover:bg-blue-50 hover:border-blue-400 text-slate-900 shadow-sm transition-colors cursor-pointer shrink-0`}
             aria-label="Search subjects and files"
             title="Search subjects and files"
           >
@@ -535,10 +535,13 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      {/* Quick-nav strip (below xl only): primary nav is hidden there,
-          so the main sections stay visible and one tap away. */}
+      {/* Quick-nav strip (below xl only, never on home — the hero
+          covers it there, so the sticky header stays single-decker):
+          primary nav is hidden below xl, so the main sections stay
+          visible and one tap away on every other page. */}
+      {currentPage !== 'home' && (
       <nav className="xl:hidden border-t border-slate-200/80 bg-white" aria-label="Quick Navigation">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-2 overflow-x-auto scrollbar-none">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-2 overflow-x-auto scrollbar-none max-lg:[mask-image:linear-gradient(to_right,#000_92%,transparent)] max-lg:[-webkit-mask-image:linear-gradient(to_right,#000_92%,transparent)]">
           {quickLinks.map((link) => {
             const active =
               currentPage === link.id ||
@@ -563,6 +566,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           })}
         </div>
       </nav>
+      )}
 
       {/* Smooth Scroll Reading Progress Bar */}
       <motion.div
@@ -609,7 +613,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </motion.button>
               </div>
 
-              <div className="flex-1 overflow-y-auto p-5 space-y-6">
+              <div className="flex-1 overflow-y-auto p-4 space-y-5">
                 <div className="space-y-1">
                   <div className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500 px-2 pb-1">
                     Study Archive
@@ -809,6 +813,21 @@ export const Navbar: React.FC<NavbarProps> = ({
                   >
                     <FolderGit2 className="w-4 h-4 text-slate-500 shrink-0" />
                     <span>CS619 FYP Capstone Hub</span>
+                  </a>
+
+                  <a
+                    href="/student-offers"
+                    onClick={(e) => handleNavClick('student-offers', e)}
+                    aria-current={(currentPage === 'student-offers') ? 'page' : undefined}
+                    className={`w-full min-h-[44px] px-3 py-2 rounded-lg text-xs font-medium flex items-center justify-between gap-3 ${
+                      currentPage === 'student-offers' ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]' : 'text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    <span className="flex items-center gap-3">
+                      <BadgePercent className="w-4 h-4 text-emerald-700 shrink-0" />
+                      <span>Student Offers</span>
+                    </span>
+                    <span className="text-xs font-mono text-slate-500 tabular-nums">592 offers</span>
                   </a>
                 </div>
 

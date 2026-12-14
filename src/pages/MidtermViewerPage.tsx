@@ -271,7 +271,7 @@ export const MidtermViewerPage: React.FC<MidtermViewerPageProps> = ({
             <div className="flex items-center gap-1 p-1 bg-slate-900 border border-slate-800 rounded-xl">
               <button
                 onClick={() => setSelectedTab('TRANSCRIPT')}
-                className={`flex-1 py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
+                className={`flex-1 min-h-[44px] py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
                   selectedTab === 'TRANSCRIPT'
                     ? 'bg-cyan-500 text-slate-950 font-bold shadow-sm'
                     : 'text-slate-400 hover:text-slate-200'
@@ -281,7 +281,7 @@ export const MidtermViewerPage: React.FC<MidtermViewerPageProps> = ({
               </button>
               <button
                 onClick={() => setSelectedTab('SYLLABUS')}
-                className={`flex-1 py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
+                className={`flex-1 min-h-[44px] py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
                   selectedTab === 'SYLLABUS'
                     ? 'bg-cyan-500 text-slate-950 font-bold shadow-sm'
                     : 'text-slate-400 hover:text-slate-200'
@@ -291,7 +291,7 @@ export const MidtermViewerPage: React.FC<MidtermViewerPageProps> = ({
               </button>
               <button
                 onClick={() => setSelectedTab('FAQS')}
-                className={`flex-1 py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
+                className={`flex-1 min-h-[44px] py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
                   selectedTab === 'FAQS'
                     ? 'bg-cyan-500 text-slate-950 font-bold shadow-sm'
                     : 'text-slate-400 hover:text-slate-200'
