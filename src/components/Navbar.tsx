@@ -235,7 +235,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header
-      className={`surface-header sticky top-0 z-40 w-full transition-all duration-300 border-b bg-white ${
+      className={`surface-header upscale-header sticky top-0 z-40 w-full transition-all duration-300 border-b bg-white ${
         scrolled
           ? 'border-slate-200/90 shadow-[0_6px_30px_-12px_rgba(15,23,42,0.12)]'
           : 'border-slate-200/80'

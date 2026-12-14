@@ -475,15 +475,15 @@ export const Hero: React.FC<HeroProps> = ({
             className="grid grid-cols-3 max-w-xl mx-auto divide-x divide-white/10 text-center"
           >
             <div className="px-2">
-              <p className="text-xl sm:text-2xl font-extrabold text-white tabular-nums">{totalCourses.toLocaleString()}</p>
+              <p className="text-xl sm:text-2xl font-extrabold text-white tabular-nums"><AnimatedCounter value={totalCourses} /></p>
               <p className="mt-0.5 text-[11px] uppercase tracking-wider text-slate-400">Courses</p>
             </div>
             <div className="px-2">
-              <p className="text-xl sm:text-2xl font-extrabold text-white tabular-nums">{totalUniqueFiles.toLocaleString()}</p>
+              <p className="text-xl sm:text-2xl font-extrabold text-white tabular-nums"><AnimatedCounter value={totalUniqueFiles} /></p>
               <p className="mt-0.5 text-[11px] uppercase tracking-wider text-slate-400">Unique Study Files</p>
             </div>
             <div className="px-2">
-              <p className="text-xl sm:text-2xl font-extrabold text-white tabular-nums">{totalMcqQuestions.toLocaleString()}</p>
+              <p className="text-xl sm:text-2xl font-extrabold text-white tabular-nums"><AnimatedCounter value={totalMcqQuestions} /></p>
               <p className="mt-0.5 text-[11px] uppercase tracking-wider text-slate-400">MCQs</p>
             </div>
           </motion.div>

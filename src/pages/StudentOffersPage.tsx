@@ -37,7 +37,7 @@ export const StudentOffersPage: React.FC = () => {
         description={`${STUDENT_OFFERS.length} verified student offers in one place — free software, AI tools, design apps, shopping and travel discounts you can claim with your student email. Last synced ${STUDENT_OFFERS_SYNCED} from studentoffers.co.`}
       />
 
-      <section className="grid gap-4 sm:grid-cols-3">
+      <section data-reveal-stagger className="grid gap-4 sm:grid-cols-3">
         <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
           <GraduationCap className="w-6 h-6 text-blue-700" />
           <h2 className="mt-2 font-bold text-slate-900">How it works</h2>
@@ -160,7 +160,7 @@ export const StudentOffersPage: React.FC = () => {
         </p>
       </section>
 
-      <section aria-label="Student offers frequently asked questions" className="space-y-4">
+      <section data-reveal aria-label="Student offers frequently asked questions" className="space-y-4">
         <h2 className="flex items-center gap-2 text-2xl font-black text-slate-900">
           <HelpCircle className="w-6 h-6 text-blue-700" /> Student Offers — FAQs
         </h2>
