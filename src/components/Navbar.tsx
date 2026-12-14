@@ -34,6 +34,7 @@ import coursesData from '../data/courses.json';
 import { getAllMidtermPrepEntries } from '../utils/midtermPrep';
 import { UNIQUE_RESOURCES_FALLBACK } from '../utils/libraryStats';
 import { DEMO_EXAM_QUESTION_COUNT_TOTAL } from './demo-exam/stats';
+import { useReviewsCount } from '../utils/reviewsApi';
 
 const TOTAL_SUB_QS = subjectiveSets.reduce((sum, s) => sum + s.questions.length, 0);
 
@@ -55,6 +56,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   // Theme state drives the logo variant (dark text on the light header,
   // white text on the dark header) and the toggle in Zone 3.
   const [theme] = useTheme();
+  const { total: reviewsTotal } = useReviewsCount();
   const isDark = theme === 'dark';
   const dropdownRef = useRef<HTMLDivElement>(null);
   const toolsDropdownRef = useRef<HTMLDivElement>(null);
@@ -157,7 +159,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     'cs619-guide',
     'assignment-guide',
     'student-offers',
-    'midterm-reviews'
+    'past-papers'
   ].includes(currentPage);
 
   const primaryLinks = [
@@ -167,7 +169,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   { id: 'study-guides', label: 'Study Guides', href: '/study-guides' },
     { id: 'mcqs', label: 'Demo Exam', href: '/mcqs' },
     { id: 'subjective', label: 'Subjective', href: '/subjective' },
-    { id: 'past-papers', label: 'Past Papers', href: '/past-papers' },
+    { id: 'midterm-reviews', label: 'Current Reviews', href: '/midterm-reviews' },
     { id: 'handbook', label: 'Handbook', href: '/handbook' }
   ];
 
@@ -178,7 +180,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'mcqs', label: 'Demo Exam', href: '/mcqs' },
     { id: 'handbook', label: 'Handbook', href: '/handbook' },
     { id: 'study-guides', label: 'Study Guides', href: '/study-guides' },
-    { id: 'past-papers', label: 'Past Papers', href: '/past-papers' },
+    { id: 'midterm-reviews', label: 'Current Reviews', href: '/midterm-reviews' },
     { id: 'courses', label: 'Courses', href: '/courses' },
     { id: 'subjective', label: 'Subjective', href: '/subjective' }
   ];
@@ -227,11 +229,11 @@ export const Navbar: React.FC<NavbarProps> = ({
       desc: 'Project milestones & viva preparation'
     },
     {
-      id: 'midterm-reviews',
-      href: '/midterm-reviews',
-      icon: <MessageSquareQuote className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />,
-      title: 'Current Midterm Reviews',
-      desc: '1,842 Fall 2026 paper reviews, 260 subjects'
+      id: 'past-papers',
+      href: '/past-papers',
+      icon: <Files className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />,
+      title: 'Solved Past Papers',
+      desc: 'Moaaz & Waqar midterm & finalterm archives'
     },
     {
       id: 'student-offers',
@@ -726,18 +728,18 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </a>
 
                   <a
-                    href="/past-papers"
-                    onClick={(e) => handleNavClick('past-papers', e)}
-                    aria-current={(currentPage === 'past-papers') ? 'page' : undefined}
+                    href="/midterm-reviews"
+                    onClick={(e) => handleNavClick('midterm-reviews', e)}
+                    aria-current={(currentPage === 'midterm-reviews') ? 'page' : undefined}
                     className={`w-full min-h-[44px] px-3 py-2.5 rounded-lg text-sm font-medium flex items-center justify-between transition-colors ${
-                      currentPage === 'past-papers' ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]' : 'text-slate-700 hover:bg-slate-50'
+                      currentPage === 'midterm-reviews' ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]' : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     <span className="flex items-center gap-3">
-                      <Files className="w-4 h-4 text-slate-500" />
-                      <span>Past Papers</span>
+                      <MessageSquareQuote className="w-4 h-4 text-amber-600" />
+                      <span>Current Reviews</span>
                     </span>
-                    <span className="text-xs font-mono text-slate-500">Moaaz &amp; Waqar</span>
+                    <span className="text-xs font-mono text-slate-500 tabular-nums">{reviewsTotal.toLocaleString()} reviews</span>
                   </a>
 
                   <a
@@ -825,18 +827,18 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </a>
 
                   <a
-                    href="/midterm-reviews"
-                    onClick={(e) => handleNavClick('midterm-reviews', e)}
-                    aria-current={(currentPage === 'midterm-reviews') ? 'page' : undefined}
+                    href="/past-papers"
+                    onClick={(e) => handleNavClick('past-papers', e)}
+                    aria-current={(currentPage === 'past-papers') ? 'page' : undefined}
                     className={`w-full min-h-[44px] px-3 py-2 rounded-lg text-xs font-medium flex items-center justify-between gap-3 ${
-                      currentPage === 'midterm-reviews' ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]' : 'text-slate-700 hover:bg-slate-50'
+                      currentPage === 'past-papers' ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]' : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     <span className="flex items-center gap-3">
-                      <MessageSquareQuote className="w-4 h-4 text-amber-600 shrink-0" />
-                      <span>Current Midterm Reviews</span>
+                      <Files className="w-4 h-4 text-emerald-700 shrink-0" />
+                      <span>Solved Past Papers</span>
                     </span>
-                    <span className="text-xs font-mono text-slate-500 tabular-nums">1,842 reviews</span>
+                    <span className="text-xs font-mono text-slate-500">Moaaz &amp; Waqar</span>
                   </a>
 
                   <a
