@@ -456,7 +456,7 @@ export function syncRouteSeo({
   }
 
   // 404 pages must never be indexed; every other page stays indexable.
-  const robots = page === 'not-found' ? 'noindex, nofollow' : 'index, follow';
+  const robots = page === 'not-found' ? 'noindex, nofollow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
 
   const canonicalUrl = `${BASE_URL}${canonicalPath}`;
 
@@ -464,10 +464,15 @@ export function syncRouteSeo({
   upsertMeta('meta[name="description"]', 'name', 'description', desc);
   upsertMeta('meta[name="keywords"]', 'name', 'keywords', keywords);
   upsertMeta('meta[name="robots"]', 'name', 'robots', robots);
+  upsertMeta('meta[property="og:type"]', 'property', 'og:type', 'website');
+  upsertMeta('meta[property="og:locale"]', 'property', 'og:locale', 'en_PK');
   upsertMeta('meta[property="og:title"]', 'property', 'og:title', title);
   upsertMeta('meta[property="og:description"]', 'property', 'og:description', desc);
   upsertMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
   upsertMeta('meta[property="og:image"]', 'property', 'og:image', DEFAULT_OG_IMAGE);
+  upsertMeta('meta[property="og:image:width"]', 'property', 'og:image:width', '1200');
+  upsertMeta('meta[property="og:image:height"]', 'property', 'og:image:height', '630');
+  upsertMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', 'MIHORA VU Study Library — Virtual University past papers and midterm prep');
   upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
   upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', desc);
   upsertMeta('meta[name="twitter:image"]', 'name', 'twitter:image', DEFAULT_OG_IMAGE);

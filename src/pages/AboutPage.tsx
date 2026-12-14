@@ -77,7 +77,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome, onNavigate
               href="https://www.mihora.tech"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white font-semibold text-xs transition-colors"
+              className="inline-flex min-h-[44px] items-center gap-2 px-4 py-2 rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white font-semibold text-xs transition-colors"
             >
               <span>Visit www.mihora.tech</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -235,12 +235,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome, onNavigate
         <div className="text-xs text-slate-500">
           Have suggestions or study resources to contribute? Contact our engineering team at <a href="https://www.mihora.tech" target="_blank" rel="noopener noreferrer" className="text-blue-600 font-semibold hover:underline">www.mihora.tech</a>.
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <AnimatedButton
             type="button"
             shimmer={false}
             onClick={onNavigateCourses}
-            className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap"
+            className="min-h-[44px] px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap"
           >
             Browse All {coursesData.length} Courses
           </AnimatedButton>
@@ -248,7 +248,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome, onNavigate
             type="button"
             magnetic
             onClick={onNavigateHome}
-            className="group px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-sm whitespace-nowrap"
+            className="group min-h-[44px] px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-sm whitespace-nowrap"
           >
             <span>Search Study Library</span>
             <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />

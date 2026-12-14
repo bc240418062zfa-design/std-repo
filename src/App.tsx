@@ -2220,7 +2220,7 @@ export default function App() {
                           <button
                             type="button"
                             onClick={() => handleNavigate(item.page)}
-                            className="group inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-900 transition-colors cursor-pointer"
+                            className="group inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-900 transition-colors cursor-pointer"
                           >
                             <span>{item.cta}</span>
                             <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1" />
@@ -2362,7 +2362,7 @@ export default function App() {
                               e.preventDefault();
                               bank.onClick();
                             }}
-                            className="group inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-900 transition-colors"
+                            className="group inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-900 transition-colors"
                           >
                             <span>{bank.cta}</span>
                             <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1" />
@@ -2371,7 +2371,7 @@ export default function App() {
                             <button
                               type="button"
                               onClick={bank.onSecondaryClick}
-                              className="text-xs font-semibold text-slate-600 hover:text-slate-950 underline underline-offset-2 cursor-pointer"
+                              className="inline-flex min-h-[44px] items-center text-xs font-semibold text-slate-600 hover:text-slate-950 underline underline-offset-2 cursor-pointer"
                             >
                               {bank.secondaryCta}
                             </button>
@@ -2758,7 +2758,7 @@ export default function App() {
                     href="https://www.mihora.tech"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs text-slate-200 hover:text-white font-medium"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 text-xs text-slate-200 hover:text-white font-medium"
                   >
                     <span>www.mihora.tech</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -2882,7 +2882,7 @@ export default function App() {
                         e.preventDefault();
                         handleSelectSubjectiveSet(null);
                       }}
-                      className="inline-block py-1.5 hover:text-white transition-colors font-medium text-amber-300"
+                      className="inline-flex min-h-[44px] items-center py-1.5 hover:text-white transition-colors font-medium text-amber-300"
                     >
                       Subjective — Solved Q&As
                     </a>
@@ -3008,7 +3008,7 @@ export default function App() {
                       href="/sitemap.xml"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-white transition-colors font-mono text-xs"
+                      className="inline-flex min-h-[44px] items-center hover:text-white transition-colors font-mono text-xs"
                     >
                       XML Sitemap
                     </a>
@@ -3018,7 +3018,7 @@ export default function App() {
                       href="/robots.txt"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-white transition-colors font-mono text-xs"
+                      className="inline-flex min-h-[44px] items-center hover:text-white transition-colors font-mono text-xs"
                     >
                       Robots.txt
                     </a>
@@ -3028,7 +3028,7 @@ export default function App() {
                       href="/llms.txt"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-white transition-colors font-mono text-xs text-amber-300"
+                      className="inline-flex min-h-[44px] items-center hover:text-white transition-colors font-mono text-xs text-amber-300"
                     >
                       LLMs.txt (GEO Index)
                     </a>
@@ -3104,7 +3104,7 @@ export default function App() {
                 &copy; {new Date().getFullYear()} MIHORA TECH. Free Academic Resource Initiative.
               </div>
               <div className="text-xs text-slate-300 text-center sm:text-right">
-                study.mihora.tech · <a href="https://www.mihora.tech" target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-white hover:underline">www.mihora.tech</a>
+                study.mihora.tech · <a href="https://www.mihora.tech" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-slate-300 hover:text-white hover:underline">www.mihora.tech</a>
               </div>
             </div>
           </motion.div>

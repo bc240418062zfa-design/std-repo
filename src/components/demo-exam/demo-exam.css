@@ -79,6 +79,10 @@ html.dark .vutes-room .vu-vutes-text { color: #7fb0f0; }
     url('/demo-exam/header.jpeg') center / cover no-repeat,
     linear-gradient(100deg, #6a11cb, #8e44ad, #9b59b6);
 }
+.vutes-room .vu-field-label {
+  display: block; margin: 0 0 6px; font-weight: 700;
+  font-size: 0.9rem; color: var(--vu-text);
+}
 .vutes-room .vu-input {
   width: 100%; min-height: 48px; padding: 13px 16px; font-size: 16px;
   border: 1px solid var(--vu-border); border-radius: 6px;

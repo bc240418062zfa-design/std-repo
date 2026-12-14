@@ -766,7 +766,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                   max={quizMarks.total}
                   value={quizMarks.obtained}
                   onChange={(e) => setQuizMarks({ ...quizMarks, obtained: Math.max(0, Number(e.target.value)) })}
-                  className="w-full px-3 py-2 text-base sm:text-sm font-bold rounded-xl celestial-input text-[#0D1B2A]"
+                  className="w-full min-h-[44px] px-3 py-2 text-base sm:text-sm font-bold rounded-xl celestial-input text-[#0D1B2A]"
                 />
               </div>
               <div>
@@ -776,7 +776,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                   min="1"
                   value={quizMarks.total}
                   onChange={(e) => setQuizMarks({ ...quizMarks, total: Math.max(1, Number(e.target.value)) })}
-                  className="w-full px-3 py-2 text-base sm:text-sm font-bold rounded-xl celestial-input text-[#0D1B2A]"
+                  className="w-full min-h-[44px] px-3 py-2 text-base sm:text-sm font-bold rounded-xl celestial-input text-[#0D1B2A]"
                 />
               </div>
             </div>
@@ -803,7 +803,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                   max={assignMarks.total}
                   value={assignMarks.obtained}
                   onChange={(e) => setAssignMarks({ ...assignMarks, obtained: Math.max(0, Number(e.target.value)) })}
-                  className="w-full px-3 py-2 text-base sm:text-sm font-bold rounded-xl celestial-input text-[#0D1B2A]"
+                  className="w-full min-h-[44px] px-3 py-2 text-base sm:text-sm font-bold rounded-xl celestial-input text-[#0D1B2A]"
                 />
               </div>
               <div>
@@ -813,7 +813,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                   min="1"
                   value={assignMarks.total}
                   onChange={(e) => setAssignMarks({ ...assignMarks, total: Math.max(1, Number(e.target.value)) })}
-                  className="w-full px-3 py-2 text-base sm:text-sm font-bold rounded-xl celestial-input text-[#0D1B2A]"
+                  className="w-full min-h-[44px] px-3 py-2 text-base sm:text-sm font-bold rounded-xl celestial-input text-[#0D1B2A]"
                 />
               </div>
             </div>
@@ -841,7 +841,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                   disabled={activeWeights.gdb === 0}
                   value={activeWeights.gdb === 0 ? 0 : gdbMarks.obtained}
                   onChange={(e) => setGdbMarks({ ...gdbMarks, obtained: Math.max(0, Number(e.target.value)) })}
-                  className="w-full px-3 py-2 text-base sm:text-sm font-bold rounded-xl celestial-input text-[#0D1B2A] disabled:bg-[#F3EFE6]"
+                  className="w-full min-h-[44px] px-3 py-2 text-base sm:text-sm font-bold rounded-xl celestial-input text-[#0D1B2A] disabled:bg-[#F3EFE6]"
                 />
               </div>
               <div>
@@ -852,7 +852,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                   disabled={activeWeights.gdb === 0}
                   value={activeWeights.gdb === 0 ? 0 : gdbMarks.total}
                   onChange={(e) => setGdbMarks({ ...gdbMarks, total: Math.max(1, Number(e.target.value)) })}
-                  className="w-full px-3 py-2 text-base sm:text-sm font-bold rounded-xl celestial-input text-[#0D1B2A] disabled:bg-[#F3EFE6]"
+                  className="w-full min-h-[44px] px-3 py-2 text-base sm:text-sm font-bold rounded-xl celestial-input text-[#0D1B2A] disabled:bg-[#F3EFE6]"
                 />
               </div>
             </div>
@@ -879,7 +879,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                   max={midMarks.total}
                   value={midMarks.obtained}
                   onChange={(e) => setMidMarks({ ...midMarks, obtained: Math.max(0, Number(e.target.value)) })}
-                  className="w-full px-3 py-2 text-base sm:text-sm font-bold rounded-xl celestial-input text-[#0D1B2A]"
+                  className="w-full min-h-[44px] px-3 py-2 text-base sm:text-sm font-bold rounded-xl celestial-input text-[#0D1B2A]"
                 />
               </div>
               <div>
@@ -889,7 +889,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
                   min="1"
                   value={midMarks.total}
                   onChange={(e) => setMidMarks({ ...midMarks, total: Math.max(1, Number(e.target.value)) })}
-                  className="w-full px-3 py-2 text-base sm:text-sm font-bold rounded-xl celestial-input text-[#0D1B2A]"
+                  className="w-full min-h-[44px] px-3 py-2 text-base sm:text-sm font-bold rounded-xl celestial-input text-[#0D1B2A]"
                 />
               </div>
             </div>

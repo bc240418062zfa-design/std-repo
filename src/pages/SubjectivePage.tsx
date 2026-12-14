@@ -610,7 +610,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                   <button
                     type="button"
                     onClick={() => setHubSearch('')}
-                    className="px-4 min-h-[44px] inline-flex items-center rounded-xl bg-white hover:bg-[#F3EFE6] border border-[#DDD6C8] text-slate-800 text-xs font-semibold cursor-pointer transition-colors"
+                    className="px-4 min-h-[44px] inline-flex items-center rounded-xl bg-white hover:bg-[#F3EFE6] border border-[#DDD6C8] text-slate-800 text-base sm:text-xs font-semibold cursor-pointer transition-colors"
                   >
                     Show All Subjective Studios
                   </button>
@@ -661,7 +661,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                                   }}
                                   className="block"
                                 >
-                                  <h3 className="text-lg font-bold text-[#0D1B2A] group-hover:text-blue-700 transition-colors leading-snug truncate">
+                                  <h3 className="text-lg font-bold text-[#0D1B2A] group-hover:text-blue-700 transition-colors leading-snug line-clamp-2">
                                     {set.courseTitle}
                                   </h3>
                                 </a>
@@ -673,7 +673,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                               onClick={(e) => handleCopyShareLink(set.id, e)}
                               title="Copy shareable subjective link"
                               aria-label={`Copy shareable link for ${set.courseCode} subjective studio`}
-                              className={`p-2.5 rounded-xl border transition-colors cursor-pointer shrink-0 ${
+                              className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center p-2.5 rounded-xl border transition-colors cursor-pointer shrink-0 ${
                                 isCopied
                                   ? 'bg-emerald-50 border-emerald-300 text-emerald-700'
                                   : 'bg-[#FAF8F4] hover:bg-[#F3EFE6] border-[#E5E0D5] text-slate-500 hover:text-[#0D1B2A]'
@@ -936,7 +936,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
             </div>
             <div className="min-w-0 space-y-1">
               <h1
-                className="text-xl sm:text-3xl font-semibold tracking-tight text-white leading-tight truncate"
+                className="text-xl sm:text-3xl font-semibold tracking-tight text-white leading-tight break-words"
                 style={{ textWrap: 'balance' }}
               >
                 {activeSet.courseTitle} — Subjective Studio
@@ -1016,7 +1016,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                     setTopicFilter(e.target.value);
                     setCurrentIndex(0);
                   }}
-                  className="celestial-input h-11 appearance-none pl-3 pr-8 text-xs rounded-xl text-slate-800 font-semibold cursor-pointer max-w-[165px] truncate"
+                  className="celestial-input h-11 appearance-none pl-3 pr-8 text-base sm:text-xs rounded-xl text-slate-800 font-semibold cursor-pointer max-w-[165px] truncate"
                   aria-label="Filter by topic"
                 >
                   <option value="ALL">All Topics ({activeSet.questions.length})</option>
@@ -1038,7 +1038,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                     setMarksFilter(v === 'ALL' ? 'ALL' : (Number(v) as SubjectiveMarks));
                     setCurrentIndex(0);
                   }}
-                  className="celestial-input h-11 appearance-none pl-3 pr-8 text-xs rounded-xl text-slate-800 font-semibold cursor-pointer"
+                  className="celestial-input h-11 appearance-none pl-3 pr-8 text-base sm:text-xs rounded-xl text-slate-800 font-semibold cursor-pointer"
                   aria-label="Filter by marks weight"
                 >
                   <option value="ALL">All Marks (2/3/5)</option>
@@ -1058,7 +1058,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                       setDeckFilter(e.target.value as DeckFilter);
                       setCurrentIndex(0);
                     }}
-                    className="celestial-input h-11 appearance-none pl-3 pr-8 text-xs rounded-xl text-slate-800 font-semibold cursor-pointer"
+                    className="celestial-input h-11 appearance-none pl-3 pr-8 text-base sm:text-xs rounded-xl text-slate-800 font-semibold cursor-pointer"
                     aria-label="Filter by mastery status"
                   >
                     <option value="all">All ({activeStats.total})</option>
@@ -1713,7 +1713,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                 e.preventDefault();
                 onSelectSetId(null);
               }}
-              className="text-xs font-semibold text-blue-700 hover:text-[#0D1B2A]"
+              className="inline-flex min-h-[44px] items-center text-xs font-semibold text-blue-700 hover:text-[#0D1B2A]"
             >
               View All Subjects →
             </a>

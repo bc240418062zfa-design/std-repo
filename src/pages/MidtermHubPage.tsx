@@ -279,7 +279,7 @@ export const MidtermHubPage: React.FC<MidtermHubPageProps> = ({
                   <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
                     <button
                       onClick={() => onOpenMidtermFile(item.filename)}
-                      className="flex-1 py-2 px-3 bg-cyan-500/10 hover:bg-cyan-500 text-cyan-300 hover:text-slate-950 font-semibold text-xs rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="flex-1 min-h-[44px] py-2 px-3 bg-cyan-500/10 hover:bg-cyan-500 text-cyan-300 hover:text-slate-950 font-semibold text-xs rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <BookOpen className="w-3.5 h-3.5" />
                       Read Online
@@ -288,7 +288,8 @@ export const MidtermHubPage: React.FC<MidtermHubPageProps> = ({
                     <button
                       onClick={() => onDownloadMidtermFile(item)}
                       title="Download PDF"
-                      className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white rounded-lg transition-colors cursor-pointer"
+                      aria-label={`Download ${item.courseCode} PDF`}
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center p-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white rounded-lg transition-colors cursor-pointer"
                     >
                       <Download className="w-3.5 h-3.5" />
                     </button>
@@ -296,7 +297,8 @@ export const MidtermHubPage: React.FC<MidtermHubPageProps> = ({
                     <button
                       onClick={() => onSelectCourse(item.courseCode)}
                       title={`View all ${item.courseCode} archives`}
-                      className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-cyan-300 rounded-lg transition-colors cursor-pointer"
+                      aria-label={`View all ${item.courseCode} archives`}
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center p-2.5 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-cyan-300 rounded-lg transition-colors cursor-pointer"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                     </button>

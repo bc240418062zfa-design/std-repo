@@ -263,9 +263,14 @@ gtag('js', new Date());
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:image" content="${BASE_URL}/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep">
+<meta property="og:locale" content="en_PK">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${BASE_URL}/og-cover.jpg">
 <meta name="theme-color" content="#001738">
 <!-- Theme init (dark mode): applies the saved/system theme before first
      paint so there is no flash of the wrong theme. -->
