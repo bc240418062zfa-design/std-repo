@@ -24,7 +24,6 @@ import {
 import { MasteryRing, QuizOption, QuizFeedback, QuizProgress, QuizResults, QuizReveal, QuizShell } from '../components/quiz';
 import type { QuizOptionState, QuizTopicBreakdown } from '../components/quiz';
 import { MidtermDocPayload, MidtermMcqItem, MidtermSubjectiveItem } from '../types/midterm';
-import { OLD_MCQ_SET_PRESELECT } from '../components/demo-exam/data';
 import { NotFoundPage } from './NotFoundPage';
 import { DemoExamBanner } from '../components/DemoExamBanner';
 import {
@@ -122,8 +121,8 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
   // Demo Exam link for this subject, only if the subject actually
   // exists in the demo-exam data (public/demo-exam-data/index.json —
   // a few pack courses, e.g. BT613T/MGT703/PAK303, are not in it and
-  // must not get a demo link). href preselects the subject where an
-  // old /mcqs/<setId> route exists for it, else the demo hub.
+  // must not get a demo link). href preselects the subject directly:
+  // every demo subject has /mcqs/<code>-midterm|finalterm.
   const [demoExam, setDemoExam] = useState<{ href: string; count: number } | null>(null);
   useEffect(() => {
     if (!entry) {
@@ -161,7 +160,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
         const count = isFinal ? row[6] ?? row[3] : row[5] ?? row[2];
         const preselectId = `${entry.courseCode.toLowerCase()}-${isFinal ? 'finalterm' : 'midterm'}`;
         setDemoExam({
-          href: OLD_MCQ_SET_PRESELECT[preselectId] ? `/mcqs/${preselectId}` : '/mcqs',
+          href: `/mcqs/${preselectId}`,
           count
         });
       })

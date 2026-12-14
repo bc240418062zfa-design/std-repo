@@ -7,7 +7,9 @@ import { mcqSets } from './data/mcqs';
 import { subjectiveSets } from './data/subjective';
 import { Navbar } from './components/Navbar';
 import { ContinueStrip } from './components/Retention';
-import { trackDownloadClick, trackYoutubeClick } from './utils/analytics';
+import { trackDownloadClick, trackYoutubeClick, trackSearchNoResults } from './utils/analytics';
+import { PwaInstallPill } from './components/PwaInstallPill';
+import { DEMO_EXAM_SUBJECT_CODES } from './components/demo-exam/subjectCodes';
 import { recordRecentView } from './utils/recentlyViewed';
 import { BreadcrumbBar, BreadcrumbItem } from './components/BreadcrumbBar';
 import { Hero } from './components/Hero';
@@ -294,6 +296,14 @@ function getMcqSetIdFromPath(): string | null {
   const slug = parts[1];
   const exact = mcqSets.find((s) => s.id === slug);
   if (exact) return exact.id;
+
+  // Every demo-exam subject (435) gets /mcqs/<code>-midterm and
+  // /mcqs/<code>-finalterm — YouTube descriptions can link straight to
+  // the subject. Unknown codes still fall through to a genuine 404.
+  const demoMatch = slug.match(/^([a-z]{2,4}[0-9]{3}[a-z]?)-(midterm|finalterm)$/);
+  if (demoMatch && DEMO_EXAM_SUBJECT_CODES.has(demoMatch[1].toUpperCase())) {
+    return slug;
+  }
 
   const midAlias = mcqSets.find((s) => s.id === `${slug}-midterm`);
   if (midAlias) return midAlias.id;
@@ -897,9 +907,27 @@ export default function App() {
   ]);
 
   // Compute search results with ranking algorithm
-  const { resources: filteredResources, totalCount: totalMatchingCount } = useMemo(() => {
+  const {
+    resources: filteredResources,
+    totalCount: totalMatchingCount,
+    suggestion: searchSuggestion
+  } = useMemo(() => {
     return searchResources(resources, query, filters, limit);
   }, [query, filters, limit, resources]);
+
+  // Zero/weak-result searches -> GA4, once per settled query, so real
+  // student typos drive the synonym map.
+  const lastNoResultQueryRef = useRef('');
+  useEffect(() => {
+    const term = query.trim();
+    if (!term || !catalogReady || !searchSuggestion) return;
+    if (lastNoResultQueryRef.current === term) return;
+    const t = window.setTimeout(() => {
+      lastNoResultQueryRef.current = term;
+      trackSearchNoResults(term, searchSuggestion);
+    }, 1200);
+    return () => window.clearTimeout(t);
+  }, [query, searchSuggestion, catalogReady]);
 
   // Unique-file counts per type/format for the filter dropdown labels, so
   // the numbers stay truthful now that repeat listings are collapsed.
@@ -2033,6 +2061,21 @@ export default function App() {
                   </section>
                 )}
 
+                {/* Did-you-mean chip: typo fallback, weak/zero results only */}
+                {searchSuggestion && query.trim() && (
+                  <div className="mt-6 flex flex-wrap items-center gap-2 text-sm text-slate-600">
+                    <span>Did you mean</span>
+                    <button
+                      type="button"
+                      onClick={() => setQuery(searchSuggestion)}
+                      className="inline-flex min-h-[44px] items-center rounded-full bg-blue-50 border border-blue-200 px-4 font-bold text-blue-700 hover:bg-blue-100 transition-colors cursor-pointer"
+                    >
+                      {searchSuggestion}
+                    </button>
+                    <span>?</span>
+                  </div>
+                )}
+
                 {/* Resource Cards Grid */}
                 <div className="mt-8">
                   {!catalogReady ? (
@@ -2546,7 +2589,9 @@ export default function App() {
             packs={getMidtermDocsForCourse(selectedCourseCode)}
             pastPaperDocs={getPastPaperDocLinks(selectedCourseCode)}
             demoPreselectSetId={
-              mcqSets.find((set) => set.courseCode === selectedCourseCode)?.id || null
+              DEMO_EXAM_SUBJECT_CODES.has(selectedCourseCode)
+                ? `${selectedCourseCode.toLowerCase()}-midterm`
+                : mcqSets.find((set) => set.courseCode === selectedCourseCode)?.id || null
             }
             subjectiveSet={(() => {
               const set = subjectiveSets.find(
@@ -3265,6 +3310,7 @@ export default function App() {
         {!hideSiteChrome && (
           <FloatingScrollTop liftForBar={selectedRLHs.size > 0} />
         )}
+        {!hideSiteChrome && <PwaInstallPill />}
       </div>
     </MotionConfig>
   );
