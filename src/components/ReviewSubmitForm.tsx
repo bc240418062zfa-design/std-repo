@@ -78,8 +78,9 @@ export const ReviewSubmitForm: React.FC<ReviewSubmitFormProps> = ({ fixedSubject
   if (state.kind === 'success') {
     return (
       <section
+        id="submit-review"
         aria-label="Review submitted"
-        className="rounded-3xl border border-emerald-200 bg-emerald-50 p-6 text-center shadow-sm sm:p-8"
+        className="scroll-mt-28 rounded-3xl border border-emerald-200 bg-emerald-50 p-6 text-center shadow-sm sm:p-8"
         role="status"
       >
         <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" aria-hidden="true" />
@@ -105,11 +106,14 @@ export const ReviewSubmitForm: React.FC<ReviewSubmitFormProps> = ({ fixedSubject
 
   return (
     <section
+      id="submit-review"
       aria-label="Submit your midterm review"
-      className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8"
+      className="scroll-mt-28 rounded-3xl border-2 border-blue-600/60 bg-gradient-to-b from-blue-50/80 to-white p-5 shadow-lg shadow-blue-700/10 ring-4 ring-blue-600/10 sm:p-8"
     >
-      <h2 className="flex items-center gap-2 text-xl font-extrabold text-slate-900">
-        <PenLine className="h-5 w-5 text-blue-700" aria-hidden="true" />
+      <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-blue-700 px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-white">
+        <PenLine className="h-3.5 w-3.5" aria-hidden="true" /> Paper de diya? 1 minute mein review likhein
+      </p>
+      <h2 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900">
         Apna Paper Kaisa Hua? Review Likhein
       </h2>
       <p className="mt-1.5 text-sm leading-6 text-slate-600">
@@ -117,7 +121,7 @@ export const ReviewSubmitForm: React.FC<ReviewSubmitFormProps> = ({ fixedSubject
         un students ki madad karega jinka paper abhi baqi hai. Approval ke baad review website par nazar aayega.
       </p>
 
-      <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
+      <form onSubmit={handleSubmit} className="mt-5 grid gap-4 sm:grid-cols-2" noValidate>
         {fixedSubject ? (
           <p className="text-sm font-semibold text-slate-700">
             Subject:{' '}
@@ -148,7 +152,7 @@ export const ReviewSubmitForm: React.FC<ReviewSubmitFormProps> = ({ fixedSubject
           </div>
         )}
 
-        <div>
+        <div className="sm:col-span-2">
           <label htmlFor={`review-text-${uid}`} className="mb-1.5 block text-sm font-bold text-slate-800">
             Aap ka review
           </label>
@@ -156,7 +160,7 @@ export const ReviewSubmitForm: React.FC<ReviewSubmitFormProps> = ({ fixedSubject
             id={`review-text-${uid}`}
             value={text}
             onChange={(e) => setText(e.target.value)}
-            rows={5}
+            rows={4}
             maxLength={TEXT_MAX}
             placeholder="Maslan: MCQs zyada tar Lecture 5–12 se aaye, short questions mein definitions theen, long question mein program likhna tha…"
             className={`${inputClass} leading-7`}
@@ -196,7 +200,7 @@ export const ReviewSubmitForm: React.FC<ReviewSubmitFormProps> = ({ fixedSubject
         </div>
 
         {state.kind === 'error' && (
-          <p className="rounded-2xl border border-red-200 bg-red-50 p-4 font-semibold text-red-800" role="alert">
+          <p className="rounded-2xl border border-red-200 bg-red-50 p-4 font-semibold text-red-800 sm:col-span-2" role="alert">
             {state.message}
           </p>
         )}
@@ -204,7 +208,7 @@ export const ReviewSubmitForm: React.FC<ReviewSubmitFormProps> = ({ fixedSubject
         <button
           type="submit"
           disabled={state.kind === 'submitting'}
-          className="up-btn inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-blue-700 px-6 font-bold text-white hover:bg-blue-800 disabled:cursor-wait disabled:opacity-70 sm:w-auto"
+          className="up-btn inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl bg-blue-700 px-8 text-base font-extrabold text-white shadow-md shadow-blue-700/25 hover:bg-blue-800 disabled:cursor-wait disabled:opacity-70 sm:col-span-2 sm:w-auto sm:justify-self-start"
         >
           {state.kind === 'submitting' ? (
             <>

@@ -1609,6 +1609,7 @@ export default function App() {
                 onOpenMcqs={() => handleSelectMcqSet(null)}
                 onOpenSubjective={() => handleSelectSubjectiveSet(null)}
                 onOpenCurrentReviews={() => handleNavigate('midterm-reviews')}
+                onSubmitReview={() => handleNavigate('midterm-reviews', '/midterm-reviews#submit-review')}
                 onOpenSimulator={() => handleNavigate('simulator')}
               />
 
@@ -2326,6 +2327,8 @@ export default function App() {
                         stat: `${reviewsTotal.toLocaleString()} Reviews · ${BASE_REVIEWS_SUBJECTS} Subjects`,
                         desc: 'What actually came in the current midterm papers — MCQs, short and long questions, shared by students right after their paper. Finalterm reviews join this section when finals run.',
                         cta: 'Read Current Reviews',
+                        secondaryCta: '✍️ Review Submit Karein',
+                        onSecondaryClick: () => handleNavigate('midterm-reviews', '/midterm-reviews#submit-review'),
                         href: '/midterm-reviews',
                         icon: <MessageSquareQuote className="w-5 h-5 text-sky-700" />,
                         iconBg: 'bg-sky-50 border-sky-200/70',
@@ -2407,7 +2410,7 @@ export default function App() {
                             <button
                               type="button"
                               onClick={bank.onSecondaryClick}
-                              className="inline-flex min-h-[44px] items-center text-xs font-semibold text-slate-600 hover:text-slate-950 underline underline-offset-2 cursor-pointer"
+                              className="inline-flex min-h-[44px] items-center rounded-full bg-blue-700 px-4 text-xs font-extrabold text-white shadow-sm transition-colors hover:bg-blue-800 cursor-pointer"
                             >
                               {bank.secondaryCta}
                             </button>
