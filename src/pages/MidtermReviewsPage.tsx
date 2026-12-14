@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ChevronRight, Loader2, MessageSquareQuote, PenLine, Search } from 'lucide-react';
 import { CelestialPageHeader } from '../components/CelestialBackdrop';
 import { ReviewSubmitForm } from '../components/ReviewSubmitForm';
+import { NextSteps, ShareButtons } from '../components/Retention';
 import {
   ApprovedReview,
   BASE_REVIEWS_SUBJECTS,
@@ -220,6 +221,7 @@ export const MidtermReviewsPage: React.FC = () => {
             ? `${subjectTotal} current midterm paper ${subjectTotal === 1 ? 'review' : 'reviews'} for ${code}, shared by VU students right after their Fall 2026 midterm paper — what came in the MCQs, short and long questions, in their own words.`
             : `Current midterm paper reviews for ${code}, shared by VU students after their Fall 2026 midterm paper.`}
         />
+        <ShareButtons title={`${code} Midterm Reviews`} pageType="review" />
         {error && <p className="rounded-2xl border border-red-200 bg-red-50 p-4 font-semibold text-red-800" role="alert">{error}</p>}
         {baseMissing && approved.length === 0 && subject && (
           <p className="rounded-2xl border border-amber-200 bg-amber-50 p-4 font-semibold text-amber-900" role="status">
@@ -273,6 +275,21 @@ export const MidtermReviewsPage: React.FC = () => {
                 Show more reviews ({filteredReviews.length - visible} remaining)
               </button>
             )}
+            <NextSteps
+              links={[
+                { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs', highlight: true, practiceSource: 'review-next-steps' },
+                { label: `${code} Solved Packs`, desc: 'Prep Hub — midterm MCQ + subjective packs', href: `/prep-hub?q=${encodeURIComponent(code)}` },
+                { label: `${code} Study Guide`, desc: 'Topics, plan aur important areas ek jagah', href: `/study-guide/${code.toLowerCase()}` },
+                ...(index?.items ?? [])
+                  .filter((s) => s.code !== code && s.code.replace(/\d.*$/, '') === code.replace(/\d.*$/, ''))
+                  .slice(0, 3)
+                  .map((s) => ({
+                    label: `${s.code} Midterm Reviews`,
+                    desc: `${s.count} ${s.count === 1 ? 'review' : 'reviews'}${s.title ? ` · ${s.title}` : ''}`,
+                    href: `/midterm-reviews/${s.code.toLowerCase()}`,
+                  })),
+              ]}
+            />
             <p className="text-sm leading-6 text-slate-500">
               Reviews are student-shared experiences of the current Fall 2026 midterm — papers differ by slot, so use them to spot important topics, then prepare from the{' '}
               <a href="/prep-hub" className="font-bold text-blue-700 hover:underline">Prep Hub packs</a> and{' '}

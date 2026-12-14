@@ -6,6 +6,9 @@ import { resolveResourceLocally } from './security/shardResolver';
 import { mcqSets } from './data/mcqs';
 import { subjectiveSets } from './data/subjective';
 import { Navbar } from './components/Navbar';
+import { ContinueStrip } from './components/Retention';
+import { trackDownloadClick } from './utils/analytics';
+import { recordRecentView } from './utils/recentlyViewed';
 import { BreadcrumbBar, BreadcrumbItem } from './components/BreadcrumbBar';
 import { Hero } from './components/Hero';
 import { FilterBar } from './components/FilterBar';
@@ -338,6 +341,23 @@ export default function App() {
   const [currentPathname, setCurrentPathname] = useState<string>(() =>
     typeof window !== 'undefined' ? window.location.pathname : '/'
   );
+
+  // Recently-viewed (Retention Wave A): remember content pages so the
+  // homepage Continue strip can resume them. Title settles after the
+  // page's own SEO effect, hence the short delay.
+  useEffect(() => {
+    if (currentPage === 'home' || currentPage === 'mcqs') return;
+    const t = window.setTimeout(() => {
+      const kind =
+        currentPage === 'midterm-reviews' ? 'review'
+        : currentPage === 'study-guide' ? 'guide'
+        : currentPage === 'doc' || currentPage === 'midterm-doc' ? 'doc'
+        : currentPage === 'course' ? 'subject'
+        : 'page';
+      recordRecentView(window.location.pathname, document.title, kind);
+    }, 600);
+    return () => window.clearTimeout(t);
+  }, [currentPage, currentPathname]);
   const [selectedMcqSetId, setSelectedMcqSetId] = useState<string | null>(getMcqSetIdFromPath);
   const [selectedSubjectiveSetId, setSelectedSubjectiveSetId] = useState<string | null>(
     getSubjectiveSetIdFromPath
@@ -887,6 +907,7 @@ export default function App() {
 
   // Handle single resource download with Resilient Shard Fallback
   const handleDownload = async (resource: Resource) => {
+    trackDownloadClick(resource.course, resource.format);
     setDownloadSession({
       rlh: resource.rlh,
       name: resource.name,
@@ -1622,6 +1643,13 @@ export default function App() {
                 onSubmitReview={() => handleNavigate('midterm-reviews', '/midterm-reviews#submit-review')}
                 onOpenSimulator={() => handleNavigate('simulator')}
               />
+
+              {/* Recently viewed + saved pages (localStorage) — return
+                  visitors resume instead of re-searching. Renders null
+                  for first-time visitors. */}
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 w-full">
+                <ContinueStrip />
+              </div>
 
               {/* Dual-Track Interactive Exam Studio Showcase (Objective MCQs + Subjective Fast-Learning) */}
               <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 lg:pt-14 pb-2 w-full">

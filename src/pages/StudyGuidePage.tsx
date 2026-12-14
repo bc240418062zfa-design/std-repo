@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, CalendarCheck, Compass, FileText, Info, ListChecks, Loader2, PlayCircle } from 'lucide-react';
 import { Course } from '../types';
 import { NotFoundPage } from './NotFoundPage';
+import { NextSteps, ShareButtons } from '../components/Retention';
 import { getMidtermDocsForCourse } from '../utils/midtermPrep';
 import {
   StudyGuide,
@@ -476,6 +477,18 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
           </a>
         </p>
       </section>
+
+      <div className="mt-8 space-y-4">
+        <ShareButtons title={`${guide.code} Study Guide`} pageType="guide" />
+        <NextSteps
+          links={[
+            { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs', highlight: true, practiceSource: 'guide-next-steps' },
+            { label: `${guide.code} Midterm Reviews`, desc: 'Paper mein asal mein kya aaya — students ke reviews', href: `/midterm-reviews/${guide.code.toLowerCase()}` },
+            { label: `${guide.code} Solved Packs`, desc: 'Prep Hub — midterm MCQ + subjective packs', href: `/prep-hub?q=${encodeURIComponent(guide.code)}` },
+            { label: 'All Study Guides', desc: 'Har subject ka guide ek jagah', href: '/study-guides' },
+          ]}
+        />
+      </div>
 
       <nav aria-label="More study guides" className="mt-8 flex flex-wrap justify-between gap-3 text-sm">
         {prev ? (

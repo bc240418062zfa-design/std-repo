@@ -27,3 +27,39 @@ export function trackSearch(searchTerm: string): void {
   if (!term) return;
   getGtag()?.('event', 'search', { search_term: term });
 }
+
+// ---- Retention Wave A events (14 Dec 2026) ----------------------------
+// Bounce fixes are unmeasurable without click events. All guarded via
+// getGtag() — silent no-op when Analytics is blocked/absent.
+
+export function trackEvent(name: string, params: Record<string, string | number> = {}): void {
+  getGtag()?.('event', name, params);
+}
+
+/** Practice MCQs / Demo Exam CTA clicks. source: nav | nav-drawer |
+ *  nav-quick | mcq-banner | mcq-next-steps | review-next-steps |
+ *  guide-next-steps | hero … */
+export function trackPracticeMcqsClick(source: string): void {
+  trackEvent('practice_mcqs_click', { source });
+}
+
+export function trackDownloadClick(course: string, format: string): void {
+  trackEvent('download_click', { course, format });
+}
+
+export function trackExamStart(mode: string, subject: string): void {
+  trackEvent('exam_start', { mode, subject });
+}
+
+export function trackExamFinish(mode: string, subject: string, attempted: number, total: number): void {
+  trackEvent('exam_finish', { mode, subject, attempted, total });
+}
+
+export function trackReviewSubmit(subject: string): void {
+  trackEvent('review_submit', { subject });
+}
+
+/** method: native | whatsapp | copy | native-fallback */
+export function trackShareClick(method: string, pageType: string): void {
+  trackEvent('share_click', { method, page_type: pageType });
+}

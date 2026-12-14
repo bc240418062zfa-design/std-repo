@@ -1,6 +1,7 @@
 import React, { useId, useState } from 'react';
 import { CheckCircle2, Loader2, PenLine } from 'lucide-react';
 import { submitReview } from '../utils/reviewsApi';
+import { trackReviewSubmit } from '../utils/analytics';
 
 // "Apna review likhein" — student submission form for midterm reviews.
 // Posts to the reviews Worker (pending queue; nothing is public until
@@ -67,6 +68,7 @@ export const ReviewSubmitForm: React.FC<ReviewSubmitFormProps> = ({ fixedSubject
       website,
     });
     if (result.ok) {
+      trackReviewSubmit(subject);
       setState({ kind: 'success' });
       setText('');
       setName('');
