@@ -9,7 +9,8 @@ import {
   ListChecks,
   Files,
   Calculator,
-  Flame
+  Flame,
+  MessageSquareQuote
 } from 'lucide-react';
 import { Course } from '../types';
 import { uniqueFilesForCourse } from '../utils/libraryStats';
@@ -27,6 +28,7 @@ import {
   EASE_OUT_EXPO
 } from './MotionPrimitives';
 import { CelestialStarfield, CelestialOrbitalRings } from './CelestialBackdrop';
+import { BASE_REVIEWS_SUBJECTS, useReviewsCount } from '../utils/reviewsApi';
 
 interface HeroProps {
   query: string;
@@ -40,7 +42,7 @@ interface HeroProps {
   courses?: Course[];
   onOpenMcqs?: () => void;
   onOpenSubjective?: () => void;
-  onOpenPastPapers?: () => void;
+  onOpenCurrentReviews?: () => void;
   onOpenSimulator?: () => void;
 }
 
@@ -62,9 +64,10 @@ export const Hero: React.FC<HeroProps> = ({
   courses = [],
   onOpenMcqs,
   onOpenSubjective,
-  onOpenPastPapers,
+  onOpenCurrentReviews,
   onOpenSimulator
 }) => {
+  const { total: reviewsTotal } = useReviewsCount();
   const totalMcqQuestions = DEMO_EXAM_QUESTION_COUNT_TOTAL;
   const totalSubjectiveQuestions = useMemo(
     () => subjectiveSets.reduce((sum, s) => sum + s.questions.length, 0),
@@ -243,11 +246,12 @@ export const Hero: React.FC<HeroProps> = ({
           style={{ y: contentY, opacity: contentOpacity }}
           className="relative z-10 max-w-6xl 2xl:max-w-[80rem] mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8"
         >
-          {/* New-content announcement — top of the hero, above the headline.
-              Counts come from the generated demo-exam stats (never
-              hardcoded) and the banner links to /mcqs/, where the new
-              MCQs live. Identical text in scripts/generate-index-html.ts
-              (prerendered homepage shell). */}
+          {/* New-content announcement — ONE slim pill (MCQs only).
+              Was two stacked full-width banners with duplicate NEW pulse
+              pills and mismatched widths, pushing the headline down.
+              Current Reviews is featured in the nav + dock card below, so
+              it is not repeated here. Counts from generated demo-exam
+              stats; identical content in scripts/generate-index-html.ts. */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -256,42 +260,17 @@ export const Hero: React.FC<HeroProps> = ({
           >
             <a
               href="/mcqs"
-              className="up-banner group inline-flex w-full max-w-3xl sm:w-auto flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-2xl sm:rounded-full border border-amber-300/40 bg-amber-400/10 px-4 py-3 sm:py-2.5 min-h-[44px] text-left sm:text-center text-xs text-amber-100 transition-colors hover:border-amber-300/70 hover:bg-amber-400/20 sm:text-sm"
+              className="group inline-flex min-h-[44px] flex-wrap items-center justify-center gap-x-2 gap-y-0.5 rounded-2xl border border-white/15 bg-white/5 px-4 py-2.5 text-center text-xs text-slate-200 backdrop-blur-sm transition-colors hover:bg-amber-400/10 sm:rounded-full sm:text-sm"
             >
-              <span className="up-pulse shrink-0 rounded-full bg-amber-400 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-950">
-                New
-              </span>
+              <span className="h-2 w-2 shrink-0 rounded-full bg-amber-400" aria-hidden="true" />
               <span>
                 <span className="font-bold tabular-nums text-white">{DEMO_EXAM_QUESTION_COUNT_TOTAL.toLocaleString()}</span>
-                {' '}MCQs now live in the Demo Exam —{' '}
+                {' '}MCQs ·{' '}
                 <span className="font-bold tabular-nums text-white">{DEMO_EXAM_SUBJECT_COUNT.toLocaleString()}</span>
-                {' '}subjects, three ways to practise: Demo Exam, Full Practice
-                &amp; Instant Feedback
+                {' '}subjects — three ways to practise
               </span>
               <span className="whitespace-nowrap font-semibold text-amber-300 transition-transform duration-150 group-hover:translate-x-0.5">
-                Start practising →
-              </span>
-            </a>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.44, delay: 0.08, ease: EASE_OUT_EXPO }}
-            className="flex justify-center"
-          >
-            <a
-              href="/midterm-reviews"
-              className="up-banner group inline-flex min-h-[44px] flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-2xl border border-sky-300/40 bg-sky-400/10 px-4 py-2.5 text-center text-xs text-sky-100 transition-colors hover:border-sky-300/70 hover:bg-sky-400/20 sm:rounded-full sm:text-sm"
-            >
-              <span className="up-pulse shrink-0 rounded-full bg-sky-400 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-950">
-                New
-              </span>
-              <span>
-                <span className="font-bold tabular-nums text-white">1,842</span> current midterm paper reviews —{' '}
-                <span className="font-bold tabular-nums text-white">260</span> subjects, what actually came in Fall 2026 papers
-              </span>
-              <span className="whitespace-nowrap font-semibold text-sky-300 transition-transform duration-150 group-hover:translate-x-0.5">
-                Read reviews →
+                Demo Exam →
               </span>
             </a>
           </motion.div>
@@ -634,30 +613,30 @@ export const Hero: React.FC<HeroProps> = ({
 
             {/* Secondary Compact Executive Utility Column (5 cols) */}
             <div className="lg:col-span-5 flex flex-col justify-between gap-4">
-              {onOpenPastPapers && (
+              {onOpenCurrentReviews && (
                 <SpotlightCard
-                  href="/past-papers"
-                  onClick={onOpenPastPapers}
-                  spotlightColor="rgba(52, 211, 153, 0.14)"
-                  className="group glass-panel-dark rounded-3xl p-4 sm:p-6 text-left transition-colors hover:border-emerald-400/55 cursor-pointer flex items-center justify-between gap-4 flex-1 min-h-[96px] lg:min-h-0"
+                  href="/midterm-reviews"
+                  onClick={onOpenCurrentReviews}
+                  spotlightColor="rgba(56, 189, 248, 0.14)"
+                  className="group glass-panel-dark rounded-3xl p-4 sm:p-6 text-left transition-colors hover:border-sky-400/55 cursor-pointer flex items-center justify-between gap-4 flex-1 min-h-[96px] lg:min-h-0"
                 >
                   <div className="flex items-start gap-3.5 min-w-0">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-500/18 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0 transition-transform duration-150 group-hover:scale-105">
-                      <Files className="w-5 h-5" />
+                    <div className="w-10 h-10 rounded-xl bg-sky-500/18 border border-sky-400/30 flex items-center justify-center text-sky-300 shrink-0 transition-transform duration-150 group-hover:scale-105">
+                      <MessageSquareQuote className="w-5 h-5" />
                     </div>
                     <div className="min-w-0 space-y-1">
-                      <div className="text-xs font-mono text-emerald-300 uppercase tracking-wider">
-                        Moaaz &amp; Waqar · {totalCourses} Courses
+                      <div className="text-xs font-mono text-sky-300 uppercase tracking-wider tabular-nums">
+                        Fall 2026 · {reviewsTotal.toLocaleString()} Reviews · {BASE_REVIEWS_SUBJECTS} Subjects
                       </div>
-                      <h2 className="text-sm sm:text-base font-bold text-white group-hover:text-emerald-200 transition-colors">
-                        Solved Past Paper Bank
+                      <h2 className="text-sm sm:text-base font-bold text-white group-hover:text-sky-200 transition-colors">
+                        Current Reviews
                       </h2>
                       <p className="text-[13px] leading-snug text-slate-300 line-clamp-2">
-                        Verified student exam memories, repeat MCQs &amp; subjective solutions.
+                        What actually came in current midterm papers, subject by subject — finalterm reviews join here when finals run.
                       </p>
                     </div>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-emerald-300 group-hover:text-white group-hover:translate-x-1 transition-all shrink-0" />
+                  <ArrowRight className="w-4 h-4 text-sky-300 group-hover:text-white group-hover:translate-x-1 transition-all shrink-0" />
                 </SpotlightCard>
               )}
 

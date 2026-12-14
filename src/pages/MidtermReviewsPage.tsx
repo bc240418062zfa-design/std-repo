@@ -1,6 +1,14 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ChevronRight, Loader2, MessageSquareQuote, Search } from 'lucide-react';
 import { CelestialPageHeader } from '../components/CelestialBackdrop';
+import { ReviewSubmitForm } from '../components/ReviewSubmitForm';
+import {
+  ApprovedReview,
+  BASE_REVIEWS_SUBJECTS,
+  BASE_REVIEWS_TOTAL,
+  fetchApprovedReviews,
+  useReviewsCount,
+} from '../utils/reviewsApi';
 
 // Current midterm paper reviews (Fall 2026), shared by VU students after
 // their papers. Data lives in public/midterm-reviews-data/ (index.json +
@@ -15,13 +23,23 @@ interface Review { n: number; date: string; text: string }
 interface Overview { basedOn: number; difficulty: string; pattern: string; topics: string[]; tips: string[] }
 interface SubjectData { code: string; title: string; count: number; reviews: Review[]; overview?: Overview }
 
-const TOTAL_FALLBACK = 1842;
-const SUBJECTS_FALLBACK = 260;
+const TOTAL_FALLBACK = BASE_REVIEWS_TOTAL;
+const SUBJECTS_FALLBACK = BASE_REVIEWS_SUBJECTS;
+
+// Built-in reviews and approved student submissions render through one
+// list; student submissions carry their name/date and a visible label.
+interface DisplayReview {
+  key: string;
+  label: string;
+  date: string;
+  text: string;
+  studentSubmitted: boolean;
+}
 
 function codeFromPath(): string | null {
   if (typeof window === 'undefined') return null;
   const parts = window.location.pathname.toLowerCase().split('/').filter(Boolean);
-  if (parts.length === 2 && parts[0] === 'midterm-reviews') return parts[1].toUpperCase();
+  if (parts.length === 2 && (parts[0] === 'midterm-reviews' || parts[0] === 'current-reviews')) return parts[1].toUpperCase();
   return null;
 }
 
@@ -33,6 +51,9 @@ export const MidtermReviewsPage: React.FC = () => {
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<'most' | 'az'>('most');
   const [visible, setVisible] = useState(30);
+  const [approved, setApproved] = useState<ApprovedReview[]>([]);
+  const [baseMissing, setBaseMissing] = useState(false);
+  const { counts: approvedCounts, approvedTotal } = useReviewsCount();
 
   useEffect(() => {
     let alive = true;
@@ -47,12 +68,24 @@ export const MidtermReviewsPage: React.FC = () => {
     if (!code) { setSubject(null); return; }
     let alive = true;
     setSubject(null);
+    setApproved([]);
+    setBaseMissing(false);
     setVisible(30);
     setQuery('');
     fetch(`/midterm-reviews-data/${code}.json`)
       .then((r) => { if (!r.ok) throw new Error('subject'); return r.json(); })
       .then((d: SubjectData) => { if (alive) setSubject(d); })
-      .catch(() => { if (alive) setError(`No reviews found for ${code}.`); });
+      .catch(() => {
+        // No built-in file: the subject may still have approved student
+        // submissions, so only error once those are known to be empty too.
+        if (alive) {
+          setBaseMissing(true);
+          setSubject({ code, title: '', count: 0, reviews: [] });
+        }
+      });
+    // Approved student submissions, merged at runtime. Worker unreachable
+    // => empty list, page behaves exactly as the built-in-only version.
+    fetchApprovedReviews(code).then((list) => { if (alive) setApproved(list); });
     window.scrollTo({ top: 0 });
     return () => { alive = false; };
   }, [code]);
@@ -74,21 +107,47 @@ export const MidtermReviewsPage: React.FC = () => {
     window.scrollTo({ top: 0 });
   };
 
-  const total = index?.total ?? TOTAL_FALLBACK;
-  const subjectCount = index?.subjects ?? SUBJECTS_FALLBACK;
+  // Live total = built-in base + approved student submissions (runtime).
+  const total = (index?.total ?? TOTAL_FALLBACK) + approvedTotal;
+  const newSubjectCodes = useMemo(() => {
+    const known = new Set((index?.items ?? []).map((s) => s.code));
+    return Object.keys(approvedCounts).filter((c) => index && !known.has(c));
+  }, [index, approvedCounts]);
+  const subjectCount = (index?.subjects ?? SUBJECTS_FALLBACK) + newSubjectCodes.length;
 
   const filteredSubjects = useMemo(() => {
-    const items = index?.items ?? [];
+    const base = index?.items ?? [];
+    // Subjects that exist only through approved submissions still get a card.
+    const items = [
+      ...base,
+      ...newSubjectCodes.map((c) => ({ code: c, title: '', count: 0 })),
+    ].map((s) => ({ ...s, count: s.count + (approvedCounts[s.code] ?? 0) }));
     const q = query.trim().toLowerCase();
     const list = items.filter((s) => !q || s.code.toLowerCase().includes(q) || s.title.toLowerCase().includes(q));
     return [...list].sort((a, b) => (sort === 'most' ? b.count - a.count || a.code.localeCompare(b.code) : a.code.localeCompare(b.code)));
-  }, [index, query, sort]);
+  }, [index, query, sort, approvedCounts, newSubjectCodes]);
 
-  const filteredReviews = useMemo(() => {
-    const revs = subject?.reviews ?? [];
+  const subjectTotal = (subject?.count ?? 0) + Math.max(approved.length, code ? approvedCounts[code] ?? 0 : 0);
+
+  const filteredReviews = useMemo<DisplayReview[]>(() => {
+    const student: DisplayReview[] = approved.map((r) => ({
+      key: `student-${r.id}`,
+      label: r.name ? `Student submitted · ${r.name}` : 'Student submitted',
+      date: r.date ? r.date.slice(0, 10) : '',
+      text: r.text,
+      studentSubmitted: true,
+    }));
+    const builtIn: DisplayReview[] = (subject?.reviews ?? []).map((r) => ({
+      key: `builtin-${r.n}`,
+      label: `${code} Review ${r.n}`,
+      date: r.date,
+      text: r.text,
+      studentSubmitted: false,
+    }));
+    const all = [...student, ...builtIn];
     const q = query.trim().toLowerCase();
-    return q ? revs.filter((r) => r.text.toLowerCase().includes(q)) : revs;
-  }, [subject, query]);
+    return q ? all.filter((r) => r.text.toLowerCase().includes(q)) : all;
+  }, [subject, approved, code, query]);
 
   const searchBox = (placeholder: string, label: string) => (
     <div className="relative">
@@ -115,10 +174,15 @@ export const MidtermReviewsPage: React.FC = () => {
           kickerText="Fall 2026 Midterm Reviews"
           title={`${code}${subject?.title ? ` — ${subject.title}` : ''} Midterm Reviews`}
           description={subject
-            ? `${subject.count} current midterm paper ${subject.count === 1 ? 'review' : 'reviews'} for ${code}, shared by VU students right after their Fall 2026 midterm paper — what came in the MCQs, short and long questions, in their own words.`
+            ? `${subjectTotal} current midterm paper ${subjectTotal === 1 ? 'review' : 'reviews'} for ${code}, shared by VU students right after their Fall 2026 midterm paper — what came in the MCQs, short and long questions, in their own words.`
             : `Current midterm paper reviews for ${code}, shared by VU students after their Fall 2026 midterm paper.`}
         />
         {error && <p className="rounded-2xl border border-red-200 bg-red-50 p-4 font-semibold text-red-800" role="alert">{error}</p>}
+        {baseMissing && approved.length === 0 && subject && (
+          <p className="rounded-2xl border border-amber-200 bg-amber-50 p-4 font-semibold text-amber-900" role="status">
+            Abhi {code} ka koi review nahi hai — pehla review aap likhein, neeche form hai.
+          </p>
+        )}
         {!subject && !error && (
           <p className="flex items-center gap-2 py-10 font-semibold text-slate-600"><Loader2 className="h-5 w-5 animate-spin" /> Loading {code} reviews…</p>
         )}
@@ -148,9 +212,9 @@ export const MidtermReviewsPage: React.FC = () => {
             </p>
             <section aria-label={`${code} midterm reviews`} className="space-y-4">
               {filteredReviews.slice(0, visible).map((r) => (
-                <article key={r.n} className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+                <article key={r.key} className={`rounded-3xl border bg-white p-5 shadow-sm sm:p-6 ${r.studentSubmitted ? 'border-emerald-200' : 'border-slate-200'}`}>
                   <header className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-lg bg-blue-50 px-2 py-0.5 text-xs font-extrabold text-blue-800">{code} Review {r.n}</span>
+                    <span className={`rounded-lg px-2 py-0.5 text-xs font-extrabold ${r.studentSubmitted ? 'bg-emerald-50 text-emerald-800' : 'bg-blue-50 text-blue-800'}`}>{r.label}</span>
                     {r.date && <span className="text-xs font-semibold text-slate-500">{r.date}</span>}
                   </header>
                   <p className="mt-3 whitespace-pre-wrap break-words text-[15px] leading-7 text-slate-800">{r.text}</p>
@@ -165,6 +229,7 @@ export const MidtermReviewsPage: React.FC = () => {
                 Show more reviews ({filteredReviews.length - visible} remaining)
               </button>
             )}
+            <ReviewSubmitForm fixedSubject={code} />
             <p className="text-sm leading-6 text-slate-500">
               Reviews are student-shared experiences of the current Fall 2026 midterm — papers differ by slot, so use them to spot important topics, then prepare from the{' '}
               <a href="/prep-hub" className="font-bold text-blue-700 hover:underline">Prep Hub packs</a> and{' '}
@@ -184,6 +249,17 @@ export const MidtermReviewsPage: React.FC = () => {
         title="VU Midterm Paper Reviews 2026 — What Actually Came in the Paper"
         description={`${total.toLocaleString()} current midterm reviews across ${subjectCount} subjects, shared by Virtual University students right after their Fall 2026 midterm papers. Pick your subject to see which topics, MCQs, short and long questions actually came — before your own paper.`}
       />
+
+      {/* Current Reviews structure: midterm reviews live here now;
+          finalterm reviews join as the second tab when finals run. */}
+      <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Review term">
+        <span role="tab" aria-selected="true" className="inline-flex min-h-[44px] items-center rounded-full bg-blue-700 px-4 text-sm font-bold text-white">
+          Midterm Reviews
+        </span>
+        <span role="tab" aria-selected="false" aria-disabled="true" className="inline-flex min-h-[44px] items-center rounded-full bg-slate-100 px-4 text-sm font-semibold text-slate-500">
+          Finalterm Reviews · finals ke baad
+        </span>
+      </div>
 
       <section aria-label="Search subjects" className="space-y-4">
         {searchBox('Search your subject — try CS101, ENG101, STA301…', 'Search midterm review subjects')}
@@ -230,6 +306,8 @@ export const MidtermReviewsPage: React.FC = () => {
       {index && filteredSubjects.length === 0 && (
         <p className="rounded-3xl border border-slate-200 bg-white p-8 text-center font-semibold text-slate-700">No subject matches your search. Try the course code, e.g. CS201.</p>
       )}
+
+      <ReviewSubmitForm subjects={index?.items ?? []} />
 
       <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <h2 className="text-xl font-extrabold text-slate-900">How to use these reviews</h2>

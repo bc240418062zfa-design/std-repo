@@ -76,6 +76,7 @@ import {
 } from './utils/midtermPrep';
 import { TOTAL_RESOURCES_FALLBACK, UNIQUE_RESOURCES_FALLBACK, UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK, STUDY_GUIDE_COUNT } from './utils/libraryStats';
 import { DEMO_EXAM_QUESTION_COUNT_TOTAL, DEMO_EXAM_SUBJECT_COUNT } from './components/demo-exam/stats';
+import { BASE_REVIEWS_SUBJECTS, useReviewsCount } from './utils/reviewsApi';
 import {
   BookOpen,
   ExternalLink,
@@ -89,6 +90,7 @@ import {
   FileText,
   GraduationCap,
   Flame,
+  MessageSquareQuote,
   Loader2,
   WifiOff,
   Zap
@@ -229,7 +231,7 @@ function getPageFromPath(): AppPage {
     return getSubjectiveSetIdFromPath() ? 'subjective' : 'not-found';
   }
   if (pathname === '/student-offers' || pathname === '/student-discounts' || pathname === '/offers') return 'student-offers';
-  if (pathname === '/midterm-reviews' || pathname.startsWith('/midterm-reviews/')) return 'midterm-reviews';
+  if (pathname === '/midterm-reviews' || pathname.startsWith('/midterm-reviews/') || pathname === '/current-reviews' || pathname.startsWith('/current-reviews/')) return 'midterm-reviews';
   if (pathname === '/security' || pathname === '/privacy') return 'security';
   if (pathname === '/about' || pathname === '/mission') return 'about';
   if (pathname === '/sitemap') return 'sitemap';
@@ -320,6 +322,7 @@ function getStudyGuideCodeFromPath(): string | null {
 }
 
 export default function App() {
+  const { total: reviewsTotal } = useReviewsCount();
   useScrollReveal();
   const [currentPage, setCurrentPage] = useState<AppPage>(getPageFromPath);
   const [currentPathname, setCurrentPathname] = useState<string>(() =>
@@ -1283,7 +1286,7 @@ export default function App() {
 
     if (currentPage === 'midterm-reviews') {
       return {
-        items: [homeCrumb, { label: 'Midterm Reviews' }],
+        items: [homeCrumb, { label: 'Current Reviews' }],
         actionLabel: 'Prep Hub',
         actionHref: '/prep-hub',
         onAction: () => handleNavigate('prep-hub')
@@ -1605,7 +1608,7 @@ export default function App() {
                 courses={courses}
                 onOpenMcqs={() => handleSelectMcqSet(null)}
                 onOpenSubjective={() => handleSelectSubjectiveSet(null)}
-                onOpenPastPapers={() => handleNavigate('past-papers')}
+                onOpenCurrentReviews={() => handleNavigate('midterm-reviews')}
                 onOpenSimulator={() => handleNavigate('simulator')}
               />
 
@@ -2318,15 +2321,15 @@ export default function App() {
                         onClick: () => handleOpenCatalogFilter('QUIZ')
                       },
                       {
-                        kicker: 'FINAL-TERM ARCHIVE',
-                        title: 'Final-Term Solved Papers Bank',
-                        stat: `${resourceTypeCounts.finalterm.toLocaleString()} Final-Term Files · Moaaz & Waqar`,
-                        desc: 'Verified solved final-term subjective & objective mega files compiled by Moaaz, Waqar Siddhu, and VU course toppers.',
-                        cta: 'Browse Final-Term Papers',
-                        href: '/past-papers',
-                        icon: <Award className="w-5 h-5 text-indigo-700" />,
-                        iconBg: 'bg-indigo-50 border-indigo-200/70',
-                        onClick: () => handleOpenCatalogFilter('FINALTERM')
+                        kicker: 'CURRENT REVIEWS · FALL 2026',
+                        title: 'Current Reviews — Midterm Papers',
+                        stat: `${reviewsTotal.toLocaleString()} Reviews · ${BASE_REVIEWS_SUBJECTS} Subjects`,
+                        desc: 'What actually came in the current midterm papers — MCQs, short and long questions, shared by students right after their paper. Finalterm reviews join this section when finals run.',
+                        cta: 'Read Current Reviews',
+                        href: '/midterm-reviews',
+                        icon: <MessageSquareQuote className="w-5 h-5 text-sky-700" />,
+                        iconBg: 'bg-sky-50 border-sky-200/70',
+                        onClick: () => handleNavigate('midterm-reviews')
                       },
                       {
                         kicker: 'OFFICIAL PDF NOTES',
@@ -2963,7 +2966,7 @@ export default function App() {
                       }}
                       className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
                     >
-                      Current Midterm Reviews 2026 (1,842)
+                      Current Reviews — Midterm 2026 ({reviewsTotal.toLocaleString()})
                     </a>
                   </li>
                   <li>

@@ -251,6 +251,10 @@ export const DOC_REDIRECTS: Readonly<Record<string, string>> = {
 // Non-/doc/ phantom paths (full from-paths, leading slash). Same rules
 // as DOC_REDIRECTS; emitted at dist/<from-path>/index.html.
 export const SITE_REDIRECTS: Readonly<Record<string, string>> = {
+  // Current Reviews section alias (14 Dec 2026): canonical stays
+  // /midterm-reviews for SEO; this is an instant-redirect page only,
+  // deliberately NOT in any sitemap.
+  '/current-reviews': '/midterm-reviews',
   // Run 35: root-level legacy ECO201 lecture PDFs. ECO201 has no files
   // in the archive and no course page — the study hub is the fallback.
   '/eco-201-lecture-06-pdf': '/prep-hub',
