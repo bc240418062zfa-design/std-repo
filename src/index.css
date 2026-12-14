@@ -2291,3 +2291,57 @@ footer.bg-studio-stage::before {
   .up-page-in, .up-pop-in { animation: none !important; }
   .card-celestial:hover, .card-elevated:hover, .qopt:hover { transform: none !important; }
 }
+
+/* --- UI Upscale 2 (14 Dec 2026): Lenis + Motion, visible motion ---
+   Previous CSS reveal was too subtle to perceive (26px/.7s, sections
+   already in view). Stronger travel + scale + stagger so scroll
+   animation is actually seen; transform/opacity only, no CLS. */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.rv-init { transform: translateY(44px) scale(.985); }
+.rv-init.rv-left { transform: translateX(-44px); }
+.rv-init.rv-right { transform: translateX(44px); }
+.rv-init.rv-scale { transform: translateY(24px) scale(.94); }
+.rv-in { transition: opacity .85s var(--up-ease), transform .85s var(--up-ease); }
+[data-reveal-stagger].rv-init > * { transform: translateY(36px) scale(.97); }
+[data-reveal-stagger].rv-in > * { transition: opacity .75s var(--up-ease), transform .75s var(--up-ease); }
+[data-reveal-stagger].rv-in > *:nth-child(2) { transition-delay: 90ms; }
+[data-reveal-stagger].rv-in > *:nth-child(3) { transition-delay: 180ms; }
+[data-reveal-stagger].rv-in > *:nth-child(4) { transition-delay: 270ms; }
+[data-reveal-stagger].rv-in > *:nth-child(5) { transition-delay: 360ms; }
+[data-reveal-stagger].rv-in > *:nth-child(6) { transition-delay: 450ms; }
+[data-reveal-stagger].rv-in > *:nth-child(7) { transition-delay: 540ms; }
+[data-reveal-stagger].rv-in > *:nth-child(8) { transition-delay: 630ms; }
+@media (prefers-reduced-motion: reduce) {
+  .rv-init, [data-reveal-stagger].rv-init > * { opacity: 1 !important; transform: none !important; }
+}
+
+/* --- UI/UX Pro Max patterns (nextlevelbuilder/ui-ux-pro-max-skill,
+   MIT) adapted to React/Tailwind, combined with Motion + Lenis ---
+   Priority rules applied: touch targets >=44px, 8px+ spacing,
+   contrast-safe focus, context-aware timing (hover 150-300ms,
+   reveal 600-850ms), spring-like ease-out, exit faster than enter,
+   transform/opacity only, reduced-motion respected. Education
+   palette direction (trust blue + course amber) matches brand. */
+:root {
+  --pm-primary: #1d4ed8; --pm-accent: #d97706; --pm-ink: #0f172a;
+  --pm-surface: #ffffff; --pm-muted: #475569; --pm-ring: rgba(37,99,235,.45);
+  --pm-hover-ms: 240ms; --pm-press-ms: 120ms;
+}
+:focus-visible { outline: 2px solid var(--pm-ring); outline-offset: 2px; }
+a, button { -webkit-tap-highlight-color: transparent; }
+.card-celestial, .card-elevated {
+  transition: transform var(--pm-hover-ms) var(--up-ease), box-shadow var(--pm-hover-ms) var(--up-ease), border-color var(--pm-hover-ms) ease;
+}
+@media (hover: hover) {
+  .card-celestial:hover, .card-elevated:hover { transform: translateY(-4px) scale(1.01); }
+}
+.card-celestial:active, .card-elevated:active { transform: scale(.99); transition-duration: var(--pm-press-ms); }
+@media (hover: none) { .card-celestial:hover, .card-elevated:hover { transform: none; } }
+::selection { background: rgba(37,99,235,.22); }
+@media (prefers-reduced-motion: reduce) {
+  .card-celestial, .card-elevated { transition: none !important; }
+  .card-celestial:hover, .card-elevated:hover, .card-celestial:active, .card-elevated:active { transform: none !important; }
+}

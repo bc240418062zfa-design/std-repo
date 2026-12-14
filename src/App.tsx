@@ -18,6 +18,8 @@ import {
   AnimatedButton,
   SpotlightCard,
   FloatingScrollTop,
+  SmoothScroll,
+  ScrollProgress,
   useScrollReveal,
   EASE_OUT_EXPO
 } from './components/MotionPrimitives';
@@ -1512,6 +1514,8 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <SmoothScroll enabled={!hideSiteChrome} />
+      {!hideSiteChrome && <ScrollProgress />}
       <div className="relative min-h-screen flex flex-col bg-celestial-canvas bg-star-dust text-slate-900 font-sans">
         {/* Subtle fixed ambient ivory-sky and warm brass washes across light sections */}
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden z-0">
@@ -2030,7 +2034,7 @@ export default function App() {
                         </div>
                       }
                     >
-                    <div className="grid grid-cols-1 min-[560px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 xl:gap-6">
+                    <div data-reveal-stagger className="grid grid-cols-1 min-[560px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 xl:gap-6">
                       {filteredResources.map((res, idx) => (
                         <ResourceCard
                           key={res.rlh}
@@ -2084,7 +2088,7 @@ export default function App() {
                     </p>
                   </ScrollReveal>
 
-                  <div className="grid grid-cols-1 min-[560px]:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                  <div data-reveal-stagger className="grid grid-cols-1 min-[560px]:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
                     {[
                       {
                         page: 'assignment-guide' as AppPage,
@@ -2180,7 +2184,7 @@ export default function App() {
                     </p>
                   </ScrollReveal>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div data-reveal-stagger className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {[
                       {
                         code: '01 · 20% TWO-HALF RULE',
@@ -2262,7 +2266,7 @@ export default function App() {
                     </p>
                   </ScrollReveal>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  <div data-reveal-stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {[
                       {
                         kicker: `PREP HUB 2026 · ${getAllMidtermPrepEntries().length.toLocaleString()} PACKS`,

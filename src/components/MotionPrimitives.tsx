@@ -10,6 +10,7 @@ import {
   HTMLMotionProps
 } from 'motion/react';
 import { ArrowUp } from 'lucide-react';
+import Lenis from 'lenis';
 
 export const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -26,8 +27,8 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   children,
   direction = 'up',
   delay = 0,
-  duration = 0.45,
-  distance = 22,
+  duration = 0.75,
+  distance = 40,
   className = ''
 }) => {
   const getInitial = () => {
@@ -69,7 +70,7 @@ interface StaggerGridProps {
 export const StaggerGrid: React.FC<StaggerGridProps> = ({
   children,
   className = '',
-  stagger = 0.055
+  stagger = 0.09
 }) => {
   return (
     <motion.div
@@ -99,12 +100,12 @@ export const StaggerItem: React.FC<{ children: React.ReactNode; className?: stri
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 18, scale: 0.98 },
+        hidden: { opacity: 0, y: 34, scale: 0.965 },
         visible: {
           opacity: 1,
           y: 0,
           scale: 1,
-          transition: { duration: 0.38, ease: EASE_OUT_EXPO }
+          transition: { duration: 0.65, ease: EASE_OUT_EXPO }
         }
       }}
       className={className}
@@ -541,5 +542,41 @@ export const FloatingScrollTop: React.FC<FloatingScrollTopProps> = ({ liftForBar
         </motion.button>
       )}
     </AnimatePresence>
+  );
+};
+
+/**
+ * SmoothScroll — Lenis (darkroomengineering/lenis, MIT, ~17.8k stars,
+ * ~3-4 kB gz, zero deps) driving buttery inertial scrolling, paired
+ * with Motion (motiondivision/motion, MIT, ~36.4k stars) reveals.
+ * Guards: prefers-reduced-motion = native scroll untouched; touch
+ * devices keep native momentum (Lenis smoothTouch off by default);
+ * disabled inside the demo exam room via `enabled={false}`; anchor
+ * clicks glide with header offset; nested scrollers opt out with
+ * data-lenis-prevent. Cleanup destroys the instance fully.
+ */
+export const SmoothScroll: React.FC<{ enabled?: boolean }> = ({ enabled = true }) => {
+  useEffect(() => {
+    if (!enabled || typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1, anchors: { offset: -92 } });
+    let raf = 0;
+    const loop = (time: number) => { lenis.raf(time); raf = requestAnimationFrame(loop); };
+    raf = requestAnimationFrame(loop);
+    return () => { cancelAnimationFrame(raf); lenis.destroy(); };
+  }, [enabled]);
+  return null;
+};
+
+/** Slim gradient scroll-progress bar (Motion useScroll + spring). */
+export const ScrollProgress: React.FC = () => {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.4 });
+  return (
+    <motion.div
+      aria-hidden="true"
+      style={{ scaleX }}
+      className="fixed top-0 left-0 right-0 h-[3px] origin-left z-[90] bg-gradient-to-r from-sky-400 via-blue-600 to-amber-400 pointer-events-none"
+    />
   );
 };
