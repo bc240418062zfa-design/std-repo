@@ -282,7 +282,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 aria-current={active ? 'page' : undefined}
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.96 }}
-                className={`relative py-2 px-2 2xl:px-2.5 min-h-[44px] inline-flex items-center rounded-full text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`relative py-2 px-1.5 min-[1400px]:px-2 2xl:px-2.5 min-h-[44px] ${link.id === 'handbook' ? 'hidden min-[1400px]:inline-flex' : 'inline-flex'} items-center rounded-full text-[12px] min-[1400px]:text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active ? 'text-blue-800 font-semibold bg-blue-50' : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100'
                 }`}
               >
@@ -308,13 +308,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setToolsDropdownOpen(!toolsDropdownOpen);
                 setMoreDropdownOpen(false);
               }}
-              className={`relative py-2 px-2 2xl:px-2.5 min-h-[44px] inline-flex items-center rounded-full text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1 ${
+              className={`relative py-2 px-1.5 min-[1400px]:px-2 2xl:px-2.5 min-h-[44px] inline-flex items-center rounded-full text-[12px] min-[1400px]:text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer gap-1 ${
                 isToolsActive ? 'text-blue-800 font-semibold bg-blue-50' : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100'
               }`}
               aria-expanded={toolsDropdownOpen}
               aria-haspopup="true"
             >
-              <span>Tools &amp; Guides</span>
+              <span className="min-[1400px]:hidden">Tools</span><span className="hidden min-[1400px]:inline">Tools &amp; Guides</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
                   toolsDropdownOpen ? 'rotate-180 text-blue-600' : ''
@@ -365,7 +365,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Portal Info Dropdown */}
-          <div ref={dropdownRef} className="relative shrink-0">
+          <div ref={dropdownRef} className="relative shrink-0 hidden min-[1400px]:block">
             <motion.button
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.96 }}
@@ -374,7 +374,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setMoreDropdownOpen(!moreDropdownOpen);
                 setToolsDropdownOpen(false);
               }}
-              className={`relative py-2 px-2 2xl:px-2.5 min-h-[44px] inline-flex items-center rounded-full text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1 ${
+              className={`relative py-2 px-1.5 min-[1400px]:px-2 2xl:px-2.5 min-h-[44px] inline-flex items-center rounded-full text-[12px] min-[1400px]:text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer gap-1 ${
                 isMoreActive ? 'text-blue-800 font-semibold bg-blue-50' : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100'
               }`}
               aria-expanded={moreDropdownOpen}
@@ -509,7 +509,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Label yields at 2xl when the selected-count pill is
                 showing — both together would overflow the container. */}
             <span
-              className={`hidden sm:inline xl:hidden ${
+              className={`hidden lg:inline xl:hidden ${
                 selectedCount > 0 ? '' : 'min-[1600px]:inline'
               } text-[13px] font-semibold whitespace-nowrap`}
             >
@@ -529,7 +529,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={(e) => handleNavClick('mcqs', e)}
             aria-current={currentPage === 'mcqs' ? 'page' : undefined}
             title="Practice all subject MCQs — 269,224 questions, 435 subjects, Demo Exam"
-            className="btn-shimmer group hidden min-[1380px]:inline-flex items-center gap-1.5 px-3 2xl:px-3.5 py-2 min-h-[44px] rounded-full bg-gradient-to-r from-blue-700 via-indigo-600 to-amber-500 hover:from-blue-600 hover:via-indigo-500 hover:to-amber-400 text-white text-[13px] font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer shadow-[0_6px_20px_-4px_rgba(37,99,235,0.65)] ring-2 ring-amber-300/70 motion-safe:animate-pulse hover:motion-safe:animate-none"
+            className="btn-shimmer group hidden sm:inline-flex items-center gap-1.5 px-2.5 lg:px-3 2xl:px-3.5 py-2 min-h-[44px] rounded-full bg-gradient-to-r from-blue-700 via-indigo-600 to-amber-500 hover:from-blue-600 hover:via-indigo-500 hover:to-amber-400 text-white text-[12px] lg:text-[13px] font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer shadow-[0_6px_20px_-4px_rgba(37,99,235,0.65)] ring-2 ring-amber-300/70 motion-safe:animate-pulse hover:motion-safe:animate-none"
           >
             <span>🎯 Practice MCQs</span>
             <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -543,17 +543,16 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-label="Open navigation menu"
           >
             <Menu className="w-5 h-5 text-slate-700" />
-            <span className="text-xs font-semibold hidden sm:inline">Menu</span>
+            <span className="text-xs font-semibold hidden lg:inline">Menu</span>
           </motion.button>
         </div>
       </div>
 
-      {/* Big Practice MCQs button — second header row below 1380px,
-          where the in-header button does not fit. Shown on EVERY page
-          including home, full-width so it is unmissable and thumb-
-          friendly on phones; at 1380px+ the header-row button takes
-          over and this row disappears. */}
-      <div className="min-[1380px]:hidden border-t border-slate-200/80 bg-white px-3 sm:px-6 py-1.5 sm:py-2">
+      {/* Big Practice MCQs button — PHONE ONLY (<640px) second row,
+          full-width and thumb-friendly. From sm up (tablet/laptop/
+          desktop) the elegant single-row header returns with the
+          gradient Practice MCQs pill inside the header row. */}
+      <div className="sm:hidden border-t border-slate-200/80 bg-white px-3 sm:px-6 py-1.5 sm:py-2">
         <motion.a
           whileTap={{ scale: 0.98 }}
           transition={{ type: 'spring', stiffness: 420, damping: 24 }}
@@ -573,7 +572,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           primary nav is hidden below xl, so the main sections stay
           visible and one tap away on every other page. */}
       {currentPage !== 'home' && (
-      <nav className="hidden sm:block xl:hidden border-t border-slate-200/80 bg-white" aria-label="Quick Navigation">
+      <nav className="hidden sm:block md:hidden border-t border-slate-200/80 bg-white" aria-label="Quick Navigation">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-2 overflow-x-auto scrollbar-none max-lg:[mask-image:linear-gradient(to_right,#000_92%,transparent)] max-lg:[-webkit-mask-image:linear-gradient(to_right,#000_92%,transparent)]">
           {quickLinks.map((link) => {
             const active =
