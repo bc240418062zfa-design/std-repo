@@ -553,7 +553,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           including home, full-width so it is unmissable and thumb-
           friendly on phones; at 1380px+ the header-row button takes
           over and this row disappears. */}
-      <div className="min-[1380px]:hidden border-t border-slate-200/80 bg-white px-3 sm:px-6 py-2">
+      <div className="min-[1380px]:hidden border-t border-slate-200/80 bg-white px-3 sm:px-6 py-1.5 sm:py-2">
         <motion.a
           whileTap={{ scale: 0.98 }}
           transition={{ type: 'spring', stiffness: 420, damping: 24 }}
@@ -561,7 +561,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           onClick={(e) => handleNavClick('mcqs', e)}
           aria-current={currentPage === 'mcqs' ? 'page' : undefined}
           title="Practice all subject MCQs — 269,224 questions, 435 subjects, Demo Exam"
-          className="btn-shimmer group flex w-full items-center justify-center gap-2 px-4 py-2.5 min-h-[48px] rounded-full bg-gradient-to-r from-blue-700 via-indigo-600 to-amber-500 hover:from-blue-600 hover:via-indigo-500 hover:to-amber-400 text-white text-[15px] sm:text-base font-bold transition-all whitespace-nowrap cursor-pointer shadow-[0_6px_20px_-4px_rgba(37,99,235,0.65)] ring-2 ring-amber-300/70 motion-safe:animate-pulse hover:motion-safe:animate-none"
+          className="btn-shimmer group flex w-full items-center justify-center gap-2 px-4 py-2 sm:py-2.5 min-h-[46px] sm:min-h-[48px] rounded-full bg-gradient-to-r from-blue-700 via-indigo-600 to-amber-500 hover:from-blue-600 hover:via-indigo-500 hover:to-amber-400 text-white text-[15px] sm:text-base font-bold transition-all whitespace-nowrap cursor-pointer shadow-[0_6px_20px_-4px_rgba(37,99,235,0.65)] ring-2 ring-amber-300/70 motion-safe:animate-pulse hover:motion-safe:animate-none"
         >
           <span>🎯 Practice All Subject MCQs</span>
           <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -573,7 +573,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           primary nav is hidden below xl, so the main sections stay
           visible and one tap away on every other page. */}
       {currentPage !== 'home' && (
-      <nav className="xl:hidden border-t border-slate-200/80 bg-white" aria-label="Quick Navigation">
+      <nav className="hidden sm:block xl:hidden border-t border-slate-200/80 bg-white" aria-label="Quick Navigation">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-2 overflow-x-auto scrollbar-none max-lg:[mask-image:linear-gradient(to_right,#000_92%,transparent)] max-lg:[-webkit-mask-image:linear-gradient(to_right,#000_92%,transparent)]">
           {quickLinks.map((link) => {
             const active =

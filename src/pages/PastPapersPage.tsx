@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { NextSteps, youtubeNextStep } from '../components/Retention';
 import { 
   FileText, 
   Search, 
@@ -777,6 +778,15 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
             </div>
           </div>
         )}
+        <NextSteps
+            className="mt-8"
+            links={[
+              { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs', highlight: true, practiceSource: 'past-papers-next-steps' },
+              { label: '🗣️ Current Reviews', desc: 'Fall 2026 midterm reviews — paper kaisa aaya tha', href: '/midterm-reviews' },
+              { label: '📚 Prep Hub', desc: '975 solved MCQ + subjective packs', href: '/prep-hub' },
+              youtubeNextStep('past-papers-next-steps'),
+            ]}
+          />
       </div>
     </div>
   );

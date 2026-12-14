@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { ShareButtons } from '../components/Retention';
+import { NextSteps, ShareButtons, youtubeNextStep } from '../components/Retention';
 import { motion } from 'motion/react';
 import { Course } from '../types';
 import type { MidtermPrepIndexEntry } from '../types/midterm';
@@ -550,6 +550,16 @@ const CourseDetailPage: React.FC<CoursesPageProps> = ({
       >
         <ArrowLeft className="w-4 h-4" /> All {courses.length} Courses
       </a>
+
+      <NextSteps
+            className="mt-2"
+            links={[
+              { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs', highlight: true, practiceSource: 'course-next-steps' },
+              { label: '🗣️ Current Reviews', desc: 'Fall 2026 midterm reviews — paper kaisa aaya tha', href: '/midterm-reviews' },
+              { label: '🗂️ Solved Past Papers', desc: 'Moaaz & Waqar midterm + finalterm archives', href: '/past-papers' },
+              youtubeNextStep('course-next-steps'),
+            ]}
+          />
     </div>
   );
 };

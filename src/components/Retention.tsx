@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, Bookmark, BookmarkCheck, Check, Copy, History, Share2, Trash2 } from 'lucide-react';
-import { trackPracticeMcqsClick, trackShareClick } from '../utils/analytics';
+import { trackPracticeMcqsClick, trackShareClick, trackYoutubeClick } from '../utils/analytics';
 import {
   SavedPage,
   clearRecentlyViewed,
@@ -103,7 +103,22 @@ export interface NextStepLink {
   highlight?: boolean;
   /** Fire practice_mcqs_click with this source when clicked. */
   practiceSource?: string;
+  /** Open in a new tab (external destinations like YouTube). */
+  external?: boolean;
+  /** Fire youtube_click with this source when clicked. */
+  youtubeSource?: string;
 }
+
+/** The user's YouTube channel — single source for every placement. */
+export const YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/@StudywithMT29';
+
+export const youtubeNextStep = (source: string): NextStepLink => ({
+  label: '▶️ Study with MT — YouTube',
+  desc: 'Video lectures & paper guidance — @StudywithMT29',
+  href: YOUTUBE_CHANNEL_URL,
+  external: true,
+  youtubeSource: source,
+});
 
 export const NextSteps: React.FC<{ heading?: string; links: NextStepLink[]; className?: string }> = ({
   heading = 'Agla step — yahan se aage barhein',
@@ -119,8 +134,10 @@ export const NextSteps: React.FC<{ heading?: string; links: NextStepLink[]; clas
           <a
             key={`${link.href}-${link.label}`}
             href={link.href}
+            {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             onClick={(e) => {
               if (link.practiceSource) trackPracticeMcqsClick(link.practiceSource);
+              if (link.youtubeSource) trackYoutubeClick(link.youtubeSource);
               link.onClick?.(e);
             }}
             className={

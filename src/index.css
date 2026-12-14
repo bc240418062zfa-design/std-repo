@@ -2492,3 +2492,16 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .celestial-input { transition: none !important; }
   .section-eyebrow::before { transition: none !important; }
 }
+
+/* --- Phone/tablet overflow guard (14 Dec 2026, user screenshot) ---
+   Page containers (max-w-7xl etc.) sit in a flex column; their
+   automatic min-width is min-content, so one wide descendant
+   (table, nowrap row, long unbroken string) stretched the whole
+   column past the viewport — content clipped at the right edge
+   under body overflow-x:hidden. Let everything shrink, pin the
+   containers to the available width, cap media/tables. */
+@media (max-width: 1023px) {
+  * { min-width: 0 !important; }
+  .max-w-7xl, .max-w-6xl, .max-w-5xl, .max-w-4xl { width: 100%; }
+  img, table, video, iframe { max-width: 100% !important; }
+}

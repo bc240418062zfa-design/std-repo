@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { NextSteps, youtubeNextStep } from '../components/Retention';
 import { 
   GraduationCap, 
   Search, 
@@ -1068,6 +1069,15 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
           </div>
         </SpotlightCard>
       </ScrollReveal>
+      <NextSteps
+            className="mt-8"
+            links={[
+              { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs', highlight: true, practiceSource: 'handbook-next-steps' },
+              { label: '🗣️ Current Reviews', desc: 'Fall 2026 midterm reviews — paper kaisa aaya tha', href: '/midterm-reviews' },
+              { label: '🧭 Study Guides', desc: 'Har subject ki midterm tayyari guide', href: '/study-guides' },
+              youtubeNextStep('handbook-next-steps'),
+            ]}
+          />
     </div>
   );
 };

@@ -6,6 +6,7 @@ import {
   syncStudyGuidesHubSeo
 } from '../utils/studyGuideSeo';
 import { CelestialPageHeader } from '../components/CelestialBackdrop';
+import { NextSteps, youtubeNextStep } from '../components/Retention';
 
 interface StudyGuidesHubPageProps {
   /** Timestamp (ms) of App's last handleNavigate — GA4 page_view is only
@@ -275,6 +276,15 @@ export const StudyGuidesHubPage: React.FC<StudyGuidesHubPageProps> = ({
           ))}
         </div>
       )}
+      <NextSteps
+            className="mt-8"
+            links={[
+              { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs', highlight: true, practiceSource: 'guides-hub-next-steps' },
+              { label: '📚 Prep Hub', desc: '975 solved MCQ + subjective packs', href: '/prep-hub' },
+              { label: '🗣️ Current Reviews', desc: 'Fall 2026 midterm reviews — paper kaisa aaya tha', href: '/midterm-reviews' },
+              youtubeNextStep('guides-hub-next-steps'),
+            ]}
+          />
     </div>
   );
 };

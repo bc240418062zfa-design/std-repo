@@ -14,7 +14,8 @@ import {
 } from 'lucide-react';
 import { Course } from '../types';
 import { uniqueFilesForCourse } from '../utils/libraryStats';
-import { trackFormSubmit, trackSearch } from '../utils/analytics';
+import { trackFormSubmit, trackSearch, trackYoutubeClick } from '../utils/analytics';
+import { YOUTUBE_CHANNEL_URL } from './Retention';
 import { subjectiveSets } from '../data/subjective';
 import {
   DEMO_EXAM_QUESTION_COUNT_TOTAL,
@@ -286,6 +287,19 @@ export const Hero: React.FC<HeroProps> = ({
                 Review Submit Karein →
               </span>
             </a>
+            <a
+              href={YOUTUBE_CHANNEL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackYoutubeClick('hero')}
+              className="group inline-flex min-h-[44px] flex-wrap items-center justify-center gap-x-2 gap-y-0.5 rounded-2xl border border-red-400/40 bg-red-500/15 px-4 py-2.5 text-center text-xs font-semibold text-red-100 backdrop-blur-sm transition-colors hover:bg-red-500/25 sm:rounded-full sm:text-sm"
+            >
+              <span aria-hidden="true">▶️</span>
+              <span>Video lectures bhi hain</span>
+              <span className="whitespace-nowrap font-extrabold text-white transition-transform duration-150 group-hover:translate-x-0.5">
+                YouTube Channel →
+              </span>
+            </a>
           </motion.div>
 
           {/* Hero Headline & Staggered Entrance */}
@@ -355,7 +369,7 @@ export const Hero: React.FC<HeroProps> = ({
                     setShowSuggestions(true);
                   }}
                   onFocus={() => setShowSuggestions(true)}
-                  placeholder={staticHint ? 'Search subject code — e.g. CS201 midterm' : ROTATING_HINTS[hintIndex]}
+                  placeholder={staticHint ? 'Search code — CS201…' : ROTATING_HINTS[hintIndex]}
                   className="w-full py-3 px-1 text-base sm:text-lg text-slate-900 placeholder-slate-400 focus:outline-none bg-transparent font-medium min-w-0"
                   aria-label="Search academic study resources"
                 />

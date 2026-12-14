@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ChevronRight, Loader2, MessageSquareQuote, PenLine, Search } from 'lucide-react';
 import { CelestialPageHeader } from '../components/CelestialBackdrop';
 import { ReviewSubmitForm } from '../components/ReviewSubmitForm';
-import { NextSteps, ShareButtons } from '../components/Retention';
+import { NextSteps, ShareButtons, youtubeNextStep } from '../components/Retention';
 import {
   ApprovedReview,
   BASE_REVIEWS_SUBJECTS,
@@ -380,6 +380,15 @@ export const MidtermReviewsPage: React.FC = () => {
           <li>Then prepare those topics from the <a href="/prep-hub" className="font-bold text-blue-700 hover:underline">Prep Hub solved packs</a>, practise in the <a href="/mcqs" className="font-bold text-blue-700 hover:underline">Demo Exam</a>, and check <a href="/past-papers" className="font-bold text-blue-700 hover:underline">solved past papers</a>.</li>
         </ul>
       </section>
+      <NextSteps
+            className="mt-2"
+            links={[
+              { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs', highlight: true, practiceSource: 'reviews-hub-next-steps' },
+              { label: '📚 Prep Hub', desc: '975 solved MCQ + subjective packs', href: '/prep-hub' },
+              { label: '🗂️ Solved Past Papers', desc: 'Moaaz & Waqar midterm + finalterm archives', href: '/past-papers' },
+              youtubeNextStep('reviews-hub-next-steps'),
+            ]}
+          />
       <SubmitReviewFab />
     </div>
   );

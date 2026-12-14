@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { BadgePercent, ExternalLink, Search, GraduationCap, ShieldCheck, HelpCircle } from 'lucide-react';
 import { CelestialPageHeader } from '../components/CelestialBackdrop';
+import { NextSteps, youtubeNextStep } from '../components/Retention';
 import { STUDENT_OFFERS, STUDENT_OFFER_CATEGORIES, STUDENT_OFFERS_SYNCED } from '../data/studentOffers';
 
 const PAGE_SIZE = 60;
@@ -176,6 +177,15 @@ export const StudentOffersPage: React.FC = () => {
           Offers synced from <a href="https://www.studentoffers.co/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">studentoffers.co</a> on {STUDENT_OFFERS_SYNCED}. Offers change — always verify price and eligibility on the official provider website before claiming or paying.
         </p>
       </section>
+      <NextSteps
+            className="mt-2"
+            links={[
+              { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs', highlight: true, practiceSource: 'offers-next-steps' },
+              { label: '🎓 VU Handbook & FAQs', desc: 'Rules, grading aur policies — official jawab', href: '/handbook' },
+              { label: '🧭 Study Guides', desc: 'Har subject ki midterm tayyari guide', href: '/study-guides' },
+              youtubeNextStep('offers-next-steps'),
+            ]}
+          />
     </div>
   );
 };

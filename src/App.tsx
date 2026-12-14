@@ -7,7 +7,7 @@ import { mcqSets } from './data/mcqs';
 import { subjectiveSets } from './data/subjective';
 import { Navbar } from './components/Navbar';
 import { ContinueStrip } from './components/Retention';
-import { trackDownloadClick } from './utils/analytics';
+import { trackDownloadClick, trackYoutubeClick } from './utils/analytics';
 import { recordRecentView } from './utils/recentlyViewed';
 import { BreadcrumbBar, BreadcrumbItem } from './components/BreadcrumbBar';
 import { Hero } from './components/Hero';
@@ -2858,6 +2858,17 @@ export default function App() {
                     className="inline-flex min-h-[44px] items-center gap-1.5 text-xs text-slate-200 hover:text-white font-medium"
                   >
                     <span>www.mihora.tech</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href="https://www.youtube.com/@StudywithMT29"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackYoutubeClick('footer')}
+                    className="mt-1 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-red-600 px-4 py-2 text-xs font-extrabold text-white shadow-md transition hover:bg-red-500"
+                  >
+                    <span aria-hidden="true">▶️</span>
+                    <span>Study with MT — YouTube</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
