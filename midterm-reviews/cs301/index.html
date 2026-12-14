@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/midterm-reviews/cs301" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS301 Midterm Reviews 2026 — 40 Current Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="40 current CS301 — Data Structures midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the CS301 midterm paper." />
+    <meta name="keywords" content="cs301 midterm review, cs301 paper review 2026, cs301 current midterm paper, vu cs301 midterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/midterm-reviews/cs301" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/midterm-reviews/cs301" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS301 Midterm Reviews 2026 — 40 Current Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="40 current CS301 — Data Structures midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the CS301 midterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/midterm-reviews/cs301" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS301 Midterm Reviews 2026 — 40 Current Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="40 current CS301 — Data Structures midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the CS301 midterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/midterm-reviews/cs301#webpage",
+      "url": "https://study.mihora.tech/midterm-reviews/cs301",
+      "name": "CS301 Midterm Reviews 2026 — 40 Current Paper Reviews | MIHORA VU",
+      "description": "40 current CS301 — Data Structures midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the CS301 midterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/midterm-reviews/cs301#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS301 Midterm Reviews 2026 — 40 Current Paper Reviews",
+          "item": "https://study.mihora.tech/midterm-reviews/cs301"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/midterm-reviews/cs301#reviews",
+      "name": "CS301 — Data Structures Midterm Reviews 2026",
+      "numberOfItems": 40,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CS301 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS301 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS301 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "CS301 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "CS301 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "CS301 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "CS301 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "CS301 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "CS301 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "CS301 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "CS301 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "CS301 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "CS301 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "CS301 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "CS301 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "CS301 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "CS301 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "CS301 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "CS301 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "CS301 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-tXmqj-oY.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-D4awn9Qe.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS301 Midterm Reviews 2026 — 40 Current Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/midterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Midterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS301 — Data Structures Midterm Reviews 2026</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          40 current midterm paper reviews for CS301, shared by VU students right after their Fall 2026 midterm paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        <section style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #dbeafe; border-radius: 12px; background: #eff6ff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #1d4ed8; margin: 0;">AI Overview · based on 40 student reviews</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem;">Most students found it manageable — 29 of 40 reviews call the paper easy or simple, against 5 calling it tough. Paper pattern from students: MCQs/objective mentioned in 33 reviews, short questions in 9, long questions in 5, numerical/formula work in 3, conceptual questions in 10.</p>
+          <p style="color: #1e293b; line-height: 1.65;"><strong>Repeated topics:</strong> tree, stack, output, queue, postfix, array, delete, program</p>
+          <ul style="color: #334155; line-height: 1.65; padding-left: 1.25rem;"><li>Practise numericals and memorise formulas — students repeatedly flag calculation questions.</li><li>Read the handouts/lectures carefully — reviews say questions came from there.</li><li>Solve past papers / MCQ files before the paper — students credit them in reviews.</li></ul>
+        </section>
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 1 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">📖 *Course Code* CS301
+📚 *Exam :* Midterm (Fall 2026)
+📅 *Date:* 07-12-2026
+🕐 *Time:* 09:30 AM
+👤 *Shared by:* kashuu🎀
+
+*Paper Content:*
+
+First of all, thank you so much paradox !❤️ Your MCQs were really helpful. One MCQ was from infix to postfix conversion, and most were from Stack and BST.
+
+Short questions included Josephus Problem and depth of nodes.
+
+Long questions included  find the stack's maximum value, depth formula with calculation, and finding the number of nodes and levels in a complete BST.
+
+Overall, the paper was easy. 😊
+
+Follow 𝙑𝙪 𝙃𝙚𝙡𝙥𝙞𝙣𝙜 𝘿𝙚𝙨𝙠 📚🎓 For more updates</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 2 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">*CS301*
+
+*Questions* ‍ : 
+
+1- level order traversal batana tha?
+
+2- array di thi os ko next() or remove() krna tha sath mai size or current batana tha?
+
+3- queue no thy sth mai dequeue bi kiya tha no of elements batany thy?
+Stack no thy 3 ko push or 1 ko pop kr ky draw krna tha?
+
+4 - Bohat easy paper tha subj+obj sara lectures mai sy aya tha.
+
+Follow 𝙑𝙪 𝙃𝙚𝙡𝙥𝙞𝙣𝙜 𝘿𝙚𝙨𝙠 📚🎓 For more updates</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 3 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">*CS301*
+
+Aoa bhut acha huwa paper sara paper apki video dekh kr kia ha very nice effort jazakallah
+
+https://youtu.be/kTvl8G_uwbs?si=d51NKLUkuf8eSTbO
+https://youtu.be/zZgHyD3rHD8?si=KicoCYyB6em-3Bnh
+
+Follow 𝙑𝙪 𝙃𝙚𝙡𝙥𝙞𝙣𝙜 𝘿𝙚𝙨𝙠 📚🎓 For more updates</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 4 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">*Date | Day* ‍:monday 7dec
+*Time*: ‍09:00
+*Subject*: ‍Cs301
+
+*Questions* ‍ : ‍mcqs was quit easy. 
+
+Agr ap nay vu talk ki 1 to 18 lecture wali video watch ki hay vu tu mcq or short questions ho jayay gain easily 
+
+Long k liyay syntax yad rkhay or vu talk ki video zror daikhain 
+Mcq may poucha tha stack may data insert krnay liyyay kya istmal kiya 
+Tree ka figure tha jis ka nam btana tha kis type ka hay 
+Like complete hay binary hay ya strictly binary aysy hi thy saray 
+ 
+Short questions may program fiya tha usay complate krna reference k according 
+
+Overall paper easy tha agr concept clear ho tu🙂
+Beat of luck 🤝
+
+&gt; *VU TALK*
+
+*Share Your Papers Here*:
+  
+
+ *Follow VU TALK for more updates*:
+ 
+
+_Posted by_ 𝑴𝒂𝒉𝒂 𝑺𝒂𝒉𝒊𝒍</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 5 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">extension MCQs; postfix ABC/+EF-+, long output.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 6 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">lectures covered concept MCQs; array remove/next current position size, BST node removal rebuild, queue/priority examples, stack/queue output, easy coding difficult.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 7 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paradox extension/YouTube MCQs; stack push/pop output, postfix evaluation, reference variables, tree construct/delete, stack coding isEmpty/isFull, queue coding enqueue/dequeue/front/size output.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 8 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">queue/stack enqueue/dequeue code, max value array size, BST left-to-right output, postfix evaluation.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 9 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paradox MCQs short tree output easy; long output array function, queue dequeue C++ implementation.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 10 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">duplicate of #603 stack/postfix/tree/queue review.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 11 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">overall easy MCQs repeated files; short/long mostly BST, long all BST theory little coding more.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 12 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy MCQs stack/queue/array/trees/infix-postfix/definitions; binary tree root deletion, array delete code, postfix value, reference/pointer initialization, array add/remove diagrams, customer bank entry/exit table.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 13 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Pointers, tree diagram, simulation table time/event, match tree diagrams strictly/complete, easy Paradox MCQs.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 14 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs mostly trees, 2 infix/postfix, variable declaration/assignment, pointer declare/initialize, long tree level-traversal code, prime-number check code.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 15 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy, queue topic, depth with 1023 nodes, array remove()/next() updated version current/size, postfix value, node deletion/rebuild tree, long output from queue topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 16 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs from Paradox extension/YouTube prep, short stack push/pop output, postfix evaluation, reference variables statements; long trees construct/delete specified node/draw updated tree, stack code isEmpty/isFull in loop output, queue code Enqueue/Dequeue/Front/GetFront/Size output.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 17 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy MCQs from toolkit, short all program questions, long tree with names and operations.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 18 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy/conceptual, MCQs traversal/tree depth/queue/priority queues/stack, array-validity table, delete root and redraw tree, get()/length() returns, convert int-stack program to template.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 19 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs doubly linked list, stack pop/push code use, traversal evaluating prefix/infix/postfix, tree types/level important, binary-tree preorder/inorder/postorder program, recursive-call MCQ, delete node from BST short, Paradox MCQs helpful.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 20 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy if concepts clear, World of Education short lectures cleared theory concepts, theory MCQs and Paradox MCQs appeared, short/long programs with output to tell, one long make a tree.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 21 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Okay neither difficult nor easy, MCQs easy 4-5 hard, World of Education solved MCQs video similar questions; BST from numbers 7 1 8 3 5 6, code output, charstack char character c push then pop show same, find errors in question, BST delete one node arrange rest, half code given write rest stack class main() function.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 22 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Conceptual MCQs; postfix traversal, array list queue addition, binary tree levels/depth/root; short postfix evaluation, reference-call output, dynamic array program output; long array list back/add/next operations, reference vs value function output, stack push/pop generalized for all data types.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 23 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Urdu review: very easy; find output, write missing code, stack pop/push, update/next, linked-list names; MCQs conceptual for queue, stack, list, BS, BST.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 24 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paradox MCQs helpful; infix-to-postfix, stack and BST; short Josephus Problem and depth of nodes; long stack maximum value, depth formula/calculation, nodes/levels in complete BST; easy.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 25 · 2026-12-09</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS301 (09 Dec 2026)
+
+Exam was easy shyd tyari proper ki thi isliye exam easy laga many start hi VU talk ki mid term 1 to 18 wali video daikhny sy kiya tha like Raat many 9 bjy shoro kiya or 2 bjy tak vo video daikhi YouTube sy or notes bnaye sath sath main main points likhy or usky bad subha chatgpt ko reviews diye handouts diye or usy kaha lecture 1 sy 18 tak lecture wise shortly all lectures cover krwao easy way my vo sab read kiye Jo concepts thory bht handouts KY reh gye thy video my sy vo many chatgpt sy help ly kr sath usy kaha quizez pocho vo quiz wagira kiye or overall paper acha huwa ha Mera mcqs b easy thy kuky atay thy tyari achi thi ma job krti hun isliye proper time ni diya studies ko or sirf papers my hi prhti hun nind sacrifice krky or paper my short question my 1 question tha Three ways btany thy queue ko implement krny KY data structure my or 2nd short tha aik value di thi integer type ki or dynamically new node bnani thi or isla program likhna tha short sa tha or 1 short tha Aik BST given tha usmy sy 25 ko delete krna tha or pocha tha uski jaga par konsa data ayega 25 ka single child tha to usky child ki value agai thi waha long my 2 ki output btani thi aik easy tha vo theek huwa 2sry Waly ki output ni smjh arahai thi to vo shyd glt hi huwa h yad ni h bcz last minutes my Kiya tha or 3rd long tha values given thi or BST bnana tha in values my sy mcqs b Kuch Binary tree my sy thy Kuch 1 2 queues my sy thy 2 stack my sy thy 1b2 array my sy thy baqi Allah kry ky agly subjects ki b asy preparation hojaye or pass hojao ma Allah ap sabko b kamyab kry or mujy b Ameen and thanks to VU talk hats off to you sir you really did too much effort really appreciated Allah Tala apko iska ajar dein Ameen 💖 many Jo rough sheet thi us par program likhy thy dono lkin kafi speedily or gndi writing my ha maybe smjh b ni ayegy isliye picture ni attach kr rhi baqi wish you all best of luck
+
+*Follow VU TALK for more updates*:
+
+*Share Your Papers Here*: https://vutalk.live/
+
+&gt; VU TALK</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 26 · 10-12-2026 02:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper thk thak thA mcqs both easy thy toolkit sy aye thy  short long m to sry program jasy muje hi de diyo ho vu ny😐😑 khair  ak tha ky hm apny program m data type kasy change kr skty hain or perform kr ky dkhaye Ashaa  ek aur Bhi Tha q.enqueue(5) q. Enqueue(6) q.enqueue(7)
+Cout&lt;&lt;q.dequeue   ak thaInt(a, b = 9)
+a = ++9
+Return a
+Phr agy ayse tha
+Int a = ++b
+Int b = 19
+Int f = ++b
+Int b = 11
+Cout&lt;&lt; b tha
+Cout&lt;&lt; ++f tha
+Cout&lt;&lt; f-- is tarah ka kuchh question tha ajeeb Sa  or baki yd ni ab overall easy tha hope for the best guyzzzz</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 27 · 09-12-2026 08:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs taqreeban sary hu vutoolkit waly hi thy easy thy ho jaye gy lkn subjective part buht hi zyada mushkil tha pta ni baqi sb ka itna aasan kaisy aa rha mtlb reviews dekhy tw easy sa tha mere paper mein 3 long 3 short questions sb k sb code based thy ya tw code khud likhny thy pory ya phir code complete krna tha ya phir 15 sy 20 line k codes dy kr output poch sy thy itny lenghty codes mein bnda kya kya error dekhy output find kry 
+Ek bhi question tree waly topic sy ni aaya na long na short bs ek mcq aaya tha na hi post fix prefix waly sy kuch aaya over all paper code based tha nd mushkil tha kafi tw sb log apni tyari achi kryn oor codes py bhi mehnat kro</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 28 · 08-12-2026 8 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">mcqs were from paradox and to much easy tree order level stacck queue code prefix to post fix
+short ma
+1 Postfix to evaluate Karna tha 
+2 which data structure use in level oder and explain ho to use it ?
+long 
+1 arry declar Karna tha y =15 
+2 BST tree bana tha 10 nodes ka or phir 1 delete Karni the node
+3 code likhna tha tree ka</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 29 · 07-12-2026 9 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs me mostly vu toolkit valy mcqs ay thy jo vu toolkit extension lms pr provide krti ha or short me code ka out put tha ak or baki short yad nhi long me tha queue vala long code dia hua tha enqueue or dequeue  or ak tha BST  vala mtlb tree vali diagram bni hui thi hmy nodes del krny thy vo jo 3 steps btay huy nodes del krny ke or ak long c++ code tha uska out put btana tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 30 · 08-12-2026 03:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy tha mushkil nahi tha jis trah smj rha tha
+Mcqs paradox k kr lain
+Or trees mai aik question aya jis mai  aik node delete krna tha 
+Aik long mai tree drawa krna tha 
+Or aik question nodes ka tha depth di hui thi nodes btana tha total
+Her level k
+Leaf node or non leaf node
+Aik question tha jis mai infix to postfix convert krna tha
+Or aik last jis mai aik array di hui thi pointer btaya tha current kdr khra hai or size us k method remove ad apply kr k pointer ki location or size + updated valies btani thi</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 31 · 08-12-2026 11:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Quizzes were extremely easy. Most of them were from Paradox extension. One short was about building a bst again after deleting some nodes.
+ 1 short and 1 long was about the output of stack. Overall paper was very easy.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 32 · 08-12-2026 2 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs were very easy
+Short questions:
+1- tree banana tha
+2- output batani thi
+3- array y delete ka code likhna tha
+Long questions:
+1- output batani thi
+2- event based simulation: events occurred batane thay or har customer ne kitna time lagaya wo batana tha
+3- output batani thi array ki formula laga k
+Overall paper boht easy tha or acha hogaya Alhumdulillah</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 33 · 08-12-2026 09:30 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Assalam o aliakum  paper easy tha subjective or kah sakte hai objective bhi because hum jo hummara course wase hi mcqs ki preparation karte hai advance  karte hai but aj k mcqs basic aye the like reference ,parameter is type k or yeh ik nazar dekha bhi nhi 
+Baki subjective mein short mein 
+1)queue k 3 operations likhne the 
+2)output likhna tha woh program yaad nhi
+3) mein bhi output dena tha  yeh wala program tha same 
+int fun(int &amp;y)
+{
+    y++;
+    return y;
+}
+
+int main()
+{
+    int x = 5;
+
+    x = fun(x);
+
+    cout &lt;&lt; x;
+
+    return 0;
+}
+Baki long mein bhi output hi dane the
+1)yeh tha program  is ka bhi output dena tha
+int x=4 
+r=x
+cout&lt;&lt;&quot; the x&quot;&lt;&lt;x++;
+Cout&lt;&lt;&quot;the reference of&quot; &lt;&lt;r++;
+D=15.6;
+D=y;
+Cout&lt;&lt;&quot;the d is&quot;&lt;&lt;d++;
+Cout&lt;&lt;&quot;the reference of d&quot;&lt;&lt;++y;
+2)program given tha get() or length bata ni thi index or array ka table bana tha 
+3)stack ka program tha push pop wala us mein yeh bata na tha k change kase kare ge agr data type banaye</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 34 · 07-12-2026 11:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Asslamualikum
+Msq easy thy  vu toolkit waly thy zyada msq
+Ar short question mary sary program waly thy koi b easy wala question nhi tha 🥲 ak long tree wala tha isma name diyeee huy thy ar operation likhny thy isky</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 35 · 07-12-2026 11:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper easy tha; mcqs paradox say bii thy, ore kuch conceptual bii thy. Ore short may three operations of queue poucha howa tha ore dosray short may 25 levels diiy howay thy ore comparisons batna tha ore long dono output batnay waly thy wo bii easy thy. Overall paper easy tha. Paper say pehlay VU talk kii 4hours preparation video lazmi  dekh kr jyn  whan say sary concept clear ho jyn gy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 36 · 07-12-2026 09:30 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Overall paper bht acha hua ha bht easy tha mcqs repeat hua tha files sa aur short long question Mai sab sa zada BST ka related questions tha long to Sara tha hi BST sa Aya hua theory bht Kam thi aur coding zada thi.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 37 · 07-12-2026 11:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Okay so......It was okay okay, na ziyada mushkil tha na he ziyada asaan💁🏻‍♀️
+Mcqs ez se thy koi 4,5 hi hard thy👀
+YouTube pr aik video hai (world of education channel ka name hai ) us pr solved msqs wali. Wo bhi aik dfa kr lena ap.( Us mein se mcqs, aur miltay julty question aay thy aaj )
+
+Questions mein
+1: Ese nmbrs de diay gae thy (7 1 8 3 5 6) koi se bhi to un ka BST bnana tha
+2:  code diya gaia tha us ka output likhna tha wo kuch yun tha k
+3:  charstack k name se char character 'c' lein phir push k zariay aut pop k zariay wahi show krein.
+4: question mein se errors nikalne thy.
+5: BST diya gaia tha us mein se aik node ko delete kr k baqi arrange krne thy
+6: half code de diya tha baqi half khud likhna tha aik stack class bna k de di thi ab us ka baqi main () function likhna tha
+Best of luck 🪄☘️</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 38 · 07-12-2026 12:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Aslamoaliakum
+Paper easy tha agr concepts sary clear hun .....meine world of education KY short lectures liye thy to theory Waly sary concepts clear ho jy thy Jo ka sary mcqs theory me thy .........aur paradox KY mcqs be aty thy .......
+But short aur long unfortunately programs thy output btana tha  AK long tha us me tree banani thi
+Agr ap world of education KY mcqs krien to apky mcqs sary ho jien jy .......aur may be apko program Waly short long na aien to wo be ho jien gy agr theory sy aien to</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 39 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs easy the but conceptual the sab k sab trees ma se ziyada aye hoe the. short or long to bahot easy the code diye hoe the just outputs likhni thi aik binary search tree bnany thi time based or event based btana tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301 Review 40 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs and All most of the subjective paper was from , Queue and Tree and binary Tree.</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

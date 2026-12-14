@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/midterm-reviews/cs302" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS302 Midterm Reviews 2026 — 25 Current Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="25 current CS302 — Digital Logic Design midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the CS302 midterm paper." />
+    <meta name="keywords" content="cs302 midterm review, cs302 paper review 2026, cs302 current midterm paper, vu cs302 midterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/midterm-reviews/cs302" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/midterm-reviews/cs302" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS302 Midterm Reviews 2026 — 25 Current Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="25 current CS302 — Digital Logic Design midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the CS302 midterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/midterm-reviews/cs302" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS302 Midterm Reviews 2026 — 25 Current Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="25 current CS302 — Digital Logic Design midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the CS302 midterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/midterm-reviews/cs302#webpage",
+      "url": "https://study.mihora.tech/midterm-reviews/cs302",
+      "name": "CS302 Midterm Reviews 2026 — 25 Current Paper Reviews | MIHORA VU",
+      "description": "25 current CS302 — Digital Logic Design midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the CS302 midterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/midterm-reviews/cs302#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS302 Midterm Reviews 2026 — 25 Current Paper Reviews",
+          "item": "https://study.mihora.tech/midterm-reviews/cs302"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/midterm-reviews/cs302#reviews",
+      "name": "CS302 — Digital Logic Design Midterm Reviews 2026",
+      "numberOfItems": 25,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CS302 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS302 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS302 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "CS302 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "CS302 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "CS302 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "CS302 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "CS302 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "CS302 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "CS302 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "CS302 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "CS302 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "CS302 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "CS302 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "CS302 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "CS302 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "CS302 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "CS302 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "CS302 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "CS302 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-tXmqj-oY.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-D4awn9Qe.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS302 Midterm Reviews 2026 — 25 Current Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/midterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Midterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS302 — Digital Logic Design Midterm Reviews 2026</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          25 current midterm paper reviews for CS302, shared by VU students right after their Fall 2026 midterm paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        <section style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #dbeafe; border-radius: 12px; background: #eff6ff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #1d4ed8; margin: 0;">AI Overview · based on 25 student reviews</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem;">Most students found it manageable — 12 of 25 reviews call the paper easy or simple, against 4 calling it tough. Paper pattern from students: MCQs/objective mentioned in 18 reviews, short questions in 7, long questions in 8, numerical/formula work in 1, conceptual questions in 10.</p>
+          <p style="color: #1e293b; line-height: 1.65;"><strong>Repeated topics:</strong> binary, table, circuit, multiplexer, convert, k-map, truth, expression</p>
+          <ul style="color: #334155; line-height: 1.65; padding-left: 1.25rem;"><li>Read the handouts/lectures carefully — reviews say questions came from there.</li><li>Clear your concepts instead of only memorising — conceptual MCQs are reported.</li></ul>
+        </section>
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS302 Review 1 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">*Date | Day* ‍:​​ 7 dec
+*Time*: ‍11 bjy 
+*Subject*: ‍CS302
+
+*Questions* ‍ : ‍
+
+Mcqs past paper Sy thy sary .. obj part easy tha .. transversal order ... Binary search tree .. Queue or stack main Sy thy mostly mcqs .. 
+Subj main question thy 
+Short Qs
+Q1: If we want to delete a lead node .. how many pointers set to bhi NULL 
+Q 2 call by reference program ki output likhni thi 
+Q 3 
+Array using linked list 
+Array ka table dya tha 
+After calling removing method and then next method what will be the current or size of an array ? 
+Long Q 
+Graphs ka Table dya tha in k agy name lihny thy ... Complete Binary search or strictly Binary search or degenerate Binary search 
+Q 2 call be reference ka long question tha code ki output likhni thi 
+Q 3 customer ka table dya tha k Konsa customer kinty time main apni transaction completely krnta h 
+C1 , C2 , C3 C4 
+( Jo handout main example thi wohi aye thi ) 
+
+&gt; *VU TALK*
+
+&gt; *VU TALK*
+
+*Share Your Papers Here*:
+  
+
+ *Follow VU TALK for more updates*:
+ 
+
+_Posted by_ 𝑴𝒂𝒉𝒂 𝑺𝒂𝒉𝒊𝒍</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS302 Review 2 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">easy conceptual lectures 1–10, Waqas Sidu, repeated short/long difficult, Gray code, multiplexer.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS302 Review 3 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">multiplexer applications, even parity bit pattern, 4-var K-map maxterm, binary-hex, K-map SOP, maxterm grouping, logic circuit MCQs lectures 9–15.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS302 Review 4 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">decimal binary/octal BCD, multiplexer, K-map SOP circuit, time method time-taking.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS302 Review 5 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Average, almost all topics, Karnaugh many things 2 long 1 short 3 MCQ, Paradox MCQs 5-6 repeat, SOP/POS 4-5 MCQs, handout basic concepts clear easy.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS302 Review 6 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs mixed, concepts should be clear; difference between BCD addition and binary addition; truth table according to POS; draw K-map in four variables; one multiple-type question explain reason for answer, same also in MCQs.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS302 Review 7 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">All conceptual, difficult, strong concepts needed; long SOP expression from 4-variable K-map, convert +81 and -71, 8-input multiplexer.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS302 Review 8 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Urdu review: conceptual, only 2% repeated; MCQs BCD of 17, POS 1s/0s, OR gate/priority encoders, encoder, MS1774HC87, modulation/sampling, NOT gate using NOR, VIH, simplest encoder, 7-segment decoder, full/half adder inputs-outputs, A&gt;B/A&lt;B/A=B; BCD applications, NAND gate truth table, minterms, sum-of-weights and 1's complement.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS302 Review 9 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Partial beginning not reconstructed; read portion covered 4-bit input/output, 7-segment display, analog/digital signals, AND/OR/NOT truth tables, SOP expression, truth table F=(not) P OR (Q and R), table from lecture 18, distribution law MCQ.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS302 Review 10 · 2026-12-09</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">📖 *Course Code* CS302
+📚 *Exam :* Midterm (Fall 2026)
+📅 *Date:* 09-12-2026
+🕐 *Time:* 11:00 AM
+👤 *Shared by:* Ahmad
+
+*Paper Content:*
+
+Short ma floating number ma likni thi value
+All boolean expression likni thi
+Aik Bhool gaya ho
+
+Long
+Ma bi 32 bit floating number likhna tha
+K map ka pos ka expression nikalni thi group kar ka
+5 stages of combinational circuit liknaa tha
+
+Follow 𝙑𝙪 𝙃𝙚𝙡𝙥𝙞𝙣𝙜 𝘿𝙚𝙨𝙠 📚🎓 For more updates</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS302 Review 11 · 12-12-2026 08:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">*CS302 Midterm Paper Review*
+
+*Time: 8:00 AM*
+*Date: 12 December 2026*
+
+Assalam o Alaikum!
+
+*Objective Part:*
+
+*1. Digital signals are _____.*
+a) Sampled at equal intervals  
+b) Sampled at equal and fixed intervals
+*Answer:* B
+
+*2. What is the decimal equivalent of 10011?*
+*Answer:* 19
+*Note:* If Excel is allowed in the paper, use it for conversions such as BIN to DEC, DEC to BIN and HEX to BIN.
+
+*3. What is the value of 2 raised to the power of 8?* Exact question ye nahin tha ghuma phira ke dia tha but logic yahi thi.
+a) 254  
+b) 260  
+c) 256
+*Answer:* C
+*Note:* Powers of 2 are 1, 2, 4, 8, 16, 32, 64, 128, 256...
+
+*4. What is the range of unsigned representation?*
+a) 0 to (2^3 - 1) - 1  
+b) 0 to (2^3) - 1
+*Answer:* B
+*Formula:* 0 to 2^n - 1
+
+*5. Which of the following outputs will not produce a BCD error?*
+a) 1001 (9)  
+b) 1010 (10)
+*Answer:* A
+*Hint:* The valid BCD range is 0000 to 1001 (0 to 9). 1010 is an invalid BCD code.
+
+*6. A NOT gate is used in circuits to _____.*
+*Answer:* Generate the 1's complement of a number.
+
+*7. Which technology is best for fast switching speed?*
+a) TTL  
+b) CMOS  
+c) PMOS
+*Answer:* A
+
+*8. CMOS 3.3 V is characterized by _____ switching speed and _____ power consumption as compared to 5 V CMOS.*
+*Answer:* Faster switching speed, lower power consumption.
+
+*9. Do Boolean circuits diye gaye the, jin ki expressions alag alag thin. Batana tha ke ye kaunsa law hai.*
+*Answer:* Associative Law
+
+*10. How many cells does an n-variable K-map have?*
+*Answer:* 2^n cells
+
+*11. A 4-cell K-map is a map of _____ variables.*
+*Answer:* 2
+*Hint:* Variables = 2, Cells = 2^2 = 4.
+
+*12. In a K-map, to form maxterms, the cells should be filled with _____.*
+a) 0  
+b) 1  
+c) None
+*Answer:* A
+
+*13. 1100, 1001, 1101 represent:*
+a) A &gt; B  
+b) A &lt; B
+*Answer:* A
+
+*14. Which 2-bit combinations represent A = B?*
+a) A = 01, B = 01  
+b) A = 11, B = 01
+*Answer:* A
+
+*15. Which code gives a HIGH output in an Adjacent 1s Detector?*
+a) 1001  
+b) 1100
+*Answer:* B
+
+*16. A full adder has _____ inputs and _____ outputs.*
+*Answer:* 3 inputs, 2 outputs.
+
+*17. How many input lines are used to represent a decimal digit in BCD?*
+a) Single input line  
+b) Four input lines
+*Answer:* B
+
+*18. The simplest encoder is:*
+a) 2^n to n  
+b) n to 2^n
+*Answer:* A
+*Hint:* Option B is for a decoder.
+
+*19. What is the function of a Multiplexer?*
+*Answer:* To select a single input from multiple inputs.
+
+*20. How many dual 4-input Multiplexers can be connected together to form a 16-input Multiplexer?*
+*Answer: 2*
+*Hint:* A single dual 4-input Multiplexer can be used to form an 8-input Multiplexer.
+
+*21. A BCD to 7-Segment decoder is a special type of decoder that is used to convert a _____ BCD code into a 7-Segment code.*
+*Answer:* 4-bit
+
+*Subjective Part*
+
+*Short Questions:*
+
+1. Write the two methods included in the Quine-McCluskey method.
+2. Write three applications of Multiplexers.
+3. A binary number was given, and we had to write its Gray code.
+
+*Long Questions:*
+
+1. Two different binary codes were given. We had to write their Gray codes along with the steps. Writing only the final answers was not sufficient.
+2. A canonical product was given. We had to write its sum terms (maxterms), followed by the complete POS expression.
+3. The third question was related to a single 4-bit Multiplexer. We had to write the pin input and pin output specifications. I don't remember the exact question; it was a bit confusing.
+
+*Preparation:*
+
+Poora paper handouts se tha, conceptual + theoretical. Andaza ho gaya hoga aap ko.
+Main ne KST Learning ke lectures liye the. Lengthy hain, agar time kam ho to Info Hub ke dekh lein. Lekin best KST hi hai.
+
+Is ke ilawa Info Hub aur Education of World ki quiz videos dekh lein, wo kaafi helpful hain. 2 ya 3 MCQs un mein se the, aur concepts ke liye bhi bohat achi hain.
+Baqi Allah aap ka Haami-o-Nasir ho. Allah Hafiz.🌸</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS302 Review 12 · 11-12-2026 02:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">PAPER WAS EASY IF YOU STUDY LECTURE 8 TO 18 BECAUSE WE LEARN BASIC AND NEVER PRACTICS ADVANCE SO WE ARE IN GRADUCATION CLASS DONT RELLAY ON STARTING LECTURES THEIR ARE MOST OF PAPER BOOLEAN OPERATION LIKE CREATE EXPRESSION FROM GATES DIAGRAM SO PRACTICS THAT MUST LONG QUESTION OF 10 NUMBERS ARE FROM TOPIC 8 TO 11  REST ARE COMPARATOR BCD AND BIT MULTIPLEX</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS302 Review 13 · 11-12-2026 06:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">AoA kesy Hein SB 
+AJ mera cs302 ka paper tha jesa k reviews m ziada paper 1st 10 to 12 lectures m Sy Aya Huwa tha m b ziada focus esii p dia Orr Baki SBko mcqs k point of view Sy ziada focus dia mene logic gates k-maps sbkii practice krii boolean expression simplification ki b but ek b swaal ni aya en SB p Sara mtlb totally Mera paper 12 to 18 lectures m Sy Aya everything mcqs , short , long SB just ek long m tha number system m Sy binary nbr dia gya tha usko gray code m convert krna tha ... 
+Baki everything half adder ، full adder , multiplexer, BCD adder decimal to BCD adder , encoder , decoder ye SB topics m Sy tha 
+Wsy tou Sara handout Sy tha but question bht ghumaa phiraa k diye hoye thy ... 
+Mcqs b enhii topics m Sy thy ek b number system ya logic gates ya k maps m Sy nhi tha 
+Soo sary e lectures p focus krein paper ka kch pta ni chalta k kis topics m Sy dy dein ....</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS302 Review 14 · 11-12-2026 02:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was so easy i am so glad. All mcqs are from paradox extension. Student  who have a powerful grip on logic gates implementation and drwaing logic circut can easily handeled the paper. 
+Short question:Which gate is used to invert all the output of And gate by placing a bubble at th end?
+Baqi short nae yad sorry.
+Long was about to draw a circut of pos and sop. Circut given tha. Aur 1 long b yad nae. Lakin easy tha.
+Thank you so much paradox.
+Agar ap na hoty hu hamara kia hota
+🥰🥰</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS302 Review 15 · 10-12-2026 05:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was not easy most of Mcqs was from topic gate like AND OR NOT and 2long question was also from logical gates topic need's a really strong grip on subject before attempting the paper</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS302 Review 16 · 10-12-2026 11:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">long (1: hexa to octal ma convert karna ka sara treeq btao
+          2: bcd ka function table matlab ttruth table bnao 
+          3: )
+short(1:comparitor ma kon sa gate hota han name bato 
+          2: ak long binary number dia ta us ko octal ma convert karna tha 
+          3: )
+mcqs(kitna cell hota hn kmap ma us ka fromula btao 2n 
+            kitna members ka group nahi bansakta matlab 3
+             kafi conceptua paper tha mara ziyada first haf ma sa aya tha )</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS302 Review 17 · 10-12-2026 08:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long mein SOP ko POS mein convert karna tha, 8 to 3 encoder ka function table, ICs ki characteristics
+Short mein 8 to 3 k circuit diagram baki yaad nhi
+K map ka kuch bhi nhi aya jis ko ratte mare the
+Baki sab bhool gaya kia aya tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS302 Review 18 · 08-12-2026 09:30 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper bht asan tha mcqs zyadar tr paradox waly he ay thy unhien mcqs ko dekh kay concept clear krein gay tou mcqs ho jain gay 
+Shorts ak ma decimal to binary conversion kay 2 methods kay naam btany thy 
+ak ma max term de the unka k map bnana thak short ma binary given the unka even parity method btna tha k resultant method kya ho ga 
+Long ma ak 0.125 ko binary ma convert krna tha with ×ing 2 ak ak step btna tha 
+Or ak ma commutation kay kay laws btny thy multiplication or addtion kay or en k graphic representing b likhni the
+ ak ma 4 parity method ka circuit draw krna tha 
+Overall paper sai tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS302 Review 19 · 07-12-2026 05:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was average MCQs are from Information Hub official preparation midterm video or from LMS solved by Paradox.
+Short Question: 1) possible list of 2-bit unsigned number A and B comparator A&gt;B TRUE. 
+2) 2 code bits were given convert to even parity i) 110010  ii) 10001
+3)convert numbers to binary numbers i) +29  ii) -75
+Long Questions: 1) 4*1 multiplexer circuit was given and construct it's truth table.
+2) construct truth table of comparator of 2-bit A and B and show it's outputs.
+3) Covert hexadecimal to octal number 8-bit. Write all possible steps.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS302 Review 20 · 08-12-2026 12:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs were easy and mostly from handouts Short Questions: 
+1. Digital system uses which base number system and advantage of that number system? Answer: binary number system 
+2. One question was octal addition, (6072) base 8 + (4177) base 8, and we had to convert it into decimal.
+3. One question was from Common cathode 7-segment. Common cathode circuit was given. 
+Long Question:
+1. One question was from Quine-McCluskey method. A table was given in the question and we had to do initial grouping of minterms.
+2. Draw a truth table of 2-bit comparators
+3. One question was from CMOS 3.3V, in which we had to fill Speed and Voltage values for 74LV, 74LVC and 74ALVC in the given table.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS302 Review 21 · 08-12-2026 12:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper conceptual tha handout sa hi tha Sara ek long k map Wala tha ek even parity Wala short tha overall paper na mushkil tha na easy normal tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS302 Review 22 · 07-12-2026 03:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short questions ma
+1.Multiplexer ki 3 applications batni thi
+2.bit patteren dekh ker usme parity bit ma even parity bit ko determine kerna tha
+3.4 variable ka k-map bnana tha or maxterm ki values insert kerni thi
+Long questions ma
+1. Binary values thi unko hexadecimal ma likhna tha
+2. K-map diya tha uska SOP nikalna tha
+4.or eik or 4 variable k-map diya tha usko maxterm ma group kerna tha or logic circuit bi bnana tha
+Mcqs zyada mid lectues sa aye the yani lec9 sa lec 15 tak</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS302 Review 23 · 07-12-2026 08:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs mix thy bs concept clear ho
+Difference between bcd addition and binary addition?
+Truth table krna tha POS KY mutabiq
+Draw k map in four variables
+Or ak multiple wala question Aya tha answer ka reason btna tha kesy Aya hai plus yahi mcqs me bhe Aya tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS302 Review 24 · 2026-12-08</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">BCD based mcqs binary based mcqs addition of binary mcqs multiplixer mcqs AND OR NOT XOR gates binary to 7 sagment</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS302 Review 25 · 2026-12-08</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was easy. Most MCQs were obvious and easy to solve. important topics: BCD, Adders, Multiplexors, K-map (basics). short/long: - Truth table 2-Bit comparator A&lt;B - Circuit of 2-Bit comparator A&lt;B - Find minterms and maxterms of the given truth table. Only SOP &amp; POS terms were to be written in truth table. Important: In my paper there was no question to solve K-map Expression.</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

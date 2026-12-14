@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/midterm-reviews/cs304" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS304 Midterm Reviews 2026 — 22 Current Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="22 current CS304 — Object Oriented Programming midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the CS304 midterm paper." />
+    <meta name="keywords" content="cs304 midterm review, cs304 paper review 2026, cs304 current midterm paper, vu cs304 midterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/midterm-reviews/cs304" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/midterm-reviews/cs304" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS304 Midterm Reviews 2026 — 22 Current Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="22 current CS304 — Object Oriented Programming midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the CS304 midterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/midterm-reviews/cs304" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS304 Midterm Reviews 2026 — 22 Current Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="22 current CS304 — Object Oriented Programming midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the CS304 midterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/midterm-reviews/cs304#webpage",
+      "url": "https://study.mihora.tech/midterm-reviews/cs304",
+      "name": "CS304 Midterm Reviews 2026 — 22 Current Paper Reviews | MIHORA VU",
+      "description": "22 current CS304 — Object Oriented Programming midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the CS304 midterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/midterm-reviews/cs304#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS304 Midterm Reviews 2026 — 22 Current Paper Reviews",
+          "item": "https://study.mihora.tech/midterm-reviews/cs304"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/midterm-reviews/cs304#reviews",
+      "name": "CS304 — Object Oriented Programming Midterm Reviews 2026",
+      "numberOfItems": 22,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CS304 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS304 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS304 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "CS304 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "CS304 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "CS304 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "CS304 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "CS304 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "CS304 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "CS304 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "CS304 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "CS304 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "CS304 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "CS304 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "CS304 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "CS304 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "CS304 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "CS304 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "CS304 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "CS304 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-tXmqj-oY.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-D4awn9Qe.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS304 Midterm Reviews 2026 — 22 Current Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/midterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Midterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS304 — Object Oriented Programming Midterm Reviews 2026</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          22 current midterm paper reviews for CS304, shared by VU students right after their Fall 2026 midterm paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        <section style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #dbeafe; border-radius: 12px; background: #eff6ff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #1d4ed8; margin: 0;">AI Overview · based on 22 student reviews</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem;">Most students found it manageable — 13 of 22 reviews call the paper easy or simple, against 3 calling it tough. Paper pattern from students: MCQs/objective mentioned in 20 reviews, short questions in 6, long questions in 6, numerical/formula work in 1, conceptual questions in 4.</p>
+          <p style="color: #1e293b; line-height: 1.65;"><strong>Repeated topics:</strong> output, attributes, diagram, papers, composition, function, program, constructor</p>
+          <ul style="color: #334155; line-height: 1.65; padding-left: 1.25rem;"><li>Read the handouts/lectures carefully — reviews say questions came from there.</li><li>Solve past papers / MCQ files before the paper — students credit them in reviews.</li><li>Clear your concepts instead of only memorising — conceptual MCQs are reported.</li></ul>
+        </section>
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS304 Review 1 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">*Date | Day* ‍:​​ Monday
+*Time*: ‍8 AM
+*Subject*: ‍cs304
+
+*Questions* ‍ : ‍
+
+mostly mcqs conceptual
+base 4 to 5 regarding composition 1 short regarding constructor type find 2 Short is composition Code Correct 3 is Define three attributes between teacher and school bag 
+
+&gt; *VU TALK*
+
+*Share Your Papers Here*:
+  
+
+ *Follow VU TALK for more updates*:
+ 
+
+_Posted by_ 𝑴𝒂𝒉𝒂 𝑺𝒂𝒉𝒊𝒍</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS304 Review 2 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">📖 *Course Code* CS304
+📚 *Exam :* Midterm (Fall 2026)
+📅 *Date:* 07-12-2026
+🕐 *Time:* 11:00 AM
+👤 *Shared by:* Muhammad Faseeh Ullah 
+
+*Paper Content:*
+
+Paper was easy from handouts
+I prepare from VUtoolkit handouts and information hub official short lectures
+
+*Long*
+*5 Marks*
+
+Tell/identify which of the following is attributes and function 
+Username, Login , password, Change password, Date of Birth.
+
+MCQ was also too easy from past papers
+
+Follow 𝙑𝙪 𝙃𝙚𝙡𝙥𝙞𝙣𝙜 𝘿𝙚𝙨𝙠 📚🎓 For more updates</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS304 Review 3 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">*Date | Day* ‍:​​ 7/12/26
+*Time*: 11:00
+Subject: CS304
+Mcqs were from past papers
+Short:
+1. Select behaviours and attributes from given options : color, start, change gear, speed, model, accelerate.
+2. What will be the output of following program? Program was easy.
+3. How does compiler differentiate between member function and friend function while overriding binary operator.
+
+   Long:
+    1.Write code to show        composition between car,engine,seats door.
+
+2. Draw a diagram showing composition etc.
+3. Program was already created we have to create an object and give values and call setter and getter functions.
+
+&gt; *VU TALK*
+
+*Share Your Papers Here*:
+  
+
+ *Follow VU TALK for more updates*:
+ 
+
+_Posted by_ 𝑴𝒂𝒉𝒂 𝑺𝒂𝒉𝒊𝒍</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS304 Review 4 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">class file search, int size, name attributes/behaviour, triangle/circle/rectangle output error, attributes/interaction scenario, MCQs handout definitions topics 1–10.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS304 Review 5 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">long programming none, output, define code, MCQs handouts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS304 Review 6 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy MCQs, zakat formula question, product price set/get program, woman/fish land-water model, inline program, subjective slightly difficult.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS304 Review 7 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mostly lectures 1–12, MCQs 80% lectures 1–8, phone interface, constructor type, teacher–department relationship, generalisation/interface diagram, output question.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS304 Review 8 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short code-complete class file int size/name search, attributes/behaviour of circle/rectangle/triangle; long output, error, attributes/interaction from scenario; MCQs mostly definitions lectures 1–10.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS304 Review 9 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mostly lectures 1–12, MCQs 80% lectures 1–8; short phone interface, constructor type, relationship between teacher and department; long generalisation/interface diagram and one output.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS304 Review 10 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs past papers; short select behaviours/attributes, program output, compiler differentiating member vs friend function in binary-operator overriding; long composition code car/engine/seats/door, composition diagram, create object/set values/call setter-getter.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS304 Review 11 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy from handouts/VUToolkit/Information Hub lectures; long identify attributes/functions among Username, Login, password, Change password, Date of Birth; MCQs easy from past papers.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS304 Review 12 · 2026-12-09</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS304 (09 Dec 2026)
+
+Assalam-o-Alaikum! My CS304 paper went really well today.
+Overall, the paper was very easy.
+There were two Short question. One was about the Car Interface, in which we had to tell the three Interfaces of a Car, and the second was about Constructor Overloading, that which Constructors cannot be overloaded.
+
+And in the Long Questions, there were two Codes to write, they were half given and we had to complete the other half.
+
+Overall the paper was very easy, Alhamdulillah it went really well.
+
+*Follow VU TALK for more updates*:
+
+*Share Your Papers Here*: https://vutalk.live/
+
+&gt; VU TALK</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS304 Review 13 · 12-12-2026 03:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper boht easy tha.. aj se 2 days pehle Meri is subject ki koi tyri ni thi.. just 2 days mein Maine information Hub YouTube channel se saare lectures liye or Sath coding practice b ki.. 1 din 10 lectures or next day 8 lectures phr us k bad world of education ki 1 video Dekhi midterm preparation wali( paper se half an hour pehle) or unexpected tha mere lye yeh paper q k it was so easy to attempt.. mostly 13 mcqs mere world of education wali video se repeat hue thy or baaki Jo Maine lectures liye thy unse aae thy.. mcqs mix thy but repeated he thy zyada.. Operator overloading Wale topics se 3 mcqs thy..
+Short:
+1. X function ko Y function ka friend function bnana tha code write kr k.
+
+2. Static data member ko initialize krna tha or value deni thi 0.
+
+3.  Code mein 1 object bnana tha phr usko 1 value se initialize kr k uski value print krwani thi
+
+Long:
+1. Parameterized constructor likhna tha code mein. 
+
+2. 1 scenario tha k 1 restaurant hai us mein 3 trh k kaam ho rhe Hain.. sb se order place ho rhe Hain jo menu mein Hain phr un ki billing ho rhi hai with taxes phr waiters k through kitchen tk unka order chla jata hai tw yeh btana tha k yaha kitni classes use hongi.
+
+3. Is mein 2 concepts btaen thy OOP k. 
+   a. Internal Data structures 
+   b. Functionality ( Member functions)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS304 Review 14 · 11-12-2026 03:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs thore tricky thay but easy thay
+
+Short me composed object or composer object batana tha
+Ek me shallow copy ka code likhna tha jo given tha uske neche
+Ek output batani thi
+
+Long me ek uml diagram thi vehicles ki car truck and electric car
+Baqi 2 me output batani thi
+
+Paper easily hojaega if concepts are clear.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS304 Review 15 · 11-12-2026 02:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">My paper was easy pezyy Alhamdulillah ✨
+Mcqs was easy almost from all lectures 
+Shorts:
+1. Class KY components KY bary ma pocha hoa tha class name, attributes and functions 
+2. Aik program tha jiska output Batana tha or wo simple hi tha
+3. 2 Diagram di thi Batana tha KY Inka relation Kya ha composition or aggregating ki thin wo
+Long:
+1. 3 attributes and functions batany thy teacher and school bag objects KY
+2. Aik class banani thi File name ki or usmy member functions -&gt; View(), or 2 or thy add karny thy bas or Sath likha bhi tha KY function ko define na karain
+3. Aik program likhna tha jismy 2 data members thy 'lenght and width' or main function diya hoa tha usky liya aik class banani thi or us ma * operator ko overload Karna tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS304 Review 16 · 10-12-2026 11:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was so easy kuch MCQs paradox  say thy ore kuch handuts say per thy kafi easy. Short may  aik UML diaggram ka tha ore dosray doo may program likhna tha wo bii easy thy. Long may aik Uml diagram banani thi composition kii ore dosray dono question may output poucha howa tha woo bhoot easy thy. Overall paper was easy. Apni preperation handouts say bii kryn ore VU talk kii  video lazmii dekh kr jyn baki mcq's paradox say tayyar kr ky jyn.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS304 Review 17 · 10-12-2026 03:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was so easy all mcqs are past files and information hub official ki mid term video 
+Short question:
+ Car ky attributes and behavior 
+Program output 
+Program output 
+Long question:
+Vehicle ki diagram details di hoi thi 
+Program output 
+Program output</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS304 Review 18 · 07-12-2026 09:30 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Assalamualaikum wrwb 
+The paper was all about mostly basics if you have strong  basic conceptual grip then U will find it easy 
+And mcqs were about simple to the point def, or basic symbol  and some were a lill tricky
+Short Questions included a output based, and one was about complex function
+Long Questions included making a simple diagram of like it was written u have a vehicle, truck, water vehicle and a one more and u have to draw diagram which shows their relation 
+As all these are classes so used a rectangle and all were children of vehicle class so just drew a line with arrow head toward vehicle class, and a question was about output the program included composition just remember in composition constructor are called from part to whole means first the constructor of the composed then composer and destructor are vice versa first of composer then of composed
+jazakAllah o Khair 
+Mostly coding based questions are not much included so clear your concepts first and remember not to forget all Almighty Allah and in every situation ask help from Allah</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS304 Review 19 · 08-12-2026 08:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Assalamalikum 
+MCQS
+Paper easy tha mcqs bhi easy thy mcqs ky liye Paradox waly mcqs or world of education channel par cs304 mid term prepation mcqs wala part dekh lyn  or mcqs Aggregation, Composite,unary operator binary operator.overload. static. Member function. Friend function.operators just symbol ni karny ma ny past review ma dekha tha udhar just operator ka bataya hoa tha but mcqs ma operators ky about poucha giya tha like ye operator kis liye use hota hai . constant function. Or syntax friend function likhny ky baki functions ky bhi syntax baki mcqs easy thy subject mcqs sy zada easy tha 
+Short Question 
+1)Senrio dia hoa tha restaurant ka us ma sy classes find kar ky likhni thi
+2) Output nikalna tha
+3)code write kiya hoa tha dynamically main function ma write karna tha 
+Long Question 
+1) Output nikalna tha 
+2)code write kiya hoa tha get or set karna tha
+3) Review #1sy long repeat hoa  identify Attributes and Function Username, Password,Date of birth, log in, change password 
+Overall paper easy tha confused nhi hona mujhy is subject ki itni tension thi ma paper start hony sy pehly sony ki dua parh rahi thi 😿😂😂
+Thank you so much Paradox Allah pak Apko Mazeed kamiyab kare. Review or past papers sy mcqs wagera sy bhot help ho jati hai again thank you .</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS304 Review 20 · 08-12-2026 12:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs were easy, mostly from handouts and pdfs. In short and long: wrote code regarding composition, aggregation, setter and getter(const) functions, member initializer list. one short was asking about the names of the three components of class diagram(class name, attributes, methods) 
+overall very easy, don't worry too much, complex nhi tha itna kuch, pakka pass to ho hi jaoge In sha Allah, Best of Luck , 
+الله يوفقك &quot;May Allah grant you success&quot;</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS304 Review 21 · 07-12-2026 03:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long programing nai ai just output or define code or mcqs mostly handouts sy ty</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS304 Review 22 · 2026-12-08</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mostly paper was from lecture 5: Associations, lecture 8, 11, 12. Short and long question were of uml diagram. Write the output of the following, Write the code to show the relationship of entities from UML diagram.</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

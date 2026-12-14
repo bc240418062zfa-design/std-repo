@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/midterm-reviews/sta301" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>STA301 Midterm Reviews 2026 — 37 Current Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="37 current STA301 — Statistics and Probability midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the STA301 midterm paper." />
+    <meta name="keywords" content="sta301 midterm review, sta301 paper review 2026, sta301 current midterm paper, vu sta301 midterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/midterm-reviews/sta301" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/midterm-reviews/sta301" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="STA301 Midterm Reviews 2026 — 37 Current Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="37 current STA301 — Statistics and Probability midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the STA301 midterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/midterm-reviews/sta301" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="STA301 Midterm Reviews 2026 — 37 Current Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="37 current STA301 — Statistics and Probability midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the STA301 midterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/midterm-reviews/sta301#webpage",
+      "url": "https://study.mihora.tech/midterm-reviews/sta301",
+      "name": "STA301 Midterm Reviews 2026 — 37 Current Paper Reviews | MIHORA VU",
+      "description": "37 current STA301 — Statistics and Probability midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the STA301 midterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/midterm-reviews/sta301#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "STA301 Midterm Reviews 2026 — 37 Current Paper Reviews",
+          "item": "https://study.mihora.tech/midterm-reviews/sta301"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/midterm-reviews/sta301#reviews",
+      "name": "STA301 — Statistics and Probability Midterm Reviews 2026",
+      "numberOfItems": 37,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "STA301 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "STA301 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "STA301 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "STA301 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "STA301 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "STA301 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "STA301 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "STA301 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "STA301 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "STA301 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "STA301 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "STA301 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "STA301 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "STA301 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "STA301 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "STA301 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "STA301 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "STA301 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "STA301 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "STA301 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-tXmqj-oY.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-D4awn9Qe.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">STA301 Midterm Reviews 2026 — 37 Current Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/midterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Midterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">STA301 — Statistics and Probability Midterm Reviews 2026</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          37 current midterm paper reviews for STA301, shared by VU students right after their Fall 2026 midterm paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        <section style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #dbeafe; border-radius: 12px; background: #eff6ff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #1d4ed8; margin: 0;">AI Overview · based on 37 student reviews</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem;">Most students found it manageable — 21 of 37 reviews call the paper easy or simple, against 3 calling it tough. Paper pattern from students: MCQs/objective mentioned in 32 reviews, short questions in 12, long questions in 12, numerical/formula work in 11, conceptual questions in 5.</p>
+          <p style="color: #1e293b; line-height: 1.65;"><strong>Repeated topics:</strong> mean, probability, median, deviation, coefficient, range, sample, quartile</p>
+          <ul style="color: #334155; line-height: 1.65; padding-left: 1.25rem;"><li>Practise numericals and memorise formulas — students repeatedly flag calculation questions.</li><li>Read the handouts/lectures carefully — reviews say questions came from there.</li><li>Solve past papers / MCQ files before the paper — students credit them in reviews.</li></ul>
+        </section>
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 1 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper bohot hi easy tha. MCQs mein paradox wale questions bhi aaye thay, aur woh bhi bohot easy thay
+Short Questions:
+1. Range aur Coefficient
+2. Primary aur Secondary Data ki definitions
+3. Teesra question yaad nahi. 🥲
+Long Questions:
+1. Regression ki definition thi, shayad.
+2. Doosra question bhool gayi.
+3. Teesra bhi yaad nahi aa raha. 😭
+Aur Virtual University walon ka management bhi kamaal ka tha! Pata nahi kis type ki university hai. Unhon ne mere 15 minutes sirf PC ke chakkar mein waste karwa diye. Ek jagah PC kaam nahi kar raha tha, phir doosri seat par bhi PC band ho gaya.
+Teesri seat par jo PC mila, us mein Urdu typing ho rahi thi. 😭 Phir 4 dafa meri seat change ki gayi. In sab chakkaron mein mere 3 questions reh gaye aur timing khatam ho gayi.
+Mujhe ab Virtual University par bohot gussa aa raha hai. 😤😤😤 Paper easy tha, tayari bhi ki hui thi, lekin university ke system ne sara mood kharab kar diya😭😭</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 2 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long question aik union Wala tha like AU(BUC) = (AUB)UC isko proof kren
+Dusra long tha mean deviation or co efficient of mean deviation find krni thi Q1 or Q3 ki value di hui thi
+Short MN difference between nominal and ordinal scale 
+Aik independent event Wala tha.or aik mean deviation Wala tha
+Mcqs MN sample space ki def ka McQ tha..
+2nd percentile ka formula tha...range MN Sy tha.
+
+Or probability MN Sy b thy ....</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 3 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">*Date | Day* ‍:​​ 7-dec
+*Time*: ‍8,9:30,11:00
+*Subject*: ‍Sta301,acc501,bio101
+
+*Questions* ‍ : ‍
+
+Acc501 me sare mcqs or questions Interest% compounds, Discounts pe tha baki jo Statements this like income statement cash inflow wo sab bhi mqcs me proper formate k sawal sawal bana hua tha just formulas apply kr k excel pe or sahih jawab pe click 
+Sta301 bahtareen hogya many just 2 videos se preparation ki phi mathematics yt channel Sta301 mids objective or subjunctive ki video almost 90-80% Sara ka sara us he video se aagya bhot easy paper tha 5 marks ka just stam or leaf wala aaya Baki simple means,Q3-q1 wale probability k cards wale or bhi almost sare mcqs solve krne wale he they probability k or frequency k or Median,range etc bhot easy tha paper overall
+Bio 101
+Pura paper dna,mrna se bhara hua tha bhot hard tha paper kisi files se kisi video se ek sawal bhi nhi aaya baki f1, generation cross plants breeding k sawal bhi they Baki zada tar dna or mRna tha mujhe just 2,3 mcqs he aaye baki Sab Allah k bharose tuka mar k aaya hu😴
+
+&gt; *VU TALK*
+
+*Share Your Papers Here*:
+  
+
+ *Follow VU TALK for more updates*:
+ 
+
+_Posted by_ 𝑴𝒂𝒉𝒂 𝑺𝒂𝒉𝒊𝒍</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 4 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paradox extension MCQs; probability, constant/variable, sample, statistical median, Q1/Q3, range, balls.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 5 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">easy MCQs; correlation properties, kurtosis coefficient, population percentage, moments, balls probability.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 6 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">easy; conditional probability, mode formula, scales, set, kurtosis, relative frequency, arithmetic mean.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 7 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">conceptual easy; probability types/formula, geometric mean, cards head/tail, Pearson skewness, mode, median, SD, symmetric, factory workers, descriptive statistics, card questions, coin toss 4 tails probability.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 8 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">easy mostly probability P(A)P(B) intersection/union, stem-leaf table, mean/arithmetic, sampling error, 52 cards black/hearts/face, five-number midpoint, range, mean/median/SD, skewness coefficient, probability midpoint MCQs.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 9 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">mean, quartile, skewness, probability conditional, 5!, harmonic mean, class midpoint, positive/negative correlation, stem-leaf, quartile deviation/coefficient, probability table, subjective easy objective 50/50 Paradox/Kinza.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 10 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">normal easy; mean/mode/median many MCQs median, probability concepts, mean deviation long, Pi Mathematics videos 70–80.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 11 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">kurtosis, grouped median, union/intersection proof, probability, range.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 12 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Subjective dice independent events, sample space, measurement scales, quartile deviation/coefficient, permutation, probability.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 13 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Addition theorem, mean deviation uniform/non-uniform, population/sample/variable/statistical inference (water bottles), factorial MCQs, definitions, skewness, SD percentages.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 14 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy MCQs from handouts, topics from all areas; short relative frequency, A union/intersection B, range and coefficient of dispersion; long arithmetic mean of grouped data, geometric mean of grouped data using log, P(A), P(B), P(A intersection B) and dependent/independent.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 15 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs some easy/some tricky, short interval vs ratio scale, empirical distribution with mean/median/SD given, third not recalled, long grouped-data arithmetic mean, prove distributive set identity, find median/Q1/Q2/IQR from values.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 16 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs easy handouts, quartile 5th quartile formula; short union/intersection, SD and mean given find 75%, median; long quartile deviation/coefficient, cards red or spade probability.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 17 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs definitions/probability, short median Chebyshev theorem, long mean grouped data Pearson coefficient skewness.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 18 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Urdu review: very easy, Paradox MCQs; short range/coefficient, primary/secondary data, third not remembered; long regression definition maybe, other two forgotten; PC/seat problems wasted 15 minutes.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 19 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Urdu review: long prove A∪(B∪C)=(A∪B)∪C, mean deviation/coefficient with Q1/Q3; short nominal vs ordinal scale, independent event, mean deviation; MCQs sample space, percentile formula/range, probability.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 20 · 2026-12-09</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">📖 *Course Code* STA301
+📚 *Exam :* Midterm (Fall 2026)
+📅 *Date:* 09-12-2026
+🕐 *Time:* 11:00 AM
+👤 *Shared by:* Samra Aleem
+
+*Paper Content:*
+
+Short question:
+Difference between skewness and kurtosis?
+2nd question is Find the median
+3rd is related to fair coin toss 6 find sample space of H
+4th question is related to quartile Q1 given and Q3 given also find the median value and mean value given find the standard deviation
+
+Long question m 1st of is related to find mean
+Qnd 2nd is related to probability find sample space of dice and coin both
+
+Mcqs mostly from median and mean and probability sample space
+
+Follow 𝙑𝙪 𝙃𝙚𝙡𝙥𝙞𝙣𝙜 𝘿𝙚𝙨𝙠 📚🎓 For more updates</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 21 · 12-12-2026 05:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">paper bohat easy thy Alhumdulillah ♥️Ak din main tayari ki thi date sheet galat ban gai thi mojh sy 😢off 2 rakhin thi lekin us main CS201 ka paper galati sy rakh ho gaya 😭  lekin alhumdullillah 💖MCQs bohat zada easy 3 bar ak hi mcq aya independent wala p(A) and p(B)  ki values di thin or (A n B) pocha tha main Sir Paradox ky solves mcqs nahi kar pai thi Sir ka Plan B late dekha is liye main ny phi mathematics ki midterm preparation or kinza bilal ki preparation video dekho thi ✨or current past papers bhi ye lazmi dekh ky jana 
+Short:
+1)Variable or constant main difference with example.
+2)Geometric mean find karna tha values are 3, 5, 7.
+3) Ven diagram di gai thi jis main A and B ko overlap kiya hoa tha A main 10 value thi B main 12 or overlapping main 8 or universal set main 5 .A (Mathematics) ko represent kar raha tha B (Statics) ko pocha gaya tha.
+i) how many students neither participate?
+ii)how many students participate in Mathematics?
+iii)how many students participate in Statistics?
+Long:
+1) Table diya tha Xi or f ka mean deviation find karna tha 
+2) ak statement wala tha ak ki value thi us main 30 customers randomly leny hain Baki kuch samjh nahi ayi uski🥲
+3) probability ka tha 2 red balls, 8 black balls and 3 white balls are in bag. Redomly pic one ball from bag. 4 question thy is main bhi😁i) write sample space of balls
+ii)write formula of probability 
+iii)wite the probability of red balls
+iv)write the probability of white balls 
+Best of luck to all🫀
+
+`VU Nexus`</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 22 · 12-12-2026 12:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs were from probabilty &amp; deviation topics mostely and subjective was easy 1 short question was about stem &amp; leaf, other short was about harmonic mean. 1 long was probability &amp; other one long was about measurement scales.
+Best of Luck and remember me in your prayers.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 23 · 10-12-2026 11:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was easy. MCQs were easy and Intermediate
+
+Find mode, Mean deviation, Midpoint, Range
+More than 6 Mcqs were from Probabilty chapter.
+Esecially this mcqs with different valyes were repeated (If two events are mutually exclusive then p(A) =0.2 and p(B)=0.4 what will be p(A U B) )
+Some were conceptual, 2 ya 3 to Out of Syllabus bhi the.
+---------------------
+Short Question:
+
+1. A table was given and We needed to Find Class mark from Class boundries of Four Values
+
+---------------|-------------
+Class Boundries | Class Mark
+---------------|-------------
+30.0 -- 33.5          | 
+---------------|-------------
+35.0 -- 38.5          | 
+---------------|-------------
+40.0 -- 42.5          | 
+---------------|-------------
+ 
+
+2. If a coin and die is tossed at the same time write their sample Space.
+
+-----------------------------
+Long Question:
+
+1. Prove that   A U ( B U C ) = ( A U B ) U B
+A = {a, b, d}
+B = {a, e, i, o, u}
+C= {d, e, f}
+ 
+2. A customer cafe wants to know from their data [,4,5,6,7,8,8,9] Q1, Q3 and Inter Quartile Range (IQR) to know their customer well. Find them.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 24 · 10-12-2026 05:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short Question:
+Q1.Ven diagram dia howa tha jst unky ans deny thay 
+Q2.Interval scale 
+Ratio scale 
+Long Question:
+Q1:AU(BUC)=(AUB)UC
+Q2:Stem or leaf table</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 25 · 08-12-2026 09:30 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy paper tha
+Short
+1 mein dice ka sample set bana tha aik mein defination the wo mein ne attempt nhi ki aik short mein median find karna tha
+Long
+Stem and leaf decimal numbers k
+Verify Au(Buc) =(AuB) uC
+Q1 =140,median =150 find Q3 and quatile deviation
+Mcqs mein probability batani thi
+Lecture 1,2 se the</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 26 · 08-12-2026 09:30 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">mcqs was from handouts  short was one range wala 2nd was  probabilty 3 define and long  5000 employs 250 was seletted by sevay 2long find  friction for given data 
+x  = 0 1 2 3 4 5
+y =26 46 
+asa tha 
+is mein = ax+b was calculate
+3 long was find first two step for mean</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 27 · 07-12-2026 12:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">✨Objective:- 
+                         Mcqs kuxh solve krney waley th Jaisey k probability find kro p(A and B)?, p(A) or p(S) ki values given thi
+Median find wala bhi mcqs tha, formula bhi diya Huwa tha like distributive law ka formula Kon sa hy, mean, median, mode, probability, frequency distribution etc.,,,, in topic se mcqs ay huwey th and 
+✨ Subjective:-
+                        Long&gt;&gt; 1. Leaf and stem wala question tha like 10 values di hui thi unka table bnana tha, values ko re arrang kr k stem and leaf ki lower and higher value find kr k then table bnana tha,
+Short&gt;&gt;2.  probability wala question tha values given thi ye question Thora ghuma k diya Huwa tha samjh nhi aw rhi thi k Kase solve kro .....
+Long&gt;&gt;3.Quartile deviation or Coefficient of quartile deviation find krni thi-- Is mein Q3 or Q1 ki values given thi 
+Short&gt;&gt; 4. Differentiate between Variable and constant? 
+subjective part mein zaida long ka part easy tha short bhi easy tha lakin 
+2 short thore..  us trha k th.....
+Ager ap is sta301 k lectures se all formulas ko note book mein write ✍🏻 kr lo or unk concept or kuxh examples kr lo to paper Done 👍🏻 ✅ And....
+Ager ap STA301 K Lectures ( Masters k YouTube channel se letey ho to apka paper subjective part ka to 100%  best Hoga)
+All the best🫰🏻for exams......🤌🏻🙃</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 28 · 08-12-2026 09:30 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs mujhe zyada yad NHI
+Short Question 
+1 skewness waly topics sy tha
+2 relative frequency find karne thi table diya howa that
+3 probability waly topics mein Sy tha 
+P(A|B)= P(A)+P(B)-P(AnB), Sab ki values given Thi
+Long Question 
+1 yad NHI
+2 Geometric mean of group data Wala tha
+3 I don't know 
+Q k time khtm hogaya tha 
+Overall paper was very easy or maybe meine preparation achi ki Thi</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 29 · 08-12-2026 06:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Kurtosis find krna tha long
+Q1=20 and Q2=40 dia hua tha Standard deviation find long andCoefficient of standard deviation long
+Venn diagram main common elements btany thy short
+Measurements scale btany thy examples di hui Thi like height of person , gender, temperature is Tarah sy 5 example thi in short
+P(A)=0.1 and p(b)=0.2 dia hua tha in dono ka Intersection find  krnw tha 2 mcqd is main sy thy
+Sure event ki value btwni thi
+Median or mean dia hua tha 2nd quartile file krna tha mcqs mcqs easy ty bs concept clear Hun to</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 30 · 07-12-2026 09:30 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">STA301 
+midterm fall 2026
+date: 7/12/26
+Time: 9:30
+MCQS:
+1.  2nd quartile = 
+2.	Sum of deviations taken from mean = 
+3.	2 coins tossed, at least 1 head probability 
+4.	Measure of absolute dispersion
+5.	Probability of black card from deck of cards
+6.	Marginal probability = 
+7.	P(A) and P(B) given calculate P(A∩B)
+8.	Range formula
+9.	Q1 and Q2 given calculate IQR
+10.	First moment about the mean
+11.	4th central moment
+12.	Stem and leaf
+13.	Fair dice rolled, sample space required
+14.	6c2 = 
+Short questions:
+1.	Compute the median for the given data set: 3, 11, 6, 5, 7, -3, and 10.
+2.	Explain what is meant by positive and negative skewness with the help of the positions of mean, median, and mode.
+3.	Six coins are tossed simultaneously. Find the total number of possible outcomes in the sample space.
+Long questions:
+1.	Construct the stem-and-leaf table for the given data:
+   76,  82,  98,  59,  62,  61, 58,  73,  74,  77
+2.	A table of probabilities about gender and marital status of individuals is given below:
+ 
+ 	Single	Married
+Male	0.42 (A)	0.08 (B)
+Female	0.28(C)	0.22 (D)
+ 
+Calculate Probability:
+ 
+•	P(Male)
+•	P(Female)
+•	P(Female or Single)
+•	P(Male or Married)
+•	P(Married)
+
+3.	A table was given with 2 groups having their respective mean, median and SD values and peorson’s co-efficient of skewness was asked to calculate. And tell whether each group is skewed or symmetric.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 31 · 07-12-2026 12:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs asani Sy handout Sy hi thy
+Quartile Wala tha, 5th quartile ka formula ,
+Short my union or intersection find krna tha , ak y standard deviation dia tha or mean di thi us 75% find krna tha, median find krna tha
+Long my quartile deviation or cofficent of quartile deviation find krna tha
+Ak cards Wala tha red or spad ki probability find karni thi
+B's ya hi yad ha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 32 · 07-12-2026 03:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs khuch easy or thory sa triky thy
+
+Short q
+1. internal scale or ratio scale me difference.
+2. Empirical distribution find krna tha.mean median or standard deviation Dia hua tha.
+3. Yad nhi arha
+Long q
+1. Length or frequency ma table dia hui tha group data ka lia arithmetic mean fine krna tha.
+2. A union (B intercept c)=(A intercept B)union(A intercept C) ko prove krna tha
+3. Values di hui thi  median ,Q1,Q2 or IQR find krna tha.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 33 · 07-12-2026 09:30 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQS:
+mostly mcqs ma'am kinza kee prepration vides sa aya thy.
+
+Subjectiive
+1. Two fair dice, one red and one green, are thrown. Let A denote the event that the red die shows an even number and let B denote the event that the green die shows a 5 or a 6. Show that the events A and B are independent. The sample space S is represented by the following 36 outcomes:
+S={(1,1), (1,2), (1,3), (1,5), (1,6);
+(2,1), (2,2), (2,3), (2,5), (2,6);
+(3,1), (3,2), (3, 3), (3,5), (3,6);
+(4, 1), (4, 2), (4, 3), (4,5), (4,6);
+(5,1), (5,2), (5, 3), (5,5), (5,6);
+(6, 1), (6, 2), (6, 3), (6, 5), (6, 6) }
+
+2.  Measurement scales kee types .
+
+3. Quartile devation and co-efficient of Q.D
+
+Short:
+1. ek permutation ka tha
+2. P(A) and P(B)  iss type ka tha
+3.   Probility sa hee tha question yad nhi ha aab.
+
+Prepretion: masters + ma'am kinza mid term prep video.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 34 · 2026-12-09</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs na past papers se tthy na he files se handouts ko bht guma phira kr diya huwa tha total mn se koi 2 3 theek huwy hoon gy short questions mn nominal aur ordinal scale mn difference poocha tha 2 short mjy bhool gy lekin itna yaad hai koi bhtt he mushkil sy thy long mn values di hui thi stem aur leaf btaany thy 1 long mn koi 20 event diye huwy thy sample space btani thi 1 long mn mean deviation btani thi arithematic mean Xi aur f ka table diya huwa tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 35 · 2026-12-09</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">STA301 – Statistics Midterm Paper Review Overall paper was very easy, but my preparation was incomplete because I hadn't prepared the Probability portion. That's why my paper went average. Paper Breakdown: MCQs: - Almost 5–6 MCQs were from Probability. - Questions related to Mode and Median. - One Quartile-related question. - Two questions related to Dice Probability. Short Questions: - One question related to Median. - Advantages of Moments. - One question from Probability. Long Questions: 1. One question from Probability. 2. Finding Quartiles and then calculating the Coefficient of Quartile. 3. Identifying Primary and Secondary Data from different given examples, along with the methods used for data collection. Preparation Tips: 1. Watch the short lectures before the midterm. 2. Watch the complete midterm preparation/crash course videos (approximately 2 hours). 3. Read the highlighted handouts carefully. 4. Practice past papers because most questions were repeated from past papers. 5. Revise all formulas repeatedly. Important: Don't skip Probability! It had significant weightage in both MCQs and subjective questions. Overall, the paper was easy and mostly based on past papers and handouts. Proper preparation, especially Probability and formulas, can make a big difference.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 36 · 2026-12-10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">mcqs were mostly from probability 1 long was prove commutative law of union of set 1 was from moments 1 was to draw steam and leaf table and short was from it too 1 short was from probability mostly mcqs were from cards example thats all i remember</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 37 · 2026-12-12</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs from mostly mean median mode quartile skewness and linear equations and regression short contain midpoint,5 summary of minimum Q1 median Q2 and maximum long question have discrete and continuous data examples</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

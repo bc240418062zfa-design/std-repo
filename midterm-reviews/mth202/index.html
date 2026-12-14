@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/midterm-reviews/mth202" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>MTH202 Midterm Reviews 2026 — 27 Current Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="27 current MTH202 — Discrete Mathematics midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the MTH202 midterm paper." />
+    <meta name="keywords" content="mth202 midterm review, mth202 paper review 2026, mth202 current midterm paper, vu mth202 midterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/midterm-reviews/mth202" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/midterm-reviews/mth202" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="MTH202 Midterm Reviews 2026 — 27 Current Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="27 current MTH202 — Discrete Mathematics midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the MTH202 midterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/midterm-reviews/mth202" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MTH202 Midterm Reviews 2026 — 27 Current Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="27 current MTH202 — Discrete Mathematics midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the MTH202 midterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/midterm-reviews/mth202#webpage",
+      "url": "https://study.mihora.tech/midterm-reviews/mth202",
+      "name": "MTH202 Midterm Reviews 2026 — 27 Current Paper Reviews | MIHORA VU",
+      "description": "27 current MTH202 — Discrete Mathematics midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the MTH202 midterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/midterm-reviews/mth202#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MTH202 Midterm Reviews 2026 — 27 Current Paper Reviews",
+          "item": "https://study.mihora.tech/midterm-reviews/mth202"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/midterm-reviews/mth202#reviews",
+      "name": "MTH202 — Discrete Mathematics Midterm Reviews 2026",
+      "numberOfItems": 27,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "MTH202 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MTH202 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MTH202 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "MTH202 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "MTH202 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "MTH202 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "MTH202 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "MTH202 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "MTH202 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "MTH202 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "MTH202 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "MTH202 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "MTH202 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "MTH202 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "MTH202 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "MTH202 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "MTH202 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "MTH202 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "MTH202 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "MTH202 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-tXmqj-oY.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-D4awn9Qe.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">MTH202 Midterm Reviews 2026 — 27 Current Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/midterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Midterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">MTH202 — Discrete Mathematics Midterm Reviews 2026</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          27 current midterm paper reviews for MTH202, shared by VU students right after their Fall 2026 midterm paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        <section style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #dbeafe; border-radius: 12px; background: #eff6ff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #1d4ed8; margin: 0;">AI Overview · based on 27 student reviews</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem;">Most students found it manageable — 17 of 27 reviews call the paper easy or simple, against 5 calling it tough. Paper pattern from students: MCQs/objective mentioned in 21 reviews, short questions in 7, long questions in 8, numerical/formula work in 2, conceptual questions in 4.</p>
+          <p style="color: #1e293b; line-height: 1.65;"><strong>Repeated topics:</strong> table, truth, kinza, function, relation, bilal, transitive, reflexive</p>
+          <ul style="color: #334155; line-height: 1.65; padding-left: 1.25rem;"><li>Practise numericals and memorise formulas — students repeatedly flag calculation questions.</li><li>Read the handouts/lectures carefully — reviews say questions came from there.</li><li>Solve past papers / MCQ files before the paper — students credit them in reviews.</li></ul>
+        </section>
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 1 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">📖 *Course Code* MTH202
+📚 *Exam :* Midterm (Fall 2026)
+📅 *Date:* 07-12-2026
+🕐 *Time:* 11:00 AM
+👤 *Shared by:* Memoona Ehsan 
+
+*Paper Content:*
+
+The paper was quite easy . Mcqs were too much easy yesterday I have done 100 mcqs from paradoxical file and literally all was from them . 
+
+Short questions were too easy one is of draw diagram of sets representation and one is of composition and one is of logics like p=F q=T r=F and a logic to proof 
+
+Long questions was also easy one is of relation and it's inverse and it's matrix representation and one is of converse , inverse and contra positive 
+
+One advice for you all if your paper is of maths relevant subject once try math type software at your homes before paper
+
+Follow 𝙑𝙪 𝙃𝙚𝙡𝙥𝙞𝙣𝙜 𝘿𝙚𝙨𝙠 📚🎓 For more updates</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 2 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">relations, truth tables, composition, function, circuit output, reflexive R∪S, directed graph, symmetric/transitive/antisymmetric, conditional, recursion.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 3 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs easy handout, AND table negation, short relations functions truth table.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 4 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">recursion long, p-&gt;q English truth table, prove p-q q-r values, composite function onto one-to-one.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 5 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">easy MCQs somewhat difficult, short/long very easy, 80% Kinza Bilal videos.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 6 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Logic implication, p/q statements, set membership/De Morgan table, nth term arithmetic series, relation directed graph, composite/inverse function, reflexive/transitive/irreflexive MCQs.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 7 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Very easy, MCQs almost all from Miss Kinza lectures/VUToolkit; short statement to symbolic representation, find gof/fog; long truth table and whether tautology, whether relation is reflexive/transitive/symmetric, practice typing math at home advised.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 8 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Very easy Kinza Bilal prep videos, MathType practice for time management.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 9 · 2026-12-09</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">📖 *Course Code* MTH202
+📚 *Exam :* Midterm (Fall 2026)
+📅 *Date:* 09-12-2026
+🕐 *Time:* 09:30 AM
+👤 *Shared by:* Khadija Shahid
+
+*Paper Content:*
+
+Mcqs
+Kuch functions Sy the or kuch sets sy mujhe nhi pata k paradox bhai ki files sy the ya nhi q k kal lanti lms down tha or meine ai sy preparation ki
+
+Short
+1 Relation ka ek statement ta or kuch prove karna tha meine zyada read nhi kiya q k mujhe nhi ata tha
+2 injective function prove karna tha whether the given function is injective or not
+3 A-B is not equal to B-A
+
+Long
+1 truth table bnana that
+2 mein 3 sets diye the or R U S, R n S, R•S, S^2 = Kuch tha mujhe yad NHI
+3 idk
+
+Overall paper bht zyada easy tha.
+
+Follow 𝙑𝙪 𝙃𝙚𝙡𝙥𝙞𝙣𝙜 𝘿𝙚𝙨𝙠 📚🎓 For more updates</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 10 · 12-12-2026 12:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">mcqs bht easy the mam kinza bilal ki mid term prepration video dekh le 
+short question tha {(x,1)(y,2)} aisa kuch tha oos ka matrics bnana tha 
+long question me bigective wala tha question tough the ap zyada se zyada computer ya leptop pr apni practice kre</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 11 · 12-12-2026 02:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ'S were so easy .. agr kinza Bilal ki mid term preparation video dekhi hyn to easy ho jaie gyn MCQ'S....solve krny waley 2 sy 3 thy bus sets wala topic MCQ' mein nhi  tha Q/A mein tha
+ 
+1 = mein fog aur gof wala tha 
+2= If a relation R is reflexive and transitive so that is is R ^-1 
+3= ven diagram of A-B = A intersection B compliment 
+4= Aik circuit Diya howa tha USKi out put aur in put likni thi 
+
+Overall paper theek tha lakin MCQ' ziyada achy thy asan thy 
+
+Bus time manage🙂krna .....</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 12 · 11-12-2026 08:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Sets aur functions Mai se bht sare MCQ's aye hue the 
+2 Short questions Mai truth table banana tha, long question Mai aik function tha f(x) uski value di hui thi aur us ka f°f ka relation pucha hua tha 1 long question Mai x y ki value thi x² + y² = 4 graph plot krna tha mujhe graph nai banana ata tha 😭 aur time bhi khtm hogya to Mai n chor diya 😭😭 baqi paper acha gya aur MCQ's extension wale MCQ's Mai se bhi aye hue the</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 13 · 10-12-2026 11:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was so easy but meine phir bhi chor dia 🙄😭 meine mcqs bohut asan the ek sawal tha ke  circuit dia tha us ka truth table banana tha aur ek tha sequence ke kis sequence mein hoga like,.. ek aur tha statment thi us ka truth table banana tha or R inverse waghaira is tarah ke the. aur set wale chapter se tha thora tricky sa....  mcqs to bohut hi asaaaaaaan the na!!!!!!!!!!🥳. baqi allah ke hawale..🙃 meine practice ki thi 😑mathtype ki lekin paper mein eqaution truth table sab word mein banaya😔
+i am first samester student..🫠</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 14 · 10-12-2026 11:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQS conceptual thy
+Short and long handouts sy thy
+Math type ki practice zrori hai agr na ho practice to mcqs or questions krty hoyy yime zyada lgy ga
+Mera aik long reh gya lack of math type practice 😭</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 15 · 09-12-2026 09:30 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Aoa....paper bht easy tha jitni tension thi us sy ziada acha paper aya tha ziada operators mein sy tha and or not waly truth tables banany thy long mein 1 ven diagram ai hui thi baki 15 mcqs paradox mein sy aye huvy thy baki kinza bilal ki preparation video sy aya hua tha but paper was soooo easy mein ny sara paper attempt kiya tha baki paradox bhaiiiii🫡🫡🫡solute h ap ko kiya cheez banai h allah  ap ko aur tarakiyan dy ap humesha khush rhy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 16 · 07-12-2026 05:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper boht asaan tha  Handouts se tha or Mam kinza Bilal ki midterm preparation ma se tha almost subjective bhi or objective bhi.Baki time management ma problem hui thi.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 17 · 09-12-2026 09:30 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Exam difficulty was moderate but if your logic and concepts are clear then nothing difficult 
+In long questions 
+1st one was finding arthimatic series using it's formula
+2nd one was representation of P if (q if P) in truth table.
+Third one I don't remember 
+
+Short questions are representation of a relation of given sets in  matrix.
+
+Tell the set is reflexive, symmetric or transitive and set  and Thier relation given.
+Mcqs BHI ziyada set ke functions, recursion ya relation se relevant thay 
+
+Kuch mcqs  logic, proposition se related thay.
+But ziyada focus set ke functions, relation ya recursion pe dijay Ga. 
+Secondly ms word main equation type karany Ki practice wagera Kar lijay Ga us main thori difficulty Ati ha just.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 18 · 08-12-2026 12:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">paper bht hi easy tha, paradox k MCQS me se hi aye thy mcqs, or kuch thory ghuma phira kr diye hue thy.
+subjective me 5 logic gates with their symbol poochy hue thy, truth table bnana tha, composite functions achy se kr k jana, long, short or 2,3 MCQS bhi aye huye thy composite function k hi.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 19 · 07-12-2026 05:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper bht easy tha mcqs almost miss kinza ka lecture sy aye thy or Vu toolkit ka mcqs main sy bhi aye thy
+Short question aik main statement di thi us ko symbolic represent krna tha or aik gof or fog find krna tha orrr long main aik truth table bana kr Batana tha ka tautology ha ka nhi or aik main Batana tha ka reflexive transitive or symmetric ha ka nhi
+Orr paper deny sy phly aik dafa Ghar min khud 🤌🏻math type ki practice krna mujhe bht difficulty hoi 🤧🥲</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 20 · 07-12-2026 12:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mth202 ka paper bohat easy tha kinza Bilal ke preparation videos se Aya tha sb but Jin ka mth ka paper hai vo lazmi mathtype ke practice krr le mthtype ke practice ko lazmi kree varna time manage nhi ho ga</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 21 · 07-12-2026 11:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Question:
+
+1. (p-&gt;q) - &gt; (q-&gt;p)
+
+2. p: Ali is smart, q: Ali is honest
+  a. ~ P
+  b. p^q
+  c.  p v ~ q
+Write in statement
+
+3.  (AnB)^c  = A^c n B^c (membership table)
+
+4. Write first nth term in arithmetic series
+
+5. Relation diya tha or Directed graph bnana tha
+
+MCQS:
+1. F(x)=2x^2-1, g(x)=x+1 find F(g(x))
+2. Inverse of  funtion : may or may not be a function
+3. Relations btany thy reflexive, transitive, irreflexive (3, 4 MCQS)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 22 · 07-12-2026 05:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Subjective main ye questions they :
+If f:Z-&gt; R  the determine if f(n) = √n is a function or not.
+
+graph of binary relations
+
+If p = F , q= T , r = F
+Then prove ~ (p or q) ~ and (~ p or r) is false.
+
+Prove by Membership table
+A-B = A intersection B' 
+
+Fog gof
+
+Mcqs bhi easy they conceptual they</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 23 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">hobestky mcqs conceptual thy but questiins krny k liye practice chayie nein 1 night nein tyari kr ky gya tha 3 long question attempt kiye aur sarei mcqs shorts question were hard</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 24 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Most of the questions were from the beginning lectures, questions in premises and their denomin like it is raining and it is cold and their negations and Inverse and directive chart in short questions there is a question about the negation of the Phrases and other man was to make a directive chart of the function given and a long question there were questions like solving the functions and finding the term numbers etc also there was this question in long question section. (given in picture)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 25 · 2026-12-08</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Bhut easy tha long truth table Wala tah and fog gof Wala or short ma subset wlaa and matrix Wala ROS and ROS ka tranpose</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 26 · 2026-12-10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">arithmetic sequence ka ak questions tha is ka answer none of them hai mcqs Mai hai symmetry anti symmetry short question Mai tha statement Mai tha answer b ini logics ko use kr k statement Mai hi Daina tha p implies negation r q implies negation r and p implies negation r long question f inverse (-1) prove krna tha long ~(pv(~p^q)=~p</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 27 · 2026-12-11</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Bohat easy mcqs tha kinza Bilal ka first 2 past papers sa aai tha or aik short truth table Wala Aya tha or aik probability Wala Baki long yaad nahii Konsa aii</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

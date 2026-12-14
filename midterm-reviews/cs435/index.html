@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/midterm-reviews/cs435" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS435 Midterm Reviews 2026 — 11 Current Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="11 current CS435 — Cloud Computing Infrastructure midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the CS435 midterm paper." />
+    <meta name="keywords" content="cs435 midterm review, cs435 paper review 2026, cs435 current midterm paper, vu cs435 midterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/midterm-reviews/cs435" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/midterm-reviews/cs435" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS435 Midterm Reviews 2026 — 11 Current Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="11 current CS435 — Cloud Computing Infrastructure midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the CS435 midterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/midterm-reviews/cs435" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS435 Midterm Reviews 2026 — 11 Current Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="11 current CS435 — Cloud Computing Infrastructure midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the CS435 midterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/midterm-reviews/cs435#webpage",
+      "url": "https://study.mihora.tech/midterm-reviews/cs435",
+      "name": "CS435 Midterm Reviews 2026 — 11 Current Paper Reviews | MIHORA VU",
+      "description": "11 current CS435 — Cloud Computing Infrastructure midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the CS435 midterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/midterm-reviews/cs435#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS435 Midterm Reviews 2026 — 11 Current Paper Reviews",
+          "item": "https://study.mihora.tech/midterm-reviews/cs435"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/midterm-reviews/cs435#reviews",
+      "name": "CS435 — Cloud Computing Infrastructure Midterm Reviews 2026",
+      "numberOfItems": 11,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CS435 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS435 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS435 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "CS435 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "CS435 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "CS435 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "CS435 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "CS435 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "CS435 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "CS435 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "CS435 Review 11"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-tXmqj-oY.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-D4awn9Qe.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS435 Midterm Reviews 2026 — 11 Current Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/midterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Midterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS435 — Cloud Computing Infrastructure Midterm Reviews 2026</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          11 current midterm paper reviews for CS435, shared by VU students right after their Fall 2026 midterm paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        <section style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #dbeafe; border-radius: 12px; background: #eff6ff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #1d4ed8; margin: 0;">AI Overview · based on 11 student reviews</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem;">Most students found it manageable — 5 of 11 reviews call the paper easy or simple, against 0 calling it tough. Paper pattern from students: MCQs/objective mentioned in 9 reviews, short questions in 2, long questions in 2, conceptual questions in 1.</p>
+          <p style="color: #1e293b; line-height: 1.65;"><strong>Repeated topics:</strong> cloud, saas, computing, virtualization, reasons, security, service, data</p>
+          <ul style="color: #334155; line-height: 1.65; padding-left: 1.25rem;"><li>Read the handouts/lectures carefully — reviews say questions came from there.</li><li>Solve past papers / MCQ files before the paper — students credit them in reviews.</li></ul>
+        </section>
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 1 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">cloud Paradox/handout past easy; SaaS examples, security threat diagram, virtualization reasons.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 2 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Handout MCQs, cloud service parts, application-layer protocols, SOG advantages, simplex/half/full-duplex examples, cloud threats.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 3 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cloud computing, easy conceptual MCQs, IPv4 classes, virtualization topics important, short components of data communication, legal agreement levels, two parts of hypervisor, long IPv4 classes with decimal form, match-columns table file/folder/objects/dataset, 3 MCQs from that long.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 4 · 12-12-2026 03:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was so easy. 3 mcqs 2 bar repeat thy . Paper dekh k hi khush ho gya :)
+
+Grid computing, Ipv4 Addressing, Ipv6 addressing, Saas, Paas, Xass, Iaas se mcqs ziada thy
+
+Wimax is the result of IEEE .802.16 project tha maine .13 lkh dia ye mera incorrect ho gya ,mcq:( 
+
+Module 45 se b question/mcqs thy. 
+Inshort paper was so easy
+Short and Long Questions:
+1- 3 Names of cloud storage providers (Short)
+2- Cloud computing characteristics
+3- 3 characteristics of IPV6 (short)
+4- Long mn Matching Table (column A,B main info ko correct format mn Column C mn lkhna tha: File, Dataset, Folder and fourth yaad nh)
+5- explain virtual monitors (short)
+6- Long mn IPV4 ki classes lkhni thin 5 aur unki sath unki decimal limit b lkhni thi 
+
+That's why IPV4 IPV6 k jtne b topics sab clear krna ap sab &lt;3</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 5 · 11-12-2026 02:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQS:
+Q.1 ISPs stands for------------------.
+A. Internet Service Providers (correct)
+B. Intercommunicaion Server Providers
+C. Interconnection Service Providers
+D. Inter connectivity Server Providers
+Q.2 Keyboard is the example of ___________data flow mode.
+A. Half Duplex
+B. Multiplex
+C. Simplex (correct)
+D. Full Duplex
+Q.3 The cloud providers and users connect directly to --------- providers.
+A. tier 2
+B. tier 4
+C. tier 1
+D. tier 3 (correct)
+Q.4 The ______________ layer is responsible for transporting a message from an application program running over source
+host to a corresponding application program on the destination host.
+A. Network
+B. Application
+C. Transport (correct)
+D. Data link
+Q.5 Which of the following device connects the WAN network with other WAN networks?
+A. Modem
+B. Router (correct)
+C. Switch
+D. Bridge
+Q.6 Which of the following cloud deployment model is used, when only single organization users can access and use cloud
+computing resources?
+A. Community cloud
+B. Hybrid cloud
+C. Public cloud
+D. Private cloud (correct)
+Q.7 In ___________, cloud computing services can be accessed anywhere, at any-time, by anyone from any device that has
+an internet connection.
+A. Sequential access
+B. Ubiquitous access (correct)
+C. Random access
+D. Direct access
+Q.8 In IPV4 class B address starts with a value in the range of -------------in the first octet.
+A. 192 to 223
+B. 0 to 127
+C. 224 to 239
+D. 128 to 191 (correct)
+Q.9 IAAS stands for:
+A. Infrastructure as a service (correct)
+B. Internet as a service
+C. Intelligence as a service
+D. Information as a service
+Q.10 Multiple devices can be connected through -------------- to form a piconet in wireless LAN technology.
+A. Infrared
+B. Bluetooth (Correct)
+C. Wi-Fi
+D. WiMAX
+Q.11 ______ is the confidentiality of data related to a person or organization.
+A. Security
+B. Privacy (correct)
+C. Trust
+D. Integrity
+Q.12 The SAN enabled storage devices are attached to the _______.
+A. Network (correct)
+B. Logical Device
+C. Physical device
+D. System
+Q.13 The private cloud users depend upon the __________ , if the cloud is locally deployed and accessed from a
+single site.
+A. Internet
+B. Local area network (correct)
+C. Public cloud
+D. Wide Area network
+Q.14 An example of Cloud computing service model ---------------is Salesforce.com which manages and syncs sales
+contacts and meetings with other tools such as Microsoft Outlook.
+A. IaaS
+B. XaaS
+C. PaaS
+D. SaaS (Correct)
+Q.15 Microsoft Office 365 is the example of ---------------- for Document Creation, Editing and Sharing.
+A. PaaS
+B. XaaS
+C. SaaS (Correct)
+D. IaaS
+Q.16 In context of Web Services, SOAP stands for _______
+A. Simple Object Access Protocol (correct)
+B. Service Object Access Partitioning
+C. Simple Object Automation Provisioning
+D. Service Oriented Application Practice
+Q.17 OpenID is a popular example of ----------------------.
+A. IaaS
+B. IDaaS (Correct)
+C. SaaS
+D. PaaS
+Q.18 ___________ are independent units of software (code) which allow network based machine-to-machine
+interaction.
+A. Web monitoring
+B. Web hosting
+C. Web stores
+D. Web Services (Correct)
+Q.9 In context of Web Services, UDDI stands for _______
+A. Universal Description, Data and Information
+B. Universal Description, Discovery and Integration (Correct)
+C. Universal Design Data Information
+D. User Detail Design Information
+Q.10 ____________ is defined as the process in which two or more people work together to achieve a goal.
+A. Isolation
+B. Independence
+C. Collaboration (Correct)
+D. Failure</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 6 · 10-12-2026 12:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQS:
+1- Online gaming is an example of ------------ model : SaaS 
+2--------is a fake message or repeated communication request (not directly related to cloud computing, but relevant to online services).
+: Spam
+3. ---------is not a feature of network design : Security
+4. ---------is a popular Virtualization technology : VMware
+5. Some  called  ---------- a node provides: Gateway
+6. Sending and receiving traditionally required a-------------: Physical connection
+7. The --------------is responsible for host-to-host communication: Network Layer
+8. In IPV4 addresses, -----------are used as Multicasting: Class D
+9. Enhanced Data Rates for GSM Evolution (EDGE) is a -------- cellular technology: 2G
+10.In ---------technology, a single host can be shared among multiple instances of operating systems: Virtualization
+11.A virtual cluster consists of several virtual machine hosts on a --------cluster: Physical
+12.-------------is the ability of a computer system to recover from a failure: Resiliance
+13.SaaS cloud service providers -----------interface: User
+14.IaaS consumers have the duty of installing-------------- : Operating System
+15.The consumers of cloud computing are under a legal cover of-------------- SLAs (Service Level Agreement)
+16.-------------is a markup language that defines the API of a web service: WSDL (Web Services Description Language)
+17.A -----------is the smallest unit of data that is individual: Block 
+18. Rabid Elasticity is an example of: Cloud Computing
+19. -------- emerged that enabled organizations to “least’’ the computing capacity and processing power from cloud providers: Cloud Computing
+20. -------- Stores domain names and the corresponding IP address: DNS (domain Name server)
+21. A ------ is a node that provides access to another network: Gateway
+22. First byte in Class C start and end from: 192 to 223
+
+Questions:
+1- Important Benefits of Cluster Computing
+2- IPV4 address of ranges in decimal
+3- three categories of IPV6
+4- Reasons of Virtualization
+5- Work of OpenID
+6- Matching Column (2 Tables)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 7 · 10-12-2026 09:30 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Most of the paper of CS 435 is from lecture number 1 to 7 and aur kuchh aur zyada datar MCQs aur questions jo hai vah Hamza versity ke YouTube channel ki Mithun preparation wali videos mein se the. Agar yah do videos aur on mein maujud content acche se samajh lo aur yad kar le to paper easily attempt ho jaega 
+Most important lecture is lecture number 6 and 13</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 8 · 10-12-2026 12:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">- Write the names of the two parts of a legal agreement.
+- Write the names of Application Layer protocols
+- Write the name of a cloud storage provider.
+- Write the characteristics of cloud storage.
+- Write the characteristics of the Public Cloud deployment model.
+- One question was about connecting devices.
+- MCQs were from the handouts.
+Preparation Tip:
+If you watch and understand all the Code Bytes videos on YouTube and study the handouts, you have a good chance of getting full marks.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 9 · 10-12-2026 03:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Wo topics jnse paper aya:
+
+Essential Characteristics according to NIST
+Grid Computing v/s Cluster Computing 
+Software as a Service (SaaS) and Platform as a Service (PaaS)
+Cloud Deployment Models
+NETWORK  TYPES
+TCP/IP Suite
+This line: •	IP address is usually represented by dotted decimal numbers. For example: IP v4 address: 193.63.82.10
+•	Classification of IPv4 addresses (Class most important)
+
+IP Addressing/DHCP
+Ethernet:
+ •	Data rate is of 10 Mbps
+•	CRC is present but corrupted frames are discarded by receiver.
+•	Each frame is of 64-1518 bytes of length including 46-1500 bytes of data.
+•	CSMA/CD is used in ethernet.
+•	Unicast address: Significant bit of first byte is 0
+•	Multicast address: Significant bit of first byte is 1
+IEEE 802.11
+WIMAX
+•	WiMax stands for Worldwide Interoperability for Microwave Access.
+•	WiMAX is the result of IEEE 802.16 project. It is a standard for wireless WAN (or MAN). 
+•	It supports full duplex communication.
+Module 23:
+Evolution of Cellular Networks (Most important)
+Module 35:
+Virtual Clusters
+Module 45:
+Scaling Cloud Computing Services Providers &amp; Consumers
+Module 76:
+Delay variation &amp; Jitter types
+Module 83 to 86
+&amp;
+Module 94: Security issues of Cloud Computing</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 10 · 07-12-2026 12:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs kuch handouts say thy lekin zaida paradox sir waly hi thy
+Short Q:
+2 examples of saas
+Briefly describe three step process of risk managment.
+2 situations thi unky k liye kon kon say server use hongy wo btany thy
+Long Q
+Characteristics of public cloud computing
+4 reasons of virtualization
+Kuch situation thi in may btana tha k kon c networking device ya technology use hoge</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 11 · 07-12-2026 11:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS435
+MCQ:
+Cloud computing and grid computing
+Bits for Network ID, class A, B, C, D ASA koi table he Usme se tha
+SAAS,PAAS,IAAS se Kafi the
+WSDL abbreviation repeated mcq tha 2 br Aya
+Cloud storage methods me file, block, dataset, object se 2 mcq the
+1G, 2G,3G,4G s 2mcqs
+Subjective:
+Reasons for virtualization
+Cloud deployment methods
+Modes of communication
+Bs itna hi yd he
+Baqe YouTube videos se cover ho jae ga
+
+Or</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

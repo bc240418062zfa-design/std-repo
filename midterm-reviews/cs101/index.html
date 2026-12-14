@@ -1,0 +1,1202 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/midterm-reviews/cs101" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS101 Midterm Reviews 2026 — 143 Current Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="143 current CS101 — Introduction to Computing midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the CS101 midterm paper." />
+    <meta name="keywords" content="cs101 midterm review, cs101 paper review 2026, cs101 current midterm paper, vu cs101 midterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/midterm-reviews/cs101" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/midterm-reviews/cs101" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS101 Midterm Reviews 2026 — 143 Current Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="143 current CS101 — Introduction to Computing midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the CS101 midterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/midterm-reviews/cs101" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS101 Midterm Reviews 2026 — 143 Current Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="143 current CS101 — Introduction to Computing midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the CS101 midterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/midterm-reviews/cs101#webpage",
+      "url": "https://study.mihora.tech/midterm-reviews/cs101",
+      "name": "CS101 Midterm Reviews 2026 — 143 Current Paper Reviews | MIHORA VU",
+      "description": "143 current CS101 — Introduction to Computing midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the CS101 midterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/midterm-reviews/cs101#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS101 Midterm Reviews 2026 — 143 Current Paper Reviews",
+          "item": "https://study.mihora.tech/midterm-reviews/cs101"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/midterm-reviews/cs101#reviews",
+      "name": "CS101 — Introduction to Computing Midterm Reviews 2026",
+      "numberOfItems": 143,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CS101 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS101 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS101 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "CS101 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "CS101 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "CS101 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "CS101 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "CS101 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "CS101 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "CS101 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "CS101 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "CS101 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "CS101 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "CS101 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "CS101 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "CS101 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "CS101 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "CS101 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "CS101 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "CS101 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-tXmqj-oY.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-D4awn9Qe.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS101 Midterm Reviews 2026 — 143 Current Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/midterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Midterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS101 — Introduction to Computing Midterm Reviews 2026</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          143 current midterm paper reviews for CS101, shared by VU students right after their Fall 2026 midterm paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        <section style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #dbeafe; border-radius: 12px; background: #eff6ff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #1d4ed8; margin: 0;">AI Overview · based on 143 student reviews</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem;">Most students found it manageable — 54 of 143 reviews call the paper easy or simple, against 30 calling it tough. Paper pattern from students: MCQs/objective mentioned in 84 reviews, short questions in 2, conceptual questions in 72.</p>
+          <p style="color: #1e293b; line-height: 1.65;"><strong>Repeated topics:</strong> conceptual, binary, abbreviations, past, modules, html, only, abbreviation</p>
+          <ul style="color: #334155; line-height: 1.65; padding-left: 1.25rem;"><li>Read the handouts/lectures carefully — reviews say questions came from there.</li><li>Solve past papers / MCQ files before the paper — students credit them in reviews.</li><li>Clear your concepts instead of only memorising — conceptual MCQs are reported.</li></ul>
+        </section>
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 1 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Maine sare modules aur lectures lms se ii dekhe they aur main confident tha k ppr ez ayega aur Mera concept bhi clear tha Lekin udhr gya tou har mcqs k bd difficulty brhti hi gyi 🙂💔like easy ni tha ppr par hogya..ab result ka wait krte ..</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 2 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">📖 *Course Code* CS101
+📚 *Exam :* Midterm (Fall 2026)
+📅 *Date:* 07-12-2026
+🕐 *Time:* 09:30 AM
+👤 *Shared by:* Esha 
+
+*Paper Content:*
+
+Paper was easy .Most of the things came from paradox. lots of prayers for you Brother 🙏🏻
+
+Follow 𝙑𝙪 𝙃𝙚𝙡𝙥𝙞𝙣𝙜 𝘿𝙚𝙨𝙠 📚🎓 For more updates</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 3 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">📖 *Course Code* CS101
+📚 *Exam :* Midterm (Fall 2026)
+📅 *Date:* 07-12-2026
+🕐 *Time:* 11:00 AM
+👤 *Shared by:* HIRA FATIMA 
+
+*Paper Content:*
+
+Most of the paper is from handouts and there is many logical question most of the mcqs are from module 40 to 69
+
+overall 70% mcqs are logical /conceptual 
+
+Follow 𝙑𝙪 𝙃𝙚𝙡𝙥𝙞𝙣𝙜 𝘿𝙚𝙨𝙠 📚🎓 For more updates</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 4 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">07 Dec .Date 
+
+*Time*: ‍12:30
+*Subject*: ‍CS101
+
+Bahut easy paper tha 
+Ye Mcq's kiye thy 10 sy 12 isi mein sy thy 
+
+ *(Contact with Admin For File)* 
+
+&gt; *VU TALK*
+
+*Share Your Papers Here*:
+  
+
+ *Follow VU TALK for more updates*:
+ 
+
+_Posted by_ 𝑴𝒂𝒉𝒂 𝑺𝒂𝒉𝒊𝒍</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 5 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">difficult last topics.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 6 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">handout conceptual, confusing; few past-paper MCQs.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 7 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">normal conceptual handout/BRD; abbreviations, DNS, URL, MIDI, MPEG, first/last lessons.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 8 · 2026-12-08</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">binary, HTML, XML, hex, CPU parts, cache, Google, 2's complement, bus/star, main memory, GUI, CSMA/CD, bits; difficult handout.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 9 · 2026-12-08</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">easy starting modules, binary-decimal, abbreviations.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 10 · 2026-12-08</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">conceptual; only 5–6 handout/Paradox.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 11 · 2026-12-08</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">one conceptual, rest knowledge, easy.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 12 · 2026-12-08</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">handout; 10 bit-pattern decimal, 3 binary complements, LAN/MAN/WAN, internet symbols.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 13 · 2026-12-08</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">conceptual tough twisted questions.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 14 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">easy handout/Paradox MCQs.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 15 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">easy Paradox 30% handout; pixel, software function, 1+1=10, 10 bits, VoIP, ASCII, 4-bit pattern, 7 pattern, storage 32GB, file transfer part.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 16 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">concept easy; bit, hexadecimal attention.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 17 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">easy 80% Paradox; abbreviations CISC, IMAP, ANSI, search engine, Boolean, CPU.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 18 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">mostly concept-based, past papers insufficient, some handout MCQs.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 19 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paradox LMS MCQs repeated mixed conceptual.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 20 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">easy 50 MCQs chapters 1–81, last chapters none first 25.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 21 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">binary conceptual 4/5, full form FIFO, Paradox MCQs 3/4 of 150–200.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 22 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">very easy 35–40/50 Paradox.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 23 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">normal VUToolkit/handout/conceptual MCQs.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 24 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">handout logical modules 40–69, 70% logical/conceptual.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 25 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">no abbreviation, bit pattern addition, concept-based handout/past few.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 26 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">easy conceptual networking MCQs, short forms, starting modules, Google searching techniques.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 27 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">conceptual theory; CPU modules, P2P vs client-server, utility software, store/load instructions, no abbreviations.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 28 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">HTTP full form, email word protocol, binary whole module, voice module 2, normal.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 29 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">difficult conceptual, only 5–6 Paradox MCQs.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 30 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">60% conceptual 10–15 MCQs, student info lecture handouts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 31 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">easy mostly Paradox mixed, 1011 hexadecimal.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 32 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">attached MCQs basic hardware tricky.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 33 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">not much difficult past/Paradox.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 34 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">around 20 VUToolkit MCQs, 2 same time OS.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 35 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">mostly handouts some files conceptual.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 36 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">very easy 90% Paradox practice MCQs concepts clear.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 37 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">easy 35–40/50 Paradox.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 38 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">mostly conceptual, 10–15 easy MCQs.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 39 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Bionic abbreviation, OS task, 2's complement, cluster computer, ASCII, excess notation, deadlock.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 40 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Body not captured in notes; not reconstructed.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 41 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mostly concept-based, some handout MCQs.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 42 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Normal, mostly VUToolkit MCQs, easy with handout.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 43 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Very difficult, only 5 handout MCQs, strange MCQs.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 44 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Device drivers, binary addition, notation, simultaneous equations, 50% Paradox MCQs.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 45 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs mostly OS/last modules and handouts, HTTP full form, HTML, hardware, CSMA/CA, binary/excess notation, Boolean OR, search operation, IT jobs.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 46 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Exact match, stocks operator, intitle, ENIAC vacuum tubes, 255 to binary, 2/3-bit patterns, AND output, car navigation, ASCII, sound samples, sign/exponent/mantissa, MP3, bus, repetitive-subtraction division, pipelining, kernel, module 54 resources, clear flag, CSMA/CA, gateway, IMAP, unicast, br tag, XML attributes, semantic option, application-layer data origin, Paradox LMS MCQs.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 47 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy, toolkit covered most MCQs, prepare mid-portion topics, most lines directly from handouts, binary addition, data-transfer layers, virus, ASCII, hypertext.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 48 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy/conceptual from handouts/Paradox MCQs, one Boolean and one binary-operation MCQ, overall tricky but easy.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 49 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">All conceptual, prepared MCQs did not appear despite handouts/Paradox/videos, only one POP3-derivation MCQ noted.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 50 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Neither very difficult nor easy, handout concepts, 4–5 abbreviation MCQs, 5–6 bit/byte MCQs, handout examples, highlighted MCQs from YouTube lectures.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 51 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Very conceptual, only about 10 MCQs from VUToolkit, rest guessed, prepared from modules and past-paper files.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 52 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs not that easy, from handouts and VU lectures, paper half conceptual and half from VU quizzes.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 53 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Search engines/operators, VoIP threat/reasons for not searching, abacus roots China, history of computing Steve Jobs/Stephen Wozniak/1976, Boolean operations, number systems binary/decimal/hex conversions, storage sector size/flash drive/silicon dioxide/magnetic replacement, negative-number addition/binary conversion, digital camera JPEG/GIF/TIFF, coding schemes lossy/lossless compression, OSI/technical full forms, RISC/CISC Intel/PowerPC, program execution STOP/truncated, access point hotspot, logical operators lectures 38–39 masking/shifting/rotation, pipelining, real-time processing, deadlock, utility/application software, Netflix dynamic multimedia, booting/loading lecture 54 file manager, HTML tags, cloud/distributed systems.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 54 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Definitely not easy, prepare carefully from handouts with clear concepts, most questions directly from handouts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 55 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">About 80% Paradox important MCQs, easy/some conceptual, abbreviations HTML/RISC/UDP/XML/www/OSI, conversions 65 to binary and 1111111 to decimal, circular-shift return to original position, bus connector in architecture, client-side scripting language, transport-layer send/receive, search unpleasant results, Google image search by image query, internal part of OS, Word application type, Windows graphics name, instruction-register contents, spreadsheet program; important topics deadlock, registers, main memory, networks, OSI layers, binary/hex conversions, circular/rotational shifts, HTML/XML, multimedia streaming, MS Word, Google queries, OS components, booting, time slice, interrupts, abbreviations.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 56 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Much tougher than expected despite YouTube videos, Student Info 5, handouts, quizzes; memorized 80 abbreviations from Muhammad Zaman file but none appeared; 20 MCQs confirmed from handouts, rest by elimination; voice-query icon pictures microphone/speaker, social-media search @ symbol, shades of gray, query definition, OR vs XOR difference, cyber-security threat/free music download, abacus origin China, process table, DRAM, software definition, scenario-based conceptual questions, many hypertext MCQs.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 57 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Not very difficult but twisted, mostly network and binary questions, some abbreviations, watched 2-hour Study with BRD video.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 58 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paradox 466 MCQs plus mock revision, literally 75% paper from them, remaining 25% conceptual, 40–41 confirmed correct.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 59 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Search engines/operators, VoIP, abacus roots China, history of computing, Boolean operations, number-system conversions, storage, negative numbers, digital camera formats, compression, OSI, RISC/CISC, execution, access point, logical operators, pipelining, real-time, deadlock, software types, multimedia, booting/loading/file manager, HTML tags, cloud/distributed systems, advice to listen to every lecture and practice binary conversions.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 60 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper very easy, some Paradox-based MCQs, 4 abbreviations ANSI/HTML/USB/FTP, 2 Google-search-query MCQs including weather/currency, 2 bits-and-bytes MCQs, identify incorrect layer, 4–5 conceptual MCQs, KST learning for concepts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 61 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mostly easy, most MCQs repeated from Paradox, abbreviations, protocols, binary notation, some conceptual MCQs, overall easy/manageable.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 62 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Very easy mostly MCQs VUToolkit shared, 3 abbreviations, many network MCQs, 2's complement also, overall 85% VUToolkit.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 63 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Abbreviations MIDI HTML XML, more starting modules than last, some extension MCQs, some direct handout lines, binary notation2, 2s complement2, binary radix point1, clear/set flag, CSMA/CA &amp; CD, open/close tag, whole paper handouts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 64 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">First half highly conceptual difficult, second not much difficult, overall difficult conceptual.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 65 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Not quite easy Paradox only12-13 questions rest conceptual good understanding.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 66 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Whole conceptual tricky, concepts clear like subjective, MCQs twisted, handouts first, sharp mind for VU tricky MCQs.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 67 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Very easy finished25min many MCQs confirmed VUToolkit help.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 68 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper quite difficult but many questions VUToolkit MCQs.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 69 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Very easy mostly starting modules, Stock define intitle intext type many questions, cloud computing some abbreviations, many Paradox MCQs, prepare handout + Paradox MCQs; main topics Operators, CPU, Binary number, Hexadecimal, Binary addition, Cloud computing.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 70 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper too easy; almost 80% MCQs from Paradox extension, remaining abbreviations and a little conceptual.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 71 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long list including search query syntax, abacus, ENIAC creators, bit pattern of 65, flip-flops, magnetic tracks, powers of two, floating-point notation, pixel, RGB, telephone sampling, excess notation, MPEG, CPU parts, ALU subtraction, LOAD, shifts/rotation, controller/throughput, multitasking, application software, directory path, printer flag/semaphore/critical region, network types, TCP/IP, routers, cloud computing, MIME, VoIP, browser, URL, h1, binary conversions, spyware, Bluetooth, early desktop/IBM PC, Unicode/ASCII, special characters.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 72 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Extremely easy for students who attended lectures, read handouts and prepared MCQs; options confusing because every option seems to satisfy condition.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 73 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Too conceptual.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 74 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Urdu review: practiced 2–2.5k past-paper MCQs but none of 50 came from past papers; all conceptual/twisted from handout; read whole handout.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 75 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper easy, most things from Paradox.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 76 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Urdu review: watched LMS modules/lectures and expected easy paper, but difficulty increased after each MCQ; paper not easy but done.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 77 · 2026-12-09</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">📖 *Course Code* CS101
+📚 *Exam :* Midterm (Fall 2026)
+📅 *Date:* 09-12-2026
+🕐 *Time:* 08:00 AM
+👤 *Shared by:* mahnoor
+
+*Paper Content:*
+
+Binary notation
+Excess-notation
+Floating point-notation
+Operating system
+Networking and Internet
+Hexadecimal
+ASCII
+paper mra axha ho gya vu toolkit mcqs kiye or rw mcqs file✨
+
+Follow 𝙑𝙪 𝙃𝙚𝙡𝙥𝙞𝙣𝙜 𝘿𝙚𝙨𝙠 📚🎓 For more updates</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 78 · 2026-12-09</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS101 (09 Dec 2026)
+
+Paper bht hi easy tha agr apny highlighted handouts sy tayri ki hy achi trha concepts clear kiyai hyn to ap easily paper solve kr skty hyn mostly paper mein full forms btani thi overall paper was too muchh easy if u prepare well🌸
+Best wishes🤍
+
+*Follow VU TALK for more updates*:
+
+*Share Your Papers Here*: https://vutalk.live/
+
+&gt; VU TALK</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 79 · 12-12-2026 12:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was easy and paper consist two abbreviation and MCqs six mcqs relate FTP,HTTP,STM and one MCQs was student A send email by STM to student B what port of STM .and one MCQs was IRAN AND IRAQ ,ARAB WITH Israel , war between them was cause because of _.
+Three MCQs about wan and man</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 80 · 12-12-2026 11:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mostly searching trick aur bits  cd  bhot zaida conceptual tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 81 · 12-12-2026 09:30 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper nihayat easy peasyy tha agr handouts prhy hein achy se tou paper ko halwa smjh baki apky concepts clear hony chhaye jitni mehnat krskty kro baki Allah SWT py chor do .
+[TEARS OF JOY]</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 82 · 12-12-2026 11:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper kafi conceptual tha past papers sy to thora sa aaya tha baki pta nhi kaha sy aaya tha ..Ma ny tyaari har jaga sy ki thi like handouts,mcqs files or Youtube sy ..but pta ni kaha sy utha k diya tha paper ..Guys be ready for every situation kuch b unexpected aa skta ha paper  ma ..Baki depends on your luck.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 83 · 11-12-2026 12:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper bilkul different tha paradox se bhi 1 ya 2 page honge and half of the paper binary number se tha but at least Jo uni lecture or handouts provide karti ha kuch to aye us se totally different paper tha or aj paper tha kal website hi nh open ho rahi thi YouTube sa Kia phir Sara</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 84 · 10-12-2026 03:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MERA PAPER BHOUT EASY THA JO APNA MCQS AUR IMP FILE DI THI AUS MA SA AYA THA PAPER MERA 15 SA 20 MCQS EXACT SAI BAKI PATA NHI THANKS AP KA SHARE KARNA KA IMPORTANT  FILES</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 85 · 10-12-2026 11:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Yar paper 📜 thk tha ab islamiat MN kch glt bhi to ni likh skty q k gunnah hota is Lia Jo ay whii kro baqii Jo nh ay chor do Yar tension ni lo paradox bhai 👬hn nh chill Yar enjoy kia hoga agr fail hogy to ik bar hogy 2 bar hogy phr pass ho jay ga ab ya Jo  hmary scientists🧑🔬 hn ya ik bar srf kr lyty hn ni hazar bar fail  hoty us ka bad ja k ik bar kamiyab hota tm log koi nai makhlooq ho Jo ik hi bar MN pass ho jay ga just chill bro 😅</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 86 · 10-12-2026 02:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">DNS
+VoIP abbreviation 
+2 in excess notation 8
+Machine instruction :
+Html full form
+1000 in decimal notation</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 87 · 10-12-2026 03:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">First of all paper mushkil nahi tha. Zyada tar MCQs past papers aur current papers se aaye the, lagbhag 70% se zyada paper unhi mein s tha. Handouts se reviews solve krwa k achy s concepts clear krny ki wjah s mera ppr tw acha hogya
+
+So here's some mcqs which I'm sharing now:
+
+1) The area within the AP or group of APs range is often called
+2) ___ refers to a single sender involved with multiple unicasts
+3) Ending tag of br in HTML
+4) Full form of SGML — Answer: Standard Generalized Markup Language
+5) ___ is example of system software
+6) Following is true about CD — Answer: CD 12 cm diameter ki hoti hai, 600-700 MB data, laser se parha jata hai
+7) Telephone lines — Answer: Long distance telephone mein awaz 8,000 dafa per second naapi jati hai
+8) Star topology — serve focal point — Answer: Star mein aik machine central focal point hoti hai jis se baqi sab jure hote hain
+9) CSMA/CD — Answer: Carrier Sense, Multiple Access with Collision Detection
+10) CPU register use for — Answer: Registers CPU ke andar temporary storage ke liye hote hain
+11) ___ type of values using floating point notation — Answer: Floating point point wale (fractional) numbers ke liye use hoti hai
+12) MIME protocol — Answer: MIME non-ASCII material ko SMTP-compatible form mein badalta hai
+13) AND Gate &amp; Program Counter — Answer: AND ka output sirf tab 1 jab dono inputs 1 hon; Program Counter mein agle instruction ka address hota hai
+14) Interrupt handler in dispatcher — Answer: Interrupt handler dispatcher ka hissa hai
+15) Semaphore — Answer: Semaphore aik flag hai jo batata hai ke resource khaali hai ya kisi ko diya gaya hai
+16) Spooling — Answer: Spooling se output ko baad mein bhejne ke liye rok kar rakha jata hai
+17) Sign bit — Answer: Sign bit sab se pehli (left most) bit hoti hai, 0 ho to positive, 1 ho to negative
+18) Early goal of operating system — Answer: Program setup asan karna aur jobs ke darmiyan transition tez karna
+19) Convert in binary 7 3/4 — Answer: 111.11
+20) 1000.001 ÷ 11.011 — Answer: 8.125 ÷ 3.375 = 2.41 (lagbhag)
+21) JPEG → NNTP — Answer: JPEG tasveer compress karne ka lossy standard hai; NNTP news ke liye protocol hai
+22) Mega ? in GB — Answer: 1 GB = 1024 MB
+23) HTTP represent — Answer: HyperText Transfer Protocol
+24) Developer of ENIAC — Answer: John Mauchly aur J. Presper Eckert
+25) 1 MB = ? B — Answer: 1 MB = 1024 KB = 1,048,576 bytes
+26) Excess 4 notation binary rep of 2 — Answer: 110
+27) Memory in flash drive — Answer: Data silicon dioxide ke chhote chambers mein band hota hai aur baghair bijli ke saalon tak rehta hai
+28) Query → weather Lahore — Answer: &quot;Weather Lahore&quot;
+29) Topology — Answer: Bus, star aur ring types hain; star mein central machine focal point hoti hai
+30) 2s complement — Answer: Integers likhne ka sab se mashhoor tareeqa hai, sab se baayein bit sign bit hoti hai
+31) Binary goal of pipeline — Answer: Pipelining ka maqsad machine ki throughput barhana hai
+32) ASCII limits — Answer: ASCII mein sirf 128 characters hain
+33) ROM — Answer: Read Only Memory
+
+Baqi mcqs ki statements thori lengthy thi tw mn likh nahi ski...
+At the end mn yehi kehna chahu gi k paper mushkil nahi tha awin dra rhy sb, zyada tar paper past papers aur current papers se aaya tha. Handouts ko achy se parhna aur concepts clear rakhna, paper easily ho jata hai. Best of luck sab ko!</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 88 · 08-12-2026 02:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper review 😂😭TU bahi Sahab AJ ma galti sa paper Dany Chali gai TU galti tu pori honi thi lkin hui thori casual tareeqa sa aiya apko battai hu😂🤌🏻
+MCQs dekh kar pehle laga ke aaj toh full marks pakke hain,phir agla MCQs aaya aur confidence ne foran talaq de di😭💀Ek MCQ solve karti toh doosra meri mental health check karne aa jata😂😭phr agly MCQs solve karny ki bari ati tu sb apni aukaat yaad dila dety😭😂or Options chaar thay,lekin sb apny dusham lg rhy thy 😂 😭 phr       sath hi dimagh mein paanchwan option Aya Allah hi behtar jaanta hai🤲🏻🥲Akhir hm sa chahty Kiya ho😂🙏🏻😭</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 89 · 08-12-2026 08:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Yra g Aj CS101 ka paper tha 
+Boht e asaan 
+A bit conceptual but ho jata h
+Koi zrort ni handouts r notes prhne ki 
+Jus youtube p question bank ki videos dekh len 2 different channels ki 
+Easily ho jayga 
+Kuch questions start k topics se ay the
+R networking k zyada sawal the 
+But uh only have to focus on the question and after a bit thinking uh might see the answer by urself!
+Frst paper acha guzr gya bs 
+Lst nit before exams wali trick p amal kren 
+Kaam ho jayga 
+Allah se madad mange 
+He surely help uh
+Indeed
+Regards!</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 90 · 08-12-2026 11:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS101 Midterm, Dec 8, 2026, 11:00 AM. The paper was 50 MCQs, best 40 counted, 60 minutes, no subjective questions.
+
+18 to 19 MCQs came directly from past papers. All the rest came from the handouts. Nothing came from outside these two sources.
+
+Topics that came: binary conversion, hexadecimal conversion, 6 to 7 questions from notation, like what is the most significant left bit and what is it called in two's complement, around 5 questions from protocols like HTTP, and many easy questions that were direct statements from the handouts.
+
+How to prepare: download the complete handouts till Topic 81, because the midterm is only Topics 1 to 81. Also download the past papers from VU Toolkit. Upload both to Gemini, turn on Guided Learning mode, and ask it to teach you 3 to 4 topics at a time. When those topics finish, ask it for the past paper MCQs related to those topics, prepare them, and then move to the next 3 to 4 topics. Read the handouts like a story, in a flow: a user turns on the computer, then what happens, then what problem comes, then what is the solution. If you study this way, the concepts become clear and the paper becomes easy.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 91 · 07-12-2026 02:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS101
+Mid term exam (Module 1-81)
+Koi past papers, preparation vidoes, koifile nhi dekhi mein ne, sara time handouts se prha aur bas YouTube short lectures dekhay bas.....
+
+1. Which job was replaced in past by computer operator?kuch aesa hi tha:Web browser, web server,hardware engineer,aik option yaad nhi
+2. White and Black pixel contains: one bright component,one bit,one pixel
+3. Which is simple mail transfer protocol.
+4. 7⅔ into binary 
+5. 2 bits equals to
+6. 4 bits equals to
+7. Integer representation contains how many bits.
+8. &quot;Computer or science&quot; in query searches which.
+9. If you want to search only 1 query on google which title would you choose: inurl, intitle, Allintitle,intext
+10. Why we use CSMA/CA instead of CSMA/CD in wireless network 
+11. University network system konse network ki example hai:Tier1,Tier 2, Tier 3 Access
+12. Cluster computer ke bary mein tha: different networks, long networks etc kuch aesay ki options thay
+13. Network layer links
+14. Execution ka tha kuch 
+15. ISP ka bhi tha kuch
+16. Document sharing on internet before world wide web
+17. Computer ko space storage ke liye kon software madad krta hai
+18. Real time processing 
+19. Digital deadlock 
+20. HTML
+21. Pipelining 
+22. Lossless data
+23. _____makes a connection between computer and main memory
+24. ASCII extension represent _____characters.
+25. Unicode and ASCII se related ik question tha
+26. Which of the following is an example of system software?
+27. Which operating system allows user to run different tasks at the same time?
+28. Which protocol is used for simple mail transfer?
+29. Data Abstraction 
+30. Stocks rate search qhery
+31. Database management system ka bhi kuch tha 
+32. All tracks have equal number of sectors answer:Zoned-bit
+33. Which have high storage :BDs related kuch tha 
+34. 2's complement 
+35. Compressing audio and video
+36. How many negative numbers can be stored in 2 bits?
+37. Stephen Gary Wozniak co-founder of Apple.inc
+38. Search trend of apple company in stock market answer... stocks:aapl
+39. MAN is a intermediate nerwork
+40. Multitasking 
+41. End users
+42. Non privileged mode 
+43. Cluster computing
+44. Ethernet 
+45. FTP
+46. N-unicast
+47. animals, prehistoric,dinosaurs
+48. Link layer 
+49. Operating system 
+50. Smart phones PAN wala tha kuch
+
+😮💨 Bohat mushkil se yaad kiay hain..... 😫statements full yaad nhi pr koi 5 minutes lga kr saray mcqs yaad kiay thay ke ja kr ap logo ko btane bhi hain....to bas kisi ka option yaad hai aur kisi ka question....sab likh diya hai ....ab ye topics check kr lijiye bas....bohat soch soch kr likhay hain koi 30 minutes lga kr....
+*In the end, Dua kijiye ga meray ache result ke liye*🤲🙂↕️</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 92 · 09-12-2026 05:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Today was my CS101 exam,paper conceptual tha, files per dependent na rahen handouts zaroor read Karen or abbreviation bhi ek thi.baki sab Protocols ma se tha or Hexadecimal to binary tha.HTML ma se bhi tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 93 · 09-12-2026 11:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">3,4 abrivations thi like pop, ASCII,pan or 1,2 binary k thy, or HTML k Kch symbol aye thy, bakii Sara theory thii</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 94 · 07-12-2026 03:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">paper kafi easy tha ...basic concepts hi puchy thy
+i would say do not rely on the paper others have already given 
+handout kolain har lecture read kren aur practice kren 
+practice pay focus kren</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 95 · 08-12-2026 11:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper Shuru me mushkil Laga Kyu ke first time de rha tha PC per baqi agr ap ne handouts se important concepts clear kr Liya ha to bafikr ho jae aur Koshish kere paradox ke mcqs bhi parh le Allah khar kre gaa</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 96 · 08-12-2026 05:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper overall concept Base 
+2/3 abbreviation IMAP http SMTP 
+CPU Prosseser ka 4/5 ty
+Har ik module se mcqs thy bas tora tricky thy but paper overall easy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 97 · 08-12-2026 02:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">؎ کسی کو اپنے عمل کا حساب کیا دیتے
+؎ سوال سارے غلط تھے، جواب کیا دیتے
+
+Ustaad sheiruu arban tarban🥲</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 98 · 08-12-2026 12:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Papaer kafi tuff tha bes 5 6 paradox ky mcq thy or baki pta ni khan sa logo. Ko to pory paper yad hoty ma to lab sa bhir aky sb bhool gai bes kluch sawal aty thy baki sb tukky Mary ab 😅 pass ho jayein to luck h but ak bi abbreviation ni di batmezo ny</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 99 · 08-12-2026 05:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Bot ajeeb sa koi paper tha
+Waisa Mara paper Cs101 ka tha but ziada tr mcqs shaid saifulmaluk sa aii tha 
+Muga jis cheez ka thora bot faida hua wo yai tha ka jo last time pa short videos dakhi thi 3 4 us ma sa 12 13 mcqs ho gai tha mara baki past paper ma sa 1 question aia tha or paradox ka ma na almost 100 mcqs kia tha ji ma sa 2 aii tha
+So Agar aap ka concept clear ni han to koi faida ni ha koi bi past paper ratna ka</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 100 · 08-12-2026 02:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">binary ka mcqs
+ httml my sy ayy mcqs
+ mcqs xml ma sy ayy
+ hexa decimal wla ayy
+ cpu ki three part
+cache in gogle  wala mcqs
+2 complement notation
+bus or star wla ek mcqs ayy tha
+ main maery ki types 
+gui ka aberavation
+CSMA/CD ka 1 mcqs ayy
+Anice ki bits ka mcqs 
+  baki jo bi mcqs ayy thy wo both mushkil thy handout sy bs yeh waly hi ayy thy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 101 · 08-12-2026 05:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Bht fit paper tha maza agya mene koi handouts wagera kch nai para jab se admission liya Sirf paper se 4 hours pehley paradox bhai ke diye huwe past papers tayar kiye or 100% me se 70 to 75% wahi se aya bs question ko thora bht ghumaya phiraya hua tha love you paradox 😘😘💋 from CID : ACP padiyuman</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 102 · 08-12-2026 8 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">All conceptual some mcqs comes from parodox , thora hard tha 
+Http
+Smtp
+Basic computers
+Intitle 
+Url</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 103 · 08-12-2026 9 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">paper bht conceptual th , paradox sy kuch mcqs aye baki youtube pr important mcqs m sy b 4-5 mcqs aye thy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 104 · 08-12-2026 02:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">ESAY THA  3 Abbreviation  http,TIFF, mp3, 50 percent handsouts sy hi tha paradox ky mcqs kiyh thy is liyh esay lag rha  brd  short lectures sy conpect clear ho jyee gy esily  mostly question cpu  or data compression,search engine sy thy  sirf do binary waly topic sy thy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 105 · 08-12-2026 11:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">The actual exam is like your mock test. Only the terminology differs. Read the questions and the answers carefully. Otherwise, it is exactly like the mock tests.
+Don't be afraid or anxious. Go through this mock test and make sure you understand the terminology. This is exactly what you will face.
+
+Paradox Mock Test is a must for everyone</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 106 · 08-12-2026 08:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Ye sary topics must cover krain
+1. *Binary notation* 
+2. *Excess-notation* 
+3. *Floating point-notation* 
+ *Abbreviations* to nhe aye but helpful rhe isliay k Abbreviations sy pta chl jata k kis chez ka kia task ha to asani hojati
+4. *Operating system* 
+5. *Networking and Internet*
+6. *Hexadecimal* 
+7. *ASCII*</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 107 · 07-12-2026 12:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Aslamualikum paper na zayada asan na zayada mushkil tha conceptual bi tha or 65 ka binary pouch tha or 11/4 ka bi or unique binary bits ka pouch tha or ICAAN KI DERIVATION bi or DSL Ki bi stands pouchi thi or compression sa bi paper aya tha Mera paper tu alhumdulliah acha hogaya or thanks paradox for specially help Allah ajar dein ✨ or Mera Liya Dua karein ka Mera sab paper acha hu Mera first semester ha thanks 👍</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 108 · 08-12-2026 12:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Aoa ! Mera aj CS 101 ka paper thek tha.  not so good not so bad. bs main ye khna chahongi k ap files pr bilkul depends na krin wahan se Kuch hi mcqs aty Hun shyd  btw main ny aik bhi file read nhi ki thi sary paper handouts se tha handouts ki aik bhi line miss n krin Kuch nhi pta k Kahan se McQ Ajaye. Paper conceptual tha . Abbreviation bhi thi us k ilawa binary to decimal and decimals to binary waly bhi McQ thy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 109 · 07-12-26 09:30 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">The paper was very difficult and conceptual. MCQs were tricky and asked in twisted ways. Most questions came from the later modules.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 110 · 07-12-2026 03:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper Sara conceptual tha or tricky kr ke poucha gyaa tha mene is tth tyari kii thi Jese subjective ka bhii paper dena ho sary concept clear thy 🤡 but phr bhii ghuma ke mcqs pouchy howy thy Jo dmg ghuma rhy thy phr bhii kr diyaa Jo smj Aya tou sbse phely handouts dekhy bs or dosra sharp mind hona chahiye Vu ke tricky mcqs smjhny ke liyee</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 111 · 07-12-2026 11:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Abbreviations thi
+• MIDI •HTML •XML
+Start k modules sa zada paper aya tha last k modules sa itna nhi aya tha Kuch extension waly McQs bhe thy .
+Kuch McQs direct handouts ki line de hoi thi .
+Binary notation sa 2 question.
+2s complement sa 2 question.
+Binary Redix.point se 1 question.
+Clear &amp; set flag.
+CSMA/CA &amp; CSMA/CD.
+Open &amp; close Tag ..
+Handouts sa tha Sara paper.
+Only handouts sa tiyari Kari hogi wo bhe easily paper solve kr  Sakta ha..</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 112 · 07-12-2026 03:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Main confused tha paper ko le ker then maine Paradox ke 466 MCQs kia then mock se revision literally 75% paper Unhee main se aya baaqi 25% Conceptual tha So maine 40 to 41 confirm theek hain aur baaqi 9 ka pata nai</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 113 · 07-12-2026 12:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Guys paper conceptual tha bht zyada vutoolkit sy koi 10 mcqs aye thy or wo hi thk kiye ha or baqi tuky py hi gye ha 😞
+Tyari tu ki thi .... modules sy bi or past paper ki files sa bi ....lkn first time tha agy final ma inshallah concept bi clear kry gy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 114 · 07-12-2026 12:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Sara paper conceptual tha ek bhi ASA mcqs nhi tha Jo hum kr ke gay hon or wo agya handouts, paradox mcqs and preparational videos krna ke bad bhi Sirf 1 mcqs pop3 ki derivation Sirf yahi aya tha or Kuch bhi nhi TU isly Sirf Apne oper yakeen rakhe baki Allah theek kry ga</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 115 · 07-12-2026 01:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">I need current paper Jo is time hua hai usmein jitni main instructions hai vah sab Koi MCQs</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 116 · 07-12-2026 09:30 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Assalam o alaikum everyone...hope you are well
+So paper review Kuch asa han han ka..... paper ma koi ik abbreviation bi nahi thi ik single abbreviation bi nahi or ik bit pattern add karna tha 100.001 + 11.001 is ka ilawa Kuch bi handouts ya past paper sa nahi aya bss ik do McQ tha Jo mana past paper Kia wahan sa aya tha....bakii ma Sara handouts parh ka gai thi wahan sa Kuch nahi aya paper zayada concept base tha ...acha hua ya bura nahi kah sakta kiu ka jasa concept tha paper bi wasa hi hua🤧 lakin jis tarah mana Socha tha itna bura bi nahi hua first time tha mara asa paper Dana ka to itna chalta ha bakii finals ma kar lan ga....
+Ap logo ka Liya best of luck Allah sab ka paper asan or acha Kara ameen ✨</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 117 · 07-12-2026 12:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Ppr Sara concept baise tha r easy bhi tha bit waly quration a rahy r hexdecimal k in py khas tawajj ki zaroorat ha baqii ppr asaan tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 118 · 07-12-2026 12:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper is very difficult and conceptual you need to read handouts whole</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 119 · 07-12-2026 11:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper hangouts ma say tha or concetptional bi tha but it was easy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 120 · 07-12-2026 10:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">mcqs es mn sy thyy
+📖 Paper Details: paper na mushkil tha na asan tha mix up tha zada pehle 50 modules se tha aap sub Koshish kare ke agar 40 modules bhi ho gye to paper acha ho gye ga baqi aap ki preparation per hai bs ek dafa 30 '40 modules ke handouts read kar le</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 121 · 07-12-2026 11:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper normal tha , vu tool kit sy bhi mcqs aay huay thay , handouts sy bhi aay huay thay aur conceptual bhi thay . vu tool kit kay mcqs krlen saray aur handouts prh len</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 122 · 07-12-2026 11:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Ziada tar handouts sa tha Kuch files walay b tha . Conceptual paper tha .</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 123 · 07-12-2026 06:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper zaida muskil nahi tha ghuma kr paper diya tha zaida tar network or binary ka question tha or kuch abbreviation tha mai na 2 ghnta ki video dakhi th channel study with BRD</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 124 · 07-12-2026 03:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper boht Asan tha meny toh 25 minutes main ker bhi liya tha aur boht say MCQs mughey confirm thy. And thaks to VU toolkit It help me most to understand how my Exam will be.... And I attend the paper easily.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 125 · 07-12-2026 12:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">ppr bht asan tha
+paradox k practice mcqs sy thaa 90 percent paper.
+concept clear hona bht zruri haii</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 126 · 07-12-2026 12:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">mcqs mostly this link ,,
+1GB equal to
+ITB equal to
+Maximum segments of URL
+2's complement of -7
+No of carry in 1001+1111
+LAN is use within?
+Pixel?
+GUI usage?
+Role of scheduling in computer
+Main memory RAM</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 127 · 07-12-2026</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">mra exam mushkil tha binary to decimal ya decimal to binay bil kul b nhi aei abbreviation b nhi aey Sara scenario base tha difficult tha ak or student thi una ka easy Wala Aya tha abbreviation and notations or handout Mai Sy tha clear concept deeply not just by handout also from Google</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 128 · 07-12-2026 09:30 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Exam was easy of CS 101. Some questions which I remember are 
+When Steve Jobs introduce desktop computer
+Who design  ENIAC
+For representation of decimal values in binary what should be first step
+Which icon represents the voice search on Google search 
+MIME AND POPE3 DIFFERENCE 
+SMTP Stands for
+Why  3 bytes required for coloured image 
+Other questions I don't remember.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 129 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs Topics including Abbreviations, network protocols, storage drives, cpu and it's components and some website related mcqs.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 130 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Totally conceptual based paper tha agar AP kae concept clear haen AP ache marks gain kar Sakte haen</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 131 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">mainy around 2.5k sy 2k tk mcqs practice ki thi past paper sy but 50 mcqs mai sy 1 bhi even 1 bhi nhi aya past paper sy sare conceptual thy handout sy and har cheez ko guma kar pocha howa tha means koi shortcut nhi hai pore hand out parh kar hi jayeei paper dena</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 132 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">only McQ based .... don't worry about it ... all the mcqs were related to the syllabus... none of them come out of syllabus.... best of luck ❤️✨</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 133 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs101 MID Term 7-12-2026 1) can we use XOR in complementaion notation? 2) computer hardware ky bary ma pucha gya tha Iska ans tha &quot;hardware all parts of computer which we can physically touch 3)MIME use which protocol Ans:&quot;SMTP for multim mail transfer &quot; 4)which protocol is used for mail transfer &quot;SMTP&quot; 5)pixel stands for Ans: picture element 6)4 kilobytes equals to Ans:4096 bytes 7)url parts Ans:4 parts 8)if no protocol is given to server, url use which (Kuch is trha ka he tha ) 9)why use csma/ca instead of csma/cd in wireless network 10)google drive is an example of :cloud computing 11)tier 1 ky bary pucha tha Ans:backbone of internet,more efficient 12)sum of rotation delays and seek time Ans:Access time 13)audio ko compress krny ky liay most famous kia use hota ha Ans:MP3 layer 14)cluster computing ky bary ma tha Iska answer tha :work closely together 15)7 bits( base 10 )notation represents 16)4 ki excess notation bit pattern Ans:100 17) security provides Ans :CIA(cofedentialy , in integrity and availability) 18)2 buses ky drmian connection ka Kuch tha Iska answer tha (bridge/repeated structure) 19)1/2 fractional ki kia bit pattern ho ga 20)which is used for document sharing on internet before world wide web Ans: Gopher 21)unicast Ans:single sender single receiver 22)n-unocast Ans:single sender multiple unicast receiver 23) network layer ka tha Ans:provide address to each segments and send to linker for execution 24)deadlock ky bary ma pucha gya tha ky 2 processes wait kr rhy hoty ha aik dosry ka 25) abbreviation thi SMTP ki 26)what is primary role of interupt handler</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 134 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">The paper was not from past papers and was not very difficult, but most of the MCQs were unrelated to the main module. The major and important topics were not asked at all.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 135 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was MCQ based and no chioces has been given and all the questions are mandatory to attend. Most of the questions were from past papers, by revising and reading last 4 years of past paper, can help to easily solve maximum questions.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 136 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">The paper was too tough for those who were only relying on YouTube Short Lectures. If you want to pass in this paper, one should must keep practicing from the official handouts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 137 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">most of the mcqs are of data related topics like data handling, data structure and many more</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 138 · 2026-12-08</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Exam was too easy. It was from handouts. Do not rely on past papers.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 139 · 2026-12-08</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">It was really ez, they even repeated a one MCQ ofc not a-a. But definitely should NOT study just one night before exam and the next day till exam</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 140 · 2026-12-08</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Ziada paper handout main sey aya Vu buddy MCQS bank sey takreban 10 question ae</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 141 · 2026-12-08</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcq mostly 2's complementation and HTML, Deadlock, CPU and function, hardware wale the concept Apne clear kre... Conceptual thaa ......</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 142 · 2026-12-09</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">paper bht easy ni tha so so tha agr koi yeh kahy k aik din mein preparations krly ga to impossible h or sth mein conceptual tha paper meny vu buddy k exams preparations Waly section m say preparation ki thi us mein say kafi paper aya tha.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 143 · 2026-12-10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">paper conceptual tha lakin handouts say tha mostly mcq esay thay kuch tricky tha bai allah behter karay ameen</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

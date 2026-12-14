@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/midterm-reviews/cs601" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS601 Midterm Reviews 2026 — 20 Current Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="20 current CS601 — Data Communication midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the CS601 midterm paper." />
+    <meta name="keywords" content="cs601 midterm review, cs601 paper review 2026, cs601 current midterm paper, vu cs601 midterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/midterm-reviews/cs601" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/midterm-reviews/cs601" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS601 Midterm Reviews 2026 — 20 Current Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="20 current CS601 — Data Communication midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the CS601 midterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/midterm-reviews/cs601" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS601 Midterm Reviews 2026 — 20 Current Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="20 current CS601 — Data Communication midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the CS601 midterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/midterm-reviews/cs601#webpage",
+      "url": "https://study.mihora.tech/midterm-reviews/cs601",
+      "name": "CS601 Midterm Reviews 2026 — 20 Current Paper Reviews | MIHORA VU",
+      "description": "20 current CS601 — Data Communication midterm paper reviews (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the CS601 midterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/midterm-reviews/cs601#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS601 Midterm Reviews 2026 — 20 Current Paper Reviews",
+          "item": "https://study.mihora.tech/midterm-reviews/cs601"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/midterm-reviews/cs601#reviews",
+      "name": "CS601 — Data Communication Midterm Reviews 2026",
+      "numberOfItems": 20,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CS601 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS601 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS601 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "CS601 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "CS601 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "CS601 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "CS601 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "CS601 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "CS601 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "CS601 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "CS601 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "CS601 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "CS601 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "CS601 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "CS601 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "CS601 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "CS601 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "CS601 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "CS601 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "CS601 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-tXmqj-oY.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-D4awn9Qe.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS601 Midterm Reviews 2026 — 20 Current Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/midterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Midterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS601 — Data Communication Midterm Reviews 2026</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          20 current midterm paper reviews for CS601, shared by VU students right after their Fall 2026 midterm paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        <section style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #dbeafe; border-radius: 12px; background: #eff6ff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #1d4ed8; margin: 0;">AI Overview · based on 20 student reviews</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem;">Most students found it manageable — 15 of 20 reviews call the paper easy or simple, against 2 calling it tough. Paper pattern from students: MCQs/objective mentioned in 17 reviews, short questions in 7, long questions in 5, numerical/formula work in 8, conceptual questions in 5.</p>
+          <p style="color: #1e293b; line-height: 1.65;"><strong>Repeated topics:</strong> data, types, network, bits, communication, digital, rate, synchronous</p>
+          <ul style="color: #334155; line-height: 1.65; padding-left: 1.25rem;"><li>Practise numericals and memorise formulas — students repeatedly flag calculation questions.</li><li>Read the handouts/lectures carefully — reviews say questions came from there.</li><li>Solve past papers / MCQ files before the paper — students credit them in reviews.</li></ul>
+        </section>
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 1 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs was so easy.
+1: Multiplexing is a set of techniques that allows the simultaneous transmission of multiple signals
+across a ______.
+A) Multiple data link
+B) Single data link ✔
+C) Dedicated data link
+D) Point-to-point d
+2: Wavelength Division Multiplexing (WDM), a ______ technique is used by the multiplexer to
+split one single light signal into different light beams.
+A) Lens
+B) Mirror
+C) Prism ✔
+D) Filter
+3: The TCP/IP protocol suite uses the ______ layer to send data via transmission media.
+A) Data Link
+B) Network
+C) Transport
+D) Physic
+4:Data is processed as ______ at the Physical layer.
+A) Frames
+B) Packets
+C) Bits ✔
+D) Segments
+5:Which of the following formulas calculates propagation time?
+A) Distance × Speed
+B) Speed / Distance
+C) Message Size / Bandwidth
+D) Distance / Speed
+6:The unit of signal rate is ______.
+A) bps
+B) Hertz
+C) Baud
+46. Signal rate is also represented by ______.
+A) Bit rate
+B) Baud rate ✔
+C) Bandwidth
+D) Throughpu
+51. In ______ transmission mode, start and stop bits are used.
+A) Synchronous
+B) Asynchronous ✔
+C) Isochronous
+D) Parallel
+
+Short questions were easy
+Assume you are administrator of a surveillance company, your company has branches in different countries so which netwrok you use?
+Ans: Switched WAN
+3 types of line coding</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 2 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">📖 *Course Code* CS601
+📚 *Exam :* Midterm (Fall 2026)
+📅 *Date:* 07-12-2026
+🕐 *Time:* 9 AM
+👤 *Shared by:* shan
+
+*Paper Content:*
+
+Today paper covered key concepts from Data Communication and Networking.
+
+In the MCQs section, questions were mostly from Multiplexing types (FDM, WDM, Synchronous TDM, and Statistical TDM) and Paradox-style conceptual questions.
+
+In the subjective / long/short questions section, the paper included detailed questions on the TCP/IP Protocol Suite (its layers and working), Manchester Encoding (digital-to-digital line coding), and Analog-to-Analog Modulation Techniques (AM, FM, and PM).
+
+Additionally, two scenario-based analytical questions were asked: first, identifying and explaining which type of network a company with branches in different countries would use; and second, determining—with proper justification—whether a college announcement heard simultaneously by students and faculty members represents Point-to-Point or Multipoint communication.
+
+Follow 𝙑𝙪 𝙃𝙚𝙡𝙥𝙞𝙣𝙜 𝘿𝙚𝙨𝙠 📚🎓 For more updates</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 3 · 2026-12-08</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">easy full MCQ VUToolkit extension, same statements, subjective easy, 1 hard.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 4 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy MCQs from toolkit/world-of-education, conceptual subjective, data element vs signal element relation long, numericals, sampling-rate formula.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 5 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mostly repeated TDM, component data communication, layers, jitter.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 6 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs multiplexing FDM/WDM/Synchronous TDM/Statistical TDM and Paradox conceptual; subjective TCP/IP layers/working, Manchester Encoding, AM/FM/PM modulation, company branches network-type scenario, college announcement point-to-point vs multipoint scenario.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 7 · 2026-12-07</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs very easy: multiplexing single data link, WDM prism, TCP/IP layer, physical-layer bits, propagation time, signal-rate unit/baud rate, asynchronous start/stop bits; short surveillance company branches network (switched WAN), 3 types of line coding.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 8 · 12-12-2026 11:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was so easy. MCQs bhoot easy thy ore paradox say hii ayy howay thy ore short may aik numerical question tha ore bakii doo secnario based question wo bii kafi easy thy ore long may bii aik numerical tha ore dosray doo mapping waly thy. Overall paper bhoot easy tha.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 9 · 11-12-2026 03:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was so easy it all about topologies components of communication bit rate numerical bandwidth frequency digital to analog conversions</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 10 · 10-12-2026 02:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">AOA
+ msq mostly paradox sa ay tah
+short 
+data stuffing ki scenrio tah jis ma ya bat na tah ka stuffing ki kon kon se types ha 
+ik ma thick ethernet  sa aya tah 
+long 
+ ma bits de  tah or transmission error  bata na kon kon sa error ha 
+ik bole gaya</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 11 · 08-12-2026 11: AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Assalam O ALaikum!!  
+All paper was from reading material that available on LMS . Handouts are availabe of this subject. Just read handouts and there is no need of extra past files .Don' t waste your time on files. two points here 1: Read handouts and clear your concepts 
+*Objective part* : 
+Types pf transmission Mode half ,full and simple duplex , line coding , TCP/ IP protocol, Bit rate , Signal rate , NRZ-I , FDM , Nyquiest sampling rate, Characteristic of sine wave ,2 mcqs from Encapsulation and decapsulation,  Star topology .
+ 2 mcqs from transmission impairment . who purposed formula for noiseless channel&gt;&gt; Nyquiest 
+
+*Subjective part* : 
+Modules 90-95 are  important specially multiplexing
+1.write name of 2 methods that convert Analog signal to digital data .
+2.Scenario diya tha btana tha k transmission mode ki konsi type ha  definition se easily idea ho gya. Ans Half duplex  
+3.Table was given from multiplexing topic FDM,WDM and TDM konsa system use krty han Analog/ digital system m se .
+
+*Long* :
+1. A network with bandwidth of 20 Mbps can pass only an average of 2,000 frames per minute
+   with each frame carrying an average of 3000 bits. What is the throughput of this network. Do calculations and give answer in Mbps.
+2. Table related to TCP/IP and OSI protocol suite was given . comapre kr k layers name write krne thy . Application layer and network layer k just with OSI model layers.
+3. TDM definition given also definitions of its types .just yeh btana tha k k aisa TDM ki kis type mai  hota ha : Ans: a)Synchronous b) Asynchronous(Statistical TDM)
+
+Overall paper was easy if you cover your syllabus from handouts then you wil easily attempt your paper InshaAllah ! 
+JazakAllah All the best!😊❤️🤞</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 12 · 09-12-2026 09:30 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs601 paper review 
+All mcqs from handout 
+Short question 
+1-Analog to analog convertion technique 
+2- Analog to digital conversation technique 
+3-Which network used in small office.
+Long question 
+1-Define Data communication components 
+2-Proplem Find SNR and SNRdB 
+3_ TDM types</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 13 · 08-12-2026 12:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Alhumdulillah Mera paper bohat acha howa zayada tar mcqs paradox waly hi aay thy or subjective k liy meny YouTube sy Kuch videos Dekhi thi paper bohat easy tha thank you paradox ☺️</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 14 · 08-12-2026 12:30 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Sary mcqs important mcqs by paradox Sy ay thy thank you so much paradox 😍🤲Aur 5 components of data communication and aik table bna howa tha btana tha k system analog hai ya digital and Manchester encoding why it is called self synchronizing? Paper easy tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 15 · 08-12-2026 02:00 PM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was very easy (mostly paper is repeated from past papers reviews) 
+Almost all MCQS were from paradox vutoolkit extension 
+Short questions 
+1) analogue to analogue conversation techniques names 
+2) name protocols when you search on web and when you communicate with friend 
+3) bandwidth 2  units name 
+Long questions 
+1) 2 scenario given almost definition thi btana tha ye synchronous ya statistical time division hy 
+2) throughput find krni thi in Mbps bandwidth, bits or time given tha 
+3) layers di thain protocols map krna thy (DNS, ICMP, Ethernet, TCP, frames ye konsi layers mn hoty hn)
+Thanks paradox ❤️</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 16 · 01-07-2001 8 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Assalam o Alaikum!
+Sorry for too late 😞 network issue tha liye kl nai review send kr skii .Overall paper bhtt easy tha kst k lectures Lyn mcqs k liye hub official and mobiz ki video dekh Lyn 
+Tcp /IP se thy 2 mcqs 
+1- konsi layer end to end h ?
+2 -Or konsi layer error correct krti
+3 -bit per sec? Ans: Bit rate
+4 -konsi light k 3 characteristics hn ? Sine wave light ,radio , infrared??
+5- ASK &amp;PSK formula ? B(1+d)*S aisy Kuch tha AP thk Wala dekh Lyn 
+6-Hr block ko time slot diye jaty kiski types hn ?TDM 
+7- Data communication Mein konsi types jis Mein just Data send krty ?simplex 
+8- which line coding scheme 0 no inversion,1 inversion?NRZ I 
+9- kis Mein light guzrty one to different..
+Prism 
+10- Prism se Jo light guzrti wo Kya Hoti 
+Reflection, refraction 
+11- multiple se signal single wire Mein jaty 
+Multiplexing 
+12-HTTP ,FTP kis layer Mein aty ?
+Application layer
+13 - single cable Hoti or multiple devices connected Hoti which topology?
+Bus topology 
+14- which devices connected with hub?
+Star topology 
+15-nods to node
+Data link 
+16- best performance kiski ? 
+Bandwidth or throuput 
+Bandwidth or delay 
+17 - product delay Mein link Mein Kya hota ?
+Values 
+Bits hoty  AP correct dekh lijigye ga 
+Short :
+1) Analog to Analog types likhyn 
+2 )line coding ki diagram thi btana tha konsi hai 
+3 )sanerio baseb tha aik office Mein Data send b hora received b but not at the same time .
+Half duplex..
+Long question...
+1) aik bps Wala numerical tha 
+2) 5 components of data communication 
+3) 2 options thy time slot h jis Mein or aik Mein ni to btana tha k( a) Synchronous TDM 
+B) A  Synchronous 
+Ye Mera paper tha ab Meri sis k b questions dekh Lyn 🥲 chlein jiski help ho jy 
+Short questions 
+1) TDM,fdm,wdm as a analog/digital
+Table diya gya usme btana h k konsi analog h or konsi digital 
+2)bitrate 1,000 or baudrate(signal)12'000 find krna h bitrate or baudrate with formulasand show calculation step? 
+3) mesh topology define advantage and disadvantage 
+Long questions 
+1)SNr 30mw(mili waat)or DBSnr 1um(umega mecro) find SNr or DBSnr with formula 
+2)Broadcasting hori h speaker me or data wo hr classroom me same time py ponch ra h ye konsi link h multi point ya point to point?
+3)  diagram thi time axis py y axis uper value or x axis py time or mid Mein wave thi btana tha konsa signal ?
+Analog or digital 
+Ans : Analog 
+I tried my best jitna ho ska yad kr kr likh dia 🥲 paper easy hi hai preshan nai hon or Allah pak AP sbko kmyab kryn 🤲🏼 
+Ham dono sisters k  liye b Dua kigye 🙂apki aik Dua Kisi ka naseeb bdl skti 💖💞
+Best of luck everyone 🤞🏼❤️</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 17 · 07-12-2026 11:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Assalamualaikum guys
+Paper was very easy
+Long 3 me se 2 me tu table waly the aik tha ke aik side per table given tha TCP/IP model ka or doosri taraf OSI ka TCP/IP ki application or network layer given thi or un ke agay boxes banay hoye the or batana tha ke OSI me kon kon si layer aati hain Application or network layer me or aik long tha numerical type like ap ko bit rate or baud rate given tha ap ne bits batani thi each element me kitni hon gi
+Doosra table tha scenarios given the 4 or batana tha ke kon si type ki transmission ho rahi hai is me 
+Short ka mujhe nhi yaad ab per bohat easy he the or objective me kuch mcqs tricky the but 5 ki choice thi tu Mashallah acha ho gaya 
+Allah sab ko kamyab kry ameen or mujhe bhi Ameen Suma Ameen 
+Best of luck</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 18 · 07-12-2026 11:00 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">[07/12, 4:32 pm] ~🤍: Papr was totally easy
+Mcqs was too easy all were form vu extension
+And short q two types name of analogue to digital communication
+Name of types of   analogue to analogue  communication
+And long q was form the topic of TCP IP protocal
+And and one numerical from thorouput and one from signal element
+Achw jhaa par kio tense ki mistake ha wo correct kar do
+[07/12, 4:33 pm] Meta AI: The paper was totally easy. The MCQs were too easy, all were from VU extension. And short questions were of two types: names of analogue to digital communication, and names of types of analogue to analogue communication. And long questions were from the topic of TCP/IP protocol. And one numerical was from throughput and one was from signal element.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 19 · 07-12-2026 09:30 AM</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">mcqs were easy from handouts or files
+short
+1) Do you agree different concepts have same interpretation in software quality ,give reason
+2)CMMI appraisal and its goal
+3)what is the effect of direct cost of missing quality
+
+long
+4) what is failure,how it can b track back
+5) audit six process
+6) impact  analysis approach write other two effect one is  financial loss</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 20 · 2026-12-08</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">PPR IS EASY JUST FOCUS ON HANDOUTS AND past papers MCQS . SUBJECTIVE PART FROM DIGITAL TO ANALOG SYSTEM PREPARE LAST TOPICS FOR SUBJECTIVE</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>
