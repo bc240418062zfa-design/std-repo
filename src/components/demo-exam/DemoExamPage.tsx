@@ -869,7 +869,7 @@ export function DemoExamPage({
           </p>
         </div>
         <button type="button" onClick={() => setShowHelp(true)}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-300 bg-white px-4 text-sm font-bold text-slate-700 hover:border-[#1D4ED8] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+          className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-slate-300 bg-white px-4 text-sm font-bold text-slate-700 hover:border-[#1D4ED8] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
           aria-label="Keyboard shortcuts and help">
           <HelpCircle className="h-4 w-4" /> Help
         </button>
@@ -892,11 +892,11 @@ export function DemoExamPage({
           </p>
           <div className="flex flex-wrap gap-2">
             <button type="button" onClick={resumeExam}
-              className="min-h-[44px] whitespace-nowrap rounded-lg bg-[#1D4ED8] px-4 text-sm font-bold text-white">
+              className="min-h-[48px] flex-1 whitespace-nowrap rounded-lg bg-[#1D4ED8] px-4 sm:flex-none text-sm font-bold text-white">
               Resume Exam
             </button>
             <button type="button" onClick={discardSavedExam}
-              className="min-h-[44px] whitespace-nowrap rounded-lg border border-amber-400 px-4 text-sm font-bold text-amber-900 dark:text-amber-100">
+              className="min-h-[48px] flex-1 whitespace-nowrap rounded-lg border border-amber-400 px-4 sm:flex-none text-sm font-bold text-amber-900 dark:text-amber-100">
               Discard
             </button>
           </div>
@@ -1085,7 +1085,7 @@ export function DemoExamPage({
             </button>
             <button type="button"
               onClick={() => { setHistory(loadHistory()); setStreak(loadStreak()); setScreen('dashboard'); }}
-              className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-slate-300 text-sm font-bold text-slate-700 hover:border-[#1D4ED8] dark:border-slate-700 dark:text-slate-200">
+              className="mt-3 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-slate-300 text-sm font-bold text-slate-700 hover:border-[#1D4ED8] dark:border-slate-700 dark:text-slate-200">
               <LayoutDashboard className="h-4 w-4" /> View Dashboard
             </button>
           </div>
@@ -1207,12 +1207,12 @@ export function DemoExamPage({
                     </div>
                   )}
                 </div>
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+                <div className="vu-timer-wrap" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
                   <div className={`vu-timer-circle vu-timer-sm${exam.remaining >= 3600 ? ' vu-timer-long' : ''}${!instant && exam.remaining <= 60 ? ' vu-timer-danger' : ''}`}
                     role="timer" aria-label={instant ? `Time elapsed ${fmtClock(exam.remaining)}, no countdown` : `Time remaining ${fmtClock(exam.remaining)}`}>
                     {fmtClock(exam.remaining)}
                   </div>
-                  <div style={{ fontSize: '0.85rem', color: '#e8def5', textAlign: 'center' }}>
+                  <div className="vu-timer-caption" style={{ fontSize: '0.85rem', color: '#e8def5', textAlign: 'center' }}>
                     {instant ? 'Tap an option — instant result' : 'Marks: 1 (Time 1 Min)!'}
                   </div>
                 </div>
@@ -1224,9 +1224,9 @@ export function DemoExamPage({
                   </button>
                   <div style={{ textAlign: 'right', minWidth: 0 }}>
                     <div className="vu-login-time" style={{ fontSize: '0.75rem', color: '#e8def5' }}>Login Time {loginTime}</div>
-                    <div style={{ fontSize: '0.92rem', fontWeight: 700 }}>{username}</div>
+                    <div className="vu-username" style={{ fontSize: '0.92rem', fontWeight: 700 }}>{username}</div>
                   </div>
-                  <div aria-hidden="true" style={{
+                  <div aria-hidden="true" className="vu-avatar" style={{
                     width: 38, height: 38, borderRadius: '50%', background: '#34495e',
                     display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none',
                   }}>
@@ -1304,12 +1304,12 @@ export function DemoExamPage({
                   Question No : {exam.index + 1} of {paper.questions.length}
                 </div>
                 <div className="vu-question-body" style={{ padding: 14 }}>
-                  <p style={{ fontSize: '1.02rem', lineHeight: 1.65, whiteSpace: 'pre-wrap' }}>{q.question}</p>
+                  <p className="vu-question-text" style={{ fontSize: '1.02rem', lineHeight: 1.65, whiteSpace: 'pre-wrap' }}>{q.question}</p>
                   <div className="vu-strip" style={{ padding: '9px 15px', borderRadius: 6, margin: '12px 0 12px' }}>
                     Answer
                   </div>
                   <div role="radiogroup" aria-label="Answer options"
-                    style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    className="vu-options" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                     {q.options.map((option, oi) => {
                       let cls = 'vu-option';
                       if (staged === oi) cls += ' is-selected';
@@ -1410,7 +1410,7 @@ export function DemoExamPage({
                   <div className="vu-foot-time" style={{ color: '#fff', fontSize: '0.85rem', fontWeight: 700, lineHeight: 1.5 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, justifyContent: 'center' }}>
                       <Clock className="h-4 w-4" style={{ color: '#ffe082' }} />
-                      {instant ? fmtClock(exam.remaining) : <>Time: {fmtClock(exam.remaining)}</>}
+                      {instant ? fmtClock(exam.remaining) : <><span className="vu-hide-phone">Time:&nbsp;</span>{fmtClock(exam.remaining)}</>}
                     </div>
                     <div className="vu-foot-answered" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                       <Check className="h-4 w-4" style={{ color: '#ffe082' }} /> Answered: {attemptedCount}

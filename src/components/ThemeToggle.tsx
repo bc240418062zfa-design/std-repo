@@ -35,7 +35,7 @@ export const ThemeToggle: React.FC = () => {
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       aria-pressed={isDark}
       title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      className="theme-toggle group relative h-11 w-[64px] sm:w-[76px] shrink-0 cursor-pointer rounded-full border border-amber-200/80 bg-gradient-to-r from-sky-200 via-amber-100 to-amber-200 shadow-[inset_0_1px_2px_rgba(255,255,255,0.7),0_2px_8px_-2px_rgba(217,119,6,0.35)] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:border-slate-700 dark:from-[#0B1526] dark:via-[#101E33] dark:to-[#1B2C47] dark:shadow-[inset_0_1px_2px_rgba(148,163,184,0.25),0_0_22px_rgba(251,191,36,0.28)]"
+      className="theme-toggle group relative h-11 w-[56px] min-[380px]:w-[64px] sm:w-[76px] shrink-0 cursor-pointer rounded-full border border-amber-200/80 bg-gradient-to-r from-sky-200 via-amber-100 to-amber-200 shadow-[inset_0_1px_2px_rgba(255,255,255,0.7),0_2px_8px_-2px_rgba(217,119,6,0.35)] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:border-slate-700 dark:from-[#0B1526] dark:via-[#101E33] dark:to-[#1B2C47] dark:shadow-[inset_0_1px_2px_rgba(148,163,184,0.25),0_0_22px_rgba(251,191,36,0.28)]"
     >
       {/* Stars — dark mode only, twinkling */}
       <span aria-hidden="true" className="theme-toggle-stars">
