@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ChevronRight, Loader2, MessageSquareQuote, Search } from 'lucide-react';
+import { ArrowLeft, ChevronRight, Loader2, MessageSquareQuote, PenLine, Search } from 'lucide-react';
 import { CelestialPageHeader } from '../components/CelestialBackdrop';
 import { ReviewSubmitForm } from '../components/ReviewSubmitForm';
 import {
@@ -42,6 +42,40 @@ function codeFromPath(): string | null {
   if (parts.length === 2 && (parts[0] === 'midterm-reviews' || parts[0] === 'current-reviews')) return parts[1].toUpperCase();
   return null;
 }
+
+
+// Floating "Apna Review Likhein" CTA — awam form tak scroll nahi karti,
+// is liye button hamesha nazar aata hai; form screen par ho to chhup jata hai.
+const SubmitReviewFab: React.FC = () => {
+  const [formVisible, setFormVisible] = useState(false);
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    let io: IntersectionObserver | null = null;
+    // Subject pages render the form after data loads — keep looking.
+    const timer = setInterval(() => {
+      const el = document.getElementById('submit-review');
+      if (el && !io) {
+        io = new IntersectionObserver(([e]) => setFormVisible(e.isIntersecting), { threshold: 0.15 });
+        io.observe(el);
+        clearInterval(timer);
+      }
+    }, 400);
+    return () => { clearInterval(timer); io?.disconnect(); };
+  }, []);
+  if (formVisible) return null;
+  return (
+    <a
+      href="#submit-review"
+      onClick={(e) => {
+        e.preventDefault();
+        document.getElementById('submit-review')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }}
+      className="fixed bottom-5 right-4 z-40 inline-flex min-h-[52px] items-center gap-2 rounded-full bg-blue-700 px-5 font-extrabold text-white shadow-xl shadow-blue-900/30 transition hover:bg-blue-800 sm:bottom-6 sm:right-6"
+    >
+      <PenLine className="h-5 w-5" aria-hidden="true" /> Apna Review Likhein
+    </a>
+  );
+};
 
 export const MidtermReviewsPage: React.FC = () => {
   const [index, setIndex] = useState<ReviewsIndex | null>(null);
@@ -88,6 +122,15 @@ export const MidtermReviewsPage: React.FC = () => {
     fetchApprovedReviews(code).then((list) => { if (alive) setApproved(list); });
     window.scrollTo({ top: 0 });
     return () => { alive = false; };
+  }, [code]);
+
+  useEffect(() => {
+    if (window.location.hash === '#submit-review') {
+      const t = setTimeout(() => {
+        document.getElementById('submit-review')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 350);
+      return () => clearTimeout(t);
+    }
   }, [code]);
 
   useEffect(() => {
@@ -180,7 +223,7 @@ export const MidtermReviewsPage: React.FC = () => {
         {error && <p className="rounded-2xl border border-red-200 bg-red-50 p-4 font-semibold text-red-800" role="alert">{error}</p>}
         {baseMissing && approved.length === 0 && subject && (
           <p className="rounded-2xl border border-amber-200 bg-amber-50 p-4 font-semibold text-amber-900" role="status">
-            Abhi {code} ka koi review nahi hai — pehla review aap likhein, neeche form hai.
+            Abhi {code} ka koi review nahi hai — pehla review aap likhein — form upar hai.
           </p>
         )}
         {!subject && !error && (
@@ -206,6 +249,7 @@ export const MidtermReviewsPage: React.FC = () => {
                 <p className="mt-3 text-xs text-slate-500">AI summary of the student reviews below — always read the reviews themselves before your paper.</p>
               </section>
             )}
+            <ReviewSubmitForm fixedSubject={code} />
             {searchBox(`Search inside ${code} reviews — try a topic name…`, `Search ${code} reviews`)}
             <p className="text-sm text-slate-500" role="status">
               Showing {Math.min(visible, filteredReviews.length)} of {filteredReviews.length} reviews{query.trim() ? ` matching “${query.trim()}”` : ''}.
@@ -229,7 +273,6 @@ export const MidtermReviewsPage: React.FC = () => {
                 Show more reviews ({filteredReviews.length - visible} remaining)
               </button>
             )}
-            <ReviewSubmitForm fixedSubject={code} />
             <p className="text-sm leading-6 text-slate-500">
               Reviews are student-shared experiences of the current Fall 2026 midterm — papers differ by slot, so use them to spot important topics, then prepare from the{' '}
               <a href="/prep-hub" className="font-bold text-blue-700 hover:underline">Prep Hub packs</a> and{' '}
@@ -237,6 +280,7 @@ export const MidtermReviewsPage: React.FC = () => {
             </p>
           </>
         )}
+        <SubmitReviewFab />
       </div>
     );
   }
@@ -249,6 +293,10 @@ export const MidtermReviewsPage: React.FC = () => {
         title="VU Midterm Paper Reviews 2026 — What Actually Came in the Paper"
         description={`${total.toLocaleString()} current midterm reviews across ${subjectCount} subjects, shared by Virtual University students right after their Fall 2026 midterm papers. Pick your subject to see which topics, MCQs, short and long questions actually came — before your own paper.`}
       />
+
+      {/* Submission form FIRST — buried below 260 subject cards, nobody
+          reached it. Awam paper de kar aati hai, form pehli screen par. */}
+      <ReviewSubmitForm subjects={index?.items ?? []} />
 
       {/* Current Reviews structure: midterm reviews live here now;
           finalterm reviews join as the second tab when finals run. */}
@@ -307,8 +355,6 @@ export const MidtermReviewsPage: React.FC = () => {
         <p className="rounded-3xl border border-slate-200 bg-white p-8 text-center font-semibold text-slate-700">No subject matches your search. Try the course code, e.g. CS201.</p>
       )}
 
-      <ReviewSubmitForm subjects={index?.items ?? []} />
-
       <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <h2 className="text-xl font-extrabold text-slate-900">How to use these reviews</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-slate-600">
@@ -317,6 +363,7 @@ export const MidtermReviewsPage: React.FC = () => {
           <li>Then prepare those topics from the <a href="/prep-hub" className="font-bold text-blue-700 hover:underline">Prep Hub solved packs</a>, practise in the <a href="/mcqs" className="font-bold text-blue-700 hover:underline">Demo Exam</a>, and check <a href="/past-papers" className="font-bold text-blue-700 hover:underline">solved past papers</a>.</li>
         </ul>
       </section>
+      <SubmitReviewFab />
     </div>
   );
 };

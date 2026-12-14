@@ -43,6 +43,7 @@ interface HeroProps {
   onOpenMcqs?: () => void;
   onOpenSubjective?: () => void;
   onOpenCurrentReviews?: () => void;
+  onSubmitReview?: () => void;
   onOpenSimulator?: () => void;
 }
 
@@ -65,6 +66,7 @@ export const Hero: React.FC<HeroProps> = ({
   onOpenMcqs,
   onOpenSubjective,
   onOpenCurrentReviews,
+  onSubmitReview,
   onOpenSimulator
 }) => {
   const { total: reviewsTotal } = useReviewsCount();
@@ -256,7 +258,7 @@ export const Hero: React.FC<HeroProps> = ({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.44, ease: EASE_OUT_EXPO }}
-            className="flex justify-center"
+            className="flex flex-wrap justify-center gap-2"
           >
             <a
               href="/mcqs"
@@ -271,6 +273,17 @@ export const Hero: React.FC<HeroProps> = ({
               </span>
               <span className="whitespace-nowrap font-semibold text-amber-300 transition-transform duration-150 group-hover:translate-x-0.5">
                 Demo Exam →
+              </span>
+            </a>
+            <a
+              href="/midterm-reviews#submit-review"
+              onClick={onSubmitReview ? (e) => { e.preventDefault(); onSubmitReview(); } : undefined}
+              className="group inline-flex min-h-[44px] flex-wrap items-center justify-center gap-x-2 gap-y-0.5 rounded-2xl border border-amber-300/40 bg-amber-400/15 px-4 py-2.5 text-center text-xs font-semibold text-amber-100 backdrop-blur-sm transition-colors hover:bg-amber-400/25 sm:rounded-full sm:text-sm"
+            >
+              <span aria-hidden="true">✍️</span>
+              <span>Paper de diya?</span>
+              <span className="whitespace-nowrap font-extrabold text-white transition-transform duration-150 group-hover:translate-x-0.5">
+                Review Submit Karein →
               </span>
             </a>
           </motion.div>
