@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import { NextSteps, youtubeNextStep } from '../components/Retention';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   ArrowLeft,
@@ -838,6 +839,17 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
             </div>
             )}
           </section>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
+            <NextSteps
+              className="mt-8"
+              links={[
+                { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs', highlight: true, practiceSource: 'subjective-hub-next-steps' },
+                { label: '📚 Prep Hub', desc: '975 solved MCQ + subjective packs', href: '/prep-hub' },
+                { label: '🗣️ Current Reviews', desc: 'Fall 2026 midterm reviews — paper kaisa aaya tha', href: '/midterm-reviews' },
+                youtubeNextStep('subjective-hub-next-steps'),
+              ]}
+            />
+          </div>
         </main>
       </div>
     );
@@ -1767,6 +1779,17 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
             })}
           </div>
         </section>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
+          <NextSteps
+            className="mt-8"
+            links={[
+              { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs', highlight: true, practiceSource: 'subjective-next-steps' },
+              { label: '📚 Prep Hub', desc: '975 solved MCQ + subjective packs', href: '/prep-hub' },
+              { label: '🗣️ Current Reviews', desc: 'Fall 2026 midterm reviews — paper kaisa aaya tha', href: '/midterm-reviews' },
+              youtubeNextStep('subjective-next-steps'),
+            ]}
+          />
+        </div>
       </main>
     </div>
   );

@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import coursesData from '../data/courses.json';
+import { NextSteps, youtubeNextStep } from '../components/Retention';
 import { Course } from '../types';
 import {
   ScrollReveal,
@@ -389,6 +390,15 @@ int main() {
           </StaggerItem>
         </StaggerGrid>
       </ScrollReveal>
+      <NextSteps
+            className="mt-8"
+            links={[
+              { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs', highlight: true, practiceSource: 'assignment-next-steps' },
+              { label: '🗣️ Current Reviews', desc: 'Fall 2026 midterm reviews — paper kaisa aaya tha', href: '/midterm-reviews' },
+              { label: '🎓 VU Handbook & FAQs', desc: 'Rules, grading aur policies — official jawab', href: '/handbook' },
+              youtubeNextStep('assignment-next-steps'),
+            ]}
+          />
     </div>
   );
 };

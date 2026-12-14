@@ -63,3 +63,9 @@ export function trackReviewSubmit(subject: string): void {
 export function trackShareClick(method: string, pageType: string): void {
   trackEvent('share_click', { method, page_type: pageType });
 }
+
+/** YouTube channel (@StudywithMT29) clicks. source: hero | footer |
+ *  <page>-next-steps … */
+export function trackYoutubeClick(source: string): void {
+  trackEvent('youtube_click', { source });
+}

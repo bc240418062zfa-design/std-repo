@@ -37,8 +37,8 @@ export const BreadcrumbBar: React.FC<BreadcrumbBarProps> = ({
     <div className={onDark
       ? 'bg-studio-stage border-b border-white/10 relative z-20'
       : 'bg-white/92 backdrop-blur-md border-b border-slate-200/85 relative z-20'}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[48px] py-1 flex items-center justify-between gap-3 text-xs sm:text-[13px]">
-        <nav aria-label="Breadcrumb" className="min-w-0 flex-1">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[44px] sm:min-h-[48px] py-0.5 sm:py-1 flex items-center justify-between gap-3 text-xs sm:text-[13px]">
+        <nav aria-label="Breadcrumb" className={`min-w-0 flex-1 ${actionLabel && onAction ? 'max-sm:hidden' : ''}`}>
           <ol className="flex items-center gap-1 overflow-x-auto scrollbar-none whitespace-nowrap max-sm:[mask-image:linear-gradient(to_right,#000_88%,transparent)] max-sm:[-webkit-mask-image:linear-gradient(to_right,#000_88%,transparent)]">
             {items.map((item, idx) => {
               const isFirst = idx === 0;
