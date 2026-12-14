@@ -33,6 +33,7 @@ import coursesData from '../data/courses.json';
 import { reviewsIndex } from '../utils/reviewsClient';
 import { Course, SubjectiveMarks, SubjectiveQuestion, SubjectiveSet } from '../types';
 import { CelestialOrbitalRings, CelestialDivider } from '../components/CelestialBackdrop';
+import { DemoExamBanner } from '../components/DemoExamBanner';
 import { uniqueFilesForCourse } from '../utils/libraryStats';
 import {
   MasteryRing,
@@ -472,6 +473,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
 
     return (
       <div className="min-h-screen bg-[#FAF8F4]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6"><DemoExamBanner source="subjective-banner" /></div>
         {/* Editorial Studio Header */}
         <section className="relative overflow-hidden bg-[#0D1B2A] text-white border-b border-white/10">
           <CelestialOrbitalRings compact />

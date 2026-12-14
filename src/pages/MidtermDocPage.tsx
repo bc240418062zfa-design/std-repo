@@ -26,6 +26,7 @@ import type { QuizOptionState, QuizTopicBreakdown } from '../components/quiz';
 import { MidtermDocPayload, MidtermMcqItem, MidtermSubjectiveItem } from '../types/midterm';
 import { OLD_MCQ_SET_PRESELECT } from '../components/demo-exam/data';
 import { NotFoundPage } from './NotFoundPage';
+import { DemoExamBanner } from '../components/DemoExamBanner';
 import {
   findMidtermEntryBySlug,
   getAllMidtermPrepEntries,
@@ -528,6 +529,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14 space-y-8 sm:space-y-10">
       {/* Dark Observatory Document Header */}
+      <DemoExamBanner courseCode={entry.courseCode} source="midterm-doc-banner" />
       <header className="relative overflow-hidden rounded-3xl bg-studio-stage text-white border border-slate-800 p-5 sm:p-8 shadow-[0_20px_50px_-15px_rgba(4,8,20,0.65)]">
         <div className="absolute inset-0 bg-academic-grid opacity-30 pointer-events-none" aria-hidden="true" />
         <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-sky-400/50 to-transparent" aria-hidden="true" />
