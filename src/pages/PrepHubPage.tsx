@@ -550,6 +550,14 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
         </div>
       </CelestialPageHeader>
 
+      <a
+        href="/midterm-reviews"
+        className="group flex min-h-[56px] flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-300/60 bg-amber-50 px-5 py-3.5 text-sm font-semibold text-amber-900 shadow-sm transition hover:border-amber-400 hover:bg-amber-100"
+      >
+        <span>🗞️ <strong>1,842 current midterm reviews</strong> — see what actually came in Fall 2026 papers, subject by subject (260 subjects).</span>
+        <span className="whitespace-nowrap font-bold text-amber-700 transition-transform group-hover:translate-x-0.5">Read reviews →</span>
+      </a>
+
       {/* Search & Filter Command Bar */}
       <ScrollReveal
         direction="up"

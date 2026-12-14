@@ -45,6 +45,7 @@ const VUCS619GuidePage = lazy(() => import('./pages/VUCS619GuidePage').then((m) 
 const VUAssignmentGuidePage = lazy(() => import('./pages/VUAssignmentGuidePage').then((m) => ({ default: m.VUAssignmentGuidePage })));
 const PastPapersPage = lazy(() => import('./pages/PastPapersPage').then((m) => ({ default: m.PastPapersPage })));
 const StudentOffersPage = lazy(() => import('./pages/StudentOffersPage').then((m) => ({ default: m.StudentOffersPage })));
+const MidtermReviewsPage = lazy(() => import('./pages/MidtermReviewsPage').then((m) => ({ default: m.MidtermReviewsPage })));
 // Demo Exam replaced the old MCQs section (13 Dec 2026): /mcqs and its
 // aliases render the VUTES-style demo exam; old /mcqs/<setId> URLs
 // preselect that subject. src/pages/MCQsPage.tsx is left unused.
@@ -125,6 +126,7 @@ export type AppPage =
   | 'assignment-guide' 
   | 'past-papers'
   | 'student-offers'
+  | 'midterm-reviews'
   | 'mcqs'
   | 'subjective'
   | 'security' 
@@ -151,6 +153,7 @@ const pagePathMap: Record<AppPage, string> = {
   'assignment-guide': '/vu-assignment-solution-2026',
   'past-papers': '/past-papers',
   'student-offers': '/student-offers',
+  'midterm-reviews': '/midterm-reviews',
   mcqs: '/mcqs',
   subjective: '/subjective',
   security: '/security',
@@ -226,6 +229,7 @@ function getPageFromPath(): AppPage {
     return getSubjectiveSetIdFromPath() ? 'subjective' : 'not-found';
   }
   if (pathname === '/student-offers' || pathname === '/student-discounts' || pathname === '/offers') return 'student-offers';
+  if (pathname === '/midterm-reviews' || pathname.startsWith('/midterm-reviews/')) return 'midterm-reviews';
   if (pathname === '/security' || pathname === '/privacy') return 'security';
   if (pathname === '/about' || pathname === '/mission') return 'about';
   if (pathname === '/sitemap') return 'sitemap';
@@ -244,6 +248,7 @@ function getPageFromPath(): AppPage {
   if (hash === '#mcqs' || hash === '#mcq' || hash === '#quiz') return 'mcqs';
   if (hash === '#subjective' || hash === '#subjective-prep') return 'subjective';
   if (hash === '#student-offers' || hash === '#offers') return 'student-offers';
+  if (hash === '#midterm-reviews' || hash === '#reviews') return 'midterm-reviews';
   if (hash === '#security' || hash === '#relay') return 'security';
   if (hash === '#about' || hash === '#mission') return 'about';
   if (hash === '#sitemap') return 'sitemap';
@@ -1273,6 +1278,15 @@ export default function App() {
         actionLabel: 'All Courses',
         actionHref: '/courses',
         onAction: () => handleNavigate('courses')
+      };
+    }
+
+    if (currentPage === 'midterm-reviews') {
+      return {
+        items: [homeCrumb, { label: 'Midterm Reviews' }],
+        actionLabel: 'Prep Hub',
+        actionHref: '/prep-hub',
+        onAction: () => handleNavigate('prep-hub')
       };
     }
 
@@ -2642,6 +2656,11 @@ export default function App() {
           <StudentOffersPage />
         )}
 
+        {/* Page: Current Midterm Reviews (Fall 2026 student paper reviews) */}
+        {currentPage === 'midterm-reviews' && (
+          <MidtermReviewsPage />
+        )}
+
         {/* Page: Demo Exam (replaces the old Interactive MCQs section) */}
         {currentPage === 'mcqs' && (
           <DemoExamPage preselectSetId={selectedMcqSetId} onExamRoomChange={setDemoExamRoom} />
@@ -2933,6 +2952,18 @@ export default function App() {
                       className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
                     >
                       Solved Past Papers (Moaaz &amp; Waqar)
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/midterm-reviews"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavigate('midterm-reviews');
+                      }}
+                      className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
+                    >
+                      Current Midterm Reviews 2026 (1,842)
                     </a>
                   </li>
                   <li>

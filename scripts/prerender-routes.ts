@@ -191,6 +191,30 @@ const STUDENT_OFFERS_FAQS: [string, string][] = [
   ['Do offers expire or change?', 'Yes. Companies change pricing and eligibility from time to time. This page was last synced on ' + STUDENT_OFFERS_SYNCED + ' from studentoffers.co. If an offer looks different on the official site, the official site is correct.']
 ];
 
+
+// Current Midterm Reviews (Fall 2026, user file 14 Dec 2026): 1,842
+// student paper reviews across 260 subjects. Canonical data in
+// public/midterm-reviews-data/ (index + per-subject JSON, lazy-fetched by
+// the React page); prerender embeds the full review text per subject so
+// crawlers see real content. Review words verbatim; only WhatsApp
+// contact/channel links were stripped at import.
+interface MidtermReviewSubject { code: string; title: string; count: number }
+const midtermReviewsIndex = JSON.parse(
+  fs.readFileSync(path.resolve('public/midterm-reviews-data/index.json'), 'utf-8')
+) as { total: number; subjects: number; items: MidtermReviewSubject[] };
+const midtermReviewsTotal = midtermReviewsIndex.total;
+const midtermReviewsSubjects = midtermReviewsIndex.subjects;
+const midtermReviewsHubHtml = [...midtermReviewsIndex.items]
+  .sort((a, b) => b.count - a.count || a.code.localeCompare(b.code))
+  .map((it) => `<li><a href="/midterm-reviews/${it.code.toLowerCase()}" style="color: #1d4ed8; font-weight: 700;">${escOffer(it.code)}${it.title ? ` — ${escOffer(it.title)}` : ''} Midterm Reviews</a> (${it.count} ${it.count === 1 ? 'review' : 'reviews'})</li>`)
+  .join('');
+const MIDTERM_REVIEWS_FAQS: [string, string][] = [
+  ['What are VU midterm paper reviews?', 'After each midterm paper, Virtual University students share what actually came in their paper — MCQ topics, short questions and long questions. This page collects ' + midtermReviewsTotal.toLocaleString() + ' such reviews from the current Fall 2026 midterm across ' + midtermReviewsSubjects + ' subjects, in students\u2019 own words.'],
+  ['Are these reviews from the current midterm?', 'Yes. Every review here is from the current Fall 2026 midterm only; finalterm reviews are not included.'],
+  ['Will the same questions come in my paper?', 'Not exactly — VU papers differ by date and slot. Topics repeated across many reviews of your subject are the strongest signal of what to prepare first.'],
+  ['How should I prepare after reading the reviews?', 'Note the repeated topics, then study them from the Prep Hub solved packs, practise MCQs in the Demo Exam, and revise solved past papers — all free on MIHORA VU.']
+];
+
 const ROUTES: RouteSEO[] = [
   // 0. VU Prep Hub (replaces the old /midterm-prep hub, 11 Dec 2026):
   //    Midterm and Finalterm packs in two separate sections, with
@@ -833,6 +857,39 @@ const ROUTES: RouteSEO[] = [
     `
   },
 
+  // 8C. Current Midterm Reviews hub (Fall 2026 student paper reviews).
+  {
+    path: 'midterm-reviews',
+    title: `VU Midterm Paper Reviews 2026 — ${midtermReviewsTotal.toLocaleString()} Current Reviews, ${midtermReviewsSubjects} Subjects | MIHORA VU`,
+    description: `${midtermReviewsTotal.toLocaleString()} current VU midterm paper reviews across ${midtermReviewsSubjects} subjects (Fall 2026), shared by students right after their papers: which MCQ topics, short and long questions actually came. CS101, CS201, ENG101, STA301 and more.`,
+    canonical: 'https://study.mihora.tech/midterm-reviews',
+    keywords: 'vu midterm reviews, vu paper reviews 2026, current midterm paper review, vu midterm paper kaisa aaya, cs101 midterm review, cs201 midterm review, eng101 midterm review, sta301 midterm review, virtual university midterm reviews, mihora vu',
+    extraJsonLd: {
+      "@type": "FAQPage",
+      "@id": "https://study.mihora.tech/midterm-reviews#faq",
+      "mainEntity": MIDTERM_REVIEWS_FAQS.map(([q, a]) => ({
+        "@type": "Question",
+        "name": q,
+        "acceptedAnswer": { "@type": "Answer", "text": a }
+      }))
+    },
+    preRenderedHtml: `
+      <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">VU Midterm Paper Reviews 2026 — What Actually Came in the Paper</h1>
+        <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
+          ${midtermReviewsTotal.toLocaleString()} current midterm reviews across ${midtermReviewsSubjects} subjects, shared by Virtual University students right after their Fall 2026 midterm papers. Pick your subject to see which topics, MCQs, short and long questions actually came — before your own paper. Papers differ by slot, so repeated topics across reviews are the strongest signal.
+        </p>
+        <p style="margin-top: 1rem; color: #475569;">
+          Also free on MIHORA VU: <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub Solved Packs</a> · <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam — 269,224 MCQs</a> · <a href="/past-papers" style="color: #1d4ed8; font-weight: 700;">Solved Past Papers</a> · <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All 455 Courses</a>
+        </p>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Midterm Reviews by Subject (${midtermReviewsSubjects} subjects)</h2>
+        <ul style="color: #475569; line-height: 1.9; columns: 2; padding-left: 1.25rem;">${midtermReviewsHubHtml}</ul>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Midterm Reviews — FAQs</h2>
+        ${MIDTERM_REVIEWS_FAQS.map(([q, a]) => `<h3 style="font-size: 1.1rem; font-weight: 800; color: #0f172a; margin-top: 1.25rem;">${escOffer(q)}</h3><p style="color: #475569; line-height: 1.6;">${escOffer(a)}</p>`).join('')}
+      </div>
+    `
+  },
+
   // 9. About MIHORA TECH
   {
     path: 'about',
@@ -914,6 +971,57 @@ const ROUTES: RouteSEO[] = [
     `
   }
 ];
+
+
+// Per-subject Current Midterm Reviews routes (260): full verbatim review
+// text prerendered; runtime page lazy-fetches the same JSON.
+for (const item of midtermReviewsIndex.items) {
+  const data = JSON.parse(
+    fs.readFileSync(path.resolve(`public/midterm-reviews-data/${item.code}.json`), 'utf-8')
+  ) as { code: string; title: string; count: number; reviews: { n: number; date: string; text: string }[]; overview?: { basedOn: number; difficulty: string; pattern: string; topics: string[]; tips: string[] } };
+  const overviewHtml = data.overview ? `
+        <section style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #dbeafe; border-radius: 12px; background: #eff6ff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #1d4ed8; margin: 0;">AI Overview · based on ${data.overview.basedOn} student reviews</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem;">${escOffer(data.overview.difficulty)} ${escOffer(data.overview.pattern)}</p>
+          ${data.overview.topics.length ? `<p style="color: #1e293b; line-height: 1.65;"><strong>Repeated topics:</strong> ${data.overview.topics.map((t) => escOffer(t)).join(', ')}</p>` : ''}
+          <ul style="color: #334155; line-height: 1.65; padding-left: 1.25rem;">${data.overview.tips.map((t) => `<li>${escOffer(t)}</li>`).join('')}</ul>
+        </section>` : '';
+  const name = data.title ? `${data.code} — ${data.title}` : data.code;
+  const reviewsHtml = data.reviews.map((r) => `
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">${escOffer(data.code)} Review ${r.n}${r.date ? ` · ${escOffer(r.date)}` : ''}</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">${escOffer(r.text)}</p>
+        </article>`).join('');
+  ROUTES.push({
+    path: `midterm-reviews/${data.code.toLowerCase()}`,
+    title: `${data.code} Midterm Reviews 2026 — ${data.count} Current Paper ${data.count === 1 ? 'Review' : 'Reviews'} | MIHORA VU`,
+    description: `${data.count} current ${name} midterm paper ${data.count === 1 ? 'review' : 'reviews'} (Fall 2026) shared by VU students: which MCQ topics, short and long questions actually came in the ${data.code} midterm paper.`,
+    canonical: `https://study.mihora.tech/midterm-reviews/${data.code.toLowerCase()}`,
+    keywords: `${data.code.toLowerCase()} midterm review, ${data.code.toLowerCase()} paper review 2026, ${data.code.toLowerCase()} current midterm paper, vu ${data.code.toLowerCase()} midterm, mihora vu`,
+    extraJsonLd: {
+      "@type": "ItemList",
+      "@id": `https://study.mihora.tech/midterm-reviews/${data.code.toLowerCase()}#reviews`,
+      "name": `${name} Midterm Reviews 2026`,
+      "numberOfItems": data.count,
+      "itemListElement": data.reviews.slice(0, 20).map((r, i) => ({
+        "@type": "ListItem",
+        "position": i + 1,
+        "name": `${data.code} Review ${r.n}`
+      }))
+    },
+    preRenderedHtml: `
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/midterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Midterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">${escOffer(name)} Midterm Reviews 2026</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          ${data.count} current midterm paper ${data.count === 1 ? 'review' : 'reviews'} for ${escOffer(data.code)}, shared by VU students right after their Fall 2026 midterm paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        ${overviewHtml}
+        ${reviewsHtml}
+      </div>
+    `
+  });
+}
 
 // Add ALL courses in courses.json as dedicated, high-ranking static routes
 for (const course of allCoursesList) {
@@ -1914,7 +2022,7 @@ export function prerenderAllRoutes() {
     } else if (r.path === 'vu-assignment-solution-2026') {
       priority = '0.99';
       freq = 'daily';
-    } else if (['courses', 'past-papers', 'mcqs', 'subjective', 'handbook', 'simulator', 'gpa-calculator', 'assignment-guide', 'vu-mcqs-bank', 'live-mids-mcqs', 'vu-handouts-pdf', 'vu-subjective-solved'].includes(r.path)) {
+    } else if (['courses', 'past-papers', 'mcqs', 'subjective', 'handbook', 'simulator', 'gpa-calculator', 'assignment-guide', 'midterm-reviews', 'vu-mcqs-bank', 'live-mids-mcqs', 'vu-handouts-pdf', 'vu-subjective-solved'].includes(r.path)) {
       priority = '0.95';
       freq = 'daily';
     } else if (['datesheet-guide', 'cs619-guide', 'security', 'about', 'sitemap'].includes(r.path)) {

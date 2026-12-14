@@ -273,6 +273,28 @@ export const Hero: React.FC<HeroProps> = ({
               </span>
             </a>
           </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.44, delay: 0.08, ease: EASE_OUT_EXPO }}
+            className="flex justify-center"
+          >
+            <a
+              href="/midterm-reviews"
+              className="up-banner group inline-flex min-h-[44px] flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-2xl border border-sky-300/40 bg-sky-400/10 px-4 py-2.5 text-center text-xs text-sky-100 transition-colors hover:border-sky-300/70 hover:bg-sky-400/20 sm:rounded-full sm:text-sm"
+            >
+              <span className="up-pulse shrink-0 rounded-full bg-sky-400 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-950">
+                New
+              </span>
+              <span>
+                <span className="font-bold tabular-nums text-white">1,842</span> current midterm paper reviews —{' '}
+                <span className="font-bold tabular-nums text-white">260</span> subjects, what actually came in Fall 2026 papers
+              </span>
+              <span className="whitespace-nowrap font-semibold text-sky-300 transition-transform duration-150 group-hover:translate-x-0.5">
+                Read reviews →
+              </span>
+            </a>
+          </motion.div>
 
           {/* Hero Headline & Staggered Entrance */}
           <motion.div
