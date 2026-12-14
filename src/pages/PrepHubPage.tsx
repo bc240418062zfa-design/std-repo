@@ -17,6 +17,7 @@ import {
   getPastPaperDocLinks
 } from '../utils/midtermPrep';
 import { CelestialPageHeader } from '../components/CelestialBackdrop';
+import { DemoExamBanner } from '../components/DemoExamBanner';
 import { BASE_REVIEWS_SUBJECTS, useReviewsCount } from '../utils/reviewsApi';
 import {
   AnimatedCounter,
@@ -515,6 +516,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14 space-y-8 sm:space-y-10">
       {/* Dark Architectural Observatory Header */}
+      <DemoExamBanner source="prep-hub-banner" />
       <CelestialPageHeader
         kickerIcon={<GraduationCap className="w-4 h-4" />}
         kickerText="VU Prep Hub 2026 · Midterm & Finalterm Question Banks"

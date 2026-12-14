@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, BookOpen, CalendarCheck, Compass, FileText, Info
 import { Course } from '../types';
 import { NotFoundPage } from './NotFoundPage';
 import { NextSteps, ShareButtons } from '../components/Retention';
+import { DemoExamBanner } from '../components/DemoExamBanner';
 import { getMidtermDocsForCourse } from '../utils/midtermPrep';
 import {
   StudyGuide,
@@ -243,6 +244,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
       className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14"
       onClick={handleContentClick}
     >
+      <div className="mb-6"><DemoExamBanner courseCode={guide.code} source="guide-banner" /></div>
       <h1 data-speakable="true" className="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">
         {buildGuideH1(guide)}
       </h1>
