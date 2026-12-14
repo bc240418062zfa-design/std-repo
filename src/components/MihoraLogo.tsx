@@ -79,7 +79,7 @@ export const MihoraLogo: React.FC<MihoraLogoProps> = ({
             MIHORA <span className={isWhite ? 'text-sky-300' : 'text-blue-700'}>VU</span>
           </span>
           <span
-            className={`font-mono font-semibold uppercase tracking-[0.16em] mt-0.5 whitespace-nowrap ${currentSize.textSub} ${
+            className={`font-mono font-semibold uppercase tracking-[0.16em] mt-0.5 whitespace-nowrap max-[379px]:hidden ${currentSize.textSub} ${
               isWhite ? 'text-slate-300' : 'text-slate-500'
             }`}
           >

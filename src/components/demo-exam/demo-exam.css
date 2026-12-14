@@ -129,7 +129,7 @@ html.dark .vutes-room .vu-vutes-text { color: #7fb0f0; }
 .vutes-room .vu-timer-lg.vu-timer-long { height: 80px; padding: 0 26px; font-size: 1.05rem; }
 .vutes-room .vu-timer-sm.vu-timer-long { height: 52px; padding: 0 16px; font-size: 0.95rem; }
 
-.vutes-room .vu-checkbox { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font-size: 0.92rem; min-height: 44px; }
+.vutes-room .vu-checkbox { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font-size: 0.92rem; min-height: 48px; padding: 6px 0; }
 .vutes-room .vu-checkbox input { width: 22px; height: 22px; margin-top: 1px; accent-color: #8e44ad; flex: none; cursor: pointer; }
 
 .vutes-room .vu-exam-head {
@@ -149,7 +149,7 @@ html.dark .vutes-room .vu-vutes-text { color: #7fb0f0; }
   border-top: 3px solid rgba(255, 255, 255, 0.25);
 }
 .vutes-room .vu-exam-foot .vu-btn {
-  border: 2px solid rgba(255, 255, 255, 0.3); padding: 9px 14px; min-height: 44px;
+  border: 2px solid rgba(255, 255, 255, 0.3); padding: 9px 14px; min-height: 48px;
   white-space: nowrap; flex: none;
 }
 /* Label spans (e.g. Prev + ious) are flex items: without this they can
@@ -285,7 +285,7 @@ html.dark .demo-exam-toast { background: #131c30; color: #e8edf7; border-color: 
 /* Exit paths: discreet 44px text button (login/instructions) and
    Save & Exit + Help in the exam head. */
 .vutes-room .vu-back-link {
-  display: inline-flex; align-items: center; min-height: 44px;
+  display: inline-flex; align-items: center; min-height: 48px;
   margin: -8px 0 6px; padding: 8px 6px; background: none; border: 0;
   color: var(--vu-blue); font-size: 0.92rem; font-weight: 700; cursor: pointer;
 }
@@ -332,7 +332,21 @@ html.dark .vutes-room .vu-help-heading { color: #7fb0f0; }
 .vutes-room.vu-modal-wrap { min-height: 0; flex: none; }
 
 /* Select-screen radio cards (shell screens, outside .vutes-room). */
+.vu-radio-card { min-height: 48px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .vu-radio-card:focus-within { outline: 3px solid #f1b600; outline-offset: 2px; }
+/* Phone tap behaviour: no double-tap-zoom delay, no grey flash. */
+.vutes-room button, .vutes-room .vu-option, .vutes-room .vu-checkbox {
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.vutes-room .vu-option:active:not(.is-locked) { background: var(--vu-panel); }
+.vutes-room .vu-option.is-selected:active { background: #f0e6f7; }
+html.dark .vutes-room .vu-option.is-selected:active { background: #2c1d42; }
+/* Timer digits + username never wrap or push the head sideways. */
+.vutes-room .vu-timer-caption { white-space: nowrap; }
+.vutes-room .vu-foot-time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vutes-room .vu-username {
+  max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
 
 /* Exam toasts: bottom-centre, above the sticky footer. */
 .demo-exam-toast-stack.is-exam {
@@ -353,7 +367,9 @@ html.dark .vutes-room .vu-help-heading { color: #7fb0f0; }
      palette box keeps its own scrollbar at every width. */
   .vutes-room .vu-summary { flex: 1 1 100% !important; max-width: 100% !important; }
   .vutes-room .vu-palette-scroll { height: 256px; }
-  .vutes-room .vu-palette { gap: 8px; }
+  .vutes-room .vu-palette { gap: 8px; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); }
+  .vutes-room .vu-cell { width: min(48px, 100%); min-height: 48px; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+  .vutes-room .vu-palette-legend { font-size: 0.82rem; gap: 6px 12px; }
   .vutes-room .vu-exam-foot .vu-btn { padding: 8px 10px; font-size: 0.85rem; }
   /* Two-row grid footer up to 820px (same layout as phones, full
      labels fit at this width): Finish/Flag/Time/Save, then nav. */
@@ -375,12 +391,12 @@ html.dark .vutes-room .vu-help-heading { color: #7fb0f0; }
   .vutes-room .vu-foot-last { order: 8; }
   .vutes-room .vu-foot-time {
     display: flex; align-items: center; justify-content: center;
-    min-height: 44px; text-align: center;
+    min-height: 48px; text-align: center;
   }
   .vutes-room .vu-foot-answered { display: none !important; }
-  /* 2-row footer is taller here, so toasts/pill clear it at 124px. */
-  .demo-exam-toast-stack.is-exam { bottom: 124px; }
-  .demo-exam-autosave-pill { bottom: 124px; }
+  /* 2-row 48px footer is taller here, so toasts/pill clear it. */
+  .demo-exam-toast-stack.is-exam { bottom: 132px; }
+  .demo-exam-autosave-pill { bottom: 132px; }
   .vutes-room .vu-uni { font-size: 1.05rem; }
   .vutes-room .vu-vutes-text { font-size: 1.5rem; }
   .vutes-room .vu-wordmark img { height: 42px; }
@@ -396,20 +412,43 @@ html.dark .vutes-room .vu-help-heading { color: #7fb0f0; }
   .vutes-room .vu-card-pad { padding: 18px 16px !important; }
   /* Exam head: title on its own line, timer + user on the next — the
      sticky head must not eat half a phone screen. */
+  .vutes-room .vu-wordmark { margin-bottom: 12px !important; }
+  .vutes-room .vu-strip-pad { font-size: 1.08rem !important; }
+  .vutes-room .vu-btn { min-height: 48px; }
+  .vutes-room .vu-timer-lg { width: 72px; height: 72px; font-size: 1.05rem; }
+  .vutes-room .vu-timer-lg.vu-timer-long { height: 72px; padding: 0 20px; font-size: 1rem; }
+  /* Sticky head as a 2-row grid: title, then timer | help/Save&Exit/user.
+     Flex-wrap used to spill to a third row and eat the phone screen. */
   .vutes-room .vu-exam-head { padding: 8px 12px; }
-  .vutes-room .vu-exam-head-inner { gap: 6px 12px !important; }
-  .vutes-room .vu-exam-title { flex: 1 1 100% !important; min-width: 0 !important; font-size: 0.98rem !important; }
-  .vutes-room .vu-exam-user { flex: 1 1 auto !important; }
+  .vutes-room .vu-exam-head-inner {
+    display: grid !important; grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px !important; align-items: center;
+  }
+  .vutes-room .vu-exam-title { grid-column: 1 / -1; min-width: 0 !important; font-size: 0.98rem !important; line-height: 1.3; }
+  .vutes-room .vu-timer-wrap { justify-self: start; align-items: flex-start !important; }
+  .vutes-room .vu-timer-caption { font-size: 0.72rem !important; text-align: left !important; }
+  .vutes-room .vu-exam-user {
+    justify-self: end; flex-wrap: nowrap !important; gap: 8px !important;
+  }
+  .vutes-room .vu-avatar { display: none !important; }
+  .vutes-room .vu-username { max-width: 88px; font-size: 0.85rem !important; }
+  .vutes-room .vu-head-help { width: 48px; height: 48px; }
+  .vutes-room .vu-save-exit { min-height: 48px; padding: 8px 10px; font-size: 0.85rem; }
   .vutes-room .vu-login-time { display: none; }
   .vutes-room .vu-timer-sm { width: 48px; height: 48px; }
   .vutes-room .vu-exam-body { padding: 8px !important; gap: 10px !important; }
   .vutes-room .vu-summary-body, .vutes-room .vu-question-body { padding: 12px !important; }
-  .vutes-room .vu-option { gap: 10px; padding: 12px; font-size: 0.98rem; }
+  .vutes-room .vu-question-text { font-size: 1.05rem !important; line-height: 1.6 !important; }
+  .vutes-room .vu-options { gap: 12px !important; }
+  .vutes-room .vu-option { gap: 12px; padding: 13px 12px; min-height: 52px; font-size: 1rem; }
   .vutes-room .vu-option input { width: 22px; height: 22px; }
+  .vutes-room .vu-feedback { padding: 12px; }
+  .vutes-room .vu-feedback .vu-btn { min-height: 48px; flex: none; }
+  .vutes-room .vu-palette-scroll { height: 240px; }
   /* Exam footer: exactly two rows of four 44px targets on phones —
      Finish / Flag / Time / Save(or Score), then First/Prev/Next/Last.
      Nothing is removed; labels shorten, targets stay tappable. */
-  .vutes-room .vu-exam-foot { padding: 8px; }
+  .vutes-room .vu-exam-foot { padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px)); }
   .vutes-room .vu-exam-foot-inner {
     display: grid !important; grid-template-columns: repeat(4, 1fr);
     gap: 8px !important;
@@ -418,9 +457,12 @@ html.dark .vutes-room .vu-help-heading { color: #7fb0f0; }
   .vutes-room .vu-foot-right { display: contents !important; }
   .vutes-room .vu-exam-foot .vu-btn,
   .vutes-room .vu-exam-foot .vu-score-chip {
-    width: 100%; min-height: 44px; padding: 8px 4px;
-    font-size: 0.8rem; gap: 4px;
+    width: 100%; min-height: 48px; padding: 8px 4px;
+    font-size: 0.82rem; gap: 4px;
   }
+  /* Clock icon is decoration; the digits need the cell width. */
+  .vutes-room .vu-foot-time svg { display: none; }
+  .vutes-room .vu-foot-time { font-size: 0.85rem !important; }
   .vutes-room .vu-exam-foot .vu-score-chip { font-size: 0.75rem; }
   .vutes-room .vu-foot-finish { order: 1; }
   .vutes-room .vu-foot-flag { order: 2; }
@@ -432,7 +474,7 @@ html.dark .vutes-room .vu-help-heading { color: #7fb0f0; }
   .vutes-room .vu-foot-last { order: 8; }
   .vutes-room .vu-foot-time {
     display: flex; align-items: center; justify-content: center;
-    min-height: 44px; text-align: center;
+    min-height: 48px; text-align: center;
   }
   .vutes-room .vu-foot-answered { display: none !important; }
   .vutes-room .vu-hide-phone { display: none; }
@@ -441,18 +483,56 @@ html.dark .vutes-room .vu-help-heading { color: #7fb0f0; }
   .vutes-room .vu-modal .vu-btn { flex: 1 1 auto; }
   .demo-exam-toast-stack { left: 12px; right: 12px; top: 12px; max-width: none; }
   .demo-exam-toast-stack.is-exam {
-    top: auto; bottom: 124px; left: 12px; right: 12px;
+    top: auto; bottom: 132px; left: 12px; right: 12px;
     transform: none; width: auto; max-width: none;
   }
-  .demo-exam-autosave-pill { left: 12px; bottom: 124px; }
+  .demo-exam-autosave-pill { left: 12px; bottom: 132px; }
   /* Results review: no nested scroll trap on phones. */
   .vu-review-scroll { max-height: none !important; overflow: visible !important; }
   .vutes-room .vu-help-head { top: -20px; }
   .vutes-room .vu-timer-sm.vu-timer-long { height: 48px; padding: 0 12px; font-size: 0.9rem; }
 }
 
-/* Very small phones: entry wordmark must not crush the VUTES logo. */
-@media (max-width: 400px) {
+/* Large phones (390–430px) and below: entry wordmark, exam head and
+   footer must fit one row each without crushing or clipping. */
+@media (max-width: 430px) {
+  .vutes-room { padding: 10px 8px 14px; }
+  .vutes-room .vu-wordmark { gap: 8px; }
+  .vutes-room .vu-wordmark img { height: 36px; }
+  .vutes-room .vu-uni { font-size: 0.95rem; line-height: 1.2; }
   .vutes-room .vu-tagline { display: none; }
-  .vutes-room .vu-vutes-text { font-size: 1.25rem; }
+  .vutes-room .vu-vutes-text { font-size: 1.15rem; }
+  .vutes-room .vu-vutes-sub { font-size: 0.56rem; letter-spacing: 0.05em; }
+  .vutes-room .vu-exams-logo img { height: 38px; }
+  .vutes-room .vu-exam-title { font-size: 0.94rem !important; }
+  /* Username yields to timer + Save & Exit (login time already hides
+     at 640px; the name returns on wider screens and in results). */
+  .vutes-room .vu-username { display: none; }
+  .vutes-room .vu-save-exit { font-size: 0.8rem; padding: 8px; }
+  .vutes-room .vu-exam-foot-inner { gap: 6px !important; }
+  .vutes-room .vu-exam-foot .vu-btn { padding: 8px 2px; font-size: 0.8rem; }
+  .vutes-room .vu-option { gap: 10px; padding: 12px 10px; font-size: 0.98rem; }
+  .vutes-room .vu-palette-scroll { height: 232px; }
+  .vutes-room .vu-modal { padding: 18px 14px; }
+  .demo-exam-toast { padding: 12px 14px; font-size: 0.9rem; }
+}
+
+/* Small phones (320–360px): labels keep the width, icons yield. */
+@media (max-width: 380px) {
+  /* Footer button icons are decoration; dropping them guarantees
+     Finish/Unflag/Prev/Next/Save never wrap or clip at 320px. */
+  .vutes-room .vu-exam-foot .vu-btn svg { display: none; }
+  .vutes-room .vu-exam-foot .vu-btn { font-size: 0.78rem; }
+  .vutes-room .vu-foot-time { font-size: 0.8rem !important; }
+  .vutes-room .vu-timer-caption {
+    white-space: normal; max-width: 118px; line-height: 1.35; font-size: 0.7rem !important;
+  }
+  .vutes-room .vu-question-text { font-size: 1.02rem !important; }
+}
+@media (max-width: 360px) {
+  .vutes-room .vu-wordmark img { height: 32px; }
+  .vutes-room .vu-uni { font-size: 0.9rem; }
+  .vutes-room .vu-vutes-text { font-size: 1.05rem; }
+  .vutes-room .vu-vutes-sub { display: none; }
+  .vutes-room .vu-exams-logo img { height: 34px; }
 }

@@ -516,7 +516,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             transition={{ type: 'spring', stiffness: 420, damping: 24 }}
             href="/vu-assignment-solution-2026"
             onClick={(e) => handleNavClick('assignment-guide', e)}
-            className="btn-shimmer group hidden min-[1380px]:inline-flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 min-h-[44px] inline-flex items-center rounded-lg bg-[#0B1526] hover:bg-blue-700 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+            className="btn-shimmer group hidden min-[1380px]:inline-flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 min-h-[44px] rounded-lg bg-[#0B1526] hover:bg-blue-700 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
           >
             <span>Assignments 2026</span>
             <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -526,7 +526,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             whileTap={{ scale: 0.94 }}
             type="button"
             onClick={() => setMobileMenuOpen(true)}
-            className="xl:hidden flex items-center justify-center gap-2 px-2 sm:px-3 py-2 min-h-[44px] min-w-[44px] rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 transition-colors cursor-pointer"
+            className="xl:hidden flex items-center justify-center gap-2 px-2 sm:px-3 py-2 min-h-[44px] min-w-[44px] shrink-0 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 transition-colors cursor-pointer"
             aria-label="Open navigation menu"
           >
             <Menu className="w-5 h-5 text-slate-700" />
