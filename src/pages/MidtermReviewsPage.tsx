@@ -70,7 +70,7 @@ const SubmitReviewFab: React.FC = () => {
         e.preventDefault();
         document.getElementById('submit-review')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }}
-      className="fixed bottom-5 right-4 z-40 inline-flex min-h-[52px] items-center gap-2 rounded-full bg-blue-700 px-5 font-extrabold text-white shadow-xl shadow-blue-900/30 transition hover:bg-blue-800 sm:bottom-6 sm:right-6"
+      className="fixed bottom-[76px] right-4 z-40 inline-flex min-h-[52px] items-center gap-2 rounded-full bg-blue-700 px-5 font-extrabold text-white shadow-xl shadow-blue-900/30 transition hover:bg-blue-800 sm:bottom-[88px] sm:right-6"
     >
       <PenLine className="h-5 w-5" aria-hidden="true" /> Apna Review Likhein
     </a>
