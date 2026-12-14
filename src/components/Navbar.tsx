@@ -167,7 +167,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'courses', label: 'Courses', href: '/courses' },
     { id: 'prep-hub', label: 'Prep Hub', href: '/prep-hub' },
   { id: 'study-guides', label: 'Study Guides', href: '/study-guides' },
-    { id: 'mcqs', label: 'Demo Exam', href: '/mcqs' },
     { id: 'subjective', label: 'Subjective', href: '/subjective' },
     { id: 'midterm-reviews', label: 'Current Reviews', href: '/midterm-reviews' },
     { id: 'handbook', label: 'Handbook', href: '/handbook' }
@@ -177,7 +176,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   // hidden — the main sections stay one tap away at every width.
   const quickLinks = [
     { id: 'prep-hub', label: 'Prep Hub', href: '/prep-hub' },
-    { id: 'mcqs', label: 'Demo Exam', href: '/mcqs' },
+    { id: 'mcqs', label: '🎯 Practice MCQs', href: '/mcqs' },
     { id: 'handbook', label: 'Handbook', href: '/handbook' },
     { id: 'study-guides', label: 'Study Guides', href: '/study-guides' },
     { id: 'midterm-reviews', label: 'Current Reviews', href: '/midterm-reviews' },
@@ -525,11 +524,13 @@ export const Navbar: React.FC<NavbarProps> = ({
             whileHover={{ y: -2, scale: 1.02 }}
             whileTap={{ scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-            href="/vu-assignment-solution-2026"
-            onClick={(e) => handleNavClick('assignment-guide', e)}
-            className="btn-shimmer group hidden min-[1380px]:inline-flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 min-h-[44px] rounded-lg bg-[#0B1526] hover:bg-blue-700 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+            href="/mcqs"
+            onClick={(e) => handleNavClick('mcqs', e)}
+            aria-current={currentPage === 'mcqs' ? 'page' : undefined}
+            title="Practice all subject MCQs — 269,224 questions, 435 subjects, Demo Exam"
+            className="btn-shimmer group hidden min-[1380px]:inline-flex items-center gap-1.5 px-3 2xl:px-3.5 py-2 min-h-[44px] rounded-full bg-gradient-to-r from-blue-700 via-indigo-600 to-amber-500 hover:from-blue-600 hover:via-indigo-500 hover:to-amber-400 text-white text-[13px] font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer shadow-[0_6px_20px_-4px_rgba(37,99,235,0.65)] ring-2 ring-amber-300/70 motion-safe:animate-pulse hover:motion-safe:animate-none"
           >
-            <span>Assignments 2026</span>
+            <span>🎯 Practice MCQs</span>
             <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
           </motion.a>
 
@@ -693,22 +694,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                     </span>
                   </a>
 
-                  <a
-                    href="/mcqs"
-                    onClick={(e) => handleNavClick('mcqs', e)}
-                    aria-current={(currentPage === 'mcqs') ? 'page' : undefined}
-                    className={`w-full min-h-[44px] px-3 py-2.5 rounded-lg text-sm font-medium flex items-center justify-between transition-colors ${
-                      currentPage === 'mcqs' ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]' : 'text-slate-700 hover:bg-slate-50'
-                    }`}
-                  >
-                    <span className="flex items-center gap-3">
-                      <ListChecks className="w-4 h-4 text-blue-700" />
-                      <span>Demo Exam</span>
-                    </span>
-                    <span className="text-xs font-mono text-slate-500 tabular-nums">
-                      {DEMO_EXAM_QUESTION_COUNT_TOTAL.toLocaleString()} Qs
-                    </span>
-                  </a>
 
                   <a
                     href="/subjective"
@@ -758,18 +743,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </a>
 
                   <a
-                    href="/vu-assignment-solution-2026"
-                    onClick={(e) => handleNavClick('assignment-guide', e)}
-                    aria-current={(currentPage === 'assignment-guide') ? 'page' : undefined}
-                    className={`w-full min-h-[44px] px-3 py-2.5 rounded-lg text-sm font-medium flex items-center justify-between transition-colors ${
-                      currentPage === 'assignment-guide' ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]' : 'text-slate-700 hover:bg-slate-50'
-                    }`}
+                    href="/mcqs"
+                    onClick={(e) => handleNavClick('mcqs', e)}
+                    aria-current={(currentPage === 'mcqs') ? 'page' : undefined}
+                    title="Practice all subject MCQs — 269,224 questions, 435 subjects, Demo Exam"
+                    className="btn-shimmer w-full min-h-[52px] px-3 py-3 rounded-xl text-sm font-bold flex items-center justify-between transition-all bg-gradient-to-r from-blue-700 via-indigo-600 to-amber-500 text-white shadow-[0_8px_24px_-6px_rgba(37,99,235,0.7)] ring-2 ring-amber-300/70 motion-safe:animate-pulse"
                   >
                     <span className="flex items-center gap-3">
-                      <FileText className="w-4 h-4 text-emerald-700" />
-                      <span>Assignments 2026</span>
+                      <ListChecks className="w-5 h-5 text-white" />
+                      <span>🎯 Practice All Subject MCQs</span>
                     </span>
-                    <span className="text-xs font-mono text-emerald-700">Guide</span>
+                    <span className="text-xs font-mono text-white/95 tabular-nums">
+                      {DEMO_EXAM_QUESTION_COUNT_TOTAL.toLocaleString()} Qs
+                    </span>
                   </a>
                 </div>
 
