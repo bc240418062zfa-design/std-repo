@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowRight, CalendarCheck, Check, ChevronLeft, ChevronRight, ChevronsLeft,
   ChevronsRight, Clock, Flag, HelpCircle, LayoutDashboard, Play, Printer,
-  RotateCcw, Save, Trophy, User, X,
+  ListChecks, RotateCcw, Save, Trophy, User, X,
 } from 'lucide-react';
 import './demo-exam.css';
 import {
@@ -245,6 +245,8 @@ export function DemoExamPage({
   const [confirmFinish, setConfirmFinish] = useState(false);
   const [showComingSoon, setShowComingSoon] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
+  // Phone-only Summary bottom-sheet (desktop summary rail is always visible).
+  const [showSummary, setShowSummary] = useState(false);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [savedFlash, setSavedFlash] = useState(false);
   const [autosavePill, setAutosavePill] = useState(false);
@@ -1236,11 +1238,37 @@ export function DemoExamPage({
               </div>
             </div>
 
+            {/* Phone-only slim progress + Summary toggle (drawer below). */}
+            <div className="vu-phone-bar">
+              <span className="vu-phone-bar-count">
+                Question {exam.index + 1} of {paper.questions.length}
+              </span>
+              <span className="vu-phone-bar-track" aria-hidden="true">
+                <span className="vu-phone-bar-fill" style={{ width: `${pct}%` }} />
+              </span>
+              <span className="vu-phone-bar-pct">{pct}%</span>
+              <button type="button" className="vu-phone-summary-btn"
+                onClick={() => setShowSummary(true)}
+                aria-haspopup="dialog" aria-expanded={showSummary}>
+                <ListChecks className="h-5 w-5" /> Summary
+                <span className="vu-phone-summary-count">{attemptedCount}/{paper.questions.length}</span>
+              </button>
+            </div>
+            {showSummary && (
+              <button type="button" className="vu-summary-backdrop" aria-label="Close summary"
+                onClick={() => setShowSummary(false)} />
+            )}
             <div className="vu-exam-body" style={{ display: 'flex', flexWrap: 'wrap', gap: 14, padding: 12 }}>
               {/* Summary — above the question on phones */}
-              <aside className="vu-card vu-summary" aria-label="Summary"
+              <aside className={`vu-card vu-summary${showSummary ? ' is-open' : ''}`} aria-label="Summary"
                 style={{ flex: '1 1 260px', maxWidth: 320, order: 2, alignSelf: 'flex-start', width: '100%' }}>
-                <div className="vu-strip" style={{ padding: '13px 18px', textAlign: 'center' }}>Summary</div>
+                <div className="vu-strip vu-summary-strip" style={{ padding: '13px 18px', textAlign: 'center' }}>
+                  <span>Summary</span>
+                  <button type="button" className="vu-summary-close" aria-label="Close summary"
+                    onClick={() => setShowSummary(false)}>
+                    <X className="h-5 w-5" />
+                  </button>
+                </div>
                 <div className="vu-summary-body" style={{ padding: 18 }}>
                   <QuestionPalette
                     questions={paper.questions}
@@ -1248,7 +1276,7 @@ export function DemoExamPage({
                     saved={exam.saved}
                     flagged={exam.flagged}
                     instant={instant}
-                    onGo={goToQuestion}
+                    onGo={(i) => { goToQuestion(i); setShowSummary(false); }}
                   />
                   <div className="vu-palette-legend" aria-label="Palette colour guide">
                     {(instant
@@ -1295,17 +1323,29 @@ export function DemoExamPage({
                       <strong style={{ flex: 'none', marginLeft: 12 }}>{value}</strong>
                     </div>
                   ))}
+                  <div className="vu-summary-nav">
+                    <button type="button" className="vu-btn vu-btn-orange"
+                      disabled={exam.index === 0}
+                      onClick={() => { goToQuestion(0); setShowSummary(false); }}>
+                      <ChevronsLeft className="h-4 w-4" /> First
+                    </button>
+                    <button type="button" className="vu-btn vu-btn-last"
+                      disabled={exam.index >= paper.questions.length - 1}
+                      onClick={() => { goToQuestion(paper.questions.length - 1); setShowSummary(false); }}>
+                      Last <ChevronsRight className="h-4 w-4" />
+                    </button>
+                  </div>
                 </div>
               </aside>
 
               {/* Question card */}
-              <div className="vu-card" style={{ flex: '2 1 340px', order: 1, alignSelf: 'flex-start', width: '100%' }}>
-                <div className="vu-strip" style={{ padding: '12px 20px' }}>
+              <div className="vu-card vu-question-card" style={{ flex: '2 1 340px', order: 1, alignSelf: 'flex-start', width: '100%' }}>
+                <div className="vu-strip vu-question-strip" style={{ padding: '12px 20px' }}>
                   Question No : {exam.index + 1} of {paper.questions.length}
                 </div>
                 <div className="vu-question-body" style={{ padding: 14 }}>
                   <p className="vu-question-text" style={{ fontSize: '1.02rem', lineHeight: 1.65, whiteSpace: 'pre-wrap' }}>{q.question}</p>
-                  <div className="vu-strip" style={{ padding: '9px 15px', borderRadius: 6, margin: '12px 0 12px' }}>
+                  <div className="vu-strip vu-answer-strip" style={{ padding: '9px 15px', borderRadius: 6, margin: '12px 0 12px' }}>
                     Answer
                   </div>
                   <div role="radiogroup" aria-label="Answer options"

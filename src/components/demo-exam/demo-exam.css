@@ -536,3 +536,178 @@ html.dark .vutes-room .vu-option.is-selected:active { background: #2c1d42; }
   .vutes-room .vu-vutes-sub { display: none; }
   .vutes-room .vu-exams-logo img { height: 34px; }
 }
+
+/* ==========================================================================
+   PHONE EXAM UI (14 Dec 2026, user order + phone screenshot: "looks hell
+   in phone mode — design a different UI for phone"). SEPARATE phone
+   design at <=640px; desktop/tablet (>640px) exam room unchanged.
+   Question-first: compact one-row head, slim progress + Summary toggle,
+   question/options fill the screen, Summary becomes a bottom-sheet
+   drawer, ONE row of five 52px actions (Prev/Flag/Save/Next/Finish).
+   First/Last + stats + legend live inside the drawer. Mechanics,
+   labels, colours identity (purple VUTES) unchanged.
+   ========================================================================== */
+/* Phone-only elements stay hidden on desktop/tablet. */
+.vutes-room .vu-phone-bar, .vutes-room .vu-summary-backdrop,
+.vutes-room .vu-summary-close, .vutes-room .vu-summary-nav { display: none; }
+
+@media (max-width: 640px) {
+  /* Room fills the phone; no outer card framing waste. */
+  .vutes-room.vu-exam-room { border-radius: 0; min-height: 100dvh; }
+
+  /* --- Compact one-row head: title (ellipsis) | timer | Save & Exit.
+     Help (keyboard shortcuts), username, login time, avatar and the
+     timer caption yield — none help on a phone mid-paper. --- */
+  .vutes-room .vu-exam-head { padding: 8px 10px; border-radius: 0; }
+  .vutes-room .vu-exam-head-inner {
+    display: flex !important; flex-wrap: nowrap !important;
+    align-items: center; gap: 8px !important;
+  }
+  .vutes-room .vu-exam-title {
+    flex: 1 1 auto; min-width: 0 !important; font-size: 0.95rem !important;
+    line-height: 1.25; white-space: nowrap; overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .vutes-room .vu-exam-title > div {
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .vutes-room .vu-timer-wrap { flex: none; }
+  .vutes-room .vu-timer-caption { display: none; }
+  .vutes-room .vu-timer-sm { width: auto; height: 44px; padding: 0 14px; border-radius: 999px; font-size: 1rem; }
+  .vutes-room .vu-timer-sm.vu-timer-long { height: 44px; padding: 0 12px; font-size: 0.92rem; }
+  .vutes-room .vu-exam-user { flex: none; flex-wrap: nowrap !important; gap: 0 !important; }
+  .vutes-room .vu-head-help, .vutes-room .vu-avatar,
+  .vutes-room .vu-username, .vutes-room .vu-login-time { display: none !important; }
+  .vutes-room .vu-save-exit { min-height: 48px; padding: 8px 12px; font-size: 0.85rem; border-radius: 10px; }
+
+  /* --- Slim progress + Summary toggle bar (sticky under head) --- */
+  .vutes-room .vu-phone-bar {
+    display: flex; align-items: center; gap: 10px;
+    position: sticky; top: 60px; z-index: 39;
+    padding: 8px 10px; background: var(--vu-card);
+    border-bottom: 1px solid var(--vu-border);
+  }
+  .vutes-room .vu-phone-bar-count {
+    flex: none; font-size: 0.82rem; font-weight: 800; color: var(--vu-text);
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .vutes-room .vu-phone-bar-track {
+    flex: 1 1 auto; min-width: 24px; height: 6px; border-radius: 999px;
+    background: var(--vu-border); overflow: hidden;
+  }
+  .vutes-room .vu-phone-bar-fill {
+    display: block; height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, #6a11cb, #8e44ad);
+    transition: width 0.25s ease;
+  }
+  .vutes-room .vu-phone-bar-pct {
+    flex: none; font-size: 0.82rem; font-weight: 800; color: var(--vu-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .vutes-room .vu-phone-summary-btn {
+    flex: none; display: inline-flex; align-items: center; gap: 6px;
+    min-height: 48px; padding: 8px 12px; border-radius: 12px; cursor: pointer;
+    border: 2px solid var(--vu-purple); background: var(--vu-card);
+    color: var(--vu-purple); font-size: 0.9rem; font-weight: 800;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  }
+  html.dark .vutes-room .vu-phone-summary-btn { color: #c9a6e8; border-color: #9b59b6; }
+  .vutes-room .vu-phone-summary-count {
+    padding: 2px 8px; border-radius: 999px; font-size: 0.78rem;
+    background: #f0e6f7; color: #6a11cb; font-variant-numeric: tabular-nums;
+  }
+  html.dark .vutes-room .vu-phone-summary-count { background: #2c1d42; color: #d9c2f2; }
+
+  /* --- Question first: card edge-to-edge, big readable type --- */
+  .vutes-room .vu-exam-body { padding: 10px 8px 14px !important; gap: 0 !important; }
+  .vutes-room .vu-question-card { border-radius: 18px; }
+  .vutes-room .vu-question-strip { padding: 10px 16px !important; font-size: 0.95rem; }
+  .vutes-room .vu-question-body { padding: 16px 14px !important; }
+  .vutes-room .vu-question-text { font-size: 1.08rem !important; line-height: 1.6 !important; }
+  .vutes-room .vu-answer-strip { padding: 7px 14px !important; margin: 14px 0 10px !important; font-size: 0.9rem; }
+  .vutes-room .vu-options { gap: 10px !important; }
+  .vutes-room .vu-option {
+    min-height: 56px; padding: 14px 14px; border-radius: 14px;
+    font-size: 1.02rem; line-height: 1.5; align-items: center;
+  }
+  .vutes-room .vu-option input { width: 24px; height: 24px; margin-top: 0; }
+  .vutes-room .vu-feedback { border-radius: 14px; padding: 14px; }
+  .vutes-room .vu-feedback .vu-btn { min-height: 52px; padding: 10px 18px; }
+
+  /* --- Summary = bottom-sheet drawer, never a giant card --- */
+  .vutes-room .vu-summary-backdrop {
+    display: block; position: fixed; inset: 0; z-index: 190;
+    background: rgba(10, 8, 24, 0.55); border: 0; cursor: pointer;
+  }
+  .vutes-room .vu-summary {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 200;
+    width: 100% !important; max-width: 100% !important; flex: none !important;
+    max-height: 84dvh; overflow-y: auto; overscroll-behavior: contain;
+    border-radius: 22px 22px 0 0; border-bottom: 0;
+    transform: translateY(106%); visibility: hidden;
+    transition: transform 0.28s ease, visibility 0.28s;
+    box-shadow: 0 -18px 44px rgba(10, 8, 24, 0.4);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .vutes-room .vu-summary.is-open { transform: none; visibility: visible; }
+  .vutes-room .vu-summary-strip {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    position: sticky; top: 0; z-index: 2; padding: 14px 16px !important;
+    font-size: 1.05rem;
+  }
+  .vutes-room .vu-summary-close {
+    display: inline-flex; align-items: center; justify-content: center;
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    width: 48px; height: 48px; border-radius: 50%; cursor: pointer;
+    border: 2px solid rgba(255,255,255,0.5); background: rgba(0,0,0,0.22);
+    color: #fff; touch-action: manipulation;
+  }
+  .vutes-room .vu-summary-body { padding: 16px 14px 18px !important; }
+  .vutes-room .vu-palette-scroll { height: auto; max-height: 44dvh; border-radius: 14px; }
+  .vutes-room .vu-palette { gap: 10px; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); }
+  .vutes-room .vu-cell { width: min(52px, 100%); min-height: 52px; font-size: 0.95rem; }
+  .vutes-room .vu-summary-nav {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px;
+  }
+  .vutes-room .vu-summary-nav .vu-btn { min-height: 52px; width: 100%; }
+  @media (prefers-reduced-motion: reduce) {
+    .vutes-room .vu-summary { transition: none; }
+    .vutes-room .vu-phone-bar-fill { transition: none; }
+  }
+
+  /* --- ONE action row: Prev | Flag | Save/Score | Next | Finish.
+     52px targets, one calm bar, no rainbow 8-button grid. Timer lives
+     in the head; First/Last live in the drawer. --- */
+  .vutes-room .vu-exam-foot {
+    border-radius: 0; padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+  .vutes-room .vu-exam-foot-inner {
+    display: grid !important; grid-template-columns: repeat(5, 1fr);
+    gap: 6px !important;
+  }
+  .vutes-room .vu-foot-group, .vutes-room .vu-foot-nav,
+  .vutes-room .vu-foot-right { display: contents !important; }
+  .vutes-room .vu-exam-foot .vu-btn,
+  .vutes-room .vu-exam-foot .vu-score-chip {
+    width: 100%; min-height: 52px; padding: 8px 2px; border-radius: 12px;
+    font-size: 0.85rem; gap: 3px; border-width: 1px;
+  }
+  .vutes-room .vu-foot-prev { order: 1; }
+  .vutes-room .vu-foot-flag { order: 2; }
+  .vutes-room .vu-foot-save { order: 3; }
+  .vutes-room .vu-foot-next { order: 4; }
+  .vutes-room .vu-foot-finish { order: 5; }
+  .vutes-room .vu-foot-first, .vutes-room .vu-foot-last,
+  .vutes-room .vu-foot-time { display: none !important; }
+  .demo-exam-toast-stack.is-exam { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  .demo-exam-autosave-pill { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+
+  /* Entry/select on phone: roomy mode cards, full-width actions. */
+  .vu-radio-card { padding: 16px !important; border-radius: 18px !important; }
+}
+@media (max-width: 380px) {
+  .vutes-room .vu-exam-foot .vu-btn { font-size: 0.8rem; }
+  .vutes-room .vu-phone-bar-count { font-size: 0.78rem; }
+  .vutes-room .vu-phone-summary-btn { padding: 8px 10px; font-size: 0.85rem; }
+  .vutes-room .vu-save-exit { padding: 8px 10px; font-size: 0.8rem; }
+}
