@@ -24,7 +24,9 @@ import {
   ArrowRight,
   ChevronDown,
   Zap,
-  Flame
+  Flame,
+  X,
+  GraduationCap
 } from 'lucide-react';
 import { mcqSets } from '../data/mcqs';
 import { subjectiveSets } from '../data/subjective';
@@ -42,6 +44,38 @@ import {
   QuizShell
 } from '../components/quiz';
 import type { NavigatorItem, QuizOptionState } from '../components/quiz';
+
+
+// Highlighted Demo Exam banner for MCQ subject pages — many students land
+// here directly from YouTube; point them at the VUTES-style demo exam.
+// Dismissible for the session so it never nags.
+const DemoExamBanner: React.FC<{ courseCode: string }> = ({ courseCode }) => {
+  const [dismissed, setDismissed] = useState(() => {
+    try { return sessionStorage.getItem('demo-exam-banner-dismissed') === '1'; } catch { return false; }
+  });
+  if (dismissed) return null;
+  return (
+    <section aria-label="Demo Exam" className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-700 via-blue-800 to-[#0D1B2A] text-white shadow-lg shadow-blue-900/25 ring-2 ring-amber-300/70">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-3 px-4 py-4 sm:px-6">
+        <div className="flex items-start gap-3 min-w-0 flex-1">
+          <span className="shrink-0 rounded-xl bg-amber-300 text-[#0D1B2A] p-2"><GraduationCap className="h-6 w-6" aria-hidden="true" /></span>
+          <div className="min-w-0">
+            <p className="font-extrabold text-sm sm:text-base leading-snug">🎯 Demo Exam added — 269,224 MCQs, 435 subjects!</p>
+            <p className="text-xs sm:text-sm text-blue-100 leading-snug mt-0.5">Real VUTES-style paper attend karna hai? {courseCode} समेत har subject ka timed Demo Exam, Full Practice aur Instant Feedback — bilkul free.</p>
+          </div>
+        </div>
+        <a href="/mcqs" className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-300 px-5 font-extrabold text-sm text-[#0D1B2A] transition hover:bg-amber-200">
+          Demo Exam Attend Karein <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </a>
+      </div>
+      <button type="button" aria-label="Dismiss Demo Exam banner"
+        onClick={() => { setDismissed(true); try { sessionStorage.setItem('demo-exam-banner-dismissed', '1'); } catch { /* private mode */ } }}
+        className="absolute right-1.5 top-1.5 inline-flex h-9 w-9 items-center justify-center rounded-full text-blue-100 hover:bg-white/15 hover:text-white cursor-pointer">
+        <X className="h-4 w-4" aria-hidden="true" />
+      </button>
+    </section>
+  );
+};
 
 interface MCQsPageProps {
   activeSetId: string | null;
@@ -961,6 +995,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
       </section>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+        <DemoExamBanner courseCode={activeSet.courseCode} />
         {/* Streamlined Single-Row Studio Control Bar */}
         <section className="bg-white rounded-2xl border border-[#E5E0D5] p-3 sm:p-4 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
           {/* Study Mode Segmented Switcher */}

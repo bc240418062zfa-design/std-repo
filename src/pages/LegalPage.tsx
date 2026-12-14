@@ -13,7 +13,8 @@ export type LegalVariant = 'privacy-policy' | 'terms' | 'contact';
 const CONTACT_EMAIL = 'hr@mihora.tech';
 const EFFECTIVE = '14 December 2026';
 
-interface Section { title: string; paragraphs: string[]; }
+interface Section { title: string; paragraphs: string[]; bullets?: string[]; table?: { head: string[]; rows: string[][] }; }
+const slugify = (t: string) => t.toLowerCase().replace(/^\d+\.\s*/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const PRIVACY: Section[] = [
   { title: '1. What this website is', paragraphs: [
@@ -32,11 +33,20 @@ const PRIVACY: Section[] = [
     'Google Analytics (usage statistics, cookies); GitHub Pages (website hosting); Cloudflare (review submission backend and storage); Google Drive and Hugging Face (study-file hosting — opening or downloading a file connects you to those services, which have their own privacy policies); YouTube (some pages link to videos). Student-offer cards link to third-party merchants; their sites have their own policies.',
   ]},
   { title: '5. Cookies', paragraphs: [
-    'Google Analytics sets cookies to measure visits. You can block or delete cookies in your browser settings; the website will still work. We do not use advertising cookies.',
-  ]},
+    'Google Analytics sets cookies to measure visits. You can block or delete cookies in your browser settings; the website will still work. We do not use advertising cookies. The cookies you may see are:',
+  ], table: { head: ['Cookie', 'Set by', 'Purpose', 'Typical life'], rows: [
+    ['_ga', 'Google Analytics', 'Distinguishes visitors for usage statistics', 'Up to 2 years'],
+    ['_ga_<id>', 'Google Analytics', 'Persists session state for the measurement ID', 'Up to 2 years'],
+    ['Theme / exam progress', 'This website (local storage)', 'Remembers your theme and unfinished demo-exam progress on your device', 'Until you clear browser data'],
+  ] } },
   { title: '6. Your choices and removal requests', paragraphs: [
     `If you submitted a review and want it removed, or you have any privacy question, email us at ${CONTACT_EMAIL} with the subject code and enough detail to identify the review. We will remove approved reviews on a verified request.`,
-  ]},
+  ], bullets: [
+    'Step 1 — Email hr@mihora.tech from any address; no account or form is needed.',
+    'Step 2 — Include the subject code (for example CS101), the approximate submission date, and the name you used, if any.',
+    'Step 3 — We verify the review matches, remove it from the website and backend, and confirm by reply. We aim to complete verified removals within 7 days.',
+    'Analytics: you can opt out any time by blocking cookies or using a browser with tracking protection; the website keeps working.',
+  ] },
   { title: '7. Children', paragraphs: [
     'This website is intended for university students. We do not knowingly collect personal information from children.',
   ]},
@@ -44,7 +54,7 @@ const PRIVACY: Section[] = [
     'If how the website works changes, we will update this page and its effective date. Continued use of the website after a change means you accept the updated policy.',
   ]},
   { title: '9. Data retention and security', paragraphs: [
-    'Approved reviews remain published until removed on request or moderation. Rejected/spam submissions may be deleted. Hashed IP values are kept only for spam prevention and are not used to identify individuals. Analytics data is retained according to Google Analytics settings. We use reputable providers (GitHub Pages, Cloudflare, Google) and HTTPS; no method of transmission or storage is 100% secure, so please never submit sensitive personal information in a review.',
+    'Approved reviews remain published until removed on request or moderation. Pending submissions awaiting a decision are normally reviewed within a few days; rejected and spam submissions are deleted from the backend within 90 days. Hashed IP values are kept only for spam prevention, alongside the submission they belong to, and are not used to identify individuals. Analytics data is retained according to Google Analytics settings. We use reputable providers (GitHub Pages, Cloudflare, Google) and HTTPS; no method of transmission or storage is 100% secure, so please never submit sensitive personal information in a review.',
   ]},
   { title: '10. Legal notices', paragraphs: [
     'Privacy, copyright, and other legal notices must be sent to hr@mihora.tech with specific evidence (exact URLs and the right or rule affected) so we can act quickly. See our Terms of Use for the full takedown and counter-notice procedure.',
@@ -83,6 +93,7 @@ const TERMS: Section[] = [
   { title: '10. Copyright, DMCA-style takedown and counter-notice', paragraphs: [
     'We respect intellectual property and expect our users and contributors to do the same. If you believe material on this website infringes your copyright, send a notice to hr@mihora.tech containing: (a) identification of the copyrighted work; (b) the exact URL(s) of the material on study.mihora.tech; (c) your name and contact email; (d) a statement that you have a good-faith belief the use is not authorised by the copyright owner, its agent, or the law; (e) a statement, under penalty of perjury where applicable, that the information is accurate and you are the owner or authorised to act for the owner; and (f) your physical or electronic signature. Notices missing these elements may not be actionable.',
     'On receiving a complete, valid notice we will expeditiously remove or disable access to the identified material and, where the material was user-submitted, notify the submitter where contact details exist. Counter-notice: if you believe your material was removed by mistake or misidentification, email hr@mihora.tech with your identification of the removed material and its former URL, a statement under penalty of perjury that you have a good-faith belief it was removed by mistake, your name, address, phone and email, and your consent to the jurisdiction of the courts of Pakistan. We may restore the material after 10–14 business days unless the original complainant informs us they have filed a court action.',
+    'Designated contact for copyright notices: MIHORA VU Study, Attn: Copyright Notices, hr@mihora.tech. Email is the fastest route — postal notices cannot be processed. Put \'Copyright notice\' in the subject line with the exact URL(s) so your notice is prioritised.',
     'Repeat infringers: accounts/submitters who repeatedly submit infringing material will have their submissions rejected and may be blocked from submitting. Knowingly false or bad-faith takedown notices — including notices sent to harm a competitor rather than to protect a genuine right — may expose the sender to liability for damages, and we reserve the right to publish or forward such notices to the affected party and to our hosting providers as evidence.',
   ]},
   { title: '11. Good-faith reporting channel', paragraphs: [
@@ -153,10 +164,19 @@ export const LegalPage: React.FC<{ variant: LegalVariant; onNavigateHome: () => 
         title={v.title}
         description={v.description}
       />
+      <nav aria-label="On this page" className="bg-white rounded-2xl border border-[#E5E0D5] p-5">
+        <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">On this page</p>
+        <ol className="grid sm:grid-cols-2 gap-x-6 gap-y-1.5 text-sm">
+          {v.sections.map((sec) => (
+            <li key={sec.title}><a href={`#${slugify(sec.title)}`} className="inline-flex min-h-[32px] items-center text-blue-700 font-medium hover:underline">{sec.title}</a></li>
+          ))}
+        </ol>
+        <p className="mt-3 text-xs text-slate-500">Last updated: {EFFECTIVE}</p>
+      </nav>
       <div className="space-y-6 text-sm text-slate-600 leading-relaxed">
         {v.sections.map((sec) => (
-          <ScrollReveal key={sec.title} direction="up" distance={14} className="bg-white rounded-2xl border border-[#E5E0D5] p-6 space-y-2.5">
-            <h2 className="text-base sm:text-lg font-bold text-slate-900">{sec.title}</h2>
+          <ScrollReveal key={sec.title} direction="up" distance={14} className="bg-white rounded-2xl border border-[#E5E0D5] p-6 space-y-2.5 scroll-mt-28">
+            <h2 id={slugify(sec.title)} className="text-base sm:text-lg font-bold text-slate-900 scroll-mt-28">{sec.title}</h2>
             {sec.paragraphs.map((p, i) => (
               <p key={i}>
                 {p.split(CONTACT_EMAIL).map((part, j, arr) => (
@@ -169,6 +189,19 @@ export const LegalPage: React.FC<{ variant: LegalVariant; onNavigateHome: () => 
                 ))}
               </p>
             ))}
+            {sec.bullets && (
+              <ul className="list-disc pl-5 space-y-1.5">
+                {sec.bullets.map((b) => <li key={b}>{b}</li>)}
+              </ul>
+            )}
+            {sec.table && (
+              <div className="overflow-x-auto pt-1">
+                <table className="w-full text-left text-xs sm:text-sm border-collapse">
+                  <thead><tr>{sec.table.head.map((h) => <th key={h} className="border-b border-[#E5E0D5] py-2 pr-3 font-bold text-slate-800">{h}</th>)}</tr></thead>
+                  <tbody>{sec.table.rows.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} className="border-b border-[#F0EBDF] py-2 pr-3 align-top">{c}</td>)}</tr>)}</tbody>
+                </table>
+              </div>
+            )}
           </ScrollReveal>
         ))}
       </div>
