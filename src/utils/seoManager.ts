@@ -365,6 +365,17 @@ export function syncRouteSeo({
     desc = 'VU solved past papers 2026: Moaaz & Waqar Siddhu midterm and final term papers, repeat MCQs and subjective solutions for all 455 courses, free to download.';
     canonicalPath = '/past-papers';
     breadcrumbs.push({ name: 'Past Papers', item: `${BASE_URL}/past-papers` });
+  } else if (page === 'student-offers') {
+    title = 'Student Discounts 2026 — 592 Free Software, AI Tools & .edu Email Offers | MIHORA VU';
+    desc = '592 verified student discounts in one place: free software, AI tools, GitHub Student Pack offers, design apps and shopping discounts claimable with your student (.edu) email. For VU and all students.';
+    canonicalPath = '/student-offers';
+    breadcrumbs.push({ name: 'Student Offers', item: `${BASE_URL}/student-offers` });
+    graphNodes.push({
+      '@type': 'CollectionPage',
+      '@id': `${BASE_URL}/student-offers#collection`,
+      name: 'Student Discounts & Free Tools Directory',
+      description: desc
+    });
   } else if (page === 'assignment-guide') {
     title = 'VU Assignment Solution 2026 – All Courses Solved';
     desc = 'VU assignment solution 2026: verified Assignment 1 & 2 solutions, GDB and quiz files for all 455 courses — free on MIHORA VU, Turnitin-safe under 19%.';
