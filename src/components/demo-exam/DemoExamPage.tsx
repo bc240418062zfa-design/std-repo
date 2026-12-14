@@ -844,7 +844,10 @@ export function DemoExamPage({
 
   return (
     <div className={inExamRoom ? 'mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-2 py-3 sm:px-4 sm:py-4' : 'mx-auto w-full max-w-7xl px-3 py-6 sm:px-4'}>
-      {/* MIHORA shell header — hidden inside the exam room */}
+      {/* MIHORA shell header — hidden inside the exam room; sr-only h1 keeps one heading in the document */}
+      {inExamRoom && (
+        <h1 className="sr-only">VU Demo Exam — Practice MCQs Like the Real VUTES Paper</h1>
+      )}
       {!inExamRoom && (
       <header className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
@@ -913,11 +916,11 @@ export function DemoExamPage({
             </div>
             <form className="vu-card-pad" style={{ padding: '28px 25px' }}
               onSubmit={(e) => { e.preventDefault(); handleLogin(); }}>
-              <label htmlFor="demo-exam-username" className="sr-only">Username</label>
+              <label htmlFor="demo-exam-username" className="vu-field-label">Username</label>
               <input id="demo-exam-username" className="vu-input" type="text"
                 value={username} onChange={(e) => setUsername(e.target.value)}
                 placeholder="GUEST" autoComplete="username" style={{ marginBottom: 16 }} />
-              <label htmlFor="demo-exam-password" className="sr-only">Password</label>
+              <label htmlFor="demo-exam-password" className="vu-field-label">Password</label>
               <input id="demo-exam-password" className="vu-input" type="password"
                 value={password} onChange={(e) => setPassword(e.target.value)}
                 placeholder="anything" autoComplete="off" style={{ marginBottom: 14 }} />
@@ -950,16 +953,16 @@ export function DemoExamPage({
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
               Welcome, <strong>{username}</strong>. Choose the subject to begin:
             </p>
-            <label htmlFor="demo-exam-search" className="sr-only">Search subject code or title</label>
+            <label htmlFor="demo-exam-search" className="mt-5 block text-sm font-extrabold text-slate-950 dark:text-white">Search subject code or title</label>
             <input id="demo-exam-search" type="search" value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search subject code..."
-              className="mt-5 min-h-[48px] w-full rounded-xl border-2 border-slate-200 bg-white px-4 text-[16px] text-slate-900 sm:text-[15px] outline-none focus:border-[#6b39c6] focus:ring-4 focus:ring-[#6b39c6]/15 dark:border-slate-700 dark:bg-slate-900 dark:text-white" />
-            <label htmlFor="demo-exam-subject" className="sr-only">Subject</label>
+              className="mt-2 min-h-[48px] w-full rounded-xl border-2 border-slate-200 bg-white px-4 text-[16px] text-slate-900 sm:text-[15px] outline-none focus:border-[#6b39c6] focus:ring-4 focus:ring-[#6b39c6]/15 dark:border-slate-700 dark:bg-slate-900 dark:text-white" />
+            <label htmlFor="demo-exam-subject" className="mt-4 block text-sm font-extrabold text-slate-950 dark:text-white">Subject</label>
             <select id="demo-exam-subject" value={selectedInFiltered ? selectedCode : ''}
               disabled={subjects.length === 0} aria-busy={subjects.length === 0 && !subjectsError}
               onChange={(e) => setSelectedCode(e.target.value)}
-              className="mt-3 min-h-[48px] w-full rounded-xl border-2 border-slate-200 bg-white px-4 text-[16px] text-slate-900 sm:text-[15px] outline-none focus:border-[#6b39c6] focus:ring-4 focus:ring-[#6b39c6]/15 dark:border-slate-700 dark:bg-slate-900 dark:text-white">
+              className="mt-2 min-h-[48px] w-full rounded-xl border-2 border-slate-200 bg-white px-4 text-[16px] text-slate-900 sm:text-[15px] outline-none focus:border-[#6b39c6] focus:ring-4 focus:ring-[#6b39c6]/15 dark:border-slate-700 dark:bg-slate-900 dark:text-white">
               {subjects.length === 0 && (
                 <option value="">
                   {subjectsError ? 'Could not load subjects — check your connection' : 'Loading subjects...'}
@@ -983,7 +986,7 @@ export function DemoExamPage({
               </p>
             )}
             <fieldset className="mt-5">
-              <legend className="sr-only">Exam type</legend>
+              <legend className="text-sm font-extrabold text-slate-950 dark:text-white">Exam type</legend>
               <div className="flex flex-wrap gap-3">
                 {(['midterm', 'finalterm'] as DemoExamTerm[]).map((t) => (
                   <label key={t}

@@ -1614,7 +1614,13 @@ export function prerenderAllRoutes() {
     let pageHtml = baseHtml;
 
     // 1. Replace Title
-    pageHtml = pageHtml.replace(/<title>.*?<\/title>/i, `<title>${route.title}</title>`);
+    pageHtml = pageHtml.replace(/<title>.*?<\/title>/i, `<title>${route.title.replace(/&/g, '&amp;')}</title>`);
+
+    // 1B. Hreflang alternates must self-reference this route, not the homepage
+    pageHtml = pageHtml.replace(
+      /<link\s+rel="alternate"\s+href=".*?"\s+hreflang="(en-PK|x-default)"\s*\/?>/gi,
+      `<link rel="alternate" href="${route.canonical}" hreflang="$1" />`
+    );
 
     // 2. Replace Meta Description
     pageHtml = pageHtml.replace(

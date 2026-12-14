@@ -2031,3 +2031,13 @@ html.dark textarea:focus-visible { box-shadow: 0 0 0 3px rgba(96,165,250,.35); }
 .dark select option { background-color: #0F1B2E; color: #E8EEF7; }
 .dark .placeholder-slate-400::placeholder { color: #7C8DA6; }
 .dark .placeholder-slate-500::placeholder { color: #8494AC; }
+
+/* Wave 4 dark leftovers: focus/hover surfaces + gradient stops the shim missed.
+   focus:bg-white made typed search text near-white on white in dark (3 pages). */
+.dark .focus\:bg-white:focus { background-color: #0F1B2E; }
+.dark .hover\:bg-white:hover { background-color: #16233A; }
+.dark .hover\:text-\[\#0D1B2A\]:hover { color: #E8EEF7; }
+.dark .to-\[\#FAF8F4\] { --tw-gradient-to: #0A1328; }
+.dark .via-white\/95 { --tw-gradient-via: #0F1B2E; }
+.dark .from-\[\#F7F9FC\] { --tw-gradient-from: #070D1A; }
+.dark .via-\[\#F7F9FC\]\/80 { --tw-gradient-via: rgba(7, 13, 26, 0.8); }

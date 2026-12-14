@@ -618,7 +618,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                           role="tab"
                           aria-selected={active}
                           onClick={() => setTermFilter(tab.id)}
-                          className={`relative px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                          className={`relative min-h-[44px] px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                             active ? 'text-[#0D1B2A]' : 'text-slate-300 hover:text-white'
                           }`}
                         >
@@ -776,7 +776,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                           onClick={(e) => handleCopyShareLink(set.id, e)}
                           title="Copy shareable subject link"
                           aria-label={`Copy shareable link for ${set.courseCode}`}
-                          className={`p-2.5 rounded-xl border transition-colors cursor-pointer shrink-0 ${
+                          className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center p-2.5 rounded-xl border transition-colors cursor-pointer shrink-0 ${
                             isCopied
                               ? 'bg-emerald-50 border-emerald-300 text-emerald-700'
                               : 'bg-[#FAF8F4] hover:bg-[#F3EFE6] border-[#E5E0D5] text-slate-500 hover:text-[#0D1B2A]'
@@ -946,7 +946,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
               </div>
               <div className="min-w-0 space-y-1">
                 <h1
-                  className="text-xl sm:text-3xl font-semibold tracking-tight text-white leading-tight truncate"
+                  className="text-xl sm:text-3xl font-semibold tracking-tight text-white leading-tight break-words"
                   style={{ textWrap: 'balance' }}
                 >
                   {activeSet.courseTitle}
@@ -1030,7 +1030,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                       setTopicFilter(e.target.value);
                       setCurrentIndex(0);
                     }}
-                    className="celestial-input h-11 appearance-none pl-3 pr-8 text-xs rounded-xl text-slate-800 font-semibold cursor-pointer max-w-[175px] truncate"
+                    className="celestial-input h-11 appearance-none pl-3 pr-8 text-base sm:text-xs rounded-xl text-slate-800 font-semibold cursor-pointer max-w-[175px] truncate"
                     aria-label="Filter by topic"
                   >
                     <option value="ALL">All Topics ({activeSet.questions.length})</option>
@@ -1056,7 +1056,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                       setPracticeFilter(e.target.value as PracticeFilter);
                       setCurrentIndex(0);
                     }}
-                    className="celestial-input h-11 appearance-none pl-3 pr-8 text-xs rounded-xl text-slate-800 font-semibold cursor-pointer"
+                    className="celestial-input h-11 appearance-none pl-3 pr-8 text-base sm:text-xs rounded-xl text-slate-800 font-semibold cursor-pointer"
                     aria-label="Filter by practice status"
                   >
                     <option value="all">All ({activeStats.total})</option>

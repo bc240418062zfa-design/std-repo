@@ -36,7 +36,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ duration: 0.2 }}
-            className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-[#DDD6C8] overflow-hidden text-slate-900 relative"
+            className="w-full max-w-md max-h-[90dvh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-[#DDD6C8] text-slate-900 relative"
           >
             {/* Ink Navy Header */}
             <div className="relative bg-[#0D1B2A] text-white px-6 py-4 flex items-center justify-between gap-3 border-b border-white/10">

@@ -174,7 +174,7 @@ export const MidtermViewerPage: React.FC<MidtermViewerPageProps> = ({
             <div className="flex items-center gap-2.5 flex-wrap shrink-0">
               <button
                 onClick={() => onDownloadMidtermFile(midtermItem)}
-                className="px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs rounded-xl transition-colors flex items-center gap-1.5 shadow-md cursor-pointer"
+                className="min-h-[44px] px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs rounded-xl transition-colors flex items-center gap-1.5 shadow-md cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 Download PDF
@@ -182,7 +182,7 @@ export const MidtermViewerPage: React.FC<MidtermViewerPageProps> = ({
 
               <button
                 onClick={handleCopyLink}
-                className="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white text-xs font-semibold rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[44px] px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white text-xs font-semibold rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer"
               >
                 {copiedLink ? <Check className="w-4 h-4 text-emerald-400" /> : <Share2 className="w-4 h-4" />}
                 {copiedLink ? 'Link Copied!' : 'Share'}
@@ -191,7 +191,7 @@ export const MidtermViewerPage: React.FC<MidtermViewerPageProps> = ({
               {companionItem && (
                 <button
                   onClick={() => onOpenMidtermFile(companionItem.filename)}
-                  className="px-3 py-2 bg-amber-500/10 hover:bg-amber-500 text-amber-300 hover:text-slate-950 text-xs font-semibold rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[44px] px-3 py-2 bg-amber-500/10 hover:bg-amber-500 text-amber-300 hover:text-slate-950 text-xs font-semibold rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
                   <BookOpen className="w-4 h-4" />
                   View {companionItem.type === 'OBJECTIVE' ? 'MCQs Set' : 'Subjective Set'}
@@ -212,8 +212,9 @@ export const MidtermViewerPage: React.FC<MidtermViewerPageProps> = ({
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => setIsFullscreen(!isFullscreen)}
-                    className="hover:text-white transition-colors cursor-pointer"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg hover:text-white transition-colors cursor-pointer"
                     title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
+                    aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
                   >
                     {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
                   </button>
@@ -221,11 +222,12 @@ export const MidtermViewerPage: React.FC<MidtermViewerPageProps> = ({
               </div>
 
               {/* PDF Preview Iframe */}
-              <div className={`relative w-full ${isFullscreen ? 'fixed inset-0 z-50 bg-slate-950' : 'h-[600px] sm:h-[680px]'}`}>
+              <div className={`relative w-full ${isFullscreen ? 'fixed inset-0 z-50 bg-slate-950' : 'h-[60dvh] min-h-[420px] max-h-[820px] sm:h-[680px] sm:max-h-none'}`}>
                 {isFullscreen && (
                   <button
                     onClick={() => setIsFullscreen(false)}
-                    className="absolute top-4 right-4 z-50 p-2 bg-slate-900/80 hover:bg-slate-800 text-white rounded-lg border border-slate-700"
+                    className="absolute top-4 right-4 z-50 inline-flex min-h-[44px] min-w-[44px] items-center justify-center p-2 bg-slate-900/80 hover:bg-slate-800 text-white rounded-lg border border-slate-700"
+                    aria-label="Exit fullscreen"
                   >
                     <Minimize2 className="w-5 h-5" />
                   </button>

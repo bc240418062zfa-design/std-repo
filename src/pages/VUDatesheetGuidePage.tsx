@@ -104,7 +104,7 @@ export const VUDatesheetGuidePage: React.FC<VUDatesheetGuidePageProps> = ({ onNa
           href="https://datesheet.vu.edu.pk"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0D1B2A] hover:bg-amber-700 text-white font-bold text-xs shrink-0 shadow-xs transition-colors whitespace-nowrap"
+          className="inline-flex min-h-[44px] items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0D1B2A] hover:bg-amber-700 text-white font-bold text-xs shrink-0 shadow-xs transition-colors whitespace-nowrap"
         >
           <span>Official Datesheet Portal</span>
           <ExternalLink className="w-3.5 h-3.5" />

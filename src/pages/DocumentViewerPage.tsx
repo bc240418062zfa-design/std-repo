@@ -520,7 +520,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
             <button
               type="button"
               onClick={handleCopyShareLink}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex min-h-[44px] items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
             >
               {copiedLink ? (
                 <>
@@ -540,7 +540,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                 href={driveViewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#132238] hover:bg-white/10 border border-white/15 text-slate-200 text-xs font-semibold transition-colors whitespace-nowrap"
+                className="inline-flex min-h-[44px] items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#132238] hover:bg-white/10 border border-white/15 text-slate-200 text-xs font-semibold transition-colors whitespace-nowrap"
               >
                 <ExternalLink className="w-3.5 h-3.5 text-sky-300" />
                 <span>Open in New Tab</span>
@@ -580,6 +580,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                 }}
                 className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-lg bg-white hover:bg-slate-100 border border-[#DDD6C8] text-slate-700 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
                 title="Reload document preview"
+                aria-label="Reload document preview"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Reload</span>

@@ -125,7 +125,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             <select
               value={filters.course}
               onChange={(e) => onFilterChange({ ...filters, course: e.target.value })}
-              className="h-12 w-full xl:w-auto xl:max-w-[220px] appearance-none celestial-input text-slate-800 text-xs font-semibold rounded-xl pl-3 pr-8 cursor-pointer truncate"
+              className="h-12 w-full xl:w-auto xl:max-w-[220px] appearance-none celestial-input text-slate-800 text-base sm:text-xs font-semibold rounded-xl pl-3 pr-8 cursor-pointer truncate"
               aria-label="Filter by course"
             >
               <option value="">All Courses ({courses.length})</option>
@@ -143,7 +143,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             <select
               value={filters.type}
               onChange={(e) => onFilterChange({ ...filters, type: e.target.value })}
-              className="h-12 w-full xl:w-auto appearance-none celestial-input text-slate-800 text-xs font-semibold rounded-xl pl-3 pr-8 cursor-pointer truncate"
+              className="h-12 w-full xl:w-auto appearance-none celestial-input text-slate-800 text-base sm:text-xs font-semibold rounded-xl pl-3 pr-8 cursor-pointer truncate"
               aria-label="Filter by type"
             >
               {resourceTypes.map((t) => (
@@ -160,7 +160,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             <select
               value={filters.format}
               onChange={(e) => onFilterChange({ ...filters, format: e.target.value })}
-              className="h-12 w-full xl:w-auto appearance-none celestial-input text-slate-800 text-xs font-semibold rounded-xl pl-3 pr-8 cursor-pointer truncate"
+              className="h-12 w-full xl:w-auto appearance-none celestial-input text-slate-800 text-base sm:text-xs font-semibold rounded-xl pl-3 pr-8 cursor-pointer truncate"
               aria-label="Filter by format"
             >
               {formats.map((f) => (

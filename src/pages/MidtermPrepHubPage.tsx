@@ -184,7 +184,7 @@ export const MidtermPrepHubPage: React.FC<MidtermPrepHubPageProps> = ({
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 cursor-pointer"
+                className="absolute right-1 top-1/2 -translate-y-1/2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center p-2.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 cursor-pointer"
                 aria-label="Clear search"
               >
                 <X className="w-4 h-4" />
@@ -234,7 +234,7 @@ export const MidtermPrepHubPage: React.FC<MidtermPrepHubPageProps> = ({
             <select
               value={selectedPrefix}
               onChange={(e) => setSelectedPrefix(e.target.value)}
-              className="h-9 px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:border-blue-700 focus:outline-none cursor-pointer"
+              className="h-11 px-3 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-xs font-semibold text-slate-800 focus:border-blue-700 focus:outline-none cursor-pointer"
               aria-label="Filter by course code prefix"
             >
               {prefixes.map((p) => (
@@ -247,7 +247,7 @@ export const MidtermPrepHubPage: React.FC<MidtermPrepHubPageProps> = ({
             <select
               value={selectedFaculty}
               onChange={(e) => setSelectedFaculty(e.target.value)}
-              className="h-9 px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:border-blue-700 focus:outline-none cursor-pointer max-w-[240px]"
+              className="h-11 px-3 rounded-xl bg-slate-50 border border-slate-200 text-base sm:text-xs font-semibold text-slate-800 focus:border-blue-700 focus:outline-none cursor-pointer max-w-[240px]"
               aria-label="Filter by faculty"
             >
               {faculties.map((f) => (
@@ -266,7 +266,7 @@ export const MidtermPrepHubPage: React.FC<MidtermPrepHubPageProps> = ({
                   setSelectedFaculty('ALL');
                   setSelectedPrefix('ALL');
                 }}
-                className="h-9 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-semibold cursor-pointer transition-colors"
+                className="min-h-[44px] px-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-semibold cursor-pointer transition-colors"
               >
                 Reset
               </button>

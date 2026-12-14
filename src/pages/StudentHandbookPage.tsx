@@ -913,7 +913,7 @@ export const StudentHandbookPage: React.FC<StudentHandbookPageProps> = ({
                                     href={link.url}
                                     target={link.url.startsWith('http') ? '_blank' : '_self'}
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-colors shadow-2xs"
+                                    className="inline-flex min-h-[44px] items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-colors shadow-2xs"
                                   >
                                     <span>{link.label}</span>
                                     <ExternalLink className="w-3 h-3 text-blue-300" />
