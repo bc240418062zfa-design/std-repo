@@ -36,6 +36,7 @@ const SecurityPage = lazy(() => import('./pages/SecurityPage').then((m) => ({ de
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const SitemapPage = lazy(() => import('./pages/SitemapPage').then((m) => ({ default: m.SitemapPage })));
 const DisclaimerPage = lazy(() => import('./pages/DisclaimerPage').then((m) => ({ default: m.DisclaimerPage })));
+const LegalPage = lazy(() => import('./pages/LegalPage').then((m) => ({ default: m.LegalPage })));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 const PassingSimulatorPage = lazy(() => import('./pages/PassingSimulatorPage').then((m) => ({ default: m.PassingSimulatorPage })));
 const StudentHandbookPage = lazy(() => import('./pages/StudentHandbookPage').then((m) => ({ default: m.StudentHandbookPage })));
@@ -135,6 +136,9 @@ export type AppPage =
   | 'about' 
   | 'sitemap' 
   | 'disclaimer'
+  | 'privacy-policy'
+  | 'terms'
+  | 'contact'
   | 'not-found';
 
 const pagePathMap: Record<AppPage, string> = {
@@ -162,6 +166,9 @@ const pagePathMap: Record<AppPage, string> = {
   about: '/about',
   sitemap: '/sitemap',
   disclaimer: '/disclaimer',
+  'privacy-policy': '/privacy-policy',
+  terms: '/terms',
+  contact: '/contact',
   // No canonical path of its own; only reached for unmatched URLs.
   'not-found': '/'
 };
@@ -235,7 +242,10 @@ function getPageFromPath(): AppPage {
   if (pathname === '/security' || pathname === '/privacy') return 'security';
   if (pathname === '/about' || pathname === '/mission') return 'about';
   if (pathname === '/sitemap') return 'sitemap';
-  if (pathname === '/disclaimer' || pathname === '/terms') return 'disclaimer';
+  if (pathname === '/disclaimer') return 'disclaimer';
+  if (pathname === '/privacy-policy') return 'privacy-policy';
+  if (pathname === '/terms' || pathname === '/terms-of-use') return 'terms';
+  if (pathname === '/contact' || pathname === '/contact-us') return 'contact';
 
   // Backward compatibility with legacy hash
   const hash = window.location.hash.toLowerCase();
@@ -2716,6 +2726,16 @@ export default function App() {
           />
         )}
 
+        {currentPage === 'privacy-policy' && (
+          <LegalPage variant="privacy-policy" onNavigateHome={() => handleNavigate('home')} />
+        )}
+        {currentPage === 'terms' && (
+          <LegalPage variant="terms" onNavigateHome={() => handleNavigate('home')} />
+        )}
+        {currentPage === 'contact' && (
+          <LegalPage variant="contact" onNavigateHome={() => handleNavigate('home')} />
+        )}
+
         {/* 7. Page: Branded 404 — Page Not Found (unknown URLs land here) */}
         {currentPage === 'not-found' && (
           <NotFoundPage
@@ -3076,6 +3096,24 @@ export default function App() {
                       Academic Notice &amp; Disclaimer
                     </a>
                   </li>
+                  {([
+                    ['/privacy-policy', 'privacy-policy', 'Privacy Policy'],
+                    ['/terms', 'terms', 'Terms of Use'],
+                    ['/contact', 'contact', 'Contact Us'],
+                  ] as const).map(([href, page, label]) => (
+                    <li key={href}>
+                      <a
+                        href={href}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleNavigate(page);
+                        }}
+                        className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
+                      >
+                        {label}
+                      </a>
+                    </li>
+                  ))}
                   <li>
                     <a
                       href="/sitemap.xml"

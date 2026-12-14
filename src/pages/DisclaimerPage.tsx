@@ -72,7 +72,7 @@ export const DisclaimerPage: React.FC<DisclaimerPageProps> = ({ onNavigateHome, 
           {
             title: '4. Takedown & Copyright Notice Procedure',
             paragraphs: [
-              'If you are an educator, author, or copyright holder and believe any specific document should be removed or updated, please contact our administrative team via www.mihora.tech. We honor valid academic takedown requests expeditiously.'
+              'If you are an educator, author, or copyright holder and believe any specific document should be removed or updated, please email hr@mihora.tech with the page link. We honor valid academic takedown requests expeditiously.'
             ]
           }
         ].map((sec, idx) => (
