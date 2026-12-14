@@ -427,7 +427,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
               })()
             : null;
     return (
-      <section aria-label={isMidterm ? 'Midterm packs' : 'Finalterm packs'} className="space-y-4">
+      <section data-reveal aria-label={isMidterm ? 'Midterm packs' : 'Finalterm packs'} className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-2 px-1">
           <div>
             <h2 className="section-title">

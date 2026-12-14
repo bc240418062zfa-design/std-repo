@@ -18,6 +18,7 @@ import {
   AnimatedButton,
   SpotlightCard,
   FloatingScrollTop,
+  useScrollReveal,
   EASE_OUT_EXPO
 } from './components/MotionPrimitives';
 import { CelestialStarfield, CelestialOrbitalRings, CelestialDivider } from './components/CelestialBackdrop';
@@ -312,6 +313,7 @@ function getStudyGuideCodeFromPath(): string | null {
 }
 
 export default function App() {
+  useScrollReveal();
   const [currentPage, setCurrentPage] = useState<AppPage>(getPageFromPath);
   const [currentPathname, setCurrentPathname] = useState<string>(() =>
     typeof window !== 'undefined' ? window.location.pathname : '/'
@@ -2067,7 +2069,7 @@ export default function App() {
                 <CelestialDivider className="mt-12" />
 
                 {/* Scroll-Animated VU Student Toolkit Showcase */}
-                <section className="mt-12 sm:mt-16 space-y-6">
+                <section data-reveal className="mt-12 sm:mt-16 space-y-6">
                   <ScrollReveal direction="up" distance={18} className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                     <div>
                       <div className="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700">
@@ -2163,7 +2165,7 @@ export default function App() {
                 </section>
 
                 {/* Direct Exam & Policy Quick Answers (AEO Briefing) */}
-                <section aria-labelledby="aeo-briefing-heading" className="mt-12 space-y-5">
+                <section data-reveal aria-labelledby="aeo-briefing-heading" className="mt-12 space-y-5">
                   <ScrollReveal direction="up" distance={18} className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                     <div>
                       <div className="text-xs font-mono font-semibold uppercase tracking-wider text-amber-700">
@@ -2245,7 +2247,7 @@ export default function App() {
                 </section>
 
                 {/* Complete Exam Banks & Live Mids Directory (Non-Branded SEO/AEO Hub) */}
-                <section aria-labelledby="exam-banks-directory-heading" className="mt-12 space-y-5">
+                <section data-reveal aria-labelledby="exam-banks-directory-heading" className="mt-12 space-y-5">
                   <ScrollReveal direction="up" distance={18} className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                     <div>
                       <div className="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700">

@@ -265,13 +265,13 @@ export const AnimatedButton: React.FC<AnimatedButtonProps> = ({
 interface AnimatedCounterProps {
   value: number;
   /**
-   * @deprecated Counters no longer count up: a mid-animation glance
-   * (or a screenshot / prerender taken mid-count) showed a wrong,
-   * smaller number next to the correct headline figures. The final
-   * computed value now renders immediately and always — identical
-   * for prefers-reduced-motion, no-JS/prerender, and normal browsing,
-   * with no interrupted-animation state to get stuck in. The prop is
-   * kept only so existing call sites keep compiling.
+   * Count-up duration in ms (default 1100). Safety contract (14 Dec
+   * 2026 upscale): the EXACT value renders first (prerender / no-JS /
+   * reduced-motion always exact); the count-up runs once when the
+   * counter scrolls into view and always lands on the exact value —
+   * cleanup and completion both set the final figure, so no
+   * interrupted state can stick on a wrong number. Screen readers
+   * get the exact value via aria-label throughout.
    */
   duration?: number;
   suffix?: string;
@@ -281,16 +281,103 @@ interface AnimatedCounterProps {
 
 export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
   value,
+  duration = 1100,
   suffix = '',
   prefix = '',
   className = ''
-}) => (
-  <span className={`tabular-nums ${className}`}>
-    {prefix}
-    {value.toLocaleString()}
-    {suffix}
-  </span>
-);
+}) => {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [display, setDisplay] = useState(value);
+  const played = useRef(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || played.current) return;
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting) || played.current) return;
+        played.current = true;
+        io.disconnect();
+        const start = performance.now();
+        const tick = (now: number) => {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 4);
+          setDisplay(t >= 1 ? value : Math.round(value * eased));
+          if (t < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+      },
+      { threshold: 0.4 }
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+      setDisplay(value);
+    };
+  }, [value, duration]);
+
+  return (
+    <span
+      ref={ref}
+      className={`up-counter tabular-nums ${className}`}
+      aria-label={`${prefix}${value.toLocaleString()}${suffix}`}
+    >
+      <span aria-hidden="true">
+        {prefix}
+        {display.toLocaleString()}
+        {suffix}
+      </span>
+    </span>
+  );
+};
+
+/**
+ * Scroll-reveal engine (14 Dec 2026 upscale): observes every
+ * [data-reveal] / [data-reveal-stagger] element, adds .rv-init then
+ * .rv-in on first intersection. MutationObserver catches SPA route
+ * changes. No-JS / prerender: elements stay fully visible (the init
+ * class is only ever added by this hook). Reduced-motion: reveals
+ * instantly with no transform (CSS guard + early return here).
+ */
+export const useScrollReveal = () => {
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('rv-in');
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0, rootMargin: '0px 0px -4% 0px' }
+    );
+    const scan = () => {
+      document
+        .querySelectorAll('[data-reveal]:not(.rv-init), [data-reveal-stagger]:not(.rv-init)')
+        .forEach((el) => {
+          el.classList.add('rv-init');
+          const dir = el.getAttribute('data-reveal');
+          if (dir === 'left' || dir === 'right' || dir === 'scale') el.classList.add(`rv-${dir}`);
+          if (reduced) el.classList.add('rv-in');
+          else io.observe(el);
+        });
+    };
+    scan();
+    const mo = new MutationObserver(() => scan());
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+    };
+  }, []);
+};
 
 interface ParallaxLayerProps {
   children: React.ReactNode;

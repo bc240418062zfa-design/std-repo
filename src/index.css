@@ -2119,3 +2119,175 @@ html.dark textarea:focus-visible { box-shadow: 0 0 0 3px rgba(96,165,250,.35); }
   .qopt__text { font-size: 15.5px; }
   .qnav__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
+
+/* ==========================================================================
+   MEGA UI UPSCALE (14 Dec 2026) — visual system elevation, CSS-first.
+   Append-only layer: tokens, surfaces, motion, reveal, decorative
+   elements. Identity elevated, never replaced. White default; dark
+   values explicit. Reduced-motion guard at the end of this layer.
+   ========================================================================== */
+:root {
+  --up-grad-brand: linear-gradient(120deg, #1D4ED8 0%, #0284C7 46%, #0D9488 100%);
+  --up-grad-warm: linear-gradient(120deg, #D97706 0%, #F59E0B 55%, #FBBF24 100%);
+  --up-grad-hero-text: linear-gradient(100deg, #FFFFFF 8%, #BAE6FD 42%, #7DD3FC 62%, #FCD34D 100%);
+  --up-shadow-sm: 0 1px 2px rgba(15,23,42,.05), 0 4px 14px -6px rgba(15,23,42,.08);
+  --up-shadow-md: 0 2px 6px rgba(15,23,42,.05), 0 14px 34px -14px rgba(15,23,42,.16);
+  --up-shadow-lg: 0 4px 10px rgba(15,23,42,.06), 0 28px 56px -20px rgba(9,17,34,.24);
+  --up-shadow-glow: 0 10px 30px -10px rgba(29,78,216,.42);
+  --up-ring: 0 0 0 3px rgba(29,78,216,.16);
+  --up-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --up-border: rgba(148,163,184,.32);
+}
+::selection { background: rgba(29,78,216,.20); color: #0B1B3A; }
+.dark ::selection { background: rgba(56,189,248,.34); color: #F0F9FF; }
+html { scrollbar-color: #B6C4DA transparent; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg,#B6C4DA,#8FA5C4); border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg,#7AA7F0,#1D4ED8); border: 2px solid transparent; background-clip: padding-box; }
+
+/* --- Typography polish --- */
+h1, h2 { text-wrap: balance; }
+p { text-wrap: pretty; }
+.section-title { letter-spacing: -0.03em; }
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: .5rem;
+}
+.section-eyebrow::before {
+  content: ''; width: 1.6rem; height: 2px; border-radius: 999px;
+  background: var(--up-grad-brand);
+}
+
+/* --- Header: gradient hairline + deeper scrolled shadow --- */
+.upscale-header { position: sticky; }
+.upscale-header::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(29,78,216,.45) 22%, rgba(13,148,136,.45) 55%, rgba(217,119,6,.40) 82%, transparent);
+  opacity: .85; pointer-events: none;
+}
+
+/* --- Cards: layered depth, gradient edge on hover, gentle lift --- */
+.card-celestial, .card-elevated { box-shadow: var(--up-shadow-sm); will-change: transform; }
+.card-celestial:hover, .card-elevated:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--up-shadow-lg);
+}
+@media (hover: none) {
+  .card-celestial:hover, .card-elevated:hover { transform: none; }
+}
+.card-celestial:active, .card-elevated:active { transform: translateY(-1px) scale(.995); }
+.dark .card-celestial, .dark .card-elevated {
+  box-shadow: 0 1px 2px rgba(0,0,0,.35), 0 12px 30px -14px rgba(0,0,0,.55);
+}
+.dark .card-celestial:hover, .dark .card-elevated:hover {
+  box-shadow: 0 24px 48px -18px rgba(0,0,0,.65), 0 0 0 1px rgba(56,189,248,.22);
+}
+
+/* --- Buttons / chips / inputs micro-interactions --- */
+button, a { -webkit-tap-highlight-color: transparent; }
+.btn-shimmer { box-shadow: var(--up-shadow-glow); }
+.btn-shimmer:active { transform: scale(.98); }
+.celestial-input { border-radius: 14px; box-shadow: inset 0 1px 2px rgba(15,23,42,.04); }
+.celestial-input:focus { box-shadow: var(--up-ring), inset 0 1px 2px rgba(15,23,42,.03); }
+input, select, textarea { transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease; }
+input:focus, select:focus, textarea:focus { box-shadow: var(--up-ring); }
+
+/* --- Tables --- */
+table { border-collapse: separate; border-spacing: 0; }
+tbody tr { transition: background-color .15s ease; }
+tbody tr:hover { background-color: rgba(29,78,216,.045); }
+.dark tbody tr:hover { background-color: rgba(56,189,248,.07); }
+
+/* --- Decorative elements --- */
+.up-glow { position: relative; }
+.up-glow::before {
+  content: ''; position: absolute; inset: -18% -8% auto; height: 70%;
+  background: radial-gradient(ellipse 60% 90% at 50% 0%, rgba(56,189,248,.20), transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+.up-divider {
+  height: 1px; border: 0;
+  background: linear-gradient(90deg, transparent, rgba(29,78,216,.38), rgba(217,119,6,.34), transparent);
+}
+.up-grad-text {
+  background: var(--up-grad-brand);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.up-grad-border { position: relative; }
+.up-grad-border::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+  background: linear-gradient(140deg, rgba(56,189,248,.55), rgba(29,78,216,.18) 42%, rgba(217,119,6,.45));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  pointer-events: none;
+}
+.up-pattern-dots {
+  background-image: radial-gradient(rgba(29,78,216,.10) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+.dark .up-pattern-dots { background-image: radial-gradient(rgba(125,211,252,.12) 1px, transparent 1.4px); }
+
+/* --- Hero stat counters --- */
+.up-counter { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+/* --- Scroll reveal (JS adds .rv-init then .rv-in; no-JS stays visible,
+       transform/opacity only — zero layout shift) --- */
+.rv-init { opacity: 0; transform: translateY(26px); }
+.rv-init.rv-left { transform: translateX(-26px); }
+.rv-init.rv-right { transform: translateX(26px); }
+.rv-init.rv-scale { transform: translateY(14px) scale(.97); }
+.rv-in {
+  opacity: 1; transform: none;
+  transition: opacity .7s var(--up-ease), transform .7s var(--up-ease);
+  transition-delay: var(--rv-delay, 0ms);
+}
+.rv-init > * { } /* stagger handled via --rv-delay on children below */
+[data-reveal-stagger].rv-init > * { opacity: 0; transform: translateY(20px); }
+[data-reveal-stagger].rv-in > * {
+  opacity: 1; transform: none;
+  transition: opacity .6s var(--up-ease), transform .6s var(--up-ease);
+}
+[data-reveal-stagger].rv-in > *:nth-child(1) { transition-delay: 0ms; }
+[data-reveal-stagger].rv-in > *:nth-child(2) { transition-delay: 70ms; }
+[data-reveal-stagger].rv-in > *:nth-child(3) { transition-delay: 140ms; }
+[data-reveal-stagger].rv-in > *:nth-child(4) { transition-delay: 210ms; }
+[data-reveal-stagger].rv-in > *:nth-child(5) { transition-delay: 280ms; }
+[data-reveal-stagger].rv-in > *:nth-child(6) { transition-delay: 350ms; }
+[data-reveal-stagger].rv-in > *:nth-child(7) { transition-delay: 420ms; }
+[data-reveal-stagger].rv-in > *:nth-child(8) { transition-delay: 490ms; }
+
+/* --- Page-enter fade (SPA route content) --- */
+@keyframes up-page-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.up-page-in { animation: up-page-in .45s var(--up-ease) both; }
+
+/* --- Modal / drawer entrance polish (existing overlays keep mechanics) --- */
+@keyframes up-pop-in {
+  from { opacity: 0; transform: translateY(14px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+.up-pop-in { animation: up-pop-in .32s var(--up-ease) both; }
+
+/* --- Footer top gradient edge --- */
+footer.bg-studio-stage { position: relative; }
+footer.bg-studio-stage::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(56,189,248,.55), rgba(217,119,6,.5), transparent);
+  pointer-events: none;
+}
+
+/* --- Quiz surfaces: premium finish, layout untouched --- */
+.qshell { box-shadow: var(--up-shadow-md); }
+.qopt { transition: border-color .16s ease, background-color .16s ease, transform .16s var(--up-ease), box-shadow .16s ease; }
+.qopt:hover { transform: translateY(-1px); box-shadow: var(--up-shadow-sm); }
+.qopt:active { transform: scale(.995); }
+@media (hover: none) { .qopt:hover { transform: none; } }
+
+/* --- Reduced motion: everything in this layer stands still --- */
+@media (prefers-reduced-motion: reduce) {
+  .rv-init, .rv-init.rv-left, .rv-init.rv-right, .rv-init.rv-scale,
+  [data-reveal-stagger].rv-init > * { opacity: 1 !important; transform: none !important; }
+  .rv-in, [data-reveal-stagger].rv-in > * { transition: none !important; }
+  .up-page-in, .up-pop-in { animation: none !important; }
+  .card-celestial:hover, .card-elevated:hover, .qopt:hover { transform: none !important; }
+}

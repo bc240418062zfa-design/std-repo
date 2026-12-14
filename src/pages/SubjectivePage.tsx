@@ -729,7 +729,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
           <CelestialDivider />
 
           {/* Curriculum Expansion Directory (All 455 Courses Linked to Real Files & Student Reviews) */}
-          <section id="subjective-explorer" className="space-y-6 scroll-mt-[136px] xl:scroll-mt-24">
+          <section data-reveal id="subjective-explorer" className="space-y-6 scroll-mt-[136px] xl:scroll-mt-24">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[#E5E0D5]">
               <div className="space-y-1">
                 <h2 className="text-xl sm:text-2xl font-semibold text-[#0D1B2A]">
