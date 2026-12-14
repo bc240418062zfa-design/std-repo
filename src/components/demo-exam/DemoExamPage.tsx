@@ -5,6 +5,7 @@ import {
   ListChecks, RotateCcw, Save, Trophy, User, X,
 } from 'lucide-react';
 import './demo-exam.css';
+import { trackExamFinish, trackExamStart } from '../../utils/analytics';
 import {
   DEMO_EXAM_AUTOSAVE_MS, DEMO_EXAM_INACTIVITY_MS, DEMO_EXAM_INSTANT_FEEDBACK,
   DEMO_EXAM_MIN_QUESTIONS, DEMO_EXAM_QUESTION_COUNT,
@@ -410,6 +411,7 @@ export function DemoExamPage({
 
   const startExam = () => {
     if (!paper) return;
+    trackExamStart(paper.mode, paper.subject.courseCode);
     const total = paper.questions.length * DEMO_EXAM_SECONDS_PER_QUESTION;
     beginExam(paper, {
       index: 0, saved: {}, pending: {}, flagged: [],
@@ -485,6 +487,7 @@ export function DemoExamPage({
       (acc, q, i) => acc + (finalState.saved[i] === q.correctIndex ? 1 : 0), 0,
     );
     const attempted = Object.keys(finalState.saved).length;
+    trackExamFinish(p.mode, p.subject.courseCode, attempted, p.questions.length);
     const totalSeconds = p.questions.length * DEMO_EXAM_SECONDS_PER_QUESTION;
     const snap: ResultSnapshot = {
       paper: p,

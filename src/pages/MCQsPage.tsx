@@ -44,6 +44,9 @@ import {
   QuizShell
 } from '../components/quiz';
 import type { NavigatorItem, QuizOptionState } from '../components/quiz';
+import { NextSteps, ShareButtons } from '../components/Retention';
+import { trackPracticeMcqsClick } from '../utils/analytics';
+import { recordRecentView } from '../utils/recentlyViewed';
 
 
 // Highlighted Demo Exam banner for MCQ subject pages — many students land
@@ -64,7 +67,7 @@ const DemoExamBanner: React.FC<{ courseCode: string }> = ({ courseCode }) => {
             <p className="text-xs sm:text-sm text-blue-100 leading-snug mt-0.5">Real VUTES-style paper attend karna hai? {courseCode} समेत har subject ka timed Demo Exam, Full Practice aur Instant Feedback — bilkul free.</p>
           </div>
         </div>
-        <a href="/mcqs" className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-300 px-5 font-extrabold text-sm text-[#0D1B2A] transition hover:bg-amber-200">
+        <a href="/mcqs" onClick={() => trackPracticeMcqsClick('mcq-banner')} className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-300 px-5 font-extrabold text-sm text-[#0D1B2A] transition hover:bg-amber-200">
           Demo Exam Attend Karein <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>
       </div>
@@ -196,6 +199,12 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
   const siblingTermSets = useMemo(() => {
     if (!activeSet) return [];
     return mcqSets.filter((s) => s.courseCode === activeSet.courseCode && s.id !== activeSet.id);
+  }, [activeSet]);
+
+  useEffect(() => {
+    if (activeSet) {
+      recordRecentView(`/mcqs/${activeSet.id}`, `${activeSet.courseCode} ${activeSet.termLabel} MCQs`, 'mcq');
+    }
   }, [activeSet]);
 
   const activeSetProgress: SetProgress = useMemo(() => {
@@ -996,6 +1005,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
         <DemoExamBanner courseCode={activeSet.courseCode} />
+        <ShareButtons title={`${activeSet.courseCode} ${activeSet.termLabel} MCQs`} pageType="mcq" />
         {/* Streamlined Single-Row Studio Control Bar */}
         <section className="bg-white rounded-2xl border border-[#E5E0D5] p-3 sm:p-4 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
           {/* Study Mode Segmented Switcher */}
@@ -1841,6 +1851,15 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
             )}
           </section>
         )}
+
+        <NextSteps
+          links={[
+            { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs', highlight: true, practiceSource: 'mcq-next-steps' },
+            { label: `${activeSet.courseCode} Midterm Reviews`, desc: 'Paper mein asal mein kya aaya — students ke reviews', href: `/midterm-reviews/${activeSet.courseCode.toLowerCase()}` },
+            { label: `${activeSet.courseCode} Solved Packs`, desc: 'Prep Hub — midterm MCQ + subjective packs', href: `/prep-hub?q=${encodeURIComponent(activeSet.courseCode)}` },
+            { label: `${activeSet.courseCode} Study Guide`, desc: 'Topics, plan aur important areas ek jagah', href: `/study-guide/${activeSet.courseCode.toLowerCase()}` },
+          ]}
+        />
 
         <CelestialDivider className="pt-4" />
 

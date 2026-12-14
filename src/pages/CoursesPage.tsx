@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { ShareButtons } from '../components/Retention';
 import { motion } from 'motion/react';
 import { Course } from '../types';
 import type { MidtermPrepIndexEntry } from '../types/midterm';
@@ -375,6 +376,8 @@ const CourseDetailPage: React.FC<CoursesPageProps> = ({
             : `${course.faculty} · ${packs.length} Prep Hub pack${packs.length === 1 ? '' : 's'} (${packQuestionTotal.toLocaleString()} questions) readable in full on-page. No library files for this course in the archive yet.`
         }
       />
+
+      <ShareButtons title={`${course.code} — ${course.title}`} pageType="subject" />
 
       {/* Verified destinations for this course */}
       <section aria-label={`${course.code} study options`} className="space-y-3">

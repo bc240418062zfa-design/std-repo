@@ -35,6 +35,7 @@ import { getAllMidtermPrepEntries } from '../utils/midtermPrep';
 import { UNIQUE_RESOURCES_FALLBACK } from '../utils/libraryStats';
 import { DEMO_EXAM_QUESTION_COUNT_TOTAL } from './demo-exam/stats';
 import { useReviewsCount } from '../utils/reviewsApi';
+import { trackPracticeMcqsClick } from '../utils/analytics';
 
 const TOTAL_SUB_QS = subjectiveSets.reduce((sum, s) => sum + s.questions.length, 0);
 
@@ -80,6 +81,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     // middle-click must keep their native open-in-new-tab behaviour.
     if (e && (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) return;
     if (e) e.preventDefault();
+    if (page === 'mcqs') trackPracticeMcqsClick('nav');
     onNavigate(page);
     setMobileMenuOpen(false);
     setMoreDropdownOpen(false);
