@@ -4,6 +4,7 @@ import { MihoraLogo } from './MihoraLogo';
 import { ThemeToggle } from './ThemeToggle';
 import { useTheme } from '../utils/theme';
 import {
+  BadgePercent,
   BookOpen,
   ShieldCheck,
   Download,
@@ -153,7 +154,8 @@ export const Navbar: React.FC<NavbarProps> = ({
     'gpa-calculator',
     'datesheet-guide',
     'cs619-guide',
-    'assignment-guide'
+    'assignment-guide',
+    'student-offers'
   ].includes(currentPage);
 
   const primaryLinks = [
@@ -221,6 +223,13 @@ export const Navbar: React.FC<NavbarProps> = ({
       icon: <FolderGit2 className="w-4 h-4 text-sky-700 shrink-0 mt-0.5" />,
       title: 'CS619 FYP Capstone Hub',
       desc: 'Project milestones & viva preparation'
+    },
+    {
+      id: 'student-offers',
+      href: '/student-offers',
+      icon: <BadgePercent className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />,
+      title: 'Student Offers',
+      desc: '592 free tools & student discounts'
     }
   ];
 

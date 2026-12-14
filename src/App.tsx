@@ -41,6 +41,7 @@ const VUDatesheetGuidePage = lazy(() => import('./pages/VUDatesheetGuidePage').t
 const VUCS619GuidePage = lazy(() => import('./pages/VUCS619GuidePage').then((m) => ({ default: m.VUCS619GuidePage })));
 const VUAssignmentGuidePage = lazy(() => import('./pages/VUAssignmentGuidePage').then((m) => ({ default: m.VUAssignmentGuidePage })));
 const PastPapersPage = lazy(() => import('./pages/PastPapersPage').then((m) => ({ default: m.PastPapersPage })));
+const StudentOffersPage = lazy(() => import('./pages/StudentOffersPage').then((m) => ({ default: m.StudentOffersPage })));
 // Demo Exam replaced the old MCQs section (13 Dec 2026): /mcqs and its
 // aliases render the VUTES-style demo exam; old /mcqs/<setId> URLs
 // preselect that subject. src/pages/MCQsPage.tsx is left unused.
@@ -120,6 +121,7 @@ export type AppPage =
   | 'cs619-guide' 
   | 'assignment-guide' 
   | 'past-papers'
+  | 'student-offers'
   | 'mcqs'
   | 'subjective'
   | 'security' 
@@ -145,6 +147,7 @@ const pagePathMap: Record<AppPage, string> = {
   'cs619-guide': '/cs619-guide',
   'assignment-guide': '/vu-assignment-solution-2026',
   'past-papers': '/past-papers',
+  'student-offers': '/student-offers',
   mcqs: '/mcqs',
   subjective: '/subjective',
   security: '/security',
@@ -219,6 +222,7 @@ function getPageFromPath(): AppPage {
   if (pathname.startsWith('/subjective/')) {
     return getSubjectiveSetIdFromPath() ? 'subjective' : 'not-found';
   }
+  if (pathname === '/student-offers' || pathname === '/student-discounts' || pathname === '/offers') return 'student-offers';
   if (pathname === '/security' || pathname === '/privacy') return 'security';
   if (pathname === '/about' || pathname === '/mission') return 'about';
   if (pathname === '/sitemap') return 'sitemap';
@@ -236,6 +240,7 @@ function getPageFromPath(): AppPage {
   if (hash === '#past-papers' || hash === '#pastpapers') return 'past-papers';
   if (hash === '#mcqs' || hash === '#mcq' || hash === '#quiz') return 'mcqs';
   if (hash === '#subjective' || hash === '#subjective-prep') return 'subjective';
+  if (hash === '#student-offers' || hash === '#offers') return 'student-offers';
   if (hash === '#security' || hash === '#relay') return 'security';
   if (hash === '#about' || hash === '#mission') return 'about';
   if (hash === '#sitemap') return 'sitemap';
@@ -1252,6 +1257,15 @@ export default function App() {
     if (currentPage === 'past-papers') {
       return {
         items: [homeCrumb, { label: 'Solved Past Papers' }],
+        actionLabel: 'All Courses',
+        actionHref: '/courses',
+        onAction: () => handleNavigate('courses')
+      };
+    }
+
+    if (currentPage === 'student-offers') {
+      return {
+        items: [homeCrumb, { label: 'Student Offers' }],
         actionLabel: 'All Courses',
         actionHref: '/courses',
         onAction: () => handleNavigate('courses')
@@ -2618,6 +2632,11 @@ export default function App() {
           />
         )}
 
+        {/* Page: Student Offers (student discounts directory) */}
+        {currentPage === 'student-offers' && (
+          <StudentOffersPage />
+        )}
+
         {/* Page: Demo Exam (replaces the old Interactive MCQs section) */}
         {currentPage === 'mcqs' && (
           <DemoExamPage preselectSetId={selectedMcqSetId} onExamRoomChange={setDemoExamRoom} />
@@ -2909,6 +2928,18 @@ export default function App() {
                       className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
                     >
                       Solved Past Papers (Moaaz &amp; Waqar)
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/student-offers"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavigate('student-offers');
+                      }}
+                      className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
+                    >
+                      Student Offers — Free Tools &amp; Discounts
                     </a>
                   </li>
                   <li>
