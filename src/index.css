@@ -2345,3 +2345,150 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .card-celestial, .card-elevated { transition: none !important; }
   .card-celestial:hover, .card-elevated:hover, .card-celestial:active, .card-elevated:active { transform: none !important; }
 }
+
+/* ==========================================================================
+   UI UPSCALE WAVE 3 (14 Dec 2026) — user-supplied sources:
+   - Uiverse (uiverse.io/elements, MIT community elements): element
+     patterns adapted, CSS written in site language, nothing copied
+     wholesale. Buttons (shine/glow), cards (gradient edge), inputs
+     (animated focus underline), loaders (ring/dots), toggle (stretch
+     knob), chips (spring pop), skeleton shimmer.
+   - Jitter (jitter.video/templates/ui-elements): motion language only
+     — springy overshoot entrances, elastic press/hover, staggered pops,
+     pulse ring. Recreated with CSS/Motion; no Jitter assets embedded.
+   Transform/opacity only, zero layout shift, 44px targets preserved,
+   white default, reduced-motion guard at end of layer.
+   ========================================================================== */
+:root {
+  --up-spring: cubic-bezier(0.34, 1.56, 0.64, 1);   /* Jitter-style overshoot */
+  --up-spring-soft: cubic-bezier(0.22, 1.36, 0.36, 1);
+}
+
+/* --- Uiverse: primary button — glow lift + shine sweep + elastic press --- */
+.up-btn {
+  position: relative; overflow: hidden; isolation: isolate;
+  transition: transform .28s var(--up-spring), box-shadow .28s ease, background-color .2s ease;
+  box-shadow: 0 8px 22px -8px rgba(29,78,216,.55), inset 0 1px 0 rgba(255,255,255,.22);
+}
+.up-btn::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+  transition: transform .6s var(--up-ease);
+}
+@media (hover: hover) {
+  .up-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -10px rgba(29,78,216,.6), inset 0 1px 0 rgba(255,255,255,.25); }
+  .up-btn:hover::after { transform: translateX(130%) skewX(-18deg); }
+}
+.up-btn:active { transform: translateY(0) scale(.96); transition-duration: .12s; }
+
+/* --- Uiverse: secondary/ghost button — gradient border trace on hover --- */
+.up-btn-ghost { position: relative; transition: transform .28s var(--up-spring), border-color .2s ease, background-color .2s ease; }
+@media (hover: hover) { .up-btn-ghost:hover { transform: translateY(-2px); } }
+.up-btn-ghost:active { transform: scale(.96); transition-duration: .12s; }
+
+/* --- Uiverse: cards — gradient edge glow joins the existing lift --- */
+.card-celestial, .card-elevated { position: relative; }
+.card-celestial::before, .card-elevated::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+  background: linear-gradient(140deg, rgba(56,189,248,.65), rgba(29,78,216,.15) 45%, rgba(217,119,6,.55));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity .3s ease; pointer-events: none;
+}
+@media (hover: hover) {
+  .card-celestial:hover::before, .card-elevated:hover::before { opacity: 1; }
+  .card-celestial:hover, .card-elevated:hover { transition-timing-function: var(--up-spring-soft); }
+}
+
+/* --- Uiverse: inputs — animated gradient focus underline + soft ring --- */
+.celestial-input {
+  background-image: linear-gradient(90deg, #0284C7, #1D4ED8 55%, #D97706);
+  background-repeat: no-repeat; background-position: 50% 100%;
+  background-size: 0% 2px;
+  transition: border-color .2s ease, box-shadow .2s ease, background-size .38s var(--up-ease), background-color .2s ease;
+}
+.celestial-input:focus { background-size: 100% 2px; }
+
+/* --- Uiverse: loaders — gradient ring + bouncing dots (own CSS) --- */
+.up-ring {
+  border-radius: 999px;
+  background: conic-gradient(from 0deg, transparent 8%, #0284C7 45%, #1D4ED8 75%, #F59E0B 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  animation: up-ring-spin .8s linear infinite;
+}
+@keyframes up-ring-spin { to { transform: rotate(360deg); } }
+.up-dots { display: inline-flex; gap: 6px; align-items: center; }
+.up-dots > span {
+  width: 8px; height: 8px; border-radius: 999px;
+  background: linear-gradient(135deg, #0284C7, #1D4ED8);
+  animation: up-dot-bounce 1s var(--up-spring-soft) infinite;
+}
+.up-dots > span:nth-child(2) { animation-delay: .14s; background: linear-gradient(135deg, #1D4ED8, #0D9488); }
+.up-dots > span:nth-child(3) { animation-delay: .28s; background: linear-gradient(135deg, #D97706, #F59E0B); }
+@keyframes up-dot-bounce {
+  0%, 100% { transform: translateY(0) scale(1); opacity: .55; }
+  40% { transform: translateY(-7px) scale(1.15); opacity: 1; }
+}
+
+/* --- Uiverse: toggle — knob stretches while pressed (jelly switch) --- */
+.theme-toggle:active .theme-toggle-icon { transform: scale(1.12); }
+.theme-toggle { transition: transform .3s var(--up-spring); }
+.theme-toggle:active { transform: scale(.97); }
+
+/* --- Jitter: spring pop entrance (overshoot), staggered chip pop --- */
+@keyframes up-spring-pop {
+  0% { opacity: 0; transform: translateY(16px) scale(.94); }
+  60% { opacity: 1; transform: translateY(-3px) scale(1.015); }
+  100% { opacity: 1; transform: none; }
+}
+.up-spring-pop { animation: up-spring-pop .55s var(--up-spring) both; }
+.up-pop-in { animation: up-spring-pop .42s var(--up-spring) both; }
+.up-chip { transition: transform .3s var(--up-spring), border-color .2s ease, background-color .2s ease, color .2s ease; }
+@media (hover: hover) { .up-chip:hover { transform: translateY(-3px) scale(1.04); } }
+.up-chip:active { transform: scale(.94); transition-duration: .1s; }
+
+/* --- Jitter: pulse ring on the NEW pill + banner gentle glow --- */
+.up-pulse { position: relative; }
+.up-pulse::after {
+  content: ''; position: absolute; inset: -3px; border-radius: inherit;
+  border: 2px solid rgba(251,191,36,.65); pointer-events: none;
+  animation: up-pulse-ring 2.2s ease-out infinite;
+}
+@keyframes up-pulse-ring {
+  0% { opacity: .9; transform: scale(1); }
+  70%, 100% { opacity: 0; transform: scale(1.22, 1.45); }
+}
+.up-banner { transition: transform .32s var(--up-spring), border-color .2s ease, background-color .2s ease, box-shadow .3s ease; }
+@media (hover: hover) {
+  .up-banner:hover { transform: translateY(-2px) scale(1.01); box-shadow: 0 14px 34px -14px rgba(245,158,11,.5); }
+}
+.up-banner:active { transform: scale(.98); transition-duration: .12s; }
+
+/* --- Jitter: section eyebrow dash grows in with the reveal --- */
+.section-eyebrow::before { transition: width .6s var(--up-spring) .1s; }
+.rv-init .section-eyebrow::before { width: 0; }
+.rv-in .section-eyebrow::before { width: 1.6rem; }
+
+/* --- Skeleton: richer diagonal shimmer (Uiverse loader family) --- */
+.skeleton {
+  background: linear-gradient(100deg, #E8EEF6 30%, #F8FAFC 46%, #DBEAFE 52%, #E8EEF6 68%);
+  background-size: 220% 100%;
+}
+.dark .skeleton {
+  background: linear-gradient(100deg, #0F1B2E 30%, #1B2C47 48%, #132242 54%, #0F1B2E 68%);
+  background-size: 220% 100%;
+}
+
+/* --- Reduced motion: Wave 3 stands still --- */
+@media (prefers-reduced-motion: reduce) {
+  .up-btn, .up-btn-ghost, .up-chip, .up-banner, .theme-toggle { transition: none !important; }
+  .up-btn:hover, .up-btn:active, .up-btn-ghost:hover, .up-chip:hover, .up-chip:active,
+  .up-banner:hover, .up-banner:active, .theme-toggle:active { transform: none !important; }
+  .up-btn::after { display: none; }
+  .up-spring-pop, .up-pop-in, .up-pulse::after, .up-dots > span { animation: none !important; }
+  .up-ring { animation-duration: 2.4s; }
+  .celestial-input { transition: none !important; }
+  .section-eyebrow::before { transition: none !important; }
+}
