@@ -329,7 +329,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
     // resolution has not finished yet.
     setPreviewWanted(true);
     if (resolvedData?.driveId) {
-      const target = createDirectDownloadUrl(resolvedData.driveId);
+      const target = resolvedData.directDownloadUrl || createDirectDownloadUrl(resolvedData.driveId);
       const a = document.createElement('a');
       a.href = target;
       a.download = resolvedData.safeName || resource.name;
@@ -428,7 +428,11 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
   const displayTitle = enriched.displayName;
   const format = enriched.format;
   const typeMeta = TYPE_DESCRIPTIONS[resource.type] || TYPE_DESCRIPTIONS.OTHER;
-  const driveViewUrl = resolvedData?.driveId ? createEmbedViewUrl(resolvedData.driveId) : null;
+  const driveViewUrl = resolvedData?.hfPath
+    ? resolvedData.directDownloadUrl
+    : resolvedData?.driveId
+      ? createEmbedViewUrl(resolvedData.driveId)
+      : null;
 
   const renderFormatIcon = (fmt: string) => {
     switch (fmt.toUpperCase()) {

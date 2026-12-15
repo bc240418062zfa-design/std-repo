@@ -155,7 +155,7 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
     if (!resource) return;
     const activeDriveId = resolvedData?.driveId;
     if (activeDriveId) {
-      const downloadTarget = createDirectDownloadUrl(activeDriveId);
+      const downloadTarget = resolvedData?.directDownloadUrl || createDirectDownloadUrl(activeDriveId);
       const a = document.createElement('a');
       a.href = downloadTarget;
       a.download = resolvedData?.safeName || resource.name;
@@ -193,7 +193,11 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
   }, [resource]);
 
   const format = (resource?.format || '').toUpperCase();
-  const driveViewUrl = resolvedData?.driveId ? createEmbedViewUrl(resolvedData.driveId) : null;
+  const driveViewUrl = resolvedData?.hfPath
+    ? resolvedData.directDownloadUrl
+    : resolvedData?.driveId
+      ? createEmbedViewUrl(resolvedData.driveId)
+      : null;
 
   return (
     <AnimatePresence>
