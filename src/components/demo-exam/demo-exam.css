@@ -711,3 +711,118 @@ html.dark .vutes-room .vu-option.is-selected:active { background: #2c1d42; }
   .vutes-room .vu-phone-summary-btn { padding: 8px 10px; font-size: 0.85rem; }
   .vutes-room .vu-save-exit { padding: 8px 10px; font-size: 0.8rem; }
 }
+
+/* ==========================================================================
+   PHONE POLISH (15 Dec 2026, user voice order: PC look is excellent,
+   phone needs much cleaning/refining — easy, clean, nikhaar).
+   Phone-only (<=640px). Desktop/tablet untouched. Content words,
+   modes and mechanics unchanged; presentation only.
+   ========================================================================== */
+@media (max-width: 640px) {
+  /* --- Setup shell: form first, hero second. Compact title, intro
+     clamped to 3 lines (full text stays in DOM for SEO/screen readers),
+     Help becomes a small chip beside the eyebrow. --- */
+  .demo-shell-head { margin-bottom: 14px !important; gap: 8px !important; }
+  .demo-shell-title { font-size: 1.32rem !important; line-height: 1.25 !important; }
+  .demo-shell-intro {
+    font-size: 0.9rem !important; line-height: 1.55 !important;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .demo-shell-help { min-height: 44px !important; padding: 0 14px !important; font-size: 0.82rem !important; }
+
+  /* --- Select form: bigger, calmer controls; Proceed sticks to the
+     thumb zone so starting never needs a hunt. --- */
+  [data-demo-select="true"] { border-radius: 22px !important; padding: 18px 16px !important; }
+  [data-demo-select="true"] input[type="search"],
+  [data-demo-select="true"] select {
+    min-height: 56px !important; border-radius: 14px !important;
+    border-width: 1.5px !important; padding-left: 16px !important;
+  }
+  [data-demo-select="true"] .vu-radio-card { border-radius: 16px !important; }
+  .demo-proceed {
+    min-height: 58px !important; border-radius: 16px !important;
+    font-size: 1.05rem !important;
+    box-shadow: 0 14px 32px rgba(31, 78, 162, 0.38) !important;
+  }
+
+  /* --- Login / instructions room: calm background, soft card --- */
+  .vutes-room {
+    background: linear-gradient(180deg, #f4f6fc, #eef1f8) !important;
+    padding: 14px 12px 20px;
+  }
+  html.dark .vutes-room { background: linear-gradient(180deg, #0a1328, #0d1526) !important; }
+  .vutes-room .vu-card { border-radius: 20px; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.10); }
+  .vutes-room .vu-strip { text-shadow: none; }
+  .vutes-room .vu-input { min-height: 56px; border-radius: 14px; border-width: 1.5px; }
+  .vutes-room .vu-checkbox input { width: 26px; height: 26px; }
+  .vutes-room .vu-back-link { font-size: 0.95rem; }
+
+  /* --- Exam room: one calm surface, question is the hero --- */
+  .vutes-room.vu-exam-room { background: #f4f6fc !important; padding: 0; }
+  html.dark .vutes-room.vu-exam-room { background: #0a1328 !important; }
+  .vutes-room .vu-exam-head {
+    background: linear-gradient(100deg, #5b21b6, #7c3aed) !important;
+    padding: 10px 12px;
+  }
+  .vutes-room .vu-phone-bar { top: 64px; padding: 6px 12px; }
+  .vutes-room .vu-phone-summary-btn { min-height: 44px; border-width: 1.5px; }
+  /* Duplicate strips yield: progress bar already says Question x of y,
+     options need no "Answer" banner on a phone. */
+  .vutes-room .vu-question-strip, .vutes-room .vu-answer-strip { display: none !important; }
+  .vutes-room .vu-question-card {
+    border-radius: 20px; border: 1px solid var(--vu-border);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+  }
+  .vutes-room .vu-question-body { padding: 20px 16px !important; }
+  .vutes-room .vu-question-text {
+    font-size: 1.12rem !important; line-height: 1.65 !important;
+    font-weight: 600; letter-spacing: 0.002em;
+  }
+  .vutes-room .vu-options { margin-top: 18px; }
+  .vutes-room .vu-option {
+    min-height: 60px; border-width: 1.5px; border-radius: 16px;
+    padding: 15px 16px; gap: 14px;
+  }
+  .vutes-room .vu-option.is-selected {
+    border-color: #7c3aed; background: #f3efff;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.16);
+  }
+  html.dark .vutes-room .vu-option.is-selected { background: #2c1d42; }
+
+  /* --- Action bar: one clean white bar. Prev/Flag neutral, Save
+     green, Next primary purple, Finish quiet red outline. --- */
+  .vutes-room .vu-exam-foot {
+    background: var(--vu-card) !important;
+    border-top: 1px solid var(--vu-border);
+    box-shadow: 0 -10px 28px rgba(15, 23, 42, 0.12);
+    padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  .vutes-room .vu-exam-foot .vu-btn {
+    min-height: 56px; border-radius: 14px; border: 1.5px solid var(--vu-border);
+    background: var(--vu-panel); color: var(--vu-text);
+    text-shadow: none; box-shadow: none; font-size: 0.88rem;
+  }
+  .vutes-room .vu-exam-foot .vu-foot-save {
+    background: #15803d; border-color: #15803d; color: #fff;
+  }
+  .vutes-room .vu-exam-foot .vu-foot-next {
+    background: linear-gradient(135deg, #6a11cb, #8a35cf);
+    border-color: transparent; color: #fff;
+    box-shadow: 0 8px 20px rgba(106, 17, 203, 0.35);
+  }
+  .vutes-room .vu-exam-foot .vu-foot-finish {
+    background: transparent; border-color: #f3b8b0; color: #c0392b;
+  }
+  html.dark .vutes-room .vu-exam-foot .vu-foot-finish { border-color: #7b2d24; color: #f3b8b0; }
+  .vutes-room .vu-exam-foot .vu-btn:disabled {
+    background: var(--vu-panel) !important; color: var(--vu-muted);
+    opacity: 0.55; filter: none;
+  }
+  .vutes-room .vu-exam-foot .vu-foot-next:disabled,
+  .vutes-room .vu-exam-foot .vu-foot-save:disabled { color: var(--vu-muted); }
+
+  /* Toast: compact, never covers the options for long */
+  .demo-exam-toast-stack.is-exam { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+  .demo-exam-toast { border-radius: 14px; padding: 11px 14px; }
+}
