@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { Course, Resource } from '../types';
 import { resolveResourceLocally, ResolvedResource } from '../security/shardResolver';
+import { checkDownloadAllowed } from '../security/downloadGuard';
 import {
   cleanDocumentDisplayTitle,
   findDocEntryBySlug,
@@ -329,6 +330,8 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
     // resolution has not finished yet.
     setPreviewWanted(true);
     if (resolvedData?.driveId) {
+      const guard = checkDownloadAllowed(1);
+      if (!guard.allowed) { alert(guard.message); return; }
       const target = resolvedData.directDownloadUrl || createDirectDownloadUrl(resolvedData.driveId);
       const a = document.createElement('a');
       a.href = target;

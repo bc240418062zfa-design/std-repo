@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Resource } from '../types';
 import { resolveResourceLocally, ResolvedResource } from '../security/shardResolver';
+import { checkDownloadAllowed } from '../security/downloadGuard';
 import {
   X,
   Download,
@@ -155,6 +156,8 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
     if (!resource) return;
     const activeDriveId = resolvedData?.driveId;
     if (activeDriveId) {
+      const guard = checkDownloadAllowed(1);
+      if (!guard.allowed) { alert(guard.message); return; }
       const downloadTarget = resolvedData?.directDownloadUrl || createDirectDownloadUrl(activeDriveId);
       const a = document.createElement('a');
       a.href = downloadTarget;
