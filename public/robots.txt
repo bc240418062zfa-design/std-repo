@@ -71,6 +71,13 @@ Disallow: /archive-links.txt
 Disallow: /data-files.json
 Disallow: /drive-links.txt
 Disallow: /all-resources.json
+Disallow: /.env
+Disallow: /config.json
+Disallow: /wp-admin/
+Disallow: /.git/
+Disallow: /feed.xml
+Disallow: /llms-archive.txt
+Disallow: /mcqs-archive.json
 Disallow: /relay/
 Disallow: /scripts/
 Disallow: /.secrets/
@@ -132,6 +139,13 @@ Disallow: /archive-links.txt
 Disallow: /data-files.json
 Disallow: /drive-links.txt
 Disallow: /all-resources.json
+Disallow: /.env
+Disallow: /config.json
+Disallow: /wp-admin/
+Disallow: /.git/
+Disallow: /feed.xml
+Disallow: /llms-archive.txt
+Disallow: /mcqs-archive.json
 Disallow: /.secrets/
 
 # 3. AI Search, AEO & GEO Assistants (Gemini, ChatGPT, Claude, Perplexity, Apple)
@@ -194,6 +208,13 @@ Disallow: /archive-links.txt
 Disallow: /data-files.json
 Disallow: /drive-links.txt
 Disallow: /all-resources.json
+Disallow: /.env
+Disallow: /config.json
+Disallow: /wp-admin/
+Disallow: /.git/
+Disallow: /feed.xml
+Disallow: /llms-archive.txt
+Disallow: /mcqs-archive.json
 Disallow: /.secrets/
 
 # 4. Aggressive Commercial Backlink Scrapers

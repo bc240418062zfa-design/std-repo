@@ -34,7 +34,9 @@ export function auditDirectory(dirPath: string): number {
         'vu-all-files.json', 'mcqs-export.json', 'past-papers-index.json',
         'downloads-manifest.json', 'resources-export.json', 'sitemap-full.xml',
         'sitemap-archive.xml', 'backup.sql', 'database.sql', 'db-backup.txt',
-        'admin-export.csv', 'all-links.csv', 'files-index.txt', 'archive-links.txt'].includes(file)) continue;
+        'admin-export.csv', 'all-links.csv', 'files-index.txt', 'archive-links.txt',
+        '.env', 'config.json', 'HEAD', 'feed.xml',
+        'llms-archive.txt', 'mcqs-archive.json'].includes(file)) continue;
       // Skip binary media or map files if excluded
       if (file.endsWith('.png') || file.endsWith('.jpg') || file.endsWith('.ico')) continue;
 
