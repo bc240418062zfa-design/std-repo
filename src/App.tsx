@@ -3,6 +3,7 @@ import { MotionConfig, motion, AnimatePresence } from 'motion/react';
 import { Resource, Course, FilterState, DownloadSession } from './types';
 import { searchResources, countDedupedResources } from './search/searchEngine';
 import { resolveResourceLocally } from './security/shardResolver';
+import { checkDownloadAllowed } from './security/downloadGuard';
 import { mcqSets } from './data/mcqs';
 import { subjectiveSets } from './data/subjective';
 import { Navbar } from './components/Navbar';
@@ -938,6 +939,8 @@ export default function App() {
 
   // Handle single resource download with Resilient Shard Fallback
   const handleDownload = async (resource: Resource) => {
+    const guard = checkDownloadAllowed(1);
+    if (!guard.allowed) { alert(guard.message); return; }
     trackDownloadClick(resource.course, resource.format);
     setDownloadSession({
       rlh: resource.rlh,
@@ -1030,6 +1033,8 @@ export default function App() {
   // Handle multi-download ZIP archive with static fallback
   const handleDownloadZip = async () => {
     if (selectedRLHs.size === 0) return;
+    const guard = checkDownloadAllowed(selectedRLHs.size);
+    if (!guard.allowed) { setZipError({ message: guard.message || 'Please wait before downloading more files.', canRetry: true }); return; }
     setIsDownloadingZip(true);
     setZipError(null);
 

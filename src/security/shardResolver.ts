@@ -61,7 +61,16 @@ async function loadFileHostMap(shardKey: string): Promise<Record<string, string>
     case 'f': rawData = await import('../data/filehost/map-f.json'); break;
     default: return {};
   }
-  const map = (rawData.default || rawData) as Record<string, string>;
+  const rawMap = (rawData.default || rawData) as Record<string, string>;
+  // Map values are stored encoded (v2: base64 of reversed path) so no JS
+  // chunk contains a plaintext list of direct-download URLs. This is
+  // friction against bulk enumeration, not secrecy — HF stays public.
+  const map: Record<string, string> = {};
+  for (const [k, v] of Object.entries(rawMap)) {
+    map[k] = v.startsWith('v2:')
+      ? decodeRuntimeUrl(v.slice(3)).split('').reverse().join('')
+      : v;
+  }
   fileHostMapCache.set(shardKey, map);
   return map;
 }
