@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/finalterm-reviews/cs610p" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS610P Finalterm Reviews — 32 Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="32 CS610P finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS610P finalterm paper." />
+    <meta name="keywords" content="cs610p finalterm review, cs610p paper review, vu cs610p finalterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs610p" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs610p" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS610P Finalterm Reviews — 32 Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="32 CS610P finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS610P finalterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/finalterm-reviews/cs610p" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS610P Finalterm Reviews — 32 Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="32 CS610P finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS610P finalterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs610p#webpage",
+      "url": "https://study.mihora.tech/finalterm-reviews/cs610p",
+      "name": "CS610P Finalterm Reviews — 32 Paper Reviews | MIHORA VU",
+      "description": "32 CS610P finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS610P finalterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs610p#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS610P Finalterm Reviews — 32 Paper Reviews",
+          "item": "https://study.mihora.tech/finalterm-reviews/cs610p"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs610p#reviews",
+      "name": "CS610P Finalterm Reviews",
+      "numberOfItems": 32,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CS610P Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS610P Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS610P Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "CS610P Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "CS610P Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "CS610P Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "CS610P Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "CS610P Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "CS610P Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "CS610P Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "CS610P Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "CS610P Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "CS610P Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "CS610P Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "CS610P Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "CS610P Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "CS610P Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "CS610P Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "CS610P Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "CS610P Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BC6a7cit.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BiHWUI8p.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS610P Finalterm Reviews — 32 Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/finalterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Finalterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS610P Finalterm Reviews</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          32 finalterm paper reviews for CS610P, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 1</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">50% MCQS were based on calculations eg subnets, hosts, subnet mask etc. LQ1 Matching of devices with
+functions LQ2 Mention ipv4 or ipv6 against given statements LQ3 Connections matching with cable time
+()straight through or crossover) LQ4 write first octet ranges and subnet mask of class A,B and C.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 2</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Bs Vu zone by iqra Azhar ki video dekh lo Dito question Lagen ge us me se Kuch subjective b or objective
+b mere 2 subjective 5 num k us me se aie the ipv4 or ipv6 Batana tha and dosre me bridge lab switch
+repeater in kancoloumn fill krna tha or agr zada Achi prep krni he to Mobiz k dekh Len 50% hjae ga easily
+ak or video t Vu exam prep channel nam se us me se b aie hoe the</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 3</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Alhumdulilah Paper bht bht bht zada easy the mene srf 3 video dekhi thi youtube se koi lab kuch bhi ni bs
+unhi 3 videos me se paper aya hua tha or past papers past papers ki website se ja kr dekhe the ik question
+un me se aya hua tha youtube videos do mobiz knwolege waalo ki thi ik mcqs ki ik subjective mene wo
+subjective bhi complete ni ki thi srf 14 questions kiye the ydd... Or ik video iqra azhar ki bs ye kr lein paper
+100 percent ho jai ga INSHAALLAH best of luck for your exams.... Subjective Part: 1 question tha IP
+Adresses diye hue the or un ka btana tha kon sa address private h kon sa public,, 2 question tha ik table
+dia hua tha us me device name or aage functionality likhi hui thi unhe match krna tha k kon si functionality
+kis device ki h,, 3 question In packet tracer tool, when we perform a static IP configuration, then which
+types of information will be required? 4 question ye past paper me se tha k ik router h us me router ka
+name h cisco router hm ne use change kr k likhna cs610p router..or cs610pp is ka pasword kese lgai ge..
+baaqi mcqs were mostly iqra azhar and mobiz knwoledge videos....</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 4</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">objective: 70% from video: 30% from handouts subjective : from this video: 1)jo column match krny wala hy
+(gateway,hub,repeater,bridge wala) 2) TTL Default wait time = Symbol for packet loss 3)Q7. Private IP
+address ranges Class A: Class B: Class C: 4) us m 3 scenerio diay thy btana tha konsi command use ho
+rhin hyn 1) 2) 3)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 5</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper boht easy tha Y video dekhein lein or past papers ky MCQs kr lein i think 100 ya 110 MCQs hn
+paper sara almost issi my sy aya v tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 6</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS610P Subjective Questions You are working on the network setup shown in the diagram below. The
+network includes AdminPC, EmployeePC, a switch, and a router connected to a WAN network. All devices
+are properly cabled, and interfaces have been assigned IP addresses as shown. Answer the following
+questions briefly (to the point) based on the given network diagram: 1. If the WAN port (FastEthernet0/1) on
+the router shows a red light even though the cable and WAN services are confirmed to be correct, what is
+the most likely configuration issue? 2. Write the CLI command sequence to make the WAN interface
+operational. You’re working in IT support. A user reports they can't connect to any websites. You decide to
+first test if TCP/IP is functioning properly on the system. 1. Which address do you ping to test local TCP/IP
+functionality? 2. What response indicates the network stack is functioning? 3. What does failure of this test
+suggest? Suppose you are using Packet Tracer for simulating network design of a university campus that is
+comprised of various types of network devices such as switches and routers etc. You are required to write
+the commands that will be used in Packet Tracer to perform the following tasks / configurations on a router:
+1. Changing the default name of Cisco Router as “CS610p-Router”. 2. Setting password on the router as
+“CS610pp”. 3. Checking the IP address of all interfaces on the router . Consider the IP address
+195.2.0.5/29 and provide the following information: a) Total number of subnets b) Total number of useable
+hosts Mention the names of any five fields that are used in ARP header.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 7</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">1 August 2025 2:30 PM    ✨ Mcqus was from files -classes range Ipv4 vs ipv6 dono k features given thy
+table main sperate krny thy…. -Computer system k scenerio tha or btayn Konsi device istemal krn gy
+connection k Liya IP address Konsa istemal krny gy or agr LAN ko public sai connection krna tw konsi
+device istemal krn gy…. -TTL maximum rate poucha tha… -IP address given tha uska subnet btana tha or
+usable host btanay thy.. - Devices thi gateway Repeater Hub switch inky features likhy thy match krny
+thy… tabular form m   🌸 For those jinka paper nhi hua Sample paper ko in detail main smj kr jayain Files
+must read krn Agr Handsout read nhi krty tw devices or protocols or baqi sab ka concept lazmi le kr
+jayain….</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 8</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs610p done   ✅Very easy paper Q) Hub, Bridge, Repeater, Gateway matching with their description Q)
+Calculate subnets of ip address and write its gateway Q) Diagram sy kuch ip address wagera k baray mai
+batana Q) head office sy sy dusray office ko link krny ka address, uska mapping protocol or same office
+mai network share krny k liye konsa address use hoga Q) Table mai batana tha konsa feature ipv6 or ipv4
+ka hai Baqi yaad nhi arha bss subnets ka mcq mai bht aya uski bht achi tyaari honi chahiye baqi ye
+highlighted labs achay sy prh len</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 9</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs were mostly from iqra azhar ki video Subjective m Ranges of ip address Straight through aur
+crosswire btana tha connection btw devices m konsi use hoti hain Subnet k questions thy Scenario based
+thy k company m different offices m konse address use hngy for communication Iqra azhar ki video m se
+bht questions repeat hoy thy Hub repeater bridge wala question b aya tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS610P MCQ zayada conceptual thy...files sy kam thy ....subnetting Waly bahot sy question
+thy.....conceptual questions thy Jin myn Devices btani thin k kon si use hoti hyn or address btany
+thy....tabel tha Jis myn bridges ,host,repeater btany thy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 11</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Hub/bridge/repeater/gateway matching descriptions, IP subnet calculations, write gateway, identify IP addresses from diagram, head-office/branch-office connecting address, mapping protocol, same-office network-sharing address, IPv4 vs IPv6 features table; tip many subnet MCQs, prepare highlighted labs.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 12</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Hub/bridge/repeater/gateway matching, IP subnet calculations, write gateway, diagram IP identification, head/branch office connecting address, mapping protocol, same-office network-sharing address, IPv4 vs IPv6 features table; many subnet MCQs.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 13</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs more conceptual, less files, subnetting many questions, conceptual devices which use/address, table bridges/host/repeater.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 14</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs files: classes range; IPv4 vs IPv6 features table separate; computer system scenario which device for connection, which IP, LAN to public which device; TTL maximum rate asked; IP given subnet tell + usable hosts; devices gateway/repeater/hub/switch features match tabular. Advice: sample paper in detail, files must, concepts devices/protocols if no handout.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 15</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Calculation-based MCQs (subnets/hosts/subnet mask topics); device-function matching, IPv4/IPv6 given-statements, connection-cable type matching (given connections), first octet ranges plus subnet mask for named address classes longs (details not reproduced).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 16</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">IPv4 or IPv6 identification, given devices column-fill shorts (details not reproduced); named preparation video same-questions claim; second named video easier-prep claim; third named video claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 17</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Majority named-video minority handouts MCQs split claim; device column matching, TTL, default wait time, packet-loss symbol MCQs; given scenarios command identification long (details not reproduced); private IP ranges for named classes short (details not reproduced); split source claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 18</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Named preparation videos MCQs claims; given addresses private/public identification, device-name/functionality matching table, static IP configuration info-needed (given tool), router rename/password-setting steps shorts (exact strings/passwords not reproduced); very-easy few-videos-only tip; second named channel MCQ/subjective videos tip; first named channel video tip; past-papers website help tip; few subjective questions tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 19</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Past-papers MCQs topic; very-easy tip; named video plus past-papers MCQs whole-paper tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 20</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing: conceptual mostly few from files MCQs claim; subnetting MCQs (many noted), conceptual device-identification MCQs (details not reproduced), address-identification MCQs (details not reproduced), device table MCQs (details not reproduced); conceptual-mostly/few-from-files claims.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 21</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing: header date/time not reproduced; files MCQs, address-class ranges, TTL maximum, device-feature matching MCQs (details not reproduced); IPv4/IPv6 given-features separation, given computer-system scenario device-choice (details not reproduced), given LAN-to-public connection device-choice (details not reproduced), given address subnet and usable hosts (details not reproduced) shorts; sample-paper-in-detail claim; files-must-read claim; devices/protocols concept-if-no-handouts claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 22</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing: named preparation video MCQs claim; subnet questions MCQs; given company offices address scenario long (details not reproduced); IP address ranges, straight-through vs crossover connection, given devices question (details not reproduced) shorts; named-video/repeat claims.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 23</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing: subnet MCQs (many noted); given offices link address/protocol long (details not reproduced); given devices description matching, given address subnets calculation and gateway, given diagram IP topics, given table IPv4/IPv6 feature identification shorts (details not reproduced); very-easy tip; subnets-strong-prep tip; highlighted-labs-read tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 24</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored list-type listing: given network setup WAN port red-light troubleshooting, WAN interface operational command sequence, local TCP/IP test ping address, working-stack response, failed-test suggestion, default router-name change, router password-setting, all-interfaces IP check, given address total subnets, given address usable hosts, ARP header fields naming shorts (exact commands/addresses/names/passwords/CIDR values not reproduced).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 25</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS610P finalterm guide (guide-type entry, important topics). For MCQs read highlighted handouts, preparation videos and solved sample paper MCQs. For short/long questions, lab lectures (especially Lab 13), finalterm preparation video and short notes are important.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 26</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS610P Final Term Current Paper 2026 / Final Term Paper 2025 solved MCQs: ping default wait 1000ms, Request timed out, maximum TTL, connectivity command</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 27</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final Term Current Paper 2026: subnet/host calculation 3 host bits total 2^3=8, usable hosts 8-2=6; ping command detail</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 28</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective/Subjective list: Hub/Bridge/Repeater/Gateway matching descriptions; IP Address Subnets calculate; Gateway likhna tha; Diagram IP Addresses identify; Head Office-Branch Office connect Address; Mapping Protocol; Same Office Network Sharing Address; IPv4/IPv6 Features Table; tip subnets MCQs many, highlighted labs prepare.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 29</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: MCQ zayada conceptual thy files sy kam subnetting bahot sy; conceptual Devices btani thin k kon si use hoti hyn address btany thy tabel bridges,host,repeater btany thy (as written); Subjective: none separated.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 30</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Subjective only (no objective stated): network diagram AdminPC/Employee… WAN port FastEthernet0/1 red light cause, CLI command sequence make WAN operational, IT support can't connect websites ping local TCP/IP which address/response/failure meaning, Packet Tracer campus rename router and set router password as specified in review and check IP all interfaces, IP195.2.0.5/29 total subnets/useable hosts, 5 ARP header fields (Read full review truncated remainder)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). MCQS few from file mostly handouts
+5 points given thy 2 informational message btana tha..
+define Internet protocol and it's layers
+Types of NAT
+name btany thy Routing matrics k
+IP address that is independent of header address technique ka name btana tha
+write complete 5 names of Multicasting routing protocol
+Table given tha statements given thi layer btana tha Kon c statement ma Kon c internet layer use ho gi..
+Physical layer, network layer etc
+Subnet mask find Karna tha
+*Cs610p ka paper 2023 k paper sa sab MCQS thy*
+*Paper overall easy tha completely handouts sa tha*</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS610P Review 32</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). Mcqs many from past papers
+Long
+1. Hub gateway repeater bridge
+2 . Binary forms given thi. Classes batani thi
+3 . Ipv4 and Ipv6 (cloumn fill Karna)
+4. Mask and bits batani thi aik address given tha
+5. Commands likhni thi according to given scenario
+6. Aik scenario sa 3 Answers batana thay
+file video can be very helpful for this paper</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

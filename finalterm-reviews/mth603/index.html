@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/finalterm-reviews/mth603" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>MTH603 Finalterm Reviews — 40 Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="40 MTH603 — Numerical Analysis finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the MTH603 finalterm paper." />
+    <meta name="keywords" content="mth603 finalterm review, mth603 paper review, vu mth603 finalterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/mth603" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/mth603" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="MTH603 Finalterm Reviews — 40 Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="40 MTH603 — Numerical Analysis finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the MTH603 finalterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/finalterm-reviews/mth603" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MTH603 Finalterm Reviews — 40 Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="40 MTH603 — Numerical Analysis finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the MTH603 finalterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/finalterm-reviews/mth603#webpage",
+      "url": "https://study.mihora.tech/finalterm-reviews/mth603",
+      "name": "MTH603 Finalterm Reviews — 40 Paper Reviews | MIHORA VU",
+      "description": "40 MTH603 — Numerical Analysis finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the MTH603 finalterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/mth603#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MTH603 Finalterm Reviews — 40 Paper Reviews",
+          "item": "https://study.mihora.tech/finalterm-reviews/mth603"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/mth603#reviews",
+      "name": "MTH603 — Numerical Analysis Finalterm Reviews",
+      "numberOfItems": 40,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "MTH603 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MTH603 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MTH603 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "MTH603 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "MTH603 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "MTH603 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "MTH603 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "MTH603 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "MTH603 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "MTH603 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "MTH603 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "MTH603 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "MTH603 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "MTH603 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "MTH603 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "MTH603 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "MTH603 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "MTH603 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "MTH603 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "MTH603 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BC6a7cit.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BiHWUI8p.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">MTH603 Finalterm Reviews — 40 Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/finalterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Finalterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">MTH603 — Numerical Analysis Finalterm Reviews</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          40 finalterm paper reviews for MTH603, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 1</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs sare past papers extention myn se thy Simpson 1/3 rule sh and long simpson 3/8 newton divided
+difference table Langrage method\ Euler method formulae</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 2</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was easy: Zyda question tables aaye the forward, divided difference table, mcqs bhi yhin the zyadaa
+saath simptson1/3, 3/8 mcqs bhi aaye the is se bht zydaa aache se yh tolics tyar kr lijiye ga yiutube se file
+zaroor kare objective and subjective ho jaye ga concept clear ho bs</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 3</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Allah Mcq's were from files past papers file and waqar sidhu files. Short questions include a function was
+given and we have to put value of x and y values were given. 2 Euler method apply kr k value find krni thi 3
+Sympsons 1/3 rule apply krna tha Long Newton forward difference table 2 sympson 1/3 rule. 3Sympson 3/8
+rule all questions were from handouts from lecture 37 to 45</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 4</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">mcqs from a file vedio i saw on past papers almost 80% 3-4 mcq euler method 3-4 runge- kutta method 3-4
+about lagranges formulaha divided diffrences and 1 mcq from last 40-45 lec ma sa tha linear eq ka short q
+simpsons 1/3 theory trapezodial and 1 dicivded diff table long 1/3 simpson rule , backward diff formula
+nikalna tha using tabke , simpsons 3/8 rule</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 5</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs: - past papers aur aik aur file sy thy aur 3 mcqs midterm k thy Short &amp; long: - function with IVP given
+tha Euler method sy next value nikalni thi - isi trah aik aur euler method ka question tha but h ki value choti
+thi jis ki waja sy Euler method 2 baar lgaya - forward difference table given tha, x ki pehli value pr derivative
+find krna tha - x aur y ka table given tha divided difference table bnana tha - x aur y ka table given tha
+Milne's predictor method lgana kr y4 calculate krna tha - x aur y ka table given tha Lagrange interpolation
+sy f(3) ki value calculate krni thi - x aur y ka table given tha trapeziodal rule sy integration krni thi past
+papers mein mcqs solved nahi hain, aur online videos mein kafi ghlt marked hain, is liye mene ap students
+k liye video bna di hai with correct answers and explanation, paper sy pehly ye video lazmi dekh lena, aur
+koi bhi lecture leny ki zroort nahi pry gi, sath mein 5.5 hours ki aik aur video upload kr k us mein
+timestamps lga diye hain koi topic agr apko confusing lgy to timestamp select kr k wo dekh len. aur aik aur
+baat subjective k liye hazaron files krny ki zroort nahi hai, formula ki aik file bna di hai wo sb formula yaad
+kr len, agr formulae apko aaty hain to subjective halwa hai. file isi video ki description mein add kr di hai.
+mth603 current paper with solution: apki duaon ka talib, hamza</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 6</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Based on the paper, most of the numerical questions were from Simpson's 1/3 Rule and the Trapezoidal
+Rule. There were also several questions related to Newton's Difference Method. If you're preparing for the
+exam, make sure to focus on these topics as they appear to be the most important.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 7</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Prepare these topics properly: &gt; Trapezoidal &gt; Simpson's 1/3 rule &gt; Simpson's 3/8 rule &gt; Divided
+difference &gt; derivative using two point equation Just study these topics, and you'll be able to pass your
+exam.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 8</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mth603 2 aug 2025 8:00 am Mcqs meray zada tar isay aye thaye Euler method say mcqs thaye kafi
+Simpson 1/3 short and long Simpaon 3/8 long Construct Newton forward difference table long Newton
+
+forward difference interpolation formula short Integration by trapezoidal 2 questions Runge-kutta method
+Most important topics Simpson 1/3 Simpson 3/8 Trapezoidal Difference operators Interpolation Runge-
+kutta method Divided difference Lagrange</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 9</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: ‍for objective just watched one YouTube video +1 file and almost all mcqs are correct And
+sibjecive part inclueds Simpsons,newtons nd trapizoidal question… paper was easy     😊</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Math 603 paper done Mcqs 100% form files Question trapezoidal rule Simpson 3/8 ya dono short or long
+ma tha Ak long R-k method find karna tha a Ak short Richard extrapolation ka tha Means formula yaad
+karo paper 100% ho gaya ga</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 11</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">33 MCQs mostly from a named file, 10 on Simpson 3/8 and 1/3; short/long 3 trapezoidal, 2 Simpson 1/3, 1 Simpson 3/8, 1 Newton divided-difference; formulas must be memorised.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 12</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs mega-file easy, 3 Euler-formula items, named 35-min video MCQs must-do; short/long from prep videos: trapezoidal, Simpson 3/8, Simpson 1/3, backward formula (1 long, 1 short); memorise formulas.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 13</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short/long list: Euler next value from IVP (given function as listed), another Euler applied twice due to small step, forward difference table derivative at first x, divided-difference table from x/y table, Milne predictor y4 from x/y table, Lagrange interpolation f(3), trapezoidal integration; note MCQs in online videos often wrongly marked, author made corrected video, formula file advised for subjective.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 14</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs 100% from files. Trapezoidal rule, Simpson 3/8 — both in short or long; one long R-K method find; one short Richardson extrapolation. Memorize formulas, paper done.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 15</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Duplicate content of entry 1073; separate site entry.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 16</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Named-files MCQs source claim; forward difference table, Simpson 1/3 rule, Simpson 3/8 rule longs; function values (given values), Euler method value-finding, Simpson 1/3 rule application (same within listing as long) shorts; named lecture range tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 17</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Named-video/past-papers majority MCQs claim; Euler method, Runge-Kutta method, Lagrange formula, divided differences, linear equations later-lectures MCQs; Simpson 1/3, backward difference formula (given table), Simpson 3/8 longs; Simpson 1/3 theory (same within listing as long), trapezoidal, divided difference table shorts; named-video/past-papers claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 18</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Forward/divided difference table MCQs plus Simpson 1/3 and 3/8 MCQs; same table topics as shorts (same within listing as MCQs); easy/table-heavy/prepare-well/named preparation video concepts claims.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 19</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">List-type shorts only: trapezoidal, Simpson 1/3, Simpson 3/8, divided difference, derivative via two-point equation; prepare-topics/pass-exam claims.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 20</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Past-papers extension MCQs source claim; Simpson 1/3 long; Simpson 1/3 (same within listing as long), Simpson 3/8, Newton divided difference table, Lagrange method, Euler formulae shorts; extension claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 21</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Past-papers plus named file plus midterm MCQs source claim; Euler IVP next-value (given function/values), second Euler with smaller step (given values), forward difference derivative at first x (given table), divided difference table (given table), Milne predictor value (given table), Lagrange interpolation value (given table), trapezoidal integration (given table) shorts (list-type); unsolved past-papers/wrong-marked online videos complaint; named long video with timestamps tip; single formula file subjective tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 22</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Simpson 1/3 numericals, trapezoidal numericals, Newton difference method questions shorts; majority-numerical/focus claims.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 23</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing: files MCQs source claim; trapezoidal-or-Simpson-3/8, Runge-Kutta finding longs; trapezoidal-or-Simpson-3/8 (same within listing as long), Richardson extrapolation shorts; formula-memorization claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 24</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing: one named video plus one file MCQs source claim; Simpson rule, Newton method, trapezoidal rule shorts; source claim; easy-paper claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 25</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing: header date/time not reproduced; Euler method MCQs claim, trapezoidal integration MCQs claim; Simpson 1/3, Simpson 3/8, Newton forward difference table construction, Runge-Kutta method longs; Simpson 1/3 (same within listing as long), Newton forward difference interpolation formula shorts; important-topics list claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 26</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing duplicate pair with #8: files MCQs source claim; trapezoidal-or-Simpson-3/8, Runge-Kutta finding longs (same set as #8); trapezoidal-or-Simpson-3/8 (same within listing as long), Richardson extrapolation shorts (same set as #8); files plus formula-memorization claims.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 27</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title-only (handoff summary mention; full review text truncated in transcript): MTH603 Spring 2026 playlist item, already counted</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 28</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: MTH603 final-term current paper 2025/preparation</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 29</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final Term Current paper 2025 Numerical Analysis x=1,2,5 f(x)=1,4,10 f(3) Lagrange interpolation</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 30</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final Term Preparation March 2022 Numerical Analysis Error Term Interpolation divided difference Rolle theorem</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: 33 mostly from a file, 10 Simpson 3/8 &amp;1/3; Subjective: 3 trapezoidal, 2 Simpson1/3, 1 Simpson3/8, 1 Newton divided difference.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 32</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: mega file easy, 3 Euler formula MCQs, preparation video MCQs; Subjective: trapezoidal, 3/8, 1/3, backward formula 1 long 1 short, BS formulas memorize.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 33</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: not specified (reviewer says MCQs not solved); Subjective Short&amp;long: function IVP Euler next value; Euler again h small applied twice; forward difference table derivative at first x; x/y table divided difference table; x/y table Milne predictor y4; x/y Lagrange f(3); x/y trapezoidal integration.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 34</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Topics list as shown on page (Read full review truncated remainder; text 2aug8am)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 35 · 2026-07-27</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs very easy/repeated; subjective Short: Trapezoidal rule, Euler method, Simpson 1/3 rule; Long: Runge-Kutta method</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 36</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). Mcqs from handouts or some past papers Short mn table find krna tha newton divided difference ka or back word difference ka,one question Euler method, value given thi us ka derivative w.r.t 'y' or w.r.t 't' find krna tha. Long question Range_kutta method se ak question tha or Simpson 3/8 rule se or newton divided difference Wala ak question tha. Overall paper was very easy. file ki video se b mcqs or question aye thy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 37</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). Runge kutta method 4mcq 1 short Simpson Rule 1/3 and 3/8 short and long Trapezoid rule long Euler method short and long</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 38</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). Objective portion: Almost tamam mcqs handouts sy conceptual based thy &amp; one more thing her topic sy koi na koi mcq's zroor tha Sirf Kuch topics py he rely nii kijiye ga becoz totally topics MN sy mcq's thy R- k method sy related b 2 3 mcq's thy 1 langranges interpolation sy related tha 1 divided difference sy related tha or Kuch Euler method or tailor series sy thy 1 2 MN two three point formula sy related question find krny thy ...! Or Kuch mcq's Milne's predictor or aadam predictor method sy related thy...! Error sy related b mcq's thy inshort ye KY app handouts MN jou conceptual based portion hai osko achii trha sy karein apky mcqs bhtt achyy hojyein gy or bqii rhii files or past papers ke bat tw MN NY wou kiye he nii thy so mjy onka idea nii MN NY just handouts he read ke the ..! Subjective portion: Subjective MN aik short tha jis MN divide difference find kerna tha ...! Or aik MN fourth order RK method ka formula likhna or aik MN Simpsons 1/3 sy related question tha...! Or bqii jou questions thy on MN 1 2 MN trapezoidal rule tha or Simpsons 1/3 &amp;3/8 sy related questions thy. Aik question milne's predictor .ethor sy related tha or aik langrang's interpolation sy related tha ....! Subjective KY liye in short ap trapezoidal or Simpsons method bhtt achyy sy kijiye ga q KY subjective KY mostly question inhe sy related thy ...! Over all agr paper ke bat ke jyee tw paper easy tha bss concepts + formulas achii trha sy prepare karein in Sha Allah ap sb ka paper bhtt achaa hojye ga...! Alhamdulillah Mera b sii hogya jesa b hogyaa in Sha Allah Allah pak behtreen karein gy....! Best of luck for exam ...! &amp; Remember me in ur precious prayers...! Aik bat ka bhtt afsos hua MN NY sheet py mcq's +questions thory thory note kiye thy but Meri badluck KY paper ending py maam a KY mery pass kharii hogii jis Kee wajah sy mjy sheet udhr he chour KY Ani prhi...!</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 39</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). Msq's sare handouts se ae the jis me se fourth order R-K method me se k k all formulas poche the or dividend difference formula wale topic mn se and baqi b handouts se hi the. Short me Runge Kutta fourth order, Euler method Simpson 1/3 rule wale questions. And long from Runge Kutta fourth order me jo k3 ka formula hai wo pocha tha, Lagrange wale ki ek value y1 find karne thi</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH603 Review 40 · 2025-07-31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">paper done. Mcqs 100% from files. Question trapezoidal rule, Simpson 3/8 ya dono short or long ma tha. Ak long R-k method find karna tha. Ak short Richard extrapolation ka tha. Means formula yaad karo paper 100% ho gaya ga.</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

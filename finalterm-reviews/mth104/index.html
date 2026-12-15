@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/finalterm-reviews/mth104" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>MTH104 Finalterm Reviews — 37 Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="37 MTH104 — Sets and Logic finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the MTH104 finalterm paper." />
+    <meta name="keywords" content="mth104 finalterm review, mth104 paper review, vu mth104 finalterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/mth104" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/mth104" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="MTH104 Finalterm Reviews — 37 Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="37 MTH104 — Sets and Logic finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the MTH104 finalterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/finalterm-reviews/mth104" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MTH104 Finalterm Reviews — 37 Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="37 MTH104 — Sets and Logic finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the MTH104 finalterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/finalterm-reviews/mth104#webpage",
+      "url": "https://study.mihora.tech/finalterm-reviews/mth104",
+      "name": "MTH104 Finalterm Reviews — 37 Paper Reviews | MIHORA VU",
+      "description": "37 MTH104 — Sets and Logic finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the MTH104 finalterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/mth104#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MTH104 Finalterm Reviews — 37 Paper Reviews",
+          "item": "https://study.mihora.tech/finalterm-reviews/mth104"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/mth104#reviews",
+      "name": "MTH104 — Sets and Logic Finalterm Reviews",
+      "numberOfItems": 37,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "MTH104 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MTH104 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MTH104 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "MTH104 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "MTH104 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "MTH104 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "MTH104 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "MTH104 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "MTH104 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "MTH104 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "MTH104 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "MTH104 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "MTH104 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "MTH104 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "MTH104 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "MTH104 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "MTH104 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "MTH104 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "MTH104 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "MTH104 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BC6a7cit.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BiHWUI8p.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">MTH104 Finalterm Reviews — 37 Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/finalterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Finalterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">MTH104 — Sets and Logic Finalterm Reviews</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          37 finalterm paper reviews for MTH104, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 1</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was very easy just watch phi preparation videos on YouTube or review this picture. Best of luck guys
+Long question 1. (p∧q )→ (p∨q) 2. ∣A∣</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 2</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ'S was so easy if you prepare form Phi Mathematics MCQ's preparation video Almost 20 to 25 come
+from there. Short Questions: 1. English statements was give we have to write with conditions 2. Prove A =
+{1,2,3} |A| &lt; |P(A) | 3. Two Hesse diagrams was given prove S is isomorphic to T 4. Prove that product of
+two rational numbers are alse rational Long Questions: 1. Prove of x less than equal to y then under root of
+x is also less than equal to y 2. Prove c + c = c with example 3. Didn't remember Important tip: just take
+lectures form masters and it is necessary to watch phi mathematics preparation videos.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 3</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was easy AP phir mathematics ki 3 preparation video lazmii watch krain AP ka paper 90 percent ho
+jyy ga thanks past papers sir mcqs ki tyari ki thy mostly yahi aii Aur AP sab theorem achy sa krr ka jyy Time
+zaror manage krain mara to aik long reh gya Best of luck for exams</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 4</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper bohat easy tha most McQ ma statement ko true or false batana tha or p^q= ? Statement di thi us ka
+convers btana tha Modus ponens btana tha Phi methamtic ki final term ki preparation vedio must watch
+kary sary mcqs us ma sa ay thy Short question Statement ki form btani thi jo ka modus ponens thi A(1,2,3)
+
+prove that lAl less then equall to lP(A)l Long question 1 . Truth value btani thi if Q(x ,y) &quot; x is capital if y&quot; a.
+Q( Islamabad, island) b. Q(Lahore, panjab) Five statement thi is tarah ki 2 .Hesse diagram di thi or p=
+(a,b,c,d,e,f,g) and s= ( c,d,e) Uper bound Lower bound Supremum or infimum btana rha 3. P={ 1,2,3,4,......}
+Divisibility chain btana tha kon sa true hy A=( 2,5,10,20) B=(2,6,12,36)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 5</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper easy tha. Focus kry concepts clear hu warna sab mix ho jata. Premium virtual learning k lecture hi
+enogh ho gy agr concepts clear ho jay. Mcqs direct indirect method ,contraposition,contradiction,tatology or
+true false statement ma sa tha. Or short ma power of continum logical evidence tha overall paper easy tha.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 6</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">just one most important thing must watch phi mathematic 3 preparation vedio and believe me you can
+easily attempt your all paper .... mostly mcqs me statement given the true ha ya false ye batana tha jis ky ly
+def ana zarori ha har concept ki or ques be easy thy io table wala tha p and q is tarh ka he ..or direct
+indirect prroof are important for both mcqs and ques x&lt; y so square rot of x &lt; than y ye tha or be easy thy
+bas phi mathematic ki vedio lazmi watch kari ga for best preparation</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 7</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MTH104 Paper Review Alhamdulillah, paper easy tha. MCQs long aur short questions ke muqable mein
+kaafi easy the. Agar aap slides achhi tarah prepare kar lein aur Phi Mathematics ki 3 objective + subjective
+preparation videos dekh lein, to In shaa Allah paper full attempt ho jayega. MCQs mein True/False wale
+questions zyada the. Mujhe jo questions yaad hain: 2 MCQs/Questions Rules of Inference se: Modus
+Ponens Disjunctive Syllogism 1 Short Question: Show that p→q≡¬p∨q. 2 short |p|</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 8</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Meny koi tyari nhi ki thi iski. Just aik preparation video phi mathematics ki dekhi thi &amp; mcqs saray ho gayay
+thy. Subjective: long main inference wala question tha aik , aik proposition wala , options diay huay thy
+a)Do not pass b)what is the time c) Answer the question d)The color of moon is green cheese e)121 is a
+
+perfect square Is main btana tha k proposition konsi hae or us ki truth value likhni thi. Short main Aik
+question tha p = It is snowing &amp; q= It is above freezing . 3 conditions di hui'n thi'n 1. It is snowing and above
+freezing 2.It is not snowing and not above the freezing 3.It is snowing or freezing Is ko symbol main likhna
+tha like and or wali symbols. Bss itna he yad hae.Overall review nhi dy skti kyun k meny concepts wghera
+clear nhi kiay huay thy, han jis k concepts clear huay us ka paper bht achha ho jayay ga.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 9</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was easy..... Long question: Truth table bnana tha.....easy tha Aik function vala tha set {1,2,3} given
+tha osy mapp krna tha S(A) mn Cardinality of set A(given tha) less than cardinality of its power set prove
+krna tha... Short question: Prove Aleph-null mn koie finite set add kiq jye too vo Aleph-null hi rhta hy If
+union of two disjoint subset of well order set then their union set also well order prove by Example Hass
+diagram di thi possible chain bnani thi sets ki... MCQS are also easy....Mostly statements given thain true
+false pocha tha... I recommend phi mathematics channel preparation videos for objectives and subjective
+( subjective totally vha sy tha)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper na zada muskil tha na asan almost sara paper handouts sy tha axhy sy handout ko par lein concept
+clear kr ly to paper ho jy ga propostion k topic axhy sy kr lein almost 50 percent paper proposition ma sy he
+tha or minimal element etc mcqs mostly past papers ma sy thy thanks past papers</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 11</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">ppr bht easy tha sara ppr premium virtual learning ke short lec se tha mcqs extention wale the</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 12</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: ‍Handouts se prepare kre r denumerable r prove that √x&lt;√y r proposition ma truth table ma
+logically equivalent , powe of continuum (mcq,short ques) , maximal , minimal long question hasse diagram
+ke according , lower ,upper bond mcq , recursive func def mcq , cardinal num mcq etc..yeh sb aya tha Btw
+handouts se topic bs understand kr lae tu hu jae ga agr paper kl ha tu yeh jo topic btae inme se r imp topics
+
+kr lae Short bhi mcq bhi r long r proposition ma se bhi mcq aya tha r conditional ka bhi aik mcq tha ke 2
+statements thi than unko pq ma btana tha Nhi wo bani hui thi Sirf maximal ,minimal ,first ele r last element
+btana tha ha ya nhi r chains btani thi set ki hasse diagram bani hui thi uski Nhi Hn itna mushkil nhi tha bus
+thora type ma mushkil tha mere liae wese normal tha basic concepts etc… Nd I=[0,1] yeh wala koi exp ha
+wo bhi kr lena wo bhi short aya tha denumerable … : No need. Yeh sb jo bataya wo kr lae ap paper 85
+percent wala hu jae ga</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 13</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Set of Integers Z is denumerable (Theorem) Cardinality of positive integers is less than Real numbers
+means |P| &lt; |c| (Theorem) Proposition ka topic achy se kriye ga almost 45% isi topic mn se tha Hess
+diagram de kr kha tha k is mn ne jitni b possible chains hain Wo likhyn Hess diagram de Minimal and
+maximal elements btany thy aur sth 1st and last element b identify krna 3 sets diye A, B and C alag thy set
+builder Notation mn ajeeb se thy humyn unki cardinality btani thi Aur b 2,3 Jo questions thy Wo achy se
+yaad nhi but proof krna tha Unka b McQs Logic Operatiors k boht McQs thy Proposition Well ordered set
+Proof ka topic achy sa krna hai direct and indirect proof Tautology ka 3, 4 MCQs thy Algebra of Proposition
+(is mn Jo results hain I think 8 results hain aur un sb k different name hain) unky mcqs thy Kafi Limit
+Element Overall ye k Last wlay chapters achy se kr lyn toh In Sha Àllah paper easy Hoga</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 14</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MTH104 (Discrete Mathematics) Focus: Subjective part consisted entirely of Theorems and Proofs. Topics:
+Propositional Algebra, Denumerable sets, and Theorem statements.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 15</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Subjective entirely Theorems and Proofs; Topics Propositional Algebra, Denumerable sets, Theorem statements.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 16</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Propositions, tautology, proofs, Hasse diagrams, well-ordered sets.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 17</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Implication-to-disjunction equivalence proof, set cardinality longs; named preparation videos plus picture review tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 18</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Named preparation video MCQs claim; root-monotonicity proof, idempotence proof longs; English-statement formalization, power-set cardinality inequality, Hasse diagram isomorphism proof, rational closure proof shorts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 19</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Past-papers MCQs claim; named theorem long; easy/named videos/theorems/time-manage tips.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 20</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Direct/indirect proof methods, contraposition, contradiction, tautology, true/false statements MCQs; continuum power topic, logical evidence topic shorts; easy/concepts tips.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 21</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">True/false statements, conjunction-value, converse, modus ponens MCQs; predicate truth-value, Hasse diagram bounds, divisibility chain longs (given sets); modus ponens form, power-set cardinality inequality shorts; named videos tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 22</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Modus ponens, disjunctive syllogism, true/false MCQs; implication-equivalence proof, cardinality shorts; handouts/videos tips.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 23</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">True/false statements, direct/indirect proof, root-monotonicity MCQs; table topic, direct/indirect proof questions shorts; named videos/definitions tips.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 24</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Minimal-element MCQs, past-papers claim; proposition short; handouts/proposition importance tips.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 25</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Named-video MCQs claim; inference, proposition-identification longs (given statements); compound-statement conditions short (given statements); named-video tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 26</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">True/false statements MCQs; truth-table, function mapping, cardinality-vs-power-set proof longs; aleph-null addition proof, well-order union proof, Hasse chain shorts; concepts tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 27</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Extension-type MCQs claim; tips only: easy, short lectures source claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 28</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing: theorem statements long; propositional algebra, denumerable sets shorts; theorems-and-proofs focus claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 29</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing: logic operators, proposition, well-ordered set, tautology, proposition-algebra results, limit element MCQs; denumerable theorem, cardinality-comparison theorem, Hasse chains, Hasse min/max plus first/last, set-builder cardinality, two proof questions shorts (given sets); proposition/proof/later-chapters importance tips.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 30</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing: continuum power, bounds, recursive function definition, cardinal number, proposition, conditional-form MCQs; Hasse maximal/minimal long; denumerable (twice within listing), root-monotonicity proof, truth-table equivalence, continuum power, Hasse chains/first-last, interval example shorts; handouts/concepts tips.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MTH104 finalterm review (Spring 2026). Paper easy, concepts must be clear. Important topics: direct method, indirect method, contraposition, contradiction, tautology, true and false statements. Subjective: power of continuum, logical evidence.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 32</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title-only (handoff summary mention; full review text truncated in transcript): MTH104 Spring 2026 playlist item, already counted</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 33</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final Term 2024 Q28 prove conditional assuming hypothesis proving conclusion direct proof indirect proof</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 34</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: not specified; Subjective: entirely Theorems/Proofs. Topics Propositional Algebra, Denumerable sets, Theorem statements.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 35</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective/Subjective: Proof I(0,1) denumerable; Proposition 3-4q long/short+MCQs; Argument; truth table given statements 1 short 1 long; MCQs denumerable/argument/proposition mostly</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 36</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Topics: denumerable, prove sqrtx&lt; sqrty, proposition truth table logically e… truncated; short/mcq/long proposition, conditional MCQ, maximal/minimal/first/last/chains, I=[0,1] denumerable short (Read full review truncated remainder, mentor name stripped; text 31july)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH104 Review 37</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Topics list as shown on page: set theory/proposition topics (split not stated)</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

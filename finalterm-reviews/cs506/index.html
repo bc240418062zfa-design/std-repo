@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/finalterm-reviews/cs506" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS506 Finalterm Reviews — 46 Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="46 CS506 — Enterprise Application Development finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS506 finalterm paper." />
+    <meta name="keywords" content="cs506 finalterm review, cs506 paper review, vu cs506 finalterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs506" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs506" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS506 Finalterm Reviews — 46 Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="46 CS506 — Enterprise Application Development finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS506 finalterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/finalterm-reviews/cs506" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS506 Finalterm Reviews — 46 Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="46 CS506 — Enterprise Application Development finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS506 finalterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs506#webpage",
+      "url": "https://study.mihora.tech/finalterm-reviews/cs506",
+      "name": "CS506 Finalterm Reviews — 46 Paper Reviews | MIHORA VU",
+      "description": "46 CS506 — Enterprise Application Development finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS506 finalterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs506#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS506 Finalterm Reviews — 46 Paper Reviews",
+          "item": "https://study.mihora.tech/finalterm-reviews/cs506"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs506#reviews",
+      "name": "CS506 — Enterprise Application Development Finalterm Reviews",
+      "numberOfItems": 46,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CS506 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS506 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS506 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "CS506 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "CS506 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "CS506 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "CS506 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "CS506 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "CS506 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "CS506 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "CS506 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "CS506 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "CS506 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "CS506 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "CS506 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "CS506 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "CS506 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "CS506 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "CS506 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "CS506 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BC6a7cit.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BiHWUI8p.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS506 Finalterm Reviews — 46 Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/finalterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Finalterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS506 — Enterprise Application Development Finalterm Reviews</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          46 finalterm paper reviews for CS506, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 1</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Zada mcqs pradox k aae the theory thi sare Subjective part mn ek picture di hoi thi us k steps btane the k
+kn se steps perform ho re hn missing program the ek java mn se tha aur ek thread go to sleep ek long mn
+ek program ka output btana tha bs yahi yd ha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 2</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs Sara theory sa tha zayada EL (expression language) ka tha overall easy tha stages of servlet life
+cycle AK program tha missing thee 3 cheeza lekhne thee</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 3</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs506 8 am 28 july 2026 Mcqs were from handouts, mostly from jsp Life cycle of applets - 5 marks 3 ways
+of session tracking 3 marks Aik incomplete code tha about applets 3 marks Jsp page directives ki 5
+attributes ki possible values 5 marks Http and jsp comments about a statement 3 marks</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 4</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">*CS506 FINAL TERM* *27\JULY\2026* *SUBJECTIVE* *S\Q* 1.JSP PAGE DIRECTIVE KI 3
+ATTRIBUTES DI HOI THIN TABLE FORM MN.BUS UNKI POSSIBLE VALUES LIKHNI THIN. 2.IK CHOTA
+SA CLIENT SOCKET K PROGRAM DIA HUA THA.US MN KUCH CODE MISSING THA WO LIKHNA THA
+SIRF.US MISSING CODE MN STREAMS OR SOCKET KO CLOSE KRNA THA. 3.IK HTML FORM K
+CODE GIVEN THA JIS MN 2 IINPUT TEXT FIELDS OR IK SUBMIT BUTTON KI TYPE LIKHNI THI.YH
+BHI MISSING CODE WALA THA. 4.IK PAGE-CENTRIC APPROACH WALI DIAGRAM THI USKO BAS
+
+LABEL KRNA THA. *L\Q* 1.JSP PAGE DIRECTIVE KI 5 ATTRIBUTES K TABLE GIVEN THA BUS
+POSSIBLE VALUE LIKHNI THIN. 2.IK TABLE THA JIS MN useBean, setProperty, getProperty, forward,
+plugin ka syntax code likhn tha 3.ik serversocket k program tha jis mn sirf do lines of code imcomplte thn
+unko cmplte krna tha.jo ky yh lines thin 1)ServerSocket ss= ......(1299); 2)Socket s=.....; *MCQS* 1.EACH
+PROGRAM HAS ATLEAST......THREAD\S? 2........ allow the web sites to store information on a client
+machine?Cookies 3.The ........ translates interactions with the view into actions to be performed by the
+model.?controller 4.Servlet handles requests sent by the user (clients) and
+generates ....................response.?dynamic NOTE: 1.PAST REVIEWS OR PAST FILES(VU
+TOPPER,JUNAID,HADI,WAQAR) OR YOUTUBE SY QUIZ 2,3,4 KI VIDEOSOR KUCH FINAL TERM KI
+YOUTUBE VIDEOS.YH SB CHEZAIN PRIORITY PY KRAIN.MRA 99% PPR INHI CHEZON SY AYA H.
+2.YOUTUBE PY FINAL TERM SY RELATED VIDEOS KI IK PLAYLIST SHRE KR RHA HN.UN MN JO JO
+PAST PAPERS KY SUBJCTVE QUESTIONS BTAY GAY HN WO LAZMI KIJIAY GA 3.OR IK USMAN
+GHANI KI FILE H COMPLETE PAPER WALI WO BHI LAZMI KIJIAY GA. 4.SAMPLE PAPER BHI LAZMI
+KIJIAY GA. 5.DIAGRAMS OR TABLES JO HANDOUTS MN DIAY GAY HN WO BHI LAZMI KIKIAY
+GA.UNKO LABLE KRNY WALY QUESTIONS A JATAY HN. 6.SYNTAX BHI LAZMI DKH LIJIAY GA SB
+CHEZON KA.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 5</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs506: Mcqs were easy but subjective    🥹🥹 part b is difficult * JSP * Servlet * Cookies * Layers * Last five
+chapter important Hain * Headername vs headernames * Long ma sare programs the * Ak incomplete
+program tha us ko complete kerna tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 6</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Bohat easy paper tah Tables aaya tah long main Jsp Cookies Sa related or 1 tables tah thread types 1 2 3
+4 sa Related ik diagram thi layers ka Batana tah Baki short Create Service Destroy Or msqs type tah
+VUBuddy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 7</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Memer Quizzes: 1. Starvation may occur for priority threads. Ans: Lower 2. Information stored during a
+session, HTTP Session object works like a/an Ans: HashMap 3. Entire JSP page gets translated into a/an
+once. Ans: Servlet 4. In JSP, declaration tag is used to declare variables and Methods at level Ans: Class
+5. JSP allows us to work with JavaBeans, to include pages at request time and to Forward requests to
+
+other resources etc. Ans: Action Elements 6. The default value of scope attribute in JSP useBean action
+element is Ans: Page 7. In JSP, a Tag Handler class usually from SimpleTagSupport class that has
+Already implemented SimpleTag interface. Ans: extends 8. MVC stands for Ans: Model View Controller 9.
+Which layer is used to provide a user interface to the client/user to interact with the application? Ans:
+Presentation layer 10. In the context of Session Tracking, storing state on the server side makes really
+Complicated as states need to be stored for each client. Ans. Server 11. JAVA_HOME indicates the root
+directory of Ans: Java Development Kit 12. -----3--- returns the enumeration of all available header names
+that are contained in The request. Ans: getHeaderNames() 13. Which of the following is Not an attribute of
+JSP page Directive. Ans: file =&quot;relative URL” 14. JSTL is composed of separate tag libraries. Ans: 4 15,
+Which one of the following layers is concerned with application- specific functionalities? Ans: Business
+layer 16: In MVC, the renders the contents of a model and specifies how that data should be Presented.
+Ans: View</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 8</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS506 80% megs from Junaid file Short 1. Life cycle of thread 2.Httprequest method (Get method), (get
+protocol),(get httpnames) 3.three types of web service 4. Missing code Long.. 1.Include wali diagram thi
+handouts Mai sai 2.yeild() thread ka tha 3.index.jsp coding thi 4 last html code likhna (name . address or
+phone number )</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 9</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short Questions: 1.Code solution task. 2.Write names of EL logical expressions (Ch. 42). 3.Three typical
+solutions for session tracking (Ch. 31). 4.Object scope names from handout (Ch. 37, pg. 371). Long
+Questions: 1.Fill diagram parts (Ch. 26, pg. 245). 2.Fill JSP attributes table (Ch. 35, pg. 345). 3.Code
+solution task.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs all from a named toppers file as listed. Short numbered diagram naming JVM/Server/Servlet; HttpServlet object code fill-in; 3 core building blocks of web architecture names; date servlet/JSP page code. Long missing code in socket-connection code using variable s; JSP action-elements table syntax (useBean, setProperty, getProperty, plugin, plus one more); missing portion in given JSP code.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 11</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short Code solution task, Write names EL logical expressions (Ch 42), Three typical solutions session tracking (Ch 31), Object scope names handout (Ch 37 pg 371). Long Fill diagram parts (Ch 26 pg 245), Fill JSP attributes table (Ch 35 pg 345), Code solution task.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 12</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">(quiz-list entry) MCQ quiz topics only: priority-thread starvation, HTTP session object type, JSP translation/declaration/scope/useBean/Tag Handler/page directive, MVC layers/views, session-tracking server-side storage, JAVA_HOME root, request header-names method, JSTL library count, business/presentation layer roles. (No answers reproduced.)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 13</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">(2nd entry) 80% MCQs Junaid file. Short Life cycle of thread, HttpRequest methods (GET method/protocol/header names topics), three types web service, Missing code. Long Include diagram handouts, yield() thread, index.jsp coding, HTML code name/address/phone (HTML form/code-writing topic).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 14</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Threads, cookies, controller-view translation, servlet response MCQs; page directive attributes with possible values table, given table syntax code, given server-socket program incomplete-lines completion (code not reproduced) longs; page directive attributes table form possible values (same topic within listing as long), small client-socket missing-code completion (code not reproduced), given HTML form input types, page-centric approach diagram labeling shorts; past reviews/files plus named-video quiz topics tip; named-video final-term playlist tip; named complete-paper file tip; sample paper tip; handout diagrams/tables labeling tip; syntaxes check tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 15</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Handouts MCQs mostly JSP claim; applet life cycle, JSP page directives attributes possible values longs; session tracking ways, incomplete applet code (code not reproduced), given statement comments shorts; handouts-mostly-JSP tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 16</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mostly paradox theory MCQs claim; program output telling long; given picture steps, missing Java program (code not reproduced), thread sleep shorts; only this remembered tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 17</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">All theory MCQs mostly expression language claim; servlet life cycle stages, program missing-three-items (details/code not reproduced) shorts; overall easy tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 18</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing: mostly MCQs from named file claim; include diagram from handouts, yield thread, index page coding (code not reproduced), HTML fields code longs; thread life cycle, HTTP request GET method, web service types, missing code (code not reproduced) shorts; mostly-named-file tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 19</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing: thread/session/JSP/MVC/tag-library/layer MCQ topics (many noted, details not reproduced); some MCQs from named file tip; remaining longs/shorts conceptual tip; many protocol MCQs tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 20</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored older listing: diagram parts fill (handout), JSP attributes table fill, code solution (code not reproduced) longs; code solution (same within listing as long), EL logical expression names, session tracking typical solutions, object scope names (handout) shorts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 21</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored older listing: JSP vs MVC MCQs, rest past-papers MCQs claim; tables long (details not reproduced); JSP, cookies, thread types, layers diagram, create/service/destroy shorts; very easy paper tip; rest past-papers MCQs tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 22</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored older listing: easy MCQs difficult subjective claim; JSP, servlet, cookies, layers, header name topics MCQs; programs longs topic (details/code not reproduced), incomplete program completion (code not reproduced) longs; easy-MCQs/difficult-subjective tip; part-B difficult tip; last chapters important tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 23</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS506 finalterm: Spring 2022 finals guide, essential chapters</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 24</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS506 finalterm: Short Lecture 19 Web Design</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 25</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS506 finalterm: Short Lecture 23 Web Design</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 26</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS506 finalterm: Short Lecture 21 Web Design</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 27</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS506 finalterm: 2023 final paper preparation</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 28</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS506 finalterm: Short Lectures 19-22, CSS/basic HTML</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 29</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS506 finalterm: Short Lectures 23-25 notes</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 30</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS506 finalterm: most-important highlighted final topics</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: CS506 final-term current paper 2025, MCQs</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 32</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">final term current paper 2025 / MCQs: Q1 Page-with-Bean approach appropriate statement: code becomes mixture of presentation, business and data-access logic; other options maintenance nightmare, duplicated code, all business logic in one application</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 33</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS506 finalterm: 2024 Part 1 final</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 34</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS506 finalterm: Lectures 19-45 highlighted MCQs/long/short</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 35</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: CS506 final-term subject playlist (8 videos)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 36</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: CS506 Final Term Preparation Solved MCQs (black loading screen, no legible question)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 37</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: CS506 Final Term Past Paper [Solved MCQs] (black loading screen, no legible topic frame)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 38</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: CS506 Final Term Solved MCQs [50+ Objective Questions] (black loading screen, no legible topic frame)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 39</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: all MCQs from a file; Subjective Short: diagram numbered names JVM/Server/Servlet; HttpServlet object code fill; three core building web architecture names; write date servlet/JSP page code. Long: code missing fill create socket connection use socket variable s; table JSP action element syntax UseBean/SetProperty/GetProperty/Plugin + one more given; JSP code missing portion fill.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 40</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: not specified; Subjective Short: Code solution task; EL logical expressions Ch42 names; Three typical solutions session tracking Ch31; Object scope names handout Ch37 pg371. Long: Fill diagram parts Ch26 pg245; Fill JSP attributes table Ch35 pg345; Code solution task.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 41</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: 80% megs from a file; Subjective Short1 Life cycle of thread 2.Httprequest method (Get method),(get protocol),(get httpnames) 3.three types of web service 4. Missing code Long..1.Include wali diagram thi handouts Mai sai 2.yeild() thread ka tha 3.index.jsp coding thi 4 last html code likhna (name . address or phone number).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 42</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective/Subjective list quizzes1-16: starvation priority threads ans Lower; session HTTP Session object like HashMap; JSP page translated Servlet; declaration tag variables/methods Class level; JSP JavaBeans include forward Action Elements; useBean scope default Page; Tag Handler extends SimpleTagSupport; MVC Model View Controller; Presentation layer UI; server-side session state complicated Server; JAVA_HOME root Java Development Kit; getHeaderNames() header names; Not attribute JSP page Directive file=&quot;relative URL&quot;; JSTL separate tag libraries 4; Business layer application-specific functionalities; View renders model contents.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 43</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: easy not specified; Topics/Subjective: JSP, Servlet, Cookies, Layers, last five chapter important, Headername vs headernames, Long all programs, incomplete program complete</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 44</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). Quizzes:
+1. Starvation may occur for _______________ priority threads. Ans: Lower
+2. Information stored during a session, HTTP Session object works like a/an _____________. Ans: HashMap
+3. Entire JSP page gets translated into a/an ____________ once. Ans: Servlet
+4. In JSP, declaration tag is used to declare variables and methods at ______________ level Ans: Class
+5. JSP ______________ allows us to work with JavaBeans, to include pages at request time and to forward requests to other resources etc. Ans: Action Elements
+6. The default value of scope attribute in JSP useBean action element is _____________. Ans: Page
+7. In JSP, a Tag Handler class usually ____________ from SimpleTagSupport class that has already implemented SimpleTag interface. Ans: extends
+8. MVC stands for _____________. Ans: Model View Controller
+9. Which layer is used to provide a user interface to the client/user to interact with the application? Ans: Presentation layer
+10. In the context of Session Tracking, storing state on the server side makes __________ really complicated as states need to be stored for each client. Ans. server
+11. JAVA_HOME indicates the root directory of __________. ans: Java Development Kit
+12. --------- returns the enumeration of all available header names that are contained in the request. Ans: getHeaderNames()
+13. Which of the following is Not an attribute of JSP page Directive. Ans: file =&quot;relativeURL&quot;
+14. JSTL is composed of ________ separate tag libraries. Ans: 4
+15. Which one of the following layers is concerned with application-specific functionalities? Ans: Business layer
+16: In MVC, the _________ renders the contents of a model and specifies how that data should be presented. Ans: View
+17. The bracket operator in Expression Language is generally used to retrieve _______ of arrays and collections. Ans: Elements
+18. JSF is __________ based framework. Ans: Event
+19. A socket is _____ endpoint of a two-way communication link between two programs. Ans: one
+20. Which of the following database belongs to the JdbcOdbc driver? Ans: MS Access database
+21. In the context of JSP expressions and scriptlets, which of the following is NOT an implicit object? Ans: PageDirectiv
+22. JavaBean is a special _______________. Ans: Java class
+23: In Java Multithreading, _________________ method can be used for delay purpose. Ans: sleep()
+24: Which of the following directory is the top-level Tomcat directory that contains all the web application deployed on the server? Ans: Webapps
+25. Which of the following method is called only once during life cycle of Servlet? Ans: init()
+26. Which of the following method allows any other thread of same priority to execute? Ans: Yield()
+27. In JSP Instance variables and method are declared through following tag Ans: &lt;%= %&gt;
+28. Which of the following approach is also called page-with-bean approach. Ans: MVC Model1
+29. Which of the following represent state of the components in MVC1 and MVC2? Ans: Model
+30. On every request from the client, the server creates a new _ and calls the __ method. Ans: thread, service()
+31. RPC stands for Ans: Remote Procedure Calls
+32. Managed Beans have _ Model Ans: Declarative
+33. _____ provides the APIs and tools youneed to create and deploy interoperable web services and clients. Ans: J2EE
+34. Which of the following are not in 3 types of layers Ans: server layer
+Subjective part:
+Q: On which port number protocols work in the given table. You are required to fill the table with port number with the corresponding protocol.(3 marks) Protocol Port Number FTP HTTP TELNET
+Q: Tomcat Standard directory structure (5 marks) 1...., 2...., 3...., 4...., 5.... page#260
+Q: Write five operators of Arithmetics EL. (3 marks)
+Q: Write their use... (3 marks) pg# 336 &lt;%! %&gt; &lt;%= %&gt; &lt;% %&gt;
+Q: MVC-Model-1 diagram is given you are required to write the names of component with respect to the number given in Diagram. (5 marks) Page# 245 figure
+Q: Write their integer value... (3 marks) .MAX_PRIORITY .MIN_PRIORITY .NORM_PRIORITY Ans: 10 for Max, 1 for Min and 5 for Norm
+Q: Thread Priority Scheduling (5 marks) page#217 from figure</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 45 · 2025-07-31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Bohat easy paper tah. Tables aaya tah long main, JSP, Cookies sa related or 1 table tah thread types 1 2 3 4 sa related, ik diagram thi layers ka batana tah. Baki short: Create, Service, Destroy. Or mcqs type tah ik short JSP vs MVC tah. Baki sab past papers sa e tah mcqs.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS506 Review 46 · 2025-08-06</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs were easy but subjective part b is difficult: JSP; Servlet; Cookies; Layers; Last five chapter important hain; Headername vs headernames; Long ma sare programs the; Ak incomplete program tha us ko complete kerna tha.</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/finalterm-reviews/cs601" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS601 Finalterm Reviews — 93 Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="93 CS601 — Data Communication finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS601 finalterm paper." />
+    <meta name="keywords" content="cs601 finalterm review, cs601 paper review, vu cs601 finalterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs601" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs601" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS601 Finalterm Reviews — 93 Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="93 CS601 — Data Communication finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS601 finalterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/finalterm-reviews/cs601" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS601 Finalterm Reviews — 93 Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="93 CS601 — Data Communication finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS601 finalterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs601#webpage",
+      "url": "https://study.mihora.tech/finalterm-reviews/cs601",
+      "name": "CS601 Finalterm Reviews — 93 Paper Reviews | MIHORA VU",
+      "description": "93 CS601 — Data Communication finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS601 finalterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs601#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS601 Finalterm Reviews — 93 Paper Reviews",
+          "item": "https://study.mihora.tech/finalterm-reviews/cs601"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs601#reviews",
+      "name": "CS601 — Data Communication Finalterm Reviews",
+      "numberOfItems": 93,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CS601 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS601 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS601 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "CS601 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "CS601 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "CS601 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "CS601 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "CS601 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "CS601 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "CS601 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "CS601 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "CS601 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "CS601 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "CS601 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "CS601 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "CS601 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "CS601 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "CS601 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "CS601 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "CS601 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BC6a7cit.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BiHWUI8p.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS601 Finalterm Reviews — 93 Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/finalterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Finalterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS601 — Data Communication Finalterm Reviews</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          93 finalterm paper reviews for CS601, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 1</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper overall normal tha n bht easy n bht muskil current paper lazmi kre Baki Ethernet m s Kafi zada tha ur
+YouTube s prepation video dekh lain chatgpt s m n to Sari tayari ki Kuch important question Jo mujhy yaad
+ha two fibre optics multimode propagation mode yah question tha ki andar answer mein aata hai step index
+and grade index aur ISI ke aage iska Ek table banave slide mein usmein se poochha hua tha ki yah grade
+index hai ya step index ha Ek question aur tha adress resolution ark return which type of address also have
+TCP IP address Formula of crossbar Identify the type of switch to our come last number of cross point How
+many pairs are there in external frame ek question mein inter lata ur intra lata k carrier name concept clear
+karo FIR hi paper hoga stand for b aye hoa tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 2</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Assalam o Alaikum! Ppr boht zyada conceptual tha 20 to 30%mcqs past papers mcqs se the or baki boht
+tricky se the or kuch abbreviation thi jin mn 1.DSLAM stands for digital subscriber line access multiplexer
+2.FTTH stands for Fiber to the home 3.RJ-45 in RJ stand for Registered jack 4.IP address are the identifier
+at the network layer. 5.most commonly used connection for twisted pair cable is RJ- 45. 6.land line
+telephone network use circuit switched network. 7.A connection between two repeater of SONET is called
+section . 8.Bluetooth technology is the Implementation of a protocol define by the standard IEEE 802.15.
+9.In signal travel in the form of light waves fiber optic cable. 10.circuit switch is not an efficient approach for
+data network. 11.switches eliminate collision and connects device heterogenous. 12.circuit switching is a
+concept of the physical layer. Short question. 1.In the context of data link layer ,identify any two main
+categories of link ? 2.Communication based on circuit switched network happen in the three main phases .
+You are required to mention the names of those phases ? 3.VLAN group together two stations belonging to
+different physical LAN .mention the names of the device  انwhich software is installed to cinfigure use
+these two station . 4.first scenario for user data and control information relating to user data (piggy backing)
+. Second scenario to transport control information. Types of HDLC batani thi. LONG QUESTION. 1.Data
+link layer is located between the physical layer and network layer. Enlust the names of service provided by
+the data link layer . 2. Or dusre mn types of error batana tha jis mn bit sequence sent or received di gai thi
+types of error batani thi. 3rd yad nai us mn situation di gai thi Ye mcqs the or jo baki muje yad nai Ap
+
+concept clear kre tabhi Ap complete ppr kr paen ge   🫠</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 3</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs en topics sy aye thy.kuch bhol gye Kuch yad hein Bluetooth sy tha ak Mcqs,Mac address KO
+uniquely identify kon krta ,Virtual switching sy ak tha conceptual like agr connection khatm hojye to VC kis
+rehti hai.FTTH abbrevation Short Intra LATA,Inter LATA Table di huwe the btana tha k ye U frame ,I frame
+ya S frame hai Aur question bhol gye    🫣 Long Ak statement di huwe us mein administrator ki demands
+btaye huwe thein ,aur btana tha k usy kon SA Konsa cable use krna chayea ,reasons bhi btani thein
+Numerical tha Hamming wala ,d= s+1 formula use krna tha Akhiri question bahout gnda tha ,ap log zror
+Dekh kr Jana Ethernet ky frames ki fields kitni hein ,aur 4 fields ky name likhny thy Overall asan tha ,es
+long Q ky elaqa,MCQs hr chapter sy aye ,abbreviation bhi</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 4</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs ma abrivation lazmi kr k jia 8 mcqs ise k tha 1 long ma ak scenario dia tha or kha tha jb ak LAN ko
+WAN ma shift krna ho to ko se cabe best ha apni recommendation da or valid reason b ? 2. Long ak ma r =
+2 bit = 8 valid , invalid cod word find 3. type of network cable with JB koi LAN ko valid reason check e1 4.
+Long Intra LAN Internet 5. Hamming distance dim = s + 1 6. DSL 2 main type. fiber Optic cable type 2 type
+7. ak Scenario A and B jis ma A na video baji ko B confirm Krna gha acknowledgment isko pouchna ha ya
+nhi or kya OSI model ke Kon se layer sa ban ha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 5</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Snot wala long question tha Packet switch type.. network or data link layer Types of error short tha OSI ka
+concept kar Lena Humming distance hexadecimal uski kitni bits use Hoti h</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 6</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was quite tough for me ....   🫩 Yahi kahon gi prhna zrori hy 😭 buhut tez hyn ye vu vallyy Aya sara
+paper book main sy hi Tha pr buhut confusing tha like topic vahi pr asi asi chizyn othai hoi thi jo kbhi dekhi
+ni Kher questions jo aty thy yan yad hyn abhi ... 1. Three types of frame . 2. Two categories of twisted pair
+
+cable. 3.Number of valid codeword which is generated by Adding two redundant bites to each 8-bit . 3
+CSMA/CD used in which version of Ethernet. CSMA/CD is sy related kafi mcqs thy 4. Chose a coding
+scheem has minimum hamming distance (dmin) = 5 number of error find krna tha... Mcqs..... wireless
+LANE is also called...? Primary purpose of TCP/IP ??? Or khas mujhy nii...</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 7</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">short mein LATA ke types or Data link layar ke sub layer k name data link layer ke catagories or bits k
+errorm btana tha table form mein or numaricle tha jis mein transmission delay find kr na tha or mcqs
+conceptual tha samjh bhe nhi a rha tha or kuch easy tha standerd ethernet or fast ethernet ka bhe pocha
+tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 8</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Assalam u alaikum! honestly paper was difficult .. me slides or jo reading content hota ha lms me wha se
+sari prep ki thi or phir b paper pta ni kha kha se dala hua tha .. Conceptual long the .. 2 questions easy
+the .. 1. switching ki types btani thi .. 2. 60° critical angle dia hua tha or sath me 40,60,80,90 angles die the
+btana tha kon reflect kre ga or kon sa angle refrect kre ga .. 3. U frame ki fields btani thi ..pta ni kon c   😶 ..
+2 conceptual questions the .. MCQs me abbriviations thi 4,5 1. which one is greater 100 mbps 1 gbps
+(correct) 1 bps 10 bps 2. Reservation,polling , token kis ki types ha ? ( Controll access ) 3. ESS stands for (
+extended service set) 4. CSMA CD kya krte ha (collision detection) baki mushkil mcqs the mujhe ni yad
+headings or subheadings ache tarika se kr k jae LMS wale lectures len .. mene information hub ki
+subjective video ki thi wo bht surity se keh ri thi meri file me se paper ae ga but 1 b lafz ni aya hua tha last
+wale chapters mene wha se prepare kie the or mujhe aya b last hi se but un ki video se ni aya so YT
+videos pr bilkul b rely na kre kindly ta k jo mere sath hua wo ap k sath na ho is subject ka Allah hi hafiz ha
+bs Best of luck   🤞 Allah hafiz</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 9</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">cs601 k quiz 10 sy 15 past papers waly quiz ma sy ayy thy bakiii thoryy conceptual thy hamming distance
+wala topic most important hai 2 quiz ay thy is k 1 short aur 1 long i s k baad Physical layer, Data link
+layer ,Network layer , ye bhi bht important hai aik short tha 2 LANs k darmayan loop problem ko solve krny
+k liye kon sa algorithm use hota hai ,circuit switch k 3 phases k naam batany thy ye bhi short ma tha Allah
+ka shukr paper acha ho gya bakiii mujhy yadd nhi kya kya aay atha itna hi yadd tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective 1. The Inner conductor of coaxial cable is made up of copper. 2. In unguided media signals are
+broadcasted through free space. 3. Circuit Switched networks have low efficiency but minimal delay. 4. 2
+mcqs related to ARP. 5. Data link layer is between physical and network layer. 6. Mcq related to
+redundancy. 7. CRC codes use polynomial division to generate a check sequence. 8. CSMA/CA was
+invented for wireless networks. 9. POP stands for points of presence. 10. Sonet layers se mcqs the. 11.
+Wireless communication is fastest growing technologies. 12. ESS stands for Extended Service Set. 13.
+Bluetooth Lan is an ad hoc network. 14. Hub operates in the physical layer. 15. Switches connect
+heterogeneous devices. 16. Redundant switches create loops in the system. 17. FTTH se mcq aya tha. 18.
+Most commonly used connector for the twisted pair cable is RJ-45. 19. Additional info needed for error
+correction compared to error detection is the number of corrupted bits and their location. 20. Combination
+of ATM and SONET is used to provide high-speed interconnection between networks. Subjective 1. Packet
+Switching ki types batana tha. 2. 3 services provided by data link layer. 3. Minimum Hamming Distance find
+karna tha. 4. Ek question tha or hume 2 conditions/situations given thi or humme batana tha ke dono mein
+se intra lata and inter lata servies kinko provide karni hai. 5. Ek question tha usmein company kuch network
+issue tha or question kuch asa tha ke konsa protocol use hoa hai or problem ko kese resolve karengy. Sahi
+se yad nahi ye question.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 11</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCqs Sara past papers sir k MCQS se aye thay over all kuch mcqs ki detail thori si change ki thei almost
+same he thay. Thank u asad bhai Latta Technology k baray maw long question thay. ek company mein
+network laga hua hai network engineer ne install Kiya hua hai usmein do network reply hue hain theek hai
+local area network per agar iske andar ek aur local Network add hoga to ismein agar jaenge usko resolve
+Karne ka tarika kar kya hoga yah ek long question tha. bits ke rotation poochhi hui thi panch option diye
+hue The Aage bits likhe hue The 10001 again receive sent bit or receive it ka option tha theek hai uske
+andar 1000 error in bits find karne the</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 12</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs601 Cs601 ki mcqs easy thi almost paper Sub se ziada mcqs in topics me se thi aur subjective bhi. MAC
+Adresese, transmission protocols,CSMA/CD,DATA Links,Ethernet,stop and wait protocol,types of
+casts,Hub-switch-Routers,ALOHA and telephone wale topics me se thii</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 13</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">was given cs601 paper today 8 am paper Sara in topics se aya tha guided, unguided, twisted, coaxial
+cable, framing, types of errors, types of layers, datalink layer, hamming distance, multiple access protocol,
+IEEE Standards, SONET</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 14</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs601 today 07 -08 2025 paper Transmission Rate = 10 Mbps Length of Medium = 2500 meters Frame
+Size = 512 bits Propagation Speed =   🔹 Step 1: Calculate Propagation Delay Three Mac protocols
+Hamming distance wala aik table tha Two types of twisted pair cable 2 question concept wise the switch
+waly and and question space division types and it's formala wala tha Msqs easy thy Jo students
+current/original paper files ya daily paper information lena chahtay hain, wo foran hamaray WhatsApp
+Channel/Group ko join kar lein.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 15</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS601 Data Communication 4 Aug 2025 &gt; Khizar Hijazi The MCQs were from the entire syllabus, and
+many of them were related to the Data Link Layer. Extra Tip: For both objective and subjective questions,
+make sure to memorize the types of everything (e.g., types of cables, protocols, switching methods, etc.).
+Short: 1. In which type of network are fiber and coaxial cables used together? 2. What are the three basic
+switching methods? 3. What are the two transfer modes of HDLC (High-Level Data Link Control)? 4. What
+are the sublayers of the Data Link Layer? 5. Which type of coaxial cable is used for Thick Ethernet? 6.
+What are the two types of space-switching techniques? Also, write the formula to calculate how the data
+rate is divided at crosspoints. Long: 7. Two LANs are connected using redundant switches. When many
+LANs use extra redundant switches, which problem arises? Name the problem and the protocol/algorithm
+used to solve it. 8. Protocols related to Random Access Control and Controlled Access Control were given
+— identify which protocol belongs to which category. 9. Due to cable length, propagation delay occurs,
+which causes signal degradation, and the receiver doesn't get a strong signal. Which protocol is used to
+handle this situation? 10. In ARP (Address Resolution Protocol), two actions are performed. Name both
+actions and also mention which type of address (IP or MAC) is associated with each action.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 16</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Today CS601 review. Vu topper ki file dekhi thi mny us mn sy aye thy mcqs kuch. 1 Baqi short mn fiber
+cable ky multinodes btna thy? 2 Hamming distance formula? 3 OSI model ? 4 Packed switch ki types? 5
+Sonet ki types? 6 distance formula wla tha 1 long. Redundant bit wla question tha with 8 bit code?</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 17</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">[5:34 PM, 8/4/2025] VU Paper Reviews: CS601 Data Communication 4 Aug 2025 &gt; Khizar Hijazi The
+MCQs were from the entire syllabus, and many of them were related to the Data Link Layer. Extra Tip: For
+both objective and subjective questions, make sure to memorize the types of everything (e.g., types of
+cables, protocols, switching methods, etc.). Short: 1. In which type of network are fiber and coaxial cables
+used together? 2. What are the three basic switching methods? 3. What are the two transfer modes of
+HDLC (High-Level Data Link Control)? 4. What are the sublayers of the Data Link Layer? 5. Which type of
+coaxial cable is used for Thick Ethernet? 6. What are the two types of space-switching techniques? Also,
+write the formula to calculate how the data rate is divided at crosspoints. Long: 7. Two LANs… [5:35 PM,
+8/4/2025] VU Paper Reviews: Cs401p Exam almost easy tha as compare to 401 … 3,4 question theory
+base thy 1 program tha name student id digits ko add krny k ly… question main coding error find krny thy.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 18</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS601 Final Term Important Topics 1. ARP (Address Resolution Protocol): Understanding ARP and its role
+in resolving IP addresses to MAC addresses 2. HDLC (High-Level Data-Link Control): Understanding
+HDLC protocol and its frame types 3. Channelization: Understanding channelization and its role in
+multiplexing 4. Layer Protocol Type: Understanding different protocol types and their roles in networking 5.
+Encode Scheme: Understanding encoding schemes and their role in data transmission 6. HDLC Frame
+Type: Understanding HDLC frame types and their uses 7. Inter LATA (Local Access Transport Area):
+Understanding Inter LATA and its role in networking 8. Hamming Distance: Understanding Hamming
+distance and its role in error detection and correction 9. CM/CMTS (Cable Modem/Cable Modem
+Termination System): Understanding CM and CMTS and their role in cable networking 10. Data Link Layer
+Service: Understanding data link layer services and their role in networking 11. DLC (Data Link Control)
+Protocol: Understanding DLC protocol and its role in data link layer 12. Unicode and Multicast:
+Understanding Unicode and multicast and their roles in networking 13. Address Resolution: Understanding
+address resolution and its role in networking 14. LAN (Local Area Network) Protocol: Understanding LAN
+protocols and their role in networking 15. How Checksum Works: Understanding checksum and its role in
+error detection 16. Control Access Protocol: Understanding control access protocols and their role in
+networking 17. Random Access Protocol: Understanding random access protocols and their role in
+networking</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 19</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs601 timing 8 Am Paper bht mushkil ta mcqs mobiz sir k channel sy prepare kiye ty or osma sy 50% aya
+ta baki question Answer pta nahi kaha sy diye ty kuch b miss nahi krna har ek cheez details sy prhy ziyada
+tar data link layer k bary ma pucha gaya ta ek short Question ta Packect Switching k 2 categories ya parts
+pta ni kuch aisa ta wo btany ty long ma sy 1 ye b ta k bits diye ty osma sy bite error type btana ta coaxial
+cable sy related pucha gaya ta baki mcqs easy ty but Q/A kafi mushkil ty</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 20</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">AOA All CS601 RJ45-means and Abbreviation. IP Addresses Related. OSI Related. SONET se ta Kuch
+MCQs and question. Network layer physical layer. Coaxial cable. Fiber optical cable. Analog. Wireless se
+ta MCQs. Ethernet se ta. Metropoliton Area network. Unshielded Twisted pair cable. Shelded Twisted pair
+cable.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 21</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs601 Out of course paper Aya a) Quiz too much difficult only | abbreviation thi wifi ki 1 quiz may baqi Kisi
+jgha abbreviation ka nam 0 nishan b nhi tha®) SONET wala question tha | mujay koi yad nhi is k
+component thay Kya tha out of mind tha Job tha@) Quizb 2 thay is kO Question variable size ki 2 types k
+nam likhnay thay Scenario given tha us ka us ka btana tha Kon sa mode hy ya something related @
+Minimum hamming distance ka numerical tha 2 r numerical thay poori book b dekh lu to ni milnay pta ni
+kidr say d’etay 0 1 question aysa b tha jis may unhu nay bht Imba lecture dia tha r end pay likha tha Kon c
+cable ka use kr sktay Hain koi new company ki establishment thi ya Kya tha phr hm nay hud apni raey deni
+thi agr hm ye cable use krtay to sath solid reason b dain ( *too* *much ajeeb o ghrreeb* ) R SB out of mind
+tha to yad nhi AA rha @</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 22</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS601 Mcqs Telephone services may say meqs thy.. Q1..Sonet network ka names batny thy..multiple
+access protocols ma 4 mcgs thy..ethernet evulationmay say 2 thy.. Q2..farm ki fileds batani thi Q3..
+degrade service at reciver characteristics and their units name batany thy.. Q.4 data link layer ki services
+
+batani thi name Q5..numarical may nosie ka formula lagana tha r ismay say meqs bhi tha Q.6....kay agr
+whatsap pay friend ko message sendkary to kon si switching use ho gy long ma tha Q.7 optical fiber cable
+ma kon si fields use ho gy esa kuch tha... Q8 long may hDLC ma sa tha..... Stay blessed everyone..itna hi
+yad tha..remember me in your paryers.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 23</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper Detail: Paper kafi conceptual tha, networking basics aur numericals par focus zaroori hai. Short
+Questions: oTypes of Multimode Fiber. oFrame types. oFind Hamming Distance of given bit streams.
+oSubtypes of MAC sublayer. Long Questions: oHamming Distance, Minimum Hamming Distance, aur Error
+Detection calculations. oTransmission Delay numerical using formula. MCQs Topics: Framing, CDMA,
+IEEE 802.11, Ethernet standards, DLC Layer.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 24</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs601 Megs mixed thy 3 abbreviations thi Kuxh handouts sy thy kuxh conceptual thy overall thik he thy
+Short question Primary station aur secondary stations wala tha Hamming distance wala tha DSL KA THA
+IK AUR BAKI NI YAD LONG DATA LINK LAYER KI SERVICES BTANI THI SPACE-DIVISION K
+SWITHCS KI TYPES BTANI THI WITH CROSSPOINT FORAMULA SONET KI LAYERS BTANI THI
+ETHERNET K FRAMES KITNY HUTAI AUR 3 K NAME BTNAY THY BEST OF LUCK</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 25</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs on ADSL, redundant-switch loop, add/drop multiplexer exclusion, Bluetooth standard, WiFi expansion, fibre-to-home term, RJ expansion, Hamming distance; short on HDLC components, SONET types, switches for a WhatsApp message; long on n-input/m-output formula plus better connection and Hamming table codes/error bits/minimum distance.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 26</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">OSI model long/shorts; packet-switching types and which used in networks at physical layer; hub acts as...; WiFi full form; a little from handouts, mostly conceptual.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 27</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs Sara sir's MCQs file with slight detail changes, almost same; long Latta Technology topic as listed; long company network with two replies on LAN, adding another LAN inside - how resolve; bits rotation question with options given bits as listed, sent/received bits find error bits (bit-rotation/error-detection topic).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 28</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy but author unprepared; MCQs 15-16 layers (physical/network), 3-4 table-fill questions (layers, types).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 29</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Detail conceptual, networking basics and numericals focus. Short Types Multimode Fiber, Frame types, Find Hamming Distance given bit streams, Subtypes MAC sublayer. Long Hamming Distance Minimum Hamming Distance Error Detection calculations, Transmission Delay numerical formula. MCQ Framing CDMA IEEE802.11 Ethernet standards DLC Layer.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 30</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Out of course paper (author): very difficult quiz, only 1 abbreviation WiFi, SONET component question out of mind, 2 questions job-related, variable size 2 types names, scenario given identify mode something, minimum Hamming distance numerical, 2 more numericals not in book, one long cable choice for new company establishment own opinion with solid reason, rest out of mind not recalled.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">(2nd entry) MCQs telephone services; Q1 SONET network names, multiple access protocols 4 MCQs, Ethernet evolution 2; Q2 farm fields tell; Q3 degrade service at receiver characteristics and units names; Q4 data link layer services names; Q5 noise formula numerical and MCQs; Q6 WhatsApp friend message which switching use long; Q7 optical fiber cable fields; Q8 long HDLC.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 32</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">(3rd entry) Megs mixed 3 abbreviations, some handouts some conceptual overall okay. Short primary station and secondary stations, Hamming distance, DSL and one more not remembered. Long data link layer services tell, space-division switches types with crosspoint formula, SONET layers tell, Ethernet frames how many and 3 names tell.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 33</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs entire syllabus, many Data Link Layer. Tip: memorize types of cables/protocols/switching. Short: network type using fiber + coaxial together; three basic switching methods; two HDLC transfer modes; Data Link Layer sublayers; coaxial type Thick Ethernet; two space-switching techniques plus formula data rate divided at crosspoints. Long: &quot;Two LANs…&quot; (entry truncated). Second review in same entry (CS401P): exam almost easy vs CS401, 3–4 theory, 1 program to add student ID digits, find coding errors.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 34</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Topic list: ARP resolving IP to MAC; HDLC protocol and frame types; channelization multiplexing role; layer protocol types roles; encode scheme data transmission; HDLC frame type uses; Inter LATA; Hamming distance error detection/correction; CM/CMTS cable networking; Data Link Layer service; DLC protocol data link layer; Unicode and multicast; address resolution; LAN protocol; checksum how works error detection; control access protocol; random access protocol.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 35</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper very difficult; MCQs prepared from Mobiz sir channel, 50% came from there, rest Q/A source unknown; do not miss anything, read every detail; mostly Data Link Layer asked; short: Packet Switching 2 categories/parts tell; long: bits given — tell bit error type from them; coaxial cable related question; rest MCQs easy but Q/A quite difficult.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 36</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">RJ45 means and abbreviation; IP addresses related; OSI related; SONET some MCQs and question; network layer physical layer; coaxial cable; fiber optical cable; analog; wireless MCQs; Ethernet; Metropolitan Area Network; unshielded twisted pair cable; shielded twisted pair cable.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 37</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">OSI/TCP-IP, fibre optics, multiplexing, CRC/checksum, HDLC, switching, CSMA/CD, Bluetooth, PPP, IP.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 38</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: multimode propagation mode table topic, address-resolution return-address topic, switch-type to overcome crosspoint topic, external-frame pairs count topic, abbreviation-expansion topic. Short: crossbar formula topic, Inter/Intra-LATA carrier-name concept. Tips: normal paper; current paper must; Ethernet-heavy; named preparation video; AI-tool preparation claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 39</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Highly conceptual. MCQ: about one-quarter to one-third past-paper per reviewer, rest tricky. MCQ 12 generic categories only: DSLAM abbreviation topic, FTTH abbreviation topic, connector abbreviation topic, IP-address identifier layer topic, twisted-pair connector topic, landline circuit-switching topic, SONET repeater-connection segment topic, Bluetooth standard topic, fibre-optic light-wave signal topic, circuit-switch efficiency topic, switch collision/heterogeneous-device topic, circuit-switching physical-layer topic. Long: data-link layer services list topic, error types from given sent/received bit sequences, one forgotten scenario. Short: data-link link categories (2), circuit-switched three phases topic, VLAN devices topic, piggybacking scenario identification, HDLC types topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 40</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: Bluetooth topic, MAC-address unique-identification topic, virtual-switching connection-end VC-state topic, FTTH abbreviation topic. Long: administrator-demands statement plus required technology topic, Hamming numerical (given parameters), Ethernet frame fields count plus 4 field names topic. Short: Intra/Inter-LATA topic, frame-type table identification. Tips: last question very bad claim; overall easy except that long; MCQs every chapter plus abbreviations.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 41</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: many abbreviation MCQs. Long: LAN-to-WAN cable-choice scenario with recommendation topic, Hamming valid/invalid codeword find (given parameters), A/B video-acknowledgement scenario topic. Short: network type topic, cable-with topic (truncated in source), LAN-valid-reason topic, check topic (generic), Intra-LAN topic, Internet topic, Hamming-distance formula topic, DSL two main types topic, fibre-optic two types topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 42</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: Hamming-distance hexadecimal bits-used topic. Long: one named long topic. Short: packet-switch types network/data-link topic, error types topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 43</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: conceptual/easy mix claim. Short: LATA types, data-link sublayer names, data-link categories, error-bits table form topic, transmission-delay numerical topic, standard vs fast Ethernet topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 44</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Tough/confusing book-based claim. MCQ: CSMA/CD-related items, wireless-LAN naming topic, TCP/IP purpose topic. Short: frame types (three), twisted-pair categories (two), valid-codeword count (given redundant bits), CSMA/CD Ethernet-version topic, coding-scheme minimum-distance error count find (given distance).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 45</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: 10-15 past-paper quiz MCQs per reviewer, rest conceptual; Hamming-distance topic (2 MCQs). Long: Hamming-distance topic. Short: Hamming-distance topic, two-LAN loop-problem algorithm topic, circuit-switch three phases names topic. Tip: Hamming most important; physical/data-link/network layers important.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 46</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Difficult. MCQ: several abbreviation MCQs, data-rate comparison topic, reservation/polling/token types topic, ESS abbreviation topic, CSMA-CD function topic. Long: 2 conceptual questions. Short: switching types, critical-angle reflection identification (given angles), U-frame fields topic. Tips: headings/subheadings well; LMS lectures; named subjective-video coverage claim; do-not-rely-on-videos warning claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 47</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">List-type listing. MCQ 20 generic categories only: coaxial inner-conductor material topic, unguided-media broadcast topic, circuit-switched efficiency/delay topic, ARP-related items (2), data-link layer position topic, redundancy-related item, CRC polynomial-division topic, CSMA/CA wireless origin topic, POP abbreviation topic, SONET layers topic, wireless-growth topic, ESS abbreviation topic, Bluetooth LAN ad-hoc topic, hub layer topic, switch heterogeneous-device topic, redundant-switch loop topic, FTTH topic, twisted-pair connector topic, error-correction vs detection extra-information topic, ATM+SONET high-speed interconnection topic. Short: packet-switching types, data-link services (3), minimum Hamming distance find, intra/inter-LATA two-condition identification topic, company network-issue protocol-choice topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 48</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: easy claim; 10 generic topic labels only (same set for Short): MAC addresses, transmission protocols, CSMA/CD, data links, Ethernet, stop-and-wait protocol, cast types, hub-switch-routers, ALOHA, telephone topics. Short: same 10 labels. Repeated topic-set listing, counted as one review.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 49</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: named-teacher MCQs source claim, some details changed; bit-rotation topic. Long: LATA technology topic, company network two-networks-replacement scenario topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 50</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Duplicate listing of review 12 (same topics, different author) — counted separately, flagged. MCQ: named-teacher MCQs source claim, bit-rotation topic, sent/received-bits option topic, error-in-bits find topic. Long: LATA technology topic, company two-networks scenario topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 51</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mixed paper. MCQ: few abbreviation MCQs. Long: data-link layer services topic, space-division switches types with crosspoint formula topic, SONET layers topic, Ethernet frame count plus 3 names topic. Short: primary/secondary stations topic, Hamming distance topic, DSL topic, one unremembered.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 52</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: telephone services topics, several multiple-access MCQs, Ethernet evaluation topics (2), noise-formula numerical MCQ topic. Long: messaging-app switching-choice scenario topic, HDLC topic. Short: SONET network names topic, frame fields topic, degraded-service characteristics+units names topic, data-link layer services names topic, noise-formula numerical topic, optical-fibre cable fields topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 53</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Out-of-course difficult claim. MCQ: WiFi abbreviation topic, scenario-based mode-identification topic. Long: new-company cable-choice scenario with solid-reason topic. Short: SONET components topic, variable-size two-types names topic, minimum-Hamming-distance numerical topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 54</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Conceptual paper. MCQ: framing, CDMA, wireless standard topic, Ethernet standards, data-link layer topics. Long: Hamming/minimum-Hamming/error-detection calculations topic, transmission-delay numerical using formula topic. Short: multimode-fibre types topic, frame types topic, Hamming distance of given bit streams topic, MAC sublayer subtypes topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 55</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: connector abbreviation topic, SONET topics, wireless topics, Ethernet topics. Short 10 generic labels only: IP addresses, OSI, SONET, network/physical layers, coaxial cable, fibre-optic cable, analog, metropolitan area network, unshielded twisted pair, shielded twisted pair.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 56</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Important-topics list, 17 generic category labels only: address resolution, data-link protocol/frame types, channelization, layer-protocol types, encoding schemes, inter-LATA role, Hamming distance role, cable-modem topics, data-link services, data-link control protocol, multicast topics, address-resolution (repeat category), LAN protocols, checksum working, control-access protocols, random-access protocols.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 57</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: about half from named channel per reviewer, rest easy claim. Long: bit-error type from given bits, coaxial-cable topic. Short: packet-switching categories/parts topic. Tips: difficult paper, data-link layer heavy, detail-everything warning claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 58</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Forwarded review (header details not reproduced). MCQ: entire syllabus, many data-link layer items claim. Long: two-LAN topic. Short: fibre+coaxial network type, three switching methods, HDLC transfer modes, data-link sublayers, thick-Ethernet coaxial type, space-switching types plus distance-formula topic. Tip: types-memorization tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 59</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: named topper-file few items claim. Long: distance-formula topic, redundant-bit question (given code length). Short: fibre multimode types, Hamming-distance formula topic, OSI model, packet-switch types, SONET types.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 60</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Duplicate/expanded listing of review 21 (same forwarded set plus expanded longs) — counted separately, flagged. Long: two-LAN redundant switches topic, random/control access protocol identification topic, cable-length propagation-delay degradation topic, address-resolution two actions topic. Short: same 6 labels as review 21.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 61</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: propagation-delay numerical (given parameters), Hamming-distance table topic, easy-MCQs claim. Long: propagation-delay calculation step topic. Short: three MAC protocols, two twisted-pair types, switch concept questions (2), space-division types plus formula topic. Tip: files-contact invitation (details not reproduced).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 62</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short only, 12 generic topic labels only: guided media, unguided media, twisted-pair cable, coaxial cable, framing, error types, layer types, data-link layer, Hamming distance, multiple-access protocol, standards topics, SONET. Tip: whole paper from those topics claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 63</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS601 finalterm: final preparation set</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 64</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: CS601 final-term past-paper solution, MCQs</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 65</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">final term past paper solution MCQs bipolar encoding scheme AMI NRZ RZ</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 66</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: CS601 final-term subject playlist</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 67</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS601 Final Term Solved MCQs: unguided media usually refers to the air; in CRC there is no error if the remainder at the receiver is zero (data switching and error control)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 68</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS601 Final Term Highlighted Solved MCQs: simple parity check option circled as the answer</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 69</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS601 Final Term Solved Subjective Questions: VRC can detect all single-bit errors and burst errors as long as total number of bits changed is odd; which modem was first developed commercially in 1970</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 70</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: ADSL stand for; redundant switches create loop; add/drop multiplexer doesn't include; Bluetooth IEEE802.15; WiFi wireless fidelity; optical fibre from telephone switch directly to home; RJ registered jack; Hamming distance; Subjective Short: HDLC components; 3 SONET types; WhatsApp switches involved. Long: n inputs m outputs formula + better connection; Hamming table codes 110,101,111,000 error bits/min distance.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 71</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective/Subjective: OSI model long+shorts; Packet switching types which used in network physical layer; Hub act as...; WiFi full form; mostly conceptual little handouts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 72</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: all MCQs from instructor MCQs detail slightly changed almost same; Subjective/topics: Latta Technology long question (as written); company network engineer installed two network repl... (truncated as written); bits rotation question five options bits 10001 again received... (truncated as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 73</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: 15-16 MCQs layers physical... (truncated as written &quot;physical, n&quot;); Subjective: none listed.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 74</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: MCQs Framing, CDMA, IEEE 802.11, Ethernet standards, DLC Layer; Subjective Short: Types Multimode Fiber; Frame types; Find Hamming Distance given bit streams; Subtypes MAC sublayer. Long: Hamming Distance, Minimum Hamming Distance, Error Detection calculations; Transmission Delay numerical formula; paper conceptual networking basics numericals focus.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 75</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective/Subjective: Out of course paper Aya a) Quiz too much difficult only abbreviation thi wifi ki 1 quiz may baqi Kisi jgha abbreviation ka nam 0 nishan b nhi tha®) SONET wala question tha | mujay koi yad nhi is k component thay Kya tha out of mind tha Job tha@) Quizb 2 thay is kO Question variable size ki 2 types k nam likhnay thay Scenario given tha us ka us ka btana tha Kon sa mode hy ya something related @ Minimum hamming distance ka numerical tha 2 r numerical thay poori book b dekh lu to ni milnay pta ni kidr say d’etay 0 1 question aysa b tha jis may unhu nay bht Imba lecture dia tha r end pay likha tha Kon c cable ka use kr sktay Hain koi new company ki establishment thi ya Kya tha phr hm nay hud apni raey deni thi agr hm ye cable use krtay to sath solid reason b dain (too *much ajeeb o ghrreeb*) R SB out of mind tha to yad nhi AA rha @ (as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 76</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: Mcqs Telephone services may say meqs thy.. Q1..Sonet network ka names batny thy..multiple access protocols ma 4 mcgs thy..ethernet evulationmay say 2 thy.. Q2..farm ki fileds batani thi Q3.. degrade service at reciver characteristics and their units name batany thy.. Q.4 data link layer ki services batani thi name Q5..numarical may nosie ka formula lagana tha r ismay say meqs bhi tha Q.6....kay agr whatsap pay friend ko message sendkary to kon si switching use ho gy long ma tha Q.7 optical fiber cable ma kon si fields use ho gy esa kuch tha... Q8 long may hDLC ma sa tha..... (as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 77</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: Megs mixed thy 3 abbreviations thi Kuxh handouts sy thy kuxh conceptual thy overall thik he thy; Subjective Short: Primary station aur secondary stations wala tha Hamming distance wala tha DSL KA THA IK AUR BAKI NI YAD LONG DATA LINK LAYER KI SERVICES BTANI THI SPACE-DIVISION K SWITHCS KI TYPES BTANI THI WITH CROSSPOINT FORAMULA SONET KI LAYERS BTANI THI ETHERNET K FRAMES KITNY HUTAI AUR 3 K NAME BTNAY THY (as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 78</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: MCQs entire syllabus many Data Link Layer. Extra Tip memorize types...; Subjective Short1-6: Types of Multimode Fiber; Frame types; Find Hamming Distance given bit streams; Subtypes MAC sublayer; Minimum Hamming Distance; Error Detection calculations; formula data rate divided at crosspoints (Q6 as written). Long7: Two LANs… (truncated as written) + embedded second review Cs401p in same text: Exam almost easy tha as compare to 401 … 3,4 question theory base thy 1 program tha name student id digits ko add krny k ly… question main (truncated as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 79</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective list1-17: types of multiplexing; types of switching; types of networks; OSI model layers; TCP/IP model layers; types of transmission media; types of topology; types of protocols; types of services; types of error detection; Hamming distance; Minimum Hamming distance; Transmission delay; SONET; Ethernet; IEEE 802.11; CDMA.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 80</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective/Subjective: Paper bht mushkil ta mcqs a channel sy prepare kiye ty or osma sy 50% aya ta baki question... (channel name stripped, truncated as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 81</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective list: RJ45 (Registered Jack-45) - connector type; UTP (Unshielded Twisted Pair) - cable type; STP (Shielded Twisted Pair) - cable type; TCP (Transmission Control Protocol) - protocol; UDP (User Datagram Protocol) - protocol; IP (Internet Protocol) - network layer protocol; HTTP (Hypertext Transfer Protocol) - application layer protocol; HTTPS (HyperText Transfer Protocol Secure) - secure web protocol; FTP (File Transfer Protocol) - file transfer protocol; SMTP (Simple Mail Transfer Protocol) - email protocol; POP3 (Post Office Protocol 3) - email retrieval protocol; DNS (Domain Name System) - name resolution protocol; DHCP (Dynamic Host Configuration Protocol) - IP assignment protocol; NAT (Network Address Translation) - address translation; VPN (Virtual Private Network) - secure tunnel; LAN (Local Area Network) - network type; WAN (Wide Area Network) - network type; MAN (Metropolitan Area Network) - network type; Subjective: none listed.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 82</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: Data Communication, Digital Transmission, ASK, FDM, TCP/IP, Bandwidth, Nyquist, Shannon, TDM, Multiplexing, Protocol Layers; Subjective: short 3 types DT wrt series, typical narrow band of FDM, transmission mode both directions alternate sender/receiver; Long: numerical Throughput, numerical FDM, arrange protocol layering table functions (truncated as written)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 83</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Topics list: guided, unguided, twisted, coaxial cable, framing, types errors, types layers, datalink layer (truncated as written)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 84</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Topics list: 10 Base5 or10T name, hub/switch type, twisted pair 2 main categories, Ethernet IEEE802.11 name/use (short maybe); Long random/controlled access Aloha CSMA/CA CSMA/CD [DA as written], fiber optic cable use, video (name stripped) 3 long 3 short from it (objective/subjective split not stated)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 85</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Topics: Transmission Rate 10Mbps, Length 2500m, Frame Size512 bits, Propagation Speed… Step1 Calculate Propagation Delay, Three Mac protocols, Hamming distance wala aik table, Two types twisted pair cable, switch concept, space division types and its formala wala [as written]; MCQs easy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 86</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: some from file (author name stripped) topics not specified; Short/Long: 1 fiber cable multinodes, 2 Hamming distance formula, 3 OSI model, 4 Packed switch types, 5 Sonet types, 6 distance formula 1 long, Redundant bit with 8 bit code</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 87</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Topics list as shown on page: data communication/networking topics (split not stated)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 88</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Topics list as shown on page: data communication topics (split not stated)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 89 · 2026-08-05</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs exact handout lines, easy; subjective: Hamming distance (101,110/111,000, minimum distance, detectable errors, 9-bit correction), crosspoint formula &amp; types of switching, Ethernet frame fields (name any three), fibre optic (125um cladding/7.0um core type)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 90</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs past; 5m D/B synchronous &amp; asynchronous transmission, functions of network layer; 3m HTTP, TCP, OSI model</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 91</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). MCQs easy from files, abbreviations like cama/cd, ftth, fiber optic. Short/long difficult: Long transmission delay find; Long ARP operations; Short SONET parts; Short hamming distance find; Ethernet types. Short/long conceptual numerical, focus on them.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 92</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs abbreviations; SONET short, coaxial cable categories table arrange, minimum Hamming distance numerical, circuit switched network, random access controlled subtypes separate, ARP operations subtypes, circuit switched network phases; paper slides</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS601 Review 93 · 2025-07-31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">AOA All. RJ45-means and Abbreviation, IP Addresses Related, OSI Related, SONET se ta kuch MCQs and question, Network layer physical layer, Coaxial cable, Fiber optical cable, Analog, Wireless se ta MCQs, Ethernet se ta, Metropolitan Area network, Unshielded Twisted pair cable, Shielded Twisted pair cable.</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

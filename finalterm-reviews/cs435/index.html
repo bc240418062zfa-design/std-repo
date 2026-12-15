@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/finalterm-reviews/cs435" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS435 Finalterm Reviews — 31 Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="31 CS435 — Cloud Computing Infrastructure finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS435 finalterm paper." />
+    <meta name="keywords" content="cs435 finalterm review, cs435 paper review, vu cs435 finalterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs435" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs435" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS435 Finalterm Reviews — 31 Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="31 CS435 — Cloud Computing Infrastructure finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS435 finalterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/finalterm-reviews/cs435" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS435 Finalterm Reviews — 31 Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="31 CS435 — Cloud Computing Infrastructure finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS435 finalterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs435#webpage",
+      "url": "https://study.mihora.tech/finalterm-reviews/cs435",
+      "name": "CS435 Finalterm Reviews — 31 Paper Reviews | MIHORA VU",
+      "description": "31 CS435 — Cloud Computing Infrastructure finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS435 finalterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs435#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS435 Finalterm Reviews — 31 Paper Reviews",
+          "item": "https://study.mihora.tech/finalterm-reviews/cs435"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs435#reviews",
+      "name": "CS435 — Cloud Computing Infrastructure Finalterm Reviews",
+      "numberOfItems": 31,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CS435 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS435 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS435 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "CS435 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "CS435 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "CS435 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "CS435 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "CS435 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "CS435 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "CS435 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "CS435 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "CS435 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "CS435 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "CS435 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "CS435 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "CS435 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "CS435 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "CS435 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "CS435 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "CS435 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BC6a7cit.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BiHWUI8p.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS435 Finalterm Reviews — 31 Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/finalterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Finalterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS435 — Cloud Computing Infrastructure Finalterm Reviews</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          31 finalterm paper reviews for CS435, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 1</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs were mostly from architectures Short: 1. Priority based scheduling 2. Technique to terminate former
+employees 3. Colomn match from architectures 4. Cryptography Long: 1. Colomn match random options
+thay (hashing, hardening, wep, insider etc) 2. Functions of encryption 3. Name 5 kinds of scheduling
+architectures</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 2</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">*CS435* _MCQs:_ Some *Mcqs* were from resources sharing methods, Two abbreviations: CSP, STEM,,,
+iss k ilawa ik mcq tha k cloud pr data transfer krny se pehly kia cheeze recommended h,, k data ko kia kr
+Lia jaye (Backup ya integrate ?) Aur baqi ziada tr Mobiz knowledge korner ki video MN se thy ,,Vu rockey
+se bhi thy but wo me puri ni dekh ska ,,, MCQs aur subjective dono mn exam reviews se bhi Kafi Kuch tha
+*SQs:* 1. Write any two names of Cloud computing *design matrix* 2. Technique name that remove
+Previleage to Terminated consumers 3. Cluster types pr table question Aya tha,,3 types di gayi thi jinhen
+accordingly match krna tha 4. Cloud computing have interoperability lacks standards(asa hee likha tha
+Kuch),, write any three limitations. *LQs:* 1. What's meant by *Big data*? write its Main *characteristics* 2.
+Aik scenario based table aya tha jis k 2nd column MN appropriate words likhny thy, hr scenario k Hisaab
+se,,,,,,,,,*given words ye thy: Telnet, WEP, Insider, Signature, Hashing, Hardening,* ik aur word bhi tha
+yaad ni ,,aur table MN scenarios total 5 thy 3. ye bhi aik *table tha but uss MN Sirf 1st column MN Kuch lika
+tha* 2nd aur 3rd MN khud likhna tha,sai yaad ni kiya tha,but I think preconfigured threshold likh kr bhi Kuch
+pucha tha uss MN,, 2nd column name: Method name that Recognize it 3rd column name: Method name
+that handles it (Agy AP idea kr ln)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 3</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs vu rock ke file sa tha Short Question Priority Based Scheduling Privacy in Computer Security Enlist
+VM Migration ak Match The Table kar na tha Long Question Match the table Hardening hashing WEP
+
+insider KPI signature Telnet define Big Data and characteristics of Big data Enlist LIfecycle Phases of
+Cloud Services</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 4</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">*_CS435_* *Mcqs* _almost 20 mcqs were repeated from preparational videos_ *Others*: - which one is not
+included in the cloud quality metrics - causes of cloud failure - 2 to 3 mcqs related to IAAS, PAAS, and
+SAAS - in the context of redundant physical servers, ---- NIC(s) is/are kept active and primary - aging factor
+- offloading related - best practice is to move data center to ---- - recommend to ---- data before moving to
+cloud *Subjective* _Just 1 question conceptual Tha, baqi 6 questions preparational videos se repeat hue_
+1. Cloud promises unlimited virtual IT resources. Do you think they can be provided through a single
+physical server? Justify *Preparational videos* 1. 2. 3. 1st two videos se mostly cover ho Jata Hai, 3rd
+video mn few questions different hn, Ek Question 3rd video se aya Tha, baqi 1st 2 se</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 5</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">mostly questions Vu rocky ki files me se hi thy...I prefer idhr odhr time waste krne se behtr hai ke Vu Rocky
+ki dono files yad kr len or koch topics ke concepts clear kr len (hardening, hashing, PKI, WEP,
+cryptography) Abbreviation waly Kafi mcqs thy Subjective 1. What is privacy in computer security? 2.
+applications of cloud computing? 3. Big data and it's characteristics? 4. aik table tha os me 5 scenarios thy
+or 5 options given thy (Hardening, hashing, telnet, WEP...)on k according tabel fill krna tha? 5.
+Accomplishments in wireless communication?</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 6</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: ‍mcqs file ma sy youtube ki final term prepartion ma sy aye thy kuch abrivaction pochi hoi thi
+MTBF WPD WEP SSL CSP big data ki charectorstic ko kia khty hai 4Vs cloud ki cost waly ma sy kafi aye
+thy mcqs short issue cloud computring ka tha vm sy migrate q kia jata hai dosri vm per mobile cloud ka
+advantage likhny thy long resource cluster mechanism ki cluster ki type k nam likhny thy what is big data
+meant also name of its charectorstics ek form sa tha us ko fil krna tha pta ni kia likhna tha baki condition
+waly thy kuch ap k point sy kia hona chaia</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 7</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Date 04-08-2025 Subject Cs435 80% MCQs Vu Rocky ki videos sy thy Jo k 2 parts YouTube per available
+Hain 4 Short Question b VU Rocky ki file sy ay thy JB k Long question Handouts sy thy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 8</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcq youtube k midterm prep video sy ay thy 40percent baki handouts sy thy Question 1. Reasons of
+virtualization 2. Write names of cloud serives in detail Answer: (Saas, Paas,Iaas) full form b likhni ha sath
+3. Aik picture di thi orignal data aur updated data ki us k bary mein likhna tha 4. IPV4 mein class k sath first
+byte ki range btani thi decimal mein 5. Cloud provider wala Question tha jis ka answer tha monitoring agent
+, resource agent, pooling agent 6. Public cloud deployment k 5 characteristics btany thy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 9</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper Details: Focus on VU Rocky videos/files. Topics: Architectures, Big Data, Cloud reliability factors,
+Cost management, Five features affecting cloud storage usage.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs on CSP, STEM, pre-cloud-transfer backup recommendation; short on 2 cloud design matrices, de-privileging technique, cluster-types matching table, 3 interoperability-standard limitations; long on Big Data definition/characteristics, scenario-to-term matching (Telnet/WEP/PKI/insider/signature/hashing/hardening), table recognises/handles methods columns.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 11</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs from a named file; short priority-based scheduling, privacy in computer security, list VM migration, one matching-table item; long matching table hardening/hashing/WEP/insider/KPI/signature/Telnet as listed, define Big Data plus characteristics, list cloud-services lifecycle phases.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 12</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs mostly named prep videos parts 1-2, easy, many repeated from files; short 3 mobile-cloud applications names, how cloud provider ensures availability, architecture with automated recovery plus module names doing it, disaster-recovery-related item; long 5 resource-scheduling architectures names, given statement/answer-list matching table, disaster-recovery planning (easy).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 13</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper Detail Focus VU Rocky videos/files. Topics Architectures, Big Data, Cloud reliability factors, Cost management, Five features affecting cloud storage usage.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 14</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">80% MCQs from VU Rocky videos (2 parts on YouTube); 4 short questions from VU Rocky file; long questions from handouts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 15</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Resources sharing methods MCQs, two abbreviations MCQs, pre-transfer data recommendation MCQ topic; Big Data meaning plus main characteristics, scenario-based table (appropriate words column), table completion (preconfigured threshold topic) longs; two names of cloud computing design matrix, technique name that removes privilege to terminated consumers, cluster types matching, interoperability lacks standards limitations shorts; mostly from named video tip; also from named file tip; MCQs/subjective much from exam reviews tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 16</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Repeated preparation-video MCQs claim; cloud quality metrics exclusion, cloud failure causes, service-model related, redundant physical servers network-interface active/primary, aging factor, offloading related, data center move best practice, data before moving to cloud recommendation MCQs; unlimited virtual resources single-server short; repeated preparation-video MCQs tip; one conceptual rest preparation-video repeats tip; first two videos cover third few different tip; one from third video rest first two tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 17</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Named-file MCQs claim; match-the-table MCQ topic; match-the-table (security terms), define Big Data and characteristics, enlist lifecycle phases of cloud services longs; priority based scheduling, privacy in computer security, enlist virtual-machine migration shorts; named-file MCQs tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 18</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mostly questions from named files claim; abbreviation MCQs (many noted), scenario-options matching table MCQ topic; privacy in computer security, applications of cloud computing, Big data and its characteristics, wireless communication accomplishments shorts; mostly questions from named files tip; both named files memorise tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 19</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mostly architectures MCQs claim; column-match (security terms), encryption functions, scheduling architectures kinds longs; priority based scheduling, technique to terminate former employees, column match from architectures, cryptography shorts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 20</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored list-type listing: focus on named videos/files tip; architectures, Big Data, cloud reliability factors, cost management, features affecting cloud storage usage shorts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 21</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing: named preparation video portion rest handouts MCQs source claim; reasons of virtualization, cloud services names in detail, given picture original vs updated data, address-class first-byte decimal range (values not reproduced), cloud provider agents, public cloud deployment characteristics shorts; named-video/rest-handouts tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 22</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing: header listing (date/percentage not reproduced); most MCQs from named videos in two parts claim; handouts long topic; named-file shorts topic; most named videos in two parts tip; named-file shorts tip; handouts long tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 23</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing: file MCQs from named preparation videos, abbreviations asked claim; named abbreviations MCQs, Big Data characteristics term MCQs, cloud cost-related MCQs topic; resource cluster mechanism type names, Big Data meant plus characteristics names, form-fill, condition-based opinion longs; cloud computing issue, virtual-machine migration why, mobile cloud advantages shorts; file MCQs from named preparation videos tip; abbreviations asked tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 24</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: CSP, STEM abbreviations; recommended before transferring data to cloud (backing up); Subjective Short: cloud computing design matrices (2 names); technique to remove privileges of terminated users; table Cluster Types match 3; interoperability standards lack, 3 limitations. Long: Big Data define + characteristics; scenario table select term (Telnet, WEP, PKI, Insider, Signature, Hashing, Hardening); table first column given, second method recognizes, third method handles (question partly not remembered).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 25</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: MCQs from a file; Subjective Short: Priority Based Scheduling; Privacy in Computer Security; Enlist VM Migration; Match The Table. Long: Match table Hardening hashing WEP insider KPI signature Telnet; define Big Data and characteristics; Enlist Lifecycle Phases of Cloud Services.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 26</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: almost all from preparation videos parts1-2 easy, many repeated from files; Subjective Short: three mobile cloud applications names; how cloud service provider ensures availability; architecture with automated recovery process + module names doing it; Disaster Recovery related. Long: Five resource scheduling architectures names; table given statements answer list correct per statement; Disaster Recovery planning related (easy).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 27</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective/Subjective: Focus VU Rocky videos/files (generic prep videos/files). Topics Architectures, Big Data, Cloud reliability factors, Cost management, Five features affecti... (truncated as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 28</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: 80% MCQs from 2-part videos; Subjective: 4 Short from file, Long from Handouts (no topics).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 29</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: MCQs file/youtube final term preparation (names stripped), abbreviations MTBF WPD WEP SSL CSP, big data ki charectorstic ko kia khty hai 4Vs, cloud ki cost waly ma sy kafi MCQs; Short: issue cloud computring, vm sy migrate q kia jata hai dosri vm per, mobile cloud ka advantage; Long: resource cluster mechanism ki cluster ki type k nam, what is big data meant also name of its charectorstics, ek form sa tha us ko fil krna tha pta ni kia likhna tha, baki condition waly thy kuch ap k point sy kia hona chaia (Read full review truncated remainder; text Date 4 aug 4:30 p,m)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 30</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: MCQs file/youtube final term preparation (names stripped), abbreviations MTBF WPD WEP SSL CSP, big data ki charectorstic ko kia khty hai 4Vs, cloud ki cost waly ma sy kafi MCQs; Short: issue cloud computring, vm sy migrate q kia jata hai dosri vm per, mobile cloud ka advantage; Long: resource cluster mechanism ki cluster ki type k nam, what is big data meant also name of its charectorstics, ek form sa tha us ko fil krna tha pta ni kia likhna tha, baki condition waly thy kuch ap k point sy kia hona chaia (Read full review truncated remainder)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS435 Review 31 · 2026-07-27</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs from preparation videos; subjective Short: mobile cloud apps, cloud availability, disaster recovery; Long: resource scheduling architectures, Big Data characteristics</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

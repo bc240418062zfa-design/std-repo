@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/finalterm-reviews/mth301" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>MTH301 Finalterm Reviews — 44 Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="44 MTH301 — Calculus II (Multivariable Calculus) finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the MTH301 finalterm paper." />
+    <meta name="keywords" content="mth301 finalterm review, mth301 paper review, vu mth301 finalterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/mth301" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/mth301" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="MTH301 Finalterm Reviews — 44 Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="44 MTH301 — Calculus II (Multivariable Calculus) finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the MTH301 finalterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/finalterm-reviews/mth301" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MTH301 Finalterm Reviews — 44 Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="44 MTH301 — Calculus II (Multivariable Calculus) finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the MTH301 finalterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/finalterm-reviews/mth301#webpage",
+      "url": "https://study.mihora.tech/finalterm-reviews/mth301",
+      "name": "MTH301 Finalterm Reviews — 44 Paper Reviews | MIHORA VU",
+      "description": "44 MTH301 — Calculus II (Multivariable Calculus) finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the MTH301 finalterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/mth301#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MTH301 Finalterm Reviews — 44 Paper Reviews",
+          "item": "https://study.mihora.tech/finalterm-reviews/mth301"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/mth301#reviews",
+      "name": "MTH301 — Calculus II (Multivariable Calculus) Finalterm Reviews",
+      "numberOfItems": 44,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "MTH301 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MTH301 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MTH301 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "MTH301 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "MTH301 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "MTH301 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "MTH301 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "MTH301 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "MTH301 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "MTH301 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "MTH301 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "MTH301 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "MTH301 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "MTH301 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "MTH301 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "MTH301 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "MTH301 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "MTH301 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "MTH301 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "MTH301 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BC6a7cit.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BiHWUI8p.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">MTH301 Finalterm Reviews — 44 Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/finalterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Finalterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">MTH301 — Calculus II (Multivariable Calculus) Finalterm Reviews</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          44 finalterm paper reviews for MTH301, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 1</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was not hard niether easy. Most of the subjective part were from exact diffrential part. btana tha k
+given vector valued function exact diffrential hy ya nhi, the L.Q i remeber were aik vector valued function
+tha or btana tha k F is conservative or not. another was of exact diffrential equation, aik me cartesian or
+rectangular coordinates diye thy or ap ne Polar coordinates me convert krna tha unhy,. Mcq's were mostly
+from Laplace transform section, must krna for passing, Differential k qns mcqs me bhi thy,</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 2</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">mcqs are mostly from kinza bilal lectures mostly final term preparation videos MUST WATCH KINZA BILAL
+LECTURES BEST OF LUCK</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 3</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍:almost 20 mcqs file sy thy link ye ha
+ Baki Kinza
+Bilal Ki preparation video daikh lo McQ hojye gy thoray bht, subjective b easy Tha itna mushkil Ni Tha,
+almost wo b past paper ma sy hi tha Jo students current/original paper files ya daily paper information lena
+chahtay hain, wo foran hamaray WhatsApp Channel/Group ko join kar lein.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 4</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mth301 today 10am paper Mcq almost sb conceptual thy Jaisay statement di thi true ya false batana tha Or
+diagram di hoi thi us ka batana tha odd hai ya even integral k mostly zyada mcq thy yani question form di
+
+thi answers ki option select krni thi Or short Mai aik initial line segment wala tha Or baqi sb integral k thy aik
+Mai curve nikalni thi or long sb double integral k thy statements confusing thi but same hi tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 5</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Assalamualaikum Mth301 ka paper kinza bilal ki final term preparations wali Vedio Sy aaya tha or Waqar
+Sidhu wali file Sy Subjective 1.even or odd function Wala tha ,limit , derivation , Laplace Wala ,2 diagram
+Waly thy waqar wali files sy zdaa mcqs aaye aur.sth m exact diffierential m sy aik short tha rectangle to
+polar convert krna tha iska short bui tha long bi thaa fourier series sy short bhi aya long bhi aya aur laplas
+m sy short aya aik</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 6</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Assalam u Alaikum Subject code: MTh301 Time; 4:30 Mcqs conceptual they bht kum solve wale they           ➡️
+Laplace transform bht important hai subjective or objective k lehaz se ➡️Exact differential tha is k 2 swal
+they short mein aur long mein bhi long mein sath isko Greens theorem k through solve bhi krna tha ➡️curls
+wale mein se short tha ➡️ Double integral find krna tha long mein ➡️New limit find krni thi short mein
+➡️aur long mein tha k rectangular se polar mein jana integrate k hwale se aur sath he sath yeh bhi btana
+tha k differential exact hai k ni Agr ap handouts aur short lecture k through prepare kro ge to enough hai
+ppr acha ho jae important points must krna Best of luck</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 7</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: ‍1. even off function find krny thy Objective me bi thy 3 Question , Shirt Q me bi eik tha even
+odd k related , long me bi tha even odd check kro phir Fourier series nikalo . 2. Laplace wala Objective k
+leehaz sy imp ha l. 3. surface velocity waly formulas 4. Simple Integration bhot km thi just Objective me 2
+mcqs thy. 5. limits change krny wala question S/Q + Obj Donu me tha. 6. baki Curl k related long question
+tha 7. aur eik ye tha k function Conservative hal k nhi lm Alhumdulillah acha ho gya ha . itna koi zaida
+perha nhi tha , Kinza Baji ki video daikh lena Objective ka idea ho haye ga mostly wohi hu gy just Points
+different hu gy . concept same ho ga. eik Subjective file ha usko diakh lena Long /Short prepare ho jaye gy
+JazakAllah</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 8</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: ‍sab files ma sy Aya thy Kinza Bilal ki preparation videos dekh Len mcqs ho jayen gy Subjective
+ka nahi pta Kahan sy Aya tha ma just aik do preparation video Dekhi Orr mcqs Orr S.Q kr Aya hon</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 9</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MTH301 | 8:00 AM Objective Part: Laplace transforms and Even/Odd functions. Integration (minimal
+MCQs). Subjective Part: Short: Check if a function is Even or Odd. Short: Limits change question. Long:
+Find Fourier Series after checking Even/Odd property. Long: Curl related questions. Long: Determine if a
+function is Conservative. Formulas: Surface velocity.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Review: paper mostly from a named tutor's prep videos; Laplace-form question emphasised as must-do.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 11</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Neither hard nor easy; subjective mostly exact differential: given vector function exact?, conservative?, exact differential equation, Cartesian/rectangular to polar conversion; MCQs mostly Laplace must-do, differential also in MCQs.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 12</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs mostly Kinza Bilal preparation video as listed; short 2 Vector Fields questions; long 1 Vector Field, determine whether given Vector Field is Conservative; overall most paper Vector Fields, prepare conservative vector fields thoroughly.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 13</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">(next entry) MCQs most from Kinza Bilal preparation video; short 2 Vector Fields; long Vector Fields plus determine whether given Vector Field is Conservative; focus Vector Fields/Conservative/concepts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 14</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Duplicate content of earlier MTH301 entry (mostly Vector Fields, 2 short + 1 long Vector Field, 1 long conservative, MCQs mostly Kinza Bilal preparation video) - separate entry.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 15</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Duplicate content of earlier MTH301 entry (mostly Vector Fields, 2 short + 1 long vector field, 1 long conservative, MCQs mostly Kinza Bilal prep video) - separate entry.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 16</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective Laplace transforms and Even/Odd functions, Integration minimal MCQs. Subjective Short check Even/Odd, Limits change; Long Fourier Series after Even/Odd, Curl, Conservative determination. Formula Surface velocity.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 17</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions: even/odd function find — 3 MCQs objective, 1 short, 1 long even/odd check then Fourier series; Laplace important for objective; surface velocity formulas; simple integration very little, just 2 MCQs objective; limits-change question in both short and objective; curl-related long question; whether a function is conservative or not. Advice: watch Kinza Baji video for objective idea, mostly same just points different, concept same; see one subjective file, long/short prepare from it.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 18</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Fourier series, even/odd, double integrals, cardioid, exact DE, Laplace.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 19</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Tips only: named lectures MCQs source tip (teacher name not reproduced), final preparation videos tip, must watch named lectures tip (teacher name not reproduced), best of luck tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 20</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Laplace transform section MCQs topic, differential questions also in MCQs topic; given vector-valued function exact differential or not, given vector-valued function conservative or not, exact differential equation, given cartesian/rectangular coordinates convert to polar shorts (details not reproduced); medium difficulty tip; most subjective from exact differential part tip; Laplace section must-do for passing tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 21</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored: header listing (details not reproduced); Laplace transforms and even/odd functions MCQs topic, integration MCQ topic; Fourier series after even/odd check, curl related, conservative check longs; even/odd check, limits change shorts; surface velocity formulas tip (formula not reproduced).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 22</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored: even/odd function finding MCQs topic, Laplace objective MCQs topic, simple integration MCQs topic, limits change MCQs topic; even/odd check then Fourier series, surface velocity formulas (formula not reproduced), curl related, function conservative or not longs; even/odd related, limits change shorts; named lectures for objective idea tip (teacher name not reproduced), subjective file for long/short preparation tip (file name not reproduced).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 23</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored tips only: all from files tip, named preparation videos for MCQs tip (teacher name not reproduced), subjective source unknown preparation videos for MCQs/shorts tip (details not reproduced).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 24</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored: header listing (details not reproduced); Laplace transform objective MCQ topic; conceptual MCQs few solve-type claim; Laplace transform subjective, exact differential via Green theorem, double integral finding, rectangular to polar integration plus differential exact or not longs; exact differential, curl related, new limits finding shorts; conceptual MCQs few solve-type tip; handouts plus short lectures sufficient preparation tip (details not reproduced).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 25</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored: integration of given function MCQ topic (details not reproduced), curl finding MCQ topic, given line integral exact-differential check MCQ topic (details not reproduced); Fourier series after even/odd check, given curl-related, conservative or not check longs; curl-related, even/odd-related shorts; all subjective conceptual tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 26</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored: given function exact-differential check MCQ topic (details not reproduced), curl finding MCQ topic, given line integral exact-differential check MCQ topic (details not reproduced); even/odd check then Fourier series, curl-related, conservative or not check longs; curl-related, even/odd-related shorts; all subjective conceptual tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 27</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored tips-only: prepare past-papers MCQs tip, subjective from previous reviews tip, named preparation videos tip (teacher name not reproduced).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 28</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title-only (handoff summary mention; full review text truncated in transcript): MTH301 Spring 2026 playlist item, already counted</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 29</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MTH301 finalterm: MTH301/MTH201 final preparation with past papers (titled together)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 30</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final Term Preparation 2024 Laplace transform exponential shift constant inverse 1/(s+1) inverse 5/(s^2+25) sine</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: mostly Laplace transform section; Differential MCQs too; Subjective: exact differential part most: vector valued function exact differential or not; F conservative or not; exact differential equation; cartesian/rectangular to polar coordinates convert.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 32</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: mostly from preparation video; Subjective Short: Two questions Vector Fields. Long: One question Vector Fields; Determine whether given Vector Field is Conservative; most paper Vector Fields, conservative especially.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 33</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: Mcqs mostly preparation video s ae th; Subjective: Mostly paper vector fields wale topic s Aya tha; 2 short or 1 long vector field ka tha Or 1 long conservative btana tha.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 34</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: Laplace transforms, Even/Odd functions, Integration minimal MCQs; Subjective Short: Even/Odd check; Limits change. Long: Fourier Series after Even/Odd; Curl questions; Conservative function determine; Formulas Surface velocity.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 35</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: almost20 MCQs file (link/name stripped), rest video (name stripped) topics not specified; Subjective: easy not specified (text date06)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 36</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: conceptual true/false statements, diagrams odd/even integral mostly; Short: initial line segment, rest integrals, one curve find; Long: all double integrals statements… truncated as written</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 37</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: from final term prep video/file (names stripped) topics not specified; Subjective list: exact differential short, rectangle to polar convert short but long tha, fourier series short+long, laplas short one, plus other integrals/curve questions as shown on page</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 38</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Topics list as shown on page: calculus/integral topics (split not stated)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 39</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper mostly from preparation videos; Laplace form question must do to pass</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 40</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). MCQS 40-50% from file file. Short: Determine Fourier coefficient of periodic function f(x)=2x+1. 0&lt;x&lt;2. Check weather the function f(x)=(x^4+4)sin2x even or odd. What's arc length of curve r(t)=4+3t)i +(2-2t)j when 3≤t≤4. Exact differential wala bhi question tha, laplace wala bhi or aakhri yaad nahi. Long: Let r(t)=2cos(t)i+sin(t)j find t such that r(t) arrow and r'(t) are perpendicular to each other. Laplace wala kuch tha or baaqi I don't remember.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 41</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). MCQs 40-50% from file. Short: Determine Fourier coefficient of periodic function f(x)=2x+1, 0&lt;x&lt;2; check whether f(x)=(x^4+4)sin2x even or odd; arc length of curve r(t)=(4+3t)i+(2-2t)j when 3&lt;=t&lt;=4; exact differential question, Laplace question. Long: Let r(t)=2cos(t)i+sin(t)j find t such that r(t) and r'(t) are perpendicular; Laplace question.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 42</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). MCQs 40-50% from file. Short: Determine Fourier coefficient f(x)=2x+1, 0&lt;x&lt;2; check f(x)=(x^4+4)sin2x even or odd; arc length r(t)=(4+3t)i+(2-2t)j, 3&lt;=t&lt;=4; exact differential and Laplace questions. Long: r(t)=2cos(t)i+sin(t)j find t such that r(t) and r'(t) perpendicular; Laplace question.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 43</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). Mcq mostly from past papers and lectures from 23 to 26 short long and mcq
+Lecture 44 and 45 Laplace transform mcq 1 long 2 mcq and 1 short
+Overall paper is very easy and few mcqs was mostly prepares graphs of even and odd function and periodic function and it's amplitude and one long from vector valued function find r(t) and r('t)?</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH301 Review 44 · 2025-08-02</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Subject code MTh301 Time 4:30. Mcqs conceptual they bht kum solve wale they. Laplace transform bht important hai subjective or objective k lehaz se. Exact differential tha is k 2 swal they short mein aur long mein bhi, long mein sath isko Greens theorem k through solve bhi krna tha. Curls wale mein se short tha. Double integral find krna tha long mein. New limit find krni thi short mein. Aur long mein tha k rectangular se polar mein jana integrate k hwale se aur sath he sath yeh bhi btana tha k differential exact hai k ni. Agr ap handouts aur short lecture k through prepare kro ge to enough hai, ppr acha ho jae, important points must krna.</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

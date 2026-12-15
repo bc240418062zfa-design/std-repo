@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/finalterm-reviews/cs201" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS201 Finalterm Reviews — 188 Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="188 CS201 — Introduction to Programming finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS201 finalterm paper." />
+    <meta name="keywords" content="cs201 finalterm review, cs201 paper review, vu cs201 finalterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs201" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs201" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS201 Finalterm Reviews — 188 Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="188 CS201 — Introduction to Programming finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS201 finalterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/finalterm-reviews/cs201" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS201 Finalterm Reviews — 188 Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="188 CS201 — Introduction to Programming finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS201 finalterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs201#webpage",
+      "url": "https://study.mihora.tech/finalterm-reviews/cs201",
+      "name": "CS201 Finalterm Reviews — 188 Paper Reviews | MIHORA VU",
+      "description": "188 CS201 — Introduction to Programming finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS201 finalterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs201#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS201 Finalterm Reviews — 188 Paper Reviews",
+          "item": "https://study.mihora.tech/finalterm-reviews/cs201"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs201#reviews",
+      "name": "CS201 — Introduction to Programming Finalterm Reviews",
+      "numberOfItems": 188,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CS201 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS201 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS201 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "CS201 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "CS201 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "CS201 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "CS201 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "CS201 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "CS201 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "CS201 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "CS201 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "CS201 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "CS201 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "CS201 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "CS201 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "CS201 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "CS201 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "CS201 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "CS201 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "CS201 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BC6a7cit.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BiHWUI8p.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS201 Finalterm Reviews — 188 Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/finalterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Finalterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS201 — Introduction to Programming Finalterm Reviews</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          188 finalterm paper reviews for CS201, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 1</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Introduction to Programming: Short questions included spotting errors in a program such as issues around the main function, a missing return statement and missing semicolons; writing a program to display the multiplication table of a number entered by the user; and giving outputs of two programs. The paper was described as quite easy, past papers were said to cover MCQs well, and arrays, pointers and basic C++ concepts should be clear.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 2</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Asslam o Alikum everyone ! paper sara conceptual tha CS201 ka aur CS201P ka bhi MCqs mixed thay na
+easy na itnay tough concept clear hun tu samjh ajati hai kuch past papers bhaiya kay notes main say bhi
+ay thay Thank you bro baki jin students ko program bana na nhi ata wo bs basic sa sikh lain ya rata laga
+lain zeyda ter tu output hi find krni hoti hai aur ager program pora likhna ho tu ye saray yaad rekh lain 1.
+cin, cout cpp #include using namespace std; int main() { int a; cin &gt;&gt; a; cout &gt; n; for (int i = 1; i</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 3</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Asslam o Alikum CS201 and CS201P ka paper overall conceptual ata hai: subjective and objective dono hi
+subjective main kuch ki output batani hoti hai aur kuch proper program likhna hota template ka program
+aya tha ager kesi ko program likhna nhi ata tu ap ye likh dain tu bhi kuch numbers tu dey dain gay na
+likhnay say behter hai ye likh dain 1. cin, cout cpp #include using namespace std; int main() { int a; cin &gt;&gt;
+a; cout &gt; n; for (int i = 1; i</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 4</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">mcqs easy thy preparation video or handouts se thy or subjective kafii conceputal tha kafii 2 questions mai
+code write krna tha 1 mai error find krna thaa bki questions mai output batani thi .. classes wala topic zaida
+imp mainly paper us mai se aya tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 5</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">is used to deallocate the memory? 4. delete operator right way to write. delete[] ptr; 5. STL stand for
+(standard template libarary) lec#42 6. stdlib.h is used for 7. Which library/header is used for file handling in
+C++? 8. Which function used for reading files 9. static data member take static memory to hold its value,not
+in stack. 10. right shift&gt;&gt; use for 0101 ,which becomes: 1010. 11. destructor cannot be overloaded,no
+arguments,no return type 12. destructor is represent by:~display() 13. if both classes declare each other as
+friends, it is called a two-way friendship relationship. 14. malloc() and calloc() which library use? 15.
+template correct way of writing template 16. operator overloading definatoin. 17. inline keyword use. 18.
+free function () use? 19. preprocessor directives find:#error ,#undef 20. which function read file… 21.
+libarray used for file read… 22. ios::dec is a base 10 23. what is ws manipulator 24. this pointer use… 25.
+which function cannot be overloaded… short qestions. Write the output of the program… template void
+sumdisplay(T x, T y) { cout</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 6</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQS 2,3 world of education ki video se aye thy &amp; kuch extension wale thy is liye MCQS to phr ho gaye
+but Subjective bht difficult tha short mein 3 question to coding based thy coding krni thi aur Baki aik error
+found krna tha aur mostly output batana thaa. Imp topics Matrix, Friends , Templates (most imp)
+overloading bhi bht aya hua tha... So my opinion is: MCQS pr grip kijiye bcz coding next level ki ati kuch
+smj nhe ata jitna marzi practice krke jao aap blank situation hoti paper ke time Baki best of luck all   ❣️</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 7</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">BHAILOG bara hi koi khatarnak paper tha mene paper ko dekhty hi bola WTF! YE HAI KIYA? anyways
+paper zayada tar constructer or class se aya huwa tha or short me output batana tha pta nhi kiya snjh nhi
+aya ir long me ab me code likhna tha aik long me matrix ko multiply karna 3 by 2 ki matrix ki thi or aik short
+me user se divisor or dividend lena tha phr usky sath display karwana tha remainder and qouteint Mcqs bht
+conceptual thy… phar ke chaar hogayi Bye</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 8</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper sra conceptual tha. MCQS mostly khaliq Mirza k lectures se aye thy MCQS was easy.. Questions
+sare conceptual thy 3 questions main output nikalni thi and baqi sub main program ki coding likhni thi 1
+question cin.getline features ka tha And aik main exclusive XOR operator ka use kr ky coding likhni thi</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 9</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs mostly past papers walay thay Baqi long or short questions mei output pochihoi thi wo itnay mushkil
+nhi thay agr question focusly prha jai to answer khuch na khuch smjh aa hi jata hai baqi overall exam was
+easy not much difficult.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">We kafi lengthy difficult tha. kuch question mujhey yad reh gaye hain. 1. Matric quesiton ka output nikalna
+hai. cout</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 11</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs cocneptual thy kisi ki file sy nhi aye ek ya do bs aye thy.... subjective part bht easy tha jin logon ny
+tyari ki ha unky lie to paper halwa hoga. Which statement is true about constructor:(yai mcqs tha baki mjhe
+yaad nhi hain sorry) LONG: 1) write a C++ program which writes all english alphabates into file named
+myfile.txt using for loop. 2) write just class named student info that store id, name,add and cgpa. yai 2
+same as it is asy he aye thy short mein ek question tha ky agr hum memory ko deallocate nhi krty to
+hamein konsi problem face krni prti hain.(theory type question tha) or ek ka output batana tha question yai
+tha int i =5 while(--i){ cout</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 12</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Ofc k kam ki wja sy time na mila islye abi kal or aj k papr k review dy rh CS201 &amp; CS201P -----
+---------------------------------------------------------------------------------------- CS201: MCQS tw bht easy th agr basic
+prha h tw Q&amp;A m 1. Function lkhna th k ksy function bnaty h 2. tempelate function lkha th uska output
+btana th k kia ayega float x = 2.1; float vari; 1 variable th var[3] for loop th 0 sy &gt; a; } viod display(string
+Grade = &quot;None&quot;){ cout Grade; } } main { student s1; student s2(90); s1.display(&quot;A&quot;); s2.display(); } iska
+output predict krna th 3. matrix k output predict krna th 4. error find krna th</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 13</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">PAPER MOSTLY CONCEPTUAL THA MCQ P4R4D0X OUR EDUCATIONAL WORLD KI PREPARATION
+SE AYA THA 1 SHORT THA OUTPUT FIND KRNA THA OUR 1 KA OUTPUT BTANA THA 1 LONG MN
+PROGRAM LIKHNA THA &amp; 1 MN OUTPUT BTANII THII BAKI MJY BHOOL GYA OUR HAAN AIK LONG
+CALSS WALY LECTURE SE AYA THA OUR MOSTLY MCQ B CLASS WALY SE AYE THY BAKI BESHT
+OF LUCK GUIZ    🍀🤞🏻</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 14</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper totally conceptual tha mcqs Kuch handout MN Sy thy baaqi sary concept base mean coding related
+or long short main ek do ki output likhni thee ek ka error tha or 2 program likhny thy yhh b conceptual
+🙄....bsss concept clear ho coding ka to paper easy na ziada mushkil tha na ziada asan bss jidr code khud
+likhna tha wo mushkil tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 15</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Asslam O Aleikum everyone Paper thek tha McQs past papers main sy almost 15 same Dito copy tha baki
+ak 2 code ka error find Karna tha ur kuch ki output likhni thi Baki paper overall acha ho gya ha alhumduilah</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 16</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">paper ma shorts or longs ma zada tr output find krni thi is ka ilawa 1 program aya tha jis ma integer positive
+negitive or zero ka batana tha 3 outputs classes walay topics ma tha ak matrices wala short tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 17</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">AJ ka exam bht zayadah mushkil ya asan nahi tha ... Agr apke thorde buhat concepts clear hun gy to ap
+paper easily kr pao gy. past papers k msqs at least once , go through zrur kro and preparation start krne sy
+pehy reviews read kr lu , is se buhat sari help ho jati hai . MCQS: mcsqs all most sary hi lectures sy aye thy
+
+. operators and functions k related kafi thy mcqs . constructor and destructor k do ya teen questions thy .
+code ka output pucha gaya tha AND , OR , XOR and NOT operators malloc ... bs inta hi yaad raha hai
+SUBJECTIVE : SHORT QUESTIONS : sary questions code waly thy . output btana tha or ek mein error
+find kr k usy correct krna LONG QUESTIONS : function definition k related tha ek . orr baqi yaad nahi ...
+waisy maine itna kia nahi jitna bta chuka ho Best of Luck , Everyone!! Thanks past papers !!</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 18</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper tough tha kaafi mcqs kuch past papers waly aaye huwe thy baqi mcqs kafi conceptual thy ghuma
+phira k diye huwe classes wala topic kafi zyada important hai maximum paper wahi sy aaya huwa tha short
+mein class thi error find kr k correct likha tha dusrya short bhi class sy tha error detect krna tha ek
+reference pointer sy tha error detect krna tha ek mein output btani thi long question bhi class mein sy tha
+khud class bnani thi student ki oor object bnana tha sath object k pta ni function display krna tha bhool gya
+sahi sy yaad ni ek long array oor matrix ka tha output btani thi lkn iss ka formula kafi ajeeb sa tha teesra
+long bhi class sy related hi th overall kafi dimagh ghumaya paper ny</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 19</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Sara paper conceptual tha,inline ka pucha Huwa tha,getin,or shyd write ka Kuch pucha tha sath,ptr ki to
+puray paper main inhu ne Jan ni chori Kuch short question b is pr thay or out put k ,paper ziada tar esa hi
+tha program de k uski output puchty hain.me to coding ko hi sikhti Rahi output pe dehan ni dia muje
+mushkil hui bs tukkay lga aye hu objective b time taking tha coding se related ni tha bs template function
+class me class ho to us se related question thay ik ye b tha constructor lgana Bhool jaien to Kiya
+hoga .objective me programing ni thi or subjective me program de k output puchi thi .time km HOTA hai
+soch k krny wala paper hai .template k b. 2,3 question thay .</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 20</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Practical paper thora easy tha mcqs bhi kafi past papers waly thy kuch hi thy jo ghuma phira k diye thy
+conceptual 4 long questions thy jin mein sy ek theory based tha ws manipulator k bary mein tha oor kis
+data type mein useful wo btana tha ek long switch statement sy tha hmein unho ny kuch data provide kiya
+huwa tha oor hm ng programme code likhna tha ek long file handling mein sy tha kafi bara code likha huwa
+tha uss mein errors detect kr k correct likhna tha ek output wala tha wo yaad ni</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 21</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">paper was so conceptual sab mix tha obj eassy be thi or kouch concept based thi or subj ma short was so
+taugh calloc ka program ha tha setf()ka progrm tha jis ma 15 bit right hand sa aisa tha kouch two class ka
+instance ka progrm tha aik output thi swap ki long swap ka program tha 2 output thi aik thi factorial or divide
+karna tha ghooma kr di thi aik two value ko add or subtract ka tha ya be simple nhi tha baqi overall thk tha
+best of luck guys</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 22</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS201: MCQs past papers sy thy 70% and Baki bhi easy e thy... Subjective may sirf error and Output btani
+thi...Thora sa complex tha code CS201P: Objective bht zada easy tha...bht basic Subjective may 2 thy
+output k...aik error identification thi...and Aik Program write krna tha Chota sa CS201P zada easy tha as
+compared to CS201 CS201 may zada tar Constructor and Destructor k thy programs ...and CS201 may
+array and pointers k</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 23</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs files Mai c thy zyada or kch concept base py thy kch mei output btani Thi . Short or long questions sb
+mei output btani Thi bs ek short tha friend member wally topic mei c orr last 43 ,44 or 45 lecture mei c long
+thy . Almost paper bs thk tha na zyada mushkil na asaan. Program ki output wally must kr KY Jai . All the
+best</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 24</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS 201 paper mostly unhi mcq ma sy tha Jo extension ma thy taqreebn 20+ mcq aai thy Long ma tellg,
+tellp, seekg or seekp ka ik table diya tha jis ma in k function likhy huwy thy answer ma bs btana tha k konsa
+function kis ka Hy Ik set precision ka code likhna tha 2 programs k output likhny thy ik Array ka tha or ik
+template ka</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 25</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper normal tha. kuch questions confusing the aur kuch simple. 2 shorts mai output btana tha aur aik mai
+tellg aur seekg ka diff btana tha. long mai binary operators ke name likhne the. aik long mai program likhna
+tha. past papers ke mcqs mai se sirf 1 aya tha. wo mcq bs concepts clear krne ke liye use kiye ja sakte
+hain.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 26</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">It's all about concept based but the main topic which is repeated streams,pointer, strings and other in Long
+they ask one output and second one is find out error bro it's all about if you cleared all your topics with
+concepts you can get full marks otherwise passing marks maybe</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 27</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">8 :00 am, Paper was tough. MCQs phir b kush theek thy lakin subjective mushkil tha. Lengthy codes dia
+huy thy jin ki output nikalni thee. Last question ma constructor or destructor ky sath code likhna tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 28</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Some mcqs from past papers and some from world for education mostly from handouts Short question Out
+put find krni Thi Aik cin and cout ki destination btani thi Long questions 2 question ki output btani thi or 2 k
+code likhny thy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 29</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Outputs ai the overall easy tha binary classroom k lecs lo sab cover hu jai GA.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 30</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Date 7 aug| Day : ‍Thursday Time: ‍10:00 am Subject: ‍cs 201 Questions ‍: ‍Ma Dara nahi Rahi lakin mja
+programs ay thy Ek program struct ma say tha Ek program ma leap year btana tha Ek program ma pointer
+or address use kar k values pass karni thi Arrays ma sa btana tha kia output aygi Ek program ma macro
+use kar k x + y ka sum btana tha Tip Unho na statements itni clear di hoti ha agr ap ek ek code ki line step
+by step likhy to easily programs bna skty ha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs201 p Mcqs easy 1) hex of 10 Answer:A Use of utility function Answer : a function that handles a file
+uploads 3) num = 5678 Cout &lt;&lt; num / 10; Answer: 56.78 4) nested class declared in main() structure will
+be Answer complex complex :: operator +( complex &amp;) Use of ~not operator Answer : invert all bits of
+number Some statement were given and asked that which one is true about destructor in c++ Cin cout are
+what stream Answer: istream and ostream ; placed after preprocessor is what error Answer syntax error
+Which statement will be true if assignment operator is overloaded for a=b=c Answer: the expression is
+interpreted from right to left and operator returns a reference which enables changing Subjective type 2
+question statement were given to write program 1) overload square function for integer and float data type
+2) matrix 3 by 3 write program for – operator overloading In 4 question output was asked 1) number were
+given to find + ,- ,*,/,% and output was asked 2) a matrix related code was given basically the code was for
+transpose given data was {{1,4,7},{2,5,8},{3,6,9}} Answer: 1 2 3 4 5 6 7 8 9</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 32</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS201 – 7 August 2025  🕙 Time: 08:00 AM 📄 Paper Overview: Ppr overall moderate tha — na zyada
+tough tha na zyada easy. 🔹 Programming Based Questions: * Read/Write ka program * Class Student ka
+program tha (with getData() &amp; setData()) * Templates se related program + MCQs * malloc ki definition aur
+new operator ka comparison * Heap ke liye kaunsa function use hota hai — yeh batana tha * Friend
+function ki definition * Destructor sy realted 3 mcqs thy   🎯 Preparation Tip: * KST ke lectures 19 to 31
+achhi tarah karlo * Template wala lecture zaroor karo * Sample paper wali file se concepts clear karlo —
+wahan se bhi kafi MCQs thay * KST ki Final Term video se bhi madad milegi also must watch code neat
+quiz videos Best of Luck!   ❤️🫰🏻</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 33</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs201 and 201 p done Cs 201 itna easy tha mcqs difficult thy lakin subjective almost easy tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 34</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs ziada theory base thy. 4 se 5 mcqs waqar ki file se ay thy Short question easy thy 2 ques theaory
+base thy lekin bhot easy thy Asy thy Q2. String s, *prt; is ko explain karyn. 2 ques k error find karny thy or
+syntex error nh find karny thy balky code thora wrong type likha hota ha us ko correct karna tha. 2 ques ma
+output batani thi jo bas simple thi. Long question 1.Ik program likhna tha my using macro 2.ik ma class
+wala program likha hwa tha main function ma call karna tha by using dynamic allocation memory. Q3.
+Output batani thi thori mushkil thi. Lekin itni b nh Q4. Ik or program likhna tha assignment operator k bary
+ma tha Taqreeban yahi tha paper Best of luck</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 35</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper easy tha mcq agr cs 201 kai concept clear ho to boht hi easy thai long question program salary wala
+tha jisko switch statement kai sth krna tha Sum of odd number find krna tha Ek mai output btani thi Ek
+macro wala tha Ek matrix wala tha 2 by 3 ka matrix bnana tha or bad mai uska reverse bhi bnana tha or ek
+ajeeb sa tha character specification aisa kuch tha table bna howa tha prototype btani thi Jo students
+current/original paper files ya daily paper information lena chahtay hain, wo foran hamaray WhatsApp
+Channel/Group ko join kar lein.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 36</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">5 August 2025 Mcqs were not easy but not difficult too Watch world of education videos related to mcqs
+and subjective Subjective type paper was a bit long 1 short program to find errors Short questions were
+little tough Long question were also a little bit tough 1 long was operator which can't be overloaded ??</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 37</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: ‍assalam o alaikum Mcqs tou 80% Waqar or moaz ki file sa thy baki 2 percent conceptual thy
+short ma 4 questions ki tou sirf outputs nikaln thi or aik short tha ka new operator fail kb hota ha memory
+allocation ma Long questions ma sary program thy bohat tough or aik program tha jis ma error find krna tha
+bs itna hi yad ha Aik mcq ANSI ka abbreviation kiya ha Allah hm sb ko kamyab kre Best of luck         🤞</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 38</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs201.. Mcqs world educational waly channel sai aye thy maximum aur Kuch handouts mein sai thy.. Short
+Q's. Q1:When put() function to write a program then how many characters will be required. Q2: write the
+syntax of malloc and calloc function. Q3: suppose object of class A is declared as the data member of class
+B. a: the contructor of which class Will be the first? b: the destructor of which class will be the first? Q4:
+write the prototype of array overloaded function. Q5: one program given tha error find krny thy. Q6:
+hex,Oct,dec, pr aik program likhna tha. Q7: aik matrix wala program given tha output btani the. Q8: aik
+program ki statement aur output given the code likhna tha humein. Q9: aik aur Q's tha destructor aur
+constructor wala..</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 39</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs201 ka paper boht easy tha handout achy Sy kr lyna kst learning KY lacture ly kr SB concept clear kr ln
+q KY all mcq conceptual aty hn long m program likhna tha or correction krnii thii or 2 question m output
+likhna tha or 2 short question m b output likhna tha is tra overall paper easy tha or hn world of education ki
+preparation video lazmii krna q KY us m Sy mcq aty hn. Best of luck everyone        🥰🥰</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 40</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs 201 p Dev C++ is not allowed. In both( cs 201 and cs 201 p) Mcqs are easy but subjective part is very
+difficult. Es me be 3 by 3 matrix deya tha output batana tha. Array ke question ziada thy Pointer
+Cout&lt;&lt;*(p+2); es trah output batane thy Int float ko use karke function lekna tha jes ka return value square
+ho. Aik ta module aor divid ka output batana tha Koch ajeb sa subjective tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 41</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: ‍Cs201(p) ka paper boht zada easy tha q KY y SB handout Sy hi tha mcq long question SB or
+Jo coding thii wo SB handout Sy hu Aya tha is lyia handout achy Sy krna Good luck       🤞✨</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 42</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs201 ka paper normal Thi bht easy bi nai Tha na tough Short ma output find krni thii sary questions ma or
+long ma code likhny thy Or McQs files Sa 2 ya 3 Aya thy or Baki handout Sa th</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 43</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">*CS201 Final Revision – Part 1: Conceptual Summary (Lectures 1–15)* —   📘 *PART 1 – Conceptual
+Revision | Lectures 1–15* — 🎯 *Lecture 1 to 3: Introduction + Programming Basics* 🔹 Important Points
+(Roman Urdu + English): * Programming ka matlab hota hai instructions dena computer ko. * C++ is
+Object-Oriented Programming Language. * Basic structure of C++: #include, main(), {} braces. * cout
+(output), cin (input), return 0;   🔹 Definitions + Real Life Use: * Compiler: Translates code to machine
+language – jaise translator. * Syntax Error: Ghalat grammar e.g. missing ; * Variable: Box to store data –
+like name = &quot;Ali&quot;🔹 Code Example: cpp #include&lt;iostream&gt; using namespace std; int main() { int age;
+cout &lt;&lt; &quot;Enter your age: &quot;; cin &gt;&gt; age; cout &lt;&lt; &quot;You entered: &quot; &lt;&lt; age; return 0; } 🔹 Summary (Roman
+Urdu): * Har C++ program main() function se start hota hai. * cout ka use output dene k liye, cin ka input k
+liye hota hai. * Semicolon ; lazmi hota hai har line k end mein.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 44</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Subj: Cs201 Time: 10:00 Aoa. Cs201 ka paper average aya huwa tha, classes sy kafi sary questions aur
+Mcqs thy, templates mn sy 2 sy 3 mcqs thy, 3 questions ki output puchi huwi thi aur 3 questions mn
+statement Di huwi thi usko dekhty huwy Code likhna tha.. Input output stream k almost 5 mcqs thy. Baki
+Mcqs sary random aye huwy thy Aik question mn Employee ki class aur uska Constructor diya huwa tha,
+uski Array bnani thi.. Jin questions mn sirf output btani thi wo thory complex thy unka Code kafi lengthy tha,
+output find krny mn kafi time lg rha tha. Baki paper average tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 45</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs-201 Important topics Static and Dynamic Memory Allocation Class &amp; Object Constructor and its Types
+Destructor Function Overloading Function Overriding new Operator delete Operator Friend Function Friend
+Classes Operator Overloading and its Types plus (+) Operator Overloading minus (-) Operator Overloading
+increment (++) Operator Overloading decrement (–) Operator Overloading Assignment (=) Operator
+Overloading Equal (==) Operator Overloading this Pointer Overloading (Insertion and Extraction Operator)
+Template Function</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 46</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: ‍3 marks questions 1. 3456 is tarhan ka aik no tha us main har number ke darmiyan white
+spaces add karni thi 2. post increment aur pre decrement karna tha x ko using unary operator 3. code main
+errors find karne the aur output btani thi 4. 2 question tge output find karni thi 5 marks: 1. File main text
+insert karna tha 2. Program likhna tha squares of no ko add karna tha using for loop 3. memory allocate
+karni thi using calloc 4.output find karni thi Ziyada mcqs easy the bas kuch conceptual the</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 47</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs201 or cs201p final paper : Kst k lectures achy se dekhlein unho ne jo programs krwaye wo achy se
+krlein 100%paper ho jye ga mcqs b or cs201p b wese mere paper me constructor overload sb se zyada or
+phir class object, pointers ,arrays ,template or marices thy long me 3 question syntax error k or short or
+long me output find krne the or 1 short q me destructer ki bary me question thy kitny parameters use hoty
+name kya rkhty return type hoti ya nhi etc</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 48</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: ‍mcqs are from handouts but tricky thy… SQ: find error , &lt;templete&gt; Wala tha 1 question LQ
+Exclusive or gate ka truth table long mn tha Baqi program diye thy or un mn debug and write function
+LIKHA huwa tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 49</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mostly MCQS handout agr concept clear ho. MCQS easy thy .but conceptual 15 27 hogy Baqi easy ….
+
+Short Question Ak error ka tha but boht tough smj nhi a rha thausmy 3 4 chizy use hoi hoi thi … Ak array ki
+prototype btani thi short ma Long ma program thy Friend class overloading ma sa program nhi aya       ❌
+Pointer Wala program b nhi Aya   ❌😭 Program Ak file ma data ma integer value or add krni Ak ASA tha Ak
+program templete wala tha usky minimum value btani thi or 2 value user na khud dalni thi asa hi tha mujah
+yhi smj Aya ….</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 50</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final term All subjective part and some mcqs from suliman file Short question 1) solvents , phase and
+srface area effect on reaction rate 2) maxwell distribution 3) properties of colloids 4) characteristic which we
+monitored on reaction rate 5)carbon dioxide polar or non polar Long question 1) limitations in
+thermodynamics 2) fractional distillation 3) mechanical, thermal and material equilibrium 4) stopped flow
+down 5) Arrhenius phenomenon and equation and temperature affect on reaction rate.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 51</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: ‍mcqs world of education ki final term preparation wali video se repeat hue the mostly mcqs
+handouts se hi the or subjective Mai program write kerne aik program given tha usse if else Mai change
+kerna tha Classes Wala program given tha us Mai se error find kerna tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 52</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS201 | 10:00 AM Objective Part: Mostly from Handouts. Repeated from &quot;World of Education&quot; final term
+preparation video. Subjective Part: Write a program (logic given). Convert a given program into if-else
+structure. Find errors in a program based on Classes. Definitions: malloc. Concepts: Private members,
+Height matrix, insertion.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 53</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS201 Short Sari output btani thi or ek tha jis mein prototype wala Long Ye bhi sary program thy Ek area
+wala th@ Ek array Ek tha element33 Dia hoa tha Megs bhi bs easy thy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 54</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper Detail: Constructors aur destructors par zyada focus tha. Subjective: 2 outputs batani thin, 1
+program likhna tha, aur baki coding related questions thay.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 55</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short questions find the errors in a program (int main(), missing return 0, and missing semicolons) write
+table of a number the user enters 2 programs k output likhna tha paper was quite easy Overall pastpapers
+kr lein mcq’s easily cover ho jate hain arrays, pointer aur basic c++ concept clear hona chaiye</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 56</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mostly MCQs; 3-4 output MCQs, 2 short and 2 long output questions, 1 coding long, 1 area long; output preparation advised.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 57</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Conceptual, MCQs from named lectures, easy; 3 output-prediction plus rest coding; cin.getline features, XOR-operator coding.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 58</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Conceptual MCQs not from files (1-2 only); subjective easy for prepared; constructor true statement MCQ; long write alphabets to myfile.txt for-loop, class student info id/name/address/CGPA; short memory not deallocated problem, output question while(--i) snippet truncated in entry.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 59</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs very easy if basics studied. Q&amp;A: write function/how function made; template function output topic (float loop with post-increment); struct student define name/age/roll_no memory allocation; 4th forgotten.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 60</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Output of program; output of code snippet; int and a statement what happens; correct syntax declare 2D float array; ternary operator shown as ___.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 61</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective mostly Handouts, repeated from World of Education final term preparation video. Subjective Write program (logic given), Convert given program into if-else, Find errors program based on Classes, Definitions malloc, Concepts Private members, Height matrix, insertion.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 62</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Detail Constructors/destructors focus. Subjective 2 outputs, 1 program, rest coding.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 63</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short all outputs, one prototype. Long all programs: area, array, element33 given (topics as listed). MCQs easy.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 64</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs max World Educational channel, some handouts. Short: put() function how many characters required; syntax malloc/calloc; object A as data member of B — A constructor which first, B destructor which first; prototype array overloaded function; one program error find; hex/oct/dec program write; matrix program output tell; program statement + output given write code; another constructor/destructor question.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 65</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper very easy handout well, KST lectures concepts clear since all MCQs conceptual; long program write + correction, 2 questions output write, 2 short output find; World of Education prep video must since MCQs from it.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 66</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper normal, neither very easy nor tough. Short all output find; long code write; MCQs 2–3 from files rest handouts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 67</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">3 marks: number like 3456 add white spaces between every number; post-increment and pre-decrement on x using unary operator; find errors in code and output; 2 output-find questions. 5 marks: insert text in file; program add squares of numbers using for loop; allocate memory using calloc; find output. Most MCQs easy, some conceptual.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 68</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Maximum MCQs from World of Education videos; long/short class-based; nothing from that video in long/short; class MCQs and long/short from class.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 69</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Card code CS201 but content is chemistry (mismatch noted): all subjective and some MCQs from Suliman file. Short: solvents, phase and surface-area effect on reaction rate; Maxwell distribution; properties of colloids; characteristics monitored on reaction rate; carbon dioxide polar or non-polar. Long: limitations in thermodynamics; fractional distillation; mechanical, thermal and material equilibrium; stopped flow; Arrhenius phenomenon and equation and temperature effect on reaction rate.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 70</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs mostly handout, concepts clear; MCQs easy but conceptual 15–27 (as written), rest easy. Short: one error question very tough (3–4 things used, not understood); tell array prototype in short. Long programs: friend-class overloading program did not come; pointer program did not come; program add integer value in file data; template program minimum value tell with 2 values user to enter (as understood).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 71</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Pointers, dynamic memory, file functions, arrays, loops, overloading, templates.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 72</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short: matrix-output topic. Tip: lengthy and difficult.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 73</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Conceptual theory plus practical. MCQ: mixed difficulty. Short: input/output basics, basic program structure, loop-pattern basics.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 74</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Conceptual. Long: full-program writing. Short: output prediction, template program, input/output basics, loop basics.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 75</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: easy from preparation video/handouts. Long: class-based program topic. Short: program writing (2), error-finding, output prediction.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 76</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Very difficult conceptual MCQs. Long: constructor/class program, code writing, matrix multiplication. Short: output prediction, quotient/remainder display program.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 77</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: past-paper majority. Long/Short: output prediction. Tip: careful reading helps.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 78</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ 25-topic list: streams, memory deallocation, template library, standard header, file-handling header/functions, static members, shift operation, destructor rules/symbol, mutual friend classes, allocation library, template syntax, operator overloading definition, inline use, friend-function use, preprocessor directives, file-read function/library, base-10 manipulator, whitespace manipulator, this-pointer, non-overloadable function. Short: template-function output prediction.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 79</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Conceptual overall. MCQ: easy, mostly named lecture source. Long: full-program coding. Short: output prediction (3), line-reading function features, XOR-operator coding.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 80</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: few named-video items, some extension items. Long: matrix, friend classes, templates, overloading. Short: coding-based, error-finding, output prediction.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 81</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Conceptual. MCQ: named preparation channels, mostly class-related lecture. Long: full program, output prediction, class-lecture topic. Short: output prediction (2).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 82</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: easy with basics. Short: function-writing basics, template-function output, matrix-output prediction, error-finding.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 83</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: conceptual, few from files, constructor-statement topic. Long: alphabet-file writing program, student-information class program. Short: non-deallocation problem, loop-output prediction.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 84</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long: output-finding (3 outputs), sign-check program. Short: output-finding, class topics, matrix short.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 85</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Normal mixed difficulty. MCQ: minimal past-paper overlap (1 item). Long: operator-names list, full program. Short: output-finding (2), file-position functions comparison.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 86</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: past-paper items (about 15), error-finding, output topics.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 87</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Totally conceptual. MCQ: handout plus concept-based coding. Long: two programs. Short: coding-related, output (1-2), error-finding.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 88</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Neither hard nor easy. MCQ: operators/functions, constructor/destructor (2-3), code output, logic operators, allocation function. Long: function-definition topic. Short: all code/output, error correction.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 89</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Conceptual. MCQ: inline function, two file-stream functions, template class, missing-constructor effect, template items (2-3). Short: pointer topics, output prediction. Tip: pointer-heavy, output emphasis.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 90</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: language-file heavy, concept-based, output-identification items. Long: output identification, late-lecture range. Short: output identification, friend-member topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 91</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Combined theory plus practical listing. MCQ: about 70% past-paper claim, practical objective very easy. Long: constructor/destructor programs, array/pointer programs. Short: theory error/output, practical output (2), error identification, small program.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 92</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Conceptual, mixed easy/concept MCQs. Long: swap program, output-finding (2), reversed-wording arithmetic topics, add/subtract values. Short: allocation program, format-flag program, two-class instance program, swap output.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 93</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Tough paper. MCQ: somewhat okay. Long: constructor/destructor code. Short: lengthy-code outputs.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 94</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Tips only: output-heavy, overall easy claim, named lecture series coverage claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 95</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: past-paper, named channel, mostly handouts. Long: output-finding (2), code writing (2). Short: output-finding, input/output destination.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 96</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Duplicate listing of review 24 (same author, same topic set) — counted separately, flagged for duplicate-check.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 97</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Tough. MCQ: past-paper items, twisted conceptual items, class topic. Long: student class/object/display program, array/matrix output, class-related topic. Short: class error-finding (2), reference/pointer error, output prediction.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 98</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Practical-context listing. MCQ: past-paper heavy, few twisted conceptual items. Long: whitespace-manipulator topic, switch-statement program, file-handling error correction, output-finding.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 99</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Concept-based. Repeated topics: streams, pointers, strings. Long: output-finding, error-finding. Short: streams, pointers, strings.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS201 Review 100</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: extension items heavy (20+ per reviewer). Long: array output, template output. Short: file-position table completion, precision code.</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

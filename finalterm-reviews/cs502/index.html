@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/finalterm-reviews/cs502" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS502 Finalterm Reviews — 49 Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="49 CS502 — Fundamentals of Algorithms finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS502 finalterm paper." />
+    <meta name="keywords" content="cs502 finalterm review, cs502 paper review, vu cs502 finalterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs502" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs502" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS502 Finalterm Reviews — 49 Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="49 CS502 — Fundamentals of Algorithms finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS502 finalterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/finalterm-reviews/cs502" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS502 Finalterm Reviews — 49 Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="49 CS502 — Fundamentals of Algorithms finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS502 finalterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs502#webpage",
+      "url": "https://study.mihora.tech/finalterm-reviews/cs502",
+      "name": "CS502 Finalterm Reviews — 49 Paper Reviews | MIHORA VU",
+      "description": "49 CS502 — Fundamentals of Algorithms finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS502 finalterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs502#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS502 Finalterm Reviews — 49 Paper Reviews",
+          "item": "https://study.mihora.tech/finalterm-reviews/cs502"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs502#reviews",
+      "name": "CS502 — Fundamentals of Algorithms Finalterm Reviews",
+      "numberOfItems": 49,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CS502 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS502 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS502 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "CS502 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "CS502 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "CS502 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "CS502 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "CS502 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "CS502 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "CS502 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "CS502 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "CS502 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "CS502 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "CS502 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "CS502 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "CS502 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "CS502 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "CS502 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "CS502 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "CS502 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BC6a7cit.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BiHWUI8p.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS502 Finalterm Reviews — 49 Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/finalterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Finalterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS502 — Fundamentals of Algorithms Finalterm Reviews</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          49 finalterm paper reviews for CS502, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 1</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">yah ap sab k sth b hota hyy bchoo ya vu walo ko srf mry sa he prsnl dushmani hyyy!! jo parh k jao woh ata
+he niiiii......or jo paper ma ata hy woh meko ata ni!! like sryslyyyy....am done with this uni!   🙂 khair leave it!!
+let's talk about the paper.... &gt;&gt; half mcqs ap k web dev k mcqs ma sy aiay thay glti sy! baki conceptual thay
+&gt;handouts thoroughly kr k jiay to pass ur exam &gt;&gt; Questions!! &gt;List down the names of at least three
+variants of the shortest path problem. &gt;Is dijsktra's algorithm is based on greedy approach? And how do
+we prove correctness of dijsktra's algorithm. &gt;Any time there is a set of objects and there is some sort of
+&quot;connection&quot; or &quot;relationship&quot; or &quot;interaction&quot; among pairs of objects. &gt;1 question table ki form ma tha
+values given thi unko dollar form ma likh k 19 dollar ka bill bnana tha &gt;1 question ma diagram given thi or
+kruskal's k according solve krna tha! &gt;1 question ma scenario given tha or diagram bnani thi BEST OF
+LUCK BACHO!!</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 2</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Today paper Cs502 Sara paper conceptual thaa mostly mcqs chapter 9 sy thy P class NP hard class us
+mein se almost 10 mcqs ay thyy 2 mcqs chain matrix waly topics se thy weight value wala table tha bus
+sahi option mark karna thaa baki mcqs chapter 6,7 or past papers se thy Subjective wala mushkil tha, bhut
+zada concept based tha. short 1: table diya hoa tha starting ending point fine karna tha, short 2: algorithm
+diya hoa time complexity find karni thi step by step. Long mein krushal algorithm draw karna tha , long 2
+mein example handout se hi ai thi DFS ki baki yaad nhi ab</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 3</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper : CS502 Time : 2 30 Date : 5 August 2025 3 ways to represent a graph (3 marks) Steps of dynamic
+programming (5 marks ) String given thi &quot; ALIALI &quot; convert into bytes using ASCII code (3 marks) Choose
+Yes or No and briefly explain it If Problem A Reduce ( polynomial problem ) A is NP-complete and B is NP-
+Complete ( 3 marks) Define shortest path or sth graph diya hoa tha shortest path find krna tha ( 5marks )
+
+Draw prims algorithm ( 5 marks ) Baki yad ni h kuch situations thi btana tha thk hein k ni + Reason b btani
+thi Mcqs Kuch waqar ki file sy or kuch sir junaid ki file sy thy Jo students current/original paper files ya daily
+paper information lena chahtay hain, wo foran hamaray WhatsApp Channel/Group ko join kar lein.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 4</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">*Date | Day :*Today Hope so you are doing well Subject: ‍Cs 502 Mojy aesy PC py bhta deya gaya Jahan
+na to calculator open tha or na copy paste hota tha bahout time waste hoea       😭😭 Mera but allhamdullilah
+paper bahout acha hoea Questions short ‍: ‍activity scheduling Dfs traversal algorithm All pair shortest path
+Long question Kruskal algorithm Chain matric DFS algorithm Prepare 8 chaptar completely All the best
+😘😘</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 5</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs502 Alhamdulillah paper done paper was quite easy mcqs are some of from Waqar and Junaid files and
+other are conceptual from handouts from different algorithms the best tickk is to do you graph chapter
+carefully it's very important long question mai aik question tha do railway tracks ko Islamabad or Lahore
+connect krna Konsa algorithm hai aik chain matrics ka question or aik krukusal algorithm wali problem as it
+is thi result or final figure btani thi or edges btany thy short question mai bhi matrices Wala aik question tha
+uskay ilawa aik graph tha uska mst tha or overall yehi mind mai ara paper acha hogaaya Alhamdulillah jitni
+tension thi bs beech mai issue agaya tha Kay Meray PC mai paint ni open hora tha to mujhay dosry system
+pay behaj wahan bhi login ni hora tha 10 mint waste huay tension mai kafi panic hui Kay reh jayega but
+hogaya paper Alhamdulillah thank your prayers achy members</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 6</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">10:00am 01/08/2025 MCQs : 2 or 3 were from files I would strongly suggest not to depend on files instead
+read handouts carefully Especially chapter 8 Subjective : 2 questions were from chapter 6 Topic matrix
+multiplication a question was from topic shortest path problem And rest of the paper was from chapter #8
+prepare it thoroughly</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 7</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS502 Final Term – Today’s Paper Summary     📝 MCQs: – Almost half from files – Remaining from
+handouts &amp; some conceptual ✍️ Short Questions: 1️⃣ Definition &amp; working of BFS 2️⃣ Problem in
+Communication Networks (was from file) 3️⃣ Chain Matrix related question 4️⃣ Activity Selection Algorithm –
+both short &amp; long questions 📄 Long Questions: 1️⃣ From Matrix Chain Multiplication 2️⃣ Scenario-based
+question on Railway Track – choose the best suitable algorithm 📌 Paper was a mix of conceptual and file-
+based content. Prepare smartly!</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 8</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Today Cs502 final paper Kuch mcqs files sy thy almost half or baki kuch handouts or kuch conceptual. thy
+Short mn BFS ki definition and working Communication network mn kya problem hoti ya kis wja sy hoti hy
+(ye file m ay hi tha) Chain matrix sy tha ik Activity selection algorithm mn sylong or short dono thy Long m
+ik chain multiplication matrix m sy tha Ik scenario tha railway track wla btana tha kon sa algorithm vest rhay
+ga</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 9</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS502 Megs last chapters 8 and 9 main sy algorithms and running times of algorithms sy related thy Short
+question 1- Ak string given tha uski total bits btani the. 2- Graph main edges and vertex kia hoty hain 3-
+Knapsack problem ko 0-1 problem q kehty hain 4- Dijkstra algorithm k 2 steps likhny thy 5- Forward edge
+and backward edge ka difference Long question 1- Binary tree bnana tha string given tha 2- Table given
+tha adjacency list bnani the 3- Flloyd warshall algorithm sy related tha 4- Dijkstra algorithm ka code likhna
+tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS502 Mcgs kuch file Sy thy ar kuch handsout Sy thy Short question Ak Jo current paper Wala tha B in p
+Ar A in p walla Ak counting money ka puodo code tha Ak chain matrix Al A2 A3 given thy in ko kitny way Sy
+solve kr skty hain ya Ihkna tha Dijakra algorithm ky correctness ky 2 point Ak prime algorithm ky graph ko
+solve krna tha Long Ak DFS graph tha us ky descending order m |hkna tha Aj psodu code tha m ny ni dhka
+Kon sa tha ak maatices ko list m convert krna tha ar ak binary tree bana tha Al(A2A3 )(A4 A5)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 11</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs502 Past sy megs ay thy Cross and back edge tha Greedy algorithm ka pucha tha Frequency aur
+probability find krni the Knapsack ka ak question tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 12</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy; MCQs all chapters mostly P vs NP, Dijkstra, Bellman-Ford, Floyd; short activity-selection algorithm identify plus time complexity, 0/1 knapsack, one diagram easy; long fractional knapsack, Kruskal diagram define, one shortest-path.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 13</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs all past papers. Short: shortest-path 3 variants names, coin DP complexity (author unsure) / graph-based item, other 2 easy forgotten. Long easy past: table match MST NP / NCP / hard NP type classifications (5 items), 0-1 knapsack, topological order from given graph in text form, whether loop exists in a-&gt;b-&gt;c type graph. Advice prepare past papers thoroughly (Roman Urdu summarised).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 14</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs past papers. Topics cross/back edge, greedy algorithm, frequency/probability find, knapsack question. (Roman Urdu summarised)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 15</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">(2nd entry) MCQs last chapters 8-9 algorithms/running times. Short string total bits, graph edges/vertex, why knapsack called 0-1, Dijkstra 2 steps, forward vs backward edge difference. Long binary tree from string, adjacency list from table, Floyd-Warshall related, Dijkstra code write. (Roman Urdu summarised)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 16</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">(3rd entry) MCQs some file some handouts. Short current-paper B-in-P / A-in-P topic, counting money pseudocode, matrix chain A1 A2 A3 ways solve, Dijkstra correctness 2 points, Prim solve graph. Long DFS graph descending order write, pseudocode not seen which, matrix to list convert, binary tree A1(A2A3)(A4A5) topic. (Roman Urdu summarised)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 17</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">PC without calculator/copy-paste wasted time, paper overall good. Short: activity scheduling; DFS traversal algorithm; all-pair shortest path. Long: Kruskal algorithm; chain matrix (as written); DFS algorithm; prepare 8 chapters completely.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 18</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Some MCQs almost half files, rest handouts/conceptual. Short: BFS definition and working; communication network problem cause (in file); chain matrix one; activity selection algorithm short and long both. Long: chain matrix multiplication one; railway track scenario which algorithm best.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 19</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Duplicate content of entry 990; separate site entry.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 20</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Web-development MCQs claim (mislabel flag), conceptual rest MCQs claim; given-table money-conversion to given amount (values not reproduced), given-diagram Kruskal solving, given-scenario diagram-making longs; shortest-path problem variants naming, Dijkstra greedy correctness question, given-set connection/relationship definition short (details not reproduced); handouts-throughly claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 21</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Header listing (today-paper phrasing not reproduced); named-chapter P/NP-hard topics, chain-matrix topics, given-weight-table topic, later-chapters plus past-papers MCQs; Kruskal drawing, handout-example DFS longs; given-table start/end-point finding, given-algorithm time-complexity step-by-step finding shorts; whole-paper conceptual claim; subjective tough/concept-heavy claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 22</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored list-type listing: files plus handouts MCQs claim; DFS graph descending-order (given graph), given pseudocode, given matrices to list conversion, given expression binary tree longs; named current-paper topic (given symbols), money-counting pseudocode, given chain-matrix solving ways, Dijkstra correctness points, Prim graph solving shorts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 23</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored list-type listing: header date detail not reproduced; algorithms and running-times MCQs from later chapters; given-string binary tree making, given-table adjacency list making, named shortest-path algorithm, Dijkstra code longs; given-string total-bits, graph edges/vertices, knapsack 0-1 naming reason, Dijkstra steps, forward vs backward edge difference shorts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 24</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing: past-papers MCQs source claim; cross/back edge, greedy algorithm, frequency/probability finding (given values), knapsack question shorts; past-papers claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 25</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Files portion plus handouts/conceptual rest MCQs claim; chain-matrix multiplication, activity-selection algorithm, given-scenario best-algorithm choice longs; BFS definition and working, communication-network problem cause, chain-matrix (same within listing as long), activity-selection algorithm (same within listing as long) shorts; files/handouts/conceptual claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 26</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing duplicate pair with #6: conceptual/files mix MCQs claim; chain multiplication, given-scenario best-algorithm, activity selection longs (same set as #6); BFS definition/working, communication-network problem, chain-matrix, activity selection shorts (same set as #6, chain/activity same within listing as longs).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 27</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing: header time/date not reproduced; few file MCQs claim; rest-of-paper-from-named-chapter long topic; two matrix-multiplication questions (named chapter), shortest-path-problem question shorts; dont-depend-on-files/handouts-carefully plus named-chapter thorough claims.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 28</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing: named-files plus conceptual handouts MCQs claims; given city-pair connection algorithm (city names not reproduced), chain-matrix question, Kruskal problem result/final-figure/edges longs; matrices question, minimum spanning tree short; named-files/handouts claim; graph-chapter prepare claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 29</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing: header exam-room/calculator details not reproduced; Kruskal algorithm, chain matrix, DFS algorithm longs; activity scheduling, DFS traversal algorithm, all-pair shortest path shorts; calculator/copy-paste unavailable complaint tip; named-chapter complete prepare claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 30</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored list-type listing: header paper-format detail not reproduced; dynamic-programming steps, draw Prim algorithm longs; graph-representation ways, given-string bytes conversion, reduction/NP-complete yes/no explain, shortest-path definition plus given-graph solving, given-situations correctness with reason shorts; named-files source claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS502 finalterm: final video (appeared in CS402 search, separate code)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 32</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">2024 final preparation set</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 33</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">2025 final preparation set separate</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 34</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short Lecture 19 single-lecture final set</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 35</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: CS502 final-term subject playlist</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 36</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">final preparation set separate</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 37</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: all chapters mostly P vs NP (as written P N-p); Dijkstra, Bellman-Ford also; Subjective Short: Activity Selection konsa algorithm hy or iski time complexity btani thi (which algorithm/time complexity); 0/1 knapsack 1 diagram wala easy tha. Long: Fractional knapsack; Kruskal algorithm ki diagram define karni thi or 1 me shortest path btana tha.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 38</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: All Mcq's comes from past papers, short question 1 shortest path 3 variants name 2 mention complexity of coin dp or i think so graph ko dekhty huay. Baqi 2 b easy thy woh bhul gyii. Long questions boht hee easy thy past papers m sy aye 2 jisme ek table match krna tha like mst Np Graph draw kia Hua tha text form m Or ek tha jisme btana tha k esme loop exist krta hai ya nahii e.g a-&gt;b-&gt;c Baqii past papers achay sy karein saare.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 39</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: Megs past sy; topics cross/back edge, greedy algorithm, frequency/probability find, knapsack one question.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 40</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: Megs last chapters 8 and 9 algorithms/running times; Subjective Short: string total bits; graph edges/vertex; knapsack 0-1 q kehty; Dijkstra 2 steps; forward/backward edge diff. Long: binary tree string given; adjacency list table; Floyd Warshall; Dijkstra code.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 41</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: Mcgs kuch file kuch handouts; Subjective Short: current paper B in p / A in p wala; counting money pseudocode; chain matrix A1 A2 A3 kitny ways solve; Dijkstra correctness 2 points; prime algorithm graph solve. Long: DFS graph descending order likhna; pseudocode tha (not seen kon sa) matrices ko list convert + binary tree.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 42</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective/Subjective Questions: short activity scheduling, Dfs traversal algorithm, All pair shortest path; Long Kruskal algorithm, Chain matric, DFS algorithm; Prepare 8 chaptar completely (as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 43</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective/Subjective text: Subject Cs502; Questions short activity scheduling, Dfs traversal algorithm, All pair shortest path; Long Kruskal algorithm, Chain matric, DFS algorithm; Prepare 8 chaptar completely (as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 44</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: not specified (MCQs easy handouts); Subjective/topics: overall time Kruskal sparse graph; techniques represent graph; Catalan numbers formula; MST cost; draw MST cost; negative cycles example</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 45</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: MCQs kuch file sy kuch file sy (file authors stripped) topics not specified; Subjective: 3 ways to represent a graph (3 marks), Steps of dynamic programming (5 marks), String given thi ”ALIALI” convert into bytes using ASCII code (3 marks), Choose Yes or No and briefly explain If Problem A Reduce (polynomial problem), A is NP-complete and B is NP-Complete (3 marks), Define shortest path or sth graph diya hoa tha shortest path find krna tha (5marks), Draw prims algorithm (5 marks), Baki yad ni h kuch situations thi btana tha thk hein k ni + Reason b btani thi [as written]</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 46</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: some from files (file author names stripped generic) and… truncated as written; paper quite easy; no topics specified</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 47</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). 22 July 2024, 8:00 AM Mostly P ,NP , polynomial tree problems And Mostly algorithms like Djikstra, Korgals algorithm, Knapsack algorithm sy thy Remeber pasp paper sy bht km arha hy Read highlighted handouts must Subjective (A1 (A2A3)) multiplication(short) Non arranged graph ko solve krna tha (short) Polynomial tree graph (long) Knalpsack sy related question tha only theory(long) Ek table tha jisme reversed cycle vs reversed edge k section me all algorithm k agy yes or no lgana tha (short)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 48 · 2025-08-04</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Alhamdulillah paper done, paper was quite easy, mcqs are some from files and other are conceptual from handouts from different algorithms. The best trick is to do graph chapter carefully it's very important. Long question mai aik question tha do railway tracks ko Islamabad or Lahore connect krna konsa algorithm hai, aik chain matrices ka question or aik kruskal algorithm wali problem as it is thi result or final figure btani thi or edges btany thy. Short question mai bhi matrices wala aik question tha, uskay ilawa aik graph tha uska mst tha.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS502 Review 49 · 2025-08-06</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">today 502 paper at 8:00 am. All mcqs was conceptual and short mei chain matrix ki multiplication ka btana. Next short tha 19 dollar ko coins k sath fill krna tha minimum number btana tha uska number given thy coins k. Next short question tha distinguish between backward edge and forward edges and next short mei matrix table given tha usk vertices btane thy or adjacency k about tha short. Long mei aik graph given tha usko mst mei bnana tha, aik or long mei matrix table given tha uska graph banana tha or aik long mei statement given thi or 4 algorithm diye huwe tht btana tha k knsa minimum time mei algorithm work kre ga usko brief b krna tha thora sa. Mei ne lectures liye thy jo km waqt mei achy concepts mil jate hain almost thk hogya paper.</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

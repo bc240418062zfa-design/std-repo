@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/finalterm-reviews/cs402" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS402 Finalterm Reviews — 41 Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="41 CS402 — Theory of Automata finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS402 finalterm paper." />
+    <meta name="keywords" content="cs402 finalterm review, cs402 paper review, vu cs402 finalterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs402" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs402" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS402 Finalterm Reviews — 41 Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="41 CS402 — Theory of Automata finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS402 finalterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/finalterm-reviews/cs402" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS402 Finalterm Reviews — 41 Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="41 CS402 — Theory of Automata finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS402 finalterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs402#webpage",
+      "url": "https://study.mihora.tech/finalterm-reviews/cs402",
+      "name": "CS402 Finalterm Reviews — 41 Paper Reviews | MIHORA VU",
+      "description": "41 CS402 — Theory of Automata finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS402 finalterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs402#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS402 Finalterm Reviews — 41 Paper Reviews",
+          "item": "https://study.mihora.tech/finalterm-reviews/cs402"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs402#reviews",
+      "name": "CS402 — Theory of Automata Finalterm Reviews",
+      "numberOfItems": 41,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CS402 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS402 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS402 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "CS402 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "CS402 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "CS402 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "CS402 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "CS402 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "CS402 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "CS402 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "CS402 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "CS402 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "CS402 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "CS402 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "CS402 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "CS402 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "CS402 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "CS402 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "CS402 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "CS402 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BC6a7cit.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BiHWUI8p.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS402 Finalterm Reviews — 41 Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/finalterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Finalterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS402 — Theory of Automata Finalterm Reviews</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          41 finalterm paper reviews for CS402, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 1</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Tbh paper easy tha lkn meko ni ata tha! kia srf mry sth aisa hota hy k jo topics ma study kr k jao os na tu
+qasm khai k paper ma ni anaa..os k ilawa baki sab bin boliay mehman jinhay ma janta b ni ...sab k sab
+aajaty hyy!! jan na phchan ma tra mehmaan!! khair bcho....ap axhay sa tyari kr k jana! mri trha waha blank
+face lay k na bhaitay rhnaaa.... IMP TOPICS: &gt; Decidable prblm &gt; CFG &gt; Turing Machine &gt; Push Down
+Automata (PDA)diagrams &gt; CSMM &gt; Moorey and Mealy machine</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 2</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs handouts sy or conceptual thy ISO2007001 k clause yaad kar lyn 3 Mcqs isi ma sy thy k clause 8
+Kya ha , clause 6 Kya ha clause 2 Kya ha is tarha CIS control k b ay thy 3 MCQs CIS control 9 Kya ha is
+tarha Baki conceptual or handouts ke seedhi lines uth k aii thi destination type S.Q 1)1st layer name of
+CSMM 2)Qulays first scanner name 3) List de thi us ma Batana tha security ma konsy aty Hain wo 2 likhyn
+4th Patch Management ma sy tha ya b table he tha LQ 1)CSMM ka table deya tha us ma layers k number
+k samny unko arrange sequence ma likhna tha . 2)Dosra tha k aik cyber security specialist hon ap to table
+ma de Gai statement ko dekh k un k samny true false likhna tha 3)Table tha IT Management and Board ke
+responsibilities k samny likhna tha k ya IT management ke ha ya Board ke</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 3</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS 402 CURRENT PAPER Mcqs highlighted handouts and channel smart work zone for mcqs and mcqs
+mostly PDA ,CFG, subjective CFG TO PDA banana tha. CFG TO CNF banana tha DECIDABILITY
+PROBLEMS NAME. MOORE MACHINE AND MEALY MACHINE OUTPUTS LIKHNI THI. Q Pref in R THA
+AIK. GOOD LUCK GUYZ.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 4</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs402 Done by ☛✍︎  🌸🖇️ 🖇️❥ Mcqs 🌸 🖇️ How many state in PDA 🖇️ Parse generate word from CFG
+' Ch
+🖇️CFG is an X—&gt;bx|b 🖇️ PDA ∆- edge start only 🖇️ How many rules CFG in row language 🖇️ (AA+bb)
+Write RE 🖇️ Σ* -L represent? 🖇️ Pictorial representation edge input/output called? 🖇️ Before CFG,PDA
+converted to? 🖇️ Pumping lemma 🖇️ TM ever blank symbol on tape 🔗 Yes 🔗 No 🔗 Yes with regular
+expression 🔗 No with non regular expression 🖇️ TM be same location in two paths? Short Question 🌸🫰
+Transition Graph S—-&gt;abs|bas|a|b       Determine language by PDA Diagram given …… 🕊️ Give any three RE
+finite language ever alphabet Σ={a,b}    Draw compliment of FA Diagram Given….. Long Question 🐼 Draw
+Moore machine Diagram given…. 🐼Draw PDA for CFG S—-&gt;AS|BS A—-&gt;a B—–&gt;b 🐼Moore Machine
+Diagram given…. according to diagram generate output of string &quot;abababbaab&quot; consider Q0 is a start
+state 🐼Which character is push on stack of row language CFG Net(READ2,HERE,a)—-&gt;6 🐼CFG to CNF S
+—-&gt;bbbS|bbb 🐼 explain Decidable problem Decision procedure With examples</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 5</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs402 mostly mcqs from Junaid file CFG se mcqs bht zyada teh Short ve 2 CFG ke teh 2 long ve Baaki ik
+pumping leema ka tah Turning machine mein se long or short teh</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 6</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Subjective Tasks: oTG diagram ko CFG mein convert karein. oCFG expression se FA (Finite Automata)
+create karein. oPDA (Pushdown Automata) ko conversion form mein likhein. oDiye gaye table se Mealy
+Machine ki diagram banayein. oCFG expression se PDA banayein. oLanguage (containing 'a', 'b') se NFA
+aur TG (having 'aa', 'bb') banayein. o$Z = \{ab, cd\}$ ki base par $(z+) = (z)*$ ko explain karein. MCQs
+Topics: CFG, CNF, Regular Expressions, Pumping Lemma, Turing Machine, Moore/Mealy Machines.
+Lectures 39-45 zyada important hain.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 7</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Important Topics: CFG, CNF, PDA (Short and Long), Pumping Lemma, Turing Machine, Moore and Mealy
+Machines. Subjective Tasks: 1.Convert TG diagram to CFG. 2.Create FA from given CFG expressions.
+
+3.Draw Mealy Machine diagram from a given table. 4.Create NFA for languages containing 'a' and 'b'.
+5.Make TG having 'aa' and 'bb'. 6.Explain $Z = \{ab, cd\}$ and $(Z^+) = (Z)^*$. 7.Find the language of a
+given FA and reasons for acceptance.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 8</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy, prep-video based; short on decidable-problem 3 points, complement diagram, language-ending condition strings, Myhill-Nerode long, Mealy output table, CFG derivation-tree proof; topics CFG/CFL, PDA, NAND gates, Moore/Mealy.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 9</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs mostly past file plus a must-watch video by Vu Zone with iqra Azhar as listed; short CFG derivation to prove a given string, draw PDA of an FA diagram, Turing machine RE from a given TM (p141), language ending 01 check whether given strings belong; long tree given find infix/prefix, Moore machine output for an input string, finiteness algorithm; given CFG topic on finite/infinite and self-embedded non-terminal as listed.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective conceptual, some files; topics FA/PDA, Turing Machine, Pumping Lemma, Regular/Non-regular Language, Chomsky Normal Form, CYK. Short FA complement, table-to-Moore machine, FA-to-PDA conversion, CFG-to-FA. Long FA-to-PDA using accept/read/reject states, diagram infix/prefix expression with all steps, third forgotten.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 11</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs easy mostly files. Short: Pref(Q in R) find (preference relation item), given PDA language tell, make PDA from a CFG, complement of a FA. Long: output table of a Mealy machine, finiteness algorithm implement/write.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 12</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Subjective TG diagram to CFG, CFG expression to FA, PDA conversion form, given table Mealy Machine diagram, CFG to PDA, Language containing a b to NFA and TG having aa bb, Z={ab,cd} based (z+)=(z)* explain. MCQ topics CFG CNF Regular Expressions Pumping Lemma Turing Machine Moore/Mealy, Lectures 39-45 important.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 13</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Important topics CFG, CNF, PDA (Short and Long), Pumping Lemma, Turing Machine, Moore and Mealy Machines. Tasks: Convert TG diagram to CFG; Create FA from given CFG expressions; Draw Mealy Machine diagram from given table; Create NFA for languages containing a and b; Make TG having aa and bb; Explain Z={ab,cd} and (Z+)=(Z)*; Find language of given FA and reasons for acceptance.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 14</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Decidable problem, grammar, Turing Machine, pushdown-automaton diagrams, named-model, Moore/Mealy machines shorts (details not reproduced); easy-paper-but-not-known tip (details not reproduced); prepare well tip (details not reproduced).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 15</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cyber-security mislabel listing counted under CS402: handouts conceptual MCQs claim, named-standard clause MCQs topic (details not reproduced), named control MCQs topic (details not reproduced); named-model table layers sequence, given-specialist scenario table statements, management/board responsibilities table longs (details not reproduced); named-model first layer name, first scanner name, given-list security items, Patch Management table-related shorts (details not reproduced); handouts conceptual MCQs tip; rest conceptual/handouts lines tip (details not reproduced).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 16</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Header listing (details not reproduced); pushdown-automaton long (details not reproduced); grammar, normal-form, pushdown-automaton, pumping lemma, Turing Machine, Moore/Mealy Machines, diagram-to-grammar conversion, grammar-expression-to-automaton creation, Mealy-diagram-from-table draw, automaton-for-language creation, diagram-having creation, given-set-expression explain, automaton-language/reasons finding shorts (details not reproduced).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 17</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Header listing (details not reproduced); grammar, normal-form, regular expressions, pumping lemma, Turing Machine, Moore/Mealy Machines MCQs topics (details not reproduced); diagram-to-grammar conversion, grammar-expression-to-automaton creation, pushdown-automaton conversion-form write, given-table Mealy diagram draw, grammar-expression-to-pushdown-automaton, language-to-automaton/diagram creation, given-set expression explain longs (details not reproduced); later lectures important tip (details not reproduced).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 18</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Header listing (details not reproduced); mostly named-file MCQs claim (details not reproduced); longs noted (details not reproduced), pumping lemma, Turing machine longs (details not reproduced); grammar shorts (details not reproduced), Turing machine short (details not reproduced); mostly-named-file MCQs tip (details not reproduced).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 19</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Header listing (details not reproduced); pushdown-automaton states count, grammar parse word generation, grammar given-production identification, pushdown-automaton edge-start-only, grammar rules count, expression-from-expression writing, given-expression representation, pictorial edge representation name, before-grammar pushdown-automaton conversion, pumping lemma, Turing-machine blank-symbol-on-tape yes/no topic, Turing-machine same-location two-paths topic MCQs (details not reproduced); given Moore machine diagram draw, given-grammar pushdown-automaton draw, given-diagram string-output generation, given-grammar stack-push identification, grammar-to-normal-form conversion, decidable problem/decision procedure explain longs (details not reproduced); transition-graph, given pushdown-automaton diagram language, finite-language expressions examples, given-automaton diagram complement shorts (details not reproduced).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 20</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Header listing (details not reproduced); highlighted-handouts plus named-channel MCQs claim (channel name not reproduced), mostly pushdown-automaton/grammar MCQs claim; grammar-to-pushdown-automaton, grammar-to-normal-form, decidability problems names, Moore/Mealy machine outputs write, prefix question noted shorts (details not reproduced); highlighted-handouts and named-channel MCQs tip (channel name not reproduced); mostly pushdown-automaton/grammar/subjective tip (details not reproduced); best of luck tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 21</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title-only (handoff summary mention; full review text truncated in transcript): CS402 Spring 2026 playlist item, already counted</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 22</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS402 finalterm: Lecture 25 final</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 23</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS402 finalterm: Lectures 31-45 quiz/short/long highlights</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 24</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS402 finalterm: Lecture 23 final, NAND-based formula</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 25</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS402 finalterm: Part 1 final, Theory of Automata</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 26</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS402 finalterm: Part 3 subjective final</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 27</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS402 finalterm: 2026 current-paper final</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 28</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS402 finalterm: solved MCQs/subjective past-paper</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 29</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final Term 2026 Preparation Past Paper 2 language L finite automaton complement states accepting</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 30</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS402 finalterm: Lecture 24 short-lecture final</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS402 finalterm: solved MCQs, finite automata, context-free</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 32</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: mostly easy, 50% from prep videos statements changed; Subjective Short: decidable problem 3 points; diagram complement draw; language L{a,b} ending 01, 1101 and 10011 in L similar. Long: Myhill-Nerode theorem prove (exact language forgotten); Mealy machine output table; CFG prove &quot;babb&quot; via tree derivation. Concepts advised: CFG, CFL, tree derivation, Myhill-Nerode, NAND gates, Moore &amp; Mealy, PDA.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 33</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: mostly past file + video; Subjective Short: derivation CFG production prove string; draw PDA of FA; Turing machine p141 find RE from TM; L sigma={0,1} ending 01 strings 1101/100111 belong? Long: tree infix/prefix; Moore machine output input string; Finiteness Algorithm CFG S→ABb|a A→Xa B→aAA X→aA|bb finite/infinite self-embedded non-terminal.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 34</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective topics: FA/PDA, Turing Machine, Pumping Lemma, Regular/Non-regular Language, Chomsky Normal Form, CYK algorithm etc; MCQs conceptual some files; Subjective Short: FA given complement bana; table given Moore machine draw; FA given convert PDA new form; CFG given FA bana. Long: FA given PDA convert using Accept/read/reject state; diagram given infix/prefix expression all steps; third not remembered.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 35</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: Mcqs easy tha files ma sa hi aya tha zada; Subjective Short: Pref(Q in R) find krna tha; Ak PDA dia tha is ki language btani thi; PDA bnana tha ak CFG sa; Complement ktna tha ak FA ka. Long: Output table bnana tha ak mealy machina ka; Finiteness algorithm aya tha ak question form ma, matlab implement krna tha.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 36</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective topics: CFG, CNF, Regular Expressions, Pumping Lemma, Turing Machine, Moore/Mealy; Lectures39-45 imp; Subjective: convert TG diagram to CFG; CFG to FA; PDA conversion form; table to Mealy diagram; CFG to PDA; language a,b NFA and TG aa,bb; explain $Z={ab,cd}$ base (z+)=(z)* (as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 37</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective/Subjective list: Today’s paper of Cs402 Time:06:30pm 1.PDA(5 to 6-mcqs+2-question) 2.Moore to Mealy machine 3.Transition table given draw moore machine 4.CFG(mcqs+question) 5.FA to CFG 6.Row language(question) 7.prefix(1 mcq) 8.FA given which language is it?give reason. 9. Moore machine and mealy machine topics important 10. Last Quizzes important because some mcqs are given from it. Best of luck (as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 38</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: highlighted handouts/channel (stripped) mostly PDA, CFG; Subjective: CFG to PDA, CFG to CNF, Decidability problems name, Moore/Mealy outputs, Pref in R [as written]</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 39</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). Mcqs MOSTLY EASY THE OR REPEATED FILE file AND file RECOMMENDED CHANNEL FOR THE PREPARATION SMART WORK ZONE; SUBJECTIVE; SHORT QUESTION; Cfg. Mai se aaababba derive krna tha Neeche cfg di thi; pref(Q in R) Q = ab*a R = (ba)*; language ending in 01 0101 and 11100111 I think yehi th dono are belong to this language or not; PDA Mai se string run krni k konsi accept hogi or regular expression likhni thi; Finite automata PDA Turing machine In Mai se konsi non-cfl accept krti hai; LONG QUESTIONS; Cfg batani thi (a+b)*abb; TGs thi 2 Tg1 +tg2 krna tha; Cfg se cnf convert krna tha S---&gt;aSa|bSa|a|b|aa|bb; Myhill neorade theorem se proof krna tha Even even language ko k regular hai</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 40</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). Subjective+objective k ly smart work zone ki preparation videos best h, mostly uni m sy aya huwa tha. Subjective: CFG's aur string dey gy thy strings bnani thi. Difference b/w deciability problem and decision procedure. R.E deya gya tha us sy CFG's bnana th. Transition table tha us sy meelay Machine bnani thi. Pop k bary m pocha gya tha k ku use hota h aur symbol kon sa use hota, and stack k bottom py kia pra hota. Pref(Q in R) strings di gai thi find krna tha.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS402 Review 41 · 2025-08-02</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs: How many state in PDA; Parse generate word from CFG; CFG is an X-&gt;bx|b; PDA edge start only; How many rules CFG in row language; (AA+bb) Write RE; Sigma*-L represent?; Pictorial representation edge input/output called?; Before CFG, PDA converted to?; Pumping lemma; TM ever blank symbol on tape (Yes/No/Yes with regular expression/No with non regular expression); TM be same location in two paths? Short Question: Transition Graph S-&gt;abs|bas|a|b; Determine language by PDA, diagram given; Give any three RE finite language over alphabet Sigma={a,b}; Draw compliment of FA, diagram given. Long Question: Draw Moore machine diagram given; Draw PDA for CFG S-&gt;AS|BS, A-&gt;a, B-&gt;b; Moore Machine diagram given, according to diagram generate output of string abababbaab consider Q0 is a start state; Which character is push on stack of row language CFG; CFG to CNF S-&gt;bbbS|bbb; explain Decidable problem, Decision procedure, with examples.</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

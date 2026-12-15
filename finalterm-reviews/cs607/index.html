@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/finalterm-reviews/cs607" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS607 Finalterm Reviews — 41 Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="41 CS607 — Artificial Intelligence finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS607 finalterm paper." />
+    <meta name="keywords" content="cs607 finalterm review, cs607 paper review, vu cs607 finalterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs607" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs607" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS607 Finalterm Reviews — 41 Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="41 CS607 — Artificial Intelligence finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS607 finalterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/finalterm-reviews/cs607" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS607 Finalterm Reviews — 41 Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="41 CS607 — Artificial Intelligence finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS607 finalterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs607#webpage",
+      "url": "https://study.mihora.tech/finalterm-reviews/cs607",
+      "name": "CS607 Finalterm Reviews — 41 Paper Reviews | MIHORA VU",
+      "description": "41 CS607 — Artificial Intelligence finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS607 finalterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs607#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS607 Finalterm Reviews — 41 Paper Reviews",
+          "item": "https://study.mihora.tech/finalterm-reviews/cs607"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs607#reviews",
+      "name": "CS607 — Artificial Intelligence Finalterm Reviews",
+      "numberOfItems": 41,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CS607 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS607 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS607 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "CS607 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "CS607 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "CS607 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "CS607 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "CS607 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "CS607 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "CS607 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "CS607 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "CS607 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "CS607 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "CS607 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "CS607 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "CS607 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "CS607 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "CS607 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "CS607 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "CS607 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BC6a7cit.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BiHWUI8p.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS607 Finalterm Reviews — 41 Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/finalterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Finalterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS607 — Artificial Intelligence Finalterm Reviews</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          41 finalterm paper reviews for CS607, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 1</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS607 (Artificial Intelligence) Final Exam Q&amp;A Question 39: Genetic Algorithms &amp; Evolutionary Theory
+Question: How genetic evolution theory forms the base for Genetic Algorithms? Briefly explain. Answer:
+Genetic algorithms mimic Darwinian natural selection, using biological processes like selection, crossover,
+and mutation to iteratively evolve and find the fittest solutions over multiple generations. Detailed
+Explanation: Genetic Algorithms (GAs) are search and optimization techniques inspired directly by Charles
+Darwin's theory of biological evolution. In nature, organisms that are best suited to their environment
+survive and pass on their traits to the next generation. GAs apply this exact concept to solve complex
+computational problems using the following mapped steps: Population (Organisms): Instead of animals or
+plants, the algorithm starts with a &quot;population&quot; of random, potential mathematical or logical solutions to a
+problem. Fitness Function (Survival): Every solution is evaluated and given a &quot;fitness score&quot; based on how
+well it solves the problem. Selection (Survival of the Fittest): The algorithm selects the solutions with the
+highest fitness scores to become &quot;parents&quot;. Crossover (Reproduction): The selected parent solutions are
+combined to create &quot;offspring&quot; solutions. Mutation (Genetic Variation): Random, small changes are
+occasionally introduced into the offspring to ensure diversity. Question 40: Fuzzy Logic Functions Question:
+Min(), Max() are the functions which are performed over the inputs in fuzzy inference systems to get
+resultant output. Below is the table with two inputs X, Y and suppose there is a Boolean 'OR' and Boolean
+'AND' operator... Write the function used for evaluation to get output and complete the table. Answer: * The
+equivalent function for 'OR' is Max(X,Y) resulting in column values: 0, 1, 1, 1. The equivalent function for
+'AND' is Min(X,Y) resulting in column values: 0, 0, 0, 1. Detailed Explanation: The &quot;OR&quot; Operator = Max(X,
+Y): In fuzzy logic, an &quot;OR&quot; operation takes the highest value. Max(0, 0) = 0 | Max(0, 1) = 1 | Max(1, 0) = 1 |
+Max(1, 1) = 1 The &quot;AND&quot; Operator = Min(X, Y): In fuzzy logic, an &quot;AND&quot; operation takes the lowest value.
+Min(0, 0) = 0 | Min(0, 1) = 0 | Min(1, 0) = 0 | Min(1, 1) = 1 CLIPS Command Question Question: Clips
+command for printing hello world Answer: ```clips (printout t &quot;Hello World&quot; crlf) **Breakdown:** * `printout`:
+The CLIPS function used to display information. * `t`: Represents the standard output device (terminal). *
+`&quot;Hello World&quot;`: The literal text string to print. * `crlf`: &quot;Carriage return line feed,&quot; which moves the cursor to
+a new line. --- ## Question 24 (Part 1 - BFS Traversal Pseudocode) **Question:** Complete the missing
+code from the following pseudo code of a BFS traversal, using ite **Answer:** * **Line 1:** graph * **Line
+3:** queue * **Line 6:** pop * **Line 8:** node * **Line 10:** neighbor --- expand tune chat_spark##
+Question 24 (Part 2 - N-Queens / Backtracking Pseudocode) **Question:** Complete the missing code in
+the following pseudocode of a recursive backtracking func **Answer:** * **Line 1:** board * **Line 2:** n *
+**Line 5:** column * **Line 6:** row * **Line 10:** false</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 2</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">short questions Q1. CLIPS command to print &quot;Hello World&quot; Q2. difference Between supervised and
+unsupervised Q3. {&lt; H, H &gt;} {&lt; ?, ? &gt;} given thy or kuch likha tha yad nhi Q4. ek inference system hai us
+mai waiter ko tip di jati hai 2 inputs hain (input1 input2) or range 1 to10 hai or boht sy steps hoti hain.
+Pocha tha k 2 types ki input hti hai to kia hai ANSWER membership function or actual value long quesions
+Q1. neural networks k at 3 drawbacks ko elaborate karain Q2. CLIPS command likni thi deftemplate k
+syntax mai or facts bnany thy employee Emp_ID Emp_Name Emp_Salary Emp_Age Q3. instance space
+mai jo values hai wo concept space par depend nhi karti explain.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 3</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short Questions 1. CLIPS command of &quot;Hello World&quot; 2. STRIPS languege goal of a planning problem is to
+be at the hotel with radio. 3. Difference between training and validation in machine learning 4. Is boolean
+logic is the subset of fuzzy logic? Justify your answer with valid reasons. Long Questions 1. Which formal
+Inference System is suitable for making automobile engine diagnotics? Justify your answer with atleast two
+argument. 2. Explain membership function with its characterictics in fuzzy logic. 3. Explain Information gain
+with entropy and its formula.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 4</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs are vu file and some handout Conflict resolution strategy Fuzzy logic and probability are same
+concept yes or no give reason Genetic algorithm Wala tha aik Role of expert system Aik question waiter or
+tip ka Wala tha input 1 and 2 range thi 0 - 10 value of input and output btani thi</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 5</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper Sara handouts MN sy tha concept clear ho to easy tha....clip MN Sy short long dono aay hoy
+thy...diff bt crips and fuzzy.... candidate eliminated algorithm k key Batany thy total paper easy tha.....
+unfortunately MN beemar thee so mra normal hi hua Baaqi Allah pak sab Khair kryn gy sab ko uss ki
+mehnat ka phal zaroor Mily ga achy ki umeed rkho apny concept clear kro or mazy Sy paper dy aao..             😋</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 6</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS607 (Practical) CP (1_8_2025): Objective: Hardly 7 to 8 from files others conceptual + tricky so be
+prepare yourself …. Subjective: 1. DFS in a form of tree and complete steps to show complete traversal
+strategy of DFS tree. 2. Explain BFS algorithm illustrate with a tree example. 3. In MATLB how many total
+Global Tabs? also mention their name. 4. Write a program in CLIPS define facts template using
+deftemplate keyword: Account (Acc_No, Acc_Type, Balance) Also create or add two facts of this template.
+5. Identify what can a queen capture by considering the idea that it iterate over the cells and the queen can
+attack and stop until there is a obstacle in between or the board simply end. Narrate the possible queen
+moves on the basis of coordinates. 6. Develop a Fuzzy Inference System model for automatic Dough
+Kneading Machine system works adeptly change the state of the motion… and Here two input variable
+Speed AND Time. And output made motor speed valued measured observe between 1 to 4. Fuzzified as
+Slow, Very Slow, Medium, Fast.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 7</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mera paper ho gya cs607 ka bhut easy paper the Mera mcqs sary files ma sy thy aur subjective defrule
+wala practical tha 5 marks ka unsupervised ka batana the aur fuzzy ka btana the aur real world sy iski 3
+examples deni the aur short ma action predicate KY component, aur fact Jo father aur son wali practical ha
+wo the, learning ke types Waly thy mtlb past papers ma sy tha Sara paper</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 8</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS607 MCQs are all conceptual. 1, What is the Candidate Elimination process. Explain. (03 Marks ) 2.
+( father ?name ) ( person $?name ) In this why the $ and ? is used in CLIPS language. (03 Marks ) 3. What
+are the different knowledge analysis process. ( Aisa hi kuch tha ) (03 Marks ) 4 What is aggregation. Is the
+output is necessary in fuzzy system in aggregation. (03 Marks ) 5. In &quot;Biological Neural Network&quot; and &quot;
+Computer&quot; which is better in terms of the speed. Also explain with reason. ( 03 Marks ) 6. What is Un-
+supervised learning. Explain karan tha. ( 03 Marks ) 7. ( Fuzzy input diye hoy thy. A or B ky. Batana tha ky
+kon sa Method ya scenario use ho ga, output bhi batani thi. ) (05 Marks ) 8. Knowledge or phases sy
+related hi tha.( Sahi sy Yaad nhi ) (05 Marks ) 9, Supposed you are in the Knowledge Analysis Phase,and
+the Domain Expert is required. What are the difficulties faced by you with the Domain Expert in Knowledge
+analysis phase. (05 Marks ) 10. The different programming languages have some data types defined. What
+are the 5 defined data types of CLIPS language. (05 Marks )</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 9</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs were very easy. Most MCQs were from this YT Video ( MCQs topics were fuzzy, CLIPS, supervised
+and unsupervised, Information Gain and Entropy, Candidate Elimination, components of expert system,
+phases of machine learning, a problem has how many parts, AND OR XOR, Membership Functions 0 to 1,
+Condition predicates, many were worded like tell how many parts this has OR dash is the phase of this etc
+etc Short Q ESDLC write any three phases statement and to support answer with reasons. related to
+machine learning statement regarding Information Gain and to support answer with reasons tell about short
+term and long term memory in expert systems with daily life example Long Q statement and to support
+answer with reasons. related to Biological NN and Computer, which one is faster in speed one more was
+also statement and to support the answer with reasons dont remember the third as well but mostly
+statements SOME TIPS: Just watch Short Lectures on 2x (takes 1.5 hours) and watch the video mentioned
+above. Max it will take 1.5 to 2.5 hours for overall preparation.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs handouts/conceptual; short three Windows uses in CLIPS, entropy and information gain, ANN advantages, planning predicate and condition predicate; long expert system through diagram, three phases of machine learning.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 11</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs VU file plus some handouts; conflict-resolution strategy; fuzzy logic and probability same concept yes/no with reason; genetic algorithm item; role of expert system; waiter/tip input ranges 0-10 input/output values.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 12</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Whole paper handouts, concepts clear easy; CLIPS short/long both; difference CLIPS and fuzzy (entry spelling crips); candidate eliminated algorithm key points (as listed); easy.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 13</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Duplicate content of earlier CS607 entry (handouts, CLIPS short/long, CLIPS vs fuzzy difference, candidate-eliminated algorithm key points, easy) - separate entry.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 14</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs all conceptual. 1 Candidate Elimination process explain (3). 2 (father ?name)(person $?name) why $ and ? used in CLIPS (3). 3 different knowledge analysis process (3, approx). 4 What is aggregation, is output necessary in fuzzy system in aggregation (3). 5 Biological Neural Network and Computer which better speed explain reason (3). 6 Un-supervised learning explain (3). 7 Fuzzy inputs A/B which method/scenario use, output tell (5). 8 Knowledge/phases related not remembered correctly (5). 9 In Knowledge Analysis Phase Domain Expert required difficulties faced (5). 10 different programming languages data types, 5 defined data types of CLIPS (5).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 15</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper done, very easy; all MCQs from files. Subjective: defrule practical 5 marks; unsupervised tell and fuzzy tell with 3 real-world examples; short: action predicate components; fact father-and-son practical; learning types. Whole paper from past papers.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 16</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Duplicate content of entry 1149; separate site entry.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 17</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Fuzzy, named rule-language, supervised and unsupervised learning, information gain and entropy, candidate elimination, expert system components, machine learning phases, problem parts, AND OR XOR, membership functions, condition predicates, phase identification MCQs; biological neural network vs computer statement with reasons, statement with reasons, statement (third forgotten, mostly statements) longs; expert system lifecycle phases, machine learning statement with reasons, information gain statement with reasons, short/long term memory expert system example shorts; very easy MCQs tip; named video MCQs tip; short lectures double speed plus named video tip; short preparation time tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 18</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Header listing (title/number not reproduced); genetic evolution theory base for genetic algorithms brief, fuzzy inference min/max functions, named rule-language hello-world print command (code not reproduced), breadth-first traversal pseudocode missing-code completion (code not reproduced), recursive backtracking function pseudocode missing-code completion (code not reproduced) shorts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 19</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Neural network drawbacks, named rule-language template syntax plus facts (code/values not reproduced), instance vs concept space explain longs; named rule-language hello-world print command (code not reproduced), supervised vs unsupervised difference, given hypothesis set, given waiter-tip inference inputs shorts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 20</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Formal inference system for engine diagnostics justify, membership function characteristics, information gain with entropy (formula not reproduced) longs; named rule-language hello-world print command (code not reproduced), planning goal, training vs validation difference, boolean vs fuzzy logic subset justify shorts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 21</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">File plus some handouts MCQs claim; conflict resolution strategy, fuzzy logic vs probability same concept, genetic algorithm, role of expert system, waiter-tip given inputs shorts; file-plus-handouts tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 22</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Crisp vs fuzzy difference, candidate elimination key points shorts; whole paper from handouts concepts clear easy tip; named rule-language short and long both came tip; total paper easy tip; clear concepts tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 23</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing: all conceptual MCQs claim; fuzzy inputs method/scenario identification (given inputs not reproduced), knowledge/phases related, knowledge analysis phase domain expert difficulties, defined data types longs; candidate elimination process explain, named rule-language variable symbols purpose (symbols not reproduced), knowledge analysis process types, aggregation output in fuzzy system, biological neural network vs computer speed, unsupervised learning explain shorts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 24</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing: header listing; all MCQs from files claim; named rule-language practical (code not reproduced), unsupervised tell, fuzzy real-world examples longs; action predicate components, father/son fact practical (code not reproduced), learning types shorts; very easy paper tip; whole paper from past papers tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 25</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing, practical-variant-labelled (practical title text filed CS607): header listing; few from files rest conceptual/tricky MCQs claim; depth-first tree form plus complete traversal strategy steps, breadth-first algorithm with tree example explain, fuzzy inference model for given machine longs; named-programming global tabs count plus names (details not reproduced), named rule-language template facts program (code not reproduced), queen capture identification shorts; few-from-files/rest-conceptual-tricky tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 26</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: CS607 Latest (fuller-frame upgrade, already counted)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 27</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: CS607 final-term subject playlist</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 28</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS607 Final Term Solved MCQs (search algorithms): breadth-first search memory complexity O(b^d) circled/highlighted</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 29</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS607 Final Term Preparation Solved MCQs: fuzzy inference systems (FIS) are NOT associated with a number of names — False highlighted</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 30</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: handouts+conceptual; Subjective Short: Three Windows use in CLIPS; Entropy and information gain; Advantages ANN; Planning predicate and condition predicate. Long: Expert system through diagram; Three phases machine learning.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: VU file + some handout; Questions: Conflict resolution strategy; Fuzzy logic and probability same concept yes/no reason; Genetic algorithm; Role expert system; waiter/tip input1-2 range0-10 input/output values.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 32</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective/Subjective: Paper Sara handouts MN sy tha concept clear ho to easy tha....clip MN Sy short long dono aay hoy thy (no topics).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 33</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: MCQs all conceptual; Subjective1 What Candidate Elimination process Explain (03) 2 (father ?name)(person $?name) why $ and ? used CLIPS (03) 3 different knowledge analysis process (Aisa hi kuch tha)(03) 4 What aggregation Is output necessary fuzzy aggregation (03) 5 In &quot;Biological Neural Network&quot; and &quot;Computer&quot; which better speed Also explai[n] with reason (03) 6 What Un-supervised learning Explain karan tha (03) 7 Fuzzy input A B kon sa Method/scenario use ho ga output bhi batani thi (05) 8 Knowledge/phases related Sahi sy Yaad nhi (05) 9 Knowledge Analysis Phase Domain Expert required difficulties faced (05) 10 programming languages data types What 5 defined data types CLIPS (05).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 34</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: 7-8 files rest conceptual tricky topics not specified; Subjective: 1 DFS tree traversal steps, 2 BFS algorithm tree example, 3 MATLAB Global Tabs total names, 4 CLIPS deftemplate Account(Acc_No,Acc_Type,Balance) create/add two facts, 5 queen capture iterate cells…, 6 Fuzzy Inference System Dough Kneading Machine inputs Speed Time output motor speed 1-4 fuzzified Slow Very Slow Medium Fast (Read full review truncated remainder; Practical 1_8_2025)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 35</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). 1. Difference between crisp and fuzzy set with example; 2. Knowledge anlysis stages; 3. Knowledge acquisition technique; 4. Benefits of ANNs; 5. Briefly explain DEFFACTS of CLIPS; 6. Fuzzy logic are not partially truth is agree or not. Reason</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 36</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). MCQs are all conceptual; 1. What is the Candidate Elimination process. Explain. (03 Marks); 2. (father ?name) (person $?name) In this why the $ and ? is used in CLIPS language. (03 Marks); 3. What are the different knowledge analysis process. (Aisa hi kuch tha) (03 Marks); 4 What is aggregation. Is the output is necessary in fuzzy system in aggregation. (03 Marks); 5. In Biological Neural Network and Computer which is better in terms of the speed. Also explain with reason. (03 Marks); 6. What is Un-supervised learning. Explain karan tha. (03 Marks); 7. (Fuzzy input diye hoy thy. A or B ky. Batana tha ky kon sa Method ya scenario use ho ga, output bhi batani thi.) (05 Marks); 8. Knowledge or phases sy related hi tha. (Sahi sy Yaad nhi) (05 Marks); 9. Supposed you are in the Knowledge Analysis Phase, and the Domain Expert is required. What are the difficulties faced by you with the Domain Expert in Knowledge analysis phase. (05 Marks)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 37</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). Forward &amp; Backward chaining conceptual short questions. Fuzzy logic short &amp; MCQs. (FIS) Fuzzy inference system short conceptual. Learning techniques. Types of problems. Unsupervised methodology long. CLIPS commands long. Machine learning phases long.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 38</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). Kuch mcqs file sy thy and baqi handouts sy hi zayada thy
+Subjective
+Long Min or Max function
+Membership function
+Statement di thi btana tha ky correct hai ya false
+Short Questions, Deftample bnana tha, Knowledge Acquisition, Free computing Algorithm,</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 39</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). mcqs kuch file sa tha jo dia tha un k statement be change hue the
+.......subjective part bht zda mushkl tha
+itna zda scenario dia hua tha ....
+question aik tha unsupervised ka
+baqi sra scenaario dia hua ...yes or no and expain kra
+hypothesis space ka related 3 question tha bklk be smj nhi a rha tha ka kia pocha hua na or kia ham na btna
+aik wo jo biology wla topic sra mcqs usi ka
+knowledge acquistion technique wla question tha
+bs ma to yhi suggest krti ho ka app handout he read kra..kio file na kra subjective k file ma na chk k paper wla question ne mla mujha.
+baqi app k luck</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 40</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). The paper was easy but was from handouts. MCQ's from file 50%, MCQ's from handouts and conceptual 50%. MCQ's was mainly on the following topics: 4 CLIPS, 4 ES, 2 FIS, 4 ANN, 5 FUZZY, 2 GA, 2 unsupervised, 4 machine learning, etc. Short questions: Three advantages of ANN, three types of windows in CLIPS, conceptual question on entropy, explain information gain, decision tree was given and we have to write the representation, conceptual question on ES. Long questions: Difference between unsupervised and supervised system and relationship of cluster between them, there are 10 facts in a list remove fact 3 and 5 using CLIPS commands, make expert system diagram</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS607 Review 41 · 2025-07-31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">mera paper ho gya, bhut easy paper the, mcqs sary files ma sy thy aur subjective defrule wala practical tha 5 marks ka, unsupervised ka batana the aur fuzzy ka btana the aur real world sy iski 3 examples deni the, aur short ma action predicate KY component, aur fact jo father aur son wali practical ha wo the, learning ke types waly thy mtlb past papers ma sy tha sara paper.</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

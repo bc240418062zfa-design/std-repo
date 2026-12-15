@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/finalterm-reviews/mth601" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>MTH601 Finalterm Reviews — 24 Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="24 MTH601 — Operations Research finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the MTH601 finalterm paper." />
+    <meta name="keywords" content="mth601 finalterm review, mth601 paper review, vu mth601 finalterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/mth601" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/mth601" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="MTH601 Finalterm Reviews — 24 Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="24 MTH601 — Operations Research finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the MTH601 finalterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/finalterm-reviews/mth601" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MTH601 Finalterm Reviews — 24 Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="24 MTH601 — Operations Research finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the MTH601 finalterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/finalterm-reviews/mth601#webpage",
+      "url": "https://study.mihora.tech/finalterm-reviews/mth601",
+      "name": "MTH601 Finalterm Reviews — 24 Paper Reviews | MIHORA VU",
+      "description": "24 MTH601 — Operations Research finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the MTH601 finalterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/mth601#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MTH601 Finalterm Reviews — 24 Paper Reviews",
+          "item": "https://study.mihora.tech/finalterm-reviews/mth601"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/mth601#reviews",
+      "name": "MTH601 — Operations Research Finalterm Reviews",
+      "numberOfItems": 24,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "MTH601 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MTH601 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MTH601 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "MTH601 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "MTH601 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "MTH601 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "MTH601 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "MTH601 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "MTH601 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "MTH601 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "MTH601 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "MTH601 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "MTH601 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "MTH601 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "MTH601 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "MTH601 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "MTH601 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "MTH601 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "MTH601 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "MTH601 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BC6a7cit.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BiHWUI8p.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">MTH601 Finalterm Reviews — 24 Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/finalterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Finalterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">MTH601 — Operations Research Finalterm Reviews</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          24 finalterm paper reviews for MTH601, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH601 Review 1</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs sary repeated thy skill for study channel sy thy or jo kuch conceptual thy wo One stup to sucess ky
+lec cover kiye thy sary whan sy clear hogaye *Short:* Q1: Operate first and second operation (row &amp;
+column) by optimize the above assignment problem. Q2: Discuss the degeneracy of the following linear
+programming problem; Max: z = x1+ x2 + x3 Subject to x1 + x2 + x3 ≤ 8 –x2 + x3 ≤ 0 x1, x2, x3 ≥ 0 Q3:
+Express the following Linear Programming problem of minimization into its corresponding maximization
+form and hence write its standard form. (not simplex table) Min z = x1–3x2+2x3 Subject to 3x1–x2+2x3≤7 –
+2x1+4x2≤12 x1,x2,x3≥0 Q4: Write down the Dual of the objective function of a Linear Programming
+problem; Min z = 5y1 + 3y2 Subject to; y1–y2≥5 –y1+y2≥–5 2y1+5y2+y3≥6 y1,y2,y3≥0 Q5: aik table given
+tha usmy u1, u2 ki value di wi thi baqi fiund kr k P14 P13 find krny thy Q6: Handouts sy aik diagram thi
+p:205 topic Dynamic programming *Long :* Q1: table given tha and Write the next two iteration on the
+above table. Q2: table given the aur next iteration find krni thi linera programming of minimization Q3: table
+given tha and check the sloution is optimal or not Q4 : p 250 wali jesi hi diagram thi or usky about tha
+question *Overall ppr easy or acha tha Onesteptosuccess channel ky sary lecture kiye thy or phr skill for
+study ki obj + subjective videos ki thi 3 almost sara paper skill for study wali bideos sy hi same Questions
+repeat hoye thy both mcqs and subjective BEST OF LUCK        ✌🏻*</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH601 Review 2</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective 50 percent files and video 5 number 1.Artificial variable use for profit maximization 2.Assignment
+model 3.Dynamic programming 4.Degeneracy of unrestricted decision variable 3 number 1.Least cost
+method of transportation 2.Difference between primal and dual 3.Capital cost 4.Why we use artificial
+variable in greater than 5.dynamic programming Regards Mehar virtual concept</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH601 Review 3</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mth601 done Today paper Mostly mcqs were from transportation,Optimality, simplex methods,phase
+
+method.. Short questions Importance of degeneracy in simplex and graphical Transportation model initial
+solution Duality theorem Long Simple method initial table Dual problem Replacement method</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH601 Review 4</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MTH601 *Mcqs* mostly maaz file *Short* Assignment problem row and col reduction Duality theory
+application Replacement cost questions Network stages from A to B find 2™ stage Convert linear
+programming problem to transport problem Change the primal to dual equation *Long* Check optimality of
+transport problem Check the bounded solution Network A to B 1“ and 2™ stage</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH601 Review 5</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs repeated from named channels; short assignment problem first/second operation row/col optimise, LP degeneracy discussion for given problem, min-to-max form plus standard form, dual of objective, table u1/u2 find remaining P14/P13, handout dynamic-programming diagram p205; long next two iterations from given table, next iteration minimisation LP table, check optimality from table, p250-like diagram question.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH601 Review 6</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs from Maaz file. Short: assignment row/column reduction; duality application; replacement cost; network A–B 2nd stage; LP to transport; primal to dual. Long: transport optimality; bounded solution; network stages.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH601 Review 7</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Near-duplicate content of entry 803; separate site entry.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH601 Review 8</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs repeated named preparation (generic); longs on table-iteration next steps, minimization-table iterations, optimality check on a table, named page diagram topic (generic); shorts on assignment row/column operations, degeneracy discussion, minimization-to-maximization conversion, dual of objective, table values to find assignment entries, dynamic-programming diagram topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH601 Review 9</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs mostly named file (generic); longs on transport optimality check, bounded-solution check, network stage route; shorts on assignment reduction, duality application, replacement cost, network second stage, LP-to-transport conversion, primal-to-dual.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH601 Review 10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Shorts on artificial-variable profit-maximization use, assignment model, dynamic programming (twice within listing), degeneracy unrestricted variable, least-cost transport, primal-dual difference, capital cost, artificial variable for greater-than constraints reason; tip objective half from files/video (generic).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH601 Review 11</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs on transportation, optimality, simplex, phase method; longs on simplex initial table, dual problem, replacement method; shorts on degeneracy importance in simplex/graphical methods, transport initial solution, duality theorem. Flag: recurring duality, transport, degeneracy and dynamic-programming topics across all four.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH601 Review 12</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title-only (handoff summary mention; full review text truncated in transcript): MTH601 Spring 2026 playlist item, already counted</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH601 Review 13</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: MTH601 final-term current paper 2025 review</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH601 Review 14</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final term current paper 2025 shortest-path LPP LCM method Phase I total/average cost next iteration LPP basic feasible solution optimal balancing supply/demand</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH601 Review 15</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">final term solved papers linear programming maximization constraints multiple solutions simplex</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH601 Review 16</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: Math601 Operation research Final term subjective quiz pending</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH601 Review 17</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: all repeated from preparation channels; Subjective Short Q1 operate first/second operation row&amp;column optimize assignment problem; Q2 degeneracy LP Max z=x1+x2+x3 s.t...; Q3 express minimization LP into maximization form + standard form (given Min...); Q4 dual of objective Min...; Q5 table u1 u2 given find P14 P13; Q6 handout p205 diagram Dynamic programming. Long Q1 table next two iterations; Q2 table next iteration minimization LP; Q3 table check solution optimal or not; Q4 p250 diagram question.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH601 Review 18</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: Mcqs mostly a file; Subjective Short: Assignment problem row and col reduction; Duality theory application; Replacement cost questions; Network stages from A to B find 2™ stage; Convert linear programming problem to transport problem; Change primal to dual equation. Long: Check optimality transport problem; Check bounded solution; Network A to B 1“ and 2™ stage.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH601 Review 19</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: 50% files/video (5number list, 3number list) topics not specified; Subjective: not specified (sign-off stripped)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH601 Review 20</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Topics list as shown on page: transportation/assignment and related numerical topics (split not stated)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH601 Review 21</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). paper done overall easy..; McQs mostly from past paper file and other files; Short questions; Difference between maximization and minimizatio and 3 difference likhe te...; Simplex method r graphical method me se ik short ta yad nhi kiya ta....; Demand r supply wala ta least cost method se find krna ta; Ik subject maximizatio b wala ta easy ta long jis me evakiate krna ta basic feasible solution...</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH601 Review 22</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). Quizzes: 1. The inequality 2x + 3y &gt; 18 is equivalent to ans: -2x - 3y = 18 2. The cost matrix in assignment problem is always ans. square matrix &quot;Ni&quot; be the Number of replacement made at the end of the ith week and &quot;Pj&quot; be the probability of failure during the ith week, then N2 = ------------ Ans: N0P2 + N1P1 4. In PERT, activity time estimates are distributed according to ans. Normal condition 5. Formula for a geometric series &quot;x + vx + v2x + ….. + vn-1x&quot; is ans: P(n)= x (1-vn)/(1-v) 6. To convert the transportation problem into a maximization model we have to ___________. ans: multiply the coefficient matrix by -1 7. We go in probabilistic replacement model when period between installation and failure is ans: is not constant (varying arbitrarily) 8. In sequencing problem, the Johnson's algorithm in finding the optimal ordering of n jobs through 3 machines can be applied, if the problem is converted into following number of machine problems ans: 3n 9. Degeneracy in a 5x6 transportation problem occurs when the number of occupied cell is less than ans: 10 10. Transportation models consist of ________ like the production centers and ________ which may be the sales centers. ans: (sources, sinks) 11. Under the individual replacement policy, an item is replaced on its: ans: Failure 12. The name of the method in getting the optimum assignment is ans: Hungarian method 13. Transportation technique or the simplex method cannot be used to solve the assignment problem because of ans: Involvement of dummy activities 14. In assignment problem, each job requires exactly one resource. ans. True 15. In replacement Models, Capital Cost = (Item / Machine Costs) – (-----------) ans. Resale Cost is a property of simplex method that there always exist infinite number of basic feasible solution. ans: False 17: The constrained 3x1+2x2 &lt; 18 in standard form can be as: (Where R is artificial variable and S1 is slack variable) Ans: 3x1+2x2+S1 =18 18. If no ___________ variable appears in the basis and the optimality conditions are satisfied, then the current solution will be optimal one. ans: non basic 19. If the problem has a________ solution such that the minimum value of the objective function is zero along with zero values of artificial variables. Then proceed to phase II method. ans: Feasible 20. For a linear programming problem, the Unboundedness is related to which of the following? ans. Both solution space and objective value 21. A primal's constraint equation produces ____________ dual variable ans: An unrestricted 22. Many decision making problems involve a process that takes place in multiple stage in such a way that at each stage, the process is dependent on the strategy chosen. Such types or problems are called. ans: Dynamic programming problems 23. A problem in which the decisions have to be made at successive stages, is called a multistage decision problem. ans: True 24. PERT is based on ans: Probabilistic Times 25. If the total supply is greater than the total demand....? ans: a dummy column is introduced with a unit transportation cost of 0. 26. the arrival rate is denoted by λ which is mean ans: mean 27. the priority of deciding which customer will be served next. ans: (first in, first out) 28. Least cost method determine the ______ cost among all the rows of transportation method ans: Less Subjective: Q: Write standard form of linear programming problem(5 marks) Max Z=5x +4y, Sub, ., ., ., . Q: Check given initial basic feasible solution optimal or not(5 marks) Q: A company cost Rs.500 operations and maintenance costs are zero for the first year and increased by Rs.100 every year. if money is worth 5% every year, calculate present worth (P(r)) for each year. The resale value of the machine is neglible small. (5 marks) Q: Find total cost and average cost of the given table.... (5 marks) Q: Apply Least cost method to the following and supllied 1st step. (3 marks) Q: Balanced the given transportation problem.(3 marks) Q: write the standard form of linear programming problem. (3 marks) Q: Find a) P13 b) P23.... u1 and v1 are given. (3 marks) Q: Characteristics of Simplex method with Degeneracy and with non Degeneracy. (3 marks)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH601 Review 23 · 2025-08-04</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective 50 percent files and video. 5 number: 1. Artificial variable use for profit maximization. 2. Assignment model. 3. Dynamic programming. 4. Degeneracy of unrestricted decision variable. 3 number: 1. Least cost method of transportation. 2. Difference between primal and dual. 3. Capital cost. 4. Why we use artificial variable in greater than. 5. dynamic programming.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH601 Review 24 · 2025-08-04</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">done, today paper. Mostly mcqs were from transportation, Optimality, simplex methods, phase method. Short questions: Importance of degeneracy in simplex and graphical; Transportation model initial solution; Duality theorem. Long: Simple method initial table; Dual problem; Replacement method.</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

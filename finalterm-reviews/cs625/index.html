@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/finalterm-reviews/cs625" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS625 Finalterm Reviews — 68 Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="68 CS625 — Formal Methods in Software Engineering finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS625 finalterm paper." />
+    <meta name="keywords" content="cs625 finalterm review, cs625 paper review, vu cs625 finalterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs625" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs625" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS625 Finalterm Reviews — 68 Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="68 CS625 — Formal Methods in Software Engineering finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS625 finalterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/finalterm-reviews/cs625" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS625 Finalterm Reviews — 68 Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="68 CS625 — Formal Methods in Software Engineering finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS625 finalterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs625#webpage",
+      "url": "https://study.mihora.tech/finalterm-reviews/cs625",
+      "name": "CS625 Finalterm Reviews — 68 Paper Reviews | MIHORA VU",
+      "description": "68 CS625 — Formal Methods in Software Engineering finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS625 finalterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs625#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS625 Finalterm Reviews — 68 Paper Reviews",
+          "item": "https://study.mihora.tech/finalterm-reviews/cs625"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs625#reviews",
+      "name": "CS625 — Formal Methods in Software Engineering Finalterm Reviews",
+      "numberOfItems": 68,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CS625 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS625 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS625 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "CS625 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "CS625 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "CS625 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "CS625 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "CS625 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "CS625 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "CS625 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "CS625 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "CS625 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "CS625 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "CS625 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "CS625 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "CS625 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "CS625 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "CS625 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "CS625 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "CS625 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BC6a7cit.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BiHWUI8p.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS625 Finalterm Reviews — 68 Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/finalterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Finalterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS625 — Formal Methods in Software Engineering Finalterm Reviews</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          68 finalterm paper reviews for CS625, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 1</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">➡️ *MCQs*....easy and all from vu topper file ➡️ *Short questions* 1️⃣ Write the type of penetration test 2️⃣
+Write the different parts of standard form software Contra. 3️⃣ *Scenario* given.....Ali developed a medical
+software which helps doc to analyze the report. He ensure that software meet the standard requirements of
+professional and technicians..and also software not illegally sold in market and not operated *Required:*
+identify the regulation process.4️⃣ Choose the two precautions which you take to protect yourself from
+cyber criminal. 1. Keep the info private 2. Be cautious when you click on link 3. Not using and maintain anti-
+piracy softwares. 4. And one more ➡️ *Long questions* 1️⃣ write the descriptors of the level of risk
+management. 2️⃣ Write the types of contractual agreement. 3️⃣ Required 1. FTP port num 2. Software</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 2</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS625 - Final Term Paper Review MCQs &amp; Overall Feedback Alhamdulillah, my paper went extremely
+well! The paper was quite easy overall. If you have understood all the concepts well, you can easily attempt
+the paper. Most of the MCQs were very easy, though a few were slightly tricky/conceptual. Short
+Questions: 1. Three parts of a software contract. 2. Main components of risk management. 3. Three
+categories/types of computer misuse. 4. Types of password cracking. Long Questions: 1. Types of
+computer fraud. 2. Multiple-choice options were given, and we had to identify which information can be
+safely shared on a website. 3. Options were provided for &quot;Factors Affecting System Safety&quot;, and we had to
+select the 5 correct options/types. Best of luck to everyone!</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 3</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Two types of password hacking, In which fields computer controlled system are used, how to protect
+yourself safe, Ethical issues or scenario based Qs tha kuch</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 4</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long Questions 1. Advantages and disadvantages of internet choose karny thy list given thi 2. Tree types
+of computer frauds 3. List was given we are select which can be shared on social media Short Questions 1.
+Copyright law three right 2. Penetrating testing methodology 3. List was given and choose the suitable
+points 4. Scenario was given if a person installs a software secretly on computer system and it will send
+emails. Then he breaches the data from server. Write three types of breaches using in it. Ans. Malware,
+output frauds and computer hacking</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 5</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">┏━━━━ ﷽ ━━━━┓ ♥️ FINAL TERM. ♥️♥️*EXAMCURRENT*♥️┗━━━━ ✦ ⚛️︎━━━━┛                                 🔹Subject:
+Cs625  🔹Time: 10: 00 🔹Date 30/7/ 2026 💢Mcqs 10 mcqs file sy ty baki conceptual ty lkn easy ta bht
+paper 💖):Input Output Program Fraud Offence under 💖       ):computer misuse Consequences of ambiguous
+contract with example 💖  ): 5 social media networking sites. 💖 ): Short questions 💖 ): Write the type of
+penetration test 💖):Write the different parts of standard form software Contra. 💖 ):Scenario given.....Ali
+developed a medical software which helps doc to analyze the report. He ensure that software meet the
+standard requirements of professional and technicians..and also software not illegally sold in market and
+not operated Required: identify the regulation process. write the descriptors of the level of risk
+management. Write the types of contractual agreement. PREFERED MATERIAL: HANDOUTS...
+highlighted sy tha.. But ap highlights k sath sath baki concept k liye b must read kry Done by   🦋⃝⃪🫐꯭🔥♥️
+🔥꯭᪳❥͜͡🔥꯭᪳𝄟⃟ Natasha◉❥• ✦ Jazakallah◄ ⃪🤍</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 6</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">mcqs were supper easy if you've read the handouts properly you guys can easily attempt the mcqs short
+questions: 1. 3 methods of risk management 2. GATT used which product's piracy 3. identify action against
+deformation 4. write the unauthorized types for this scenerio Long questions: 1. write the 5 types of hacking
+2. write the four moral issues 3. write the 5 intellectual property rights</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 7</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">📘 Book: CS625 📅 Date: Wednesday, 29 July 2026 🕗 Time: 8:00 AM Final Term Paper Q1. 2 Threats
+against Information Security Q2. GATT ful form Q3. Explain the following: - CINC - Webinar - Pepper
+Research - ATM Number - Podcast Q4. Types of Computer Fraud Q5. Types of Software Service Contract
+Q6. Scenario-based question: - A statement was given. - Asked about 2 types of Unauthorized Activity. Q7.
+Not remembered. Paper Review: Mostly quiz questions were from the 2024 file. Alhamdulillah, paper was
+good.   🦋⃝⃪ Çhãlãk Lîlly 𓆩🌸𓆪</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 8</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">27th July, 2026 (Final Term) CS625 – 6:30 PM All the MCQs were from past papers and some YouTube
+videos. Subjective: Short Questions: 1. Write the names of the fields in which system controls are used. 2.
+Write any two password hacking techniques. 3. What is the structure of a contract? 4. A list of five items
+was given, and we were asked which of these things can't be shared to protect our privacy. i. CNIC ii.
+Financial Details iii. Address iv. News Articles v. Jokes. Long Questions: 1. A list of four points was given.
+Identify the advantages of the Internet among them. 2. Explain an ambiguous contract with an example. 3.
+Write down five hacking techniques.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 9</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs from handouts and general past papers wale mcqs solve krlen wo bhi important hain Short and long
+questions GATT abbreviation Type of computer fraud (wo ek table jo hai jisme microsoft, email Bombing
+etc mentioned hain) Scenario if a person installs a software secretly on company’s system and then it
+sends him emails. Then he breaches the data server too. What type of unauthorised breaches he is doing
+2 points from Risk management Infosec se ek short tha A list was given related to system security, us me
+se 5 options select krne thy easy tha general sa tha Best of luck and thank you past papers bhai</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was easy. Some mcqs from past papers MCQS . Some from handouts. Must read handouts and
+clear concepts. Short questions; List down four moral issues How many categories of computer fraud Write
+any two threats against information security Long question; Read the scenario and write how many
+regulatory process works Explain the consequences of ambiguous contract with detailed example. Best of
+luck   🤞 Must solve past papers MCQS</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 11</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long question 1.Definition of risk management and explanation 2. scenario tha 3. Options were provided
+for &quot;Factors Affecting System Safety&quot;, and we had to select the 5 correct options/types. Short question 1.
+Password Hacking 2. Defamation and Protection of Reputation 3. Multiple-choice options were given, and
+we had to identify which information can be safely shared on a website. 4. computer-controlled systems</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 12</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcq 14 file say tay baki conceptual tay Subjective 1. Types of Control strategies 2. Types of contract 3.
+Stand of GATT 4. Two password cracking 5. Is may 4 statements di hoi ti un may say btna ta kon say
+computer kay advantage hain 2 question may scenario diyeh hovy tay osy dahk kar types pr concept likhna
+ta Baki paper Alhumdulillah easy ta best of luck   🤞</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 13</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">short question consumers protection act ke pieracy btana tha or intellectual property k 3 act btana tha
+situation de hui the table form mein un ko dekh k computer fruad ke catagories btanai the benefit computer
+uses long mein example the jis pa consumer protection act lgata tha or 2sra long true false btana tha
+computer fruad k kuch types the</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 14</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs625 paper 7 august 8am Mcq from handout or YouTube vedio easy Question #Contract purpose
+#Intellectual copyright law #Two form of cyber bullying #Computer control program used in? #Likelihood 3
+statement given thi true btani thi #Risk assessment level #Information security base name #5 Statement
+given thi computer fraud btana tha konsa h #Contractual agreement name or explanation</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 15</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs 625 Paper 5-8-2025 time 0630pm. VKhI-01 MCQS FROM HINA SHAHZADI FILE,MK ONLINE WALI.
+BUT READ ONE TIME HANDSOUT FOR CLEAR THE CONCEPTS BUT PAPER IS EASY. Shorts
+question. 1- Risk control strategies 2- which intellectual property belong to computer program. 3- Password
+cracking two type's ? 4- what are following disadvantage of internet usage. 5- how to internet make effect
+on today missue on life. 6- contact hires stragies Long 1- four hacking tools? 2- Tell me advantage of
+internet of following. 3- copyright infringement k regarding write down 4 four copyright issue. (Infringement
+walay myn hn ) 4- what is products liability and negligence according to software security with one example
+of each?</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 16</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">[2:52 PM, 8/4/2025] VU Paper Reviews: Cs 625 Today Papar Date: 4-8-2025 Timing: 10:00 Objective: 23
+mcq Jo thi wo currently papar Sy aai Baki conceptual or handouts Sy aai. Subjective: 1. Hacking tools btny
+thy. 2. Computer fraud Sy related tha ik question. 3. Consider the given examples and identify the types of
+computer fraud under which the examples lie. A table was given of following examples.1. Making crack into
+Microsoft. 2. Email bombing. 3. Inserting a virus into server. 4. Stealing money from online banking. 5.
+Obtaining WiFi password from unauthorized resource. 4. Moral issues enlist the 4 moral issues associated
+with internet. 5. Copyright KY 2 name btany thy . 6. Computer security organizational structure two basic
+btny thy. 7. Software service contract. 8. Rights to the copyright. 9. What should do after hack. 10.
+Computer fraud Sy related tha ik. Over paper bhuut easy tha concept clear kry achy Sy papar ho gye ga.
+Best wishes   🤞🏻</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 17</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">10:00am 31/07/2025 MCQs : 10 mcqs MK academy file mn Sy thy Baqi sary handouts Sy thy or Kuch
+conceptual Short: 1)Eavesdropping definition 2)Likelihood ka correct option choose krna tha 3 options mn
+Sy 3)How can we protect ourself from cyberattack 4)GATT concerned of protection intellectual property
+rights of which software piracy 5)3 points of misusing of computer 6)Points of software service contract
+Long: 1)Types of computer frauds 2)Points of intellectual property rights 3)What is the impact of spreading
+defamatory information to social media sites</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 18</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">*Cs625 final current paper* *Subject: CS625* *Questions* MCQs were all from handouts. Make sure to
+read them carefully. *Short questions* List the types of password attacks. Name 3 rights given by the
+
+copyright laws. Write 3 main components of risk management. For the given scenario, name the types of
+unauthorized activities. *Long questions* Explain what is the consequence of ambiguous contract with an
+example. List five common social networking sites. For the given scenario, name the types of fraud.
+Important Topics for CS625 (from this paper) Password attacks Copyright laws and rights Risk
+management components Unauthorized activities Ambiguous contracts Social networking sites Types of
+fraud *Handouts (for MCQs)* Ye paper dekh kar lagta hai ke MCQs poori tarah handouts se aaye thay, jab
+ke subjective mein Information Security, Cyber Law, Risk Management aur Fraud- related concepts par
+focus tha.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 19</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short Questions: CIA principle, GATT stands for, Risk management names. Long Questions: Computer
+fraud categories, 1887 Act scenario, Advantages/Disadvantages of internet.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 20</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs from past papers and mostly from basic topics and definitions. Very easy. (Just read basic
+definitions and factors or names in each topic) Short Names of fields in which controls are used Select
+things that can't be shared on Social sites GATT concerned which intellectual rights Long Select things that
+can be shared on Social media sites Four types of Contracts</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 21</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs mostly YouTube prep videos, very easy; long intellectual property rights, Copyright Act, risk levels; short computer frauds, 3 risk-protection techniques.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 22</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Subjective GATT stands for, 4 contractual types, computer fraud types names, 3 risk-control strategy names, scenario 2 resource strategies names, 4 moral issues related to internet, who benefits from data protection; objective easy incl. product acceptance warranty days question; author recommends a linked prep video (not reproduced).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 23</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs 14 from file rest conceptual; subjective control-strategy types, contract types, stand of GATT, 2 password cracking, 4 statements identify computer advantages, 2 scenario questions concept types.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 24</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs past plus some YouTube videos. Short: fields where system controls used, 2 password-hacking techniques, contract structure, 1 forgotten. Long: 4 points identify Internet advantages, ambiguous contract with example, 5 hacking techniques.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 25</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">(2nd entry) MCQs easy all from VU topper file as listed. Short: penetration-test type, parts of standard-form software contract; scenario medical software for doctor report analysis, meets professional/technician standards, not illegally sold/operated - identify regulation process; choose 2 precautions against cyber criminals (private info, cautious link clicking, anti-piracy software, plus one). Long: risk-management level descriptors, contractual-agreement types; required FTP port number, software.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 26</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Input/output program fraud; mostly past papers; offence under computer misuse; consequences ambiguous contract with example; name 5 social media networking sites (topic only).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 27</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short CIA principle, GATT stands for, Risk management names. Long Computer fraud categories, 1887 Act scenario, Advantages/Disadvantages internet.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 28</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs handouts read carefully. Short Types password attacks, Name 3 rights copyright laws, 3 main components risk management, Scenario name types unauthorized activities. Long Consequence ambiguous contract example, List five common social networking sites (topic only), Scenario name types fraud. Important topics list in entry (password attacks, copyright rights, risk components, unauthorized activities, ambiguous contracts, social networking, fraud types).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 29</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs handout/YouTube easy. Questions: contract purpose; intellectual copyright law; 2 cyber-bullying forms; computer control program used in?; likelihood 3 statements true?; risk assessment level; information security base name; 5 statements which is computer fraud; contractual agreement name plus explanation.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 30</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective 23 MCQs from current paper, rest conceptual/handouts. Subjective topics: hacking tools name; computer fraud question; given examples identify fraud types (cracking into Microsoft, email bombing, inserting virus into server, stealing money from online banking, obtaining WiFi password unauthorized); list 4 moral issues of internet; copyright 2 names; computer security organizational structure two basics; software service contract; rights to the copyright; what to do after hack; computer fraud related (again). Paper very easy, clear concepts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs: 10 from MK academy file, rest handouts and some conceptual. Short: eavesdropping definition; likelihood correct option choose from 3 options; how protect from cyberattack; GATT concerned protection of intellectual property rights of which software piracy; 3 points of misusing computer; points of software service contract. Long: types of computer frauds; points of intellectual property rights; impact of spreading defamatory information to social media sites.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 32</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long: internet advantages/disadvantages list-selection task; computer-fraud types tree topic; social-media sharing list-selection task. Short: copyright rights topic; penetration-testing methodology topic; list-selection suitable-points task; secret-software-installation email scenario topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 33</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long: ethical-issues/scenario-based questions topic. Short: password-hacking types topic; computer-controlled-system fields topic; self-protection topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 34</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: file-sourced MCQs claim (10 per reviewer); input/output program fraud topic; computer-misuse offence topic; ambiguous-contract consequences with example topic; social networking sites topic. Short: penetration-test type topic; standard-form software-contract parts topic; medical-software scenario topic; risk-management level descriptors topic; contractual-agreement types topic. Tip: very-easy claim; highlighted-handouts plus concepts-must-read tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 35</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long: hacking types topic; moral issues topic; intellectual-property rights topic. Short: risk-management methods topic; GATT product-piracy topic; defamation-action identification topic; unauthorized-types scenario topic. Tip: handout-based easy-MCQ claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 36</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Duplicate listing of review 3 (same 5 MCQ topics and same 5 shorts; tips add very-easy-paper claim) — counted separately, flagged.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 37</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: past-papers plus basic topics/definitions source claim. Long: social-media sharing selection task; contract types topic. Short: control-used fields names topic; social-sites cannot-share selection task; GATT intellectual-rights topic. Tip: definitions-and-factors preparation tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 38</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: GATT abbreviation topic. Short: two information-security threats topic; CINC topic; webinar topic; named-research topic; ATM-number topic; podcast topic; computer-fraud types topic; software-service-contract types topic; statement-based unauthorized-activity scenario topic. Tips: named-year file quiz-questions majority claim; overall good-paper claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 39</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: all past-papers plus some named-video items source claim. Long: internet-advantages list task; ambiguous-contract explanation with example topic; hacking techniques topic. Short: system-controls fields names topic; two password-hacking techniques topic; contract-structure topic; cannot-share list-selection task.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 40</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: past-paper MCQs claim; handouts MCQs claim. Long: scenario regulatory-process topic; ambiguous-contract consequences with detailed example topic. Short: four moral issues topic; computer-fraud categories topic; two information-security threats topic. Tips: easy-paper claim; handouts-read concepts-clear tip; past-paper MCQs solve tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 41</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long: risk-management definition plus explanation topic; scenario long topic; system-safety factors selection task. Short: password-hacking topic; defamation/reputation topic; safely-shareable information task; computer-controlled-systems topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 42</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Related to reviews 3/5 set (shared penetration-test type, standard-form contract parts, medical-software scenario shorts; longs are risk-management descriptors plus contractual-agreement types plus one truncated required-item long) — counted separately, flagged. MCQ: easy, all from named topper-file source claim. Short: penetration-test type; standard-form software-contract parts; medical-software scenario topic; self-protection precautions task.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 43</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: file-sourced MCQs (14 per reviewer) plus conceptual rest claim. Short: control-strategies types topic; contract types topic; GATT standard topic; two password-cracking topic; computer-advantages statements task; scenario type-identification tasks (2). Tip: overall easy claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 44</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: mostly very easy, few tricky/conceptual MCQs claim. Long: computer-fraud types topic; safely-shareable information selection task; system-safety factors selection task. Short: software-contract parts topic; risk-management main components topic; computer-misuse categories topic; password-cracking types topic. Tip: overall easy with concepts tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 45</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long: consumer-protection example topic; computer-fraud types true/false topic. Short: consumer-protection piracy topic; intellectual-property acts topic; table-based fraud-categories identification topic; computer-uses benefit topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 46</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: handouts MCQs claim; past-papers MCQs important claim. Long: secret-installation scenario topic; system-security list-selection task. Short: GATT abbreviation topic; computer-fraud table types topic; risk-management points topic; information-security short topic. Tips: past-paper MCQs important tip; best-wishes/thanks tip (generic).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 47</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: handouts all claim; careful-reading tip. Long: ambiguous-contract consequence with example topic; social networking sites list topic; scenario fraud-types task. Short: password-attack types list topic; copyright rights topic; risk-management components topic; scenario unauthorized-activities types naming topic. Tips: handouts carefully read tip; information-security subjective-heavy claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 48</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long: computer-fraud categories topic; named-year Act scenario topic; internet advantages/disadvantages topic. Short: CIA principle topic; GATT abbreviation topic; risk-management names topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 49</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: named academy file MCQs (10 per reviewer); handouts rest plus conceptual claim. Long: computer-fraud types topic; intellectual-property-rights points topic; defamatory-spreading impact topic. Short: eavesdropping definition topic; likelihood option-choice topic; self-protection from cyberattack topic; GATT software-piracy intellectual-property protection topic; computer-misuse points topic; software-service-contract points topic. Tip: named academy file source claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 50</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Forwarded review (header details not reproduced). MCQ: 23 MCQs from current paper per reviewer, rest conceptual/handouts claim. Long: given-examples fraud-type identification (table task). Short: hacking tools topic; computer-fraud-related topic (truncated in source); internet moral issues topic; copyright names topic; security organizational-structure basics topic; software-service-contract topic; copyright rights topic; after-hack action topic; computer-fraud-related topic (second, truncated). Tip: overall very easy, concepts-clear tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 51</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: named files (two named sources) source claim. Long: hacking tools topic; internet-advantage identification topic; copyright infringement issues topic; product liability and negligence (with examples) topic. Short: risk-control strategies topic; intellectual-property belonging to computer program topic; two password-cracking types topic; disadvantages of internet usage topic; internet misuse effect topic; contact-hires strategies topic. Tips: named-files source claim; handouts-once plus easy-paper tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 52</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: handouts or named video easy source claim. MCQ topics: likelihood statements-truth topic; five-statements fraud-identification topic. Short: contract purpose topic; intellectual copyright law topic; two cyber-bullying forms topic; computer-control-program-used-fields topic; risk-assessment level topic; information-security base topic; contractual-agreement name-or-explanation topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 53</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">[Title-only] CS625 finalterm review</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 54</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: most from YouTube preparation videos very easy; Subjective Long: Name give intellectual property rights; Copyright Act long; Risk levels long. Short: Name computer frauds; Three risk protection technics.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 55</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: easy; one question days warranty after product acceptance; Subjective list: GATT stands for; four types of contractual (as written); how many types computer fraud names; three risk control strategies names; scenario 2 resource strategies names; 4 moral issues related internet; who benefits from data protection.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 56</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: 14 MCQs from file rest conceptual; Subjective: 1 Types Control strategies; 2 Types contract; 3 Stand of GATT; 4 Two password cracking; 5 4 statements which are computer advantages; 2 scenario questions write type concept.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 57</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: all MCQs past papers and some YouTube videos; Subjective Short: names of field in which system controls used; any two password hacking techniques; structure of contract; 4th forgotten. Long: list four points identify advantages Internet; Explain ambiguous contract with example; five hacking techniques.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 58</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: easy all from a topper file; Subjective Short: type of penetration test; different parts standard form software Contract (as written Contra.); Scenario medical software helps doctor analyze report developer ensures... identify regulation process (scenario name stripped); Choose two precautions protect from cyber criminal (options listed keep info private, cautious click link, not using/maintain anti-piracy softwares, one more). Long: descriptors level risk management; types contractual agreement; Required FTP port num; Software... (truncated as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 59</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Topics list: Input Output Program Fraud; Mostly Questions from Past papers; Offence under computer misuse; Consequences ambiguous contract with example; 5 social media networking sites; split not stated.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 60</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: not specified; Subjective Short: CIA principle, GATT stands for, Risk management names. Long: Computer fraud categories, 1887 Act scenario, Advantages/Disadvantages of internet.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 61</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: all handouts read carefully; Subjective Short: List types password attacks; Name3 rights copyright laws; Write3 main components risk management; Given scenario name types unauthorized activities. Long: Explain consequence ambiguous contract example; List five common social networking sites; Given scenario name types fraud; Important topics list same.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 62</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective/Subjective Questions list: Input Output Program Fraud; Mostly Questions from Past papers; Offence under computer misuse; Consequences ambiguous contract with example; 5 social media networking sites (same topics as entry 479, listed again as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 63</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: 23 mcq currently paper Sy aai Baki conceptual/handouts; Subjective list: Input Output Program Fraud; Mostly Questions from Past papers; Offence under computer misuse; Consequences ambiguous contract with example; 5 social media networking sites; Computer fraud ik... (truncated as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 64</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: from file (author stripped) topics not specified; Short: Risk control strategies, IP belong computer program, Password cracking two types, disadvantage internet usage, how internet effect on today missue [as written] on life, contact hires stragies [as written]; Long: four hacking tools, advantage internet, copyright infringement 4 issues (infringement walay myn hn [as written truncated]), products liability and negligence software security one example each</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 65</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: from file (author name stripped) topics not specified; Short: Risk control strategies, IP belong computer program, Password cracking two types, disadvantage internet usage, how internet effect on today missue [as written] on life, contact hires stragies [as written]; Long: four hacking tools, advantage internet, copyright infringement 4 issues (infringement walay myn hn [as written truncated]), products liability and negligence software security one example each</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 66</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). Handouts ko carefully read karein almost sary mcqs handouts sy hi thy.. Short questions: Eavesdroping. 3 Marks. CIA full form. 3 Marks. How to protect yourself from hacking any three. 3 Marks. Long Questions... Three categories of fruad (5 marks). Names are given just we select which one we can post on social cites (5 marks). Hacking creed (5 marks).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 67 · 2025-07-31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">10:00am 31/07/2025. MCQs: 10 mcqs file mn sy thy, baqi sary handouts sy thy or kuch conceptual. Short: 1) Eavesdropping definition. 2) Likelihood ka correct option choose krna tha 3 options mn sy. 3) How can we protect ourself from cyberattack. 4) GATT concerned of protection intellectual property rights of which software piracy. 5) 3 points of misusing of computer. 6) Points of software service contract. Long: 1) Types of computer frauds. 2) Points of intellectual property rights. 3) What is the impact of spreading defamatory information to social media sites.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS625 Review 68 · 2025-08-05</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper 5-8-2025 time 0630pm. MCQS FROM FILE, BUT READ ONE TIME HANDOUT FOR CLEAR THE CONCEPTS BUT PAPER IS EASY. Shorts question: 1- Risk control strategies. 2- which intellectual property belong to computer program. 3- Password cracking two type's? 4- what are following disadvantage of internet usage. 5- how to internet make effect on today misuse on life. 6- contact hires strategies. Long: 1- four hacking tools? 2- Tell me advantage of internet of following. 3- copyright infringement k regarding write down 4 four copyright issue. 4- what is products liability and negligence according to software security with one example of each?</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

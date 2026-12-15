@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/finalterm-reviews/cs403" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS403 Finalterm Reviews — 86 Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="86 CS403 — Database Management Systems finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS403 finalterm paper." />
+    <meta name="keywords" content="cs403 finalterm review, cs403 paper review, vu cs403 finalterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs403" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs403" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS403 Finalterm Reviews — 86 Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="86 CS403 — Database Management Systems finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS403 finalterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/finalterm-reviews/cs403" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS403 Finalterm Reviews — 86 Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="86 CS403 — Database Management Systems finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS403 finalterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs403#webpage",
+      "url": "https://study.mihora.tech/finalterm-reviews/cs403",
+      "name": "CS403 Finalterm Reviews — 86 Paper Reviews | MIHORA VU",
+      "description": "86 CS403 — Database Management Systems finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS403 finalterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs403#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS403 Finalterm Reviews — 86 Paper Reviews",
+          "item": "https://study.mihora.tech/finalterm-reviews/cs403"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs403#reviews",
+      "name": "CS403 — Database Management Systems Finalterm Reviews",
+      "numberOfItems": 86,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CS403 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS403 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS403 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "CS403 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "CS403 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "CS403 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "CS403 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "CS403 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "CS403 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "CS403 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "CS403 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "CS403 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "CS403 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "CS403 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "CS403 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "CS403 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "CS403 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "CS403 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "CS403 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "CS403 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BC6a7cit.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BiHWUI8p.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS403 Finalterm Reviews — 86 Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/finalterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Finalterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS403 — Database Management Systems Finalterm Reviews</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          86 finalterm paper reviews for CS403, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 1</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper boht hi zayada conceptual tha mcqs to tough hi the 2,3 mcqs SQL se related the 2,3 mai correct
+statement btani thi diye gai sentax k hisab se baki mcqs theory se related the Transaction se related bhi
+tha ek Subjective: Short question theory wale the 1.Transaction k Duran Kon Kon se difficulties ati hai wo
+btani thi 2.SQL96 is type ka question tha k ye kis query se related hai 3.Diye gai table mai SQL ki help se
+column add krna tha Long Question. Almost 3no long SQL query wale the 2 long Create view se related
+the aor 1 long mai table main se teacher names aor city batani thi jo Lahore aor Peshawar se belong krti
+hai Mere hisab se to paper tough tha. Baki Best Of Luck.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 2</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Sarey mcqs Vu gate k video m sa YouTube pr search kre cs403 p vu gate 9 mint k video ha jis m 23 mcqs
+ha ur 5 question same to same 16 mcqs tha ur question m 4 same tha bass thorey s statement change thi
+bass wo kr lain achy s</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 3</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">📌 MCQS mobiz knowledge wali video sy 4-5 ay thy 🔶 SHORT QUESTIONS: 1️⃣. Three Index
+classification 2️⃣. SQL query wala tha 3️⃣. Yeh b SQL query wala tha 4️⃣. relation diya va tha :
+ORDER(orderID, customerId, customerNAME) • orderid ---&gt; customerId • customerId---&gt; customerName
+yeh 3NF may ni h iss may btana tha k kon sa attribute remove ho k new table 🔶 LONG QUESTIONS: 1️⃣.
+yeh he screenshot wala aya may jy ga . Reason b btani thi tha(Handouts page # 310) 2️⃣. index create
+krna tha 3️⃣. ayk scenario diya va tha btana tha k • iss may kon si database design technique use hori • or
+iss ka second part yaad ni</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 4</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper theek tha handouts ma sa he tha mcqs handouts ma sa tha iqra ki video kro 10+ mcqs aii tha or
+Baki handouts ma sa tha orr short 2nd normalization wala tha or isolation Wala tha short correct incorrect
+Batana tha or view ki query thi or long ma form ka bara ma true false tha or long ma query Wala question
+tha mcqs zayada tar last Wala lectures ma sa tha or short long query or normal form sa tha kst ka lectures
+lo InshAllah paper acha hojai ga query ki practice lazmi krna muja to query Bhool Gai thii mera to itna acha
+paper nhi hova Baki apak Liya Mari Dua ha sab acha paper hojai</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 5</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was totally conceptual MCQS were mostly come from past papers Question: Create index query
+Attributes and Relations were given all u need is to find FDs An SQL query is given u need to fetch a
+specific Attributes and tuples according to the SQL query</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 6</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">al mcqs were conceptual from handout in given screenshot they ask what type of concurrency is this the
+same table was given in paper Q: List down the simple two type of disk Ans: Hard Disk Drives (HDDs) and
+Solid-State Drive (SSDs) one Q: related to the view of salary with and age between 35-45 and aslo do with
+the deptno in the arrange way Q: was to update the salary from employee table to Decimal(10,2)
+Q:&quot;replication is applicable in a environment where changes are made frequently&quot; is this statement correct
+or incorrect Justify your ans.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 7</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs were from Hadi files and paste paper or handout main sa tha easy tha boht or queries sa related 9 sa
+10 mcqs tha Subjective Short question main ak table dia first a normal form apply karni thi ak indexes ka
+point batana tha or ak table create Karna ki do approaches likhni thi Long question Ak query likhni thi Or
+dusra main query thi us ki according table banana tha table given us main Kuch changes Karna tha so
+overall paper was easy and manageable</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 8</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQS : deadlock, transitions , Normal form ,SQL Query, views, index in sab kay syntex yad karna achy
+say long question ek aya that deadlock mey say unho nay poori hi example handouts me say utha kay di
+thi kay ye bato ko sa deadlock transition error wo question page no 310 per ha uncommitted update
+problem wala tha ek aya tha sql may say name wo selct karna that jis ky start mey DR. aye . ek question
+me iew create karna that or ek me index create karna tha.ek long question unho nay diya that or kha tha
+kayagar to ye 2nd normal form ha to is ko 3rd me convert karo or agar1st me ha to is ko 2nd me yani jis
+normal form me ha us say above normal form me convert karo</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 9</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs from handouts short Question : 1-Row ID component ? 2-when &quot;write&quot; sequence transaction
+executed ,where entry is placed? 3-sql query. 4-Normalization long Question : 1- create view from given sql
+query. 2-sql is given you need to make resultant table. 3-date types in sql table (attribute) are given.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQS mix thy na mushkil na easy ma ny past papers sy kiy thy un ma sy 3 4 ayy thy bss short query likhni
+thi select ki or ik or view create krna tha ik transaction prevention technique likhni thi long question 2 long
+scenario based thi ik indexed sequential key define krni thi baqi yaad nahi</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 11</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper is na ziada mushkil tha na ziada easy agar AP ne handouts past papers mcqs kiye hai to mcqs ka
+concept to 80 percent clear hai Question me file organization ki type ke name the Relation btana SQL
+query ke ke ye 1NF ya 2NF Delete ki query likhni thi insert ki likhni thi select ki Aik question tha ke select ko
+use kr ke SQL query likhe Long question Redone aur ignore ye 3 column match the Table dia tha aur kaha
+tha delete query di hai btaye ke baaqi is table me kia bacha aise hi insert query ka b btana tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 12</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS403-DBMS | 8 Aug 2025 &gt; Khizar Hijazi MCQs were mostly from the second half of the syllabus and the
+subjective part mainly consisted of SQL queries. Short: 1. A table was given with multiple columns. The
+task was to add one column and drop another using SQL queries. 2. A statement related to serializable
+schedules was provided. The question asked whether the statement was correct or incorrect. If incorrect,
+the correct version had to be written. 3. A table was given, and the task was to display one of its attributes
+(columns) using an SQL command. 4. A student table was given, and a view had to be created showing
+student IDs in ascending order. 5. There was a question asking about the two types of disks. 6. There was
+a question asking about the key properties of indexes. Long: 7. Atable with several attributes was given,
+and the data types had to be written using the given options. 8. A scenario was given where a database
+programmer defined a &quot;cgpa&quot; attribute using LONG INT. Based on database field definition rules, the
+following questions had to be answered: 1. Does it consume less memory? 2. Does it improve data
+integrity? 3. Does it support all CGPA-related operations? 9. There was a table named StudentTable (stuid,
+stuname, sem, total-sem-marks), and the task was to show all students whose total marks were higher
+than the class average. 10. A table related to project names with employee-related attributes was given.
+The task was to create a view showing employee ID and project name for employees who belong to
+Islamabad</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 13</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Aslaam o alaikum CS403 07 August 8 am Mcqs From these topics; SQL Indexes Deadlock View
+Partitioning Transcation Concurrence Joins especially one mcqs of Cross Join Questions From these
+topics; SQl queries Inference rules Normal form Horizontal partioning types Types of views? SQl table is
+which type of view? 2 columns thy js m Log file etc ko doosry columns ki equivalent value s match krn tha
+Jo students current/original paper files ya daily paper information lena chahtay hain, wo foran hamaray
+WhatsApp Channel/Group ko join kar lein.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 14</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: Paper easy tha Paper almost Sara past papers sy aya tha sir ray Afzal ,mobiz knowledge, Ms
+creative platform, Vu iqra zone etc ki preparation videos sy repeat hua tha Practical k liye kst learning ki
+labs achy sy prh lyn Ar queries mcqs+ subjective k liye achy sy kryn Sara paper is ma sy ata he &gt; Mostly
+paper queries normalization sy aya tha &gt; Locking types ar modes Jo students current/original paper files ya
+daily paper information lena chahtay hain, wo foran hamaray WhatsApp Channel/Group ko join kar lein.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 15</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Date | Day : ‍7 August Time: 12:00pm ‍Subject: ‍cs403 Questions ‍: Paper easy tha Paper almost Sara past
+papers sy aya tha sir ray Afzal ,mobiz knowledge, Ms creative platform, Vu iqra zone etc ki preparation
+videos sy repeat hua tha Practical k liye kst learning ki labs achy sy prh lyn Ar queries mcqs+ subjective k
+liye achy sy kryn Sara paper is ma sy ata he &gt; Mostly paper queries normalization sy aya tha &gt; Locking
+types ar modes</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 16</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs403(8am) MCQs..kuch prep videos sy kuch theory sy but overall easy thy kuch 4 5 tough thy Short
+question… Queries thy 3…1 table tha match jismy properties of transactions match krni thi 1 Locks me tha
+question wo ni yad Or 1 table tha usko 1NF me convert krna tha Long…..1 query likhni thi Or 1 query ki
+Output likhni thi or 1 Table tha unko match krna tha or 1 kafi difficult tha tha unho ny 1 table dia tha wo 2nd
+normal form me tha usy 1NF me convert krna tha but terms or conditions hi 5 batai hoi thi k smj hi ni
+aya…   😊 Jo students current/original paper files ya daily paper information lena chahtay hain, wo foran
+hamaray WhatsApp Channel/Group ko join kar lein.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 17</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper easy nhi tha sary mcqs bht difficult tha 40 main sa Sirf 5,6 past paper k tha just Short main zayada
+ter 3 question as incorrect form ya correct form hai ya nhi pochy hya tha text jis main sa aik text based ko
+graphical user interface k sath compare Kiya hya tha…. Serialization k baray main tha k wo interleaved
+groups banati k nhi….. Aur aik Replication pr tha k yh change hta environment main yh Kam krta
+statements yh given thi shi batani thi k shi ya galat hai… Classification of index k names tha Long question:
+1. Aik tha table ka is main courses k name ko compress krna tha 2. Aik SQL query given thi with table
+executive k bd ka result batana tha 3. Aik SQL query likhni thi student aur patient k related this in unique
+index form</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 18</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">PAPER CS403 TIME : 8:00 AM DATE: 1 AUGUST PAPER WAS OVERALL EASY MAIN THING IS SQL
+
+……..   👀🤌🏻 MOSTLY SARI SHORT LONG MEI SQL KI QUERIES THEEN SHAPAK SHAPAK AIK QS
+THA OSMEI BTANA THA KE KONSI NORMAL FORM MEI HAI TABLE YE AUR OSKO ONE STEP BACK
+NORMAL FORM MEI CONVERT KRNA THA AUR AIK TRUE FALSE WALA THA OSMEI STATEMENTS
+DI THI WO BTANA THA KE TRUE YA FALSE FORMS RELATED THA PHYSICAL STORAGE
+CLASSIFICATION THEE AIK SHORT YE THA PROBLEMS DUE TO CONCURRENCY ACCESS
+PROPERTIES OF TRANSACTION MANAGEMENT BAQI APLOG HANDOUTS KRLO SB OSI MEI SE
+THY   🤌🏻</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 19</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short Questions: oSQL Queries to fetch user data. oQuery syntax correction. Long Questions: oCreate a
+Unique Index query. oNormalization: Convert a table from 1NF to 2NF. MCQs: Mostly SQL queries par
+based thay.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 20</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS403 Paper kafi mushkil thaa sary sql codes thy long short question mey Mcgqs easy thyy or sary
+handouts sey cover ho gey thyy Short long k leay interface rule Sql code lazmi cover kry</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 21</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs403 Mostly Megs handouts mn sy thy Short Correct and incorrect statement Sql code Long SQL code
+and entities Table View code</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 22</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs handouts, lectures 35-45 key; short on SELECT query given table/columns, normal form present, concurrent-access problem from table, file organisations; long on transaction properties plus terminate command, column data types, SQL query; lectures 25-31 queries flagged.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 23</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy-moderate, MCQs handouts/past, subjective conceptual; important MCQs deadlock, semaphore, paging, scheduling algorithms, virtual memory, process synchronization, memory management, disk scheduling; short deadlock conditions, semaphore, paging; long process scheduling, memory management, deadlock prevention/avoidance.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 24</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">(2nd entry) Examiner loves Transaction and SQL/SQL views, almost every question touched these; some MCQs/short from dependencies/normal form.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 25</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short replication statement correct/incorrect justify (frequent changes environment); SQL display column1/column2 from table; RAID level 1 no data lost statement correct/incorrect justify; SQL create view from given table. Long SQL display column1 upper, column2 lower, column3 length; ACID properties names plus commands to terminate DBMS transactions; convert 1NF to 2NF given table. MCQs mostly handouts almost all lectures.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 26</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Very easy (Roman Urdu summarised); SQL queries in MCQs and shorts, normalization MCQs; more SQL queries, prepare/understand SQL; author did Moaaz file, paper repeated.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 27</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">SQL tasks: given table find IDs/Departments where Dept CS OR MGT and Salary BETWEEN given range (salary range query topic); query employees Lahore or Peshawar. Design: ERD to relational mapping rules detailed diagram; normalization 2NF to 3NF similar Lab9; column matching SQL Server installation Lab1; scenario identify attributes Panshop order.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 28</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short SQL fetch user data, query syntax correction. Long Unique Index query, Normalization 1NF to 2NF. MCQs mostly SQL queries (Roman Urdu summarised).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 29</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs mostly handouts; short correct/incorrect statement, SQL code; long SQL code and entities, table, view code.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 30</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">(2nd entry) Paper quite difficult, all SQL codes long/short; MCQs easy all handouts covered; short/long interface rule; SQL code must cover. (Roman Urdu summarised)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy, almost all past papers; prep videos repeated; practical KST labs; queries in MCQs plus subjective; mostly normalization; locking types/modes.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 32</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs some prep videos some theory, overall easy, 4–5 tough. Short: 3 queries; 1 table match transaction properties; 1 locks question not recalled; 1 table convert to 1NF. Long: 1 write query; 1 query output; 1 table match; 1 difficult table in 2NF convert to 1NF but terms/conditions 5 explained unclearly.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 33</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper overall easy, main thing SQL; mostly short/long SQL queries; one question tell which normal form table is in and convert one step back; one true/false statements related to forms; physical storage classification short; problems due to concurrency access; properties of transaction management; rest handouts all from there.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 34</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">SQL CRUD, normalization/denormalization, ERD/cardinality, keys, ACID, indexing, joins.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 35</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Indexing, SQL, normal forms, transactions, locking, ER, hashing, views, deadlock.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 36</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Conceptual tough paper claim. MCQ: SQL-related items (2-3), correct-statement-by-syntax items (2-3), theory items rest, transaction item (1). Long: SQL-query questions (almost all 3), create-view questions (2), teacher-name plus city-filter query (given cities). Short: transaction difficulties topic, SQL96-type query identification, add column in given table via SQL topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 37</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: most MCQs from named short video claim (23 MCQs in video; 16 appeared per reviewer). Short: 4 questions same source claim. Tip: statement changes in a few items claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 38</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: named preparation-video source claim (4-5 MCQs). Long: handout-page long topic, create-index topic, scenario database-design-technique identification topic. Short: three index classifications topic, SQL-query topics (2), given relation FD topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 39</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Handout-based paper claim. MCQ: handouts claim, many MCQs from named video claim, late-lecture majority claim. Long: form-related true/false topic, query question topic. Short: second-normal-form topic, isolation topic, correct/incorrect identification topic, view-query topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 40</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Totally conceptual. MCQ: past-paper majority claim. Short: create-index query topic, given attributes/relations find-FDs topic, given SQL query fetch-specific-attributes-and-tuples topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 41</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: handouts claim; screenshot-table concurrency-type identification MCQ; replication-applicability statement topic. Short: two simple disk types list topic, salary-view query (given age range and department ordering), salary update to given decimal type topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 42</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: named files plus past-papers/handouts source claim; 9-10 query-related MCQs per reviewer. Long: query-writing topic, query-based table-build plus given-table changes topic. Short: given table apply first normal form topic, index purpose topic, table-create two approaches topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 43</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: mix neither difficult nor easy claim; few past-paper items per reviewer. Long: scenario-based longs (2), indexed sequential key define topic. Short: short select query writing topic, view create topic, transaction prevention technique topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 44</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: handouts claim. Long: create view from given SQL query topic, given SQL make resultant table topic, date types in SQL table attributes topic. Short: Row ID component topic, write-sequence log entry placement topic, SQL query topic, normalization topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 45</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ generic categories only: deadlock, transitions, normal form, SQL query, views, index topics. Long: deadlock handout example (uncommitted-update problem) topic, normal-form conversion (given form to next form). Short: name-prefix select query (given prefix), view create topic, index create topic. Tip: syntax-memorization for those MCQ topics claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 46</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Moderate paper claim. MCQ: file-organization type names topic. Long: redo/ignore column-match topic, delete-query remaining-table topic (given table), insert-query remaining-rows topic (given table). Short: relation given classify 1NF/2NF via SQL-query topic, delete query writing topic, insert query writing topic, select query writing topics (2).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 47</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: query MCQs topic. Long: normalization topic, queries topic. Short: locking types topic, locking modes topic. Tips: easy paper claim; past-papers plus named channels/files source claim; practical labs well-read tip; query MCQs+subjective well-prepare tip; mostly queries+normalization tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 48</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: easy handouts-covered claim. Long: interface-rule topic, SQL-codes topic. Short: interface-rule topic, SQL-codes topic. Tips: difficult paper claim; SQL-code coverage must tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 49</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: correct/incorrect statement topic. Long: SQL-code and entities topic, table topic, view-code topic. Short: SQL-code topic. Tip: named handouts source claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 50</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: mostly SQL-queries-based claim. Long: create-unique-index query topic, normalization 1NF-to-2NF conversion topic. Short: SQL queries to fetch user data topic, query syntax correction topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 51</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">SQL-tasks listing. MCQ: column-matching re SQL Server installation process from named lab topic. Long: given-table ID/department filter query (given department/salary conditions), ERD-to-relational conversion using mapping rules topic, normalization 2NF-to-3NF conversion topic. Short: employees-from-cities query (given cities), order-scenario attribute identification topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 52</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: true/false statements re normal forms topic. Long: SQL queries topic. Short: SQL queries; table normalization identify form + convert one step back topic; physical storage classification; problems due to concurrency access; properties of transaction management topics. Tips: overall easy claim; SQL-heavy paper tip; mostly SQL queries in short/long claim; handouts tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 53</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: few past-paper MCQs per reviewer; difficult MCQs claim. Long: course-name compression in given table topic, given SQL query result-table topic, unique-index query writing (given entities). Short: several correct/incorrect-form items; text-based vs graphical-interface comparison topic; serialization interleaving statement topic; replication statement-truth topic; classification of index names topic. Tip: difficult/not-easy claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 54</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: named preparation videos plus theory mix, overall easy, few tough MCQs per reviewer. Long: query writing; query output; table matching task; 2NF-to-1NF conversion (given conditions). Short: several queries; table match transaction-properties topic; locks question topic; table convert to 1NF topic. Tips: prep-video/theory mix claim; files-contact tip (details not reproduced).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 55</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Duplicate listing of review 12 (same query MCQs, normalization long, locking types/modes shorts; expanded source tips) — counted separately, flagged. Tips: easy paper claim; past-papers/named channels source claim; practical labs well-read tip; query MCQs+subjective prepare tip; queries+normalization majority tip; files-contact tip (details not reproduced).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 56</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ generic categories only: SQL, indexes, deadlock, view, partitioning, transaction, concurrency, joins topics. Short: SQL queries; inference rules; normal form; horizontal partitioning types; view types topic; log-file column matching topic (given log file). Tip: files-contact tip (details not reproduced).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 57</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: second-half syllabus majority claim. Long: given-table attribute data-types task; scenario attribute-type task; given-table display-attribute task; given-table view creation task. Short: table add/drop column via SQL topic; serializable schedule statement topic; table display-one-attribute via SQL command topic; student-table view ascending-order IDs topic; two disk types topic; index key-properties topic. Tip: second-half MCQs plus SQL-heavy subjective claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 58</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title-only (handoff summary mention; full review text truncated in transcript): CS403 Spring 2026 playlist item, already counted</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 59</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS403 finalterm: CS403/CS403P Lectures 01-45 highlighted handouts, MCQs, short/long with coding</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 60</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: CS403 final-term subject playlist (9 videos)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 61</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final Term Current Paper Spring 2023 SQL knowledge easily solve paper</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 62</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final Term Latest Papers primary key queries table</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 63</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final Term Past Papers Solved MCQs browser-based forms Web-based Forms HTML scripting Front Page optical disk CD ROM WORM</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 64</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final Term Solved MCQs supplement DFD component relationship external entities logical data independence conceptual schema</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 65</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: CS403 Final Term Highlighted Solved MCQs database fundamentals partial</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 66</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS403 Final Term Preparation 2024: concurrency control part of ___ (database/transaction/deadlock management)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 67</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: CS403 top video counted detail done</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 68</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: mostly handouts lectures 35-45 important; Subjective Short: SQL query table/columns SELECT; table given normal form identify; concurrent access problems table p308 identify problem; file organization. Long: transaction properties names + command to terminate transaction; table columns data types; SQL query write. Lectures 25-31 queries important.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 69</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective important: Deadlock, Semaphore, Paging, Scheduling Algorithms, Virtual Memory, Process Synchronization, Memory Management, Disk Scheduling; Subjective Short: Deadlock Conditions, Semaphore, Paging. Long: Process Scheduling, Memory Management, Deadlock Prevention/Avoidance.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 70</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective/Subjective: examiner loves Transaction and SQL and SQL views almost every question; some MCQs/short dependencies or Normal form.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 71</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: MCQs mostly handouts covered almost all lectures; Subjective Short: &quot;replication applicable environment changes frequently&quot; correct/incorrect justify; SQL query display colum1,column2 from table_name; &quot;at Raid level1 no data lost&quot; correct/incorrect justify; SQL query create view (table given). Long: SQL query display column1 upper, column2 lower, column3 length; name ACID properties; commands terminate DBMS transactions; convert 1NF into 2NF table given.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 72</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: MCQs SQL queries, normalization related MCQs; Subjective Short also SQL queries; paper easy mostly SQL queries; reviewer prepared from a file, paper repeat.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 73</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: not specified; Subjective: SQL tasks Dept CS/MGT salary 40-90k IDs/Departments; employees Lahore/Peshawar query. ERD to relational mapping; 2NF to 3NF; SQL Server installation column matching Lab1; Panshop order attributes scenario.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 74</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: MCQs mostly SQL queries; Subjective Short: SQL Queries fetch user data; Query syntax correction. Long: Create Unique Index query; Normalization Convert 1NF to 2NF.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 75</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: Mostly Megs handouts; Subjective Short: correct/incorrect statement; Sql code. Long: SQL code and entities; Table; View code.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 76</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective/Subjective: Paper kafi mushkil thaa sary sql codes thy long short question mey Mcgqs easy thyy or sary handouts sey cover ho gey thyy Short long k leay interface rule Sql code lazmi cover kry (as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 77</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective/Subjective: Date7 August Time12pm Subject cs403 Questions: Paper easy tha Paper almost Sara past papers sy aya tha (sources stripped) Practical k liye labs achy sy prh lyn (generic labs) Ar queries mcqs+ subjective k liye achy sy kryn Sara paper is ma sy ata he &gt; Mostly paper queries normalization sy aya tha &gt; Locking types ar modes (as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 78</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: MCQs kuch prep videos sy kuch theory sy but overall easy thy kuch 4 5 tough thy; Subjective Short: Queries thy 3…1 table tha match jismy properties of transactions match krni thi; 1 Locks me tha question wo ni yad; Or 1 table tha usko 1NF me convert krna tha; Long: 1 query likhni thi; Or 1 query ki Output likhni thi or 1 Table tha unko match krna tha or 1 kafi difficult tha tha unho (truncated as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 79</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective/Subjective: PAPER WAS OVERALL EASY MAIN THING IS SQL; MOSTLY SARI SHORT LONG MEI SQL KI QUERIES THEEN; AIK QS THA OSMEI BTANA THA KE KONSI NORMAL FORM MEI HAI TABLE YE AUR OSKO ONE STEP BACK NORMAL FORM (truncated as written); AUR AIK TRUE FALSE WALA THA OSMEI STATEMENTS DI THI WO BTANA THA KE TRUE YA FALSE FORMS RELATED THA; PHYSICAL STORAGE CLASSIFICATION THEE AIK SHORT YE THA; PROBLEMS DUE TO CONCURRENCY ACCESS; PROPERTIES OF TRANSACTION MANAGEMENT; BAQI APLOG HANDOUTS KRLO SB OSI MEI SE THY (sign-off name stripped).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 80</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: SQL COUNT query; hash function types definitions/names; two basic types of disks; inference rules 2 codes names; deadlock prevention techniques; display all columns student table except address; Subjective: inner join given table; denormalization (2NF-&gt;1NF); disks matching SRAM DRAM RAM WORM; SQL view name/types</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 81</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: mostly 2nd half syllabus not specified topics; Short: add column drop column SQL given table, serializable schedules statement true?, display attribute SQL command given table, Student table view IDs ascending, two types disks, key properties indexes; Long: table attributes data types given operators, cgpa LONG INT scenario 1 less memory? 2 integrity? 3 support operations?, StudentTable (stuid,stuname,sem,total-sem-marks) task truncated, project names employee attributes create… truncated (Read full review truncated remainder, video name stripped)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 82</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: mostly from video (name stripped) not specified; Subjective: short 4 from same video; long 3 SQL programs create… truncated as written “&gt;”</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 83</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective topics: SQL, Indexes, Deadlock, View, Partitioning, Transaction, Concurrence, Joins esp Cross Join; Subjective topics: SQL queries, inference rules, normal form, horizontal partitioning types, types views/SQL table which type view, 2 columns log file match equivalent values (Read full review truncated remainder; mentor quote stripped)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 84</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Topics list as shown on page: SQL/normalization/indexing topics (split not stated)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 85</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Topics list as shown on page: database/SQL topics (split not stated)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS403 Review 86</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). Mcqs from handout, kuch sql query me se tha or kuch conceptual tha. Short Q: create or view ka sql likhna tha, or justify krna tha replication or re hasing k bary ma batana tha k correct hai ya in correct. Long Q: 1 table ma matching krni thi or 1 table ma sql ki database likni thi or 2 sql create krni thi view ki or create ki.</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/finalterm-reviews/cs603" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS603 Finalterm Reviews — 38 Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="38 CS603 — Software Architecture finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS603 finalterm paper." />
+    <meta name="keywords" content="cs603 finalterm review, cs603 paper review, vu cs603 finalterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs603" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs603" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS603 Finalterm Reviews — 38 Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="38 CS603 — Software Architecture finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS603 finalterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/finalterm-reviews/cs603" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS603 Finalterm Reviews — 38 Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="38 CS603 — Software Architecture finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS603 finalterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs603#webpage",
+      "url": "https://study.mihora.tech/finalterm-reviews/cs603",
+      "name": "CS603 Finalterm Reviews — 38 Paper Reviews | MIHORA VU",
+      "description": "38 CS603 — Software Architecture finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS603 finalterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs603#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS603 Finalterm Reviews — 38 Paper Reviews",
+          "item": "https://study.mihora.tech/finalterm-reviews/cs603"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs603#reviews",
+      "name": "CS603 — Software Architecture Finalterm Reviews",
+      "numberOfItems": 38,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CS603 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS603 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS603 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "CS603 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "CS603 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "CS603 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "CS603 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "CS603 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "CS603 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "CS603 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "CS603 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "CS603 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "CS603 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "CS603 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "CS603 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "CS603 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "CS603 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "CS603 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "CS603 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "CS603 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BC6a7cit.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BiHWUI8p.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS603 Finalterm Reviews — 38 Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/finalterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Finalterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS603 — Software Architecture Finalterm Reviews</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          38 finalterm paper reviews for CS603, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 1</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs from handout and few were from past papers Short: Bloater 3 bad smell name 3 method to improve
+testability Artchyecture structure 3 catagories Why developer reluctance refactoring 3 points Ling: Cloud
+computing benefits Scenario: write 4 design principle fit in this scenario Observer,facade,state pattern write
+in correct column according to definations</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 2</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs603 k mery paper m 1 . question tha k why refactoring is useful 2. 4+1 view address to which
+architecture 3. 2 Benefits of consistent navigation architecture ya pattern tha ab confirm ni h 4. 3
+challenges of SOA 5. Allocation is used to mapping between system and non system structure system .
+Write four example of non system structure that depends. 6. Dispensable is a category of bad smell in
+code, identify the different types of dispensables in code from given options. 1. Comments 2. Move method
+3. Extract method 4. Duplicate code 5. Lazy class 6. Abstract class Iska answer 1 ,4 and 5 thy Aur aik
+question tha C&amp;C k structure any 2 Iska answer Client Server aur Pipe filter thy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 3</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">*Objective* ♦️50% past papers waly thy baqi handouts sy thy *Subjective* ♦️Categories of structures in
+architectural design ♦️why make safe refactoring ♦️why developers reluctant to refactor ♦️examples of non-
+software elements ♦️aik statement di thi btana tha knsi web application strategy ha statement ma ye words
+thy (Maintain user, durability, performance overhead, time-expiry ) ♦️1 statement thi architecture structure
+pattern identify krna tha ♦️Architecture address k topic sy tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 4</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">McQ Mam iqba video 19 min 20 sa 24 Short l Question 1. allocation structure type 2. Structure of
+architecture pattern 3. Refactoring 4. Could architecture Long 1.MCV 2. Architecture principles any 4 3.
+Strategy pattern explain Alhumdullah both acha paper hoia special thnk mam iqra 20 plus mcq 2 short 2
+long question aia th mam iqra ki video sa</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 5</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS603 final term current paper 27 july 2026 Time Slot 12pm Objective Mcqs 50% sa zyada as it is ya same
+way ma ess learn with scorpio ka 34 mnutes ka video sa aya , Ya 4 mcqs meray Paper ma aya Thay Jo
+Video ma Mojood nai Hain Scorpio ka, MCQ 2: Both strategy and design patterns are examples of
+________ with delegation. (a) Composition (b) Encapsulation (c) Aggregation (d) Association Correct
+Answer: (a) Composition MCQ 11: At the time of designing phase of web application, you can achieve
+good performance by avoiding unnecessary ________ over the network. (a) Round Trips (b) Throughput
+(c) I/O operations (d) Data fragmentation Correct Answer: (a) Round Trips MCQ 17: Stateful applications
+can provide ________ as compared with stateless applications in the context of Microservice Architecture.
+(a) Better fault tolerance (b) Better performance (c) Worse fault tolerance (d) Worse performance Correct
+Answer: (b) Better performance MCQ 24: Architectural patterns tend to more ________ and focus on
+________ problems. (a) Fine-grained, architectural (b) Coarse- grained, design (c) Coarse-grained,
+architectural (d) Fine-grained, design Correct Answer: (c) Coarse-grained, architectural Subjective
+Questions meray Paper ma ya aya Thay: Q34: Making refactoring is very important and necessary. How
+can we make refactoring safe? Q35: Patterns can be categorized according to the type of architectural
+elements they use. You are required to enlist any two component-and-connector type patterns. Q36: Why
+developers are reluctant to refactor? Enlist any two reasons. Q37: Testability is a measure of how well your
+system or components allow you to create test criteria and execute tests to determine if the criteria are met.
+Write three methods to improve testability of an application. Q38: What are the key factors to consider
+when choosing &quot;Architectural styles&quot; for your application? Q39: As we know that refactoring is the process
+of changing a software system. It does not change the external behavior of the system but improves its
+internal structure. Mention at least four benefits of Refactoring? Q40: Enlist any three challenges faced by
+Service Oriented Architecture? Duaon ma Yaad rekhna .</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 6</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS-603 Final-Papers 2025 Paper # 1 Short Question: 3 name of change preventer 2 name of component
+and controller replace temp with query service-oriented architecture Baqi short yad nhi short…. bcz jo
+attempt kiy wahi yad hein … that i mention Long Question: Name of 5 category of bad smell difference btw
+arcitecture pattern and design pattern ak table tha us m weakness and strongest separate kerny thy…. is
+ky liy ap simply ppts slides y 2 topics yad krlo phir jo lines apko exam m di jay gi un m sy seperate colm m
+
+weakness likhna or seperate m strongest Ak long yad nhi Paper # 2 Short 1- what are two different
+deployment methods available on cloud computing? 2- how can we make refactoring safe? 3- write 3 bad
+smells of change preventers category 4- aik diagram di thi btana tha k iski view type kya hai aur system
+type konsa hai 5- two types of compound and connector type pattern 6- write any two benefits of designing
+a consistent navigation structure of web application. Long 1- bad smells are categorized in 5 different types
+write them. 2- 4+1 view ki diagram di hui thi us mn sy btana tha k in views k viewers kon kon hn. 3- which
+fators influence your choiceof architecture style? 4- key benefits of service oriented architecture. Acha g…
+paper mostly refactoring, patterns types, bad smells, views in topics mn sy tha… Mostly is mn 76 to 150 tkk
+modules ….to wo to achy sy krain….baki apni mrzi …. Coding wgaira wala koi scene ni tha to wo b aap
+skip kr skty hain Overall paper easy thy Paper # 3 Mcq mostly past paper ke files sy ay thy ( Current solved
+subjective by pin2 2023, by black vigo) in 2 files seCQ aye thy… Subjective: Q write difference b/w
+refactoring and performance optimization Q write the characteristices of cloud coumputing Q Object-
+orientation services tha Q IS It Remove Temp with Query yes or no mein answer dina tha or valid reason
+btani the Q Replace Temp with Query Q double basePrice = _quantity * _itemPrice; If (basePrice &gt; 1000)
+Return basePrice * 0.95; Else Return basePrice * 0.98; 2 long question question thy same statement the
+thora sa different the ya the k agr Koi (PVT,LTD) company built kry tu us mein refactoring structure ke kon
+kon se polices apply hun ge [7:34 AM, 8/5/2025] Virtual University (Helping Zone Academy): Cs603 paper
+easy tha refactoring m se long or short mcqs b aaye they Mcqs sarey statements waley they files m se
+baseline or candidate difference long m tha Isk ilawa short m structure types name they or aik code tha
+jisko refactor krna tha or explain b krna tha Polymorphism method se short tha Disadvantages of
+redecorating</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 7</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs603 10 Am: Mcqs all from handouts, Shorts: Diff between Refactoring and optimization, or duplicated
+code ka btana tha kon kon se hn, open layer ka btana tha, Longs: 4+1 view wala tha name btane thay, 3
+Benefits of correct exception handling, key aspect architectural Style k btane thay. Note: Mcqs+shorts+long
+kafi hd tk 2 Yt videos se aye thay jis k link ye hain: 1&gt; https://youtu.be/aTBFXbjDuqE?
+si=0Em0s8r0xYcT8ZYG 2&gt; https://youtu.be/y-OwXBUmAJU? si=zGXzENH76Te0hs5d Paper 2 Cs603 final
+term paper Mcqs ppts Sy thy Na boht easy thy na boht mushkil Short questions 3 properties of system at
+run time Benefits of refactoring To improve availability of system in cloud computing 2 points write krny thy
+Long question Ak code given tha extract method Sy refactor krna tha aur steps likhny</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 8</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: ‍3 properties of run time 2 questions from the *Refactoring topic and also mcqs from this topic
+and from cloud computing 1 long and mcqs And cs603p Code thy all questions about writing the code in c
+
+and 1 question about java .</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 9</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper: Cs603 Timing: 4:30pm Kuch mcq file sy aye thy aur kuch handouts sy.. Subjective:       👈🏻 Short
+question: 1. Martin fowler has divided the known twenty two bad smells into five categories and &quot; Service
+Oriented&quot; is one of them. 2. Briefly define cloud computing. 3. Enlist at least four uses of software
+architecture patterns? 4. Write two allocation type patterns.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs 50% past rest handouts; subjective on architectural design structure categories, safe refactoring why, developer reluctance, non-software elements examples, identifying web-app strategy from keywords (maintain user/durability/performance overhead/time-expiry), identifying architecture pattern from statement, architecture address topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 11</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective entirely from one file (author shares); subjective short two cloud deployment methods, make refactoring safe, 3 bad smells of change-preventers category, diagram view type plus system type, two compound/connector pattern types, two benefits of consistent navigation structure; long bad smells in 5 categories, 4+1 view diagram viewers per view, factors influencing architecture-style choice, key SOA benefits; mostly refactoring/patterns/bad smells/views, modules 76-150 advised, coding can be skipped, easy.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 12</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy. Refactoring long plus short plus MCQs; MCQs all statements from files; baseline vs candidate difference long; structure types names short; code to refactor plus explain; polymorphism method short; disadvantages of redecorating.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 13</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Handout MCQs plus few past-papers MCQs claim; cloud computing benefits, scenario four design principles fit, three named patterns column-matching longs; named bad smell names, improve testability methods, architecture structure categories, developer reluctance to refactor shorts; prepare concepts definitions differences tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 14</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Bad smell dispensable types MCQs, two named structure types MCQs; why refactoring is useful, four-plus-one view architecture address, consistent navigation architecture benefits, service-oriented challenges, allocation mapping system/non-system examples shorts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 15</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Half past-papers rest handouts MCQs claim; categories of structures, make refactoring safe why, why developers reluctant to refactor, non-software elements examples, given statement web application strategy identification, given statement architecture structure pattern identification, architecture address topic shorts; half-past-papers/rest-handouts tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 16</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Named video segment MCQs claim (many noted); named pattern abbreviation, architecture principles, strategy pattern explain, longs from named video claim longs; allocation structure type, structure of architecture pattern, refactoring, cloud architecture, shorts from named video claim shorts; thanks to named video tip; named video MCQs/shorts/longs source tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 17</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Over half same MCQs from named video claim; strategy and design patterns delegation examples, web application designing phase performance avoiding unnecessary, stateful vs stateless applications context, architectural patterns tend to focus on problems MCQs; make refactoring safe how, patterns categorized by architectural elements, developer reluctance reasons, testability definition, choosing architectural styles key factors, refactoring external behavior statement, service-oriented challenges shorts; named-video MCQs tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 18</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing: header listing (timing not reproduced); some MCQs from file some from handouts source claim; bad smells categories, cloud computing definition, software architecture patterns uses, allocation type patterns shorts; file-plus-handouts MCQs tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 19</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing, practical-variant-context (practical code text filed CS603): refactoring MCQs topic, cloud computing MCQs topic; cloud computing long topic; run time properties, refactoring topic questions, code writing shorts (languages/code not reproduced), named language question short; practical-course related tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 20</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing: header listing (time not reproduced); all MCQs from handouts claim, slides MCQs topics; four-plus-one view names, correct exception handling benefits, key aspect architectural style, given code extract-method refactor plus steps (code not reproduced) longs; refactoring vs optimization difference, duplicated code types, open layer explain, system at run time properties, refactoring benefits, cloud availability improvement points shorts; named videos MCQs/shorts/longs source tip; neither easy nor difficult tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 21</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored list-type older listing: header listing (paper number not reproduced); mostly past-paper files MCQs claim, all statement-based MCQs from files claim; bad smell categories names, architecture pattern vs design pattern difference, given table weakness/strongest separation, bad smells categorized types write (same topic within listing as first long), four-plus-one view diagram viewers identification, factors influencing architecture style choice, service-oriented key benefits, given company refactoring structure policies, baseline vs candidate difference longs; change preventer names, component and controller names, replace temp with query, service-oriented architecture, two cloud deployment methods, make refactoring safe, change preventers category bad smells, given diagram view type and system type identification, compound and connector type pattern types, consistent navigation structure benefits, refactoring vs performance optimization difference, cloud computing characteristics, object-orientation services, remove temp with query yes/no valid reason, replace temp with query (same within listing as earlier replace-temp short), given code snippet (code not reproduced), structure types names, given code refactor plus explain (code not reproduced), polymorphism method, redecorating disadvantages shorts; slides two topics memorize tip; mostly refactoring/patterns/bad smells/views tip; named module range prepare tip; coding skippable tip; overall easy tip; refactoring easy tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 22 · 2026-07-29</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS603 finalterm exam review (29 July 2026). MCQs conceptual. Questions: reflection problem (3 marks), safe refactoring (3), 4+1 model (3), cloud computing efficiency (3), Preserver/State/Facade (5), website design strategy (5), architecture structure (5), layered structure conceptual (5).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 23</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title-only (handoff summary mention; full review text truncated in transcript): CS603 new entry</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 24</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title-only (handoff summary mention; full review text truncated in transcript): CS603 new entry; counted CS603 video detail upgrade also noted at context 1370263</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 25</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">final term current paper 2026 Short refactoring problems architecture type weakness strength cofactors software architecture user data durable secure client questions</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 26</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title-only (handoff summary mention; full review text truncated in transcript): CS603 already-counted video (1.4k-view tile opened as this counted video)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 27</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS603 finalterm: Topics 77-80 final</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 28</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS603 finalterm: final preparation</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 29</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: CS603 final-term subject playlist (14 videos)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 30</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final Term Paper Solved 2026 MVC Model View Controller architecture bridge goal concrete system</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: 50% past papers rest handouts no topics; Subjective: categories structures in architectural design; why safe refactoring; why developers reluctant to refactor; examples of non-software elements; statement identify web application strategy (maintain user, durability, performance overhead, time-expiry); statement identify architecture structure pattern; architecture address topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 32</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: objective whole from 1 file; Subjective Short: two different deployment methods cloud; make refactoring safe; 3 bad smells change preventers; diagram view type + system type; two types compound and connector type pattern; two benefits consistent navigation structure web app. Long: bad smells categorized 5 types write; 4+1 view diagram viewers of views; factors influence architecture style choice; key benefits service oriented architecture; paper mostly refactoring/patterns/bad smells/views modules76-150; no coding; objective 100% file, subjective ~40% file.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 33</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: Mcqs sarey statements waley files m se; Subjective: paper easy refactoring long/short mcqs; baseline or candidate difference long m tha; short m structure types name they or aik code tha jisko refactor krna tha or explain b krn; Polymorphism method se short tha; Disadvantages of redecorating (as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 34</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Combined two papers in one entry: Paper1 MCQs all handouts topics not specified, Short Diff Refactoring vs optimization or duplicate; Paper2 MCQs PPTs topics not specified, Short 3 properties system run time, Benefits refactoring, improve availability cloud 2 points; Long code given extract method refactor steps</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 35</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Topics: 3 properties run time, 2 questions Refactoring topic mcqs from this and cloud computing 1 long mcqs; CS603P code C and 1 Java (objective/subjective split not stated)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 36 · 2026-07-30</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">50% MCQs from past papers, rest handouts; subjective: categories of structures in architectural design (truncated in source)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 37</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). Mcqs from both ppts slide and current paper. Short Question: 3 name of change preventer, 2 name of component and controller, replace temp with query, service-oriented architecture. Baqi short yad nhi, jo attempt kiy wahi yad hein. Long Question: Name of 5 category of bad smell, difference between architecture pattern and design pattern, ek table tha us m weakness and strongest separate kerny thy, is ky liy ap simply ppts slides y 2 topics yad krlo phir jo lines apko exam m di jay gi un m sy separate column m weakness likhna or separate m strongest. Ek long yad nhi</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS603 Review 38 · 2025-08-04</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">paper easy tha, refactoring m se long or short mcqs b aaye they. Mcqs sarey statements waley they files m se, baseline or candidate difference long m tha. Isk ilawa short m structure types name they or aik code tha jisko refactor krna tha or explain b krna tha. Polymorphism method se short tha. Disadvantages of redecorating.</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

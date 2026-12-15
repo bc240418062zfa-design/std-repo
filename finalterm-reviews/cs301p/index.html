@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/finalterm-reviews/cs301p" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS301P Finalterm Reviews — 80 Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="80 CS301P finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS301P finalterm paper." />
+    <meta name="keywords" content="cs301p finalterm review, cs301p paper review, vu cs301p finalterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs301p" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs301p" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS301P Finalterm Reviews — 80 Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="80 CS301P finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS301P finalterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/finalterm-reviews/cs301p" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS301P Finalterm Reviews — 80 Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="80 CS301P finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS301P finalterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs301p#webpage",
+      "url": "https://study.mihora.tech/finalterm-reviews/cs301p",
+      "name": "CS301P Finalterm Reviews — 80 Paper Reviews | MIHORA VU",
+      "description": "80 CS301P finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS301P finalterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs301p#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS301P Finalterm Reviews — 80 Paper Reviews",
+          "item": "https://study.mihora.tech/finalterm-reviews/cs301p"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs301p#reviews",
+      "name": "CS301P Finalterm Reviews",
+      "numberOfItems": 80,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CS301P Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS301P Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS301P Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "CS301P Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "CS301P Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "CS301P Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "CS301P Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "CS301P Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "CS301P Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "CS301P Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "CS301P Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "CS301P Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "CS301P Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "CS301P Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "CS301P Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "CS301P Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "CS301P Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "CS301P Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "CS301P Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "CS301P Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BC6a7cit.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BiHWUI8p.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS301P Finalterm Reviews — 80 Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/finalterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Finalterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS301P Finalterm Reviews</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          80 finalterm paper reviews for CS301P, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 1</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">: --- ### *MCQs with Correct Answers* #### *1. Data Structure - Memory* *Q: Linked list kis type ki
+memory allocation hai?* A. Static Memory Allocation B. *Dynamic Memory Allocation*        ✅ C. Contiguous
+Memory Allocation D. None _Wajah: Linked list mein nodes runtime pe `malloc/new` se bante hain_ ####
+*2. String Functions* *Q: String ko compare karne ke liye konsa built-in function use hota hai?* A. compstr()
+B. *strcmp()* ✅ C. strcomp() D. compare() _Wajah: C/C++ mein `strcmp()` standard hai. `compstr()` naam
+ka koi func nahi_ #### *3. Hashing* *Q: In hashing the size of table is actually the size of ___ ?* A.
+External Memory B. *Internal Array/Bucket* ✅ C. Linked List D. None _Wajah: Hash table ka size =
+internal array jisme data store hota hai_ #### *4. Sorting Algorithm* *Q: In sorting algorithms, which is the
+most effective when almost everything is already sorted?* A. Selection Sort B. Merge Sort C. Bubble Sort
+D. *Insertion Sort*   ✅ _Wajah: Insertion sort best hai for &quot;nearly sorted&quot; data. O(n) ho jata hai_ #### *5.
+Stack/Queue* *Q: `isempty()` kia check karta hai?* A. Head B. Tail C. *Whether stack/queue is empty or
+not*✅ D. Size _Wajah: `isempty()` = true agar koi element nahi hai_ #### *6. Huffman Encoding* *Q: In
+Huffman encoding, 0 is assigned to?* A. *Left* ✅ B. Right C. Root D. Leaf _Note: Convention hai. Kuch
+books mein Right bhi use karte hain, but VU mein *Left = 0, Right = 1* parhaya jata hai_ #### *7. Heap -
+Percolate Down* *Q: Percolate down ka aim kia hai?* A. Insert element at top B. *Restore heap property
+after deletion* ✅ C. Increase height D. None _Wajah: Jab root delete ho to heap property wapis lane ke
+liye percolate down karte hain_ #### *8. Set - Union* *Q: New set name of union(6, 7) ?* A. 6 union 7 B. 6
+and 7 C. *6* D. *7* E. *{6, 7}* ✅ _Option mein `{6, 7}` nahi hai to dono alag elements hain. Union = {6, 7}_
+#### *9. Union by Height/Size* *Q: The union by height method, which tree is attached to root?* A. More
+leaf with Less leaf B. *Smaller height tree attached to larger height tree* ✅ C. Maximum height to attach to
+min height D. Random _Wajah: Height kam wale ko zyada wale ke neeche attach karte hain_ #### *10.
+AVL Tree Rotations* *Q: AVL Tree: Insert 90, 40, 60, 80, 50, 55, 68. Double Left-Right rotation kab occur
+hoti hai?* A. Jab Left subtree mein Right child heavy ho B. *Jab pehle Left phir Right insertion ho*   ✅ C.
+Jab Right phir Left insertion ho D. None *Q: Double RL rotation kab occur hoti hai?* A. Jab Left phir Right
+insertion ho B. *Jab pehle Right phir Left insertion ho*   ✅ C. Jab dono Left ho D. None --- ### *Quick
+Revision Sheet* Topic Answer **Linked List Memory** Dynamic **String Compare** `strcmp()` **Hash
+Table Size** Internal Array **Best for Nearly Sorted** Insertion Sort **isempty()** Checks if empty
+**Huffman 0** Left **Percolate Down** Restore heap property **Union(6,7)** {6, 7} **Union by Height**
+Small height → Big height **LR Rotation** Left then Right case **RL Rotation** Right then Left case</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 2</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQS FROM past papers plus conceptual thay overall easy tha paper.short lecture must watch kst
+learning ki . subjective mai 1.AVL tree deya tha add two node and then balanced. 2.AVL tree sy node
+delete krna tha and then balanced. easy tha dono question. 3. array wala code tha iska output lekhna tha.
+4. unsorted list deya tha or check krna tha ky ye konsa sorted algorthim mean selection, inseration, bubble
+in mai sy aik choose krna tha. VU TALK CHANNEL KI 2 preparation video hain must watch karo..90
+percent paper isi sy aya tha .</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 3</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">*Objective* easy tha sary mcqs fron AVL tree + Binary search tree and from arry sy thy or accending mei
+sort krna tha code ko . *Subjecticve* 1.enque and deque waly program ki output nikalni the. 2.Push() and
+pop() waly program ka output nikalna tha . Concept clear hony chaye about All AVL tree,BNS tree ,.....
+Wish u all the best   🤌 3.Tree mei sy given node ko remove krna tha and agin tree balanced krna tha. 4.arry
+ko accending order mei sort krna tha with step by step</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 4</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs sab past papers mn se thy Subjective MN trees e banany thy kuch ko balance krna tha nodes
+remove krky</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 5</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Overall paper itna mushkil tha MCQS jaty howy past papers k solve kar k gaya tha jis ma sy 12 mcqs ayy
+subjective part ma AVL tree ma node add karni thi or balance karna tha or sary steps jo tree bnaty huwy
+howy udar bnany thy ik qs hash function wala tha jis ma (2x+1)mod8 kar k values insert karni huti or is ky
+ilawa 2 coding waly QS thy Stack or is k ilawa ik or tha paperAI easy hy bas OF SUMMARY thori c mehnat
+THIS REVIEW ki zrorat hay All the best See lessfrom the student's text above Written</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 6</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">mcqs boht easy thy saary handouts mein se hi aye hue thy aik long question min heap ka tha array given
+thi uska tree draw karna tha phir min heap k according uski rotations karni thi 2 trees given thy un ka union
+ly kar aik node given thi uska weight find karna tha aik long program likhna tha leaf node ko find karny k
+baary mein tha Aik long mein hm ne AVL diagram bnani thi Mostly papar final term mein se hi tha mid k
+syllabus mein se bass 6-7 mcqs hi thy overall paper boht easy tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 7</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Q1: An AVL tree was given insert 2 values into it and balance the tree sad loif me usko balance na kar pai
+muje bhool giya tha Q2: A question related to linear probing... Q3: A code- writing question — write code to
+check/find whether an index/slot is empty something like that muje ata tu nhi tha khairrr Q4: A question
+related to building a Max Heap tree. Mcqs yad nhi goizzz anywaysss best of luck ya'll..</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 8</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Overall Paper past papers ki mcqs se repeated tha bas just statements change thei thori bohat takay thora
+confuse ho jaien student's. Long Question mad code likhna tha AVL Diagram banani thei AVL Diagram se
+kafi Mcqs thay Diagram bani howi thie us ku answer diya howay mcqs mae</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 9</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCq so so mushkil zayda mcq past papers file sa thy Or subjective thora easy tha or thora mushkil Bs
+code likhna aina chaheya apko Best of luck</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Date 27 ppr cs301p Mcqs thk hi thy mtlb agr apky concept clear to kr lein gy Aik tree diya hua tha uska
+inorder traversal niklna tha 1,2,3,4,5,6,7,8 jiska ye answer tha Aik AVL tree diya hua tha do node add krni
+
+thi phir Jo last par tree bnta usko drw krna tha bs Aik queue ka program tha Aik output wala</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 11</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQS conceptual tha 2 kmap sa tha or aik electronic work bench sa 4 long question tha 3 electronic work
+bench sa or aik Kmap sa tha kmap diya tha us ka SOP expression batana tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 12</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Greatest Review 2.0 QUESTION 1: output likhni thi #include &lt;iostream&gt; using namespace std; // Node
+structure struct Node { int data; Node* next; }; // Global head pointer (top of stack) Node* head = nullptr; //
+Push function void push(int x) { Node* newNode = new Node(); newNode-&gt;data = x; newNode-&gt;next =
+head; head = newNode; } // Pop function void pop() { if (head == nullptr) { cout &lt;&lt; &quot;Stack is empty!\n&quot;;
+return; } Node* temp = head; head = head- &gt;next; delete temp; } // Top function int top() { if (head ==
+nullptr) { cout &lt;&lt; &quot;Stack is empty!\n&quot;; return -1; } return head-&gt;data; } int main() { push(1); push(7); push(5);
+pop(); // removes 5 push(9); // now 9 is on top cout &lt;&lt; top(); // should print 9 return 0; } Ans: 9 (mene 9 7 1
+likhdya   🙂 lga k sirf 9 likhnay se to 5mark nai aye ge) Q2: Output likhni thi #include &lt;iostream&gt; using
+namespace std; // 1. Simple swap using values (pass by value) template &lt;typename T&gt; void swapValues(T
+x, T y) { T temp = x; x = y; y = temp; cout &lt;&lt; &quot;Inside swapValues: x = &quot; &lt;&lt; x &lt;&lt; &quot;, y = &quot; &lt;&lt; y &lt;&lt; endl; } // 2.
+Swap using pointers (pass by reference) template &lt;typename T&gt; void swapPointers(T* x, T* y) { T temp =
+*x; *x = *y; *y = temp; cout &lt;&lt; &quot;Inside swapPointers: *x = &quot; &lt;&lt; *x &lt;&lt; &quot;, *y = &quot; &lt;&lt; *y &lt;&lt; endl; } int main() { int
+a = 5, b = 10; // Pointer-based swap swapPointers(&amp;a, &amp;b); cout &lt;&lt; &quot;After swapPointers: a = &quot; &lt;&lt; a &lt;&lt; &quot;, b
+= &quot; &lt;&lt; b &lt;&lt; endl; // Simple value-based swap swapValues(a, b); cout &lt;&lt; &quot;After swapValues: a = &quot; &lt;&lt; a &lt;&lt; &quot;,
+b = &quot; &lt;&lt; b &lt;&lt; endl; return 0; } ans: 10 5 10 5 (mene 10 5 5 10 likh dya      🙂 half correct) Q3: resultant tree
+btana tha union by weight method se union (5,1) 1 3 2 8 4 (pointing to 1) 5 10 8 (pointing to 5) Q4:
+q.enqueue(10); // Add 10 q.enqueue(20); // Add 20 q.enqueue(30); // Add 30 q.dequeue(); // Remove front
+(which is 10) cout &lt;&lt; q.front(); // Print the front value ans: 20 (correct   ✅) Q5: Error fix krna tha TreeNode*
+inorderSuccessor(TreeNode* p) { if (p-&gt;RTH == thread) return p-&gt;right; else { p = p-&gt;right; while (p-&gt;LTH
+== child) p = p-&gt;left; return p; } } (pta nai kya error khudi dekhlena)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 13</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">6 August 2025 Asslam o alkum 1.huffmen mn code ko find krny ky liye hm konsy node sy find krna strt krty
+hn (root node). 2.Avl tree kay node thy 3 unbalnce jinko balnce krny ky liye konsi rotation lgni ye btani thi .
+3.ayk AVL tree unbalance hi tha wo bhi 3 node ka usko balance krny ky liye kitni rotation lgti ye btana tha ..
+
+4.isi trhn ka ayk or bhi tha . 5.which of the following is the best case running time of selection sort ?
+6.elemntry ko kiya bolty hen . 7.in heap class,while implementation in min heap we use a method by used
+insert() . I think iska maxheap ()tha mny tu wohi lgya baqi ap kud find kr lyna . 8.to perform binary searh
+tree on array elemnts, the array elemnt should be? Mn iska sorted lga kr aai hun . 9.ayk progrme tha chota
+sa usmn main code likh rhi hun { const Int x=25; const y=x++; cout&lt;&lt;y; Return 0; iski out put btani thi .
+10.Ayk code tha jis mn phly top kiya hoa tha -1 ko fr main mn s.push kiya hoa tha 5 ko fr 7 ko or fr 7 ko
+remove kiya tou uska top likhna tha output mn 11.issi trhn ayk or code tha jis mn phly 50 add tha fr 60 add
+kiya fr 90 add krky remove kr dya tou front value print kro q ky front sy hi remove kiya tha . ayk array di hoi
+thi Ismn btana tha kay -5 kiya hy or 4 condition di hoi thi correct tha ky ye 0 iska parent hy mujy yhi shi lgi
+thi ksi ko or lgy tou dekh lyna ap log 12.ayk asy hi array di hi thi usmn 6 thy elemnts so uska formula tha
+(0+6)/n 13.ayk or formuly wla hi taha koi n ki squre wla. 14.ayk mn tha ky binry tree agr strictly binry tree ki
+proprty apply nhi krdi tou wo kiya nhi hoti . 15.ayk tha kay agr link list mn sab values insert ki jye tou konsa
+word use hota hy isko end krny ky lie . 16.ayk build heap wla tha . 17.open addressing wla tha ayk (where
+there is a collasion in hasing the approach of finding some other place in array is ____. 18.enqueue wla bhi
+tha . 19. inorder wla tha ayk . 20.or ayk tree diya tha jiska root node value 10 thi uski nearst value likhni thi
+asa tha koi 21.ayk tha ky no diy thy 12345 jo ky min heap mn thy tou ismn 6 add kren gy tu sequence kiya
+hugi inki . 22.ayk tha kay agr greatr value root node bn jye tou baqi elemnts upword aty hn ye konsa tree hy
+. long mn ayk error tha find krna. baqi ky 3 mujy bhol gye hn konsy thy or ayk short bhi nhi yad baqi mny
+sara likh diya hy or do output ky question thy ayk short ayk long do long AVL tree bnany thy ayk mn btana
+tha ky wo min hy ya max or uski scnd condtion thi ky AVL tree bnao or rotation lgao mgr show final tree
+krna hy dosra bhi asa hi tha mgr usmn balnce unbalance mtlb ye bhi btana tha ky roation kon kon si lgi hn
+dono mn btana tha ye tou….. boht eassy tha paper mny tou cs301 ka phly sy tyr kr rakha tha ayk file dekhi
+hy world of education ki you tube say bs or paper tqrebn sra solve hugya thank you.. ashoo khan Jo
+students current/original paper files ya daily paper information lena chahtay hain, wo foran hamaray
+WhatsApp Channel/Group ko join kar lein.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 14</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS301P. 4th August, 2025 6:30 PM paper Mcqs conceptional hi thy zyada. Question 1. Buddle Sort karna
+tha table ko. Question 2. Huffman diagram di thi aur ASCII code ko decode karke lekhna tha. Question 3.
+AVL draw karna tha aur rotation batni thi. Question 4. Builtheap ka code lekhna tha. Question 5. Aik code
+aur picture batai thy uska output lekhna tha. Question 6. Mini heap ka tree draw karna tha.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 15</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs301p time 4:30 Objective: Mcqs mostly repeated thy Past paper me se Avl,bst, arrays, hashing,
+minheap, maxheap me se thy subjective : 1.Write code of Stack to store 5 odd numbers. Us me condition
+
+thi k just for loop use krna hai, jahan necessary ho ga wha stack push or pop bhi krni hai 2.code diya tha us
+me mid low, high arrays given thi Or array dee thi 0 se 13 tk Us me Kxh values stored thi While loop use
+kiya hua tha Or code output btana tha 3.Avl tree diya tha us me code diya tha If (condition ) Element sorted
+at array…. Else Element sorted at….. Aray Is trha k question sorry bhool gaya 4.avl tree tha bnana tha or
+us me steps per from krty huay btana tha k pehla jo Avl me violation hui kis node  کیwja se Or phir sath
+btana tha k kon see 1st rotation perform kee gaey Baki kxh or bhi thy bs stack me se 1 hee code aya tha
+baki saray Avl k 1 code tha output nikalni thi</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 16</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Subject: ‍CS301P Questions ‍70% mcqs past file se the bahut hi easy concept wale the avl tree,max min
+heap , insertion sort ,Huffman coding se zyada tar mcqs the Long questions * 2,3,4,5,6,8 and 9 convert into
+BST tree * Total link , external link , internal link formulas * Hash table me value insert krni thi according to
+(2x+3)mod8 * Simple coding thi output nikalna tha * Code dya hva tha error find krna tha * Frequency table
+bnani thi word ” data structure”</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 17</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: ‍Mcqs bht easy the 1: insertion sort se step by step array arrange krni thi 2: Huffman coding
+easy tha 2 output wale the 1 enqueue Wala linked list ka code likhna tha 1 deletemin ka program tha
+minterm ko store krna tha or percolates down se arrange krna tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 18</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs301p 2:30 Overall: a lot lot easier than theory MCQs: again mixed but there was no theory
+question(obviously). Some of the questions were a bit tricky. Mostly you need basic knowledge of topics.
+For example: //write the output int main() { const int y; y = 15; y = 10; cout&lt;&lt;y; } short/long: Very easy if you
+the concept of things and know coding fundamentals. Here are some of the questions: – Find output of
+code.(Code was about stack and queue where they were constantly enqueuing/dequeuing and
+pushing/poping) – here is an AVL tree. Remove this node and redraw the tree – Write output of code(this
+was really interesting as there were two functions and 2 global variables. One swapped values inside itself
+as values while other swapped values by using pointers. They gave values for variables and we had to
+write output or when both functions are called) – Here is a table. This is the hash key. Insert these values
+inside the table using the hash keys and use open addressing method in case of collision – Here is an
+array of integers. Build a min heap tree and write the array again according to the tree</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 19</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: ‍8:00 31 july CS301p Papr bht easy tha binary tree AVL tree min heap max heap sy bhara hua
+tha sbb</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 20</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Sorting waly last 5 chapters most most important Hain Ppractical or subject dono k quiz handouts sa zyada
+thy or files sa b thy... pr Insertion sort ka aik question tha “pselection sort use kr k sorting krni thi array diya
+hoa tha &lt;&gt; Min Heap set krn pdeletion from Av tree Practical or subject dono k paper mn ye aya tha so it is
+important</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 21</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS301P write Pseudo code for sorted array (2) Error find krna tha @avl tree generate krna tha 2 2? Min
+heap ma delete krna tha 4 elements r. Each deletion KY bad tree bnana tha 5 ¢&amp;? expression likhni thi @}
+hashing ka ek question tha linear probing Mcqs ma zyda time complexity ka question thy tree r sort Ki £2?
+Quick sort q best ha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 22</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long Questions: oAVL Tree banayein. oBinary Search Tree (BST) banayein. oPre-Order Traversal ke liye
+C++ code likhein. oArray ko Selection Sort ke zariye sort karein. MCQs/Short Topics: Sorting, Heap, Stack,
+Queue, aur Lecture 19 se code output.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 23</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long Questions: oDraw/Make an AVL Tree. oDraw/Make a Binary Search Tree. oWrite C++ code for Pre-
+Order traversal. oSort a given array using Selection Sort. MCQs/Short Topics: Sorting, Heap, Stack,
+Queue, Code output from Lecture 19.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 24</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy MCQs, some from a named prep video; 5-mark questions (3 recalled): selection-sort given array ascending, C++ stack program output, build min-heap tree.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 25</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs mainly sorting/heaps/formulas/hash files; long enqueue/dequeue code output, array solved by algorithm identify (bubble sort), tree nodes balance factor 1/-1, heap tree creation from elements max/min not recalled.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 26</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Concept-clear MCQs okay; tree inorder traversal (given values list in entry), AVL tree add two nodes then draw final tree, queue program, one output question.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 27</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">(2nd entry) Fairly easy, some skipped; easy MCQs; 4 five-mark: postorder traversal BST build, insertion sort array ascending, C++ isLeaf() use check leaf/non-leaf, build min-heap tree.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 28</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs very easy mostly handouts topics: queues, AVL rotations, Huffman coding introduced in, inorder successor, which is not elementary algorithm, inorder traversal, linear probing hashing, selection-sort running-time case, iterations in binary search for given array, parent of node in array, which AVL node unbalanced for given tree, union by height, union by weight, linear-probing disadvantage, which data structure contains next-elements information, postfix expression, binary sort, balance AVL tree. Long: given AVL tree add 2 nodes and balance, write build-heap code, binary-search algorithm code output, implement getnext/setnext functions of linked list.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 29</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long AVL tree, BST, Pre-Order traversal C++ code, Selection Sort array. MCQ/Short Sorting Heap Stack Queue Lecture19 code output.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 30</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">(duplicate content of entry 605) AVL, BST, Pre-Order C++, Selection Sort; Sorting Heap Stack Queue Lecture19 code output - separate entry.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Write pseudocode for sorted array; error find; AVL tree generate 2 nodes; min-heap delete 4 elements each deletion tree; expression write; hashing linear probing question. MCQs mostly time complexity, tree/sort, quick sort why best.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 32</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">70% MCQs past file, easy conceptual; AVL tree, max-min heap, insertion sort, Huffman coding most MCQs. Long: 2, 3, 4, 5, 6, 8 and 9 convert into BST tree; total/external/internal link formulas; hash table insert value according to (2x+3)mod8; simple coding output find; code error find; frequency table word &quot;data structure&quot;.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 33</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long: AVL tree given, insert 2 values and balance. Short: linear-probing topic, code to check/find empty slot topic, max-heap tree build topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 34</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ-with-answers list, 11 generic categories only: linked-list memory type topic, string-compare built-in function topic, hashing table-size topic, sorting effective when nearly sorted topic, empty-check function topic, Huffman zero-assignment topic, percolate-down aim topic, union-set naming topic, union-by-height attach topic, AVL double-rotation occurrence topics (2).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 35</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: past-papers plus conceptual, overall easy claim. Short: AVL add two nodes then balance, AVL node delete then balance, array-code output, unsorted-list sorting-algorithm identification (selection/insertion/bubble generic labels). Tips: conceptual/easy claim; named short lectures must-watch; two named preparation videos must-watch; about 90% paper from those videos claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 36</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: 12 MCQs from past papers per reviewer. Short: AVL node add plus balance with steps, hash-function insert-values topic (given hash function), stack coding question, second coding question.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 37</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: AVL tree topic, binary search tree topic, array ascending-sort code topic. Long: remove given node from tree then re-balance, sort array ascending step-by-step. Short: enqueue/dequeue program output, push/pop program output.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 38</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: very easy, all handouts claim. Long: min-heap from given array draw tree plus rotations, union of 2 given trees weight-find for given node, program to find leaf node, AVL diagram build. Tips: mostly final-term syllabus claim; midterm syllabus few MCQs claim (6-7 per reviewer); overall very easy claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 39</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: all past-papers claim. Short: tree-building topics, balance after node removal topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 40</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: past-paper repeats with changed statements claim; diagram-based AVL MCQs many. Long: timed code writing topic, AVL diagram build topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 41</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: so-so/difficult mix claim; most MCQs past-paper file claim. Long: code-writing topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 42</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: okay-if-concepts-clear claim; one output-based topic. Long: given AVL tree, add two nodes, draw final tree. Short: given tree inorder traversal topic, queue program topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 43</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mislabelled listing: circuit topics under CS301P (K-map topics (2), Electronic Workbench topic (1); Long: Electronic Workbench topics (3), K-map given expression to SOP topic). Flagged for duplicate-check.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 44</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: AVL tree, max/min heap, insertion sort, Huffman coding topics. Long: given values convert into BST tree. Short: link-count formulas topic, hash-table value insert according to given hash function, simple coding output topic, given code error-finding topic, frequency-table build topic (given phrase). Tip: about 70% MCQs from past file per reviewer.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 45</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: time-complexity items heavy, tree/sort topics. Long: min-heap delete given elements, redraw tree after each deletion. Short: pseudo-code for sorted array, error-finding, AVL tree generation, expression writing, linear-probing hashing, quick-sort-best reasoning topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 46</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: sorting, heap, stack, queue, code-output from named lecture topics. Long: draw/make AVL tree, draw/make BST, pre-order traversal code writing, selection-sort given array.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 47</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Duplicate listing of review 14 (same MCQ topics and same 4 longs) — counted separately, flagged.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 48</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short only: binary tree, AVL tree, min heap, max heap topics. Tip: paper full of those topics claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 49</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: one code-snippet topic. Short: stack/queue enqueue-dequeue push-pop code outputs, AVL given tree remove node + redraw, two-functions/globals swapped-values code output, hash table given keys + open-addressing insertion, min-heap build from given integer array + rewrite array. Tips: much easier than theory claim; mixed MCQs/no theory question claim; basics needed; easy if concepts plus coding fundamentals known claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 50</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: easy claim. Short: insertion-sort step-by-step array arranging, Huffman coding topic, output-based questions (2), enqueue linked-list code writing, delete-min program storing minimum + percolate-down arranging.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 51</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: mostly repeated past-paper claim; AVL/BST/arrays/hashing/minheap/maxheap topics. Long: AVL tree build with step-by-step violation/rotation explanation. Short: stack code to store odd numbers (given loop condition), given-code while-loop output topic, AVL tree + given code condition sorted-array output topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 52</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: conceptual mostly claim. Short: bubble-sort table topic, Huffman diagram + ASCII decode topic, AVL draw + rotation tell topic, build-heap code writing topic, code+picture output topic, min-heap tree draw topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 53</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ list, 23 items — generic categories only: Huffman code-find start-node topic, AVL 3-unbalanced-nodes rotation topic, AVL unbalanced 3-node rotation-count topic, similar rotation topic, selection-sort best-case runtime topic, elementary-sorts naming topic, heap-class min-heap insert-method topic, BST-on-array required-order topic, const/post-increment output topic, stack push/pop sequence output topic, queue add/remove front-value output topic, array given-element meaning topic, array formula topic, squared-n formula topic, strictly-binary-tree property topic, linked-list insert-end terminator topic, build-heap topic, open-addressing collision topic, enqueue topic, inorder topic, given-tree nearest-value-to-root topic, min-heap given numbers + add-element sequence topic, greater-value-root tree-type topic. Long: error-finding (1), output questions (2), AVL tree builds (2). Short: one unremembered short, output questions (2). Tip: very easy claim; prior CS301 preparation plus named file claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 54</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short only: stack-code output, swap-code output, union-by-weight resultant tree, queue operations front output, inorder-successor code error-fix.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 55</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short only: insertion-sort question, selection-sort given-array sorting, min-heap set, AVL-tree deletion. Tips: late sorting chapters most important tip; practical+subject quizzes handouts/files mix claim; same topics in practical and subject papers importance claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 56</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: CS301P final-term current paper 2025, solved, practical</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 57</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final Term Current Paper 2025 solution program output binary-search result isPresent array</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 58</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: CS301P Final Term Current Paper 2026</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 59</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final Term Current Paper past paper heap-combination MCQ Min heap and Max heap Median heap and Max heap supplement numeric choices 0 1 2 4</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 60</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: CS301P final-term 2024/2025</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 61</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: easy, some from prep videos; Subjective 4x5marks: array selection sort ascending; C++ stack program output; min heap tree; 4th not remembered.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 62</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: sorting, heaps, formulas, hash files; Subjective Long: enqueue/dequeue code output; array solved by algorithm bubble sort identify; tree nodes balance factor 1 or -1; elements given create heap tree (max/min not remembered).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 63</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: conceptual clear; Subjective: tree given inorder traversal (answer 1-8), AVL tree given add 2 nodes draw resulting tree, queue program, one output.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 64</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: easy some; Subjective 4x5m: Post order traversal BST tree banana tha (make tree); Array insertion sort ascending; C++ program isLeaf() given node leaf/non-leaf; Min heap tree banana tha.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 65</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: very easy mostly handouts list1-18: Queues; Avl Tree rotations; Huffman coding introduced in; Inorder successor; Which is not elementary algorithm; Inorder traversal; Linear Probing in Hashing; running time case Selection sort; how many iteration in binary search array given; find parent of node in array; which node in avl tree unbalanced tree given; union by height; Union by weight; Linear probing disadvantage; Which data structure contains next elements information; Postfix expression; Binary sort; Balance Avl tree; Subjective Long: Given AVL tree add 2 more nodes balance it; Write Build Heap Code; Binary search algorithm code output; Implement getnext and setnext functions of Linked List.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 66</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective/Short: sorting heap stack queue lecture19 code output; Subjective Long: AVL tree make; BST make; pre-order traversal C++ code; array selection sort.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 67</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective/Subjective: write Pseudo code for sorted array (2) Error find krna tha @avl tree generate krna tha 2 2? Min heap ma delete krna tha 4 elements r. Each deletion KY bad tree bnana tha 5 ¢&amp;? expression likhni thi @} hashing ka ek question tha linear probing Mcqs ma zyda time complexity ka question thy tree r sort Ki £2? Quick sort q best ha (as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 68</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: Questions 70% mcqs past file se... avl tree,max min heap , insertion sort ,Huffman coding se zyada tar mcqs the; Subjective Long questions list: AVL tree given add 2 nodes draw resulting tree; Write Build Heap Code; Binary search algorithm code output; Implement getnext and setnext functions of Linked List.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 69</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: easy, some from prep videos (name stripped); Subjective 4x5marks: array selection sort ascending; C++ stack program output; min heap tree; 4th not remembered.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 70</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Subjective/code outputs: Q1 stack push/pop/top code output ans9, Q2 swapValues/swapPointers output ans10 5, Q3 resultant tree union by weight union(5,1)…, Q4 queue enqueue/dequeue front ans20, Q5 error fix inorderSuccessor threaded tree code (Read full review truncated remainder)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 71</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Topics list Roman Urdu split not stated: Huffman code find start node root, AVL 3 nodes unbalanced rotation, AVL unbalanced 3 nodes rotations, same another, best case running time selection sort, elemntry [as written], heap class min heap insert() maxheap…, BST on array elements should be sorted, small program const int x=25 const y=x++ cout y output, code top -1 push5 push7 remove7…, code push50 push60 push90 remove…, array -5 condition parent 0…, array 6 elements formula (0+6)/n, formula n square, binary tree strictly binary property not apply what not, linked list insert all values word to end…, build heap, open addressing collision hashing approach…, enqueue, inorder, tree root10 nearest value, numbers12345 min heap add6 sequence, greater value root others upward which tree; Long: error find, 3 forgotten, 2 output questions 1 short1long, 2 long AVL make tell min/max second condition AVL…, second balance rotations (Read full review truncated remainder; file/instructor names stripped)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 72</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: conceptual mostly topics not specified; Subjective: Q1 Buddle Sort table, Q2 Huffman diagram decode ASCII, Q3 AVL draw rotation, Q4 Buildheap code, Q5 code+picture output, Q6 Mini heap tree draw (text 6:30PM)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 73</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: mostly repeated past paper AVL, bst, arrays, hashing, minheap, maxheap topics; Subjective: 1 Stack store5 odd numbers for loop push/pop, 2 code mid low high arrays 0-13 Kxh values while loop output, 3 AVL code if condition Element sorted at array…Else… sorry bhool gaya [as written], 4 AVL tree banana steps first violation/first rotation, baki stack 1 code rest AVL output (Read full review truncated remainder)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 74</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Topics list as shown on page: data structures practical topics (split not stated)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 75</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: conceptual mostly topics not specified; Subjective: Q1 Buddle Sort table, Q2 Huffman diagram decode ASCII, Q3 AVL draw rotation, Q4 Buildheap code, Q5 code+picture output, Q6 Mini heap tree draw</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 76</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Topics list: “Papr bht easy tha binary tree AVL tree min heap max heap sy bhara hua tha sbb” [as written; text 8:00 31 july]</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 77</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). McQ bhut easy thy.. Questions: Insertion sort, Min heap, Max heap. Huffman's tree lengthy tha bhut.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 78</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). Mcqs Were easy and from handouts. Questions: 1) Incomplete code was given for post order traversal of binary search tree. Complete the missing code to print the post order traversal of binary search tree. 2) Program of binary search algorithm was given. After the complete execution of program, what will be the values of the following variables? 3) Apply union by size method on given sequence of instructions to build a tree (Show only final tree). 4) Part of code was given.. write the c++ code for following statements. 5) Modify the traverse function and list class to print the elements of linked list in reverse order. Provide the updated code for function. 6) AVL tree was given. Delete the node 55 and make it balance.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 79</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). Mcqs handouts se thy sary ek Bhi file se nhii Aya..AVl tree, Huffman encoding, heap max, min.. rotations Wala topic. Hashing.. in topics MN se thy.
+R subjective part MN se ek . Huffman encoding tree bna tha us MN se dek k code write kerna tha .
+Ek MN 4 sets dye the jinka union by size kerna tha..
+Ek code tha us MN error find kerny tha..
+Ek MN bubble sorting kerni thi...</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS301P Review 80</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). Mcqs handouts se thy sary ek Bhi file se nhii Aya..AVl tree, Huffman encoding, heap max, min.. rotations Wala topic. Hashing.. in topics MN se thy.
+R subjective part MN se ek . Huffman encoding tree bna tha us MN se dek k code write kerna tha .
+Ek MN 4 sets dye the jinka union by size kerna tha..
+Ek code tha us MN error find kerny tha..
+Ek MN bubble sorting kerni thi...
+Overall paper easy tha* .._*</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

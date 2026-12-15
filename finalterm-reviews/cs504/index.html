@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/finalterm-reviews/cs504" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS504 Finalterm Reviews — 124 Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="124 CS504 — Software Engineering - I finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS504 finalterm paper." />
+    <meta name="keywords" content="cs504 finalterm review, cs504 paper review, vu cs504 finalterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs504" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs504" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS504 Finalterm Reviews — 124 Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="124 CS504 — Software Engineering - I finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS504 finalterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/finalterm-reviews/cs504" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS504 Finalterm Reviews — 124 Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="124 CS504 — Software Engineering - I finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS504 finalterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs504#webpage",
+      "url": "https://study.mihora.tech/finalterm-reviews/cs504",
+      "name": "CS504 Finalterm Reviews — 124 Paper Reviews | MIHORA VU",
+      "description": "124 CS504 — Software Engineering - I finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS504 finalterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs504#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS504 Finalterm Reviews — 124 Paper Reviews",
+          "item": "https://study.mihora.tech/finalterm-reviews/cs504"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs504#reviews",
+      "name": "CS504 — Software Engineering - I Finalterm Reviews",
+      "numberOfItems": 124,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CS504 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS504 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS504 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "CS504 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "CS504 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "CS504 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "CS504 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "CS504 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "CS504 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "CS504 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "CS504 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "CS504 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "CS504 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "CS504 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "CS504 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "CS504 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "CS504 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "CS504 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "CS504 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "CS504 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BC6a7cit.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BiHWUI8p.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS504 Finalterm Reviews — 124 Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/finalterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Finalterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS504 — Software Engineering - I Finalterm Reviews</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          124 finalterm paper reviews for CS504, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 1</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Aik long ma aya tha ya code or short ma first name given tha Baki 2 names likna tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 2</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs easy thy     🙂 3 sy 4 conceptual sy or Sb handouts sy as it is statements this Short Question: easy 🥲
+1. Which UML Diagram is static and which is dynamic? Ans: class diagram (static) Usecase diagram
+(static) Sequence diagram (Dynamic) 2. Levels of Exception safety levels. Ans: Basic Guarantee Strong
+guarantee No-throw guarantee 3. Identify infeasible paths from given code 4. Statement given: Identify
+design pattern. Ans: Singleton Pattern Long Question: All Conceptual     😣 1. Code given in (php): Identify
+Bad code (magic number) 2: Code given: Identify feasible path. 3: Consider Whole-Part structure: Identify
+Part Whole. Part Bicycle ? Journal ? Wallet. ? Class. ? Mery liye dua krna achy marks aa Jaen mjjy long ni
+atty thy   🤧 phir b Kuch na Kuch likh ayi......</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 3</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Today paper CS504 || 31/07/2026 Objective easy + conceptual tha Mostly mcqs lecture 40 to 45 se thy . 4
+mcqs mobiz knowledge YT channel ki preparation video se ay thy... Subjective part thora muskhil thaa
+short 1: C++ statement likhni thi int factorial ki... short 2: Perry and woehm ka architecture formula likhna
+thaa or short 3 mein code diya thaa error find karna tha Long sary scenario based thy holistic approach se
+related thy overall paper conceptual hi thaa handouts achy se parhein toh mcqs easily hosakhty hain..</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 4</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcq's are conceptual short question: 1-process names who find and fix defects. 2-iteration diagram types.
+3-Aik program tha. 4-aik staement thi 80/20 wali. same from handouts. long question: 1-whole - part identify
+karnay thay bicycle, class, wallet aur jounal.yeh review ma sy aya mera. 2-aik pata nahi kya tha keh rehay
+thay kay name suggest kro acording to self documenting code. 3-cyclomatic complexity same as given in
+handouts ex.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 5</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">paper conceptual tha m.c.qs past papers or &amp; ya 2 vedios lazmi kijiya ga short questions: 1. Architectual
+design process consists of three activitie. List them. 2. Enlist any three quantitative benefits of unit testing.
+3. ya question diagram wala tha. 4. bhot lambi equation lihki hoi thi or neecha &quot;bufferSize = bufferSize</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 6</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">mcqs were easy. past papers mai se repeat hue the mcqs 6 ya 7 or aik mcqs mai exception handling ki
+definition thi short mai aik subtypes of loop error that 2. mai two components of collabration diagram btane
+the or long mai scenrio based the btana tha konsa design used hoga or testing.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 7</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">aj mera cs 504 ka paper tha quiz bht mushkil thy matlab conceptual thy kuch past papers waly thy lekin
+statement change kr kr k diye huay thy short long mostly jo paper review thy un ma sy ayy thy short
+questions: 1 ) Ifeasible path wala 2) software architecture k phases k naam aik program tha error find krna
+tha long question 1) p q r ki value find krni thi 2)krutchen's4+1architectural view model k 5 naam likhny thy
+bsss mujhy itna hi yad hai review ma jo subjective bataey hai wo lazmii kre un ma sy subjective mostly
+repeat hoty hai aur sirf file pr focus na rakhein balkyyyy concept bhi clear krei All the best</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 8</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long Questions Write the name of a process that deals with a maximum number of defects with minimum
+number of resources and also write the name of a software document to start testing face of software. 2.
+List participant of observe pattern Short Question 3. Formula of perry wolf for software architecture 4.
+
+Benefits of unit testing 5. what is 80/ 20% rule in programming a) 80% programming is produced only 20%
+of time B) 20% of programming is executed 80 percent of time. Mcqs STL ki full form Debug ko Kia kia
+khaty hain Error defect white Box Testing Coverage type</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 9</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">honestly quiz bht conceptual thy kuch past papers waly quiz ma sy thy lekin statement thoriii change kr kr k
+diye huay thy short question 1)infeasible path 2)architecture of software k phases k naam 3) error find krna
+tha long question 1) p q r ki value find krnii thi 2)krutchen4+1 architectural view model k naam batany thy
+bakii mujhy yad nhi jo review ma questions bata rhy hai wo zaruur krein in ma mostly repeat ho rhay hai
+aur bss file pr focus na kre concept bhi clear kre quiz bht conceptual thyy ok All the best dua krna mujhy
+bhi achy number aaa jaeinn plzz</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs Koch conceptual base thy or koch waqar Siddhu ki files ma sy aye thy And handouts ko must read
+kr ki jana Short Question Scenario based thy. Company ik Asa system Software bilt krna chahti hy ki wo jb
+bhi koi SMS, MAIL Kary ya koi update to is ki users ko immediately notification mil jay or update ho jay, is
+ma Kon sa structural model use hwa hy? or C ka code dia hwa tha us ma error find krna tha, Or 1 ma
+syntax error ko teek krna tha Long Question Mostly scenario based thy, Ik ma c++ ka program dia gya tha
+wile loop ka us ma sy error find kr ki correct likhna tha jazakAllha ♥️</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 11</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was easy most of the mcqs from handouts important topics are sequential, collaboration diagrams,
+software architecture, architecture views, client-server model, kruchten 4+1 view, testing, debugging,
+naming convention, function naming etc. Short Question's 3 Alternative of 'is' prefix One statement was
+given and we've to identify which process is this Byte order difference in Intel and Motorola. Long Question
+Fill table identify actors, transaction. Draw flow diagram and find complexity. Clement's model. Best of Luck
+🤞</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 12</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">cs 504 ka paper objective to conceptual base ta but subjective paths ka question ta and kurcthen4+1
+model and code error find krna ta verification and validation short mn ta and 3 quantative of yd nhe arha ek
+topic ta handouts mn qaulitative and quantitive cover krna and last mn vu iqra youtube pr video ha dkh lna
+is sa acha ho jia gya</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 13</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">𝑰𝒕𝒙𝑨 ᭡𝒍𝒑𝒉𝒂
+
+📖 Course Code: CS504 📚 Exam: Final Term (Spring 2026) 📅 Date: 28 July 2026 🕗 Time: 08:00
+AM 👤 MCQs: Most MCQs were directly from the Handouts. Around 3 MCQs
+were from the MOBIZ Knowledge video, while a few were concept-based (conceptual). Short/Long
+Questions: ➤ Write the names of the four phases of Software Development. ➤ A scenario related to a
+sales/company system was given. Different attributes (such as Price, Product Description, Availability,
+Quantity, etc.) were provided, and we had to identify the most appropriate data type (int, double, String,
+Boolean) for each attribute. ➤ A table-based question was given on Software Testing Phases. We had to
+match each statement with the correct testing phase (Unit Testing, Integration Testing, System Testing,
+and Acceptance Testing). ➤ A question was asked about the need for Software Development. We had to
+explain four reasons/needs why software development is important. ➤ Where is the prefix &quot;is&quot; used in
+code? Why is it used? (Write four reasons.) ➤ Different architectural components/requirements were listed,
+and we had to identify which one was a Non-Functional Requirement (NFR). ➤ A small code snippet (using
+an if statement and a method such as &quot;checkValidity(...)&quot;) was provided. We had to determine whether the
+given statement/function was valid or not and justify the answer with a reason.       📌 Must Watch: MOBIZ
+Knowledge korner videos. I highly recommend watching them because 1 Short Question and 3 MCQs in
+my paper were from these videos. They are really helpful for exam preparation. Best of luck Everyone!           ✌🏻
+JazakAllah Khair   🌸</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 14</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">• Short Questions: 1. A scenario was given and we had to identify which Design Pattern was used. 2. Write
+the two main components of a Collaboration Diagram. 3. A program was given: for(i = 0; i &lt; 2; i++) { // Do
+something here 1 if(condition) { // Do something here 2 } else { // Do something here 3 } } // Do something
+here 4 Find the number of independent paths. 4. Write the three Exception Safety Levels. • Long
+Questions: 1. Write four Configurations of Client-Server Architecture. 2. A program crashed while saving a
+file. Using the Holistic Approach, what will be checked first? Code: { OpenFile(); WriteFile(); CloseFile(); //
+Suspected line } 3. Given the following functions: double G1(int &amp;m) { m = m + 3; return m * 2; } double
+G2(int &amp;n) { n = n - 2; return n / 2.0; } int main() { int p = 5; int q = 8; int r = G1(p) + G2(q); } Find the values
+of p, q, and r.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 15</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long questions: 1. four component of code view 2. Inspection checklists is me fault classes btani thi short
+question: 1. aik example di hui thi mail wali us me btana tha k y konsa pattern h behavioral,creational , ya
+structural. 2. mostly kis phase me bug defect hoty h 3 phase k name btany thy. mcqs 1. Identifier names
+enhancing the ---( readability) 2:global variable 3 ; bug standstill 4;In the switch statement, cases should
+always end with a------(break). 5: two mcqs about modularity 6;exception handling is a powerful technique
+that separates error-handling code from (normal code.) 7;. In this technique the test cases are written in a
+manner to cover different possibilities in code. (white box) 8; cyclomatic complexity is extremely useful in ---
+(white box)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 16</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Bugs Finding is done by which of the teams in Software Development lifecycle? Testing Team A -------- ---
+is a code that explains itself without the need of comments and extraneous documentation ► Self
+documenting cod Bugs that won't &quot;stand still&quot; (almost random) are the ---------- to deal with. ►most difficul
+Interaction Diagrams depict the ------------- Behavior of the system ► Dynamic</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 17</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">mostly mcqs was conceptual.... subjective Question are mostly from validation &amp; verification, infeasable
+path, component of collabration diagram ,untiy testing, inpsection check list, catagories of software arc...</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 18</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">### MCQs * The MCQs were quite easy. * Most of them were taken from the **Waqar** and **Junaid**
+files. ### Short Questions 1. Write the different types of coverage used in **White Box Testing**. 2. Which
+special characters should be avoided in a **multi-platform environment**? 3. Write the syntax of the **try-
+catch** statement. ### Long Questions 1. Software architecture is composed of a set of elements with a
+specific form. Write the names of these elements. 2. Write the names of any **five GoF (Gang of Four)
+Design Patterns**. 3. A scenario was given that needed to be converted into the **Peter Coad** model. 4.
+A table related to **Kruchten's 4+1 Architectural View** was provided. According to the given statements,
+
+identify and fill in the appropriate architectural views. 5. Write the **checklist for Static Analysis**.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 19</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective conceptual tha but ho gya or subjective main cyclomonic complexity ka 2 short tha or long main
+Gof ka tha things kam name batana tha or dusra long code dia va tha mistakes batani thi or last long
+naming converion ka tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 20</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: ‍Mid waly lectures sy zyada tr aya tha Software architecture, c kay 2 program diya thy aik short
+Mai or aik long us Mai sy error find krny tha, [8/2, 9:02 PM] Mazhar Mehmood: Clem's ka formula tha short
+Mai btana tha , Aik tha static or dynamic class ka btana tha paper overall easy tha, system design Mai sy
+aye thy Kuch mcqs. 22 sy 38 in Mai sy mcqs zyada bny thy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 21</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs504 finl term paper Date 31 july Time 2:30pm Mcqs sary l sary conceptual thy file sy ek mcqs tk ni aya
+Short question m subtypes of loop errors Q2 Ek table tha us m behavioral waghra likhny thy. Classes ky
+Q3 yad ni arha Q4, 80/20 wli statement do thi btana tha gramatically statement kon sy true h Q5, ek
+scenario given tha student ek digital signal ki app bnana chahta h in architecture btao konsa wo software
+use kry ka kuch is trha Long Q1, program tha us us m line 5,6,7 k code m error find kr k table m likhny thy
+Q2: table m answer likhny thy 7 phases of testing ky agy pichy statement thi btna tha yh kis k use m ata h ,
+subsystem testing module testing Unit testing etc Q3: m program m tha jo same copy paste mra answer
+m   😂 Q4 View code ki types pichi hui thi</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 22</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">*Date | Day :*2 August 2025 Time: ‍12:00 Subject: ‍cs504 Questions � Long 1. 4 use of development view
+of software development 2. Identify cryptic code 3. Types of errors 4. Loops error identify krna tha Short me
+Participant object batane the Portability mean Symptoms of bugs What is meant by unit testing</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 23</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Check list Bug's classes 7 Exception Inspection Testing phase Unit testing Etc y topic's krna achy sy Black
+box wly topic's b Program to must krna</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 24</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: ‍Mcq easy the unit testing wale men se the kuch, 1 sequence diagram se tha, isi trha baqi b
+easy the sab…. Short question 1)Intraction diagram ki types btani then kitni types se bnae ja skti 2) preto
+ka software architecture ka formula btana tha 3) Unit testing k three quantative benefits btane the 4)aik
+veriable diya tha us ko sae programming rules k mutabik likhna tha 5) Scenario diya tha aur inspections di
+then aur un k hisab se suitable fault class likhni then un k saamne Long 1)Cyclomatic complexity find krni
+thi edegs aur nodes di hoe then 2) veriables diye the 4 un ko Scenario k mutabik name dene the naming
+convention use kr k 3) aik example di thi aur sath scenarios diya the un men se btana tha kon sa scenario
+suit krta is k liye. 4) aik tha k c++ men &gt;&gt; operator logic right ya arithmetic shift ko sae discribe ni krta .Java
+men kya kiya jata h is k liye.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 25</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs half vu toppers ki files mn sy thy Short questions 1 Architectural design process consists of three
+activities. list 2 Three tier architecture consists of three layers. list. 3 if else ka code tha btana tha konsi type
+of testing use hugi 4 subkey = subkey &gt;&gt; (bitoff – (bitoff &gt;&gt; 3) &lt;&lt; 3)); Rewrite Karna tha ise Long Question
+1 C code mn sy syntax error find Karna tha 2 relation btana tha Sale and sale line item ka 3 scenario give
+tha verification and validation ka btana tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 26</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: ‍Error find krny Aly bht ay thy last k chapters m Jo error diya hoa or unko correct Kiya hoa wo
+error dikh k Jain wahin s uth k aty.. 1 leap year wala Aya tha error 1 while loop Wala Aya tha for lgaya hoa
+tha jis m 1 boolean Wala Aya tha Or y 3nin book m Hain Then 1 box tha us m sequential and wo c Wala
+other type Jo thi usko match kr k dbon m likhna tha. Testing ka b box Aya tha k kis function m konsi testing
+use Hogi.. Obj ki mjh smjh ni lgi baqi lgry easy thy.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 27</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS504 – Software Engineering – I ( 6:30pm) @Midnight Snacker         🍿 MCQs : – Infeasible – Inhouse
+Testing – Architectural Designs – Design Configuration – Abstraction – Bugs/Errors – Debugging –
+Comments – Reference Architecture – Unit Testing – Server Attributes – Chumin Idea – Loop Errors –
+Investigation – Verification &amp; Validation – Black Box &amp; White Box Short Ques : – Alternates of ‘Is' prefix. –
+Identify the Save Functionality Code, by using holistic view function will you investigate first . – Rewrite the
+following codes to remove side effects. – Considering the UML diagram , which of the following are static
+and dynamic . – Two users of physical view of Krutchen's View Model – Coverage Schemes of White Box
+Long Ques : – Uses of Get/Set and &quot;Is&quot; prefix – Draw the Sequence Diagram of given condition with correct
+format – Identify the following Try-Catch Functionality Code of a Banking System and answer the output of
+following questions – Find the loop errors in the following given two scenerios.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 28</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">31 July 2025 10.00am Mcqs file sy b 7 8 thy Mostly from handout ..mid k lec m sy zdw question thy…21 22
+23 m sy kuuch b ni thw bs message related mcqs thw Short: 1.Scenario given thy …suitable design pattern
+btnw thw…2 questions thy 2.C(G) find krnw thw no of E N given thw.. 3.Architectural design k 3 process
+btny thy. 4.Process name btnw thw fixing of error ( debugging) Long: 1.C(G) find krni thi E N given thy
+2.Client server ki 4 configuration mention krni thi.. 3.Variable declare krny thy suitable name dnw thw
+Variables ko ..self documenting bases pr</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 29</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS504 MCQs Very easy mostly from waqar &amp; junaid files* @ *Short Question* @ Write different types of
+coverage used in White box testing? @ Special characters that are avoided in multi-platform environment?
+@ Write try catch syntax? @ *Long Question* @ Software architecture is a set of elements which have a
+certain form write name of these elements? @ write name of atiy fivé GOF Design Pattern Format? @
+scenario tha Peter Coad main convert krna tha? @ Krutchen’s 4+1 Architectural View k related table given
+tha According to the statement suitable views put krny thy? @ Write Checklist for static analysis?</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 30</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short Questions: oAlternatives of &quot;is&quot; prefix (any three). oUsers of Process (Concurrency) View in
+Krutchen’s model. oRewrite &quot;int factorial&quot; according to ANSI C standard. oStatement verification:
+Telecommunications lack of service vs loss of service. Long Questions: oFour client-server model
+architectural configurations. oDraw a flow graph and find the infeasible path from given code.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short Questions: oThree practiced Architectural Styles. oCode snippet: Identify the Error. oStatement
+verification tasks. Long Questions: oIdentify Error Types from given cases. oFour configurations of Client-
+Server architecture. oSoftware Verification and Validation (Column selection/matching).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 32</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short/Long: ANSI C standards, Client-Server configurations (4 types), Flow graphs, Software Verification
+and Validation.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 33</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Scenario shorts: structural model for instant SMS/mail/update notifications; C error-finding and syntax correction; long scenario C++ while-loop program error correction; conceptual MCQs plus named files, handouts advised.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 34</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Normal MCQs, about 10 doubtful, handouts/concepts; short on while-loop snippet technology, loop-error subtypes, Perry/Wolf architecture formula, rewrite given code understandably; long on picking portable among 6 technologies, sequence diagram from scenario, matching statement to correct testing level.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 35</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short/long sequence-diagram message types, 80/20 rule statements choose correct, 3 quantitative unit-testing benefits, hospital system architecture style for separated data/record/application with sequence flow plus component names, steps for 99.9% effective bug removal, errors in given code snippets, dynamic vs static UML identification.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 36</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy if concepts clear; MCQs files/handouts: identifier names purpose readability, global variable, bug standstill, switch cases end keyword break, modularity (2), exception handling separates error handling, white-box testing, cyclomatic complexity technique use. Short loop errors 3 types, email example identify design pattern category, phase where bugs most detected (3 phases names). Long Code View 4 components, inspection checklist fault classes, CamelCase and PascalCase, a coding question, table statement-to-quality-attribute (performance/security/safety etc.).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 37</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs mostly files. Short ESP purpose; 2 text-writing styles; portfolio assessment define. Long theme-based language teaching; scholars' views on learner autonomy.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 38</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs mostly conceptual from 2-3 files. Short cyclomatic complexity edges/nodes calculate; 3 architecture types; 2 code items identify test type used. Long scenarios identify test type; a relation item; a bad-code type item (full code sent in entry, author did not fully understand, magic/bad-code wording as listed).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 39</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs mix conceptual/past/handouts. Short: 4 names identify which is not a bug; given code testing method; C++ scenario files correct naming; diagram 2 components names. Long: given code feasible path identify; diagram rectangles Sale and Sale Line Item explain both.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 40</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective tricky conceptual, subjective easy; cyclomatic complexity (short and long), UML diagram types, portability standards, message types, statement rewrite in easy form.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 41</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short: Alternatives of is prefix (any three); Users of Process (Concurrency) View in Krutchen's model; Rewrite int factorial according to ANSI C standard; Statement verification Telecommunications lack of service vs loss of service. Long: Four client-server model architectural configurations; Draw flow graph and find infeasible path from given code.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 42</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short three practiced architectural styles; code snippet identify error; statement verification tasks. Long identify error types from given cases; four client-server architecture configurations; software verification and validation column selection/matching.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 43</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs very easy Waqar and Junaid files. Short White box coverage types, special characters avoided multi-platform, try-catch syntax. Long Software architecture elements form, five GoF Design Pattern names, Peter Coad scenario convert, Krutchen 4+1 view table match statements to views.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 44</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">(duplicate content of entry 728 plus extra Long Write Checklist for static analysis) White box coverage, special characters multi-platform, try-catch syntax; architecture elements, GoF patterns, Peter Coad scenario, Krutchen 4+1 matching; static-analysis checklist - separate entry.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 45</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs easy unit testing, 1 sequence diagram, rest easy. Short: interaction diagram types — how many types can be made; Preto software architecture formula; unit testing 3 quantitative benefits; given variable rewrite per programming rules; scenario with inspections — write suitable fault class. Long: cyclomatic complexity find edges/nodes given; 4 variables name per scenario naming convention; example with scenarios which suits; C++ &gt;&gt; operator logic vs arithmetic shift not described correctly — what is done in Java.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 46</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs 7–8 from file, mostly handout, mid lectures more questions, lectures 21–23 nothing, just message-related MCQs. Short: scenarios given — suitable design pattern to tell, 2 questions; C(G) find, number of E and N given; architectural design 3 processes to tell; process name to tell for fixing of error (debugging). Long: C(G) find E and N given; client-server 4 configurations mention; variables declare with suitable names, self-documenting basis.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 47</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long: code topic. Short: given-first-name pattern topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 48</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: late-lecture block plus named-channel items. Long: scenario-based topic, holistic-approach topic. Short: factorial statement topic, architecture-estimation formula topic, error-finding code. Tip: handout study.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 49</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Conceptual MCQs. Long: whole-part identification for four given objects. Short: defect-finder/fixer process names, iteration-diagram types, program topic, 80/20 statement topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 50</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy MCQs, past-paper repeats (6-7). MCQ: exception-handling definition topic. Long: scenario design-choice, testing. Short: loop-error subtypes, collaboration-diagram components.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 51</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Conceptual paper. Tips: past papers plus two named videos. Short: architectural-design activities, unit-testing benefits, diagram question, long equation/buffer topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 52</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy MCQs, few conceptual, handout statements. Long: bad-code identification (magic-number type), feasible-path identification, whole-part identification (four objects). Short: static/dynamic diagram types, exception-safety levels, infeasible paths, design-pattern identification.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 53</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: conceptual base. Long: 4+1 view model topic, code error-finding, quantitative questions (3). Short: paths question, verification/validation, qualitative/quantitative topics.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 54</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Conceptual MCQs, past-paper with changed statements. Long: value-finding from given symbols, 4+1 view names. Short: infeasible path, architecture phases, error-finding. Tip: review-based repeats.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 55</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Near-duplicate of review 8 (same long/short set; difficult/conceptual changed-statement MCQs) — flagged related pair, counted separately.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 56</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ generic categories: library abbreviation expansion, error-synonym terms, coverage-type topic. Long: defect-process naming, observer-pattern participants. Short: architecture formula topic, unit-testing benefits, 80/20-rule statement topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 57</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ generic categories only: bug-finding team, self-documenting code, random-bug term, interaction-diagram behaviour type.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 58</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Important-topics list (10 labels): sequence diagrams, collaboration diagrams, architecture, architecture views, client-server, 4+1 views, testing, debugging, naming conventions, function naming. Long: actor/transaction table-fill, flow-diagram complexity, named-model topic. Short: prefix alternatives, process-identification statement, byte-order topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 59</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: conceptual plus named-files source claim. Long: scenario-based question, while-loop error-correction program. Short: scenario-based question, notification-scenario structural-model topic, C-code error-finding, syntax-error correction.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 60</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long: client-server configurations (4), crash/holistic-approach check-first topic, given-functions value topic. Short: scenario pattern identification, collaboration-diagram components (2), loop-code topic, exception-safety levels (3).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 61</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ 8 generic categories: identifier readability, global-variable topic, random-bug term, switch-break statement, modularity (2), exception-handling separation statement, test-case coverage technique, complexity usefulness. Long: code-view components (4), inspection-checklist fault classes. Short: message-scenario pattern category, bug-phase names (3).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 62</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Structured listing. MCQ: handout majority, named-video few, conceptual few. Short 7 generic labels: development phases (4), sales-system attribute matching, testing-phase statement matching, development-need reasons (4), prefix-use reasons (4), architecture-requirement identification, validity-check snippet topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 63</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: conceptual majority. Short 6 generic labels: verification/validation, infeasible path, collaboration components, unit testing, inspection checklist, architecture categories.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 64</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: conceptual. Long: pattern-family names, code-mistake identification, naming-convention long. Short: complexity topics (2).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 65</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: easy, named-files source claim. Long: architecture-element names, GoF pattern names (5), scenario-to-named-model conversion, 4+1 view table matching, static-analysis checklist. Short: white-box coverage types, special-character avoidance, try-catch syntax topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 66</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Duplicate listing of review 19 (same set) — counted separately, flagged for duplicate-check.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 67</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long: error-type identification from cases, client-server configurations (4), verification/validation column matching. Short: practiced architecture styles (3), code error identification, statement-verification tasks.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 68</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long: client-server configurations (4), flow-graph infeasible-path topic. Short: prefix alternatives (3), process-view users in named view model, ANSI-C rewrite topic, statement-verification service-loss distinction.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 69</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Topic-set listing: ANSI-C standards, client-server configurations (4), flow graphs, verification/validation (same set in Long and Short).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 70</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: file-source claim, message-related topic. Long: complexity value from given counts, client-server configurations (4), self-documenting variable naming. Short: scenario pattern identification (2), complexity value, architecture-design processes (3), debugging process name.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 71</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ 16 generic categories: infeasible path, inhouse testing, architectural designs, design configuration, abstraction, bugs/errors, debugging, comments, reference architecture, unit testing, server attributes, named-idea topic, loop errors, investigation, verification/validation, black/white box. Long: prefix-uses topic, sequence-diagram drawing for given condition, try-catch code identification plus output, loop-errors in two scenarios. Short: prefix alternates, save-functionality holistic investigation, side-effect rewrite, static/dynamic diagram identification, physical-view users (2), white-box coverage schemes.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 72</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ 5 generic error-topic labels: year-program error, loop-type error, boolean error, sequence/C matching-box, testing-function matching-box. Tip: late-chapter error examples and corrections.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 73</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: named toppers-files majority claim. Long: C syntax-error finding, sale/sale-line relation topic, verification/validation scenario. Short: architectural-design activities, three-tier layers, testing-type for given code branch, bit-shift rewrite topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 74</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: easy unit-testing items plus one sequence-diagram item. Long: complexity from given counts, scenario-based variable naming (4), scenario-to-pattern matching, shift-operator language-difference topic. Short: interaction-diagram types, architecture formula topic, unit-testing quantitative benefits, variable rewrite by rules, inspection fault-class matching.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 75</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: fully conceptual, zero file-overlap claim. Long: program error-lines table, testing-phases statement matching, copy-paste program note, code-view types. Short: loop-error subtypes, class-type table, one unremembered item, statement-truth identification (2), architecture-choice scenario.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 76</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Topic-list listing. Long: program topic. Short 6 generic labels: bug classes, exception, inspection, testing phases, unit testing, black-box topics. Tip: checklist plus topics well prepared; program must.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 77</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long: development-view uses, cryptic-code identification, error types, loop-error identification. Short: participant-object topic, portability meaning, bug symptoms, unit-testing meaning.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 78</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: system-design plus lecture-range topics. Long: C-program error-finding. Short: C-program error-finding, architecture formula topic, static/dynamic class topic. Tips: mid-lecture majority, architecture topic, overall easy.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 79 · 2026-07-29</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS504 Software Engineering finalterm review (29-07-2026). MCQs: some conceptual, some from solved files; handouts must be read, direct lines come. Short questions scenario based: company wants system where SMS/mail/update immediately notifies users - which structural model is used (Observer / Publish-Subscribe pattern hint); C code given, find error; one syntax error to correct. Long questions mostly scenario based: C++ while-loop program, find error and write correct program. Key areas: structural design patterns especially Observer, C/C++ debugging syntax and logic errors in loops, past papers/files for MCQs, handout definitions and concepts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 80</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: CS504 Preparation (fuller-frame upgrade, already counted)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 81</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: CS504 Explanation (fuller-frame upgrade, already counted)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 82</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS504 finalterm: 2025 most-important/repeated MCQs</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 83</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS504 finalterm: Lectures 23-28 Part 1 subjective</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 84</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS504 finalterm: Lectures 29-35 Part 2 subjective</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 85</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS504 finalterm: Lectures 36-45 Part 3 subjective</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 86</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS504 finalterm: important MCQs complete-guide final</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 87</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS504 finalterm: 2024 final preparation</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 88</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS504 finalterm: Part 1 50 MCQs with key, Software Engineering I</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 89</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS504 finalterm: important topics/coding highlighted notes</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 90</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS504 finalterm: 40 important repeated MCQs explained</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 91</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS504 finalterm: 2025 Part 2 questions 41-100</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 92</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS504 finalterm: Part 2 of 100-MCQ solved set</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 93</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS504 finalterm: final solution/short notes Spring 2020</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 94</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS504 finalterm: current-paper final, Lectures 19-28</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 95</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: CS504 final-term subject playlist</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 96</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: CS504 Final Term Current Paper 2026 (popularity listing: 2025 current paper, MCQs plus subjective)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 97</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final Term Preparation 2025 / Current Paper 2025 MCQs + Subjective: Q41 path testing / basis path testing white-box technique, all paths tested at least once; nested while loops code fragment</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 98</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS504 finalterm: short lectures good coding conventions C++/Java</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 99</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS504 finalterm: Short Lecture 23 architectural views/models</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS504 Review 100</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: conceptual + from prep files, handouts must read; Subjective Short: scenario SMS/mail/update immediate notification structural model; C code find error; syntax error fix. Long: mostly scenario, C++ while loop program find/correct error.</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

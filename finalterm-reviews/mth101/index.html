@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/finalterm-reviews/mth101" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>MTH101 Finalterm Reviews — 83 Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="83 MTH101 — Calculus and Analytical Geometry finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the MTH101 finalterm paper." />
+    <meta name="keywords" content="mth101 finalterm review, mth101 paper review, vu mth101 finalterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/mth101" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/mth101" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="MTH101 Finalterm Reviews — 83 Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="83 MTH101 — Calculus and Analytical Geometry finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the MTH101 finalterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/finalterm-reviews/mth101" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MTH101 Finalterm Reviews — 83 Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="83 MTH101 — Calculus and Analytical Geometry finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the MTH101 finalterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/finalterm-reviews/mth101#webpage",
+      "url": "https://study.mihora.tech/finalterm-reviews/mth101",
+      "name": "MTH101 Finalterm Reviews — 83 Paper Reviews | MIHORA VU",
+      "description": "83 MTH101 — Calculus and Analytical Geometry finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the MTH101 finalterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/mth101#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MTH101 Finalterm Reviews — 83 Paper Reviews",
+          "item": "https://study.mihora.tech/finalterm-reviews/mth101"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/mth101#reviews",
+      "name": "MTH101 — Calculus and Analytical Geometry Finalterm Reviews",
+      "numberOfItems": 83,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "MTH101 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MTH101 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MTH101 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "MTH101 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "MTH101 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "MTH101 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "MTH101 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "MTH101 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "MTH101 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "MTH101 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "MTH101 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "MTH101 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "MTH101 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "MTH101 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "MTH101 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "MTH101 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "MTH101 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "MTH101 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "MTH101 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "MTH101 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BC6a7cit.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BiHWUI8p.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">MTH101 Finalterm Reviews — 83 Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/finalterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Finalterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">MTH101 — Calculus and Analytical Geometry Finalterm Reviews</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          83 finalterm paper reviews for MTH101, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 1</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper bas nomal tha, convergence divergence bht pocha gya tha, long mein shells ka area find krna tha, or
+reimenn sum form , integral form thi</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 2</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">paper bhottttt mushkil tha agr mry pass dandA HOTA NA TOU PAPER BNANY WALY k btati on a serious
+note mcqs b mushkil thy sary conceptual thy or short qy=uestion ma aik L hopital rule wala tha aik ma
+minium or maximum values find krni thi or substitution intervels wala tha k us ma function ko u sy substitute
+krna tha or long ma aik surface area wala koi ajeeb sa tha or aik cylendricalls shells wala tha overall mcqs
+tough thy subjective phir b kuch asaan tha.Allah ap sb k liye assaniya kry ameen Best of luck</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 3</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs easy thy.. past papers sy Aya thy Thanks a lot past papers    🥰🥰 Allah apko hamesha Khush rakhy
+Short question ma 2 question integration waly thy simple 1 question substitution method wala tha 1
+question ma convergence or divergence find krni thi 2 question kfi tricky.thy Best of luck for tomorrow gyez
+Allah ap SB KO kamyab kry ameen And again thank a lot past papers Bhai</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 4</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Ppr na zeyada asan na na muskil... Mcq mn zeyada formulas k bary mn pucha wa tha... R series sy related
+b 5 sy 6 Mcq thy... Aik do mn integration find krni thi.... &quot;Short&quot; mn 2 question integration waly thy.. Aik max
+wala tha Long mn integration or series waly questions ay thy Ppr mn zeyada integration thi.. Mam kinza k
+
+lecture leyn ppr Acha ho jye ga Thanks</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 5</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Yes, it was difficult! I took ALL lectures from vu smart study youtube, understood properly but forgot every
+formula in paper. Agar Allah bharose jarhe hen baghair mehnat kiye, bghair parhe tu phr bs na hi samjhen.
+Also time management was hard. Men jo koi Q kabhi nhin chorti, is paper mn 2 SQ aur aik LQ solve nhi
+hopaya due to less time. Best of hardwork</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 6</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ WAS EASY MIX THY ZYDA TR QUESTIONS TYPE THY LIMIT,K SUMMATION MA SA THA AUR
+FORMULA POCHA THA YA KISKA HAI , SUBJECTIVE B EASY THY GEOMETRIC SERIES MA SA
+AREA FIND KRNA THA K KI VALUE FIND KRNI THI CURVE WALA THA ... SB SY MAIN CHEEZ
+MATYTYPE KI PRACTICE ZROOR KRNA ..PAPER CHY ATA HO KOI FAUDA NHI AGR MYHTYPE KA
+SIGN NA MILY AUR PHIR TIME NA HO</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 7</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs booht easy thy saray formulas pochy thy or converging or diverging ka 4,5 mcqs thy over mcqs easy
+thy question ma ak volume Wala tha , ak sequence Wala tha, limit Wala tha or 2 ma u let kar ka solve
+karny Wala tha question thoory mushkil thy lakin practice ki ho to vo be ho jiy gy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 8</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">paper ma long short cylinderical sheil wala integration series may say aya tha convergence divergence
+wala topic b achy say kr kay jan en topics ko cover kr lain tou ap ka subjective ho jay ga mcqs ma zayad tr
+theorem jo thy un may say ay thy wo lazmi kr kay jain over all paper na tou esay tha or na he mushkil tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 9</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">ppr bht difficult tha us main newton wala aya hua tha or bht mushkil ppr tha kinza bilal k lacture ly us k bad
+hi achi priparation ho gi</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Assalamualaikum all Paper bht tough tha MCQS all to All conceptual thy handouts se match bhi ni ho rahy
+thy Mujhe to yh bhi ni pta chla kk Kon sa mcqs Kon se topic se ha Questions to itny difficult koi had ni jiski
+Mean fail krne ka pakka irada ha uni ka At least paper is hisaab se bnaya jata k passing marks to lye ja
+skty Even kk mene kinza Bilal kk lecture pora semester watch Kye achy se Phir mathematics ki final term
+vedios bhi watch ki But koi faida ni hoa Mera to pass hona mushkil lag Raha Mne to ik short question ma
+examiner kk lye note likh dya tha Guyz aap mery lye bhi Dua kijye ga kk pas ho jaao or khud ki tyari achi kr
+kk jay paper bht tough AA Rahy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 11</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Assalam o alaikum every one increasing decreasing waaly bahot saary mcqs aay hoy thhy conceptual bhi
+thhy infinity ky saath limit waaly bhi thhi cylendrical shells waaly long man bhi thhi mcqs man bhi l hopital
+rule bhi thha newtons method waala long man thha short man integration by substitution method thha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 12</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Asslamualikum paper easy tha bs time manage krny ma mushkil hui phly practice kr ka lazmi jay or
+newtons method roll&quot;s theorem and mean value theorem or integration wala long or short dno ka lia
+important or mcqs b in topics ma se zyada ay. all the best</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 13</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy the paper MCQs mostly past papers Bahi wala ma sa mostly ayaa tha , Thanks past papers bahi or
+the short L'hopital wala tha or intergnal ma sa or long convergence wala tha. Kinza Bilal ki videos prepare
+kar lo best ho jiya ga.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 14</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs easy thy ..short MN L- hopital r converges or diverges wala tha .... integration the... substitution wla
+ak long tha Newton method or volume wla ak question tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 15</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mth101 paper mcqs Formulas thy volume ,surface area. Isky wala arc length isky ilawa integration waly tha
+cosx interval that [0,π] same sinx ka b tha . Isky wala substitution ka pocha tha u kis ko let karna ha
+Convergent and divergent ka pocha tha Increasing decrease wala aik hi tha . Aur baki ratio test me sy tha .
+Aik volume of disk ka tha y=√x iska answer tha 9π/2 . LONG QUESTION ME . 1+COS2T/2 dt. Ye tha -
+3x^2-1 interval plus minus   ♾️ , find maximum and minimum value . Aik question tha jis me convergence
+check karni thi agar convergent ha tu limit batani thi . Phir aik aur tha work done wala ye practice questions
+number 2 ha jis me spring question find karna hota. Aik substitution wala b tha dx/x√x something Kuch
+aesa hi</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 16</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: ‍Mth101 ka paper easy hi tha kinza Bilal ki preparation video lazmii krnii hn 1- Integration Wala
+long Aya hua tha 2- Sigma Waly topic Sy b long Aya hua tha 3- limit Waly b question ay huy thy Is tra
+overall paper easy hi tha lakin agr parhan to is lyia achy Sy tyarii kr KY Jana Best of luck   🥰✨</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 17</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MTH101 Paper was easy Sigma Series waly 7,8 last lectures or convrgent devergent sab pta hona
+chahiye, increasing decreasing tests, overall integration ,,, sary formulas yaad hony chahiye mcqs kliyh like
+volume k jitny b formulas Hain wo yaad hony chahiye last 10 letrs are most important... Assalam alaikum
+Mth101 k megs files se thy Derivatives n integration thi Choty choty question megs main thy integrate kr k
+limits put krni thi Or handouts se b thy Questions Ratio test Taylor series ki terms find krni thi 2 Integrate kr
+k limits put krni thi Integral ki limits main variable tha Substitution se related question tha Convergence and
+divergence se related long short</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 18</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MTH101 Quiz mostly mam kinza Bilal ki final term preparation ki video say thay “Pp 40 may say 30 solve
+kmay walay thay 0 Integration k 4,5 quiz thay converg &amp; diverge k 5 quiz thay increasing &amp; decreasing
+waley 4 quiz thay Last lecture say 2,3 quiz thay Alternating series lecture no *45*say quiz + 1 short
+question Integration k 2 short questions thay By using *Cylindrical shell*is ka quiz +short + long tha (1 b ni
+tha ataO ) Sum of geometric series find ka tha @ R myjay yad nhi but time bht short hota hy quiz b solve
+krnay thay bht mishkil0O</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 19</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">*Mth101* * Definition of the tangent or secant. * Derivative of cos, tan, sin. * Sin²x/2. * Differentiation
+formula for product rule, sum rule, composition function. * Domain of function. *Question long*    ✏️ Using
+epsilon lim x → 6 (3x + 5) = 35 ✏️ Write elements of: {x : x² − 5 = 0} and {x : x integers, −2 &lt; x &lt; 3} ✏️ Limit
+y → [ \frac{y^3 - 2y^2 + 5y + 3}{y^2 + 3y + 1} ] ✏️ Derivative ka question tha aik.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 20</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper Details: Focused on last 15 lectures. Topics: Integration, Differentiation, Increasing/Decreasing
+functions.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 21</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Rated 40 easy/60 hard, conceptual but easy MCQs, named prep videos advised; short on cylindrical volume, summation, work-done calculation with given distance/force values as listed; long questions difficult.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 22</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Many increasing/decreasing MCQs, conceptual, infinity limits, cylindrical shells long+MCQ, L'Hospital, Newton method long, integration by substitution short.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 23</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper Detail Focused last 15 lectures. Topics Integration, Differentiation, Increasing/Decreasing functions.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 24</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Topics Definition tangent/secant, Derivative cos/tan/sin, Sin-squared-x/2 topic, Differentiation product/sum/composition rules, Domain function. Long limit-evaluation topic (equation as listed), Write elements of set x-squared-5=0 and set x integers range topic, Limit rational-function topic, Derivative question.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 25</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy; Sigma series lectures 7–8 last, convergence/divergence, increasing/decreasing tests, integration, all formulas memorize for MCQs (volume etc.), last 10 lectures most important. Second review in same entry: MCQs from files; derivatives/integration; small integrate and limits; handouts; ratio test; Taylor terms 2; variable-limit integral; substitution; convergence/divergence long and short.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 26</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Quiz mostly Mam Kinza Bilal finalterm prep video; about 30/40 easy; integration 4–5, convergence/divergence 5, increasing/decreasing 4, last lecture 2–3, alternating series lec 45 quiz plus 1 short; integration 2 shorts; cylindrical shells quiz plus short plus long (none solved, as written); sum geometric series; time very short.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 27</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs from files; derivatives/integration; small integrate and limits; handouts; ratio test; Taylor terms 2; variable-limit integral; substitution; convergence/divergence long and short.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 28</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Duplicate content of first part of entry 818; separate site entry.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 29</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper easy, Kinza Bilal preparation video must; integration long; sigma topic long; limit questions; overall easy if studied, prepare well.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 30</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Duplicate content of entry 1026; separate site entry.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Duplicate content of entry 818; separate site entry.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 32</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Duplicate content of second part of entry 818; separate site entry.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 33</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Critical points/extrema, Taylor/Maclaurin, integration by parts, convergence tests, Newton method.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 34</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Integration/substitution, Taylor, series convergence, extrema, volume, last lectures.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 35</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: easy claim, past-paper source claim. Short: two simple integration shorts per reviewer; one substitution-method short per reviewer; convergence/divergence find short; two tricky shorts per reviewer. Tips: past-paper thanks tip (generic); best-of-luck tip (generic).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 36</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Medium difficulty claim. MCQ: formula-heavy MCQs; several series MCQs per reviewer; integration-find MCQ topic. Long: integration longs topic; series longs topic. Short: two integration shorts per reviewer; maximum-value short topic. Tips: medium claim; integration-heavy tip; named teacher lectures tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 37</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Very difficult claim. MCQ: all conceptual, very difficult claim. Long: surface-area long topic; cylindrical-shells long topic. Short: L'Hopital-rule short topic; minimum/maximum values find short topic; substitution-intervals short (given function). Tips: MCQs very difficult/conceptual claim; subjective somewhat easier claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 38</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: easy mix, mostly type questions claim; limit/summation formula-identification MCQ topic. Short: geometric-series topic; area find topic; parameter-value find topic; curve topic. Tips: MCQ easy-mix claim; subjective easy claim; equation-editor practice tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 39</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Difficult paper claim. Tips only: named channel lectures claim (formulas forgotten claim); hard-work-required warning tip; time-management difficult, some questions unsolved claim; hard-work best-wishes tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 40</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: very easy, formula-heavy claim; several convergence/divergence MCQs per reviewer. Short: volume question topic; sequence question topic; limit question topic; two u-substitution shorts per reviewer. Tips: MCQs very easy claim; theory difficult but practice-solvable tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 41</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: theorem-based majority claim. Long: cylindrical-shell integration long topic; convergence/divergence long topic. Short: cylindrical-shell integration short topic; convergence/divergence short topic. Tips: convergence/divergence preparation tip; theorem MCQs tip; overall neither easy nor difficult claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 42</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short: Newton-method short topic. Tips: very difficult paper claim; named teacher lectures preparation tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 43</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Tips only: very tough paper claim; all-conceptual MCQs, no handout match claim; named teacher full-semester lectures claim; named final-term videos claim; own-preparation tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 44</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ generic categories only: increasing/decreasing MCQs (many per reviewer); infinity-limit MCQs topic; cylindrical-shells MCQs topic; L'Hopital-rule MCQs topic. Long: cylindrical-shells long topic; Newton-method long topic. Short: integration-by-substitution short topic. Tip: increasing/decreasing MCQs tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 45</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ generic categories only: Newton method, Rolle theorem, mean value theorem, integration MCQs grouped topic. Long: same grouped topics long. Short: same grouped topics short. Tips: easy paper, time-management difficult claim; practice-first tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 46</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Normal paper claim. Long: shells area find long topic. Short: convergence/divergence topic; Riemann-sum form topic; integral form topic. Tips: normal paper claim; convergence/divergence heavily asked tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 47</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: easy claim. Long: substitution long topic; Newton method long topic; volume long topic. Short: L'Hopital-rule short topic; convergence/divergence short topic; integration short topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 48</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: past-paper-sourced MCQs claim; easy paper claim. Long: convergence long topic. Short: L'Hopital-rule short topic; integration short topic. Tips: easy paper claim; past-paper thanks tip; named teacher videos tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 49</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ generic categories only: integration quiz topics; convergence/divergence quiz topics; increasing/decreasing quiz topics; late-lecture quiz topics; alternating-series topic; cylindrical-shell quiz topic. Long: cylindrical-shell long topic. Short: alternating-series short topic; two integration shorts per reviewer; cylindrical-shell short topic; geometric-series sum find short topic. Tips: named teacher preparation video quiz source claim; most MCQs easy to solve claim; time-short quiz-solving difficult claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 50</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: volume formulas topic; integrate-then-put-limits topic. Long: convergence/divergence long topic. Short: ratio test topic; Taylor-series terms find topic; integrate-then-put-limits topic; integral-limits-variable topic; substitution-related question topic; convergence/divergence short topic. Tips: easy paper claim; late lectures plus convergence/divergence tip; increasing/decreasing tests plus overall integration tip; all-formulas-memorize tip; late lectures most important tip; named mega-files source claim; derivatives+integration claim; handouts source claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 51</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ generic categories only: tangent/secant definitions topic; basic trigonometric derivatives topic; half-angle expression topic; differentiation rules topic; function-domain topic. Long: epsilon-limit evaluation (given limit); rational-function limit (given expression). Short: set-elements listing topics (given conditions, 2); derivative question topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 52</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short only: integration topic; differentiation topic; increasing/decreasing functions topic. Tip: late-lectures focused paper claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 53</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long: integration long topic; sigma-series long topic. Short: limit question topic. Tips: easy paper claim; named preparation video tip; overall easy with good preparation tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 54</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ generic categories only: volume/surface-area formulas topic; arc-length topic; integration topics (given functions/intervals); substitution variable-choice topic; convergence/divergence topic; increasing/decreasing topic; ratio-test topic; disk-volume topic (given integrand). Long: integration long topic (given expression); max/min find long topic (given function/interval); convergence-check plus limit-find long topic; spring work-done practice-question long topic; substitution long topic (given integrand).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 55</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title-only (handoff summary mention; full review text truncated in transcript): MTH101 Spring 2026 playlist item, already counted</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 56</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MTH101 finalterm: Short Lecture 23 maximum/minimum</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 57</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MTH101 finalterm: Lecture 45 final</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 58</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: MTH101 final-term current paper 2025</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 59</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MTH101 finalterm current paper 2025: easy; subjective limit, given x/y find other value, extreme values; objective easy file MCQs, theorem statements, true/false</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 60</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: MTH101 final-term current paper 2026 first video review</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 61</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: MTH101 final-term current paper 2026 second video review</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 62</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final term Current paper 2026 second absolute max/min Second Fundamental Theorem Harmonic Series Taylor Polynomial Maclaurin integration substitution Ratio Test Riemann Sum Left Endpoint Cylindrical Shells</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 63</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final term current paper 2026: paper easy; sigma series 7-8 from last lectures; convergent/divergent and increasing/decreasing tests; integration, all formulas memorise incl volume; last 10 lectures most important; MCQs from MTH101 MCQ files; derivatives and integration; integrating then substituting limits; ratio test, 2 terms of Taylor series</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 64</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MTH101 finalterm: 2025 final preparation</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 65</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MTH101 finalterm: MCQs Part 1 final</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 66</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MTH101 finalterm: MCQs Part 2 final</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 67</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: MTH101 final-term subject playlist</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 68</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final Term Preparation 2024 MCQs Subjective limit definition domain (x^2-4)/(x-2) excluding x=2 tan(x) continuous discontinuity</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 69</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">practice questions 2023 Lecture 23 maximum minimum critical points f'=0 minimum x^3-27x+4 [-4,4]</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 70</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Quiz final curves y=x2 y=x+6 intersect definite integral combine 2f+3g integral 1-2x</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 71</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: conceptual easy MCQs, preparation videos advised; Subjective: cylindrical volume; summation; work done d=100 w=15; Long difficult (no topics).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 72</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: increasing/decreasing many, conceptual, infinity limit, cylindrical shells MCQ, L'Hospital; Subjective Long: Newton method; Short: integration by substitution.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 73</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective/Subjective: Focused last15 lectures. Topics Integration, Differentiation, Increasing/Decreasing functions.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 74</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: not specified; Subjective: Definition tangent/secant; Derivative cos tan sin; Sin²x/2; Differentiation product sum composition; Domain function. Long: Using epsilon lim x→6 (3x+5)=35; Write elements {x:x²−5=0} and {x:x integers,−2&lt;x&lt;3}; Limit y→[...] fraction; Derivative question one.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 75</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: Quiz mostly from a final term preparation video &quot;Pp 40 may say 30 solve kmay walay thay 0 Integration k 4,5 quiz thay converg &amp; diverge k 5 quiz thay increasing &amp; decreasing waley 4 quiz thay Last lecture say 2,3 quiz thay Alternating series lecture no *45*say quiz + 1 short question Integration k 2 short questions thay By using *Cylindrical shell*is ka quiz +short + long tha (1 b ni tha ataO ) Sum of geometric series find ka tha @ R myjay yad nhi but time bht short hota hy quiz b solve krnay thay bht mishkil0O (as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 76</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective/Subjective: Mth101 ka paper easy hi tha a preparation video lazmii krnii hn (video name stripped) 1- Integration Wala long Aya hua tha 2- Sigma Waly topic Sy b long Aya hua tha 3- limit Waly b question ay huy thy Is tra overall paper easy hi tha lakin agr parhan to is lyia achy Sy tyarii kr KY Jana Best of luck (as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 77</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: conceptual easy MCQs; Subjective: cylindrical volume; summation; work done d=100 w=15; Long difficult (no topics).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 78</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: handout/old papers mostly integrate MCQs; Subjective: improper integral, Maclaurin series y=tanx, area of limit, definite integral (Q numbering as written Q1,Q2,Q3,Q5)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 79</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs: formulas volume surface area arc length integration cosx interval, substitution u kis ko let, convergent/divergent, increasing/decrease 1, ratio test, volume disk y=√x ans9π/2; Long: 1+COS2T/2 dt, -3x^2-1 interval +-∞ max/min, convergence check limit, work done spring practice Q2, substitution dx/x√x something (Read full review truncated remainder)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 80</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Topics list as shown on page: calculus topics (split not stated)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 81 · 2025-07-31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final-Term current paper 2025. Mcqs files se thy, derivatives n integration thi, choty choty question mcqs main thy integrate kr k limits put krni thi, or handouts se b thy. Questions: Ratio test; Taylor series ki terms find krni thi 2; Integrate kr k limits put krni thi; Integral ki limits main variable tha; Substitution se related question tha; Convergence and divergence se related long short.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 82 · 2025-07-31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Current Paper 2. Paper was easy. Sigma Series waly 7,8 last lectures or convergent divergent sab pta hona chahiye, increasing decreasing tests, overall integration, sary formulas yaad hony chahiye mcqs kliyh like volume k jitny b formulas hain wo yaad hony chahiye, last 10 lectures are most important.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH101 Review 83 · 2025-08-04</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">paper mcqs: Formulas thy volume, surface area, arc length, isky ilawa integration waly tha cosx interval that [0,pi] same sinx ka b tha. Substitution ka pocha tha u kis ko let karna ha. Convergent and divergent ka pocha tha. Increasing decrease wala aik hi tha. Aur baki ratio test me sy tha. Aik volume of disk ka tha y=sqrt(x) iska answer tha 9pi/2. LONG QUESTION ME: (1+COS2T)/2 dt ye tha; -3x^2-1 interval plus minus infinity, find maximum and minimum value; Aik question tha jis me convergence check karni thi agar convergent ha tu limit batani thi; Phir aik aur tha work done wala ye practice questions number 2 ha jis me spring question find karna hota; Aik substitution wala b tha dx/x sqrt(x) something.</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

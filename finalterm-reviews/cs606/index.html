@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/finalterm-reviews/cs606" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS606 Finalterm Reviews — 45 Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="45 CS606 — Compiler Design & Construction finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS606 finalterm paper." />
+    <meta name="keywords" content="cs606 finalterm review, cs606 paper review, vu cs606 finalterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs606" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs606" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS606 Finalterm Reviews — 45 Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="45 CS606 — Compiler Design & Construction finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS606 finalterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/finalterm-reviews/cs606" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS606 Finalterm Reviews — 45 Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="45 CS606 — Compiler Design & Construction finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS606 finalterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs606#webpage",
+      "url": "https://study.mihora.tech/finalterm-reviews/cs606",
+      "name": "CS606 Finalterm Reviews — 45 Paper Reviews | MIHORA VU",
+      "description": "45 CS606 — Compiler Design & Construction finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS606 finalterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs606#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS606 Finalterm Reviews — 45 Paper Reviews",
+          "item": "https://study.mihora.tech/finalterm-reviews/cs606"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs606#reviews",
+      "name": "CS606 — Compiler Design & Construction Finalterm Reviews",
+      "numberOfItems": 45,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CS606 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS606 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS606 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "CS606 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "CS606 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "CS606 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "CS606 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "CS606 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "CS606 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "CS606 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "CS606 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "CS606 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "CS606 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "CS606 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "CS606 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "CS606 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "CS606 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "CS606 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "CS606 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "CS606 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BC6a7cit.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BiHWUI8p.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS606 Finalterm Reviews — 45 Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/finalterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Finalterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS606 — Compiler Design &amp; Construction Finalterm Reviews</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          45 finalterm paper reviews for CS606, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 1</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Exams wasn't easy, you have to prepare max especially the concepts definitions ans differences Some of
+question I remember are Q1 4 steps of LALR 1 DFA Q2 Write Three Ways to Evaluate Attribute Grammar
+Q3 LR Parse Tree / Grammar Long Question 1: Write the LALR(1) Algorithm Short Q . Syntax Directed
+Translation (SDT) – If-Then-Else Question (3 Marks) Complete the SDT for: S → if E then M1 S1 N else
+M2 S2 using M.quad E.truelist E.falselist S.nextlist N.nextlist makelist() merge() backpatch() Long question
+Control Flow Graph (CFG) is given. Find: Total Vertices (V) Total Edges (E) Basic Blocks Live Variables In
+that graph there is also start and exit point present in a rectangular box and exit is joined by B4 and start is
+joined by B 1 and B2 is joined by B4 by two arrows one in opposite directions You have to tell the live
+varribles at exit point and the final statement was X=t1+t2 You also have to tell the leader points of B4</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 2</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Overall Experience: Paper kafi conceptual tha aur handouts ke un topics se aya tha jinhein aksar ignore
+kiya jata hai. Sirf past files ya video dekhne se guzara nahi hona tha, handouts ki deep reading lazmi thi.
+MCQs: MCQs zyada tar handouts ke modules se hi banaye gaye thay. Kuch purani files (Waqar/Junaid) se
+help mili lekin conceptual sawalat zyada thay. Short Questions : 1. CFG Components: CFG ke triplet () se
+mutaliq sawal thay ke edge, vertex aur entry point kya hote hain. 2. DAG Cycles: Pucha gaya tha ke DAG
+mein cycles hote hain ya nahi. (Correct Answer: DAG &quot;Acyclic&quot; hota hai, is mein cycles nahi ho sakte). 3.
+Basic Blocks Counting: Ek code segment diya gaya tha jis mein se Basic Blocks ki tadad batani thi. 4.
+Leader Identification: Block B4 ki aakhri line goto 3 thi, toh batana tha ke leader kaunsa hai. (Aap ka jawab
+sahi tha, line 3 leader hogi kyunke wo goto ka target hai). 5. Live Variables: Live variables ki definition aur
+un ka use optimization mein pucha gaya tha. 6. Optimization Tool: Dead code ko optimize karne aur
+register allocation ke liye kaunsa analysis use hota hai (Liveness Analysis/Live Variables). Long Questions
+(5 Marks): 1. CFG Analysis: Ek Control Flow Graph diya gaya tha jis mein se total Vertices (V), Edges (E),
+Basic Blocks, Live variables count kar ke likhne thay. 2. Canonical Collection Pseudocode: LALR(1) items
+ki canonical collection banane ka poora algorithm/pseudocode likhna tha. 3. LALR(1) DFA Algorithm: DFA
+banane ke wo 4 steps likhne thay: Repeat until distinct. Same core wali states choose karein. States ko
+merge karein (Union of lookaheads). Successors aur edges ko point/update karein. 4. Leaders List: leaders
+
+identify karne thay. 5. Basic Blocks identify krny thy. Pro-Tip for Future Students: Sirf &quot;Shift/Reduce&quot; ke
+practical sawal kafi nahi hain. Canonical collection(CC) ka pseudocode, CFG ki mathematical definitions,
+aur Liveness analysis ko deep mein parhein, examiner yahan se questions kafi uthata hai. Yh wo paper tha
+jo mujhy nhi ata tha, is liay mujhy yad rha hy, ap is ko ready kr lena. Peaceeeeee 🀪</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 3</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs Most MCQs were conceptual. Difficulty level was medium. Many MCQs were repeated or very
+similar to the Moaz and Waqar Sidhu files. Short Questions (3 Marks Each) Q1. Shift- Reduce Parsing A
+string similar to the following was given: Input: &quot;(A+B)&quot; Using the Shift- Reduce Parsing algorithm,
+determine: Total number of Shift operations Total number of Reduce operations Total number of Accept
+states Q2. Practical Applications of Compilers Write three real-life practical applications where compilers
+are used. Q3. Syntax Directed Translation (SDT) An SDT for the if-then-else statement was given. The
+production was similar to: S → if E then M1 S1 N else M2 S2 The question required completing the SDT
+using: M.quad E.truelist E.falselist S.nextlist N.nextlist makelist() merge() backpatch() Q4. LR Parse Tree /
+Grammar An LR parse tree (or parsing tree) was given. The task was to write the original
+grammar/productions from the given parse tree. Long Questions (5 Marks Each) Q1. Write the Canonical
+LR(1) pseudocode. Q2. Instruction Cost Calculation A table of instruction costs was provided, for example:
+Register → Register = 1 Register → Memory = 2 Memory → Register = 3 Memory → Memory = 4
+ADD/SUB = 2 LOAD (LD) / STORE (ST) = 1 MUL/DIV = 5 Several assembly instruction sequences were
+given, such as: ADD M1, R1 SUB R2, M3 ST R1, M1 Different rows contained different numbers of
+instructions (2, 3, 4, or more), and the task was to calculate the total execution cost for each sequence. Q3.
+LR Parsing Table Analysis An LR Parsing Table was provided. Rows contained states (0, 1, 2, 3, ...)
+Columns contained terminals/non-terminals such as +, (, ), $, S, A, etc. The table included entries like: S1,
+S2, S3 (Shift) R1, R2, R3 (Reduce) Accept Blank/Error entries The task was to determine: Total number of
+Shift entries Total number of Reduce entries Total number of Accept entries Total number of Error entries</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 4</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">VUBuddy Compiler Construction Paper was totally conceptual mcqs stary modules sy he te meny Kafi files
+prepare ki te un my Kuch nhi Aya Sirf Kuch mcqs smart work zone ki final term prepration video sy ty Baki
+agr ap sary lectures nhi lety then past paper sy Kuch nhi ata: short question : T'—- U u and then U—-u| v is
+ko look convert krna ta augmented gramer may dot or lookahead symbol Jo add krty … Q2: while
+( condition) Else (. ) ye deya ta k is ko define krna statements kia hosakti idhr……… Q3 table deya ta
+number, sign , list, bit is k agy btana ta k kia ata is my according to Grammer .. Q4: a is less than b if else ki
+condition te idhr labels or go-to k function lganay ty Q5: x= y+z and x= y-z is ko three address code my
+likhna ta Q: Is my btana lines de te satagy btana ta kn sa function perform howa shift or reduce or shift
+
+howa tu kitny times howa Long Questions: Psuodo code given the koi b algorithm they skty bech my line
+my blankss missing te wo complete krni te Q2: Canonical item for LR1 ka pseudo code or algorithm
+likhnata Q3: Ak program deya howa ta us my koi sy 6 leader statements btani te basic block topic sy hai
+Q4: 5 statements de te us ka btana ta union hai ya struc .</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 5</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">📌 MCQs🔡 From handouts (Easy)📘 📌 Short:📝 1. Perform left factoring on following CFG. S –&gt; a b c X
+| a b Y 2. Write YACC rule for while loop statement. While (condition) { Statement.else } (Statement not
+exactly remembered) 3. Write 3 ways to evaluate attribute grammar. 4. A question was given about syntax
+directed translation. 5. LR table construction, goto statement I0 = {goto(I0, E)} [Lecture 27] 6. Assembly
+language instructions were given. We had to find cost of the code. [Lecture 42] LONG    📌 📝 1. Write code
+for cononical procedure. Answer closure(s) = repeat for each [X→α•Yβ, a] E s for each production Y → α
+for each b E FIRST(βa) s ← s [Y → • γ, b] until s is unchanged 2. Write four steps algorithm for LALR(1).
+Answer The algorithm to generate LALR(1) DFA: 1. Repeat until all states have distinct code 2. choose two
+distinct states with same core. 3. merge states by creating a new one with the union of all the items point
+edges from predecessors to new state. 4. new state points to all the previous successors. 3. Implement
+Three address codes as set of quadruples. Fill the table. [target , Op, Arg 1 , Arg 2] (page 112) 4. One
+question was about E.truelist and E.falselist.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 6</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS606 30+meq from junaid and wagqar files others are conceptual *Long question* (I)LALR(1) DFA
+algorithm linkna tha (2)Three address statement type’s (3) aak Long question page 75 mn table hy word
+given thy bki sb kudh write krna tha (4) 3address partition algorithm statement into basic block (5)strategies
+to generat code from BASIC block (*Short question*) (6)aak question page142 py jo example hy us jysa tha
+*ppr overall easy tha*</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 7</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Status: Paper expected/on the way. Students ko compiler construction ke concepts aur parsing techniques
+par focus rakhna chahiye.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 8</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs were from the handouts, and half from the important Concepts. Not much from files. (many related
+to three address code, LR parsing, CFG, Augmented grammar, etc Hamzauni lecture was great for
+understanding Short Left factoring of CFG (production was given) A question related to aab aaaab etc
+BASIC Block Code Generation Strategies of Code Generation Long Write expressions in three address
+code form, table was given 4 steps of LALR 1 DFA PSueDO code of closure Exams wasn't easy, you have
+to prepare max especially the concepts definitions ans differences</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 9</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">To add more, to my previous review SDT, DAG are important. MCQs related to bottom up parsing, types or
+methods e. g stack queue tree, types of parson Shift-Reduce Reduce- Reduce Tyari thori aur achi hoti to
+behtr ho skta tha exam</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy, handouts thoroughly, some questions exactly same; compute LR(1) parsing table; YACC question; identify Shift/Reduce/Accept/Error using given parsing table; complete missing code in Shift-Reduce algorithm; create own table and perform Shift-Reduce parsing; table matching correct answers.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 11</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs handouts plus half important concepts, not much files, many on three-address code, LR parsing, CFG, augmented grammar; short left factoring of CFG (production given), aab/aaaab-type question, basic-block code generation, code-generation strategies; long write expressions in three-address code form (table given), 4 steps of LALR(1) DFA, pseudocode of closure; exam not easy, concepts/definitions/differences advised.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 12</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Conceptual; MCQs all handouts not file/video; one question table accept/error plus its other two forms count; one YACC file types; one canonical statement pseudocode write.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 13</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Duplicate content of earlier CS606 entry (LR(1) table, YACC, Shift/Reduce/Accept/Error, complete Shift-Reduce code, create table and parse, matching table; about 50% MCQs from masters/smart work zone videos) - separate entry.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 14</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Status paper expected/on the way, focus compiler concepts and parsing techniques.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 15</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">30+ MCQs Junaid and Waqar files others conceptual. Long: (1) LALR(1) DFA algorithm write. (2) Three address statement types. (3) Long question page75 table word given rest write yourself. (4) 3-address partition algorithm statement into basic block. (5) strategies to generate code from BASIC block (Short question). (6) question page142 example-like. Overall easy.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 16</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">(duplicate content of entry 713) Same list (LALR(1) DFA, three-address statements, page75 table, basic-block partition, code-generation strategies, page142 example) - separate entry.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 17</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Named parsing algorithm write, given control flow graph vertices/edges/basic blocks/live variables longs; four steps of named deterministic-finite-automaton, three ways to evaluate attribute grammar, left-right parsing parse tree/grammar, syntax-directed translation if-then-else, given syntax-directed translation completion shorts; prepare concepts definitions differences tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 18</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Handouts modules MCQs claim; control flow graph analysis, canonical collection pseudocode, named deterministic-finite-automaton four steps, leaders identification, basic blocks identification longs; control flow graph components triplet, directed-acyclic-graph cycles yes/no question, basic blocks counting from given code segment, leader identification (given block), live variables definition and use in optimization, dead code optimization and register allocation analysis tool shorts; conceptual paper from often-ignored handout topics tip; past files/video alone insufficient deep handout reading tip; old files helped some conceptual more tip; canonical collection plus control-flow-graph topics prepare tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 19</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Bottom-up parsing types/methods, types of parsing shift-reduce/reduce-reduce MCQs; syntax-directed translation short, directed-acyclic-graph short; better preparation tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 20</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Handouts MCQs half important concepts not much from files claim; three-address code, left-right parsing, control-flow-graph, augmented grammar MCQs; expressions in three-address code form (table given not reproduced), named deterministic-finite-automaton four steps, closure pseudocode longs; left factoring of control-flow-graph (production given not reproduced), given string pattern, basic block code generation, code generation strategies shorts; handouts/half-concepts/not-much-files tip; named lecture for understanding tip; prepare concepts definitions differences tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 21</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mostly conceptual MCQs, medium difficulty, many repeated/similar to named files MCQs claim; canonical pseudocode, given instruction-cost table calculation, given left-right parsing table analysis longs; shift-reduce parsing, given expression shift-reduce counting, compiler practical applications, syntax-directed translation if-then-else (given production not reproduced), given parse tree original grammar shorts; repeated/similar-to-named-files tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 22</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored listing: many MCQs from named files others conceptual claim; named deterministic-finite-automaton algorithm write, three-address statement types, given table-words, three-address partition into basic blocks longs; strategies to generate code from basic block, given example-like short (details not reproduced) shorts; many MCQs from named files tip; overall easy tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 23</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored expected-paper/status listing, tips only: focus on concepts and parsing techniques tip (no paper topics given; counted once as site listing).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 24</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored older listing: totally conceptual MCQs from handout modules claim; many files prepared nothing came tip; few MCQs from named preparation video tip; without all lectures nothing from past papers tip; given pseudocode missing-lines completion (algorithm/code not reproduced), canonical item pseudocode/algorithm write, given program leader statements identification (program not reproduced), given five statements union/struct tell (statements not reproduced) longs; given production augmented grammar dot/lookahead conversion, given while-else define statements, given table number/sign/list/bit according-to-grammar, given if-else condition labels/goto functions, given expressions three-address code, given lines shift/reduce counting shorts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 25</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Site-authored older list-type listing: handouts easy MCQs claim; canonical procedure code write (code not reproduced), four steps algorithm for named parsing, three-address quadruples table fill, given true-list/false-list question longs; left factoring on given control-flow-graph (production not reproduced), named rule for while-loop statement, ways to evaluate attribute grammar, given syntax-directed translation question, left-right table construction goto, given assembly code cost finding shorts; handouts easy MCQs tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 26 · 2026-08-03</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS606 Finalterm review (Spring 2026, 03-08-2026, 04:30 PM). MCQs: many from shift-reduce, LR(0) and LR(1), 1-2 from CFG, bottom-up parsing, conditional jump type items like if a&lt;b then goto, 2-3 from YACC, something asked about YYPARSE(). Short questions: name 3 types of compilers in which ASTs are also used; YACC specialization file (note said full code not required, just define); calculate LR(0) for given table/grammar S, T -&gt; a b, T -&gt; a T T b; write pseudo code. Long questions: given table make shift/reduce/accept/error entries (states 1-7, Action c d $, Goto a b, 7 rows); LR(0) related table, write resulting values for statements a=5, c=a*6, b=a+c, a=b*c, a=c-b; given instructions calculate cost table (register-to-register cost 1, register-to-memory 2, memory-to-register 3, memory-to-memory 4; LD/ST, ADD/SUB, MUL/DIV) with statement and cost columns e.g. ADD R1 R2, SUB R1 R2, ST R2 M2, a long table.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 27</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">final preparation set top entry</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 28</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">separate final set</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 29</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS606 final-term preparation, current papers; live variables: uninitialized variables, global register allocation, SSA phi functions</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 30</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: CS606 final-term preparation part 2, current/past papers</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: CS606 final-term current paper 2025</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 32</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">final term current paper 2025 Compiler Construction LR parsing reduces string to start symbol inverting productions</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 33</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final Term Preparation Part 2 / past paper: Paper #6 (20 Aug 2022) MCQs 80% from past papers; information obtained from second YACC file, type of information stored in memory of code segment; Paper #7 (March 2022) what kind of information third section of YACC represents</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 34</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: CS606 final-term subject playlist</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 35</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS606 Final Term Preparation Solved MCQs: in a predictive parsing table, the rows are Non-terminals</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 36</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: handouts + half important concepts, not much files; Subjective Short: Left factoring CFG production given; question aab/aaaab etc; BASIC Block Code Generation; Strategies Code Generation. Long: expressions three address code table given; 4 steps LALR(1) DFA; Pseudocode closure; exam not easy concepts/definitions/differences.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 37</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: conceptual base, MCQs handouts only no file/video; Questions: table accept or error or do or forms btana tha; YACC file types puchi gain thi; canonical statement ka pseudo code write krna tha; split not stated.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 38</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: ~50% MCQs came from masters and smart work zone videos (names stripped to preparation videos); Subjective: Compute LR(1) parsing table; One question related to YACC; identify Shift, Reduce, Accept, and Error using given parsing table; completing missing code in Shift-Reduce Algorithm; creating table yourself and performing Shift-Reduce Parsing; provided table match correct answers.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 39</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective/Subjective: status only - paper expected/on the way, focus compiler concepts parsing; no topics.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 40</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: 30+meq from files others conceptual; Subjective Long (1)LALR(1) DFA algorithm linkna tha (2)Three address statement types (3) aak Long question page75 table word given bki sb kudh write krna tha (4) 3address partition algorithm statement into basic block (5)strategies generat code from BASIC block (Short question) (6)aak question page142 example jysa tha ppr overall easy tha (as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 41</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: conceptual MCQs story modules [as written] files prepared nothing came, topics not specified; Subjective: Q2 while(condition) Else(.) define statements, Q3 table number sign list bit according Grammar, Q4 a less than b if else labels go-to functions, Q5 x=y+z and x=y-z three address code, Q lines tell function shift/reduce; Long: pseudocode given algorithm blank lines complete, Canonical item LR1 pseudocode algorithm, program 6 leader statements basic block, 5 statements union or struct (Read full review truncated remainder)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 42</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: handouts easy topics not specified; Short: left factoring CFG S-&gt;abcX|abY, YACC rule while loop statement (not exactly remembered), 3 ways evaluate attribute grammar, syntax directed translation question, LR table goto I0={goto(I0,E)} Lecture27, assembly instructions find cost Lecture42; Long: canonical procedure closure algorithm, four steps LALR(1) algorithm, Three address codes quadruples fill table target Op Arg1 Arg2, E.truelist/E.falselist question (Read full review truncated remainder)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 43</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). Mcqs Kuch files me ty or zyda handouts me Sy or questions me table ty handle identify kr k lkhny ty canonical collection k about ta SDT bnana ta or zyda tables h ay ty Overall paper easy ta</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 44</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). *MCQs all from handouts and conceptual*
+*Short questions*
+1. How upper frontier updated in shift reduce parser
+2. Goto wla tha
+3. Three types of LR(1)
+4. Three types of IR
+5. Three reasons why three address code attractive
+6. Live variable likhny thy
+*Long questions*
+1. Sting given thi shift reduce apply krna tha porra table tha (sting book me sy ni thi instructor ny khud sy bnai thi)
+2. 5 questions thy btana tha Union aur struck dono me sy jis question pr konsa best
+3. Sb kch given tha total costs calculate kr ky likhni thi
+4. Diagram thi label krna tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS606 Review 45 · 2025-08-06</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">30+ mcq from files others are conceptual. Long question: (1) LALR(1) DFA algorithm likhna tha. (2) Three address statement type's. (3) aak Long question page 75 mn table hy word given thy bki sb kudh write krna tha. (4) 3 address partition algorithm statement into basic block. (5) strategies to generate code from BASIC block (Short question). (6) aak question page 142 py jo example hy us jysa tha. ppr overall easy tha.</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

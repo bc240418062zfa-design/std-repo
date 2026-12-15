@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/finalterm-reviews/cs401" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS401 Finalterm Reviews — 80 Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="80 CS401 — Computer Architecture & Assembly Language finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS401 finalterm paper." />
+    <meta name="keywords" content="cs401 finalterm review, cs401 paper review, vu cs401 finalterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs401" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs401" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS401 Finalterm Reviews — 80 Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="80 CS401 — Computer Architecture & Assembly Language finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS401 finalterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/finalterm-reviews/cs401" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS401 Finalterm Reviews — 80 Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="80 CS401 — Computer Architecture & Assembly Language finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS401 finalterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs401#webpage",
+      "url": "https://study.mihora.tech/finalterm-reviews/cs401",
+      "name": "CS401 Finalterm Reviews — 80 Paper Reviews | MIHORA VU",
+      "description": "80 CS401 — Computer Architecture & Assembly Language finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS401 finalterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs401#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS401 Finalterm Reviews — 80 Paper Reviews",
+          "item": "https://study.mihora.tech/finalterm-reviews/cs401"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs401#reviews",
+      "name": "CS401 — Computer Architecture & Assembly Language Finalterm Reviews",
+      "numberOfItems": 80,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CS401 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS401 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS401 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "CS401 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "CS401 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "CS401 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "CS401 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "CS401 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "CS401 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "CS401 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "CS401 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "CS401 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "CS401 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "CS401 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "CS401 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "CS401 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "CS401 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "CS401 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "CS401 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "CS401 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BC6a7cit.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BiHWUI8p.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS401 Finalterm Reviews — 80 Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/finalterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Finalterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS401 — Computer Architecture &amp; Assembly Language Finalterm Reviews</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          80 finalterm paper reviews for CS401, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 1</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">📖 Course Code: CS401 📚 Exam: Final Term (Spring 2026) Paper Review: MCQs: MCQs bohat easy
+thay. Almost saare Waqar Siddhu ki file sa Jo paper bank ma files han un ma ha aur Kuch handsout sa tah
+Subjective Questions: - Device Driver Routines ki types aur un ke names. - INT 21H ki statement ke
+mutabiq AX, AL, BX, CX waghera registers ki values find karni thin. - Video Services (5:6:5 ratio/pixel) se
+related question. - Assembly Language ke code se related question. - INT 10H (AH=01H) se related
+question. Almost 3 Subjective Questions past papers ka Channel par share kiye gaye Reviews mein se
+aaye thay. Review lazmi tyair kar ka Jayn review Wala question solve Karan zaror Baki study track ki final
+term ki video han do woh Karan us sa concept clear ho ajyan ga Jazakallah khair    💕 Best of Luck! 🤞</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 2</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQS youtube video or past papers file se the INT 21 service 31 use for ____ the value ___ low level
+privelege and value _____ high level privilege The base and limit in GDT is stored in a ____ bit register
+called GDTR SHORT Q: Write assembly code of &quot;0xAAAA&quot; in parallel port Q: To store the base and limit of
+GDT which register is use? Q: Can we increase the speed of multitasking? If Yes, how? Q: Variables BX
+AL CX LONG Q: In protected mode, What is meant by level of privileges? total numbers of privilege level?
+Q: What will be effect after exceuting the REPE and REPNE on zero flag? Q: Write Reset Disk System&gt;
+and also services and varaiables of these services?</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 3</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs 401 Very very difficultbpaper No question from pastbpapers No from int services No from Irq koi mcq r
+koi short long question nai tha is main sy Mujy to yad b nai k koa thy questions 2 question thy bus Decribe
+Tsr Decsribe int and int 10 services Baqi sb koi nainpat kahan sy thy Coding nai the</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 4</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Aj Mera paper tha cs 401 ka Objective part easy tha agr handouts ki theory parhi to easily ho jaye ga solve
+Subjective MN services scrolling up ka program tha aik program tha instructions btani thi aik MN null
+descriptor ka code likhna tha aisy tha mtlb subjective tough tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 5</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs mostly waqar siddu ki files sy ae thy jo k past papers k file bank sy download ki thi must must ek bar
+dekhen...is liye wo bhot axhy ho gae Baqi question muje aaty thy pr yaad ni thy    🥹 to wo achy ni hua Q1.
+Total Bytes batani thi stosb or stosw mein cx register dia tha Q2.TPA ka use batana tha Q3. Code
+instructions write krni thi Disable interrupt ki Or transfer data from AX register to CS register Q4.code given
+tha hooking wala tha koi bich mein sy statements missing thi Q5. What is register and BL,AX,CX,DX or in
+sab registers ka kam in INT 10 write graphic pixel Ans likh dia mera to wrong ho gya ap yaad kr len AH =
+0Ch BH = page number AL = pixel color CX = column DX = row Q6.instruction di thi assembly code likhna
+tha Ab yaad ni hn Last pr again keh rahi waqqar sidhu wali file must krna Kher best of luck   🍀</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 6</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQS mostly from Waqar Sidhu file 1. In multi-tasking programming, all threads are 2. &quot;INT 10 Video -
+Scroll Up Window&quot; is a type of video services used in which mode? 3. The table index (TT) is set to to
+access the GDT (Global Descriptor Table). 4. which command is used to push flag to stack 5. The
+programmable interval timer (PIT) has input frequency of (same value GHZ, KHZ, MHZ, THZ) mn likhi thi
+correct is MHZ 6. The space where the current state of a task is stored is called 7. IDTR is a
+______________ register. 8. Which of the following interrupt is used in debugging with the help oftrap flag?
+baqi b kafi sare files mn se the.. SHORT What is the effect of REPNE and REPE on the Zero Flag?</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 7</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs Almost mcqs past papers Bhai ki paper bank ma provided file: final term MCQs by Waqar Siddhu in
+ma sy aye thy, as it is hi thy jasy is file ma likhy hwy han. highly recommended is file ko lazmi dakh kr
+jayen. IRQ 0 generated time is tran ka ik McQ tha,(18.2 times per sec)ans Short Question: What is effect of
+
+REPNE and REPE On zero flag Long Question: Koi 1 bhi program nahi Aya            😆 Write 5 data movement
+instruction of SUN SPARC Can we increase the speed of multitasking? If Yes, how? Column A ko Column
+B se Milana tha Jis ma Multitasking, IRQ 0, debugger, switching, 2 or thy...in ki agy options thy. ThankYou
+past papers Bhai ♥️Wala emoji 10 bar</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 8</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">*Cs401* 27 july 10 am *Short* 5:6:5 what does this format means in VBSE Int 13 service thi koi Which
+attribute will return error code and error flag Which interrupt has highest priority Which register are push on
+stack before ISr call *Long* Write 5 data movement instruction of sun sparc Write attributes of int 13
+service extended read What is effect of REPNE and REPE On zero flag</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 9</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">**Subject:** CS401 Questions Mostly MCQs were from random chapters and handouts. They were easy.
+Short Questions 1. Which register is used to store the GDT? 2. Format of the input buffer. 3. Two
+instructions were given; explain their function (from the VGA topic). Long Questions 1. What is a register?
+Explain the role of the CX, AL, BH, and DX registers while writing a graphics pixel. 2. A table containing 5
+instructions was given; the columns had to be matched. 3. The third long question is not remembered.      😢</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">** **Subject:** CS401 Questions Most of the MCQs were from the files and were related to interrupts. Short
+Questions * Where is **INT 3** used? * An **IRQ-related** question. Long Questions 1. **INT 13h** is used
+for write operations. Explain its attributes. 2. **INT 14h** is used for read operations. Explain it.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 11</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">[5:03 PM, 8/7/2025] Virtual University (Helping Zone Academy): Date : 07/Aug/2025 Time: 12PM &amp; 2:30
+PM Subjects : CS401 &amp;CS401P Aaj Mere 2 Paper Thy Jin Ka Murder Hogaya Mujhse                🙂 CS401 12PM
+Subjective Short Mein Abbreviations Thii Aur Sath Mein Explanation SCASB RICS PCB Subjective Long
+Mein Assembly language programming Likhna Tha &quot;Introduction To Assembly&quot; Top Left Corner Peh Show
+
+Karna Tha AH Wale Thy Inkii Value Likhnii Thii INT 3 Ke Functionality Likhnii Thii Difference Between OS
+And BIOS INT 21 Se Zyadatar Aya Tha Mere Paper Mein Jou Mein Ne Parha He Nahii Tha Mein Ne Jou
+Videos Dekhii Thii Preperation Ke Liye Paper Ko Dekh Ke Sar Se Guzar Gaii Sab Mujhe Yeh Paper Tough
+Laga CS401P 2:30 PM Nasm Se Related MCQs Tha LODS Se Related MCQ Tha Video Color Font INT 10
+Se Zyadatar Tha Is Mein Subjective Int input, (int x ) Declared In C Program Difference between Near
+Jump And Far Jump Ax, bx, cx, DX, CS, si, Di, SS, es, In Kii Classification Likhnii Thii Groups Ke Sath Inkii
+Value Likhnii Thii INT 10 Cursor Position AH BH DH DL Bs Allah Kare Acha Result Aye Paper Tough Laga
+Mujhe [5:04 PM, 8/7/2025] Virtual University (Helping Zone Academy): Date | Day : august Time: ‍2:30pm
+Subject: ‍PAK301 MCQs files/quiz ya YouTube ki videos Dekhi th mne whn se bs 7-8 mcqs ayy thy, baqi sb
+handouts se ay thy, tw better to read handouts otherwise tukkay marny prengy Zyda tr mcqs mm date btani
+th tw wo yd rkhni prengi from the handouts Jo students current/original paper files ya daily paper
+information lena chahtay hain, wo foran hamaray WhatsApp Channel/Group ko join kar lein.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 12</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS 401 4/08/25. 10:00 AM Procedure of setting trap flag ? What 5:6:5 represent? Al ,ah value for storing
+data? INT KY OPERATIONS BHT ACHY SY KRY NMI KY SARY OPERATIONS KR LY DB-9 KY SARY
+CONNECTIONS ACHY SY KR LY DOS KA SAWAL THA IK K YE KYA H ? Ye sawal bhi thaFormat of Dos
+input buffer? Paper easy tha or mcqs repeat bhi huy thy . Is vedio sy bht sy mcqs ay thy Or is ky andr jo
+NMI ,INT DB9 k bary btaya usy achy sy prh ly acha exam ho jy ga InshaAllah</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 13</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS 401 Countly 3 MCQ thy files sy.Handouts sy purh li whi sy almost thy. Short b and long b , Zaida 7
+chapter sy thy…1 IVT ki location k bary main tha….1 RISC ki stand Jo main Bhool gi….1 file storage k
+topic main sy tha. In short handouts read kr lo or wha  🥹VV conceptual tha Exam🥹,is k bad bs Dua Kuch
+kr skti ja kr apni language use kr lo ha…is ly apny ly b krna or Mary ly b😞🤞🏻</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 14</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">INT , IRQ ke sath jo cheezein related hai kr lein. In se buht hi zyada mcqs aye thay. Short question jo gp
+shp thay us mai BIOS STANDS FOR AND ITS FUNCTION RISC STANDS FOR AND ITS FUNCTION
+Device driver Headed request Commands for device driver Programs 2 short mai or ik long mai aya tha blkl
+skip kr die, to fazool time zaya na krein programs pr. AX BX CS IAPX8088 kitne bit ka tha etc. is related
+questions thah. Allah se dua krein and good lk sb ko</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 15</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: ‍Cs401 time 8 am… Ye subject bht tough h mene files me se Kuch bhi ni Kiya tha or sare
+chapter YouTube Faial Kaleem se kiye best teacher explains in detail apka 90 percent paper hkayga files k
+bagher hi and Kuch qs Jo mjhe yad h wo ye the ACK pin kis peripheral device me use hta h or iski
+functionality btao dusra Qs tha k Multi tasking or Multi threading me kia frq hai third Qs tha registers kia hte
+Hain or AX BX CX ki functionality kia h int 10 k sath most of the questions were from last three chapter
+from processors comparison and VESA graphics Wala chapter lazmi krna usme se mere 2 long aye ek yad
+h VESA k full form kia h or or 5:6:5 k kia mtlb h baqi me bhul gya Qs sorry unki statement bht lmbi thi Good
+luck</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 16</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">🕗 Time : 8:00 AM 📘 Subject : CS401 – Computer | Day: 31-July-2025 | Thursday Architecture &amp;
+Assembly Language Programming — ✅ Objective Part Review: Objective was very easy Most MCQs
+were directly from important lecture points Many MCQs were repeated from past papers Especially those
+which are marked as &quot;most repeated&quot; in past files — 📝 Subjective Part Review: A few abbreviations were
+asked One question was from the Interrupt Vector Table Mix of short and long questions 2 coding
+questions: One was based on C++ and Video Graphics Mode One was from the last chapter, specifically
+from the final example code One long question involved: INT 21h flags You had to write the values and
+functions for different AH code.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 17</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs401 time 12:00 MCSq Junaid ki file sy thy mostly Or subjective ma taqreeban programs diye howy thu k
+likhny ha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 18</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS401 | 8:00 AM Objective Part: Mostly from the last three chapters. Focus on: Processors comparison
+and VESA graphics. Subjective Part: Short: ACK pin functionality and which peripheral device uses it.
+Short: Difference between Multitasking and Multithreading. Short: Register functionality (AX, BX, CX) with
+
+INT 10. Long: VESA full form and meaning of 5:6:5 color format. Long: Interrupt Vector Table and INT 21h
+flags (writing values/functions for AH codes).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 19</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short Questions: 1.Which register is used to store the GDT (Global Descriptor Table)? 2.Format of the
+Input Buffer. 3.Explain the function of two given instructions related to VGA. Long Questions: 1.Explain the
+role of CX, AL, BH, and DX registers in writing graphics pixels. 2.Match the columns (Instructions to
+functions).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 20</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy MCQs mostly prep video; items A0-A7 indirect access, 68k 16 GP registers, CTS pin 8, IDTR load instruction, TSR, int21 service, ground pins 18/25, 16-bit lower address 65536, VBE expansion, BIOS int21 service; short/long service-heavy: Pascal calling-convention order short, GDT long.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 21</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs mostly repeated/handouts; short on 0x16 service, REP/REPE zero-flag, int21-related; long on hooked/unhooked and int41 trap-flag uses; conceptual handout-based.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 22</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs 5-6 from named files, rest conceptual; short on registers storing error flag/file handle, parallel-port device plus why, PIC full form plus read-ports code, protected-mode max ECX load; long on PIC meaning/use, GDT, fill-blank codes, IVT program extracting IRQ1 segment/offset into old_isr variable.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 23</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs tough, mostly handouts, very few file; short a code question, define two routine names of a device driver; long Bit A/Bit C/Bit D asked, instructions working question statement not recalled.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 24</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short: 5:6:5 VBSE format meaning, int13 service, attribute returning error code/flag, highest-priority interrupt, registers pushed before ISR call. Long: 5 data-movement instructions of Sun SPARC as listed, attributes of int13 extended read, REPNE/REPE effect on zero flag.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 25</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective mostly last three chapters, Processors comparison and VESA graphics. Subjective Short ACK pin functionality/peripheral, Multitasking vs Multithreading, Register functionality AX BX CX with INT10; Long VESA full form and 5:6:5 color format meaning, Interrupt Vector Table and INT21h flags (AH codes values/functions).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 26</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short register store GDT, Input Buffer format, function two given VGA instructions. Long CX AL BH DX writing graphics pixels, Match columns Instructions to functions.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 27</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs random chapters/handouts easy. Short register store GDT, Input Buffer format, Two VGA instructions explain function. Long What is register role CX AL BH DX writing graphics pixel, Table 5 instructions match columns, Third long not remembered.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 28</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">(2nd entry) Most MCQs files interrupts. Short Where INT3 used, IRQ-related question. Long INT13h write operations attributes, INT14h read operations explain.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 29</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Procedure setting trap flag; 5:6:5 represents; AH/AL values storing data (as written); do INT operations well; do all NMI operations; do all DB-9 connections; DOS question what is it; format of DOS input buffer. Paper easy, MCQs repeated; many MCQs from a video covering NMI/INT/DB-9.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 30</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Subject very tough; author did nothing from files, all chapters from YouTube Faial Kaleem (best teacher, detail), 90% paper from there without files. Recalled questions: ACK pin used in which peripheral device and its functionality; difference multitasking vs multithreading; what are registers and functionality of AX BX CX with int 10; most questions from last three chapters — processors comparison and VESA graphics chapter must do, 2 longs from it, one recalled: full form of VESA and meaning of 5:6:5; rest forgotten, statements very long.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective very easy, directly important lecture points, many repeated past papers especially &quot;most repeated&quot; marked. Subjective: few abbreviations; one Interrupt Vector Table question; mix short/long; 2 coding: one C++ and Video Graphics Mode, one last chapter final example code; one long INT 21h flags — write values and functions for different AH code.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 32</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs mostly from Junaid file; subjective almost programs given to write. Review topics only.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 33</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Interrupts, INT 3/21h/13h/14h, IRQ, registers, GDT, video modes, serial communication.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 34</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: very-easy claim; almost-all named-file source claim. Short: device-driver-routines types/names topic; INT 21H register-values short (given registers); video-services pixel topic; assembly-language code topic; INT 10H related short topic. Tips: subjective from channel-shared reviews tip; prepare reviews tip; named final-term videos tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 35</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: named videos plus past-paper file source claim. MCQ: interrupt-service-31 use topic; privilege-level values topic; GDTR register-width topic. Long: protected-mode privilege levels meaning/total count topic; REPE/REPNE effect on zero flag topic; reset-disk services/variables writing topic. Short: parallel-port code-writing short (given value); GDT base/limit register topic; multitasking speed increase possibility/how topic; given-register variables short topic. Tip: named-videos plus past-paper-file source claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 36</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Very-very-difficult paper claim. Short: TSR describe short topic; INT/INT-10 services describe short topic. Tips: very difficult claim; no past-paper questions claim; no INT-services questions claim; no IRQ MCQ/short/long claim; questions not recalled claim; unknown-source questions claim; no coding claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 37</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: handouts-theory easy-MCQ claim. Short: scroll-up services program short topic; instructions short (details incomplete); null-descriptor code writing topic. Tips: handouts-theory easy claim; subjective tough claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 38</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: mostly named-file source claim. MCQ 8 generic topic labels only: multitasking threads topic; INT 10 scroll-up mode topic; GDT access index topic; push-flag-to-stack command topic; PIT input-frequency topic; task-state storage space topic; IDTR register-type topic; trap-flag debugging interrupt topic. Short: REPE/REPNE zero-flag effect topic. Tips: named-file source claim; rest-from-files claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 39</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: named-files source claim (must-do tip). Short: STOSB/STOSW bytes short (given register); TPA use topic; disable-interrupt and register-transfer instructions short topic; hooking code missing-statements short topic; INT 10 pixel registers roles short topic; given-instruction code-writing short topic. Tips: named-files must-do claim; named-file must-prepare tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 40</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: almost-all MCQs from past papers claim (named file). MCQ: IRQ 0 generation-time topic (given frequency); column-matching (multitasking/IRQ/debugger/switching topics). Long: data-movement instructions long (SUN SPARC topic); multitasking speed increase long topic. Short: REPNE/REPE zero-flag effect topic. Tips: named-file source claim; no programming claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 41</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Related listing to review 7 (same data-movement long and REPNE/REPE long; different shorts) — counted separately, flagged. Long: data-movement instructions long (SUN SPARC topic); INT 13 extended-read attributes long topic; REPNE/REPE zero-flag effect topic. Short: pixel-format meaning short (given format); INT 13 service short (details incomplete); error-code/flag attribute short topic; highest-priority interrupt topic; registers pushed before ISR call short topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 42</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: file-sourced MCQs, interrupts-related claim. Long: INT-13 write-operations attributes explain topic; INT-14 read-operations explain topic. Short: INT-3 use-where topic; IRQ-related question topic. Tip: file-sourced MCQs claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 43</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: random-chapter/handout MCQs, easy claim; one output-based topic. Long: register definition and graphics-pixel register roles long (given registers); instruction table matching long topic; one unremembered long topic. Short: GDT-storing register topic; input-buffer format topic; two given VGA instructions short topic. Tip: random-chapter/handout source claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 44</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Duplicate listing of review 10 (same register/graphics long, instruction-functions matching long, GDT register short, input-buffer format short, two VGA instructions short) — counted separately, flagged.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 45</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: late-chapters majority claim; processors-comparison topic; VESA graphics topic. Long: VESA full-form and pixel-format meaning long (given format); interrupt vector table and INT 21h AH-code flags long topic. Short: ACK pin functionality and peripheral use short topic; multitasking vs multithreading difference topic; given-register functionality with INT 10 short topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 46</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: named-file source claim, mostly. Short: subjective program-writing short topic. Tip: named-file source claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 47</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Related listing to review 12 (same VESA full-form and pixel-format MCQ topics; same 4 shorts: ACK pin functionality/peripheral use, multitasking-vs-multithreading difference, given-register functionality, INT 10 related short) — counted separately, flagged. MCQ: VESA full-form topic; pixel-format meaning topic (given format). Short: ACK-pin peripheral/functionality topic; multitasking-vs-multithreading difference topic; given-register functionality short topic; INT 10 related short (details incomplete). Tips: tough subject claim; no-files-preparation claim; named-video all-chapters claim; late-chapters processors/VESA majority claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 48</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: important-lecture-points MCQs claim; repeated past-paper MCQs claim; most-repeated-marked past-file MCQs claim. Long: INT-21h flags long topic; AH-code values/functions long topic. Short: abbreviations-asked topic; Interrupt-Vector-Table question topic; C++ and video-graphics-mode short topic; last-chapter final-example-code question topic. Tips: very-easy objective claim; important-lecture-points MCQs claim; repeated past-paper MCQs claim; most-repeated-marked claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 49</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: INT/IRQ-related MCQs heavy tip; processor-related MCQs topic (given registers/model). Short: BIOS full-form/function short topic; RISC full-form/function short topic; device-driver topic; headed-request short topic; device-driver commands topic. Tips: programs in shorts/long, skipped claim; do not waste time on programs tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 50</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short only: trap-flag setting procedure topic; pixel-format representation short (given format); given-register data-storing values short topic; INT operations short topic; NMI operations short topic; DB-9 connections short topic; DOS definition short topic; DOS input-buffer format topic. Tips: easy paper, repeated MCQs claim; named-video many-MCQs claim; NMI/INT/DB-9 topics well-read tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 51</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: few file-sourced MCQs per reviewer; IVT location MCQ topic; RISC full-form MCQ topic; file-storage MCQ topic. Short: mostly from named chapter short topic. Tips: handouts mostly covered claim; handouts plus own-language tip; very conceptual exam claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 52</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Forwarded review (header details not reproduced); combined CS401/CS401P context note. MCQ generic topics only: NASM-related topic; LODS-related topic; video-color topic; font topic; mostly INT 10 topic. Long: assembly-language programming writing topic; top-left-corner display long topic. Short: SCASB topic; RISC topic; PCB topic; AH values short topic; INT-3 functionality writing topic; OS/BIOS difference short topic; C int-input declaration short topic; near-jump vs far-jump difference topic; given-register classification short topic; INT 10 cursor-position registers short topic. Tips: mostly INT 21 topic claim; watched-videos pass-through claim; few MCQs from files/quiz/named videos, rest handouts claim; remember dates from handouts tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 53</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS401 Computer Architecture and Assembly Language finalterm guide (guide-type entry, important topics). Subject is about 70% concepts and 30% memorization. Important topics: Interrupts (lectures 15-22) types hardware/software/exception/NMI, INT 10h and INT 21h common functions (AH=06h scroll, AH=09h print string), hooking vs unhooking ISR; String instructions (23-27) CMPS, MOVS, SCAS, LODS, STOS, REP/REPE/REPNE prefixes, string compare/copy examples; Protected mode (28-32) 4 privilege levels Ring 0-3, GDT/LDT/IDT basics, real vs protected mode; Device drivers (33-35) INIT, STRATEGY, INTERRUPT routines and driver structure. Programs to practice: find string length, string compare using CMPS, screen scroll INT 10h AH=06h, print message INT 21h AH=09h, factorial/sum using loop. Tips: MCQs from solved files, shorts from handout bold definitions, longs program syntax with comments, registers AX/BX/CX/DX/SI/DI/AH/AL roles, diagrams of interrupt vector table and memory map. Subjective often repeats from reviews.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 54</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title-only (handoff summary mention; full review text truncated in transcript): CS401 Spring 2026 playlist item, already counted</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 55</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS401 finalterm: Lectures 19-45 short-notes final</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 56</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS401 finalterm: repeated MCQs final</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 57</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS401 finalterm: 50 MCQs with key, assembly</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 58</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS401 finalterm: Lectures 19-45 final</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 59</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS401 finalterm: current-paper subjective final</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 60</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: CS401 final-term subject playlist</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 61</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS401 finalterm: Lectures 22-23 software interrupts</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 62</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS401 finalterm: Lectures 28-35 debugger, video, multitasking</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 63</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS401 finalterm: Lectures 36-45 serial/multiprogramming</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 64</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: A0-A7 indirect memory; 68k 16 gen registers; clear to send pin; pin8; IDTR loaded instructions; TSR; Int21 service; ground pins 18,25; 16-bit lower address 65536 ports; VBE video BIOS; BIOS21 service; Subjective: mostly services; Short: Pascal/calling convention order; Long: GDT global descriptor table; rest service related.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 65</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: mostly repeated past papers/handouts; Subjective Short: 0x16 service; REPE/REPNE zero flag (reviewer unsure exact); interrupt21 related. Long: hooked/unhooked; interrupt41 trap flag uses.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 66</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: 5-6 MCQs from files, rest conceptual, no topics; Subjective Short: which two registers store error flag and file handle; peripheral commonly uses parallel port and why; PIC stand for + instructions to read PIC ports; protected mode 32-bit instruction to load maximum possible number in ECX. Long: PIC stand for/used describe; GDT; fill-in-blanks codes; program reads IVT extracts segment/offset of old ISR for IRQ1 stores in old_isr (as remembered).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 67</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: tough mostly handouts very few file; Subjective Short: code question; define two routine name device driver. Long: Bit A/C/D asked; AK instructions working statement not remembered.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 68</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective/Subjective Short: 5:6:5 format VBSE means; Int13 service; attribute return error code/flag; interrupt highest priority; registers push stack before ISR call. Long: 5 data movement instruction sun sparc; attributes int13 extended read; effect REPNE/REPE zero flag.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 69</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: last three chapters, Processors comparison, VESA graphics; Subjective Short: ACK pin functionality/peripheral; Multitasking vs Multithreading diff; Register AX,BX,CX with INT10. Long: VESA full form + 5:6:5 color format meaning; Interrupt Vector Table + INT21h flags AH codes values/functions.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 70</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: MCQs random chapters handouts easy; Subjective Short: Which register store GDT; Format input buffer; Two instructions given explain function VGA topic. Long: What is register Explain role CX AL BH DX while writing graphics (truncated as written); Table 5 instructions columns matched; Third long not remembered.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 71</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: most MCQs files related interrupts; Subjective Short: Where INT3 used; IRQ-related. Long: INT13h write attributes; INT14h read explain.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 72</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective/Subjective list: MCQs mostly from files related interrupts. Short: Where INT3 used; IRQ-related. Long: INT13h write attributes; INT14h read explain.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 73</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective/Subjective combined CS401+CS401P same day: CS401 subjective short abbreviations explanation SCASB RICS PCB; long assembly programming, “Introduction To Assembly” top left, AH values, INT3 functionality, OS vs BIOS diff, INT21 mostly; CS401P objective NASM, LODS, video color/font, INT10 mostly; subjective int input (int x) declared in C, Near vs Far Jump, registers classification groups, INT10 cursor AH BH DH DL values</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 74</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: Countly 3 MCQ files, handouts almost all topics not specified; Short/Long mostly chapter7, 1 IVT location, 1 RISC stand forgotten, 1 file storage topic; very conceptual (truncated as written in page view)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 75</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Topics list as shown on page: assembly/microprocessor topics (split not stated)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 76</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). Mostly mcqs from files Kuch handouts ma se thay; Long question; 1. INT 13 bios ki services thi read from disk file asa tha kuch; 2. Program tha program terminate ESC key ... code likha tha complete krna tha; 3. Explain operation on the processor when the interrupt in generated; 4. Processor and sun sparc ki data movements; Short question; 1. Program explain krna tha ..... mov cx, 0xffff loop$; 2. How Speed fast in multitasking; 3. Interrupt and their meaning; 4. Wires name in full deplex serial port communication; 5. DOS and their command in afd debugger; 6. C language main line likhi thi assembly language main likha tha isko .............int increment (int x)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 77</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). Most mcqs from file file. Longs: DOS uses a special service for free space allocation while loading a new program describe the program and it's procedure (05). In the context of code descriptor format describe the role of the following bits: Bit D, Bit C, Bit A. Mention the register and their value which are used for writing a character on serial port using BIOS INT 14. From the prospective of assembly language programer how the system time is updated using IRQ and interrupt. Shorts: How many bits will be moved by each of following block of code a) MOV cx, 384 REP movsb b) MOV cx, 384 REP movsw. While reading from a file using Int21 which two registers are used for storing the error flag and file handle. Which instruction is used to clear the trap flag. What will happen when we execute the following command MOV DX, MSG MOV AH, 9 INT 0X21. What are the hardware access levels in the computer. There was one more I don't remember.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 78 · 2025-07-31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Time 8:00 AM, Computer Architecture &amp; Assembly Language Programming. Objective Part Review: Objective was very easy, most MCQs were directly from important lecture points, many MCQs were repeated from past papers, especially those marked as most repeated in past files. Subjective Part Review: A few abbreviations were asked, one question was from the Interrupt Vector Table, mix of short and long questions, 2 coding questions: one was based on C++ and Video Graphics Mode, one was from the last chapter, specifically from the final example code. One long question involved INT 21h flags, write the values and functions for different AH code.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 79 · 2025-07-31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">time 8 am. Ye subject bht tough h, mene files me se kuch bhi ni kiya tha or sare chapter YouTube se kiye, apka 90 percent paper hkayga files k bagher hi. Kuch qs: ACK pin kis peripheral device me use hta h or iski functionality btao, dusra Qs tha k Multi tasking or Multi threading me kia frq hai, third Qs tha registers kia hte hain or AX BX CX ki functionality kia h int 10 k sath, most questions were from last three chapter from processors comparison and VESA graphics wala chapter lazmi krna usme se mere 2 long aye, ek VESA k full form kia h or 5:6:5 k kia mtlb h.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS401 Review 80 · 2025-08-04</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Countly 3 MCQ thy files sy. Handouts sy purh li whi sy almost thy, short b and long b, zaida 7 chapter sy thy, 1 IVT ki location k bary main tha, 1 RISC ki stand jo main bhool gi, 1 file storage k topic main sy tha. In short handouts read kr lo or wha ja kr apni language use kr lo. Conceptual tha exam.</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/finalterm-reviews/cs101" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS101 Finalterm Reviews — 265 Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="265 CS101 — Introduction to Computing finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS101 finalterm paper." />
+    <meta name="keywords" content="cs101 finalterm review, cs101 paper review, vu cs101 finalterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs101" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs101" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS101 Finalterm Reviews — 265 Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="265 CS101 — Introduction to Computing finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS101 finalterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/finalterm-reviews/cs101" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS101 Finalterm Reviews — 265 Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="265 CS101 — Introduction to Computing finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS101 finalterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs101#webpage",
+      "url": "https://study.mihora.tech/finalterm-reviews/cs101",
+      "name": "CS101 Finalterm Reviews — 265 Paper Reviews | MIHORA VU",
+      "description": "265 CS101 — Introduction to Computing finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS101 finalterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs101#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS101 Finalterm Reviews — 265 Paper Reviews",
+          "item": "https://study.mihora.tech/finalterm-reviews/cs101"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs101#reviews",
+      "name": "CS101 — Introduction to Computing Finalterm Reviews",
+      "numberOfItems": 265,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CS101 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS101 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS101 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "CS101 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "CS101 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "CS101 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "CS101 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "CS101 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "CS101 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "CS101 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "CS101 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "CS101 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "CS101 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "CS101 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "CS101 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "CS101 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "CS101 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "CS101 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "CS101 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "CS101 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BC6a7cit.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BiHWUI8p.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS101 Finalterm Reviews — 265 Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/finalterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Finalterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS101 — Introduction to Computing Finalterm Reviews</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          265 finalterm paper reviews for CS101, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 1</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Introduction to Computing: The paper was easy overall. Most MCQs came from MS Word, MS Excel and MS Access, with database-related MCQs as well. Past-paper MCQs were described as very helpful, with most MCQs coming from them.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 2</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was easy mostly mcq ms word ms excel or ms excess ma sy Ty database SA related mcq Ty overall
+easy ta past papers mcq BHT helpful ha mostly mcq isi ma SA aye Ty past papers sir may Allah bless
+millions more blessings upon u seriously ap na bacha liya students KO ap BHT bri himmat ho students Ka
+liye   🤌🏻</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 3</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MS Word k kafi question. (Ribbon, header, cover page, styles, fonts, bullet library, symbols, equations)
+WYSIWYG (What you is what you get) /abbrevation (Dreamviewer related question the 3-5) Database k
+questions (Tuple, tables, indexes, sequential search, indexes search, no of operations needed to sort given
+array) HTML (Inline/Block elements) Programming paradigms SDLC (Software development lifecycle
+related question, Testing phase, implementation phase, SRS) Delcarative programming languages are ?
+what are common cases in algorithm analysis, (worst case, best case, average case) Poyla four steps
+predict the outuput of the given code, (while loop, for loop) pseude code Pseudocode borrows from:      ✅
+Natural (English) language – so it is easy for humans to read.   ✅ Programming language structures – such
+as IF, ELSE, WHILE, FOR, and BEGIN/END. Overall paper was very easy, read complete handouts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 4</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">📖 *Course Code* CS201 📚 *Exam :* Finalterm (Spring 2026) 📅 *Date:* 02-08-2026 🕐 *Time:* 12:00
+PM 👤  *Paper Content:* &gt; past papers Mcqs mostly from past papers mcqs Short:- I) As
+a teachers how should you make rules. II)To get success in every field of life, continuous effort is required.
+Those who work irregularly seldom achieve their goals. . III) Why community role is important in school.
+Long:- I) What are the reasons of frustration and aggression explain any 4. II) Effect of well disciplined
+school on teacher and student. &gt; past papers Share Your Paper Review Here</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 5</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper easy tha mostly mcqs ms word aur excel sa ay taa past papers sa kxh ay tha Bki mcqs kafi easy tha
+axha hoa exam</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 6</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Buhut easy paper tha ms word, excel,ppt, access ke ques the...inserting endnote, 2 excel formula tha us ka
+ans chose karna, recursive,primitives,waterfall</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 7</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">1. MS Office, Word, Excel, PowerPoint &amp; HTML - 45% This section carries the highest weightage in the
+MCQs. Thoroughly review the handouts for these modules, as questions will be based directly on them.
+Note that these applications (Word, Excel, PowerPoint) may be accessible during the exam, so focus on
+practical, hands-on familiarity in addition to theoretical concepts. 2. Database Management System
+(DBMS) - 15% Ensure a strong conceptual understanding of all DBMS topics, including but not limited to
+normalization, keys, relationships, SQL queries, and database design principles. 3. Algorithms &amp;
+Pseudocode - 15% This section will cover algorithm design and pseudocode. Expect output-based
+questions, so practice tracing through code/pseudocode manually to predict results accurately. 4. Software
+Engineering - 10% Focus on building a clear conceptual foundation across all Software Engineering topics,
+such as the SDLC phases, methodologies, and related principles. 5. Mixed/General Topics - 15% This
+section will include a variety of general computing topics such as: Advantages and disadvantages of
+computers Artificial Intelligence (AI) Computer Networks Programming/Computer Languages Lastly must
+watch study with BRD final prep video of 2 hours.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 8</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Pata nahi kaise dusron ka past papers se paper aa jata hai aur dusre resources se hamare paper ka to na
+mun tha na sar protocol wale se 2 mcq utha k de die exel k formula se solve karna tha shukar hai MS word
+ka deakh k kar lia tha ba aap dua kijea ga Allah Hafiz</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 9</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was quite easy mostly the portion was from MS excel and the rest was conceptual theory based.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">AOA! finally mera CS101 ka paper ho gia hai .. paper bhot easy tha mostly mcqs MS word sy aye hain jo k
+bhot easy thy mein ny MS word open kr k wahan sy easily sary mcqs kr liye hain baki kuch MS excel sy
+aye hain or kuch MS Eccess sy aye hain 2 sy 3 pseudocode sy aye hain kuch programing language sy aye
+hain conditions btani thi coding mein jo k easy thy baki handouts or files ko achy sy prepare kr lein files sy v
+kuch msqs aye hain or handouts must hain .. specially past papers bhai k liye thanks bcz un k final term k
+mcqs ny v kafi help ki hai mein ny just 200 k kareeb prepare kiye hain kafi help hoi hai again thank you so
+much past papers bhai..... best of luck everyone....</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 11</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Quick Parts Are Also Called... Building Blocks MS Word Se 7 8 McQ Thy.. Dreamweaver Se 3 NLP Stands
+For..Natural Processing Language       ✅ Module should be design so that other modules don't need to access
+it's internal information... Information Hiding✅ MS WORD Paste Key..Ctrl+V ✅ Watermark Option Is In
+Which group..? Smart Art Is Used...To represent Data Visualy✅ Paragraph Group...Line Spacing ✅ Loop
+Activities...Initialize,Test,Modify✅</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 12</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper conceptual tha    🤧 🔸 SDLC 🔸Loop (bht zyada question ae the) 🔸Virus 🔸C++ 🔸Ms word excel
+se 10 questions ae the 🔸3-4 question ma access se Loop sdlc wala topic ache se kro sb Bhai ik question
+k to sare option he glt the😭 vu walon ko Allah puche 🥲</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 13</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">If you've not studied well from handouts pr lectures, you won't be able to get good score. Everyone said it
+was mainly from ms word, excel, it was but about 10% only. Revise all topics at least once.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 14</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Today was a cs101 paper and it was easy for me even though I didn't take any lectures or did files I just
+clear my concepts through handouts and watch quiz video of haalim insight and all mcqs are from
+handouts, and haalim insight it will be easy for you to if you know MS office very well if you don't have then
+Don't worry You can open Ms word to confirm your answer because majority (20-25) of mcqs are from Ms
+office and yeah 4-5 mcqs are totally conceptual I'm not sure about them but mostly their topics were
+algorithm, hashing and some others too before going for exam don't forget to watch haalim insight quiz
+videos it'll be easy for you to remember the concept wish u best of luck!</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 15</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper mein Recurring k related had sy zyada MCQs thy and 10 MCQs to MS Word sy hi thy sirf baki MS
+Access aur Excel sy do do MCQs thy, Dreamware sy 3 MCQs thy, Abbreviation aik b ni ayi bilkul, and last
+jo modules 5 development waly unmein sy bhi kuch thy Dreamware ka related aur kuch HTMl tags k
+related</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 16</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">ms word ms excel ms powerpoint ms access in sab man say 30 mcqs ayy or baki thay or baki ya topics
+man say ayy thay psedocode algorithm code output wagera ayy thay best of luck all of
+above .............................................................................</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 17</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was not too much tough. Mostly question were from Ms word, excel, power point and access. The
+questions was also from Database management system. And I also prepared from past papers Mcqs which
+help me A lot.. Thankss......</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 18</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">boht hi asan tha paper Mswrod sy kafi zyada ay hwy thy mcqs past papers ky mcqs kr lena 3 to 4 hundred
+tk or handouts achy sy prh ky jana ecam boht acha hojay ga or baki mery liy dua boht sari please best of
+luck for exams</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 19</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">📖 Course code : CS101 📚 Exam : final term (2026) 📆 Date : 28 - 07 - 2026 •Review: The paper was
+very easy. Many questions came from past papers, but some were tricky. I got a lot of questions from MS
+Word and the last few modules, and questions from algorithms and pseudocode. Try reading the handouts
+well, then read the past papers. -Here are some questions I remembered. 1- in pseudocode for finding
+maximum number, second number in the list is assigned ……. Variable: CURRENT VARIABLE. 2- how do
+you magnify your document? VIEW, ZOOM. 3- ……… is often referred to as the number of nodes in the
+longest path from root to lead of a tree: DEPTH. 4- in MS word, the editing group in the home ribbon is the:
+FITFTH GROUP. 5- in MS word, “go to” command is a part of: FIND. 6-in ………… file organization, a fixed
+format is used for records where all records are of the same length, consisting of the same number of fixed
+length Fields in a: SEQUENTIAL. 7-in C/C++ language % operation is known as:MODULUS. 8- what is
+used to show hierarchy in a pseudocode code? INDENTATION. 9- a Row in relation is called a: TUPLE 10-
+what is a primary purpose of a loop control structure? Iterate a set of instructions based on a condition.
+There’s more but like I said so many of the questions came from past papers so read those as well as the
+handouts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 20</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">dear fellows, prepare wel from handouts, topics covered are: algorithms, programming languages, software
+engineering, databace, Artificial Intelligence and mainly microsoft office. mostly questions are from
+microsoft office suite(word, powerpoint, excel, access) all are covered. html and web are also tested in
+paper, E.G. is? correct option is you know paragraph in html. they might also ask any formula of excel, and
+ask you to determine the output, you've to pic correct output from the given options. paper is mainly baced
+on conceptual understanding of topics presented in handouts. i guess if you mainly prepared from
+handouts provided on vulms, it will be enough to perform very well in paper... good luck!</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 21</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper easy tha or Thora conceptual bi ....mna tu lec lya tha students info 5 ka but last time just 2 videos
+preparation unki dkhii thi or Jo uno na imp files di thi def ki just vo ki thi ......or past papers ka mcqs Sara
+Kya tha or 20+ mcqs aya tha bs Inka mcqs ka acha sa concepts clear kr lo then paper ho jhia gha mostly
+mcqs after 187 modules sa tha .....thanks past papers always happy.may u long ameeen            🥰</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 22</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Literally paper bht hi easy tha me just past papers waley MCQs prepare kiye the or Alhamdulillah 50+/80
+paper correct hua h mera. Mostly question MS Word se or 1 2 question MS Excell se related tha. Ap udhr
+MS word open krke jo jo MCQ aya uske hisab se MS word pr dekh dekh kr lga sktey hain easily me to ese
+hi kya h. Or kuch dreamwaver wale question the ajeeb se wo nahi smjh jaye to tukka lga Dya.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 23</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper easy tha kuch kuch they questions mushkil agr halki phulki hangouts py nazr mari ho tw wo b easily
+ho jata .MCQS MS office se aye thy kaffi almost 40% or above jisma MS word, excel, PowerPoint or
+Access se b thy word or excel open krke mcqs mane mark kr liye thy ky kiya chz khn ha kiya chz kis drop-
+down ma ati ha or baqi msqs ma dusre topics cover thy . Easily ho jata Total 80 mcqs thy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 24</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">cs101 ka aj meraa paper tha paper bahut easy tha mostly questions ms word k thy 2 se 3 question excel
+sheet k thy powerpoint ka aik question tha aur pseudocde bhi tha shyed aur software verification k thy
+mcqs aur database managemanet system k thy question kuch ab mujhy yaad nhe hai but Allhumdulliah
+paper bahut acha hua hai mera</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 25</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">paper itna easy nahi tha jitna kaha ja rha tha.... to be very honest paper past files se nahi aya tha...han ms
+word, ms access, spreadsheet or excel se almost 15 question aye thy.. Is k ilawa paper conceptual tha...
+handouts lazmi read kr k jayen or apny concepts clear krain... Wish yuh all the best.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 26</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper na bahut easy tha na bahut tough tha mostly questions past papers bhai ki file Mai Sy thy ms word
+loop se related MCQs zayyda thy 4 5 mcqses thory tough thy Baki theek tha paper easy tha okay ..... bsss
+past papers complete kar jao to paper aap easily kar sakte ho   ✌️</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 27</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">95% Paper in Topic say tha MS Excel MS Word Network Protection Cyber Bulling Data Base Management
+System Loops for and while waghera Baki 5 percent general Paper bahot easy tha agr AP nahi bhi parhtay
+to hojaye ga agr apko basics Patta hain to other wise parhtay raho</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 28</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper overall easy tha mostly mcqs MS word sy thy or Kuch loops sy thy k loops kitni Hoti Hain or while
+loop Kahan use Hoti ha is type ki or mery paper sy 5 to 10 mcqs past papers NY Jo mcqs diye Hain hn sy
+ay thy or 5 to 6 chat gpt k mcqs sy ay thy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 29</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">70% paper past papers say aya tha 0r baki conceptual tha over all papar asan tha past papers kay mcqs
+prnay say bht say concept clear ho jatay han Allah in ko jazaekhair ata karain Ameen</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 30</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper bht easy tha Or saara conceptual tha M n past papers k mcqs kiyae thy 350 mcqs prepare kiyae thy
+
+Or unhi m s hi aaya thaa paper Or Saath m MS word k baary m bht saary question thy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Ppr bht easy tha zayada to mcqs Ms word mainy sy hi aye huy thy or Kuch Ms access main sy or Kuch Ms
+excel main sy b thy or AK Aya hua tha algorithm Wala b ppr bht bht easy tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 32</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Almost 30 mcqs comes from ms word and 6 to 7 from ms excel and 5 from html 7 to 8 pseudo code some
+from database, software engineering and algorithm.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 33</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mostly mcqs comes from ms word and 2 to 3 from ms excel and excess 2 to 3 pseudocode 1 from Parental
+and indexed file some from database .</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 34</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">20 sy 25 question MS WORD excel aur power sy thy 2 sy 3 power point sy thy Clipboard group kia krta
+Italic k leay key Endnote ki key Footnote ki key Ek formula correction tha =count if(A2:A24,&quot;greater than
+80&quot;) Same 3 question thy Paragraph group me dialogue expender kesy open ho to (arrow py click kr k)
+Header and footer printed (all pages) Style kis liay use hota News paper aur books me space km krny k liay
+kya chez use hoti Primitive definition the 20 sy 25 question DBMS sy thy Specific to general kis me hota
+Tree k 4 question thy 2 question mid waly sy thy protocols sy Algorithm definition Array Aggregate array</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 35</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Overall paper thora sa tough tha. Takreeban 35–40% MCQs past papers se thay, jabke baqi conceptual
+thay. MS Word aur MS Access se zyada MCQs aaye, jabke kuch MCQs MS Excel se bhi thay. Preparation
+
+ke liye loops aur basic pseudocode ko achi tarah practice karke jayen. Bubble Sort aur Recursion ko bhi
+achi tarah prepare karen, kyun ke in topics se conceptual MCQs aa sakte hain. DBMS ka portion khas taur
+par handouts se tayar karen aur kisi dusre source par zyada rely na karen. Best of luck to everyone
+appearing in the exam!</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 36</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">6 7 mcqs MS word s aye 3 4 Excel se 2 MS access se 10 15 mcqs programs thy output btani thi Baki
+handouts ka koi topic ni chora unu n hr topic se 1 2 mcqs Algorithm or programming mn s zyada thy Kidr
+hn Jo kery thy 90 % MS word    🙄 Btw paper bohtt acha hua ....past papers k mcqs mn s 50 % sane to
+same mcqs aye Agr AP past papers k mcqs na cmplt tyar kr skain to HALIM INSIGHT ki 3 final quiz video
+laaazmiiii dykhyn 15 se 20 mcqs cover huy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 37</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Khaliq Mirza k lectures zaror lyn os sy MS Word smjhy adhy sy zayada paper MSword ka tha or Database
+sy or Programming language sy aya tha MS Word ki tension nhi lyni Woh Ap k PC main majood hota tu Jo
+option main bataya geya ho woh MS Word sy dekh kr ap correct option lga skty Or past papers k MCQs b
+prepared karain Practice ho jati. Wish you all best of luck.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 38</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Programming database m se ziyadha paper aya tha 50 to 60% Ms word ky 4/5 mcq ay thy (Wo bhi home
+tab or insert m se agr yeh dono tab clear hai ms word wala ho jy ga) Paper bss thk tha achi trha
+preparation krna 50%paper dimag se upr gzr gaya 50% past papers ky mcq ny bcha liya In short
+Programming database Ms word (student info 5 ) past papers ky mcq     🍔🌚😓</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 39</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Assalam o alikum Allah aap sb ko kamiyab kre in the duniya and the akhira , CS101 ka exam de kr aaya
+tha mai aaj , MCQS conceptual the ziada tar end ke modules mai se aarahe the especially do prepare (MS
+Word),(MS Excel) wale modules database wale modules se bhi the and starting se bohat he kam tha paper
+
+takreeban 90 to 95% end se he aaya tha.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 40</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MS word or excel k boht zyada mcqs thy jiski tyari na b ho wo b easily kr skta agr koi confusion ho to PC
+pa MS word khol k dekh lena sary ans mil jay ga or usky ilawa past papers k mcqs file ready krlena ma to
+kr ni payi sary ap log zaroor krna takreeban sara ppr usi ma sa aya At the end past papers veeery GOD
+bless you   🤩🤩</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 41</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">The paper will mostly be from MS Word and MS Excel. Make sure to prepare all the MCQs from MS Word,
+especially the past papers MCQs. Also, watch the final term preparation videos by Words of Education and
+Study with BRD. Preparing these resources will help you perform well in your final term exam.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 42</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Hi Frendz, Paper Easy tha 80 MCQ's MS Word ke MCQ's ziada the wo word open krke bhi dekh skte hain
+or Excel ke bhi the wo bhi excel open krke mil jayenge or MS Access ke bhi the &amp; Arrays me bhi the meri
+tayyari nhi thi but expectations se acha hi howa hai Past paper dekh kr gya tha me</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 43</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs Conceptual based thay No abbreviation in paper Paper easy tha mostly paper ms word and excel.se
+tha Baqi imperative paradigm, algorithm, and sb se important jo if else conditions di hain aur water fall
+model prototyping ye walay topics lazmi krna ... samjh k kro paper easy tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 44</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was not easy as much , just 10 mcqs from MS word or excel . Paper was totally conceptual mostly
+
+from the software , data base . Only 2 mcqs were from the code but it was easy . Overall paper was not
+easy as much , read handouts must just don't rely on the files or reviews .</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 45</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">The paper was moderate ,not too easy and not too difficult. Coceptual paper tha . Mostly mcqs from MS
+Word, ms excel, powerpoint and access , means last few modules. And some from software , iterative
+structure etc. apni tiyari achii karo ga toh easy laga ka paper, best of luck.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 46</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper easy tha kafi mcqs toolkit ka mcqs sa iy thy tabriban 20 mcqs Ms word ma sa iy thy vo lazmi dhak ka
+jiy sab web design ma sa 5-6 mcqs iy thy ....2 abbreviation thi or definition ak bar dhak la ap log definitions
+pounchi hoi thi overall paper easy tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 47</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">mostly sab se zyada mcqs database system ,data base access, ms word,excel,powerpoint ,software
+engeeniring k modules mein se or thore se early generations wale mein se paper easy bhi tha thoira muskil
+bhi but acha hogaya</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 48</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">cs101 ka paer na zyada mushkil tha na esey zyada mcqs ms word se aye the 4/5 mcqs ms execl se aye
+the or 3/4 mcqs ms access se aye the koch programming wale or software wale the or kuch last se the</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 49</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mene past papers k tamam quizes ko correct 100% correct ans set krke then duplicated quize ko remote
+krke same to same past papers k mcqs edhar deploy kiye hain takay students ko faida ho</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 50</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Buhat easy paper tha concepts based Aya tha. Zyada sawal MS WORD or Excel k aye thy. Database k
+kuch sawal thy and AI related.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 51</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Overall paper is easy 20to 30 mcqs from past papers and 10 to 15 from MS word clear your concept about
+MS word</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 52</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Assalamualaikum Cs101 kA mostly paper Ms word excel ma Sy aya tha so wo bht axhy sY prepared kR
+KY jayn</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 53</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">The paper is relatively easy if you only memorize the MCQs; you will easily solve the paper. At least 30
+MCQs come from MS Word, 5 questions come from MA Excel, and 3 questions come from loop.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 54</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Most of the MCQs excel or word se thy, thory bht database or basic programming + web designing k bary
+mn Thory se recursion k bary mn or baqi kch alg thy, like abbreviation.. Excel, Word, Access,
+Dreamweaver, basic web design, Database, Recursion iteration, Isky bary mn prh Kr Jyn Thora, tw hojyga
+paper</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 55</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: ‍Saray syllabus mei se questions aye thay takreeban. Ms word excel access or dreamweaver
+mei se aye thay but 10-15 only baki from other topics so prepare well</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 56</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: ‍all ms word and ms exel tab question .</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 57</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: ‍CS101 Koi yaqeen na krna 60% last lectures main ayega. Esy hi tayari kr ky gyi Sirf zayada sy
+zayada 10 mcq hoo gy last sy baqi darmyan sy Ms word Sirf thory aye. Baqi tyari kr Kay jana      😭😮‍💨or apni
+tyari krna review pr kou bharosa na rakhna</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 58</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Assalam o Alaikum wr wb Paper: cs101 Timing:8:00 Mostly paper Ms word or Excel waly topic's me sy tha
+Ziada tar paper handouts me sy hi tha Koch McQ programming or data base k bi the Ziada tr paper
+conceptual tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 59</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS 101 paper Time : 2:30 Paper bohat mushkil nahe tha database , algorithms, MS word ,MS excel ,
+abbreviations nahe the aik b but question kuch u b thy oop ka kia kam hai and bake overall easy tha       😁😁</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 60</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper:Cs 101 Timing:2:30 to 4:00 Date:04,08,2k25 Quizzes 1.There are…… components of loop in
+programming language 2.A test that shows the programmer of AI model is called….? 3.Num of records are
+number of….in Ms Access 4.Hearing loss due to computer is more common in those listings to…?
+5.Specific legal risk which protects the owner of IP are….? 6.what is level of recrusion to find 899 in
+
+following array (2,5,7,99,899)? 7.A…. encryption system involves use of two values called keys….? 8.what
+will be out put of=COUNTING (A2:A6&gt;80) FORMULA on given excel table ( aagy table bnaya hua tha)
+9.MS WORLD offers drop cap….. styles? 10.Pepper rebot in Belgian hospital work as….? 11.In Ms Word
+what formula does a hyperlink serve in document….? 12.what does copyri8 notice identify….? 13.what is
+common semantic structure for repeated execution of statements…? 14.Output of follow code int I =1;
+While (I&lt;=5){ Cout&lt;I }</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 61</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: ‍Assalam o alikum Aaj CS10 ka paper diya — Word, Excel, Access, C++ ka mix tha, aur 2-4
+choti abbreviations bhi chipka di gayi thi!😂 Main ne sirf raat ko Study With BRD wali behn ke short
+lectures dekhe the, aur file ko bas aik nazar hi dikhai thi 👀📁 Alhamdulillah paper phir bhi acha hogaya 😇
+Bas ab aap sab se duaon ki guzarish hai 🤲 May Allah make everyone's exams easy and successful —
+Ameen! 💯</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 62</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Assalam o alikum Cs101: Paper:8am _Mostly 60% from ms word ms excel 5 to 6 mcqs from recursive 1 to
+2 from pseudo code Datebase 4 mcqs Important topics 109 to 115 165 to 182 187 to 124</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 63</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Asslam o alikum Cs101 Date: 2 August 2025 Time: 2:30 pm Overall paper bht easy Tha aur 40% mcqs ms
+word ky thy excel ma sy b aye thy 3/4 mcqs Aur 2 mcqs asy thy Jo mainy pehly kbi suny hi nhi    😅 aur Ms
+word sy dekh dekh ky ms word ky sary mcqs ho jain gy bs statement shmjni ha ky kya ha….. Loop waly
+Mery to koi mcqs nhi aye thy… Algorithm waly thy 5/6 aur ye kuch mcqs mainy likhy b thy Jis ny student
+info 5 ky lectures liye Ya unki 3 ghanty Wali video dekh Li unky liye mcqs bhtt easy Hon gy unki videos
+enough hain preparation ky liye 1. How do formulas begin in Excel? 2. Explain the significance of the &lt;h1&gt;
+and &lt;h1&gt; tags. 3. What is the Live View in Dreamweaver and how is it different from Design View? 4. What
+is the purpose of pseudocode? 5. What is the purpose of copyright or patent? 6. Programming languages
+are constructed from well-designed _. 7. Hearing loss due to computers is more common in those listening
+to _. 8. Standard size of a page in MS Word. 9. What will be the output of the Excel formula: B1 = 5, C1 =
+4, D = (B1^C1)/2 10. Specific information that we put at the top of an MS Word page is _. 11. On which
+components of a traffic structure is the current state compared with terminal conditions? 12. In which parts
+of the world is the speed law requirement mentioned to be less strict? 13. In an object-oriented database,
+
+how is the linkage between objects established? 14. What is created when a new project is added? 15.
+What type of access is required when a transaction is not going to alter a data item? 16. How many
+indentation styles are there in MS Word? 17. Which of the following examples/problems is suitable for
+recursion? 18. According to the CAN-SPAM Act, what is the requirement regarding email subject lines? 19.
+What is the more generic context by replacing the while loop? 20. What is the colloquial term for the head
+of a stack? 21. A pre- developed problem model for solving recurring problems is called? 22. What is the
+goal of beta testing? 23. What does the line-by-line conversion during program execution? 24. What is the
+problem associated with general image analysis? 25. What is the extension for a webpage? 26. CSS
+stands for? 27. Hearing loss due to computers is more common in those listening to?</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 64</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Subject name:cs101 Date:31-7-25 Time:2 30 Paper details    👇 85% Ms word, Excel or PowerPoint sy tha
+itna tricky nhi thy yea software allow thy to knsy tab meh kya h group command short cut key chart's etc
+75% idhr sy hogaya tha dekh kr 2,3 mcqs access ka aye thy or wo allow nhi tha use krna Baqi khuch mcqs
+loop ka thy iteration ky thy phusco code ka thy 10% ppr complicated tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 65</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS101 Final term current paper MCQs Last wale module achy se prepare kren Mostly from MS WORD
+excel . Footer header . Go to…meant for . Tables in which ribbon . Table consist of following options .
+Table Konsa group h insert MN . SDLC MN making phase of software ks phase MN hota h . LIFO ka mtlb .
+LIFO ks MN hota h</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 66</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mostly paper was from Microsoft office (Word, Excel, PowerPoint and Access) almost 40 to 50 Mcqs….. 8
+to 10 Mcqs from Database topic… 3 to 4 mcqs from web page…. 2 programs… 500 mcqs wale file lazmi
+dekh len</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 67</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs 101 31-07-25 Time 2:30 n Ms word k topics Sy Aya ha Ms excel k 4/5 mcqs thy hashing wla topic
+relational wla topic Sy b mcqs aye thy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 68</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs101 All questions ms word k th mean k 97% ppr whi thww or 2 program th jismn sy aik scholarship wala
+tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 69</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS101 Final Term Abbreviations: SSL: Secure Socket Layer | ECPA: Electronic Communication Privacy
+Act FORTRAN: Formula Translator | COBOL: Common Business-Oriented Language CASE tools:
+Computer-Aided Software Engineering tools | IDEs: Integrated Development Environments COTS:
+Commercial Off-The-Shelf | SDLC: Software Development Life Cycle RUP: Rational Unified Process | XP:
+Extreme Programming IEC: International Electrotechnical Commission | SQA: Software Quality Assurance
+ISO: International Organization for Standardization | IEEE: Institute of Electrical and Electronics Engineers
+ACM: Association for Computing Machinery | GOMS: Goals, Operators, Methods, and Selection rules
+ASPs: Application Service Providers | LIFO: Last In First Out</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 70</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS101 Paper boht acha Howa ha Mostly question me word sa tha ka ma word mein Kon s chez Kahan han
+Or meqs Kafi easy tha Mcgs line mein s he hus ans available hota ha mean Samaj ka dekhyo to question
+mein he ans available ha Or jab ap s ms word ka poucha to ap Ms word open kar ka sath dekh lain Boht
+easy rha ya Pahrna be ha ya naww ho ka ap log pahra begar Chala jaya easy paper ka sun ka Lakin word
+ka ap dekh ka easily kar sakhta ha Baki bus | sa 2 bar handout pahr lain</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 71</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS101 MCQs easy bhi thy and tough Almost 30% meqs from MS WORD 3,4 FROM MS EXCEL DBMS
+MN SY THY ALMOST SBHI MUDULES SY THY Kafi megs QUIZ~ 5 ki file sy ay thy YouTube sy 2 video
+dekhi thi STUDENT INFO SIR zaman ki to myrA almost sara paper ho gia tha Agr kisi ki bilkul bhi tiari nhi h
+
+even short lec kia lyny handouts bhi nhi prhy to vo vo 20no videos dekh lyn to onka almost 50 percent
+paper cover ho jy gaa Baqi overall ziada tough nhi a rhaa So be relax and doing well</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 72</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">cs101 80 % paper conceptual tha Mera b ziya paper ms word sy Aya Wo ms word khol k dykh Lia k kn ¢
+command kis liyehoti Km c cheez kis group main h database k Chand q thy Ms Excel k q b same aye he
+puchy gye like ms word wo b allow thi open KR k solve KR lia If else structure k Chand q thy HR q | mark
+kath Paper main ms word Ms Excel r point Allaow tha Instructions main Likha HOA tha.... Aik do
+peudocode thy k output Kia ho gi in ki.... Overall a6a hoa paper .</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 73</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short/Long Questions: oMS Word: Tools in Illustration group, Home page options, and tab navigation.
+oExcel: Formula for =COUNTIF. oC++ Logic: Results of 7/5 and 10%4. oHTML: Role of attributes.
+oDefinitions: Hash functions, Semantic in programming, Malware/Worms. Abbreviations: SSL, ECPA,
+FORTRAN, COBOL, CASE, IDE, COTS, SDLC, RUP, XP, IEC, SQA, ISO, IEEE, ACM, GOMS, ASP,
+LIFO.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 74</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">PAPER MOSTLY CONCEPTUAL THA MCQ P4R4D0X OUR EDUCATIONA VU T41K or P4R4D0X
+WORLD KI PREPARATION SE AYA THA 1 SHORT THA OUTPUT FIND KRNA THA OUR 1 KA OUTPUT
+BTANA THA 1 LONG MN PROGRAM LIKHNA THA &amp; 1 VU T41K or P4R4D0X MN OUTPUT BTANII THII
+BAKI MJY BHOOL GYA OUR HAAN AIK LONG VU T41K or P4R4D0X CALSS WALY LECTURE SE AYA
+THA   😂</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 75</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper Detail: MS Word se almost 50% MCQs aaye thay. Baki MS Excel, PowerPoint, Database aur
+Security se thay. Handouts aur basic coding concepts (ICS level) management ke liye kafi hain. Sir Zaman
+ke modules kafi helpful hain. Is bar abbreviation koi nahi aayi.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 76</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS101 | 8:00 AM Objective Part: Mostly MS Word, MS Excel, MS Access, PowerPoint, and Dreamweaver.
+Some questions related to Database. Subjective Part: All questions based on MS Word (97% of paper).
+Two programs: One was related to a Scholarship calculation.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 77</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">**CS101** Mostly paper was from Microsoft office (Word, Excel, PowerPoint and Access) almost 25 to 30
+MCQs..... 8 to 10 MCQs from Database topic... 3 to 4 MCQs from web page.... 2 programs... Full paper
+from handouts...</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 78</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS101 Mostly software wale chapters Ms word , PowerPoint, excel, access se aya tha Post and pre
+assessments me se the kafi meqs Pseudo code se bhi kuch the</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 79</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper Detail: Microsoft Word se sab se zyada sawal aaye thay. Queries, Arrays aur Database
+Management se bhi sawal thay. 3 Abbreviations shamil thin.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 80</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper Detail: MS Word (4-5 MCQs), MS Excel (3-4 MCQs). Paper mostly end modules se tha.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 81</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">last k modules se aya tha MS word , MS excel , MS access krlo tqreebn 40 - 50% paper cover krha tha Isk
+ilawa 1 McQues schema se Aya tha Pseudo me se 7 ya 8 mcques aye the Or baqi data base se aya tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 82</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mostly MS Word, rest MS Excel and 4-5 PowerPoint; 1-2 MS Access questions outside syllabus/software not opening; cover Algorithms, Pseudocode, SDLC, Paradigms, Online Fraud, Copyright.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 83</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Twisted conceptual; 20 MCQs MS Word, 3 Excel, some PowerPoint/theory, 7 Access (software unavailable, guessed); theory 2 loop questions.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 84</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy. MCQ distribution about 30 MS Word, 6 Excel, 4 HTML, 4-5 Pseudocode, some Database/Software Engineering/Algorithms (entry wording).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 85</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">(2nd entry) About 10 MCQs topics 82-95 algorithm/pseudocode, Ctrl+X shortcut, CGPA pseudocode output topic, tricky scenario-based from Representation Pseudocode, While Structure, Function Structure, Discovery Art of Problem Solving. MS Word Design Ribbon, Font Theme option, Comments/Header and Footer. MS Access database stores data form, shapes Oval/Rectangle. Sequential Search long/confusing. PowerPoint New Slide, Arrange Group Page Layout Ribbon. HTML header text display place, image displays on web page. Topics 134 Modular Implementation, 135 Coupling, 136 Cohesion, 137 Information Hiding (encryption MCQ). Commit/Rollback Protocol. Plus list: Access Report create button, Dreamweaver Live/Code/Design View difference, Word Paragraph Line and Paragraph Spacing, What is MS Excel, government measures reduce email spam, Excel cell reference topic, Data Mining, Hash Function/Hash Files key example, Polya structured problem-solving, define algorithm, programming approach using functions, Human-Machine Intelligence, Mechanical Engineering in robotic systems. Overall indirect/long conceptual.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 86</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">(next entry) Easy, many past plus some tricky, MS Word plus last modules plus algorithms/pseudocode; recalled topics: max-number pseudocode variable assignment, magnify document, tree depth definition, Word editing group, Go To command group, sequential file fixed-length records, modulus operator, indentation for hierarchy, tuple definition, loop-control purpose.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 87</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">(2nd entry on page) Easy; important areas MS Word, Excel, Access, Database, Pseudocode, Indexed Files.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 88</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">(3rd entry) Prepare handouts; topics algorithms, programming languages, software engineering, database, AI, mainly Microsoft Office (Word/PowerPoint/Excel/Access), HTML/web paragraph item, Excel formula output selection; conceptual handouts enough.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 89</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Pattern 80 MCQs no choice; review 10-12 MS Word, 3-4 coding, definitions, same concept different ways, procedure sequence steps; conceptual slightly tricky not difficult. Important topics list as in entry.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 90</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Overall easy, 20-30 MCQs (entry wording) and 10-15 from MS Word, clear MS Word concepts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 91</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective mostly MS Word/Excel/Access/PowerPoint/Dreamweaver, some Database. Subjective All based on MS Word (97%), Two programs: one Scholarship calculation.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 92</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Detail MS Word most questions, Queries Arrays Database Management, 3 Abbreviations.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 93</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">(next entry) Detail MS Word 4-5 MCQs, MS Excel 3-4 MCQs, paper mostly end modules.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 94</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Detail MS Word almost 50% MCQs, rest MS Excel PowerPoint Database Security, handouts+basic coding (ICS level) enough, Sir Zaman modules helpful, no abbreviation this time.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 95</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short/Long: MS Word Tools in Illustration group, Home page options, and tab navigation; Excel Formula for COUNTIF; C++ Logic integer-division/modulo output topics (answers not reproduced); HTML Role of attributes; Definitions Hash functions, Semantic in programming, Malware/Worms. Abbreviation-expansion items covering codes SSL, ECPA, FORTRAN, COBOL, CASE, IDE, COTS, SDLC, RUP, XP, IEC, SQA, ISO, IEEE, ACM, GOMS, ASP, LIFO (codes only).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 96</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final Term Abbreviations list covering SSL, ECPA, FORTRAN, COBOL, CASE, IDE, COTS, SDLC, RUP, XP, IEC, SQA, ISO, IEEE, ACM, GOMS, ASP, LIFO (codes only).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 97</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">(2nd entry) Mostly Microsoft office (Word Excel PowerPoint Access) 25-30 MCQs, 8-10 Database, 3-4 web page, 2 programs, Full paper handouts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 98</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs easy and tough; about 30% MS Word, 3–4 Excel, DBMS some, all modules, many from quiz 5 file; two Student Info Sir Zaman YouTube videos covered almost paper, unprepared student watching both covers about 50%; overall not very tough, relax.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 99</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">About 80% conceptual; mostly MS Word (open to check command purpose/group), DBMS few, Excel same open allowed, if-else few, HR few (as written); Word/Excel allowed per instructions; 1–2 pseudocode output; overall good.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS101 Review 100</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mostly Word questions where a thing is; MCQs easy answers in line itself if understood; Word open allowed; very easy; do not go unprepared hearing &quot;easy&quot;, can do with Word; read handout twice.</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/finalterm-reviews/sta301" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>STA301 Finalterm Reviews — 69 Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="69 STA301 — Statistics and Probability finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the STA301 finalterm paper." />
+    <meta name="keywords" content="sta301 finalterm review, sta301 paper review, vu sta301 finalterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/sta301" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/sta301" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="STA301 Finalterm Reviews — 69 Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="69 STA301 — Statistics and Probability finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the STA301 finalterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/finalterm-reviews/sta301" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="STA301 Finalterm Reviews — 69 Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="69 STA301 — Statistics and Probability finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the STA301 finalterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/finalterm-reviews/sta301#webpage",
+      "url": "https://study.mihora.tech/finalterm-reviews/sta301",
+      "name": "STA301 Finalterm Reviews — 69 Paper Reviews | MIHORA VU",
+      "description": "69 STA301 — Statistics and Probability finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the STA301 finalterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/sta301#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "STA301 Finalterm Reviews — 69 Paper Reviews",
+          "item": "https://study.mihora.tech/finalterm-reviews/sta301"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/sta301#reviews",
+      "name": "STA301 — Statistics and Probability Finalterm Reviews",
+      "numberOfItems": 69,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "STA301 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "STA301 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "STA301 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "STA301 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "STA301 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "STA301 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "STA301 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "STA301 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "STA301 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "STA301 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "STA301 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "STA301 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "STA301 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "STA301 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "STA301 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "STA301 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "STA301 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "STA301 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "STA301 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "STA301 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BC6a7cit.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BiHWUI8p.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">STA301 Finalterm Reviews — 69 Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/finalterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Finalterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">STA301 — Statistics and Probability Finalterm Reviews</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          69 finalterm paper reviews for STA301, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 1</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs conceptual thy smjein k pory sllybas MN Sy ... Short LSD wala tha aik mtlb LSD ka formula lgana tha
+T distribution ki 3 properties Aik PDF wala tha 2 function thy khin Sy shirt LG nhi rha tha     😒 Aik ki smj nhi
+aik thi Long Z distribution k related tha EX 2x+1 aisa tha mtlb expected value k related Sample distribution
+without replacement ka tha ...................................... Time manage krna mushkil ho jata paper ghuma phira
+k ata... Dmgh ghoom jata MN paper dy ai hon normal hogya na bht bura na bht acha bas normal Baki Allah
+Khair kry</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 2</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper Sara handouts SE khi or se nhi tha      🥲 kisi video etc khi SE nhi Mera toh bht acha hua ha ab dubara
+du gi   🙂 acha hi bht tha Khair long me z test t test objective conceptual thi or probability distribution di aik
+long me sum greater then 6 ki probability nikalni thi Baki sampling distribution SE aik question tha or sirf
+hardly do char objective Thi phir maths ki videos SE unki dono videos SE paper ata ha subjective bhi
+objective. Hah I can't believe isi subject me ne second year me full marks Liye thy or ab pass hony ke
+chances bhi nhi nzr arhy downfall     😩😣 Dua kijye ga pass ho jao umeed toh koi nhi ha 😞 thanks</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 3</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper zada tough be ni tha mcq start KY lecture sy the or phi mathematics ki preparation wali video sy
+takriban 8-9 mcq the or short or long me bas distribution thi or testing, long me to sary hi testing sy realed
+the ( table value give thi). Bas last waly lectures sai sy prepare Kary Kafi had tak paper ho jay ga.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 4</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">*STA 301* Seriously bht pareshan tha but kl hi nzr meh vu helper 0711 ki obj + subj preparation video ayi
+or wohi ki or Alhamdullilah 85% ppr waisa hi aya Links: For Objective For Subjective The paper was
+moderate and mostly conceptual. MCQs Most MCQs were taken from the handouts. The questions were
+mainly concept-based. A significant number of MCQs came from the last lectures, especially on: t-
+Distribution F-Distribution Z-Distribution Chi- Square Distribution Subjective Questions Two questions were
+related to the Probability Density Function (PDF). Two questions were based on Confidence Intervals. A
+numerical question required calculating the Mean and Variance from the given data table. Some
+calculations required using the formulas: npnpnp (expected mean) npqnpqnpq (variance of the binomial
+distribution) Important Topics Most of the paper was covered from Lectures 26– 29 and Lectures 35–40.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 5</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper Bht tough tha. Har topic mein sy mcqs thy kuch bhi nhi chora inhu ny. Kuch mcqs as it is masters ki
+preparation videos mein sy aye thy. past papers mcqs meny kuch kiye thy pr time kam tha to sary nhi kiye
+kr ky jana. Mera hafiza qamzoor hai to bhool jati hon kuch jo yaad hain: Test of hypothesis sy short bhi aye
+thy or long bhi bht. A 95% confidence interval for population proportion is 32.4 and 47.6%. Value of sample
+proportion is = 47.6% ANOVA ky 2 mcqs thy 3 degree of freedom sy thy When to use paired t test ? When
+two samples of data are independent Critical regions btani thi diff hypothesis ki Kuch formulas poochy huye
+thy mcqs mein. The proportion of males in pakistan is atleast 0.48 tell alternative hypothesis. P &lt; 0.48
+Skeweness of distribution btani thi. Proportion of population p= ? N/X Aik long binomial probability
+distribution find krni thi. Aik joint pdf find krni thi.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 6</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Sta301 Mcqs from handouts and conceptual.. Subjective probability density function sy related 2 question
+thy.. Confidence interval sy related 2 question thy... Mean and variance calculate krna tha table diya hua
+tha... Values given thein...np and npq formula use kr k calculation krni thi.... Zeada paper lecture 26 to 29
+sy tha or 35 to 40 lectures sy...last lectures sy mcqs zeada thy... T distribution F distribution Z distribution
+Chi-square En sy mcqs zeada aaye huye thy… Subj: Sta301 am jan Mcqs sb mix thy handouts achy sy kr
+lain Max paper 30 to 45 lec sy aya tha T test z test most important topics hain sub or obj both mai F test
+mai sy mcqs ay th mery kaafi Is k ilawa parameters k mcqs thy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 7</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper bohat mushkil tha ..... Kuch bhi files main se ni Aya past papers se teyari achi ho skahti hn ye socha
+
+tha main NY but just 2 3 McQ s aye ..... subjective Sara conceptual tha critical value nikalni thi ik main or
+probability wala tha question ajeeb sa tha or ik level of significance wala tha or ik cumulative probability
+wala tha McQ's har topic se tha t distribution f distribution z distribution ye waly thy 3 4....baqi overall paper
+bohat tough tha.....handouts achy se kro wahi se tha sra copy kia HOA tha questions bhi blur or ajeeb se
+thy Kuch bhi sahi se bazar ni a Rahi tha pta ni kiya ho gya hn vu walo ko     😩</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 8</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">paper bhut muskal tha acha sa prepare na kiya ho to nahi kr sakta khud jitni practice kro gay to hi kr sako
+gau x ka oper bar x1-x2 ki property batani thi f(x) 1/2x dx ya tha ak tha ka level of significant or critical
+rigion ka bara ma bata therom bas b question tha mcq b koi khas easy nahi tha over all hanout kr lo acha
+sa to paper kr lo ga hr lectuer hi imp ha mujha kuch nahi ata tha mara liya dua krna ka pass ho jao nahi to
+mare khar nahi mare ama na mujh nai chorna       😢 best of luck for all 🤞</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 9</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper buhat easy tha youtube sy me ne 2 videos dekhi thi aik hi channel sy subjective and objective part
+os ky sara paper oski 2 videos me sy aya tha Ja kr search krlo STA301 Final term prepration obective
+video or subjective video dono seperate hain</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">OBJECTIVE PART: Zada ter objective part past papers ki FINal term importent mcqs main tha main saari
+tiyari past papers sa ki thee joo boht hi mehnat sa bani hoi thee lakin mcqs ka concet AI say zaroor
+samjhain tab jakr MCQS Easy lagain gay Subjective part main short aik coin toss kia gaya hai 10 times
+oski mean and variance wala question tha AIk long question main probability find karni thee EX^3 =(a</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 11</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper: sta301 Almost 50% mcqs t,z,f,chi distribution topic sy thy Sampling poison Type 1, 2
+error,parameters Baqi mcqs normal handouts sy different definations di hui Thi &gt; Masters ki preparation
+videos sy concept clear kryn us sy Kuch mcqs thy Long short poison,sampling, probability k topics sy ay
+
+thy Long question aik parameters waly topic sy tha Aik question tha X ar E(x) ki value given thi E(X+4) find
+krna tha Aik question tha us ma formula likhna tha (p ka) &gt; Handouts achy sy read kryn mcqs achy sy ho
+jayn gy subjective only practice sy solve ho ga</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 12</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs sary files m se thy easy thy Less formula based Subjective Define null and alternative hypothesis
+Compute sampling distribution (isme table dia hoa tha frequency b given thi) Confidence interval find krna
+tha Calculate point estimator Find relevant hypothesis)mtlb question kuch yun tha k nation level pe
+cholesterol itna h America m 190 etc etc) Ex+4 find Ex wala ek question tha Properties of density function</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 13</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">STA301 Final Term Summary     📝 MCQs: ✅ All MCQs were from files 😌 Easy and less formula-based ✍️
+Subjective Questions: 1️⃣ Define Null and Alternative Hypothesis 2️⃣ Compute Sampling Distribution (Table
+with frequencies was given) 3️⃣ Find the Confidence Interval 4️⃣ Calculate Point Estimator 5️⃣ Find relevant
+Hypothesis (Question was based on national cholesterol average e.g., 190 in America) 6️⃣ E(X + 4) type
+question 7️⃣ Properties of Density Function 📚 Overall: Prepare theory well and revise file-based questions
+for better performance!</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 14</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Most of the mcqs from degree of freedom ,t testing and density function.. The short question from point
+estimate,the t1 and t2 estimator , probability density function,t testing.. The overall paper was tough for
+me ..</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 15</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">STA301 Short Question 1: ik statement di hui thi us ky hypothesis btany thy null aur alternative aur test
+statistic 2 sampling distribution p hat ki properties without replacement 3: null and alternative btaya hua tha
+critical region btana tha at level of significance 1% 4 :Probability find krni thi 5 probability hi find krni thi 6 :
+poison distribution nikalna tha value given thi Long question 1 null and alternative btaya hua tha level of
+
+significance given tha critical region btana tha 2: T - test ky about tha 3: poison distribution ka formula put
+kr ky X_btana tha parameters:given tha 4: ik integration sy E of X ki power 4 ko nikalna tha MCaqs past
+paper main sy hi thy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 16</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short Questions: 1.Confidence Interval (CI) find karein using T-Statistics (3 sawal). 2.Mean Difference ke
+liye CI find karna. 3.Diye gaye data se Probability Function banana. 4.Binomial Distribution data se Mean
+aur Standard Deviation (STD) find karna. Long Questions: 1.Normal Distribution sample se Mean aur
+Variance ke liye Maximum Likelihood find karna. 2.Probability find karna (3 sixes in 5 throws of a cubicle
+die). 3.Z-Statistics se related numerical. MCQs: Conceptual thay, zyada tar Distributions aur CI se related.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 17</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">STA301 Megs Kuch moaaz ki file s thy In ki-video m s thy . Short question m mean variance pocha howa
+tha.... probability waly m s bhi . Long m hypothesis s questions tha poison distribution m s tha bas
+handouts ko-achy s krlein or practice bhi ...baqi yaad nhi thk s..</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 18</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Subjective: oProbability density function (2 questions). oConfidence interval (2 questions). oCalculate Mean
+and Variance from a table. oCalculation using and formulas. MCQs: Heavy focus on T, F, Z, and Chi-
+square distributions.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 19</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Subjective: oProbability Density Function. oConfidence Interval. oMean and Variance calculation from
+table. onp and npq formulas for calculation. MCQs: T, F, Z, and Chi-square distributions.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 20</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Handout/conceptual MCQs; subjective 2 probability-density, 2 confidence-interval, mean/variance from table, np/npq calculation; heavy lectures 26-29 and 35-40, distributions T/F/Z/chi-square MCQs; second note in same entry: T/Z tests key in both parts, F-test MCQs, parameters MCQs.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 21</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Very easy; whole paper from 2 named-channel prep videos (objective and subjective separate).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 22</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: degrees-of-freedom topic; t-testing topic; density-function topic. Short: point-estimate topic; t-estimator topic; probability-density-function topic; t-testing topic. Tip: tough-paper claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 23</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Conceptual MCQs, whole-syllabus claim. Long: Z-distribution-related topic; expected-value topic (given expression); sampling-distribution without-replacement topic. Short: LSD formula-application topic; T-distribution properties topic; PDF topic (two given functions); one unremembered short topic. Tips: twisted paper, time-management difficult claim; normal-paper overall claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 24</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long: Z-test topic; T-test topic; sum-probability find (given threshold); sampling-distribution topic. MCQ: objective-conceptual topic. Tips: handouts-only paper claim; maths-videos source claim for objective and subjective.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 25</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long: testing long (given table value). Short: distribution-and-testing-related short topic. MCQ: early-lectures MCQs claim; several MCQs from named preparation video claim. Tips: not-too-tough claim; late-lectures preparation tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 26</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long: probability find (given expected value condition). Short: coin-toss mean/variance topic (given tosses). MCQ/tips: past-paper final important-MCQs source claim; full past-paper preparation claim; AI concept tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 27</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Tips only: very easy paper claim; two named-channel videos (separate objective/subjective) source claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 28</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: no particularly easy items claim. Short: mean-difference property topic; given PDF integral topic; significance-level/critical-region topics. Tips: very difficult without good preparation claim; practice-required tip; handouts-well-read tip; every-lecture-important tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 29</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Very difficult claim; no file-items claim. MCQ: t-distribution topic; f-distribution topic; z-distribution topic. Short: critical-value find topic; probability question topic; significance-level question topic; cumulative-probability question topic. Tips: very difficult claim; no file-items claim; few past-paper MCQs per reviewer; subjective fully conceptual claim; handouts well-read source claim; blurred/odd questions claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 30</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Very tough claim; every-topic MCQs claim. MCQ generic categories only: confidence-interval sample-proportion topic (given interval); two ANOVA MCQs per reviewer; few df MCQs per reviewer; formula items topic; alternative-hypothesis topic (given proportion claim); skewness topic; population-proportion formula topic. Long: hypothesis-test long topic; binomial distribution find (given parameters); joint-PDF find topic. Short: hypothesis-test short topic; paired t-test use-condition topic; critical-regions-for-different-hypotheses topic. Tips: very tough/every-topic claim; named preparation-videos verbatim MCQs claim; past-paper MCQs not fully attempted due to time claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: t-distribution, f-distribution, z-distribution, chi-square distribution topics. Short: two PDF shorts per reviewer; two confidence-interval shorts per reviewer; mean/variance from given table topic; expected-mean np calculations topic; binomial-variance npq calculations topic. Tips: most paper from named preparation video claim; moderate-mostly-conceptual claim; handouts MCQs majority claim; concept-based questions claim; late-lectures MCQs significant-number claim; named lecture ranges coverage claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 32</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Duplicate listing of review 10 (same author, same MCQ topics, same 5 shorts, same tips) — counted separately, flagged.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 33</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Related listing to reviews 10/11 (expanded set: handouts-conceptual source claim; late-lectures MCQs claim; t/f/z/chi-square distribution topics; F-test MCQs topic; parameters MCQs topic; Short: two PDF shorts; two confidence-interval shorts; mean/variance from given table topic; np/npq formula calculations topic) — counted separately, flagged. Tips: handouts-well-read tip; named lecture ranges majority claims; T-test/Z-test most-important topics claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 34</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: past-paper source claim. Long: given hypotheses, significance level, critical-region long topic; T-test topic; Poisson formula find-X long (given parameters); expected-value power integration long. Short: given statement null/alternative hypotheses + test statistic tell topic; p-hat sampling distribution properties without replacement topic; critical-region short (given level); probability find (2 shorts); Poisson distribution value-given topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 35</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: named-file items claim; named-video items claim. Long: hypothesis topics; Poisson distribution topic. Short: mean-variance topic; probability topic. Tip: handouts plus practice tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 36</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Related listing to reviews 10/11/12/16 set (MCQ heavy focus T/F/Z/chi-square distributions claim; Short: two PDF shorts; two CI shorts; mean/variance from table topic; formula calculations short) — counted separately, flagged.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 37</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Duplicate listing of review 15 (same MCQ distributions plus same shorts: PDF, CI, mean/variance from table, np/npq formulas) — counted separately, flagged.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 38</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: conceptual distributions plus CI related claim. Long: normal-distribution sample mean/variance maximum-likelihood find topic; probability find (given throws and successes); Z-statistics numerical topic. Short: CI using T-statistics shorts; mean-difference CI find topic; probability-function build from given data topic; binomial-distribution data mean/SD find topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 39</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: file-sourced MCQs; easy, less formula-based claim. Short: null/alternative hypothesis definition topic; sampling-distribution compute (given frequency table); confidence-interval find topic; point-estimator calculate topic; relevant-hypothesis find (given scenario); shifted-expectation topic; density-function properties topic. Tips: easy less-formula-based claim; theory plus file-revision tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 40</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Duplicate listing of review 18 (same file-sourced easy less-formula MCQs; Longs: sampling-distribution compute (given frequency table), CI find, relevant-hypothesis find (given scenario); Shorts: null/alternative definition, point estimator, shifted-expectation, density-function properties) — counted separately, flagged. Tip: file-sourced MCQs claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 41</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ generic categories only: many distribution-topic MCQs (t/z/f/chi-square topics); Poisson/sampling topics; Type 1/2 error plus parameters topics; handouts definitions MCQs topic. Long: Poisson/sampling/probability topics long; parameters-topic long. Short: Poisson/sampling/probability topics short; shifted-expectation find (given values); write-the-formula short (given variable). Tips: masters preparation videos tip; handouts for MCQs, practice for subjective tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 42</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: STA301 finalterm current-paper Short</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 43</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">STA301 Final Paper Explained | Statistics Exam Experience 2026. Major focus: F-distribution, confidence interval, t-distribution. Short/numerical: efficiency comparison using given variances; t-distribution problem; binomial distribution measures. Long: mean from 24 randomly given values; proof of a given f(x) using integration; hypothesis testing solved in 5 steps. Exam notes begin: basic formulas knowledge was required (cut off).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 44</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Statistics Probability Final Term Preparation Important Points binomial coin tossed 4 exactly 2 heads 0.375</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 45</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">STA301 finalterm: all important formulas/topics final video</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 46</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">final term current paper 2026 Short MCQs handouts conceptual probability density confidence interval mean variance np npq lectures 26-29 35-40 T F Z Chi-square</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 47</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">STA301 finalterm current paper 2025: shorts probability and Poisson; longs null/alternative hypotheses, significance/critical region, T-test, Poisson parameters, E[X^4] by integration</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 48</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: STA301 final-term current paper 2026 review</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 49</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final term Current paper 2026 moderate mostly conceptual MCQs handouts concept-based significant share last lectures</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 50</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">STA301 final-term preparation/current paper 2025, important questions; Lectures 19-45 objective: samples with replacement N^n, ANOVA by R.A. Fisher, ANOVA test-statistic distribution, population-proportion test</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 51</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">STA301 final-term current paper 2025 solved with explanation; Q20 test statistic for confidence limits of population variance, Z vs T, handout p.303</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 52</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: STA301 final-term subject playlist (11 videos)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 53</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final Term Current Paper 2025 component bar chart range coefficient dispersion simple compound events</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 54</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final Term Latest Past Paper level significance critical region g(x) h(y) point estimation</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 55</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final Term Past Paper Solved MCQs bias estimated true parameter hours-worked frequency 200 students</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 56</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FINAL TERM PREPARATION SOLVED MCQS hours-worked frequency estimator expected true unbiased</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 57</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final Term Preparation Solved MCQs Lecture Wise Lecture 23 probability continuous random variable point zero P(X=2)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 58</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final Term Solved MCQs 60+ binomial parameters n p failing student passed Type II error</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 59</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Statistics Probability Final Term MCQs 50 Solved correlation coefficient ranges -1 1</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 60</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final Term 2026 MCQS sampling interval estimation population 5 samples 2 replacement 25 samples sampling proportion</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 61</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: handouts+conceptual; T, F, Z, chi-square distributions many MCQs; parameters MCQs; lectures 26-29, 35-40, last lectures many; mixed handouts max paper lectures 30-45, T test &amp; Z test most important both parts, F test many MCQs; Subjective: probability density function 2 questions; confidence interval 2 questions; mean and variance calculate table given; np and npq formula calculation values given.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 62</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective+Subjective: entire paper from 2 preparation videos (objective &amp; subjective separate videos, channel name stripped), no topics listed.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 63</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective+Subjective: entire paper from 2 preparation videos on same channel (objective &amp; subjective separate videos, channel name stripped), no topics listed.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 64</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: ~50% t,z,f,chi distribution, Sampling poison [as written], Type1,2 error, parameters, rest normal handouts definitions, some MCQs masters prep videos (names stripped); Long/Short poison, sampling, probability topics; Long parameters topic, X and E(x) given E(X+4) find, formula likhna (p ka) (mentor quotes stripped; text 4Aug)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 65</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Topics list as shown on page: statistics distribution topics (split not stated)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 66</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: ~50% t,z,f,chi distribution, Sampling poison [as written], Type1,2 error, parameters, rest normal handouts definitions, some MCQs masters prep videos (names stripped); Long/Short poison, sampling, probability topics; Long parameters topic, X and E(x) given E(X+4) find, formula likhna (p ka) (mentor quotes stripped)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 67</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Topics list as shown on page: statistics topics (split not stated)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 68 · 2026-07-31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs: ANOVA, Probability, t-Distribution, z-Distribution, Binomial Distribution; subjective: Statistical Hypothesis, Confidence Interval</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">STA301 Review 69 · 2025-07-31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcqs sary files m se thy easy thy, less formula based. Subjective m: Define null and alternative hypothesis; Compute sampling distribution (table dia hoa tha frequency b given thi); Confidence interval find krna tha; Calculate point estimator; Find relevant hypothesis (nation level pe cholesterol itna h America m 190 etc); Ex+4 find Ex wala ek question tha; Properties of density function.</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

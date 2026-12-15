@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/finalterm-reviews/mth202" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>MTH202 Finalterm Reviews — 97 Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="97 MTH202 — Discrete Mathematics finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the MTH202 finalterm paper." />
+    <meta name="keywords" content="mth202 finalterm review, mth202 paper review, vu mth202 finalterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/mth202" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/mth202" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="MTH202 Finalterm Reviews — 97 Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="97 MTH202 — Discrete Mathematics finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the MTH202 finalterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/finalterm-reviews/mth202" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MTH202 Finalterm Reviews — 97 Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="97 MTH202 — Discrete Mathematics finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the MTH202 finalterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/finalterm-reviews/mth202#webpage",
+      "url": "https://study.mihora.tech/finalterm-reviews/mth202",
+      "name": "MTH202 Finalterm Reviews — 97 Paper Reviews | MIHORA VU",
+      "description": "97 MTH202 — Discrete Mathematics finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the MTH202 finalterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/mth202#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MTH202 Finalterm Reviews — 97 Paper Reviews",
+          "item": "https://study.mihora.tech/finalterm-reviews/mth202"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/mth202#reviews",
+      "name": "MTH202 — Discrete Mathematics Finalterm Reviews",
+      "numberOfItems": 97,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "MTH202 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MTH202 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MTH202 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "MTH202 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "MTH202 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "MTH202 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "MTH202 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "MTH202 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "MTH202 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "MTH202 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "MTH202 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "MTH202 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "MTH202 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "MTH202 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "MTH202 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "MTH202 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "MTH202 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "MTH202 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "MTH202 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "MTH202 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BC6a7cit.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BiHWUI8p.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">MTH202 Finalterm Reviews — 97 Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/finalterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Finalterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">MTH202 — Discrete Mathematics Finalterm Reviews</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          97 finalterm paper reviews for MTH202, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 1</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">easy tha! bht! only questions jo past papers mein se nhi the short; you draw two random cards from 52
+cards deck. what is probability of them being spade. long: uhm...i forgot! it was related to probability as
+well. about some horse race... handouts mein se nhi tha &quot;Three horses A, B, and C are in a race. Horse A
+is twice as likely to win as horse B, and horse B is twice as likely to win as horse C. Assuming no ties,
+calculate the probability that either horse A or horse B wins the race.&quot; baki hamiltonian circuits and gcd hi
+tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 2</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper overall bht easy tha mcqs mostly past papers main sy aye thay. Short question main probability find
+krni the. Ik question yay tha product of A and B or B and A matrix diya huwa tha or pucha tha agr possible
+ni to uski reason btayn wo btani the.or p(5) is true? Btana tha or is k 2 parts or thay jis main p(k) and
+p(k+1). Ik mathematical induction solve krni the 3^2 - n^n long main tha Or last wala p(n,2)=72</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 3</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Meny just 4 vedios Dekhi thi UN me Sy hi preparation ki or paper bht acha hua ha Mera sb Sy pehly
+subjective k Liye phi Mathematics ki 1 hour ki vedio dekhy us Sy bht help hui saary concept 1 hour me
+clear ho gay then Phi Mathematics ki hi 1 hour ki objective vedio dekho or phr kinza Bilal ki 2 preparation
+Mcqs vedios Dekho paper bht acha ho jay ga meny b is k ilawa or Kuch nhi dekha tha or 80% paper bht
+acha hua bakii 20% Thora bht Jo concept thy khud Sy kr liya tha agr ap k pass time bht Kam ha to Phi
+Mathematics ki just Subjective vedio dekh ly then kinza Bilal k 2 vedios</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 4</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">yrr papr average tha mcqs asan thy kafi sary or subject bhi asan tha .. suggestions: mcqs ky liay kinza bilal
+ki 2 videos hn objective ki final term ky liay woo zaror dekhnaaa us may sy kuch mcqs to as it is utha kr
+diay wy thy kuch nay us trha ky concept thy jo unho smjhaiy khair mcqs ky liay wo dekh lena...... and
+subjective ky liay meri suggestion ya ha ky lecture no 40 zaror krnaa us may ak topic ha path wala mtlb ak
+table ha wahn pr (walk, closed walk, circuit, path, simple path) in sb ky concepts diay wy mam kinza ny kafi
+achy sy smjhaya ha ya topic to path waly topic may sy 2 short ay wy thy . to lecture 40 zaror krna and
+lecture 42 us may isomorphic wala topic ha us ky 3,4 mcqs ay wy thy or ak long aya wa tha.. jo mjhy ni ata
+tha   😅 khair jo smjh aya meny likh dia ap log kr lenaa.., 1 long basis , inductive step wala tha.... asan tha
+mtlb average thaa.... best of luckkk</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 5</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mcq kinza Bilal ki final term preparation ma sa tha short question ma GCD find kurna tha disprove wala ma
+sa aik tha aik ma tree ka path batana tha long question be GCD wala tha aik probability wala tha or aik ma
+isomorphism graph batana tha ka ya ha ya phir ni</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 6</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">🎬 Movie Review (Oh, I mean Paper Review): MTH202🍿 ⭐ Rating: 8.5/10 🎭 Genre: Mathematics •
+Mystery • Survival ⏳ Duration: 90 Minutes of Pure Suspense 🎬 Storyline: The movie starts with
+surprisingly easy MCQs, making you think, &quot;Maybe this paper isn't that bad.&quot; 😌 But as the story
+progresses, the subjective questions remind you that this is still Discrete Mathematics. 😂 🌟 Hero: Kinza
+Bilal's videos 💯 🎯 MCQs Spotlight: * Probability * Graphs * Circuits 📝 Supporting Cast (Short
+Questions): * GCD * Hamiltonian Circuit * Irrational Number 🔥 Final Bosses (Long Questions): * Matrix *
+Mathematical Induction * Inclusion-Exclusion Principle 🎞️ Plot Twist: If you've watched Kinza Bilal's
+lectures and understood the concepts, the MCQs feel much easier than expected. 🍿 Final Verdict: A
+balanced paper overall, not too scary, not too easy. Good conceptual preparation is enough to finish with
+confidence. ⭐ Recommended For: Students who study concepts instead of relying only on repeated
+papers. Post-credit scene: Best of luck to everyone appearing next! May your MCQs be easy and your long
+questions familiar. 😄🤲</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 7</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">conceptual tha paper or lengthy bi. last waly topics mai sai kafi definations thin mcqs mai, short questions
+thay graph kai baray mai. graphs given thay un mai sai trees, paths, walks, circiuts, spanning trees,
+
+vertices, edges, kai baray mai questions thay. - kinza bilal ki final prep vedios mai sai bi kch mcq thay. -n(X
+union Y )= n(X) + n(Y) - n( X intersection Y). - basic and inductive steps waly questions thay - x(K) and
+(K+1) waly thay -division algorithm say gcd find krna tha - matrix mai sai kch question or mcqs thay, graph
+mai sai adj matrix find krna tha. overall achay sai practice karayn, concept clear karayn, or handsout saray
+achay sai lazmi perhayn.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 8</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper overall easy tha mcqs zayda trr miss kinza bilal ke final term preparation ki 2 videos hain jis mn unho
+ne past paper ke mcqs solve krwaye hai unhe mn se the or mcqs mn zaida trr definitions the or aik mcqs
+mn eular circuit ka formula poxha hua tha or 2,3 mcqs probability se related the or short long Thore
+lenghthe the aik basic inductive property wala tha or 2 probability se related the or aik mn number of ways
+find krne the or aik graph given tha us mn vertices ,edges,loops,isolated loops btane the or aik graph mn
+justify krna tha ke ye hamiltonian circuit hai ya ni ...</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 9</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was so easy. All MCqs were from Kinza Bilal Final Term Preparation Video</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper was very easy almost all mcqs from mam kinza Bilal final term preparation video and subjective part
+was also very 1)Write the pre and post Condit of algorithm of two non negative integers. 2)ek m
+permutation Wala formula lgna tha 5!/3! 3)2^n bits string Wala question tha jismy ye formula lgna tha or
+ans 128 4) probability find krni thi is m 2 events ki p(G)=n(G)/n(S) and p(B)=n(B)/n(S) 5) 1,1,3,3 ye degree
+thi graph ki tu btana tha k ye graph bany ga ya ni Tu ya bnay ga graph bcz iski degree ka sum even ata h
+or JB degree ka sum even hu tu graph bnta h 6)ek adjacency matrix find krna tha graph dya tha 7) ek m
+table dya tha xi ki value b thi or f(xi) ki b or hum NY varience find krni thi Overall paper was very easy
+graphs waly topic muskil h naw means mix hujty tu AP isky yt py gate smashers indian yt channel h isky lec
+5,6 mint k h wo ky ly buht achy sy smj ajti h inki Graphs lazmi aty h kbhi graph dy k poch kyty k ye btay
+Hamiltonian h ya Euler circuit is trha kr k Best wishes for you   🌸♥️👍🫰</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 11</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Assalam o alaikum Mera kal math 202 ka paper tha us my mostly mcqs graph waly chapters ma sa aye thy
+aur aik long question b aya tha. Short question mathematical induction ma sa aya tha us ka
+p(1),p(k),p(k+1) likhna tha.Hamiltonian graph ka mcqs ziada aye thy.Aik long b mathematical induction ma
+sa aya tha.Aur aik inclusion exclusion principle ma sa long aya tha. Paper bht mushkil tha b aur nae b. Aur
+aik short question combination waly chapters ma sa aya tha. Find the number of ways that 20 people can
+elect treasure, presidents and secretary.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 12</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">40 questions thy 36 mcqs thy 4 short or 2 long Mcqs mostly past paper sy thy Probability sy related
+Vertices or edges ka pocha howa tha Digrams given thi or btana tha kh in my sy trees kon kon si ha
+Degree waly bi thy kh agr 3 degree ho to kya ho ga Or 5 degree ho to GCD btana tha Short or long dono
+ma bi GCD wala question tha Short ma GCD 0f (105,30) Or long ma ( 3786,1701) Disprove karna tha
+proposition wala question tha a</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 13</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Assalam aliakum ! Mcqs were very easy maximum past papers waly thy Short question lecture 39 to 45 ma
+sa thy short ky euler circuit, regularitry of the graph,hamiltonain circuit ak probablity wala tha short question
+ak mathmetical induction wala tha long question question mathmatical induction sa thy graph wala long the
+ak probablity btani thi overall paper easy tha jazakallah</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 14</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Overall paper easy tha mcqs easy thy Kuch mcqs main Kuch probability Waly thy baqi b bht easy easy thy
+k kon sy theorem main degree even honi chye or 1 verticx ho jis ka usy Kya khty thy or questions main Sy
+1 main probability distribution find krni thi or ak main sum of dots krna tha JB 2 dice thrown hon or ak graph
+tha ussy dkh k matrix bnna tha just or ak 1st lecture main Sy Aya tha n=1 then n=k is ka ak question tha
+question main n find krna tha or question tha k 4^n-1 divided by 3 or ak question tha jis main ak coin ka
+weight poch rhy thy JB 3 time head ay to or ak asa question tha P(n,2)=72 or n find krna tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 15</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mth 202 paper review 12pm August 4 2025 Floor and ceiling mcsqs 3 Graph sy related mcqs 4
+Permutations 6 Rational, irrational number sy related 4 Union intersection sy related,3 Matrix sy related 3
+Probability sy related 5 Subjective Prove why integers are rational numbers, Sum the series Laws of
+inclusion and exclusion Find gdc by …. Method, long question, 20 members in an organization, show
+number number of ways they can be , made , president, secretary and treasurer, Show Hullabaloo word
+total arrangements, Discuss regularity of this graph, Find , q.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 16</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: &gt; mam kinza ki preparation videos ma sa ksh aye th &gt; Mcqs taqreban easy thy. Koe 10 k muja
+ni ata ty q k preparation complete ni thi. &gt; Subjective ma 2 long k edges or vertices batani thi. 1 long
+inductive wala ayia tha wo k or k+1 wala or 1 probillity wlaa tha. Short ma b 2 probillity wlay thy. 1 gcd wala
+or 1 prove krna tha k A,B belong to Q then prove a+b also belongs to Q. 1 ya 2 vertices batani thi thi k total
+kitni vertices ha bs yehi yaad ha ab. Tips: stay cool and tension free. Because jb tension ata ha to yaadasht
+jata ha. Or jb yaadasht jata ha to paper b jata ha or aba ji ka joota b ata ha……</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 17</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: *Mostly MCQS topper or haddi notes sy thy graph waly chapter sy mostly MCQS thye or
+sequence or probability k subjective thye is main ik yaad hai k ik class main 14 boys and 12 girls hain class
+teacher ik group bnana chahta hai 3 ka jis main 2 boys or 1 girl ho gi possible ways btan6e hain. GCD
+(30,105) short tha. Paper thora conceptual tha. Prove that ak= 3a+1 ka theorem prove krna tha. Q= (a,b){5
+a&gt;b Q(a-b,b+a)+a solve krna tha long tha. Jo students current/original paper files ya daily paper
+information lena chahtay hain, wo foran hamaray WhatsApp Channel/Group ko join kar lein.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 18</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: Mcqs mostly permutations or graph key related thi…but mostly like how many ways or how
+much type ki thi Questions thory tough the Algorithm tha, isomorphic graph define karna tha, adjacency
+matrix banana tha, Permutation key 2 questions they or ek combination ka Overall bht mushkil nahi tha but
+
+thora sa difficult tha or past papers sey same to same questions nahi aye they change the but method
+solve karney ka same tha…</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 19</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQS: MOST WERE FROM PAST FILES SHORT QS: 1.SUM OF -9-6-3+0+….IS 66.FIND n. 2.find
+Adjacency matrix of the given directed graph. 3.Total no of bit strings of length 5? 4.if repetition is
+allowed.how many safe codes consisting of one to five digits can formed? 5.Mtrix multiplication.(wqr k file
+sy.opr pic mn jo diay huwy hn matrix) 6.ik graph dia gya tha or pocha gaya tha kh is main Hamiltonian
+circuit hy ya nhi.agr nahi h to reasons btain.(grph opr pic mn jo h whi tha.wqr k file sy) 7.suppose no of
+studnts own bicycle is n(b)=10,and no of studnts own scooty is n(s)=8 and no of students who own both is
+5.find n(b\s). 8.Suppose P(n):n^2&gt;2^n A)find P(5).is it write? B)write P(k) C)write P(k+1) 9.Find the sum of
+first n terms of an arithmetic series. 10.Find gcd(2110,1130)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 20</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Questions ‍: MCqs mostly files me se the 15 to 20 Vu topper ki past papers wali files me se the and 40 to 44
+lectures me se ziada the mcqs wo ache se prepared kr k jaiye ga Subjective me 2 questions cards wale the
+jinki probability nikalni thi aur aik graph ko matrix me convert krna tha aur aik algorithm Wala the pre and
+post conditions wala… Baaki paper itna mushkil ni tha..bs mam kinza Bilal k jisne lectures Liye hein aur
+final term preparation wali videos deikhi Hein unke liye ye kaafi easy tha..</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 21</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MTH202 Handouts achy sy prepare krien or mam kinza bilal ki videos lazmi dekhien on finalterm
+preapation Kuch qustions files ma sy bhi thy *MCQS* bht easy thy sary handouts ma sy thy or mam kinza
+bilal ki video ma sy bhi *Short, Long Q:* 1- State the principal of mathematical induction. 2- Find the GCD
+of 30,105 3-Find the ways of arranging words HULLABALOO. 4-Find 2 Hamiltonian circuts of graph... Ye
+wala question graph handout ma sy tha same graph 5-Prove by contraposition If m square is even then m
+is even. 6- A coin is weighted so that head is 3 times as likely to appear as tail Find P(H). 6- Check the
+chromatic number of graph. 7-Check the bipartite of two graphs. 8-Check the regularity of the graph. 9-
+1807 students of these 435 taking CS, 567 Math, 299 both CS and math how many taking a course either
+in CS OR MATH?</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 22</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MTH202 L.Q @ Graph dia tha us k *internal v btani thi *b&amp; c k parent btany thy *c&amp; b ka agr d parent h to c
+&amp; b kya kehlaen gy? @ Probabilities find 10 girls and 20 boys. Half of the girls and boys have blue
+eyes ...... practice questions main h @% Four properties btani thi gaurd satisfaction something like that @
+Round trip wala aik question how many ways W Degree of c. Graph dia hoa tha usko dekh k btani thi @
+HULLABALOO @ Table dia th var find krna tha sigma square ka Handouts sy megs thy solve krny waly km
+hi thy def thi or ordered or un ordered waly jo table hain mostly un main sy aye thy permutations and
+combinations wagera almost sb easy thy meqs krny ka.maza aya tha © baki Allah waris C3 All the best</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 23</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MTH202 McQs from handouts specially lecture 40 to 45 About graphs like planner graph, simple graph,
+complete graph , walk graph itrees , 0!=1, combination, permutations, in sab ki definitions thi and most
+important mam kinza bilal ki video must watch karen *Questions*: 1) variance find karni thi.. 2)
+mathematical induction find karna tha.. 3) graph given tha pta ni kis ka yad nia raha us k vertex k bary ma
+btana tha . 4) irrational number k bary ma tha.. 5) probability find karni thi... 6) conditional probability k bary
+ma tha.. 7) ak graph given tha btana tha Euler circuit ha ya Hamiltonian circuit explain karna tha... *Overall
+paper handouts k har Kone sa aya tha but easy tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 24</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short Questions: oCounting: 3 chair lift ways from Abbottabad to Murree and 2 from Murree to Nathiagali
+(Total ways). oGraph: Find paths from Vertex A (cross form graph with vertices A, B, D, R and center C).
+oFloor and Ceiling: Find value for x = -2.01. oSeries: -9, -6, -3, 0... Sum is 66, find n. oSets/Venn Diagram:
+In an office, 75 speak Malay, 25 Chinese, 10 both. Find how many speak Chinese or French. oProof: 8n-1
+divisibility.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 25</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MTH202 *MCQS* 50%FROM KINZA BILAL PREP VIDEO OR MOAAZZ FILE *SHORT AND LONG QS*
+FROM HANDOUTS EXAMPLE &gt;&gt;Prove An integer is an irrational num &gt;&gt;GCD OF 255561 DIVISIBLE BY
+
+25 &gt;&gt;LAST 39-45 ALL EXAMPLES ARE MUST.. &gt;&gt;INCLUSIVE AND EXCLUSIVE EXAMPLE TOTAL
+MCQS AND SHORT QS LONG QS FROM HANDOUTS.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 26</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short/Long Topics: oInternal vertices of a graph. oParent-ancestor relation terminology (Sibling nodes
+logic). oProbability of Dice. oChairlift route calculation (Permutation/Combination). Prep Tip: Kinza Bilal aur
+Phi Mathematics ki videos 90% paper cover karti hain.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 27</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short/Long: oProbability of a die. oGroups formed from 12:8 people. oProve: If odd number , then must be
+even. oDetermine if 2 graphs are Hamiltonian or Eulerian (with proof).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 28</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Review rated 40 easy/60 hard; named prep videos advised; permutations, combinations and graphs chapters flagged important.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 29</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Some MCQs from a named tutor's two videos; graph chapters many MCQs; conceptual probability, division algorithm etc.; paths originating from point A in a graph, two graphs isomorphic yes/no, induction n=1 and n=k step simple, full induction to k+1 easy, inclusion-exclusion French/Chinese speakers both-language count as listed (handout version), combination routes A-B 2 ways B-C 3 ways roundtrip A-C count (handout wording same).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 30</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mostly graph-chapter MCQs plus one long graph; short mathematical induction P(1)/P(k)/P(k+1); many Hamiltonian-graph MCQs; long induction; long inclusion-exclusion; short combination: number of ways 20 people elect treasurer/president/secretary (office-selection counting topic).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short/Long Internal vertices graph, Parent-ancestor relation terminology (Sibling nodes logic), Probability of Dice, Chairlift route Permutation/Combination. Prep Kinza Bilal and Phi Mathematics videos cover 90% (author claim).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 32</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short counting chairlift ways routes total; graph paths from Vertex A cross-form graph vertices A B D R centre C; floor/ceiling value x=-2.01; series -9,-6,-3,0 sum 66 find n; sets Venn office 75 Malay 25 Chinese 10 both find Chinese or French (as listed, office-language counting topic); proof 8n-1 divisibility.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 33</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short/Long Probability die; Groups formed from 12:8 people; Prove If odd number then must be even (as listed); Determine if 2 graphs Hamiltonian or Eulerian with proof.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 34</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs from handout lectures 40–45: graphs planar/simple/complete/walk/trees, 0! = 1, combinations, permutations definitions; must-watch Mam Kinza Bilal video. Questions: variance; induction; graph vertex (which one not recalled); irrational number; probability; conditional probability; Euler vs Hamiltonian circuit explain.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 35</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long: graph internal vertices, b &amp; c parents, if d is parent of b &amp; c then c &amp; b called what; probability practice question (10 girls, 20 boys, blue eyes); four properties of guard satisfaction (as written); round-trip ways; degree of c from graph; table variance sigma square. MCQs handout definitions: ordered/unordered tables, permutations, combinations.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 36</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs 50% Kinza Bilal prep video/Moazz file; short and long from handout examples: prove integer irrational (as written); GCD 255561 divisible by 25; lectures 39–45 examples must; inclusive/exclusive example.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 37</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Handouts plus Mam Kinza Bilal finalterm videos must; some questions from files. MCQs easy from handouts/video. Questions: principal of mathematical induction; GCD 30, 105; arrangements of HULLABALOO; 2 Hamiltonian circuits (handout graph); contraposition m² even → m even; weighted coin head 3× tail P(H); chromatic number of graph; bipartite two graphs; regularity of graph; 1807 students — 435 CS, 567 Math, 299 both — CS or Math how many.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 38</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Handouts plus Mam Kinza Bilal finalterm videos must; some file questions. MCQs easy handouts/video. Questions: induction principle; GCD 30, 105; HULLABALOO arrangements; 2 Hamiltonian circuits (handout graph); contraposition m² even → m even; weighted coin P(H); chromatic number; bipartite two graphs; regularity; 1807 students CS/Math/both either count. Near-duplicate content of entry 815; separate site entry.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 39</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs most from past files. Short: sum −9−6−3+0+… is 66 find n; find adjacency matrix of given directed graph; total number of bit strings length 5; if repetition allowed how many safe codes of 1 to 5 digits; matrix multiplication (from Waqar file, matrices in picture); graph given — Hamiltonian circuit yes/no, if not reasons (graph in picture, Waqar file); students own bicycle n(b)=10, scooty n(s)=8, both 5 find n(b∖s); P(n): n²&gt;2ⁿ find P(5) is it true, write P(k), write P(k+1); find sum of first n terms of arithmetic series; find gcd(2110,1130).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 40</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs mostly files: 15–20 VU Topper past-paper files, 40–44 lectures mostly; prepare well. Subjective 2 cards probability questions, one graph to matrix convert, one algorithm pre/post conditions. Paper not difficult; Mam Kinza Bilal lectures/finalterm preparation videos easy for those.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 41</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long: probability race topics, Hamiltonian circuits, GCD. Short: card-draw probability. Tips: easy, handouts claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 42</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy. MCQ: past-paper majority. Long: induction expression topic, permutation value topic. Short: probability find, matrix product possibility, predicate parts.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 43</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Tips only: four preparation videos claim (generic).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 44</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Average. MCQ: easy many, isomorphic-graph topic. Long: isomorphism topic, basis/inductive-step topic. Short: path/walk/circuit/path definitions.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 45</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: named preparation-video source. Long: GCD topic, probability topic, graph-isomorphism identification. Short: GCD find, disprove topic, tree path.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 46</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Conceptual lengthy. MCQ: late-topic definitions, named-video few, matrix few. Short: graph topics (trees/paths/walks/circuits/spanning trees/vertices/edges), set-cardinality formula topic, basic/inductive steps, predicate at given steps, division-algorithm GCD, matrix questions, adjacency matrix find.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 47</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: probability/graphs/circuits topics. Long: matrix, induction, inclusion-exclusion. Short: GCD, Hamiltonian circuit, irrational number.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 48</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy overall. MCQ: Euler-circuit formula topic, probability, definition topics; named preparation-videos source claim. Short: basic/inductive property, probability, number-of-ways, graph vertices/edges/loops, Hamiltonian justification.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 49</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Tips only: very easy; all MCQs from named preparation video claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 50</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: graph chapters, Hamiltonian graph heavy. Long: induction, inclusion-exclusion. Short: induction steps, combination ways topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 51</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Structure claim: 36 MCQs per reviewer. MCQ: probability, vertices/edges, tree identification from diagrams, degree items, GCD. Long: GCD (given numbers), disprove proposition. Short: GCD (given numbers). MCQ: past-paper majority claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 52</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Easy. MCQ: probability, even-degree theorem vertex topic. Short: probability distribution, dice-sum topic, graph-to-matrix, first-lecture induction find, expression divisibility topic, coin-weight topic (given heads count), permutation value topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 53</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: past-paper maximum claim. Long: induction, graph, probability. Short: Euler circuit, graph regularity, Hamiltonian circuit, probability, induction (lecture range).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 54</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: named preparation-video claim. Short: algorithm pre/post-condition topic, permutation formula topic, bit-string count formula topic, two-event probability topic, given degree-sequence graph existence topic, adjacency-matrix find, variance from given table. Tips: graph topics difficult-mix claim; named graph-video tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 55</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: handouts plus named-video claim. Short: induction principle statement, GCD (given numbers), word-arrangements topic (given word), Hamiltonian circuits of given graph, contraposition proof topic, weighted-coin probability topic, chromatic number check, bipartite checks (2 graphs), regularity check, either-course counting topic (given numbers).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 56</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: source split claim (about half from named sources per reviewer). Long: late-lecture examples must topic. Short: irrational-number proof topic, GCD divisibility topic (given number), inclusive-exclusive example.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 57</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: handouts definitions and ordered/unordered tables, permutations/combinations easy claim. Long: probability (given group composition). Short: graph internal vertices, parent relationships (2 generic), guard-satisfaction properties topic, round-trip ways topic, degree of given vertex, given-word arrangements, variance from given table.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 58</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: handouts graph definitions range (planar/simple/complete/walk/trees), factorial-value topic, combination/permutation topics. Long: given graph Euler-vs-Hamiltonian explanation topic. Short: variance find, induction find, vertex topic, irrational number, probability, conditional probability.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 59</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long: Hamiltonian/Eulerian determination for 2 graphs with proof. Short: die probability, group-formation counting topic (given group numbers), odd-number proof topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 60</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short: counting ways topic (given places), graph paths from given vertex, floor/ceiling value topic (given value), arithmetic series sum find-n topic (given series), Venn-diagram either-count topic (given numbers), divisibility proof topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 61</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short: internal vertices, parent-ancestor terminology, dice probability, chairlift route calculation (permutation/combination generic). Tip: named videos coverage claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 62</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: past-paper files (15-20 per reviewer), lecture range majority. Short: card probability (2), graph-to-matrix conversion, algorithm pre/post-conditions.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 63</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: past files majority. Short: arithmetic-series sum find-n (given series), adjacency matrix (given directed graph), bit-strings count (given length), safe-codes formation with repetition, matrix multiplication (given matrices), Hamiltonian-circuit existence with reason, Venn either-count topic (given numbers), predicate steps writing, arithmetic-series sum formula, GCD (given numbers).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 64</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: topper/notes sources, graph chapter majority. Long: recurrence evaluation topic. Short: sequence/probability topics, group-formation counting (given composition), GCD (given numbers), theorem-proof topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 65</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: easy claim, named preparation-videos few items. Long: edges/vertices topics (2), inductive steps long, probability long. Short: probability (2), GCD, closure proof topic, total-vertices topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 66</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: floor/ceiling, graph-related, permutations, rational/irrational numbers, union/intersection, matrix, probability topics. Long: GCD by method, ways to choose officers (given members). Short: integers-are-rational proof, series sum, inclusion-exclusion laws, given-word arrangements, graph regularity discussion, find-value topic (given value).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 67</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: permutations/graph-related, how-many-ways type items. Short: algorithm topic, isomorphic-graph definition, adjacency-matrix construction, permutation questions (2), combination question.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 68</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title-only (handoff summary mention; full review text truncated in transcript): MTH202 Spring 2026 playlist item, already counted</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 69</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MTH202 finalterm: solved past-paper final preparation</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 70</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MTH202 finalterm current paper 2026 first video: easy, mostly Moaaz files; probability, graphs, negations, permutations/combinations, proof by contradiction</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 71</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MTH202 finalterm current paper 2025: graph definitions, variance, mathematical induction, graph vertex, irrational numbers, probability, conditional probability, Euler/Hamiltonian circuits</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 72</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MTH202 finalterm current paper 2026 second video: worked GCD by division algorithm (45689 and 81, GCD 1) as long-question type</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 73</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: MTH202 final-term subject playlist</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 74</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final Term 2023 Practice Questions mathematical induction P(k) P(k+1) sum 3+6+9+3k</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 75</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final Term Preparation 2023 Part 1 counting probabilities chance games lotteries complexity algorithms Sum Rule Generalized Sum Rule</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 76</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Final Term Preparation 2023 Part 2 Lecture 34 Inclusion-Exclusion integers 1-1000 divisible 3 or 5 neither</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 77</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Math202 Final term subjective MCQS complete graph planar n&lt;=4 graph</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 78</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Practice Questions Part 1 lectures 23-45 mathematical induction 4^n &gt; 3^n+4 n&gt;=2</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 79</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Title only: Mth202 important MCQs next</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 80</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: some MCQs from MCQ videos, graph chapters many MCQs, conceptual probability/division algorithm/more; Subjective/questions: graph how many paths originate from point A; two graphs isomorphic or not; mathematical induction simple n=1 and n=k equation; another induction prove to k+1 easy; inclusion-exclusion 75 French 25 Chinese both count; combination A-B 2 routes B-C 3 routes roundtrip A-C routes.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 81</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: mostly MCQs graph chapters; Subjective: one long mathematical induction, short induction p(1)p(k)p(k+1), Hamiltonian graph MCQs many, long inclusion-exclusion, short combination 20 people elect treasurer/presidents/secretary.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 82</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: not specified; Subjective Short/Long: Internal vertices graph; Parent-ancestor relation terminology (Sibling nodes logic); Probability of Dice; Chairlift route calculation (Permutation/Combination).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 83</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: not specified; Subjective Short/Long: Counting chair lift Abbottabad-Murree 3 ways Murree-Nathiagali 2 total; Graph paths Vertex A cross form A,B,D,R center C; Floor/Ceiling x=-2.01; Series -9,-6,-3,0 sum66 find n; Sets/Venn office 75 Malay 25 Chinese 10 both find Chinese... (truncated as written); Proof 8n-1 divisibility.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 84</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: not specified; Subjective Short/Long: Probability die; Groups formed from 12:8 people (as written); Prove If odd number, then must be even; Determine if 2 graphs Hamiltonian or Eulerian (proof).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 85</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: McQs from handouts specially lecture 40 to 45 About graphs like planner graph, simple graph, complete graph , walk graph itrees , 0!=1, combination, permutations, in sab ki definitions thi and most important video mus watch karen (video name stripped); Subjective Questions: 1) variance find karni thi.. 2) mathematical induction find karna tha.. 3) graph given tha pta ni kis ka yad nia raha us k vertex k bary ma btana tha . 4) irrational number k bary ma tha.. 5) probability find karni thi... 6) conditional probability k bary ma tha.. 7) ak graph given tha btana tha Euler circuit ha ya Hamiltonian circuit explain karna tha... *Overall paper handouts k har Kone sa aya tha but easy tha (as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 86</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: MCQS bht easy thy sary handouts ma sy thy or a video ma sy bhi (video name stripped); Kuch qustions files ma sy bhi thy; Subjective Short, Long Q: 1- State the principal of mathematical induction. 2- Find the GCD of 30,105 3-Find the ways of arranging words HULLABALOO. 4-Find 2 Hamiltonian circuts of graph... Ye wala question graph handout ma sy tha same graph 5-Prove by contraposition If m square is even then m is even. 6- A coin is weighted so that head is 3 times as likely to appear as tail Find P(H). 6- Check the chromatic number of graph. 7-Check the bipartite of two graphs. 8-Check the regularity of the graph. 9-1807 students of these 435 taking CS, 567 Math, 299 both CS and math how many taking a course either in CS OR MATH? (as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 87</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: Handouts sy megs thy solve krny waly km hi thy def thi or ordered or un ordered waly jo table hain mostly un main sy aye thy permutations and combinations wagera almost sb easy thy; Subjective L.Q: @ Graph dia tha us k *internal v btani thi *b&amp; c k parent btany thy *c&amp; b ka agr d parent h to c &amp; b kya kehlaen gy? @ Probabilities find 10 girls and 20 boys. Half of the girls and boys have blue eyes ...... practice questions main h @% Four properties btani thi gaurd satisfaction something like that @ Round trip wala aik question how many ways W Degree of c. Graph dia hoa tha usko dekh k btani thi @ HULLABALOO @ Table dia th var find krna tha sigma square ka (as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 88</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: MCQS 50%FROM PREP VIDEO OR FILE (names stripped); Subjective SHORT AND LONG QS FROM HANDOUTS EXAMPLE &gt;&gt;Prove An integer is an irrational num &gt;&gt;GCD OF 255561 DIVISIBLE BY 25 &gt;&gt;LAST 39-45 ALL EXAMPLES ARE MUST.. &gt;&gt;INCLUSIVE AND EXCLUSIVE EXAMPLE TOTAL MCQS AND SHORT QS LONG QS FROM HANDOUTS.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 89</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: MCQS MOST FROM PAST FILES; Subjective Short QS1-10: 1 variance find karni thi.. 2 mathematical induction find karna tha.. 3 graph given tha pta ni kis ka yad nia raha us k vertex k bary ma btana tha . 4 irrational number k bary ma tha.. 5 probability find karni thi... 6 conditional probability k bary ma tha.. 7 ak graph given tha btana tha Euler circuit ha ya Hamiltonian circuit explain karna tha... *Overall paper handouts k har Kone sa aya tha but easy tha (as written, items 6-10 in review list as shown: GCD30,105; HULLABALOO arranging; contraposition m square even; coin weighted P(H); chromatic number - recorded in list order as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 90</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: Floor/Ceiling 3, Graphs4, Permutations6, Rational/Irrational4, Union/Intersection3, Matrix3, Probability5; Subjective: prove integers rational, sum series, Laws Inclusion/Exclusion, GCD method not specified long, 20 members appoint President/Secretary/Treasure[r], arrangements word “Hullabaloo”, regularity given graph (Read full review truncated remainder)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 91</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Topics list as shown on page: discrete mathematics topics (split not stated)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 92</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Permutations, Combinations, graphs chapters important; paper 40 easy 60 hard</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 93 · 2026-08-04</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Review topics: trees (vertices/edges), permutations &amp; combinations (3-4 questions), dice thrown, coin tossed</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 94</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). MCQs almost all from notes, very few from past papers: probability, permutation, combinations, graphs and trees. 1 Fair coin tossed probability of odd number. 2 probability of prime number which is odd. 3 [N/5]=7. 4 [N/6]=9. 5 2 fair coins probability of double 6. 6 probability greater than 2. 7 probability of 5. 8 Out of AEBLO how many ways 3-letter word arranged? 9 Equation of divisibility. 10 If order matters and repetition not allowed formula. 11 Degree of C in given graph. 12 Vertices with only 1 degree in tree called. 13 If vertex has 3 degree then Euler circuit? Remaining definitions/theoretical. Short: 1 State Mathematical Induction. 2 pre/post conditions of product of two non-negative integers. 3 fair coin probability odd. 4 If U first and L last letter, ways HUAL LABOLO arranged. 5 Chromatic number of graph (house shaped 5 vertices). 6 Adjacent Matrix of graph (ch 41 adjacency matrix example 1). Long: 1 Prove by induction (8^n)-1 divisible by 7. 2 Class 12 students, only ? selected for conference, out of 3 named only 1 selected, ways committee selected. 3 Can simple graph have 4 vertices degrees 1,1,3,3, if not why? 4 Hamiltonian circuit of graph (ch 40 example 1).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 95</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Floor ceiling compute -2.01, mathematical induction principle, prove integer irrational, committees men women, prove 3x+1 odd x even, variance distribution table, spanning tree K4, Hamiltonian circuits, bipartite tree; MCQs past file</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 96</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Floor ceiling, isomorphic, bipartite graph, inductive; MCQs past file</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">MTH202 Review 97 · 2025-07-31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQS: MOST WERE FROM PAST FILES. SHORT QS: 1. SUM OF -9-6-3+0+.... IS 66 FIND n. 2. find Adjacency matrix of the given directed graph. 3. Total no of bit strings of length 5? 4. if repetition is allowed how many safe codes consisting of one to five digits can formed? 5. Matrix multiplication. 6. ik graph dia gya tha or pocha gaya tha kh is main Hamiltonian circuit hy ya nhi, agr nahi h to reasons btain. 7. suppose no of students own bicycle is n(b)=10, and no of students own scooty is n(s)=8 and no of students who own both is 5, find n(b\s). 8. Suppose P(n): n^2&gt;2^n, A) find P(5) is it right? B) write P(k) C) write P(k+1). 9. Find the sum of first n terms of an arithmetic series. 10. Find gcd(2110,1130).</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

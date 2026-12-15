@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en-PK">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/finalterm-reviews/cs202" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS202 Finalterm Reviews — 69 Paper Reviews | MIHORA VU</title>
+    <meta name="description" content="69 CS202 — Web Design & Development finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS202 finalterm paper." />
+    <meta name="keywords" content="cs202 finalterm review, cs202 paper review, vu cs202 finalterm, mihora vu" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
+    <meta name="geo.region" content="PK" />
+    <meta name="geo.placename" content="Pakistan" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs202" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/finalterm-reviews/cs202" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:title" content="CS202 Finalterm Reviews — 69 Paper Reviews | MIHORA VU" />
+    <meta property="og:description" content="69 CS202 — Web Design & Development finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS202 finalterm paper." />
+    <meta property="og:url" content="https://study.mihora.tech/finalterm-reviews/cs202" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS202 Finalterm Reviews — 69 Paper Reviews | MIHORA VU" />
+    <meta name="twitter:description" content="69 CS202 — Web Design & Development finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS202 finalterm paper." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University of Pakistan containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-PK",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs202#webpage",
+      "url": "https://study.mihora.tech/finalterm-reviews/cs202",
+      "name": "CS202 Finalterm Reviews — 69 Paper Reviews | MIHORA VU",
+      "description": "69 CS202 — Web Design & Development finalterm paper reviews shared by VU students: which MCQ topics, short and long questions actually came in the CS202 finalterm paper.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs202#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS202 Finalterm Reviews — 69 Paper Reviews",
+          "item": "https://study.mihora.tech/finalterm-reviews/cs202"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://study.mihora.tech/finalterm-reviews/cs202#reviews",
+      "name": "CS202 — Web Design & Development Finalterm Reviews",
+      "numberOfItems": 69,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CS202 Review 1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "CS202 Review 2"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS202 Review 3"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "CS202 Review 4"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "CS202 Review 5"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "CS202 Review 6"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "CS202 Review 7"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "CS202 Review 8"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "CS202 Review 9"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "CS202 Review 10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "CS202 Review 11"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "CS202 Review 12"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "CS202 Review 13"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "CS202 Review 14"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "CS202 Review 15"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "CS202 Review 16"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "CS202 Review 17"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "CS202 Review 18"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "CS202 Review 19"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "CS202 Review 20"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BC6a7cit.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Cp6xglLT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BiHWUI8p.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS202 Finalterm Reviews — 69 Paper Reviews</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/finalterm-reviews" style="color: #1d4ed8; font-weight: 700;">← All Finalterm Reviews</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">CS202 — Web Design &amp; Development Finalterm Reviews</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          69 finalterm paper reviews for CS202, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+        </p>
+        
+        
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 1</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">even odd check krna h Aur aik aya tha mouseleave ka function syntax Aur aik tha k video ki width aur
+height given thi aur likhna tha k automatically kaisy play hogi Aur aik tha k agr html ki file h aur us m apny
+jQuery k code Sy select krna h 1. Select All elements in the list 2. Select All elements in the list before at
+the start mtlb before Sy ho aur start tk jaey 3. Select All elements in the list after to end( mtlb k after Sy ly k
+end tk) 4. Select all elements in the list between 2 elements 5. Select only one list to (Wording as it is yaad
+ni h so isi Sy kaam chla lijye Aur 1 question tha k box shadow vala jis m aik line ka code likhna tha box-
+shadow ye given tha 15px 5px 8px grey Aur aik code given tha us m pop kr k 2 test ki output likhni thi</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 2</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs202 Paper was conceptual read the handouts Xml may sy zada ay thy Ik do code ki output daini thi ik
+code may cat ,dog tha us may horse ko add karna tha or baki ay do questions hai in ko read Kar lo Stay
+bless</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 3</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper Review: CS202 (4:00 PM Slot) Date: July 30, 2026 Part 1: Short Questions Question 1: Write the
+syntax for the jQuery animate() method. Question 2: Write commonly used functions (methods) and
+properties of the JavaScript window object. Question 3: Write two embedded tags used to include external
+files, links, or media (such as images) into a web page, excluding the tag. Question 4: Given a tree
+structure/DOM hierarchy with 5 items, write the jQuery traversal query (such as using siblings(), :not(), or
+reverse selector/functionality) to select/call the siblings or the first 4 items excluding the last one. Part 2:
+Long Questions Question 1: jQuery Class &amp; Content Methods Given specific tasks/requirements, write the
+corresponding jQuery method for each: Adding a CSS class to an element Removing a CSS class from an
+element Toggling a CSS class Setting content/value of an element Question 2: HTML5 Canvas
+Functionality Identification Identify and write the correct HTML5 Canvas methods/properties based on the
+
+given functional descriptions: Getting 2D context (getContext(&quot;2d&quot;)) Clearing/removing a specific area
+(clearRect) Adding/drawing a filled rectangle (fillRect) Drawing an outline rectangle (strokeRect) Question
+3: jQuery Custom Function &amp; Recall Write a custom jQuery function to calculate the sum of numbers and
+show the syntax/code to call/recall that function. #Me Zahra...   🌚💅🏻🙂</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 4</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs202 Mcqs easy thy.... Pop tha Shift DTD stands for Xpath stands for jQuery mai se zyada mcqs cover
+thy No conflict wala tha aik XML mai se b thy CSS 3 mai se b thy jis mai border weghera ka btana tha
+HTML mai se b 1,2 thy</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 5</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">*CS202* MCQs conceptual but easy thy,,,aik McQ tha k HTML5 ka multimedia feature kis cheez pr reliance
+kam karta hai,,aur koi ni yaad,,, *SQs:* 1. Code given tha POP and elementbyID Wala method use Kiya
+hua tha,, uper test 1 and 2 likha tha tag k Sath aur dono tests ki Output btani thi 2. 2 3 lines ka Short sa
+code given tha koi 2 3 lines ka,,, btn likh kr *mouseleave* k bary tha ,,tou iss MN fill in the blanks MN
+missing code likhna tha ,,,wo me ne *mouseleave* e likh diya bss fill in the blank mn,,qk baqi Sara function
+likha tha pehly hee 3. CSS3 ki two characteristics k name puchy gaye thy, shadow aur ik aur cheez k hwaly
+se 4. Xpath likhna tha ,,Kuch iss hwaly se e tha ,abb sai yaad ni *LQs:* 1. Current reviews MN Jo table
+pehly se btaya gya h Wohi open.widow close window Wala wo Aya tha,,just koi 4 method name likhny thy
+table mn, ;method like *open.window()* etc. 2. koi 5 scenarios diye huy thy,, identify krna tha k hr aik k Liye
+Kon Kon sa jQuery method appropriate rhy ga(yani hr aik given scenario k Liye aik aik jQuery method
+btana tha) 3. A Table of SVG vs Canvas was Given. We are required only to tell that True/False for each
+statement. overall exam easy tha tqreebn,,,Baqi preparation videos aur current exam reviews dekhen,,,,
+InshaaAllah   💠 sae ho jaye ga👍🏻,,,</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 6</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">*cs202 paper done* bahot easy paper tha mcq almost easy thy quiz 3 aur 4 kr le aur aik file kr le web dev
+wali and aik past papers k mcq kr le and long question xml wala tha xml ki definition thi and true aur false
+btana tha 5 marks ka and aik create a tag of following definitions kuch tag bnany thy aik ka mark tag tha aik
+aur sary tag achy sy kr lijiye ga html k aur aik tha write the attribue and value of div to make moveable for
+user and aik animate ka jquery synatx likhna tha mcq mix thy bas yahi yad hn. Baki bhol gya     🫡</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 7</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">* *MCQs* * ready(), * which command is used to highlight important text * what is output of typeof[1,2,3] * if
+radius is 15px 50px, 15px will used for which corners. * how to show regular expression (code was given in
+mcq) * pop() ka aik mcq tha * typeof NaN * which is reserved word(value) * which command is used to
+make animation repeated infinitely * command to start animation after passing one second of clicking * *
+on(), * Typeof() * Selector () * Which symbol is used to select the whole document $(document) * div $(&quot;p&quot;).
+hide() used for * attach multiple event handlers by using on() * . Slidetoggle() is used for * syntax for linear
+gradient * syntax for linear gradient with repeat * to move an object 50px right and 200 px down which
+command is used. * * *short questions* * true false from * a table was given for writing a code's output *
+write any three global functions which can converts variables to numbers * this code was given for detailed
+output description, (didn't know whther it was long or short)$(document).ready(function(){ $
+(&quot;button&quot;).click(function(){ $(&quot;p&quot;).hide(); }); }); * *long questions* * true false from parentuntil() * if width is
+100%, calculate width of one column out of 12 and write exact answer *</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 8</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">*Cs202* paper review *Short Q* 1) Write 3 global JS functions that convert variables into text. 2) height ko
+smoothly change krna h at 4s to transition ki property aur value likhni thi 3) Assume an array named friends
+with several objects.Write code line for update in array in very first element which is &quot;Yasir&quot;. 4) div pr css
+property apply krni thi *Long Q* 1) Senerio doye the 5 btana tha k in sab pr konsa single JQuery method
+apply hota h 2) Write single line of Css code for box-shadow property with 15px horizontal offset,8px
+vertical offset,5px blur offset and color is grey. 3)Code lines di then 1 line men class =red thi aur aik men id
+= red to class air id selctor use kr k in k elements ko selct krne k liye JQuery code lines likhni then</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 9</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Total paper was conceptual MCQs were from almost all topics, Short Question HTML attributes How to
+access an object with given value, Functions names used to make XMLHTTPRequest. L.Q HTML tags An
+XML Code with 'Product' element has three child elements as 'Name' 'ID' and 'Price' with all required XML
+mandatory closing Boundaries. How to show a class blue and id red in jQuery</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 10</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Paper mai mcqs handouts se thy past paper mai se zyada nhi aye thy na mcqs videos Mai se Short Mai
+DTD Ki statement as it is thi bs true or false btana tha Aik code ki output likhni thi A= 9/0 B=-5/0 C= A+B
+Output likhni thi table Mai Baki yaad ni or aik long tha so Css manipulation Mai se add remove toggle or
+css Wala Or aik Mai JS code likhna tha Best of luck to all of you</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 11</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Hii . Ppr moderate tha nah ziada mushkil tha na ziada asan . Mcqs ziada mai takreeban sary topics mai sy
+Thy . Short question . 1.Program sy ghaltio ko remove kar correct code daina tha .bahot easy topic
+datatypes ar simple assignment operator . 2. Get() ,put(),getline() ,putline() kon se stream k functions hai
+inputstream ya output stream TOPIC (STREAM) 3. Wo kon sa topic hai jis mai ham ak he naam k ak sy
+ziada function banaty hain same he file mai . (Definition of function ovetloading ) 1.With error code. Snippet
+dea gya tha us mai sy error ko remove karna tha classes and object mai sy tha . 2. Program linkhna tha jis
+mai buffer sy string ko read karna tha .(buffer topic)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 12</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS202 08 AUG 2025 FINAL TERM MCQS: 1.method to JSON into javascript object? 2.html5 gave new
+form attributes? date Calender Range All of the give. 3.All jquery starts with? $() 4.fadeIn() works on? Html
+elements only Selected elements All elements 5.same for fadeOut() as 4 6.xml schema correct code to
+declare an element as string? 7.DOM can be explain with the help of? Functional programming
+Methamatical logic A family 8.which of the following automatically become part of window object? Global
+objects Function Variables All of the given 9.method to clear settings in local storage? Shrt and Lng Qs:
+1.array= [&quot;ahmed&quot;,&quot;ali&quot;,&quot;adnan&quot;] R=array.length; S=array[0].length; T=array[3].length; Output of R,S and T?
+2.write jquery syntax to select elemnts and apply some action. 3.str=&quot;This is number&quot;; Num=10 R=&quot;ten&quot;
+S=str+Num T=str+R OUTPUT of S and T? 4.Which method is used to convert json string into javascript
+object? 5.html code to autoplay video? 6.xmlhttprequest ki states k table dia hua tha bus match krna tha.
+7.define word-wrap property and give its syntax 8.give description of the following javascript methods
+a)decodeURI() b)decodeURI() c)encodeURI() 9.Define RWD and also explain its grid system 10.what is &lt;!
+DOCTYPE html&gt;?name three character sets used by html4 and html5 Recommended sources: 1.Webdev
+passion obj+subjectve video\files 2.Learn 2 inspire obj+subjective videos 3.quiz 3 and quiz 4 vu quiz
+4.handouts Jo students current/original paper files ya daily paper information lena chahtay hain, wo foran
+hamaray WhatsApp Channel/Group ko join kar lein.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 13</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS202 – Final Term Paper Review  🗓️ Date: 08 August, 2025 🕙 Time: 10:00 AM 🎓 Subject: CS202
+(Fundamentals of Front-End Development) ✅ MCQs Highlights Some MCQs were directly from WebDev
+Passion &amp; Learn2Inspire files. 1. Method to convert JSON into JavaScript object? 2. HTML5 gave new form
+attributes? • Options included: date, calendar, range,all of the given 3. All jQuery starts with? → $( ) 4.
+fadeIn() works on? • Options: HTML elements only, selected elements, all elements 5. Same concept
+asked again for fadeOut() 6. XML schema correct code to declare an element as string? 7. DOM can be
+explained as? → A family 8. What becomes part of window object? → All of the given 9. Method to clear
+settings in local storage?</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 14</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Cs202: Fundamentals of Front-end Development. Final Term Previous Reviews          📝 Review 1 CS202 Final
+Term Paper Review    📚✨ Date: 27th January 2025 Time: 9:45 AM MCQs: – Mostly conceptual questions
+from CSS3 gradients, jQuery methods, and HTML. 🌐✨ – Mouse event types and syntax differences
+between HTML4 and HTML5. 🖱️💻 Short Questions: 1. Types of Gradients in CSS3 🎨 2. jQuery Methods
+(commonly used ones) 🖥️ 3. Output Questions (code provided to predict output) 🔍 Long Questions: 1.
+Word Wrap in CSS – Explanation and application 📝 2. Difference between HTML5 and HTML4 syntax
+(focus on key elements) 🆚 3. Mouse Event Types – Description and usage 🖱️ 4. Table creation –
+Creating headings for the canvas and SVG table comparison 🧑‍💻 Overall Paper: – Easy and direct! ✅ – Be
+sure to practice code for output questions and familiarize yourself with CSS properties and jQuery events.
+Review 2 CS202 Final Term Exam Time: 7:45 AM 🕖 MCQs: – Mostly from files 📂 – A few were
+conceptual 🤔 Short Questions: 1. A code was given, and we had to determine the output. 💻 2.
+Advantages of XML namespaces 🌐 3. Background for different images in CSS 🖼️ Long Questions: 1.
+Difference between CSV and Canva 📊 vs. 🎨 2. Write a code that prints even and odd numbers. 🔢 3.
+List 5 jQuery events. 🖱️ ✨ Note: I couldn't remember the rest, but the paper was manageable overall. 💪
+Best of luck to everyone! You've got this! 🌟 Review 3 Cs202 Final term 27 Jan, 2025 Mcqs: Mostly from
+jQuery, XML n HTML5 Mix sy thy Short Q 1. 3 types of audio formats in HTML5 2. Table given tha true
+false btana tha [parents()] sy related 3. Table given tha us ma 3 options thy btana tha kis liay use hoty
+[decodesURI , decodesURIcomponent, encodesURI] 4. Css3 ka tha ek transition wala Long Q 1. 5
+Methods of jquery dimensions 2. Three Character sets of HTML4 and HTML5 3. 5 names of JavaScript
+reserved words 4. Ek button given tha css code likhna tha border-radius apply krny ka Review 4 Cs202
+7:45Am MCQs Mostly files sa thy Kuch conceptual tha Shorts 1. Code given tha output batani thi. 2.
+Advantage of Xml namespaces. 3. Background for different images in css. Long 1. Difference CVS and
+Canva. 2. Code likhna tha Jis ma even or odkrwany tha. 3. jQuery me sy tha</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 15</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Today cs202 8 am    🔹All mcqs from webdev passion short lectures and their highlighted handout v easy
+paper thanku sir and short or long lecture mei jQuery ka syntax likhna thy 🔹Table bna huwa tha uska
+btana tha k nav ka tag kis liye use hota footer ka highlight ka tags kese use hota etc 🔹Or aik table given
+tha us mei array k method btane thy 🔹Instructions given thi element ko add krna tha remove ka method
+push pop etc 🔹Aik box tha bna huwa uska csss code likh k css border radius property btani thi padding
+btana 🔹Or multiple css image kese lgatw wo tha question or local storage ka btana tha 🔹jQuery ka aik or
+action perform krna tha likh tha code 🔹Or aik line thi given function bnana tha sum ka usko output b likhni
+thi 🔹Json ki entity btani thi 🔹J query ki dimensions btani thi 5 css ki Kuch property btani thi *all paper
+was from webdev passion short lecture and their highlighted handout thanks again*🤍 Jo students
+current/original paper files ya daily paper information lena chahtay hain, wo foran hamaray WhatsApp
+Channel/Group ko join kar lein.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 16</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs conceptual thy specifically kisi file ya video sy nh thy ap jo bhi file kary tou mcqs ka concept smjhy
+Mostly about the JQuery break(),continue() statement used in loops and give output code ka output btana
+tha 1 long 1 shoot Statement btani thi true ha ya false about the difference between CANVAS and SVG
+write the syntax of write the xml gives the element name AI likeSUMMARY &quot;status&quot; short ma jquery ki
+dimensions command likhni th See less OF THIS REVIEW</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 17</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS202 (Fundamentals of Front-End Development) Short/Long Tasks: 1.Array Output: Given
+array=[&quot;ahmed&quot;,&quot;ali&quot;,&quot;adnan&quot;]. Find R=array.length, S=array[0].length, and T=array[3].length. (Note:
+array[3] is undefined). 2.jQuery: Write syntax to select an element and apply an action; fadeIn() and
+fadeOut() targets. 3.Data Types: Output of string concatenation vs. number addition in JavaScript. 4.JSON:
+Method to convert JSON string into a JavaScript object (JSON.parse()). 5.HTML5: Code to autoplay a
+video; New form attributes (Date, Calendar, Range). 6.RWD: Define Responsive Web Design and explain
+its Grid System. MCQs: DOM explanation (Family tree concept), Global objects in the window object, and
+XML schema string declaration.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 18</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS202 | 8:00 AM Objective Part: All MCQs from &quot;WebDev Passion&quot; short lectures and highlighted
+handouts. Subjective Part: Write jQuery syntax. Explain HTML tags: , , and highlight tags. Array methods:
+
+Push, Pop (add/remove elements based on instructions). CSS: border-radius, padding, and how to apply
+multiple background images. Programming: Create a function for Sum and provide output. Concepts: Local
+storage, JSON entities, jQuery dimensions (5 properties).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 19</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS202 MCQs: Mostly from jQuery, Transitions, and CSS Properties. Short Questions: oEmpty XML
+element declaration (self-close). oFor loop to print an array. Long Questions: ojQuery methods/properties
+for: Fade In/Out, Fade Toggle, and close all class. oCanvas methods for given tasks. oWindow JS
+functions: Open new, Move to, Resize, and Close.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 20</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs 5 handout-line/syntax, rest conceptual JavaScript/HTML/CSS3, some HTML5. Short: 3 jQuery methods traversing up DOM tree; CSS to smoothly change box height over 4 seconds; rotate element clockwise (animation topic); pop() method 2 tests output. Long: certificate document border using frame.png border-image slice stretch middle; parentUntil() related table; select using class and id selector in jQuery. Nothing from past papers, all conceptual HTML5/CSS3/JavaScript/jQuery.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 21</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">(2nd entry) MCQs mostly jQuery/JS, some XML/styling. Short: 2 functions/properties of window object; jQuery syntax select element and apply action; get value from JSON object. Long: why XML schema better than DTD table true/false; window object event table identify function based on description; write code save data in local storage object.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 22</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">(3rd entry, card code CS202, content accounting-type) MCQs all chapters, some conceptual some calculation; short bad-debts chapter account; long debtor account; cash-flow item classify inflow/outflow/non-cash; entries periodic inventory system; long total current assets calculation company-accounts chapter; short general entry credit/debit identification.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 23</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs handouts; short jQuery functions, XML HTTPS request function, table complete; long output table, write a programme; read handouts carefully.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 24</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">(2nd entry) MCQs conceptual but easy; one recalled HTML5 multimedia feature reliance MCQ. Shorts: code with pop and getElementById method, tests 1 and 2 tag, outputs for both tests; short code button mouseleave fill missing code; CSS3 two characteristics names (shadow and one other as listed); XPath write (exact not recalled). Longs: current-reviews table open/window close window, name 4 methods table (open/window etc. as listed); 5 scenarios identify appropriate jQuery method for each; SVG vs Canvas table true/false for each statement. Overall easy, preparation videos/current reviews advised.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 25</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short/Long tasks: Array output lengths topic (undefined index topic); jQuery select element and apply action syntax, fadeIn/fadeOut targets; Data Types string concatenation vs number addition output; JSON method convert JSON string into JavaScript object; HTML5 autoplay video code, new form attributes Date/Calendar/Range; RWD define and explain Grid System. MCQs: DOM family-tree concept, Global objects in window object, XML schema string declaration.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 26</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective all MCQs from WebDev Passion short lectures and highlighted handouts. Subjective Write jQuery syntax; Explain HTML tags (tags not legible in entry); Array Push/Pop add/remove based on instructions; CSS border-radius, padding, multiple background images; Programming create Sum function and output; Concepts Local storage, JSON entities, jQuery dimensions (5 properties).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 27</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQs mostly jQuery, Transitions, CSS Properties. Short Empty XML element declaration (self-close), For loop print array. Long jQuery methods/properties Fade In/Out, Fade Toggle, close all class; Canvas methods given tasks; Window JS functions Open new, Move to, Resize, Close.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 28</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">All MCQs from WebDev Passion short lectures and highlighted handout, very easy. Short/long lecture: write jQuery syntax; table given — nav tag used for what, footer highlight tags how used etc.; table given — array methods to tell; instructions — element add/remove method push/pop etc.; box made — write its CSS code, tell border-radius property, padding; multiple CSS images how applied question; local storage tell; one more jQuery action perform — write code; one line given — make sum function, write output too; JSON entity tell; jQuery dimensions tell; 5 CSS properties tell.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 29</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Conceptual paper claim; handouts tip. MCQ: XML-heavy MCQs topic; few code-output MCQs claim. Short: given-code add-third-item short topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 30</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Long: jQuery class/content methods long (add/remove class); HTML5 Canvas 2D-context long topic; custom jQuery sum function long (given name). Short: jQuery animate syntax short topic; window-object functions/properties short topic; embedded external-file tags short (two); DOM traversal query short (given 5-item tree).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 31</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ generic categories only: pop topic; shift topic; DTD full-form topic; XPath full-form topic; jQuery-heavy MCQs claim; no-conflict topic; XML topics claim; CSS3 border topics claim; few HTML MCQs claim. Tip: easy claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 32</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Short: select-all-list-items topic; select-before-from-start short topic; select-after-to-end short topic; select-between-two-elements topic; select-only-one-list topic; box-shadow one-line code short (given value); given-code pop-output short (two tests). MCQ: even/odd-check topic; mouseleave function-syntax topic; video automatic-play short (given dimensions). Tip: wording not exactly recalled claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 33</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Very easy paper claim. MCQ: almost-easy MCQs claim; mixed MCQs claim. Long: XML long topic. Short: XML definition topic; true/false short topic; HTML-tag creation short (given definitions); div moveable attribute/value short topic; jQuery animate syntax short topic. Tips: named quizzes must-do tip; named web-dev file tip; past-paper MCQs must-do claim; HTML tags well-prepared tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 34</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: conceptual-but-easy MCQs claim; HTML5 multimedia reliance topic. Long: window open/close methods table long (four names); scenario-based jQuery-method identification long topic; SVG-vs-Canvas true/false table long topic. Short: given-code POP/element-ID output short (two tests); mouseleave fill-in-blank short (given short code); CSS3 two-characteristics names short (incl. shadow); XPath writing topic. Tips: conceptual-but-easy MCQs claim; overall easy exam claim; preparation videos plus current reviews tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 35</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Conceptual overall paper claim; MCQs from almost all topics claim. Long: HTML tags long topic; XML code writing (given root/children, closing boundaries); class/id color display in jQuery long topic. Short: HTML attributes topic; access object by given value short topic; XMLHttpRequest-making function names short topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 36</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ: handouts-sourced; few past-paper/video MCQs claim; DTD statement true/false MCQ topic. Long: CSS manipulation methods long (add/remove/toggle); JS code writing long topic. Short: given-code arithmetic output-table short (given variables).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 37</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Mislabelled listing: programming (C++ streams/functions) topics under CS202. Moderate paper claim. MCQ: stream functions identification MCQ (given functions); same-name-multiple-functions definition MCQ topic. Long: error-removal snippet long (classes/objects); buffer string-read program long topic. Short: error-removal correct-code short (datatypes/assignment). Tips: moderate claim; MCQs mostly from all topics claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 38</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ list, 20 items — generic categories only: ready-function topic; highlight-text command topic; typeof array-output MCQ (given values); border-radius corner-values MCQ (given values); regular-expression display MCQ (given code); pop-function MCQ topic; typeof NaN MCQ topic; reserved-word value MCQ topic; infinite-animation-repeat command topic; delayed animation-start command MCQ (given delay); on-function topic; Typeof-function topic; selector topic; whole-document symbol MCQ topic; hide-function use MCQ (given selector); multiple-event-handlers on-function topic; slidetoggle use topic; linear-gradient syntax topic; repeated linear-gradient syntax topic; move-object command MCQ (given distances). Long: parent-until true/false long topic; 12-column width calculation long (given total width). Short: true/false short (details incomplete); code-output table short (given code); three global number-conversion functions short topic; given-code detailed-output short topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 39</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Related listing to reviews 6/10 (conceptual MCQs, jQuery-heavy, break/continue loops, CANVAS-vs-SVG true/false topics) — counted separately, flagged. MCQ: jQuery-mostly MCQs claim; break/continue loop-output MCQ (given code); CANVAS-vs-SVG true/false MCQ topic. Long: break/continue loop-output long (given code). Short: break/continue loop-output short (given code); XML element-name syntax short (given name); jQuery dimensions command writing topic. Tips: conceptual MCQs, no specific file/video source claim; understand concepts from any file tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 40</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Related listing to reviews 6/7/11 (scenario-based single-method long, box-shadow one-line long, class/id selector long; shorts: three global text-conversion functions, smooth height-change transition, array first-object update, div CSS-property) — counted separately. Long: scenario-based single-jQuery-method long topic; box-shadow one-line code long (given offsets/color); class/id selector code long (given lines). Short: three global text-conversion functions short topic; smooth height-change transition short (given duration); array first-object update code short (given array); div CSS-property short (details incomplete).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 41</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ generic categories only: jQuery topic; transitions topic; CSS properties topic. Long: fade/close-class methods long topic; Canvas methods for given tasks long topic; window open/move/resize/close functions long topic. Short: empty XML element declaration (self-close) topic; for-loop to print array topic. Tip: jQuery/transitions/CSS-properties MCQ tip.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 42</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Related listing to review 16 (same named short lectures plus highlighted handouts source claim; timed-slot header details not reproduced) — counted separately, flagged. MCQ: named short lectures plus highlighted handouts source claim. Short: jQuery syntax writing topic; div/span/highlight tags explain short topic; array push/pop methods add/remove based on instructions topic; border-radius/padding/multiple-backgrounds short topic; sum function creation plus output programming topic; local storage, JSON entities, jQuery dimensions concepts short topic. Tip: named short lectures plus highlighted handouts source claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 43</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ generic categories only: DOM family-tree explanation topic; global objects in window object topic; XML schema string declaration topic. Long: responsive web design definition and grid system long topic. Short: given-array length find short (given array); jQuery select-and-action syntax short (fade targets); string-concat vs number-addition output short (given code); JSON-to-object conversion method short topic; video autoplay and new form attributes short topic.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 44</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Related listing to review 14 (same named short lectures plus highlighted handout source claim; dated header details not reproduced) — counted separately, flagged. MCQ: named short lectures plus highlighted handout source claim; very easy claim. Short generic categories only: jQuery syntax writing topic; table nav-tag purpose short topic; footer highlight-tags use topic; given-table array-methods identification topic; add/remove push/pop instructions short topic; box border-radius/padding code short topic; multiple CSS background images apply topic; local storage explain topic; jQuery action code short (details incomplete); sum-function creation plus output line topic; JSON entity tell topic; jQuery dimensions tell topic; CSS properties tell short topic. Tips: named short lectures plus highlighted handout whole-paper claim; files/daily-paper contact tip (details not reproduced).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 45</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Compilation listing (previous-reviews header details not reproduced). MCQ generic categories only: mostly-file-sourced MCQs claim; mostly jQuery/XML/HTML5 MCQs claim; few conceptual MCQs claim; CSS3 gradients plus jQuery methods plus HTML conceptual MCQs claim; mouse event types plus HTML4/HTML5 syntax differences MCQs claim. Long generic categories only grouped: CSS topics (word-wrap explain/application, gradients types); HTML4-vs-HTML5 syntax difference (key elements) plus character sets topic plus mouse event types description/usage plus even/odd-numbers printing code topic; Canvas/SVG comparison table and CSV/Canvas difference topics (duplicate items within listing noted); jQuery events and dimensions lists long topic; reserved-words names long topic; button border-radius CSS code writing topic; even/odd code writing long topic; jQuery long topic (details incomplete). Short generic categories only grouped: CSS transition short topic; jQuery common methods topic; given-code output shorts (two); XML namespaces advantages topic (duplicate items within listing noted); multiple-background-images topic (duplicate items within listing noted); HTML5 audio formats short topic; parents() true/false table short topic. Tips: easy/direct paper claim; output-code practice plus CSS-properties/jQuery-methods familiarity tip; mostly-from-files claim; rest not recalled, overall manageable claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 46</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">MCQ 9 generic topic labels only: JSON-to-object conversion method topic; HTML5 new form attributes topic (given options); jQuery start syntax topic; fadeIn target-elements topic (given options); fadeOut target-elements topic (given options); XML schema string declaration topic (given code); DOM family explanation topic; window-object contents topic (given options); local-storage clear-settings method topic. Tip: named files source claim.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 47</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Duplicate listing of review 18 (same 9 MCQ topics plus expanded Long/Short sections) — counted separately, flagged. Long: responsive web design definition and grid system long topic; DOCTYPE definition and character-sets long topic. Short: given-array length find short (given array); jQuery select-and-action syntax short topic; string-concat vs number-addition output short (given code); JSON-to-object conversion method short topic; HTML autoplay video code short topic; XMLHttpRequest states matching short (given table); word-wrap define and syntax short topic; given JS methods descriptions short topic. Tips: named objective/subjective videos and files source claim; named quizzes source claim; handouts source claim; files/daily-paper contact tip (details not reproduced).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 48</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS202 finalterm current paper 2025: MCQs mostly files/conceptual; shorts code-output, XML namespaces advantage, background item; long CVS vs Canva</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 49</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS202 finalterm: subjective Part 2 final</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 50</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS202 finalterm: MCQs Part 1 final</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 51</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS202 finalterm: repeated MCQs Part 1 final</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 52</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS202 finalterm: 2025 final Part 1</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 53</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">CS202 finalterm: 2026 final preparation</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 54</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: MCQs handouts; Subjective Short: jQuery functions; XML HTTPS request function; Table complete krna tha. Long: output; Table; Aik program likhna tha (one program write).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 55</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: conceptual easy, one MCQ HTML5 multimedia feature reliance kam... (truncated as written); Subjective Short: code POP and elementbyID method test1/test2 tag...; short code 2-3 lines btn... mouseleave fill missing code; CSS3 two characteristics shadow + one other; XPath write (exact not remembered). Long: table open.window close window etc; 5 scenarios identify jQuery method appropriate each; Table SVG vs Canvas tell True/False each statement (truncated as written).</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 56</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: MCQs DOM family tree, Global objects window, XML schema string declaration; Subjective Short/Long: array output R=array.length etc (scenario values as in review), jQuery select/fadeIn/fadeOut, string concat vs number addition output, JSON.parse, HTML5 autoplay video + new form attributes, RWD grid system.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 57</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: all MCQs from short lectures and highlighted handouts; Subjective: jQuery syntax; HTML tags &lt;html&gt;,&lt;body&gt; and highlight tags (as rendered); Array Push/Pop add/remove; CSS border-radius, padding, multiple background images; function Sum + output; Local storage, JSON entities, jQuery dimensions 5 properties.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 58</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: MCQs Mostly jQuery, Transitions, CSS Properties; Subjective Short: Empty XML element declaration (self-close); For loop print array. Long: jQuery methods/properties Fade In/Out, Fade Toggle, close all class; Canvas methods given tasks; Window JS functions Open new, Move to, Resize, Close.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 59</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: All mcqs from short lectures and highlighted handout (resource title genericized); Subjective Topics list: jQuery syntax; HTML tags &lt;html&gt;,&lt;body&gt; and highlight tags (as rendered); Array Push/Pop add/remove; CSS border-radius, padding, multiple background images; function Sum + output; Local storage, JSON entities, jQuery dimensions 5 properties.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 60</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: JSON to JS object method, HTML5 new form attributes date/calendar/range/all, jQuery starts $(), fadeIn works, fadeOut same, XML schema declare element string, DOM explain help, window object automatically global/function/variables/all, clear local storage method; Short/Long: array names length R,S,T outputs, jQuery syntax select elements action, str+Num etc outputs, JSON string to JS method, HTML autoplay video, XMLHttpRequest states table match, word-wrap syntax, decodeURI/encodeURI methods, RWD grid system, DOCTYPE, 3 character sets HTML4/5 (sources stripped)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 61</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Objective: JSON to JS object method, HTML5 new form attributes date/calendar/range/all, jQuery starts $(), fadeIn works, fadeOut same, XML schema declare element string, DOM explain help, window object automatically global/function/variables/all, clear local storage method (duplicate listing of entry 1186 MCQs; Read full review truncated remainder)</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 62</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). Mcqs were from handouts if we read the handouts and read some preparation video then easily solved the objective part; 2.. subjective; 1. Write the name of three audio formats; 2. Css3 background image name; 3. Syntax od do while loop in JavaScript; 4. Two tabel thyy SVG aur canvas ky difference wala thaa fill krna tha table jtiny bi hain important hain mery 3 ayi thyy; Eak jqurey ky topic mei thee table wo bi aya thaa overall sary table waly read kryn; One program thaaa; JavaScript sy related two numbers then return the sqaure of numbers and also write the function to return that sqaure of numbers; Overall sary handouts prh layn and kuch YouTube video dekhi thee</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 63</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). Mcqs were from handouts if we read the handouts and read some preparation video then easily solved the objective part; 2.. subjective; 1. Write the name of three audio formats; 2. Css3 background image name; 3. Syntax od do while loop in JavaScript; 4. Two tabel thyy SVG aur canvas ky difference wala thaa fill krna tha table jtiny bi hain important hain mery 3 ayi thyy; Eak jqurey ky topic mei thee table wo bi aya thaa overall sary table waly read kryn; One program thaaa; JavaScript sy related two numbers then return the sqaure of numbers and also write the function to return that sqaure of numbers; Overall sary handouts prh layn and kuch YouTube video dekhi thee wo mei send krti hun</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 64</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). Phly objective ki baat krty hain Objective was like this emoji for me. Kuch Abbreviations thy like 1. DTD 2. AJX 3. HTML isk elwa MCQS totally handouts se thy highlighted handouts lazmi read kren. na toh koi mcqs Quizez wali file se tha file Assessment wali file se koi zyda se zydda 2,3 bs AGR objective acha cheye toh I recommend k handouts hi kren files pe time waste na kren SUBJECTIVE SHORT question: 1. TRUE FLASE thy Children() yh tag dia hua tha 3 isk related statements the 2. Video formate for HTML Name 3. DecodeURL, DecodeURLcomponents, EncodeURL in 3no ki discription lekhni the k yh kia kam krty hain 4. Ak Code tha JavaScript k related 5. Text shadow ki properties k name lekhny thy CSS3 wly script ka code dia hua tha uska output lekhna tha just 3 variable declare thy unk size btana tha LONG 1. Responsive website k liye code lekhna tha which contain only 2. DOM main jo Elements use hoty unk name aor explanation lekhni the 3. JavaScript main 5 events jo use hoty unk name lekhny thy 4. JavaScript ka code dia hua tha half mtlb body wagera us mai JavaScript ka code lekhna tha 3 variables ko declare kr k aor fr unka sum krna tha 5. Yh bhi code k related hi tha abhi yad nai hai full likn JavaScript se hi tha.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 65</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). Mostly elements, e.g. jQuery elements, CSS3 elements, Audio element, Video element.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 66</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). MCQ from handouts, question about jQuery. A question to make a function named square and take square of parameter, write code. A question: names of parameters to change variable into number. CSS border corner long. 2 table questions: HTML lines given, write tags e.g. image tag; readystate table 0 to 4 with incorrect conditions, write correct request/response. Background image syntax to show on website. Questions difficult, MCQs easy.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 67</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). MCQs from handouts; reading handouts and preparation video makes objective easy. Subjective: 1 Write name of three audio formats. 2 CSS3 background image name. 3 Syntax of do while loop in JavaScript. 4 Two tables: SVG and canvas difference table to fill; tables are important, 3 came. One jQuery table. One program: JavaScript two numbers return square and write function. Read handouts 2-3 times, priority over past files, watch latest preparation video.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 68</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">FinalTerm Spring 2024 (MS-Team Scribd). MCQs from handouts; handouts + preparation video makes objective easy. Subjective: 1 three audio formats. 2 CSS3 background image name. 3 Syntax of do while loop in JavaScript. 4 Two tables SVG/canvas difference; tables important, 3 came, one jQuery table. One program JavaScript two numbers return square, write function. Read handouts 2-3 times priority over past files, watch latest preparation video.</p>
+        </article>
+        <article style="margin-top: 1.25rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+          <h2 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin: 0;">CS202 Review 69 · 2025-08-04</h2>
+          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem; white-space: pre-wrap;">Today 8 am. All mcqs from short lectures and their highlighted handout, very easy paper, and short or long lecture mei jQuery ka syntax likhna thy. Table bna huwa tha uska btana tha k nav ka tag kis liye use hota, footer ka highlight ka tags kese use hota etc. Or aik table given tha us mei array k method btane thy instructions given thi element ko add krna tha remove ka method push pop etc. Aik box tha bna huwa uska css code likh k css border radius property btani thi padding btana. Or multiple css image kese lgaty wo tha question or local storage ka btana tha. jQuery ka aik or action perform krna tha likh tha code. Or aik line thi given function bnana tha sum ka usko output b likhni thi. Json ki entity btani thi. jQuery ki dimensions btani thi, 5 css ki kuch property btani thi, all paper was from short lecture and their highlighted handout.</p>
+        </article>
+      </div>
+    
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>
