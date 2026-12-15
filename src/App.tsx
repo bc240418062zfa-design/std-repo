@@ -247,7 +247,7 @@ function getPageFromPath(): AppPage {
     return getSubjectiveSetIdFromPath() ? 'subjective' : 'not-found';
   }
   if (pathname === '/student-offers' || pathname === '/student-discounts' || pathname === '/offers') return 'student-offers';
-  if (pathname === '/midterm-reviews' || pathname.startsWith('/midterm-reviews/') || pathname === '/current-reviews' || pathname.startsWith('/current-reviews/')) return 'midterm-reviews';
+  if (pathname === '/midterm-reviews' || pathname.startsWith('/midterm-reviews/') || pathname === '/finalterm-reviews' || pathname.startsWith('/finalterm-reviews/') || pathname === '/current-reviews' || pathname.startsWith('/current-reviews/')) return 'midterm-reviews';
   if (pathname === '/security' || pathname === '/privacy') return 'security';
   if (pathname === '/about' || pathname === '/mission') return 'about';
   if (pathname === '/sitemap') return 'sitemap';
@@ -2420,10 +2420,10 @@ export default function App() {
                         onClick: () => handleOpenCatalogFilter('QUIZ')
                       },
                       {
-                        kicker: 'CURRENT REVIEWS · FALL 2026',
-                        title: 'Current Reviews — Midterm Papers',
+                        kicker: 'CURRENT REVIEWS · MIDTERM + FINALTERM',
+                        title: 'Current Reviews — Midterm & Finalterm Papers',
                         stat: `${reviewsTotal.toLocaleString()} Reviews · ${BASE_REVIEWS_SUBJECTS} Subjects`,
-                        desc: 'What actually came in the current midterm papers — MCQs, short and long questions, shared by students right after their paper. Finalterm reviews join this section when finals run.',
+                        desc: 'What actually came in midterm and finalterm papers — MCQs, short and long questions, shared by students right after their paper.',
                         cta: 'Read Current Reviews',
                         secondaryCta: '✍️ Review Submit Karein',
                         onSecondaryClick: () => handleNavigate('midterm-reviews', '/midterm-reviews#submit-review'),
@@ -3107,7 +3107,7 @@ export default function App() {
                       }}
                       className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
                     >
-                      Current Reviews — Midterm 2026 ({reviewsTotal.toLocaleString()})
+                      Current Reviews — Midterm & Finalterm ({reviewsTotal.toLocaleString()})
                     </a>
                   </li>
                   <li>
