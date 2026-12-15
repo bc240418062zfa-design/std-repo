@@ -380,9 +380,9 @@ const fullHtml = `<!doctype html>
             <p style="color: #475569; line-height: 1.6; font-size: 0.95rem; margin-top: 0.35rem;">Master 2, 3 &amp; 5-mark prompts via 10-second memory hooks, cram sheets, and marking keys.</p>
           </div>
           <div style="padding: 1.25rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">
-            <p style="font-size: 0.8rem; font-weight: 700; color: #0284c7;">Fall 2026 &middot; 1,842 Reviews &middot; 260 Subjects</p>
+            <p style="font-size: 0.8rem; font-weight: 700; color: #0284c7;">Midterm + Finalterm &middot; 21,037 Reviews &middot; 563 Subjects</p>
             <h2 style="font-size: 1.15rem; font-weight: 800; color: #0f172a; margin-top: 0.35rem;"><a href="/midterm-reviews" style="color: #0f172a; text-decoration: none;">Current Reviews</a></h2>
-            <p style="color: #475569; line-height: 1.6; font-size: 0.95rem; margin-top: 0.35rem;">What actually came in current midterm papers, subject by subject — finalterm reviews join here when finals run.</p>
+            <p style="color: #475569; line-height: 1.6; font-size: 0.95rem; margin-top: 0.35rem;">What actually came in midterm and finalterm papers, subject by subject.</p>
           </div>
           <div style="padding: 1.25rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">
             <p style="font-size: 0.8rem; font-weight: 700; color: #0d9488;">20% Two-Half Rule</p>

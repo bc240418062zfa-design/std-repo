@@ -1,6 +1,6 @@
 import React, { useId, useState } from 'react';
 import { CheckCircle2, Loader2, PenLine } from 'lucide-react';
-import { submitReview } from '../utils/reviewsApi';
+import { ReviewTerm, submitReview } from '../utils/reviewsApi';
 import { trackReviewSubmit } from '../utils/analytics';
 
 // "Apna review likhein" — student submission form for midterm reviews.
@@ -18,9 +18,11 @@ interface ReviewSubmitFormProps {
   fixedSubject?: string;
   /** Known subjects for the hub picker (searchable via datalist). */
   subjects?: ReviewFormSubject[];
+  /** Exam term this review belongs to (midterm / finalterm). */
+  term?: ReviewTerm;
 }
 
-const SUBJECT_RE = /^[A-Z]{2,4}\d{3}[A-Z]?$/;
+const SUBJECT_RE = /^[A-Z]{2,5}\d{2,4}[A-Z]?(?:-[A-Z0-9]+)?$/;
 const TEXT_MIN = 20;
 const TEXT_MAX = 4000;
 
@@ -30,7 +32,7 @@ type FormState =
   | { kind: 'success' }
   | { kind: 'error'; message: string };
 
-export const ReviewSubmitForm: React.FC<ReviewSubmitFormProps> = ({ fixedSubject, subjects }) => {
+export const ReviewSubmitForm: React.FC<ReviewSubmitFormProps> = ({ fixedSubject, subjects, term = 'midterm' }) => {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   const [subjectInput, setSubjectInput] = useState('');
   const [text, setText] = useState('');
@@ -63,6 +65,7 @@ export const ReviewSubmitForm: React.FC<ReviewSubmitFormProps> = ({ fixedSubject
     setState({ kind: 'submitting' });
     const result = await submitReview({
       subject,
+      term,
       text: text.trim(),
       name: name.trim() || undefined,
       website,
@@ -109,7 +112,7 @@ export const ReviewSubmitForm: React.FC<ReviewSubmitFormProps> = ({ fixedSubject
   return (
     <section
       id="submit-review"
-      aria-label="Submit your midterm review"
+      aria-label={`Submit your ${term} review`}
       className="scroll-mt-28 rounded-3xl border-2 border-blue-600/60 bg-gradient-to-b from-blue-50/80 to-white p-5 shadow-lg shadow-blue-700/10 ring-4 ring-blue-600/10 sm:p-8"
     >
       <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-blue-700 px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-white">
@@ -127,7 +130,8 @@ export const ReviewSubmitForm: React.FC<ReviewSubmitFormProps> = ({ fixedSubject
         {fixedSubject ? (
           <p className="text-sm font-semibold text-slate-700">
             Subject:{' '}
-            <span className="rounded-lg bg-blue-50 px-2.5 py-1 text-sm font-black text-blue-800">{fixedSubject}</span>
+            <span className="rounded-lg bg-blue-50 px-2.5 py-1 text-sm font-black text-blue-800">{fixedSubject}</span>{' '}
+          <span className="rounded-lg bg-slate-100 px-2.5 py-1 text-sm font-bold capitalize text-slate-700">{term}</span>
           </p>
         ) : (
           <div>

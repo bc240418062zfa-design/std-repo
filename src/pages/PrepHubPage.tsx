@@ -558,7 +558,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
         href="/midterm-reviews"
         className="group flex min-h-[56px] flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-300/60 bg-amber-50 px-5 py-3.5 text-sm font-semibold text-amber-900 shadow-sm transition hover:border-amber-400 hover:bg-amber-100"
       >
-        <span>🗞️ <strong>{reviewsTotal.toLocaleString()} current midterm reviews</strong> — see what actually came in Fall 2026 papers, subject by subject ({BASE_REVIEWS_SUBJECTS} subjects).</span>
+        <span>🗞️ <strong>{reviewsTotal.toLocaleString()} midterm + finalterm reviews</strong> — see what actually came in the papers, subject by subject ({BASE_REVIEWS_SUBJECTS} subjects).</span>
         <span className="whitespace-nowrap font-bold text-amber-700 transition-transform group-hover:translate-x-0.5">Read reviews →</span>
       </a>
 

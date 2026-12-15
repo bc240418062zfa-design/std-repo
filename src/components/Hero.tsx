@@ -661,13 +661,13 @@ export const Hero: React.FC<HeroProps> = ({
                     </div>
                     <div className="min-w-0 space-y-1">
                       <div className="text-xs font-mono text-sky-300 uppercase tracking-wider tabular-nums">
-                        Fall 2026 · {reviewsTotal.toLocaleString()} Reviews · {BASE_REVIEWS_SUBJECTS} Subjects
+                        Midterm + Finalterm · {reviewsTotal.toLocaleString()} Reviews · {BASE_REVIEWS_SUBJECTS} Subjects
                       </div>
                       <h2 className="text-sm sm:text-base font-bold text-white group-hover:text-sky-200 transition-colors">
                         Current Reviews
                       </h2>
                       <p className="text-[13px] leading-snug text-slate-300 line-clamp-2">
-                        What actually came in current midterm papers, subject by subject — finalterm reviews join here when finals run.
+                        What actually came in midterm and finalterm papers, subject by subject.
                       </p>
                     </div>
                   </div>

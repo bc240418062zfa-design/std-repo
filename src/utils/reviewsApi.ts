@@ -11,14 +11,21 @@ import { useEffect, useState } from 'react';
 // stay at the built-in base below.
 export const REVIEWS_API_BASE = 'https://mihora-midterm-reviews.hr-5aa.workers.dev';
 
-// Built-in Fall 2026 reviews shipped with the site (public/midterm-reviews-data).
+// Built-in reviews shipped with the site (public/midterm-reviews-data +
+// public/finalterm-reviews-data, merged 15 Dec 2026 from mihora's files).
 // Displayed total = BASE + approved student submissions, fetched at runtime.
-export const BASE_REVIEWS_TOTAL = 1842;
-export const BASE_REVIEWS_SUBJECTS = 260;
+export type ReviewTerm = 'midterm' | 'finalterm';
+export const BASE_MIDTERM_TOTAL = 12517;
+export const BASE_MIDTERM_SUBJECTS = 462;
+export const BASE_FINALTERM_TOTAL = 8520;
+export const BASE_FINALTERM_SUBJECTS = 426;
+export const BASE_REVIEWS_TOTAL = BASE_MIDTERM_TOTAL + BASE_FINALTERM_TOTAL;
+export const BASE_REVIEWS_SUBJECTS = 563; // union of both terms' subjects
 
 export interface ApprovedReview {
   id: number;
   subject: string;
+  term: ReviewTerm;
   text: string;
   name: string | null;
   date: string | null;
@@ -26,6 +33,10 @@ export interface ApprovedReview {
 }
 
 export type ApprovedCounts = Record<string, number>;
+export interface ApprovedCountsByTerm {
+  midterm: ApprovedCounts;
+  finalterm: ApprovedCounts;
+}
 
 const FETCH_TIMEOUT_MS = 6000;
 
@@ -49,7 +60,7 @@ function sanitizeCounts(raw: unknown): ApprovedCounts {
   if (!raw || typeof raw !== 'object') return out;
   for (const [code, value] of Object.entries(raw as Record<string, unknown>)) {
     const n = typeof value === 'number' ? value : Number(value);
-    if (/^[A-Z]{2,4}\d{3}[A-Z]?$/.test(code) && Number.isFinite(n) && n > 0) {
+    if (/^[A-Z]{2,5}\d{2,4}[A-Z]?(?:-[A-Z0-9]+)?$/.test(code) && Number.isFinite(n) && n > 0) {
       out[code] = Math.floor(n);
     }
   }
@@ -57,25 +68,35 @@ function sanitizeCounts(raw: unknown): ApprovedCounts {
 }
 
 // --- Approved counts: one cached fetch shared by every component ---------
-let countsCache: ApprovedCounts | null = null;
-let countsPromise: Promise<ApprovedCounts> | null = null;
-const countsListeners = new Set<(counts: ApprovedCounts) => void>();
+const EMPTY_COUNTS: ApprovedCountsByTerm = { midterm: {}, finalterm: {} };
+let countsCache: ApprovedCountsByTerm | null = null;
+let countsPromise: Promise<ApprovedCountsByTerm> | null = null;
+const countsListeners = new Set<(counts: ApprovedCountsByTerm) => void>();
 
-export function loadApprovedCounts(): Promise<ApprovedCounts> {
+export function loadApprovedCounts(): Promise<ApprovedCountsByTerm> {
   if (countsCache) return Promise.resolve(countsCache);
   if (!countsPromise) {
     countsPromise = (async () => {
       try {
         const wrapped = (await fetchJson('/reviews/counts')) as {
           __ok: boolean;
-          data: { ok?: boolean; counts?: unknown } | null;
+          data: { ok?: boolean; counts?: unknown; countsByTerm?: { midterm?: unknown; finalterm?: unknown } } | null;
         };
-        countsCache =
-          wrapped.__ok && wrapped.data?.ok ? sanitizeCounts(wrapped.data.counts) : {};
+        if (wrapped.__ok && wrapped.data?.ok) {
+          // New Worker: countsByTerm. Old Worker: flat counts = midterm.
+          countsCache = wrapped.data.countsByTerm
+            ? {
+                midterm: sanitizeCounts(wrapped.data.countsByTerm.midterm),
+                finalterm: sanitizeCounts(wrapped.data.countsByTerm.finalterm),
+              }
+            : { midterm: sanitizeCounts(wrapped.data.counts), finalterm: {} };
+        } else {
+          countsCache = EMPTY_COUNTS;
+        }
       } catch {
-        countsCache = {};
+        countsCache = EMPTY_COUNTS;
       }
-      countsListeners.forEach((fn) => fn(countsCache as ApprovedCounts));
+      countsListeners.forEach((fn) => fn(countsCache as ApprovedCountsByTerm));
       return countsCache;
     })();
   }
@@ -83,7 +104,9 @@ export function loadApprovedCounts(): Promise<ApprovedCounts> {
 }
 
 export interface ReviewsCountState {
-  /** Approved student-submitted count per subject code. */
+  /** Approved student-submitted counts per subject, split by term. */
+  countsByTerm: ApprovedCountsByTerm;
+  /** Combined approved counts per subject (both terms). */
   counts: ApprovedCounts;
   /** Sum of all approved student submissions. */
   approvedTotal: number;
@@ -98,12 +121,14 @@ export interface ReviewsCountState {
  * request per page load no matter how many components use this.
  */
 export function useReviewsCount(): ReviewsCountState {
-  const [counts, setCounts] = useState<ApprovedCounts>(() => countsCache ?? {});
+  const [countsByTerm, setCountsByTerm] = useState<ApprovedCountsByTerm>(
+    () => countsCache ?? EMPTY_COUNTS,
+  );
 
   useEffect(() => {
     let alive = true;
-    const onCounts = (c: ApprovedCounts) => {
-      if (alive) setCounts(c);
+    const onCounts = (c: ApprovedCountsByTerm) => {
+      if (alive) setCountsByTerm(c);
     };
     countsListeners.add(onCounts);
     void loadApprovedCounts().then(onCounts);
@@ -113,15 +138,19 @@ export function useReviewsCount(): ReviewsCountState {
     };
   }, []);
 
+  const counts: ApprovedCounts = { ...countsByTerm.midterm };
+  for (const [code, n] of Object.entries(countsByTerm.finalterm)) {
+    counts[code] = (counts[code] ?? 0) + n;
+  }
   const approvedTotal = Object.values(counts).reduce((sum, n) => sum + n, 0);
-  return { counts, approvedTotal, total: BASE_REVIEWS_TOTAL + approvedTotal };
+  return { countsByTerm, counts, approvedTotal, total: BASE_REVIEWS_TOTAL + approvedTotal };
 }
 
 // --- Approved reviews for one subject -------------------------------------
-export async function fetchApprovedReviews(subject: string): Promise<ApprovedReview[]> {
+export async function fetchApprovedReviews(subject: string, term: ReviewTerm = 'midterm'): Promise<ApprovedReview[]> {
   try {
     const wrapped = (await fetchJson(
-      `/reviews?subject=${encodeURIComponent(subject.toUpperCase())}`,
+      `/reviews?subject=${encodeURIComponent(subject.toUpperCase())}&term=${term}`,
     )) as { __ok: boolean; data: { ok?: boolean; reviews?: unknown } | null };
     if (!wrapped.__ok || !wrapped.data?.ok || !Array.isArray(wrapped.data.reviews)) return [];
     return wrapped.data.reviews
@@ -132,6 +161,7 @@ export async function fetchApprovedReviews(subject: string): Promise<ApprovedRev
       .map((r) => ({
         id: typeof r.id === 'number' ? r.id : 0,
         subject: typeof r.subject === 'string' ? r.subject : subject.toUpperCase(),
+        term: r.term === 'finalterm' ? 'finalterm' : 'midterm',
         text: r.text as string,
         name: typeof r.name === 'string' && r.name.trim() ? r.name : null,
         date: typeof r.date === 'string' && r.date ? r.date : null,
@@ -147,6 +177,7 @@ export type SubmitResult = { ok: true } | { ok: false; error: string };
 
 export async function submitReview(payload: {
   subject: string;
+  term?: ReviewTerm;
   text: string;
   name?: string;
   website: string;
