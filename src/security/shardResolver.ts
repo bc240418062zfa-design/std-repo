@@ -13,6 +13,57 @@ export interface ResolvedResource {
   course: string;
   link: string;
   directDownloadUrl: string;
+  /** Hugging Face path (<COURSE>/<slug>.<ext>) when this file was migrated. */
+  hfPath?: string;
+  /** Which host directDownloadUrl points at. */
+  fileHost: 'hf' | 'drive';
+}
+
+/**
+ * File-host switch (15 Dec 2026, mihora go-ahead after verification report:
+ * 19,988 files / 53.08 GB on HF, 0 missing, 692 dead-on-Drive fallback).
+ * 'hf-with-drive-fallback': migrated files download from Hugging Face,
+ * unmapped (dead) files keep the old Drive behaviour.
+ * ROLLBACK: set to 'drive' and redeploy — every download returns to Drive,
+ * no data change needed. Prerendered HTML still contains no file-host links:
+ * the map shards load lazily at download/preview time only.
+ */
+export const FILE_HOST: 'drive' | 'hf-with-drive-fallback' = 'hf-with-drive-fallback';
+
+const HF_RESOLVE_BASE =
+  'https://huggingface.co/datasets/mtmuna/mihora-vu-study-files/resolve/main/';
+
+export function buildHfUrl(hfPath: string): string {
+  return HF_RESOLVE_BASE + hfPath.split('/').map(encodeURIComponent).join('/');
+}
+
+const fileHostMapCache = new Map<string, Record<string, string>>();
+
+async function loadFileHostMap(shardKey: string): Promise<Record<string, string>> {
+  if (fileHostMapCache.has(shardKey)) return fileHostMapCache.get(shardKey)!;
+  let rawData: any = null;
+  switch (shardKey) {
+    case '0': rawData = await import('../data/filehost/map-0.json'); break;
+    case '1': rawData = await import('../data/filehost/map-1.json'); break;
+    case '2': rawData = await import('../data/filehost/map-2.json'); break;
+    case '3': rawData = await import('../data/filehost/map-3.json'); break;
+    case '4': rawData = await import('../data/filehost/map-4.json'); break;
+    case '5': rawData = await import('../data/filehost/map-5.json'); break;
+    case '6': rawData = await import('../data/filehost/map-6.json'); break;
+    case '7': rawData = await import('../data/filehost/map-7.json'); break;
+    case '8': rawData = await import('../data/filehost/map-8.json'); break;
+    case '9': rawData = await import('../data/filehost/map-9.json'); break;
+    case 'a': rawData = await import('../data/filehost/map-a.json'); break;
+    case 'b': rawData = await import('../data/filehost/map-b.json'); break;
+    case 'c': rawData = await import('../data/filehost/map-c.json'); break;
+    case 'd': rawData = await import('../data/filehost/map-d.json'); break;
+    case 'e': rawData = await import('../data/filehost/map-e.json'); break;
+    case 'f': rawData = await import('../data/filehost/map-f.json'); break;
+    default: return {};
+  }
+  const map = (rawData.default || rawData) as Record<string, string>;
+  fileHostMapCache.set(shardKey, map);
+  return map;
 }
 
 // In-memory cache for decrypted shards
@@ -187,6 +238,18 @@ export async function resolveResourceLocally(rlh: string): Promise<ResolvedResou
     throw new Error('This resource is currently unavailable in the verified catalog.');
   }
 
+  // Hugging Face first when migrated; any map-load failure falls back to
+  // Drive so a download never dies because of the new host layer.
+  let hfPath: string | undefined;
+  if (FILE_HOST === 'hf-with-drive-fallback') {
+    try {
+      const map = await loadFileHostMap(shardKey);
+      hfPath = map[rlh];
+    } catch {
+      hfPath = undefined;
+    }
+  }
+
   return {
     rlh,
     driveId: record.driveId,
@@ -194,6 +257,8 @@ export async function resolveResourceLocally(rlh: string): Promise<ResolvedResou
     format: record.format || 'PDF',
     course: record.course || '',
     link: record.link || '',
-    directDownloadUrl: buildDirectDownloadUrl(record.driveId)
+    hfPath,
+    fileHost: hfPath ? 'hf' : 'drive',
+    directDownloadUrl: hfPath ? buildHfUrl(hfPath) : buildDirectDownloadUrl(record.driveId)
   };
 }
