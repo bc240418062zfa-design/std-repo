@@ -3,6 +3,7 @@ import { MidtermPrepIndexEntry } from '../types/midterm';
 import { enrichDocumentMetadata } from './docEnricher';
 import { getAllMidtermPrepEntries, getMidtermCoursesGrouped } from './midtermPrep';
 import { DEMO_EXAM_QUESTION_COUNT_TOTAL, DEMO_EXAM_SUBJECT_COUNT } from '../components/demo-exam/stats';
+import { MCQ_BANK_DESCRIPTION, MCQ_BANK_TITLE, buildMcqBankArticleJsonLd, buildMcqBankFaqJsonLd } from '../data/mcqBankArticle';
 import { UNIQUE_RESOURCES_FALLBACK, UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK } from './libraryStats';
 import {
   buildDocJsonLdGraph,
@@ -266,6 +267,13 @@ export function syncRouteSeo({
       description: desc,
       numberOfItems: courses.length
     });
+  } else if (page === 'mcq-bank') {
+    title = MCQ_BANK_TITLE;
+    desc = MCQ_BANK_DESCRIPTION;
+    keywords = 'vu mcqs bank, virtual university mcqs bank, vu solved mcqs, vu midterm mcqs, vu finalterm mcqs, vu demo exam, vutes practice, cs201 mcqs, eng101 mcqs';
+    canonicalPath = '/vu-mcqs-bank';
+    breadcrumbs.push({ name: 'VU MCQs Bank', item: `${BASE_URL}/vu-mcqs-bank` });
+    graphNodes.push(buildMcqBankArticleJsonLd(), buildMcqBankFaqJsonLd());
   } else if (page === 'mcqs') {
     // Demo Exam replaced the old MCQs section; old set URLs preselect the
     // subject in the demo exam, so titles keep the course + term keywords.

@@ -3,6 +3,7 @@ import path from 'path';
 import { mcqSets } from '../src/data/mcqs/index';
 import { TOP_VU_FAQS, buildHandbookFaqJsonLd } from '../src/data/handbookFaqs';
 import { STUDENT_OFFERS, STUDENT_OFFER_CATEGORIES, STUDENT_OFFERS_SYNCED } from '../src/data/studentOffers';
+import { MCQ_BANK_DESCRIPTION, MCQ_BANK_FAQS, MCQ_BANK_POPULAR_SUBJECTS, MCQ_BANK_SECTIONS, MCQ_BANK_TITLE, buildMcqBankArticleJsonLd, buildMcqBankFaqJsonLd } from '../src/data/mcqBankArticle';
 import { subjectiveSets } from '../src/data/subjective/index';
 import {
   buildSlimDocPage,
@@ -46,7 +47,7 @@ interface RouteSEO {
   description: string;
   canonical: string;
   keywords?: string;
-  extraJsonLd?: object;
+  extraJsonLd?: object | object[];
   preRenderedHtml: string;
 }
 
@@ -232,6 +233,29 @@ const MIDTERM_REVIEWS_FAQS: [string, string][] = [
   ['Will the same questions come in my paper?', 'Not exactly — VU papers differ by date and slot. Topics repeated across many reviews of your subject are the strongest signal of what to prepare first.'],
   ['How should I prepare after reading the reviews?', 'Note the repeated topics, then study them from the Prep Hub solved packs, practise MCQs in the Demo Exam, and revise solved past papers — all free on MIHORA VU.']
 ];
+
+// VU MCQs Bank article prerender body (15 Dec 2026): full article text
+// from the shared data module, so no-JS visitors and crawlers see the
+// same detailed article the React page renders.
+const mcqBankArticleHtml = `
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">VU MCQs Bank — 269,224 Solved MCQs, Demo Exam &amp; 7-Day Plan</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">Every Virtual University subject, one bank: 269,224 MCQs across 435 subjects, a timed VUTES-style Demo Exam, Full Practice for complete coverage and Instant Feedback for fast correction. Free, no sign-up, built for phone and laptop.</p>
+        <p><a href="/mcqs" style="display: inline-block; padding: 0.8rem 1.4rem; background: #1d4ed8; color: #ffffff; font-weight: 800; text-decoration: none; border-radius: 12px;">Start the Demo Exam</a> <a href="/prep-hub" style="display: inline-block; padding: 0.8rem 1.4rem; background: #eff6ff; color: #1d4ed8; font-weight: 800; text-decoration: none; border-radius: 12px; border: 1px solid #bfdbfe;">Solved Packs — Prep Hub</a></p>
+        ${MCQ_BANK_SECTIONS.map((sec) => `
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2.5rem;">${escapeHtmlAttr(sec.heading)}</h2>
+        ${sec.paragraphs.map((para) => `<p style="color: #334155; line-height: 1.65;">${escapeHtmlAttr(para)}</p>`).join('')}
+        ${sec.bullets ? `<ul style="color: #334155; line-height: 1.65;">${sec.bullets.map((b) => `<li>${escapeHtmlAttr(b)}</li>`).join('')}</ul>` : ''}`).join('')}
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2.5rem;">Popular subjects — direct Demo Exam links</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+          ${MCQ_BANK_POPULAR_SUBJECTS.map((sub) => `<div style="padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;"><a href="/mcqs/${sub.code}-midterm" style="text-decoration: none; font-weight: 700; color: #1d4ed8; font-size: 1.05rem; display: block;">${escapeHtmlAttr(sub.label)}</a><div style="color: #64748b; font-size: 0.85rem; margin-top: 0.35rem;">Midterm Demo Exam · Full Practice · Instant Feedback</div></div>`).join('')}
+        </div>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2.5rem;">Keep going — the rest of your preparation</h2>
+        <p style="line-height: 2;"><a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam — all 435 subjects</a> · <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub — 975 solved packs</a> · <a href="/midterm-reviews" style="color: #1d4ed8; font-weight: 700;">Current Midterm Reviews</a> · <a href="/handbook" style="color: #1d4ed8; font-weight: 700;">VU Student Handbook</a> · <a href="/student-offers" style="color: #1d4ed8; font-weight: 700;">Student Offers &amp; Discounts</a> · <a href="/subjective" style="color: #1d4ed8; font-weight: 700;">Subjective Fast-Learning</a></p>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2.5rem;">VU MCQs Bank — frequently asked questions</h2>
+        ${MCQ_BANK_FAQS.map((f) => `<h3 style="font-size: 1.1rem; font-weight: 800; color: #0f172a; margin-top: 1.5rem;">${escapeHtmlAttr(f.question)}</h3><p style="color: #334155; line-height: 1.65;">${escapeHtmlAttr(f.answer)}</p>`).join('')}
+      </div>
+    `;
 
 const ROUTES: RouteSEO[] = [
   // 0. VU Prep Hub (replaces the old /midterm-prep hub, 11 Dec 2026):
@@ -579,40 +603,17 @@ const ROUTES: RouteSEO[] = [
     `
   },
 
-  // 2F. VU MCQs Bank alias — same Demo Exam, bank keywords kept for SEO.
+  // 2F. VU MCQs Bank — detailed SEO article (15 Dec 2026, user order).
+  // Was a thin Demo Exam alias; now the full article page that
+  // internally links into /mcqs/ and the popular subject demo links.
   {
     path: 'vu-mcqs-bank',
-    title: `VU MCQs Bank — Demo Exam with ${demoExamQuestionCount.toLocaleString()} Interactive MCQs | MIHORA VU`,
-    description: `Complete Virtual University MCQs Bank as a timed demo exam: 28 MCQs sampled per attempt from ${demoExamSubjectCount} subjects (${demoExamQuestionCount.toLocaleString()} MCQs), in the real VUTES exam screens, with results review and dashboard.`,
+    title: MCQ_BANK_TITLE,
+    description: MCQ_BANK_DESCRIPTION,
     canonical: 'https://study.mihora.tech/vu-mcqs-bank',
-    keywords: 'vu mcqs bank, virtual university mcqs bank, vu solved mcqs, vu demo exam, vutes practice, vu midterm mcqs bank, vu finalterm mcqs bank, cs201 mcqs, cs301 mcqs, eng101 mcqs, pak301 mcqs',
-    extraJsonLd: {
-      "@type": "CollectionPage",
-      "@id": "https://study.mihora.tech/vu-mcqs-bank#collection",
-      "name": "Virtual University MCQs Bank — Demo Exam",
-      "description": `Timed demo exams sampled from ${demoExamSubjectCount} subjects (${demoExamQuestionCount.toLocaleString()} MCQs).`
-    },
-    preRenderedHtml: `
-      <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">VU MCQs Bank — Demo Exam (${demoExamQuestionCount.toLocaleString()} Interactive MCQs)</h1>
-        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
-          Practice high-frequency repeated Midterm and Finalterm MCQs as a timed demo exam in the real VUTES screens: 28 questions, 28 minutes, summary palette, Save and Flag, then a full results review.
-        </p>
-        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Demo exam by subject</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
-          ${mcqSets.map(s => `
-            <div style="padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
-              <a href="/mcqs/${s.id}" style="text-decoration: none; font-weight: 700; color: #1d4ed8; font-size: 1.1rem; display: block;">
-                ${s.courseCode} ${s.termLabel} Demo Exam
-              </a>
-              <div style="color: #64748b; font-size: 0.85rem; margin-top: 0.35rem;">
-                ${s.courseTitle} · 28 timed MCQs · Results review
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    `
+    keywords: 'vu mcqs bank, virtual university mcqs bank, vu solved mcqs, vu midterm mcqs, vu finalterm mcqs, vu demo exam, vutes practice, cs201 mcqs, eng101 mcqs, pak301 mcqs',
+    extraJsonLd: [buildMcqBankArticleJsonLd(), buildMcqBankFaqJsonLd()],
+    preRenderedHtml: mcqBankArticleHtml
   },
 
   // 2G. Live Mids alias — same Demo Exam, live-mids keywords kept for SEO.
@@ -2010,7 +2011,11 @@ export function prerenderAllRoutes() {
       }
     ];
     if (route.extraJsonLd) {
-      perRouteGraphNodes.push(route.extraJsonLd as Record<string, unknown>);
+      if (Array.isArray(route.extraJsonLd)) {
+        perRouteGraphNodes.push(...(route.extraJsonLd as Record<string, unknown>[]));
+      } else {
+        perRouteGraphNodes.push(route.extraJsonLd as Record<string, unknown>);
+      }
     }
 
     // Merge with the base homepage JSON-LD instead of appending a second

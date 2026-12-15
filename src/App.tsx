@@ -55,6 +55,7 @@ const MidtermReviewsPage = lazy(() => import('./pages/MidtermReviewsPage').then(
 // Demo Exam replaced the old MCQs section (13 Dec 2026): /mcqs and its
 // aliases render the VUTES-style demo exam; old /mcqs/<setId> URLs
 // preselect that subject. src/pages/MCQsPage.tsx is left unused.
+const McqBankArticlePage = lazy(() => import('./pages/McqBankArticlePage').then((m) => ({ default: m.McqBankArticlePage })));
 const DemoExamPage = lazy(() => import('./components/demo-exam/DemoExamPage').then((m) => ({ default: m.DemoExamPage })));
 const SubjectivePage = lazy(() => import('./pages/SubjectivePage').then((m) => ({ default: m.SubjectivePage })));
 const DocumentViewerPage = lazy(() => import('./pages/DocumentViewerPage').then((m) => ({ default: m.DocumentViewerPage })));
@@ -136,6 +137,7 @@ export type AppPage =
   | 'student-offers'
   | 'midterm-reviews'
   | 'mcqs'
+  | 'mcq-bank'
   | 'subjective'
   | 'security' 
   | 'about' 
@@ -166,6 +168,7 @@ const pagePathMap: Record<AppPage, string> = {
   'student-offers': '/student-offers',
   'midterm-reviews': '/midterm-reviews',
   mcqs: '/mcqs',
+  'mcq-bank': '/vu-mcqs-bank',
   subjective: '/subjective',
   security: '/security',
   about: '/about',
@@ -215,12 +218,12 @@ function getPageFromPath(): AppPage {
     pathname === '/pastpapers' ||
     pathname === '/reviews'
   ) return 'past-papers';
+  if (pathname === '/vu-mcqs-bank') return 'mcq-bank';
   if (
     pathname === '/mcqs' ||
     pathname === '/mcq' ||
     pathname === '/quiz' ||
     pathname === '/quizzes' ||
-    pathname === '/vu-mcqs-bank' ||
     pathname === '/live-mids-mcqs'
   ) return 'mcqs';
   if (
@@ -1349,6 +1352,15 @@ export default function App() {
         actionLabel: 'Prep Hub',
         actionHref: '/prep-hub',
         onAction: () => handleNavigate('prep-hub')
+      };
+    }
+
+    if (currentPage === 'mcq-bank') {
+      return {
+        items: [homeCrumb, { label: 'VU MCQs Bank' }],
+        actionLabel: 'Demo Exam',
+        actionHref: '/mcqs',
+        onAction: () => handleNavigate('mcqs')
       };
     }
 
@@ -2750,6 +2762,11 @@ export default function App() {
           <MidtermReviewsPage />
         )}
 
+        {/* Page: VU MCQs Bank detailed article (15 Dec 2026) */}
+        {currentPage === 'mcq-bank' && (
+          <McqBankArticlePage />
+        )}
+
         {/* Page: Demo Exam (replaces the old Interactive MCQs section) */}
         {currentPage === 'mcqs' && (
           <DemoExamPage preselectSetId={selectedMcqSetId} onExamRoomChange={setDemoExamRoom} />
@@ -3026,6 +3043,18 @@ export default function App() {
                       className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors font-medium text-sky-300"
                     >
                       Demo Exam ({demoExamStats.questions.toLocaleString()} MCQs)
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/vu-mcqs-bank"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavigate('mcq-bank');
+                      }}
+                      className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors font-medium text-sky-300"
+                    >
+                      VU MCQs Bank — Complete Guide
                     </a>
                   </li>
                   <li>
