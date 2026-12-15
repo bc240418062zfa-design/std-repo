@@ -53,10 +53,24 @@ Allow: /sitemap-midterm.xml
 Allow: /sitemap-docs.xml
 Allow: /llms.txt
 Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /sitemap-full.xml
+Disallow: /sitemap-archive.xml
+Disallow: /backup.sql
+Disallow: /database.sql
+Disallow: /db-backup.txt
+Disallow: /admin-export.csv
+Disallow: /all-links.csv
+Disallow: /vu-all-files.json
+Disallow: /mcqs-export.json
+Disallow: /past-papers-index.json
+Disallow: /downloads-manifest.json
+Disallow: /resources-export.json
+Disallow: /files-index.txt
+Disallow: /archive-links.txt
 Disallow: /data-files.json
 Disallow: /drive-links.txt
 Disallow: /all-resources.json
-Disallow: /api/
 Disallow: /relay/
 Disallow: /scripts/
 Disallow: /.secrets/
@@ -101,6 +115,23 @@ Allow: /og-cover.jpg
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
+Disallow: /sitemap-full.xml
+Disallow: /sitemap-archive.xml
+Disallow: /backup.sql
+Disallow: /database.sql
+Disallow: /db-backup.txt
+Disallow: /admin-export.csv
+Disallow: /all-links.csv
+Disallow: /vu-all-files.json
+Disallow: /mcqs-export.json
+Disallow: /past-papers-index.json
+Disallow: /downloads-manifest.json
+Disallow: /resources-export.json
+Disallow: /files-index.txt
+Disallow: /archive-links.txt
+Disallow: /data-files.json
+Disallow: /drive-links.txt
+Disallow: /all-resources.json
 Disallow: /.secrets/
 
 # 3. AI Search, AEO & GEO Assistants (Gemini, ChatGPT, Claude, Perplexity, Apple)
@@ -146,6 +177,23 @@ Allow: /disclaimer
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
+Disallow: /sitemap-full.xml
+Disallow: /sitemap-archive.xml
+Disallow: /backup.sql
+Disallow: /database.sql
+Disallow: /db-backup.txt
+Disallow: /admin-export.csv
+Disallow: /all-links.csv
+Disallow: /vu-all-files.json
+Disallow: /mcqs-export.json
+Disallow: /past-papers-index.json
+Disallow: /downloads-manifest.json
+Disallow: /resources-export.json
+Disallow: /files-index.txt
+Disallow: /archive-links.txt
+Disallow: /data-files.json
+Disallow: /drive-links.txt
+Disallow: /all-resources.json
 Disallow: /.secrets/
 
 # 4. Aggressive Commercial Backlink Scrapers
