@@ -854,15 +854,15 @@ export function DemoExamPage({
         <h1 className="sr-only">VU Demo Exam — Practice MCQs Like the Real VUTES Paper</h1>
       )}
       {!inExamRoom && (
-      <header className="mb-5 flex flex-wrap items-start justify-between gap-3">
+      <header className="demo-shell-head mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#1D4ED8] dark:text-sky-300">
             MIHORA VU · Demo Exam
           </p>
-          <h1 className="mt-1 break-words text-[26px] font-black leading-tight text-slate-950 dark:text-white sm:text-4xl">
+          <h1 className="demo-shell-title mt-1 break-words text-[26px] font-black leading-tight text-slate-950 dark:text-white sm:text-4xl">
             VU Demo Exam — Practice MCQs Like the Real VUTES Paper
           </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">
+          <p className="demo-shell-intro mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">
             Sit a timed 28-question paper in the same screens as the real VU exam
             software — login, conduct instructions, summary palette, Save and Flag —
             sampled fresh from {DEMO_EXAM_SUBJECT_COUNT.toLocaleString()} subjects
@@ -874,7 +874,7 @@ export function DemoExamPage({
           </p>
         </div>
         <button type="button" onClick={() => setShowHelp(true)}
-          className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-slate-300 bg-white px-4 text-sm font-bold text-slate-700 hover:border-[#1D4ED8] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+          className="demo-shell-help inline-flex min-h-[48px] items-center gap-2 rounded-full border border-slate-300 bg-white px-4 text-sm font-bold text-slate-700 hover:border-[#1D4ED8] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
           aria-label="Keyboard shortcuts and help">
           <HelpCircle className="h-4 w-4" /> Help
         </button>
@@ -951,7 +951,7 @@ export function DemoExamPage({
 
       {/* ---------- Screen 2: Select Subject (MIHORA shell) ---------- */}
       {screen === 'select' && (
-        <section aria-label="Select subject"
+        <section aria-label="Select subject" data-demo-select="true"
           className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-[#0A1328] sm:p-8">
           <div className="mx-auto max-w-2xl">
             <h2 className="text-2xl font-black text-slate-950 dark:text-white">Select Subject</h2>
@@ -1085,7 +1085,7 @@ export function DemoExamPage({
               </div>
             </fieldset>
             <button type="button" onClick={handleProceed} disabled={proceeding || !selectedCode || !selectedInFiltered || subjects.length === 0}
-              className="mt-6 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1f4ea2] to-[#20c0cd] text-base font-bold text-white shadow-lg transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60">
+              className="demo-proceed mt-6 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1f4ea2] to-[#20c0cd] text-base font-bold text-white shadow-lg transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60">
               {proceeding ? 'Loading questions...' : 'Proceed'} <ArrowRight className="h-5 w-5" />
             </button>
             <button type="button"
@@ -1144,7 +1144,7 @@ export function DemoExamPage({
               </p>
               <h2 style={{ fontSize: '1rem', fontWeight: 800, marginTop: 16 }}>Course Instructions:</h2>
               <p style={{ fontSize: '0.92rem', lineHeight: 1.65, color: 'var(--vu-muted)' }}>
-                This examination is for {paper.subject.courseCode} – {paper.subject.courseTitle} (
+                This examination is for <span className="vu-exam-code">{paper.subject.courseCode}</span><span className="vu-exam-dash"> – </span><span className="vu-exam-course">{paper.subject.courseTitle}</span> (
                 {paper.term === 'midterm' ? 'Mid Term' : 'Final Term'}).{' '}
                 {paper.mode !== 'demo' ? (
                   <>
@@ -1204,7 +1204,7 @@ export function DemoExamPage({
             <div className="vu-strip vu-exam-head">
               <div className="vu-exam-head-inner" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 16, justifyContent: 'space-between' }}>
                 <div className="vu-exam-title" style={{ fontSize: '1.1rem', minWidth: 180, flex: '1 1 220px' }}>
-                  {paper.subject.courseCode} – {paper.subject.courseTitle}
+                  <span className="vu-exam-code">{paper.subject.courseCode}</span><span className="vu-exam-dash"> – </span><span className="vu-exam-course">{paper.subject.courseTitle}</span>
                   {paper.mode !== 'demo' && (
                     <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#e8def5' }}>
                       {modeLabel(paper.mode)} — all {paper.questions.length.toLocaleString()} MCQs
@@ -1370,7 +1370,8 @@ export function DemoExamPage({
                           <input type="radio" name={`demo-exam-q-${exam.index}`}
                             checked={staged === oi} onChange={() => stageAnswer(oi)}
                             disabled={instant && lockedAnswer !== undefined} />
-                          <span style={{ whiteSpace: 'pre-wrap', minWidth: 0 }}>{option}</span>
+                          <span className="vu-option-letter" aria-hidden="true">{String.fromCharCode(65 + oi)}</span>
+                          <span className="vu-option-text" style={{ whiteSpace: 'pre-wrap', minWidth: 0 }}>{option}</span>
                           {instant && lockedAnswer !== undefined && oi === q.correctIndex && (
                             <span className="vu-option-mark" aria-hidden="true">✓</span>
                           )}
