@@ -1144,7 +1144,7 @@ export function DemoExamPage({
               </p>
               <h2 style={{ fontSize: '1rem', fontWeight: 800, marginTop: 16 }}>Course Instructions:</h2>
               <p style={{ fontSize: '0.92rem', lineHeight: 1.65, color: 'var(--vu-muted)' }}>
-                This examination is for {paper.subject.courseCode} – {paper.subject.courseTitle} (
+                This examination is for <span className="vu-exam-code">{paper.subject.courseCode}</span><span className="vu-exam-dash"> – </span><span className="vu-exam-course">{paper.subject.courseTitle}</span> (
                 {paper.term === 'midterm' ? 'Mid Term' : 'Final Term'}).{' '}
                 {paper.mode !== 'demo' ? (
                   <>
@@ -1204,7 +1204,7 @@ export function DemoExamPage({
             <div className="vu-strip vu-exam-head">
               <div className="vu-exam-head-inner" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 16, justifyContent: 'space-between' }}>
                 <div className="vu-exam-title" style={{ fontSize: '1.1rem', minWidth: 180, flex: '1 1 220px' }}>
-                  {paper.subject.courseCode} – {paper.subject.courseTitle}
+                  <span className="vu-exam-code">{paper.subject.courseCode}</span><span className="vu-exam-dash"> – </span><span className="vu-exam-course">{paper.subject.courseTitle}</span>
                   {paper.mode !== 'demo' && (
                     <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#e8def5' }}>
                       {modeLabel(paper.mode)} — all {paper.questions.length.toLocaleString()} MCQs
@@ -1370,7 +1370,8 @@ export function DemoExamPage({
                           <input type="radio" name={`demo-exam-q-${exam.index}`}
                             checked={staged === oi} onChange={() => stageAnswer(oi)}
                             disabled={instant && lockedAnswer !== undefined} />
-                          <span style={{ whiteSpace: 'pre-wrap', minWidth: 0 }}>{option}</span>
+                          <span className="vu-option-letter" aria-hidden="true">{String.fromCharCode(65 + oi)}</span>
+                          <span className="vu-option-text" style={{ whiteSpace: 'pre-wrap', minWidth: 0 }}>{option}</span>
                           {instant && lockedAnswer !== undefined && oi === q.correctIndex && (
                             <span className="vu-option-mark" aria-hidden="true">✓</span>
                           )}

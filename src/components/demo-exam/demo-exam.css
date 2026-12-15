@@ -826,3 +826,170 @@ html.dark .vutes-room .vu-option.is-selected:active { background: #2c1d42; }
   .demo-exam-toast-stack.is-exam { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
   .demo-exam-toast { border-radius: 14px; padding: 11px 14px; }
 }
+
+/* Letter chips are phone-only; desktop keeps classic radio look. */
+.vutes-room .vu-option-letter { display: none; }
+
+/* ==========================================================================
+   PHONE REDESIGN WAVE 2 (15 Dec 2026): mihora reviewed wave 1 —
+   "needs too much improvement". Premium calm phone system: white slim
+   header (code chip + title, calm timer pill, quiet exit), elegant
+   progress, letter-chip options, balanced full-height question card,
+   hierarchical action bar. Phone-only; desktop untouched.
+   ========================================================================== */
+@media (max-width: 640px) {
+  .vutes-room.vu-exam-room { background: #f6f7fb !important; }
+  html.dark .vutes-room.vu-exam-room { background: #0a1328 !important; }
+
+  /* Slim white header */
+  .vutes-room .vu-exam-head {
+    background: var(--vu-card) !important; color: var(--vu-text);
+    border-bottom: 1px solid var(--vu-border);
+    padding: 10px 12px; box-shadow: 0 4px 18px rgba(15,23,42,.05);
+  }
+  .vutes-room .vu-exam-title {
+    display: flex; flex-direction: column; gap: 1px;
+    white-space: normal; overflow: visible;
+  }
+  .vutes-room .vu-exam-code {
+    font-size: 1.02rem; font-weight: 900; letter-spacing: .01em; color: #5b21b6;
+  }
+  html.dark .vutes-room .vu-exam-code { color: #c9a6e8; }
+  .vutes-room .vu-exam-dash { display: none; }
+  .vutes-room .vu-exam-course {
+    font-size: .78rem; font-weight: 600; color: var(--vu-muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px;
+  }
+  .vutes-room .vu-exam-title > div { color: var(--vu-muted) !important; font-size: .72rem !important; }
+  .vutes-room .vu-timer-sm, .vutes-room .vu-timer-sm.vu-timer-long {
+    height: 40px; padding: 0 14px; border: 1.5px solid #e3d7fb;
+    background: #f3efff; color: #5b21b6; font-size: 1rem; box-shadow: none;
+  }
+  html.dark .vutes-room .vu-timer-sm { background: #2c1d42; border-color: #4c2f73; color: #d9c2f2; }
+  .vutes-room .vu-timer-danger { background: #fdecea !important; border-color: #f3b8b0 !important; color: #b42318 !important; }
+  .vutes-room .vu-save-exit {
+    min-height: 44px; padding: 8px 10px; border: 0; background: transparent;
+    color: var(--vu-muted); font-size: .85rem; font-weight: 800;
+  }
+
+  /* Elegant progress */
+  .vutes-room .vu-phone-bar {
+    top: 61px; padding: 8px 12px; gap: 10px;
+    background: #f6f7fb; border-bottom: 0;
+  }
+  html.dark .vutes-room .vu-phone-bar { background: #0a1328; }
+  .vutes-room .vu-phone-bar-count { font-size: .8rem; color: var(--vu-muted); font-weight: 700; }
+  .vutes-room .vu-phone-bar-track { height: 5px; background: #e5e7f0; }
+  .vutes-room .vu-phone-bar-fill { background: linear-gradient(90deg,#6a11cb,#a855f7); }
+  .vutes-room .vu-phone-bar-pct { display: none; }
+  .vutes-room .vu-phone-summary-btn {
+    min-height: 40px; padding: 6px 12px; border: 1.5px solid #e3d7fb;
+    background: var(--vu-card); color: #5b21b6; border-radius: 999px; font-size: .85rem;
+  }
+  .vutes-room .vu-phone-summary-btn svg { width: 17px; height: 17px; }
+
+  /* Balanced question card, no dead half-screen */
+  .vutes-room .vu-exam-body {
+    padding: 6px 12px 14px !important;
+    min-height: calc(100dvh - 178px);
+  }
+  .vutes-room .vu-question-card {
+    border-radius: 24px; border: 1px solid #e7e9f2;
+    box-shadow: 0 16px 40px rgba(76,29,149,.08);
+    display: flex; flex-direction: column;
+  }
+  .vutes-room .vu-question-body {
+    padding: 24px 18px 20px !important; flex: 1;
+    display: flex; flex-direction: column;
+  }
+  .vutes-room .vu-question-text { font-size: 1.18rem !important; line-height: 1.6 !important; font-weight: 700; color: #17142b; }
+  html.dark .vutes-room .vu-question-text { color: #e8edf7; }
+  .vutes-room .vu-options { margin-top: 22px; gap: 12px !important; }
+  .vutes-room .vu-option {
+    position: relative; min-height: 64px; padding: 14px 16px; gap: 13px;
+    border: 1.5px solid #e3e6f0; border-radius: 18px; background: #fbfbfe;
+    font-size: 1.03rem; align-items: center;
+    transition: border-color .18s ease, background .18s ease, transform .12s ease;
+  }
+  html.dark .vutes-room .vu-option { background: #131c30; border-color: #2a3a5c; }
+  .vutes-room .vu-option:active:not(.is-locked) { transform: scale(.99); }
+  .vutes-room .vu-option input {
+    position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none;
+  }
+  .vutes-room .vu-option-letter {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 34px; height: 34px; border-radius: 12px;
+    background: #eef0f7; color: #5b21b6; font-weight: 900; font-size: .95rem;
+  }
+  html.dark .vutes-room .vu-option-letter { background: #22304f; color: #c9a6e8; }
+  .vutes-room .vu-option.is-selected {
+    border-color: #7c3aed; background: #f5f0ff;
+    box-shadow: 0 10px 26px rgba(124,58,237,.14);
+  }
+  .vutes-room .vu-option.is-selected .vu-option-letter { background: #7c3aed; color: #fff; }
+  .vutes-room .vu-option.is-correct .vu-option-letter { background: #16a34a; color: #fff; }
+  .vutes-room .vu-option.is-wrong .vu-option-letter { background: #dc2626; color: #fff; }
+  .vutes-room .vu-staged-warning {
+    margin-top: auto !important; padding-top: 16px; text-align: center; font-size: .85rem !important;
+  }
+
+  /* Hierarchical action bar */
+  .vutes-room .vu-exam-foot {
+    background: rgba(255,255,255,.96) !important; backdrop-filter: blur(10px);
+    border-top: 1px solid #e7e9f2; box-shadow: 0 -12px 32px rgba(15,23,42,.08);
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom,0px));
+  }
+  html.dark .vutes-room .vu-exam-foot { background: rgba(13,21,38,.96) !important; }
+  .vutes-room .vu-exam-foot-inner {
+    grid-template-columns: .82fr .92fr 1.08fr 1.38fr .92fr !important; gap: 7px !important;
+  }
+  .vutes-room .vu-exam-foot .vu-btn {
+    min-height: 58px; border-radius: 16px; font-size: .9rem; font-weight: 800;
+    border: 1.5px solid #e3e6f0; background: #fbfbfe; color: #3f3d56;
+  }
+  html.dark .vutes-room .vu-exam-foot .vu-btn { background: #131c30; border-color: #2a3a5c; color: #dbe4f5; }
+  .vutes-room .vu-exam-foot .vu-foot-save { background: #15803d; border-color: #15803d; color: #fff; }
+  .vutes-room .vu-exam-foot .vu-foot-next {
+    background: linear-gradient(135deg,#6a11cb,#9333ea); color: #fff; border-color: transparent;
+    font-size: 1rem; box-shadow: 0 12px 28px rgba(106,17,203,.35);
+  }
+  .vutes-room .vu-exam-foot .vu-foot-finish { background: transparent; border-color: transparent; color: #c0392b; }
+  .vutes-room .vu-exam-foot .vu-btn:disabled { opacity: .42; }
+
+  /* Toast: small pill under header, never eats the bottom */
+  .demo-exam-toast-stack.is-exam {
+    top: 118px; bottom: auto; left: 50%; right: auto; transform: translateX(-50%);
+    width: max-content; max-width: calc(100vw - 32px);
+  }
+  .demo-exam-toast-stack.is-exam .demo-exam-toast {
+    border-radius: 999px; padding: 9px 16px; font-size: .85rem; text-align: center;
+    border: 1px solid #e3d7fb; border-left: 1px solid #e3d7fb;
+    box-shadow: 0 12px 30px rgba(76,29,149,.16);
+  }
+  .demo-exam-toast-stack.is-exam .demo-exam-toast div { display: inline; }
+  .demo-exam-autosave-pill { bottom: calc(88px + env(safe-area-inset-bottom,0px)); }
+
+  /* Entry flow consistency */
+  .vutes-room .vu-strip { background: linear-gradient(100deg,#5b21b6,#7c3aed) !important; }
+  .vutes-room .vu-btn-purple, .vutes-room .vu-btn-start {
+    background: linear-gradient(135deg,#6a11cb,#9333ea); border-radius: 16px; min-height: 58px;
+    box-shadow: 0 12px 28px rgba(106,17,203,.32); text-shadow: none;
+  }
+  .vutes-room .vu-summary { border-radius: 26px 26px 0 0; }
+  .vutes-room .vu-cell { border-radius: 16px; }
+}
+@media (max-width: 380px) {
+  .vutes-room .vu-exam-course { max-width: 104px; }
+  .vutes-room .vu-exam-foot .vu-btn { font-size: .82rem; }
+  .vutes-room .vu-exam-foot .vu-foot-next { font-size: .92rem; }
+  .vutes-room .vu-question-text { font-size: 1.1rem !important; }
+  .vutes-room .vu-option { min-height: 60px; padding: 12px 13px; }
+}
+@media (max-width: 640px) {
+  .vutes-room .vu-strip.vu-exam-head { background: var(--vu-card) !important; }
+  .vutes-room .vu-exam-body { align-items: stretch !important; }
+  .vutes-room .vu-question-card { align-self: stretch !important; min-height: calc(100dvh - 196px); }
+  .demo-exam-toast-stack.is-exam { top: auto; bottom: calc(88px + env(safe-area-inset-bottom,0px)); }
+  .demo-exam-toast-stack.is-exam .demo-exam-toast { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .demo-exam-toast-stack.is-exam .demo-exam-toast > div:last-child { display: none; }
+}
