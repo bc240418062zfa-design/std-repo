@@ -26,6 +26,9 @@ export function auditDirectory(dirPath: string): number {
     if (stat.isDirectory()) {
       violations += auditDirectory(fullPath);
     } else {
+      // Honeypot decoys: generated FAKE drive IDs only (never real files),
+      // robots-disallowed, orphan files to waste bulk scrapers' time.
+      if (['data-files.json', 'drive-links.txt', 'all-resources.json'].includes(file)) continue;
       // Skip binary media or map files if excluded
       if (file.endsWith('.png') || file.endsWith('.jpg') || file.endsWith('.ico')) continue;
 
