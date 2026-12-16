@@ -473,7 +473,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         {/* Zone 3: Theme Toggle, Single Primary Action & Mobile Menu Button */}
-        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <AnimatePresence>
             {selectedCount > 0 && (
               <motion.button

@@ -339,7 +339,7 @@ export const MidtermReviewsPage: React.FC = () => {
           reached it. Awam paper de kar aati hai, form pehli screen par. */}
       <ReviewSubmitForm subjects={index?.items ?? []} term={term} />
 
-      <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Review term">
+      <div className="flex items-center gap-2" role="tablist" aria-label="Review term">
         {(['midterm', 'finalterm'] as ReviewTerm[]).map((t) => (
           <a
             key={t}
@@ -347,7 +347,7 @@ export const MidtermReviewsPage: React.FC = () => {
             role="tab"
             aria-selected={term === t}
             onClick={(e) => { e.preventDefault(); switchTerm(t); }}
-            className={`inline-flex min-h-[44px] items-center rounded-full px-4 text-sm font-bold ${term === t ? 'bg-blue-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
+            className={`inline-flex min-h-[44px] flex-1 sm:flex-none items-center justify-center whitespace-nowrap rounded-full px-2 sm:px-4 text-[13px] sm:text-sm font-bold ${term === t ? 'bg-blue-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
           >
             {TERM_META[t].label} Reviews · {TERM_META[t].total.toLocaleString()}
           </a>
@@ -355,7 +355,7 @@ export const MidtermReviewsPage: React.FC = () => {
       </div>
 
       <section aria-label="Search subjects" className="space-y-4">
-        {searchBox('Search your subject — try CS101, ENG101, STA301…', `Search ${meta.label.toLowerCase()} review subjects`)}
+        {searchBox('Search subject — CS101…', `Search ${meta.label.toLowerCase()} review subjects`)}
         <div className="flex flex-wrap items-center gap-2">
           {([['most', 'Most reviews first'], ['az', 'A to Z']] as const).map(([v, label]) => (
             <button

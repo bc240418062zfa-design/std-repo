@@ -575,7 +575,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search ACC311, CS201, Auditing, OOP..."
+              placeholder="Search CS201, Auditing…"
               className="w-full pl-11 pr-12 py-3 min-h-[44px] rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-blue-700 focus:outline-none text-base sm:text-sm text-slate-900 font-medium transition-colors"
               aria-label="Search Prep Hub courses and topics"
             />

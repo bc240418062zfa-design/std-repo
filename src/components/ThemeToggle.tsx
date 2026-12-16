@@ -35,7 +35,7 @@ export const ThemeToggle: React.FC = () => {
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       aria-pressed={isDark}
       title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      className="theme-toggle group relative h-11 w-[52px] min-[380px]:w-[60px] sm:w-[76px] shrink-0 cursor-pointer rounded-full border border-slate-300/90 bg-gradient-to-r from-sky-100 via-sky-50 to-amber-50 shadow-[inset_0_1px_2px_rgba(255,255,255,0.7),0_2px_8px_-2px_rgba(100,116,139,0.35)] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:border-slate-700 dark:from-[#0B1526] dark:via-[#101E33] dark:to-[#1B2C47] dark:shadow-[inset_0_1px_2px_rgba(148,163,184,0.25),0_0_22px_rgba(251,191,36,0.28)]"
+      className="theme-toggle group relative h-11 w-[52px] sm:w-[76px] shrink-0 cursor-pointer rounded-full border border-slate-300/90 bg-gradient-to-r from-sky-100 via-sky-50 to-amber-50 shadow-[inset_0_1px_2px_rgba(255,255,255,0.7),0_2px_8px_-2px_rgba(100,116,139,0.35)] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:border-slate-700 dark:from-[#0B1526] dark:via-[#101E33] dark:to-[#1B2C47] dark:shadow-[inset_0_1px_2px_rgba(148,163,184,0.25),0_0_22px_rgba(251,191,36,0.28)]"
     >
       {/* Stars — dark mode only, twinkling */}
       <span aria-hidden="true" className="theme-toggle-stars">
@@ -46,7 +46,7 @@ export const ThemeToggle: React.FC = () => {
 
       {/* Sliding knob with sun / moon */}
       <motion.span
-        animate={{ x: isDark ? (isPhone ? 16 : 32) : 0 }}
+        animate={{ x: isDark ? (isPhone ? 8 : 32) : 0 }}
         transition={{ type: 'spring', stiffness: 500, damping: 32 }}
         className="absolute left-1 top-1/2 -mt-[18px] flex h-9 w-9 items-center justify-center rounded-full bg-white text-amber-600 shadow-[0_2px_6px_rgba(15,23,42,0.25)] ring-1 ring-slate-300 transition-colors duration-300 dark:bg-[#0F1B2E] dark:text-amber-300 dark:ring-amber-400/50 dark:shadow-[0_0_12px_rgba(251,191,36,0.45)]"
       >
