@@ -477,6 +477,9 @@ export function syncRouteSeo({
   // 404 pages must never be indexed; every other page stays indexable.
   const robots = page === 'not-found' ? 'noindex, nofollow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
 
+  // Served URLs redirect to the trailing-slash form (GitHub Pages
+  // directory index), so the canonical must match that final form.
+  if (canonicalPath !== '/' && !canonicalPath.endsWith('/')) canonicalPath = `${canonicalPath}/`;
   const canonicalUrl = `${BASE_URL}${canonicalPath}`;
 
   document.title = title;

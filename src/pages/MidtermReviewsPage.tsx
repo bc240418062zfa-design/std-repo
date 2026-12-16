@@ -66,7 +66,7 @@ const SubmitReviewFab: React.FC = () => {
     const timer = setInterval(() => {
       const el = document.getElementById('submit-review');
       if (el && !io) {
-        io = new IntersectionObserver(([e]) => setFormVisible(e.isIntersecting), { threshold: 0.15 });
+        io = new IntersectionObserver(([e]) => setFormVisible(e.isIntersecting), { threshold: 0.01 });
         io.observe(el);
         clearInterval(timer);
       }
@@ -335,7 +335,7 @@ export const MidtermReviewsPage: React.FC = () => {
         description={`${total.toLocaleString()} ${meta.label.toLowerCase()} reviews across ${subjectCount} subjects, shared by Virtual University students after their papers. Pick your subject to see which topics, MCQs, short and long questions actually came — before your own paper.`}
       />
 
-      {/* Submission form FIRST — buried below 260 subject cards, nobody
+      {/* Submission form FIRST — buried below hundreds of subject cards, nobody
           reached it. Awam paper de kar aati hai, form pehli screen par. */}
       <ReviewSubmitForm subjects={index?.items ?? []} term={term} />
 

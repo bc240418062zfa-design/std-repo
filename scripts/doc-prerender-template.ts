@@ -127,7 +127,7 @@ export function buildSlimDocPage(entry: DocSlugEntry, ctx: SlimDocPageContext): 
   const { resource } = entry;
   const enriched = enrichDocumentMetadata(resource);
   const slug = entry.slug;
-  const canonical = `${BASE_URL}/doc/${slug}`;
+  const canonical = `${BASE_URL}/doc/${slug}/`;
   const title = buildDocPageTitle(enriched);
   const description = buildDocMetaDescription(enriched);
   const code = enriched.courseCode;

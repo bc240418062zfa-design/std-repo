@@ -566,7 +566,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
           className={
             isFullscreen
               ? 'fixed inset-0 z-50 bg-[#0D1B2A] flex flex-col'
-              : 'lg:col-span-8 rounded-2xl border border-[#DDD6C8] bg-white overflow-hidden shadow-xs flex flex-col'
+              : 'lg:col-span-8 -mx-4 sm:mx-0 rounded-none sm:rounded-2xl border-y sm:border border-[#DDD6C8] bg-white overflow-hidden shadow-xs flex flex-col'
           }
         >
           {/* Reader Control Toolbar */}
@@ -628,7 +628,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
           {/* Embedded Preview Viewport */}
           <div
             className={`relative bg-[#0D1B2A] w-full ${
-              isFullscreen ? 'flex-1' : 'h-[60dvh] min-h-[320px] sm:min-h-[520px] max-h-[820px]'
+              isFullscreen ? 'flex-1' : 'h-[72dvh] min-h-[440px] sm:h-[60dvh] sm:min-h-[520px] max-h-[820px]'
             }`}
           >
             {!previewWanted && !previewUrl && !error && (

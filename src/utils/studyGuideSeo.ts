@@ -97,7 +97,7 @@ export function buildGuideDescription(
 }
 
 export function buildGuideCanonical(slug: string): string {
-  return `${BASE_URL}/study-guide/${slug}`;
+  return `${BASE_URL}/study-guide/${slug}/`;
 }
 
 export function buildGuideH1(guide: Pick<StudyGuide, 'guideTitle'>): string {
