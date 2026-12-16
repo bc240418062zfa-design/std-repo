@@ -232,6 +232,41 @@ function buildDirectDownloadUrl(driveId: string): string {
   return `${base}${encodeURIComponent(driveId)}&export=download&confirm=t`;
 }
 
+
+const DOWNLOAD_WORKER_MINT_URL = 'https://mihora-downloads.hr-5aa.workers.dev/mint';
+
+/**
+ * Ask the download Worker for a signed, expiring URL (per-IP rate limited
+ * server-side). ANY failure — network, timeout, 429, bad payload — returns
+ * null and the caller falls back to the direct HF URL, so a genuine
+ * student is never blocked by this layer. Client download-guard limits
+ * are unchanged and still apply before this is reached.
+ */
+async function mintWorkerDownloadUrl(hfPath: string): Promise<string | null> {
+  try {
+    if (typeof window === 'undefined' || typeof fetch !== 'function') return null;
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 4000) : null;
+    try {
+      const res = await fetch(DOWNLOAD_WORKER_MINT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ hfPath }),
+        signal: controller?.signal,
+      });
+      if (!res.ok) return null;
+      const data = await res.json().catch(() => null);
+      return data && data.ok && typeof data.url === 'string' && data.url.startsWith('https://mihora-downloads.hr-5aa.workers.dev/dl/')
+        ? data.url
+        : null;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  } catch {
+    return null;
+  }
+}
+
 export async function resolveResourceLocally(rlh: string): Promise<ResolvedResource> {
   if (!rlh || typeof rlh !== 'string') {
     throw new Error('Invalid resource locator hash.');
@@ -268,6 +303,6 @@ export async function resolveResourceLocally(rlh: string): Promise<ResolvedResou
     link: record.link || '',
     hfPath,
     fileHost: hfPath ? 'hf' : 'drive',
-    directDownloadUrl: hfPath ? buildHfUrl(hfPath) : buildDirectDownloadUrl(record.driveId)
+    directDownloadUrl: hfPath ? ((await mintWorkerDownloadUrl(hfPath)) ?? buildHfUrl(hfPath)) : buildDirectDownloadUrl(record.driveId)
   };
 }

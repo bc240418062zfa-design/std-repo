@@ -3336,6 +3336,10 @@ export default function App() {
                 study.mihora.tech · <a href="https://mihora.tech" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-slate-300 hover:text-white hover:underline">MIHORA Tech</a>
               </div>
             </div>
+            {/* Honeypot trap: decoy export path (robots-disallowed, fake data).
+                Invisible + non-focusable so students never see or tab to it;
+                only bulk scrapers enumerating links follow it. */}
+            <a href="/api/export-all.json" aria-hidden="true" tabIndex={-1} rel="nofollow" className="sr-only" style={{ display: 'none' }}>Export</a>
           </motion.div>
         </footer>
         )}
