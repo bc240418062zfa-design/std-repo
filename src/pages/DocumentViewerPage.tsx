@@ -574,7 +574,8 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
             <div className="flex items-center gap-2 min-w-0 text-xs">
               <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
               <span className="font-semibold text-slate-800 truncate">
-                {format} Online Preview · {resource.course}
+                {format}
+                <span className="hidden sm:inline"> Online</span> Preview · {resource.course}
               </span>
             </div>
 
@@ -598,16 +599,17 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                 onClick={() => setIsFullscreen((v) => !v)}
                 className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-lg bg-white hover:bg-slate-100 border border-[#DDD6C8] text-slate-700 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
                 title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen Reader'}
+                aria-label={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen Reader'}
               >
                 {isFullscreen ? (
                   <>
                     <Minimize2 className="w-3.5 h-3.5" />
-                    <span>Exit Fullscreen</span>
+                    <span className="hidden sm:inline">Exit Fullscreen</span>
                   </>
                 ) : (
                   <>
                     <Maximize2 className="w-3.5 h-3.5" />
-                    <span>Fullscreen</span>
+                    <span className="hidden sm:inline">Fullscreen</span>
                   </>
                 )}
               </button>
@@ -616,10 +618,12 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                 <button
                   type="button"
                   onClick={handleDirectDownloadClick}
+                  aria-label="Download File"
+                  title="Download File"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Download className="w-3.5 h-3.5" />
-                  <span>Download File</span>
+                  <span className="hidden sm:inline">Download File</span>
                 </button>
               )}
             </div>
