@@ -1904,7 +1904,9 @@ export function prerenderAllRoutes() {
   // Slim /doc/* pages (own template — never the base-template clone loop).
   const docPageCount = buildDocRoutes(baseHtml, siteWideJsonLdNodes, distPath);
 
+  const withTrailingSlash = (u: string) => (u.endsWith('/') ? u : `${u}/`);
   for (const route of ROUTES) {
+    route.canonical = withTrailingSlash(route.canonical);
     const routeDir = path.join(distPath, route.path);
     if (!fs.existsSync(routeDir)) {
       fs.mkdirSync(routeDir, { recursive: true });
@@ -2118,7 +2120,8 @@ export function prerenderAllRoutes() {
           <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
           <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
           <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
-          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a> &middot;
+          <a href="https://mihora.tech" style="color: #cbd5e1; text-decoration: none;">MIHORA Tech</a>
         </p>
         <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
           &copy; ${new Date().getFullYear()} MIHORA TECH. Educational Welfare &amp; CSR Initiative.
@@ -2173,7 +2176,7 @@ export function prerenderAllRoutes() {
       freq = 'weekly';
     }
 
-    const loc = r.canonical || `https://study.mihora.tech/${r.path}`;
+    const loc = (r.canonical || `https://study.mihora.tech/${r.path}`) === 'https://study.mihora.tech/' ? 'https://study.mihora.tech/' : `${(r.canonical || `https://study.mihora.tech/${r.path}`).replace(/\/$/, '')}/`;
     return `  <url>
     <loc>${loc}</loc>
     <lastmod>${BUILD_DATE}</lastmod>
@@ -2226,7 +2229,7 @@ ${docUrlEntries.join('\n')}
   // NOTE: the /prep-hub hub itself is listed in sitemap-main.xml, not here (no duplicates across sitemaps).
   const midtermUrlEntries = [
     ...allMidtermEntries.map((entry) => {
-      const safeLoc = escapeHtmlAttr(`https://study.mihora.tech/midterm-prep/${entry.filename}`);
+      const safeLoc = escapeHtmlAttr(`https://study.mihora.tech/midterm-prep/${entry.filename}/`);
       return `  <url><loc>${safeLoc}</loc><lastmod>${BUILD_DATE}</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>`;
     })
   ];

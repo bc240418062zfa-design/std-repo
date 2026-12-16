@@ -374,7 +374,7 @@ ${FOOTER}
 }
 
 function buildHubPage(index: StudyGuideIndexEntry[], ctx: Ctx): string {
-  const canonical = `${BASE_URL}/study-guides`;
+  const canonical = `${BASE_URL}/study-guides/`;
   const jsonLd = buildHubJsonLd(index, BUILD_DATE);
   const esc = escapeHtmlAttr;
   const cards = index

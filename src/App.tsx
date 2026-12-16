@@ -2919,12 +2919,12 @@ export default function App() {
                 </p>
                 <div className="pt-1">
                   <a
-                    href="https://www.mihora.tech"
+                    href="https://mihora.tech"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex min-h-[44px] items-center gap-1.5 text-xs text-slate-200 hover:text-white font-medium"
                   >
-                    <span>www.mihora.tech</span>
+                    <span>MIHORA Tech</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                   <a
@@ -3333,7 +3333,7 @@ export default function App() {
                 &copy; {new Date().getFullYear()} MIHORA TECH. Free Academic Resource Initiative.
               </div>
               <div className="text-xs text-slate-300 text-center sm:text-right">
-                study.mihora.tech · <a href="https://www.mihora.tech" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-slate-300 hover:text-white hover:underline">www.mihora.tech</a>
+                study.mihora.tech · <a href="https://mihora.tech" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-slate-300 hover:text-white hover:underline">MIHORA Tech</a>
               </div>
             </div>
           </motion.div>
