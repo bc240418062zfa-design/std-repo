@@ -58,6 +58,7 @@ const MidtermReviewsPage = lazy(() => import('./pages/MidtermReviewsPage').then(
 // preselect that subject. src/pages/MCQsPage.tsx is left unused.
 const McqBankArticlePage = lazy(() => import('./pages/McqBankArticlePage').then((m) => ({ default: m.McqBankArticlePage })));
 const ApiDocsPage = lazy(() => import('./pages/ApiDocsPage').then((m) => ({ default: m.ApiDocsPage })));
+const ApiDashboardPage = lazy(() => import('./pages/ApiDashboardPage').then((m) => ({ default: m.ApiDashboardPage })));
 const RequestPage = lazy(() => import('./pages/RequestPage').then((m) => ({ default: m.RequestPage })));
 const DemoExamPage = lazy(() => import('./components/demo-exam/DemoExamPage').then((m) => ({ default: m.DemoExamPage })));
 const SubjectivePage = lazy(() => import('./pages/SubjectivePage').then((m) => ({ default: m.SubjectivePage })));
@@ -142,6 +143,7 @@ export type AppPage =
   | 'mcqs'
   | 'mcq-bank'
   | 'api-docs'
+  | 'api-dashboard'
   | 'subjective'
   | 'security' 
   | 'about' 
@@ -175,6 +177,7 @@ const pagePathMap: Record<AppPage, string> = {
   mcqs: '/mcqs',
   'mcq-bank': '/vu-mcqs-bank',
   'api-docs': '/api',
+  'api-dashboard': '/api/dashboard',
   subjective: '/subjective',
   security: '/security',
   about: '/about',
@@ -261,6 +264,7 @@ function getPageFromPath(): AppPage {
   if (pathname === '/privacy-policy') return 'privacy-policy';
   if (pathname === '/terms' || pathname === '/terms-of-use') return 'terms';
   if (pathname === '/contact' || pathname === '/contact-us') return 'contact';
+  if (pathname === '/api/dashboard') return 'api-dashboard';
   if (pathname === '/api' || pathname === '/api-docs' || pathname === '/developers') return 'api-docs';
   if (pathname === '/request' || pathname === '/complaint' || pathname === '/report') return 'request';
 
@@ -2831,6 +2835,9 @@ export default function App() {
 
         {currentPage === 'api-docs' && (
           <ApiDocsPage onNavigateHome={() => handleNavigate('home')} />
+        )}
+        {currentPage === 'api-dashboard' && (
+          <ApiDashboardPage onNavigateHome={() => handleNavigate('home')} />
         )}
         {currentPage === 'privacy-policy' && (
           <LegalPage variant="privacy-policy" onNavigateHome={() => handleNavigate('home')} />

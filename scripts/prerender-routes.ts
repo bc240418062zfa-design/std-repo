@@ -634,11 +634,32 @@ const ROUTES: RouteSEO[] = [
         </p>
         <p style="margin-top: 1rem;">
           <a href="/api/" style="display: inline-block; padding: 0.8rem 1.4rem; background: #1d4ed8; color: #ffffff; font-weight: 800; text-decoration: none; border-radius: 12px;">Get a Free API Key — Sign Up</a>
-          <a href="https://mihora-mcq-api.hr-5aa.workers.dev/dashboard" style="display: inline-block; padding: 0.8rem 1.4rem; background: #eff6ff; color: #1d4ed8; font-weight: 800; text-decoration: none; border-radius: 12px; border: 1px solid #bfdbfe;">API Dashboard — Sign In / Manage Key</a>
+          <a href="/api/dashboard/" style="display: inline-block; padding: 0.8rem 1.4rem; background: #eff6ff; color: #1d4ed8; font-weight: 800; text-decoration: none; border-radius: 12px; border: 1px solid #bfdbfe;">API Dashboard — Sign In / Manage Key</a>
         </p>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Embed a quiz in one line</h2>
         <p style="color: #475569; line-height: 1.6;">Add the widget script tag with your API key and subject code — an interactive quiz with answer reveal, score and retry renders on your page, with Powered by MIHORA credit built in. Full endpoint reference, npm package (mihora-mcq) and examples are on this page.</p>
         <p style="color: #475569; line-height: 1.6;">Also free on MIHORA VU: <a href="/mcqs/" style="color: #1d4ed8; font-weight: 700;">Demo Exam — 269,224 MCQs</a> · <a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a> · <a href="/courses/" style="color: #1d4ed8; font-weight: 700;">All Courses</a></p>
+      </div>
+    `
+  },
+
+  // 2E3. API dashboard — masked inside the website (17 Dec 2026): the
+  // sign-in / key-management UI lives at study.mihora.tech/api/dashboard/
+  // and talks to the backend API; students never see a backend URL.
+  {
+    path: 'api/dashboard',
+    title: 'MIHORA MCQ API Dashboard — Sign In | MIHORA VU Study',
+    description: 'Sign in to your MIHORA MCQ API account to view today\'s usage, regenerate or revoke your free API key (500 requests/day).',
+    canonical: 'https://study.mihora.tech/api/dashboard/',
+    keywords: 'mihora api dashboard, vu mcq api sign in, manage api key',
+    preRenderedHtml: `
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">MIHORA MCQ API Dashboard — Sign In</h1>
+        <p style="color: #475569; line-height: 1.7;">Sign in with your email + password, or with a 6-digit email code, to view today's usage and regenerate or revoke your free API key (500 requests/day).</p>
+        <p style="margin-top: 1rem;">
+          <a href="/api/dashboard/" style="display: inline-block; padding: 0.8rem 1.4rem; background: #1d4ed8; color: #ffffff; font-weight: 800; text-decoration: none; border-radius: 12px;">API Dashboard — Sign In / Manage Key</a>
+          <a href="/api/#get-api-key" style="display: inline-block; padding: 0.8rem 1.4rem; background: #eff6ff; color: #1d4ed8; font-weight: 800; text-decoration: none; border-radius: 12px; border: 1px solid #bfdbfe;">Get a Free API Key — Sign Up</a>
+        </p>
       </div>
     `
   },
@@ -2209,7 +2230,7 @@ export function prerenderAllRoutes() {
 
   // Generate Comprehensive XML Sitemap containing all core pages and ALL courses
   // NOTE: midterm doc pages are listed in sitemap-midterm.xml, not here (no duplicates across sitemaps).
-  const sitemapItems = ROUTES.filter((r) => !r.path.startsWith('midterm-prep/')).map((r) => {
+  const sitemapItems = ROUTES.filter((r) => !r.path.startsWith('midterm-prep/') && r.path !== 'api/dashboard').map((r) => {
     let priority = '0.85';
     let freq = 'weekly';
     if (r.path === '' || r.path === '/') {

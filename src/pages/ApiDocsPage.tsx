@@ -30,7 +30,7 @@ const Code = ({ children }: { children: string }) => (
 
 const inputCls = 'mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100';
 
-const DASHBOARD = `${API}/dashboard`;
+const DASHBOARD = '/api/dashboard/';
 function pwScore(pw: string) {
   let n = 0;
   if (pw.length >= 10) n++; if (pw.length >= 14) n++;
@@ -184,7 +184,7 @@ export function ApiDocsPage({ onNavigateHome }: { onNavigateHome: () => void }) 
             <a href="#get-api-key" className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 px-7 py-3 text-base font-extrabold text-white shadow-lg shadow-blue-600/25 transition hover:opacity-90">
               <KeyRound size={18} /> Get a free API key — sign up
             </a>
-            <a href="https://mihora-mcq-api.hr-5aa.workers.dev/dashboard" className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border-2 border-blue-600 px-7 py-3 text-base font-extrabold text-blue-700 transition hover:bg-blue-50 dark:text-blue-300 dark:hover:bg-blue-950/40">
+            <a href="/api/dashboard/" className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border-2 border-blue-600 px-7 py-3 text-base font-extrabold text-blue-700 transition hover:bg-blue-50 dark:text-blue-300 dark:hover:bg-blue-950/40">
               Sign in / manage my key
             </a>
           </div>
