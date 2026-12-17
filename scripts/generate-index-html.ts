@@ -510,7 +510,8 @@ const fullHtml = `<!doctype html>
           <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> ·
           <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> ·
           <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> ·
-          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a>
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a> ·
+          <a href="/api/" style="color: #cbd5e1; text-decoration: none;">VU MCQ API — Free Key</a>
         </p>
         <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
           &copy; ${new Date().getFullYear()} MIHORA TECH. Educational Welfare &amp; CSR Initiative.
