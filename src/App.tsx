@@ -57,6 +57,7 @@ const MidtermReviewsPage = lazy(() => import('./pages/MidtermReviewsPage').then(
 // aliases render the VUTES-style demo exam; old /mcqs/<setId> URLs
 // preselect that subject. src/pages/MCQsPage.tsx is left unused.
 const McqBankArticlePage = lazy(() => import('./pages/McqBankArticlePage').then((m) => ({ default: m.McqBankArticlePage })));
+const ApiDocsPage = lazy(() => import('./pages/ApiDocsPage').then((m) => ({ default: m.ApiDocsPage })));
 const DemoExamPage = lazy(() => import('./components/demo-exam/DemoExamPage').then((m) => ({ default: m.DemoExamPage })));
 const SubjectivePage = lazy(() => import('./pages/SubjectivePage').then((m) => ({ default: m.SubjectivePage })));
 const DocumentViewerPage = lazy(() => import('./pages/DocumentViewerPage').then((m) => ({ default: m.DocumentViewerPage })));
@@ -139,6 +140,7 @@ export type AppPage =
   | 'midterm-reviews'
   | 'mcqs'
   | 'mcq-bank'
+  | 'api-docs'
   | 'subjective'
   | 'security' 
   | 'about' 
@@ -170,6 +172,7 @@ const pagePathMap: Record<AppPage, string> = {
   'midterm-reviews': '/midterm-reviews',
   mcqs: '/mcqs',
   'mcq-bank': '/vu-mcqs-bank',
+  'api-docs': '/api',
   subjective: '/subjective',
   security: '/security',
   about: '/about',
@@ -255,6 +258,7 @@ function getPageFromPath(): AppPage {
   if (pathname === '/privacy-policy') return 'privacy-policy';
   if (pathname === '/terms' || pathname === '/terms-of-use') return 'terms';
   if (pathname === '/contact' || pathname === '/contact-us') return 'contact';
+  if (pathname === '/api' || pathname === '/api-docs' || pathname === '/developers') return 'api-docs';
 
   // Backward compatibility with legacy hash
   const hash = window.location.hash.toLowerCase();
@@ -2821,6 +2825,9 @@ export default function App() {
           />
         )}
 
+        {currentPage === 'api-docs' && (
+          <ApiDocsPage onNavigateHome={() => handleNavigate('home')} />
+        )}
         {currentPage === 'privacy-policy' && (
           <LegalPage variant="privacy-policy" onNavigateHome={() => handleNavigate('home')} />
         )}
