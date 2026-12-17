@@ -2366,6 +2366,9 @@ ${midtermUrlEntries.join('\n')}
 - **24-Hour Assignment Grace Period**: VULMS provides an automatic 24-hour grace window after every assignment due date with zero marks deduction.
 - **Turnitin Originality Ceiling**: Submissions must remain strictly under 19% similarity to avoid automated zero marks.
 
+## Developer API
+- [VU MCQ API](https://study.mihora.tech/api/): Free Virtual University MCQ API + embeddable quiz widget — 269,224 MCQs, 435 subjects. One journey: sign up with email, verify OTP, set password, free API key (500 requests/day) issued instantly; manage/regenerate/revoke in the dashboard.
+
 ## Optional Deep Context
 - [Full Catalog Dossier (llms-full.txt)](https://study.mihora.tech/llms-full.txt): Complete list of demo-exam subjects, Subjective Fast-Learning sets, all ${allMidtermEntries.length} Midterm & Finalterm Prep packs, and top accredited VU courses.
 - [XML Sitemap](https://study.mihora.tech/sitemap.xml): Full index of ${totalCanonicalRoutes.toLocaleString()} canonical routes.
