@@ -3013,6 +3013,26 @@ export default function App() {
                       Sitemap — All Subjects
                     </a>
                   </li>
+                  <li>
+                    <a
+                      href="/api/"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavigate('api-docs');
+                      }}
+                      className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors font-semibold text-emerald-300"
+                    >
+                      VU MCQ API — Get a Free API Key
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/api/dashboard/"
+                      className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
+                    >
+                      API Dashboard — Sign In / Manage Key
+                    </a>
+                  </li>
                 </ul>
               </div>
 

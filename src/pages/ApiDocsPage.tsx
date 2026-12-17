@@ -104,7 +104,17 @@ export function ApiDocsPage({ onNavigateHome }: { onNavigateHome: () => void }) 
           linking to study.mihora.tech.
         </p>
 
-        <h2 className="mt-10 flex items-center gap-2 text-xl font-bold"><KeyRound size={20} /> 1. Get a free API key</h2>
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <a href="#get-api-key" className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-base font-bold text-white shadow-md transition hover:bg-blue-500">
+            <KeyRound size={18} /> Get a free API key — sign up
+          </a>
+          <a href="https://mihora-mcq-api.hr-5aa.workers.dev/dashboard" className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full border-2 border-blue-600 px-6 py-3 text-base font-bold text-blue-700 transition hover:bg-blue-50 dark:text-blue-300 dark:hover:bg-blue-950/40">
+            Sign in / manage my key
+          </a>
+        </div>
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">New here? Create your free account below in under a minute. Already have a key? Sign in to the dashboard to view usage, regenerate or revoke it.</p>
+
+        <h2 id="get-api-key" className="mt-10 flex scroll-mt-24 items-center gap-2 text-xl font-bold"><KeyRound size={20} /> 1. Get a free API key</h2>
         <p className="mt-2 text-slate-700">
           Fill this form and your key appears instantly — no waiting for an email. One key per email,
           500 requests/day. Keys can be revoked if the bank is bulk-scraped or attribution is removed.
@@ -129,7 +139,7 @@ const data = await res.json();
           <table className="w-full min-w-[560px] text-left text-sm">
             <thead className="bg-slate-50"><tr><th className="p-3">Method</th><th className="p-3">Endpoint</th><th className="p-3">What it does</th></tr></thead>
             <tbody>{ENDPOINTS.map(([m, e, d]) => (
-              <tr key={e} className="border-t border-slate-100"><td className="p-3 font-semibold">{m}</td><td className="p-3"><code className="break-all">{e}</code></td><td className="p-3 text-slate-600">{d}</td></tr>
+              <tr key={e} className="border-t border-slate-100"><td className="p-3 font-semibold">{m}</td><td className="p-3"><code className="whitespace-nowrap">{e}</code></td><td className="p-3 text-slate-600">{d}</td></tr>
             ))}</tbody>
           </table>
         </div>
