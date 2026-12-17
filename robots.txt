@@ -26,6 +26,10 @@ Allow: /midterm-prep/*
 Allow: /mcqs
 Allow: /mcqs/*
 Allow: /api/
+Disallow: /midterm-data/
+Disallow: /demo-exam-data/
+Disallow: /midterm-reviews-data/
+Disallow: /finalterm-reviews-data/
 Allow: /vu-mcqs-bank
 Allow: /live-mids-mcqs
 Allow: /subjective
@@ -79,6 +83,10 @@ Allow: /midterm-prep/*
 Allow: /mcqs
 Allow: /mcqs/*
 Allow: /api/
+Disallow: /midterm-data/
+Disallow: /demo-exam-data/
+Disallow: /midterm-reviews-data/
+Disallow: /finalterm-reviews-data/
 Allow: /vu-mcqs-bank
 Allow: /live-mids-mcqs
 Allow: /subjective
@@ -126,6 +134,10 @@ Allow: /midterm-prep/*
 Allow: /mcqs
 Allow: /mcqs/*
 Allow: /api/
+Disallow: /midterm-data/
+Disallow: /demo-exam-data/
+Disallow: /midterm-reviews-data/
+Disallow: /finalterm-reviews-data/
 Allow: /vu-mcqs-bank
 Allow: /live-mids-mcqs
 Allow: /subjective
