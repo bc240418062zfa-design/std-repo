@@ -631,14 +631,6 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
               <span>All {entry.courseCode} Files</span>
             </a>
 
-            <a
-              href={`/midterm-data/${encodeURIComponent(entry.dataKey)}.json`}
-              download={`${entry.dataKey}.json`}
-              className="inline-flex items-center gap-1 px-3 py-2 min-h-[44px] rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white text-xs font-semibold transition-colors"
-            >
-              <Download className="w-3 h-3" />
-              <span>Questions (.json)</span>
-            </a>
           </div>
           {pdfError && <p className="text-xs text-rose-300 pt-2">{pdfError}</p>}
 
