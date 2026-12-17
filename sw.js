@@ -1,5 +1,5 @@
 /* MIHORA VU service worker — safe caching, never a stale site.
- * 9c2667dd1a68 is replaced at build time (scripts/generate-pwa-assets.ts)
+ * e7350472287f is replaced at build time (scripts/generate-pwa-assets.ts)
  * with a hash of the built shell, so every deploy gets fresh caches and
  * old caches are purged on activate.
  *  - HTML/navigation: network-first (fresh deploys always win; cache is
@@ -9,7 +9,7 @@
  *    stale-while-revalidate in the versioned cache.
  *  - Reviews Worker API + anything cross-origin: network-only, untouched.
  */
-const VERSION = '9c2667dd1a68';
+const VERSION = 'e7350472287f';
 const SHELL_CACHE = `mihora-shell-${VERSION}`;
 const ASSET_CACHE = `mihora-assets-${VERSION}`;
 const DATA_CACHE = `mihora-data-${VERSION}`;
