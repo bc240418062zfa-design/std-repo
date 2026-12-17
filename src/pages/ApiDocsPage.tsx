@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { Code2, KeyRound, Gauge, Puzzle, ArrowRight } from 'lucide-react';
+import { Code2, KeyRound, Gauge, Puzzle, ArrowRight, Zap, ShieldCheck, Package } from 'lucide-react';
 import { ScrollReveal } from '../components/MotionPrimitives';
-import { CelestialPageHeader } from '../components/CelestialBackdrop';
 
 // MIHORA MCQ API + Widget documentation (17 Dec 2026).
 // API base: https://mihora-mcq-api.hr-5aa.workers.dev — free tier 500 requests/day/key.
@@ -119,8 +118,15 @@ function SignupForm() {
     </form>
   );
   return (
-    <form onSubmit={requestOtp} className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-900/60" aria-label="Create a free MIHORA MCQ API account">
-      <p className="font-bold">Step 1 of 2 — create your account</p>
+    <form onSubmit={requestOtp} className="mt-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-900/5 dark:border-slate-700 dark:bg-slate-900/60 sm:p-6" aria-label="Create a free MIHORA MCQ API account">
+      <p className="font-bold">Create your free account</p>
+      <p className="mt-1 text-sm text-slate-500">Step 1 of 2 — then we email you a 6-digit verification code.</p>
+      <div className="mt-4 flex gap-2" aria-hidden="true">
+        {[['1','Account',true],['2','Email code',false],['3','API key',false]].map(([n,l,on])=>(
+          <div key={n as string} className="flex-1 text-center text-xs font-bold text-slate-500">
+            <span className={`mx-auto mb-1 flex h-8 w-8 items-center justify-center rounded-full ${on?'bg-blue-600 text-white':'bg-blue-50 text-blue-700'}`}>{n}</span>{l}
+          </div>))}
+      </div>
       <div className="mt-3 grid gap-4 sm:grid-cols-2">
         <label className="text-sm font-semibold">Your name
           <input required minLength={2} maxLength={80} autoComplete="name" className={inputCls} value={form.name} onChange={e => set('name', e.target.value)} placeholder="e.g. Ahmed Khan" /></label>
@@ -162,25 +168,34 @@ function SignupForm() {
 
 export function ApiDocsPage({ onNavigateHome }: { onNavigateHome: () => void }) {
   return (
-    <div className="mx-auto w-full max-w-4xl px-4 py-10">
-      <CelestialPageHeader kickerText="Developers" title="MIHORA MCQ API" description="269,224 MCQs · 435 subjects · free for students" />
+    <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:py-12">
       <ScrollReveal>
-        <p className="mt-6 text-slate-700">
-          Build your own quiz app, portal or website with Virtual University MCQs from MIHORA VU Study.
-          The API is free with attribution: <strong>500 requests per day per API key</strong>, every response
-          carries a MIHORA attribution block, and your site must show a visible “Powered by MIHORA” credit
-          linking to study.mihora.tech.
-        </p>
+        <section className="rounded-[2rem] bg-[radial-gradient(600px_300px_at_50%_0,#dbeafe,transparent)] px-4 py-10 text-center dark:bg-none sm:px-8">
+          <span className="inline-block rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-[13px] font-bold text-blue-700">● Free for every VU student — 500 requests/day</span>
+          <h1 className="mx-auto mt-5 max-w-3xl text-4xl font-black leading-[1.05] tracking-tight text-slate-900 dark:text-white sm:text-6xl">
+            Put VU MCQs in your<br /><span className="bg-gradient-to-r from-blue-600 via-violet-600 to-emerald-600 bg-clip-text text-transparent">own website or app</span>
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+            269,224 midterm &amp; finalterm MCQs across 435 subjects. One API key, one script tag — a ready quiz with “Powered by MIHORA” credit built in.
+          </p>
+          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+            <a href="#get-api-key" className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 px-7 py-3 text-base font-extrabold text-white shadow-lg shadow-blue-600/25 transition hover:opacity-90">
+              <KeyRound size={18} /> Get a free API key — sign up
+            </a>
+            <a href="https://mihora-mcq-api.hr-5aa.workers.dev/dashboard" className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border-2 border-blue-600 px-7 py-3 text-base font-extrabold text-blue-700 transition hover:bg-blue-50 dark:text-blue-300 dark:hover:bg-blue-950/40">
+              Sign in / manage my key
+            </a>
+          </div>
+          <p className="mt-3 text-[13px] text-slate-400">No card · Email verification · Live data, auto-updated</p>
+        </section>
 
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <a href="#get-api-key" className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-base font-bold text-white shadow-md transition hover:bg-blue-500">
-            <KeyRound size={18} /> Get a free API key — sign up
-          </a>
-          <a href="https://mihora-mcq-api.hr-5aa.workers.dev/dashboard" className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full border-2 border-blue-600 px-6 py-3 text-base font-bold text-blue-700 transition hover:bg-blue-50 dark:text-blue-300 dark:hover:bg-blue-950/40">
-            Sign in / manage my key
-          </a>
-        </div>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">New here? Create your free account below in under a minute. Already have a key? Sign in to the dashboard to view usage, regenerate or revoke it.</p>
+        <section className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="API at a glance">
+          {[['269,224','MCQs'],['435','Subjects'],['500/day','Free per key'],['1 tag','Widget embed']].map(([v,l])=>(
+            <div key={l} className="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+              <strong className="block text-2xl font-black text-slate-900 dark:text-white sm:text-3xl">{v}</strong>
+              <span className="text-[13px] font-semibold text-slate-500">{l}</span>
+            </div>))}
+        </section>
 
         <h2 id="get-api-key" className="mt-10 flex scroll-mt-24 items-center gap-2 text-xl font-bold"><KeyRound size={20} /> 1. Get a free API key</h2>
         <p className="mt-2 text-slate-700">
@@ -188,7 +203,32 @@ export function ApiDocsPage({ onNavigateHome }: { onNavigateHome: () => void }) 
           500 requests/day. Keys can be revoked if the bank is bulk-scraped or attribution is removed.
           Sign in to the dashboard anytime to view usage, regenerate or revoke your key. Lost access or need a higher limit? Email <a className="font-semibold text-blue-600" href={`mailto:${CONTACT_EMAIL}?subject=MCQ%20API%20key%20help`}>{CONTACT_EMAIL}</a>.
         </p>
-        <SignupForm />
+        <div className="grid min-w-0 gap-6 lg:grid-cols-[1.05fr_.95fr]">
+          <div className="min-w-0"><SignupForm /></div>
+          <div className="min-w-0">
+            <div className="mt-4 overflow-x-auto rounded-2xl bg-[#0b1220] p-5 font-mono text-[13px] leading-relaxed text-blue-100"><pre>{`<script src="${API}/widget.js"
+  data-api-key="YOUR_API_KEY"
+  data-subject="CS201"
+  data-term="midterm"
+  data-count="10"></script>
+
+// or call the API directly
+const res = await fetch(
+  '…/v1/subjects/CS201/quiz?term=midterm&count=10',
+  { headers: { 'x-api-key': 'YOUR_API_KEY' } });`}</pre></div>
+            <div className="mt-4 grid gap-3">
+              {[
+                [Zap,'Always fresh','New MCQs on MIHORA appear in the API & widget within minutes — no stale copies.'],
+                [ShieldCheck,'Your key, your control','Dashboard with usage, regenerate & revoke. Password + email code sign-in.'],
+                [Package,'npm package','npm install mihora-mcq — client + widget embed helper.'],
+              ].map(([Icon,t,d]:any)=>(
+                <div key={t} className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900/60">
+                  <strong className="flex items-center gap-2 text-slate-900 dark:text-white"><Icon size={17} className="text-blue-600" />{t}</strong>
+                  <span className="mt-1 block text-sm leading-relaxed text-slate-500">{d}</span>
+                </div>))}
+            </div>
+          </div>
+        </div>
 
         <h2 className="mt-10 flex items-center gap-2 text-xl font-bold"><Code2 size={20} /> 2. Quickstart</h2>
         <p className="mt-2 text-slate-700">Base URL: <code className="rounded bg-slate-100 px-1">{API}</code>. Send your key in the <code className="rounded bg-slate-100 px-1">x-api-key</code> header.</p>
