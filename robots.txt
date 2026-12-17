@@ -54,6 +54,10 @@ Allow: /sitemap-docs.xml
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
+Disallow: /midterm-data/
+Disallow: /demo-exam-data/
+Disallow: /midterm-reviews-data/
+Disallow: /finalterm-reviews-data/
 Disallow: /sitemap-full.xml
 Disallow: /sitemap-archive.xml
 Disallow: /backup.sql
@@ -122,6 +126,10 @@ Allow: /og-cover.jpg
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
+Disallow: /midterm-data/
+Disallow: /demo-exam-data/
+Disallow: /midterm-reviews-data/
+Disallow: /finalterm-reviews-data/
 Disallow: /sitemap-full.xml
 Disallow: /sitemap-archive.xml
 Disallow: /backup.sql
@@ -191,6 +199,10 @@ Allow: /disclaimer
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
+Disallow: /midterm-data/
+Disallow: /demo-exam-data/
+Disallow: /midterm-reviews-data/
+Disallow: /finalterm-reviews-data/
 Disallow: /sitemap-full.xml
 Disallow: /sitemap-archive.xml
 Disallow: /backup.sql
