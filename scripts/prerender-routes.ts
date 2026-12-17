@@ -1043,6 +1043,19 @@ const ROUTES: RouteSEO[] = [
     `
   },
   {
+    path: 'api',
+    title: 'MIHORA MCQ API + Widget | Free VU MCQs for Your Website',
+    description: 'Free MCQ API and embeddable quiz widget: 269,224 Virtual University MCQs across 435 subjects, midterm and finalterm. 500 requests/day free with Powered by MIHORA attribution.',
+    canonical: 'https://study.mihora.tech/api',
+    keywords: 'vu mcq api, virtual university mcqs api, mcq widget, vu quiz widget, mihora api',
+    preRenderedHtml: `
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">MIHORA MCQ API + Widget</h1>
+        <p style="color: #475569; line-height: 1.7;">Build your own quiz app, portal or website with 269,224 Virtual University MCQs across 435 subjects, midterm and finalterm. Free tier: 500 requests per day per API key, with visible Powered by MIHORA attribution linking to study.mihora.tech. Embed a ready quiz with one script tag from https://mihora-mcq-api.hr-5aa.workers.dev/widget.js, or use the JSON API endpoints for subjects, MCQs, random quizzes and search. Get a free key by emailing hr@mihora.tech.</p>
+      </div>
+    `
+  },
+  {
     path: 'contact',
     title: 'Contact Us | MIHORA VU Study',
     description: 'Contact MIHORA VU Study for corrections, broken links, review removal, or copyright requests: hr@mihora.tech.',
