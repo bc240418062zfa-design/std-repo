@@ -58,6 +58,7 @@ const MidtermReviewsPage = lazy(() => import('./pages/MidtermReviewsPage').then(
 // preselect that subject. src/pages/MCQsPage.tsx is left unused.
 const McqBankArticlePage = lazy(() => import('./pages/McqBankArticlePage').then((m) => ({ default: m.McqBankArticlePage })));
 const ApiDocsPage = lazy(() => import('./pages/ApiDocsPage').then((m) => ({ default: m.ApiDocsPage })));
+const RequestPage = lazy(() => import('./pages/RequestPage').then((m) => ({ default: m.RequestPage })));
 const DemoExamPage = lazy(() => import('./components/demo-exam/DemoExamPage').then((m) => ({ default: m.DemoExamPage })));
 const SubjectivePage = lazy(() => import('./pages/SubjectivePage').then((m) => ({ default: m.SubjectivePage })));
 const DocumentViewerPage = lazy(() => import('./pages/DocumentViewerPage').then((m) => ({ default: m.DocumentViewerPage })));
@@ -149,6 +150,7 @@ export type AppPage =
   | 'privacy-policy'
   | 'terms'
   | 'contact'
+  | 'request'
   | 'not-found';
 
 const pagePathMap: Record<AppPage, string> = {
@@ -181,6 +183,7 @@ const pagePathMap: Record<AppPage, string> = {
   'privacy-policy': '/privacy-policy',
   terms: '/terms',
   contact: '/contact',
+  request: '/request',
   // No canonical path of its own; only reached for unmatched URLs.
   'not-found': '/'
 };
@@ -259,6 +262,7 @@ function getPageFromPath(): AppPage {
   if (pathname === '/terms' || pathname === '/terms-of-use') return 'terms';
   if (pathname === '/contact' || pathname === '/contact-us') return 'contact';
   if (pathname === '/api' || pathname === '/api-docs' || pathname === '/developers') return 'api-docs';
+  if (pathname === '/request' || pathname === '/complaint' || pathname === '/report') return 'request';
 
   // Backward compatibility with legacy hash
   const hash = window.location.hash.toLowerCase();
@@ -2837,6 +2841,9 @@ export default function App() {
         {currentPage === 'contact' && (
           <LegalPage variant="contact" onNavigateHome={() => handleNavigate('home')} />
         )}
+        {currentPage === 'request' && (
+          <RequestPage onNavigateHome={() => handleNavigate('home')} />
+        )}
 
         {/* 7. Page: Branded 404 — Page Not Found (unknown URLs land here) */}
         {currentPage === 'not-found' && (
@@ -3031,6 +3038,18 @@ export default function App() {
                       className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
                     >
                       API Dashboard — Sign In / Manage Key
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/request/"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavigate('request');
+                      }}
+                      className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors font-semibold text-violet-300"
+                    >
+                      Request / Report a Problem
                     </a>
                   </li>
                 </ul>
