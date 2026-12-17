@@ -165,6 +165,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://study.mihora.tech/request/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://study.mihora.tech/contact/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
