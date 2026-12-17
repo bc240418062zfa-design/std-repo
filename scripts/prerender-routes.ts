@@ -609,6 +609,40 @@ const ROUTES: RouteSEO[] = [
     `
   },
 
+  // 2E2. VU MCQ API docs — prerendered so /api/ is a real 200 page
+  // (SPA route alone 404s on GitHub Pages). Canonical slash form.
+  {
+    path: 'api',
+    title: 'VU MCQ API — Free Virtual University MCQ API & Quiz Widget | MIHORA',
+    description: 'Free VU MCQ API: 269,224 Virtual University MCQs across 435 subjects, midterm + finalterm. Sign up with email OTP, get a free API key (500 requests/day), embed a quiz widget with one script tag.',
+    canonical: 'https://study.mihora.tech/api/',
+    keywords: 'vu mcq api, virtual university mcq api, vu quiz widget, vu mcqs api key, mihora api, vu midterm mcqs api, vu finalterm mcqs api',
+    extraJsonLd: {
+      "@type": "SoftwareApplication",
+      "@id": "https://study.mihora.tech/api/#app",
+      "name": "MIHORA VU MCQ API",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "url": "https://study.mihora.tech/api/",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    preRenderedHtml: `
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">VU MCQ API — Free for Every VU Student</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
+          269,224 Virtual University MCQs across 435 subjects (midterm + finalterm) through a free API and an embeddable quiz widget. One journey: sign up with your email, verify the OTP code we send you, set a password, and your free API key (500 requests/day) is issued instantly. Manage, regenerate or revoke it anytime from the dashboard.
+        </p>
+        <p style="margin-top: 1rem;">
+          <a href="/api/" style="display: inline-block; padding: 0.8rem 1.4rem; background: #1d4ed8; color: #ffffff; font-weight: 800; text-decoration: none; border-radius: 12px;">Get a Free API Key — Sign Up</a>
+          <a href="https://mihora-mcq-api.hr-5aa.workers.dev/dashboard" style="display: inline-block; padding: 0.8rem 1.4rem; background: #eff6ff; color: #1d4ed8; font-weight: 800; text-decoration: none; border-radius: 12px; border: 1px solid #bfdbfe;">API Dashboard — Sign In / Manage Key</a>
+        </p>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Embed a quiz in one line</h2>
+        <p style="color: #475569; line-height: 1.6;">Add the widget script tag with your API key and subject code — an interactive quiz with answer reveal, score and retry renders on your page, with Powered by MIHORA credit built in. Full endpoint reference, npm package (mihora-mcq) and examples are on this page.</p>
+        <p style="color: #475569; line-height: 1.6;">Also free on MIHORA VU: <a href="/mcqs/" style="color: #1d4ed8; font-weight: 700;">Demo Exam — 269,224 MCQs</a> · <a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a> · <a href="/courses/" style="color: #1d4ed8; font-weight: 700;">All Courses</a></p>
+      </div>
+    `
+  },
+
   // 2F. VU MCQs Bank — detailed SEO article (15 Dec 2026, user order).
   // Was a thin Demo Exam alias; now the full article page that
   // internally links into /mcqs/ and the popular subject demo links.
@@ -2105,6 +2139,7 @@ export function prerenderAllRoutes() {
             <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
             <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
             <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+            <a href="/api/" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">VU MCQ API — Free Key</a>
           </div>
         </nav>
       </header>
@@ -2121,6 +2156,7 @@ export function prerenderAllRoutes() {
           <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
           <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
           <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a> &middot;
+          <a href="/api/" style="color: #cbd5e1; text-decoration: none;">VU MCQ API</a> &middot;
           <a href="https://mihora.tech" style="color: #cbd5e1; text-decoration: none;">MIHORA Tech</a>
         </p>
         <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">

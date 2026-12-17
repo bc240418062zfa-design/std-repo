@@ -55,3 +55,6 @@
 ## Midterm Study Guides — 391 Subjects
 - [VU Midterm Study Guides Hub](https://study.mihora.tech/study-guides): One midterm study guide per subject — scope, paper pattern, past-paper topics, videos and 1-day + 3-day study plans.
 - [Study Guides Sitemap](https://study.mihora.tech/sitemap-study-guides.xml): Complete index of all 391 guide pages.
+
+## Developer API
+- [VU MCQ API](https://study.mihora.tech/api/): Free Virtual University MCQ API + embeddable quiz widget — 269,224 MCQs, 435 subjects. Get a free API key (500 requests/day) by signing up with email OTP at https://study.mihora.tech/api/ and manage it in the dashboard.
