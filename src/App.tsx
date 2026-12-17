@@ -795,7 +795,7 @@ export default function App() {
     const cleanCode = code.replace(/^\/?study-guide\//i, '').replace(/\/+$/g, '').toUpperCase();
     setSelectedStudyGuideCode(cleanCode);
     setCurrentPage('study-guide');
-    const targetPath = `/study-guide/${cleanCode}`;
+    const targetPath = `/study-guide/${cleanCode}/`;
     setCurrentPathname(targetPath);
     setLastSpaNavAt(Date.now());
     if (window.location.pathname !== targetPath) {
@@ -806,10 +806,10 @@ export default function App() {
 
   const handleOpenStudyGuidesHub = () => {
     setCurrentPage('study-guides');
-    setCurrentPathname('/study-guides');
+    setCurrentPathname('/study-guides/');
     setLastSpaNavAt(Date.now());
-    if (window.location.pathname !== '/study-guides') {
-      window.history.pushState(null, '', '/study-guides');
+    if (window.location.pathname !== '/study-guides/') {
+      window.history.pushState(null, '', '/study-guides/');
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };

@@ -414,7 +414,7 @@ const CourseDetailPage: React.FC<CoursesPageProps> = ({
 
           {hasGuide === true && (
             <a
-              href={`/study-guide/${course.code}`}
+              href={`/study-guide/${course.code}/`}
               onClick={(e) => spaClick(e, () => onOpenStudyGuide?.(course.code))}
               className={actionCardClass}
             >

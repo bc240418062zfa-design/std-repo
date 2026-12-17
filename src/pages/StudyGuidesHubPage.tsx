@@ -255,7 +255,7 @@ export const StudyGuidesHubPage: React.FC<StudyGuidesHubPageProps> = ({
           {filtered.map((e) => (
             <a
               key={e.code}
-              href={`/study-guide/${e.slug}`}
+              href={`/study-guide/${e.slug}/`}
               onClick={(ev) => {
                 ev.preventDefault();
                 onOpenStudyGuide(e.slug);

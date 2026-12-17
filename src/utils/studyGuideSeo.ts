@@ -211,7 +211,7 @@ export function buildHubJsonLd(
           '@type': 'ListItem',
           position: i + 1,
           name: e.title ? `${e.code} – ${e.title}` : `${e.code} Midterm Study Guide`,
-          url: `${BASE_URL}/study-guide/${e.slug}`
+          url: `${BASE_URL}/study-guide/${e.slug}/`
         }))
       }
     ]

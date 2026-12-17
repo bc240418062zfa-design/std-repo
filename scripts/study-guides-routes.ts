@@ -345,8 +345,8 @@ ${hasCoursePage ? `<a href="/courses/${courseLower}">${esc(guide.code)} course p
 </p>
 </section>
 <nav class="prevnext" aria-label="More study guides">
-${prev ? `<a href="/study-guide/${esc(prev.slug)}">&larr; ${esc(prev.code)}${prev.title ? ` – ${esc(prev.title)}` : ''}</a>` : '<span></span>'}
-${next ? `<a href="/study-guide/${esc(next.slug)}">${esc(next.code)}${next.title ? ` – ${esc(next.title)}` : ''} &rarr;</a>` : '<span></span>'}
+${prev ? `<a href="/study-guide/${esc(prev.slug)}/">&larr; ${esc(prev.code)}${prev.title ? ` – ${esc(prev.title)}` : ''}</a>` : '<span></span>'}
+${next ? `<a href="/study-guide/${esc(next.slug)}/">${esc(next.code)}${next.title ? ` – ${esc(next.title)}` : ''} &rarr;</a>` : '<span></span>'}
 </nav>
 <p style="text-align: center; margin-top: 2rem; font-size: .92rem;"><a href="#top">↑ Back to top</a></p>
 </main>`;
@@ -381,7 +381,7 @@ function buildHubPage(index: StudyGuideIndexEntry[], ctx: Ctx): string {
     .map(
       (e) =>
         `<div style="padding: 1rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
-          <a href="/study-guide/${esc(e.slug)}" style="text-decoration: none; font-weight: 700; color: #1d4ed8; font-size: 1.05rem;">${esc(e.code)}${e.title ? ` – ${esc(e.title)}` : ''}</a>
+          <a href="/study-guide/${esc(e.slug)}/" style="text-decoration: none; font-weight: 700; color: #1d4ed8; font-size: 1.05rem;">${esc(e.code)}${e.title ? ` – ${esc(e.title)}` : ''}</a>
           <div style="color: #64748b; font-size: 0.85rem; margin-top: 0.25rem;">${esc(guideDeptPrefix(e.code))} · ${e.sections} sections · Midterm Study Guide</div>
         </div>`
     )
@@ -583,7 +583,7 @@ ${sorted
     `\n## Midterm Study Guides — All ${EXPECTED_COUNT} Subjects\n${sorted
       .map(
         (e) =>
-          `- [${e.code}${e.title ? ` – ${e.title}` : ''} Midterm Study Guide](https://study.mihora.tech/study-guide/${e.slug})`
+          `- [${e.code}${e.title ? ` – ${e.title}` : ''} Midterm Study Guide](https://study.mihora.tech/study-guide/${e.slug}/)`
       )
       .join('\n')}\n`;
   patchFileBoth('llms.txt', (s) =>

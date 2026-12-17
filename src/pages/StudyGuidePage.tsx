@@ -495,7 +495,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
       <nav aria-label="More study guides" className="mt-8 flex flex-wrap justify-between gap-3 text-sm">
         {prev ? (
           <a
-            href={`/study-guide/${prev.slug}`}
+            href={`/study-guide/${prev.slug}/`}
             onClick={(e) => { e.preventDefault(); onOpenStudyGuide(prev.slug); }}
             className="text-blue-700 font-bold hover:underline inline-flex items-center gap-1 min-h-[44px] px-2"
           >
@@ -507,7 +507,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
         )}
         {next && (
           <a
-            href={`/study-guide/${next.slug}`}
+            href={`/study-guide/${next.slug}/`}
             onClick={(e) => { e.preventDefault(); onOpenStudyGuide(next.slug); }}
             className="text-blue-700 font-bold hover:underline inline-flex items-center gap-1 min-h-[44px] px-2"
           >
