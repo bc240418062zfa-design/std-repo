@@ -34,6 +34,7 @@ import {
   getPastPaperDocLinks,
   readInlineSsrMidtermDoc
 } from '../utils/midtermPrep';
+import { fetchPackPayload } from '../utils/packData';
 
 interface MidtermDocPageProps {
   requestedSlug: string;
@@ -236,11 +237,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
     setLoading(true);
     setError(null);
 
-    fetch(`/midterm-data/${encodeURIComponent(entry.dataKey)}.json`)
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json() as Promise<MidtermDocPayload>;
-      })
+    fetchPackPayload<MidtermDocPayload>(entry.dataKey)
       .then((payload) => {
         if (!active) return;
         setDocData(payload);
@@ -458,9 +455,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
       // the payload here if needed, then generate from it.
       let payload = docData;
       if (!payload) {
-        const res = await fetch(`/midterm-data/${encodeURIComponent(entry.dataKey)}.json`);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        payload = (await res.json()) as MidtermDocPayload;
+        payload = await fetchPackPayload<MidtermDocPayload>(entry.dataKey);
         setDocData(payload);
         setError(null);
         setLoading(false);

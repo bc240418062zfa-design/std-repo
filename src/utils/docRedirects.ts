@@ -257,11 +257,11 @@ export const SITE_REDIRECTS: Readonly<Record<string, string>> = {
   '/current-reviews': '/midterm-reviews',
   // Wave A (17 Dec 2026): dead high-traffic URLs (GSC 15 Dec: EDU407
   // past paper 23 clicks, BIO101 past paper 16, /vu-assignment/ 13).
-  '/vu-assignment': '/vu-assignment-solution-2026/',
-  '/past-papers/edu407': '/courses/edu407/',
-  '/past-papers/bio101': '/courses/bio101/',
-  '/edu407-past-papers': '/courses/edu407/',
-  '/bio101-past-papers': '/courses/bio101/',
+  '/vu-assignment': '/vu-assignment-solution-2026',
+  '/past-papers/edu407': '/courses/edu407',
+  '/past-papers/bio101': '/courses/bio101',
+  '/edu407-past-papers': '/courses/edu407',
+  '/bio101-past-papers': '/courses/bio101',
   // Run 35: root-level legacy ECO201 lecture PDFs. ECO201 has no files
   // in the archive and no course page — the study hub is the fallback.
   '/eco-201-lecture-06-pdf': '/prep-hub',
