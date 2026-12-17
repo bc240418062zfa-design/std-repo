@@ -1077,6 +1077,20 @@ const ROUTES: RouteSEO[] = [
     `
   },
   {
+    path: 'request',
+    title: 'Request / Report a Problem | MIHORA VU Study',
+    description: 'Request an assignment or GDB solution, report something not working, send a complaint, or contact the owner of MIHORA VU Study. No sign-in needed; attachment up to 2 MB.',
+    canonical: 'https://study.mihora.tech/request/',
+    keywords: 'vu assignment request, vu gdb request, report problem mihora, contact owner mihora vu study',
+    preRenderedHtml: `
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">How can we help?</h1>
+        <p style="color: #475569; line-height: 1.7;">Request an assignment or GDB solution, report something not working, send a complaint, or contact the owner — no sign-in needed. You can attach a screenshot, PDF or document up to 2 MB and you will receive a tracking ID to check your request status.</p>
+        <p><a href="/request/" style="display: inline-block; padding: 0.8rem 1.4rem; background: #4f46e5; color: #ffffff; font-weight: 800; text-decoration: none; border-radius: 12px;">Send a Request</a></p>
+      </div>
+    `
+  },
+  {
     path: 'contact',
     title: 'Contact Us | MIHORA VU Study',
     description: 'Contact MIHORA VU Study for corrections, broken links, review removal, or copyright requests: hr@mihora.tech.',
