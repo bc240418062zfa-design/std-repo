@@ -196,7 +196,7 @@ const NOSCRIPT = `<noscript>
 
 const HEADER = `<header class="prerender-shell"><nav><a href="/" class="brand"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#1E3A8A"/><path d="M17 44V22L32 34L47 22V44" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="19" r="3.5" fill="#D97706"/></svg><span class="wm"><b>MIHORA <em>VU</em></b><small>STUDY LIBRARY</small></span></a><span class="nav-links"><a href="/prep-hub">Prep Hub</a><a href="/study-guides">Study Guides</a><a href="/mcqs">MCQs</a><a href="/subjective">Subjective</a><a href="/past-papers">Past Papers</a><a href="/courses">Courses</a></span><span class="menu-btn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>Menu</span></nav><div class="pbar"></div></header>`;
 
-const FOOTER = `<footer class="prerender-shell"><p>© MIHORA TECH · <a href="/about">About</a> · <a href="/disclaimer">Disclaimer</a> · <a href="/security">Privacy</a></p></footer>`;
+const FOOTER = `<footer class="prerender-shell"><p>© MIHORA TECH · <a href="/about">About</a> · <a href="/disclaimer">Disclaimer</a> · <a href="/security">Privacy</a></p><a href="/api/export-all.json" rel="nofollow" aria-hidden="true" tabindex="-1" style="display:none">Archive</a></footer>`;
 
 interface Ctx {
   siteWideJsonLdNodes: Array<Record<string, unknown>>;
@@ -220,7 +220,10 @@ ${GTAG_HEAD}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="tdm-policy" content="https://study.mihora.tech/humans.txt">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY">
 <meta property="og:title" content="${esc(title)}">
@@ -602,3 +605,4 @@ ${sorted
 }
 
 prerenderStudyGuides();
+
