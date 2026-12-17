@@ -13,6 +13,8 @@ const ENDPOINTS: [string, string, string][] = [
   ['POST', '/v1/auth/verify-otp', 'Verify code: issues your free key once (500/day) + dashboard session.'],
   ['POST', '/v1/auth/login', 'Dashboard sign-in with email + password.'],
   ['GET', '/v1/health', 'API status. No key needed.'],
+  ['GET', '/v1/catalog', 'Discovery: every subject + per-term counts + extraction examples.'],
+  ['GET', '/v1/quiz?term=midterm&count=10', 'Mixed quiz from ALL subjects.'],
   ['GET', '/v1/subjects', 'All 435 subjects with midterm/finalterm MCQ counts.'],
   ['GET', '/v1/subjects/{code}', 'One subject, e.g. /v1/subjects/CS201.'],
   ['GET', '/v1/subjects/{code}/mcqs?term=midterm&page=1&per_page=50', 'MCQs page by page. term = midterm | finalterm, per_page max 100.'],
@@ -208,7 +210,6 @@ export function ApiDocsPage({ onNavigateHome }: { onNavigateHome: () => void }) 
           <div className="min-w-0">
             <div className="mt-4 overflow-x-auto rounded-2xl bg-[#0b1220] p-5 font-mono text-[13px] leading-relaxed text-blue-100"><pre>{`<script src="${API}/widget.js"
   data-api-key="YOUR_API_KEY"
-  data-subject="CS201"
   data-term="midterm"
   data-count="10"></script>
 
@@ -254,15 +255,14 @@ const data = await res.json();
 
         <h2 className="mt-10 flex items-center gap-2 text-xl font-bold"><Puzzle size={20} /> 4. Embeddable widget — one script tag</h2>
         <p className="mt-2 text-slate-700">
-          No coding needed. Paste this into your website and a ready quiz appears, with the
+          No coding needed. Paste this one tag into your website and a ready quiz with access to all 435 subjects appears, with the
           “Powered by MIHORA · Made in collaboration with MIHORA” credit built in.
         </p>
         <div className="mt-3"><Code>{`<script src="${API}/widget.js"
   data-api-key="YOUR_API_KEY"
-  data-subject="CS201"
   data-term="midterm"
   data-count="10"></script>`}</Code></div>
-        <p className="mt-2 text-sm text-slate-600">Change <code>data-subject</code> to any subject code, <code>data-term</code> to midterm/finalterm, <code>data-count</code> up to 50.</p>
+        <p className="mt-2 text-sm text-slate-600">One tag = all 435 subjects: students pick any subject (or mixed All Subjects) inside the widget. Optional <code>data-subject="CS201"</code> starts on one subject; <code>data-term</code> midterm/finalterm, <code>data-count</code> up to 50.</p>
 
         <h2 className="mt-10 text-xl font-bold">Attribution badge</h2>
         <p className="mt-2 text-slate-700">Using the API directly? Paste this badge on your site:</p>
