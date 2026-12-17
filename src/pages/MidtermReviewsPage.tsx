@@ -303,7 +303,7 @@ export const MidtermReviewsPage: React.FC = () => {
               links={[
                 { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs', highlight: true, practiceSource: 'review-next-steps' },
                 { label: `${code} Solved Packs`, desc: 'Prep Hub — midterm MCQ + subjective packs', href: `/prep-hub?q=${encodeURIComponent(code)}` },
-                { label: `${code} Study Guide`, desc: 'Topics, plan aur important areas ek jagah', href: `/study-guide/${code.toLowerCase()}` },
+                { label: `${code} Study Guide`, desc: 'Topics, plan aur important areas ek jagah', href: `/study-guide/${code.toUpperCase()}/` },
                 ...(index?.items ?? [])
                   .filter((s) => s.code !== code && s.code.replace(/\d.*$/, '') === code.replace(/\d.*$/, ''))
                   .slice(0, 3)

@@ -1857,7 +1857,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
             { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs', highlight: true, practiceSource: 'mcq-next-steps' },
             { label: `${activeSet.courseCode} Midterm Reviews`, desc: 'Paper mein asal mein kya aaya — students ke reviews', href: `/midterm-reviews/${activeSet.courseCode.toLowerCase()}` },
             { label: `${activeSet.courseCode} Solved Packs`, desc: 'Prep Hub — midterm MCQ + subjective packs', href: `/prep-hub?q=${encodeURIComponent(activeSet.courseCode)}` },
-            { label: `${activeSet.courseCode} Study Guide`, desc: 'Topics, plan aur important areas ek jagah', href: `/study-guide/${activeSet.courseCode.toLowerCase()}` },
+            { label: `${activeSet.courseCode} Study Guide`, desc: 'Topics, plan aur important areas ek jagah', href: `/study-guide/${activeSet.courseCode.toUpperCase()}/` },
           ]}
         />
 
