@@ -163,7 +163,10 @@ const fullHtml = `<!doctype html>
       html.dark #root > main section h2{color:#F1F5F9 !important;}
       html.dark #root > footer p:last-child{color:#8B9AB2 !important;}
     </style>
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1, noai, noimageai" />
+    <meta name="tdm-reservation" content="1" />
+    <meta name="tdm-policy" content="https://study.mihora.tech/humans.txt" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -531,3 +534,4 @@ const fullHtml = `<!doctype html>
 
 fs.writeFileSync(path.resolve('index.html'), fullHtml, 'utf-8');
 console.log(`✅ Generated comprehensive index.html with all ${courses.length} courses & 2026 assignment solutions!`);
+

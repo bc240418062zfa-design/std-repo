@@ -256,7 +256,10 @@ gtag('js', new Date());
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="tdm-policy" content="https://study.mihora.tech/humans.txt">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY">
 <meta property="og:title" content="${esc(title)}">
@@ -312,7 +315,7 @@ ${prevNextHtml}
 ${relatedHtml}
 <p><a href="/courses/${esc(courseLower)}">All ${esc(code)} files</a> · <a href="/prep-hub">Prep Hub</a> · <a href="/vu-mcqs-bank">MCQs Bank</a></p>
 </main>
-<footer class="prerender-shell"><p>© MIHORA TECH · <a href="/about">About</a> · <a href="/disclaimer">Disclaimer</a> · <a href="/security">Privacy</a></p></footer>
+<footer class="prerender-shell"><p>© MIHORA TECH · <a href="/about">About</a> · <a href="/disclaimer">Disclaimer</a> · <a href="/security">Privacy</a></p><a href="/api/export-all.json" rel="nofollow" aria-hidden="true" tabindex="-1" style="display:none">Archive</a></footer>
 </div>
 <script type="module" crossorigin src="${esc(ctx.spaAssets.js)}"></script>
 </body>
@@ -339,7 +342,10 @@ export function buildDocRedirectPage(fromSlug: string, targetPath: string): stri
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Redirecting… | MIHORA VU</title>
-<meta name="robots" content="noindex, follow">
+<meta name="robots" content="noindex, follow, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="tdm-policy" content="https://study.mihora.tech/humans.txt">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="${esc(targetUrl)}">
 <meta http-equiv="refresh" content="0; url=${esc(targetUrl)}">
 <script>window.location.replace(${JSON.stringify(targetUrl)});</script>
@@ -355,3 +361,4 @@ export function buildDocRedirectPage(fromSlug: string, targetPath: string): stri
 </html>
 `;
 }
+
