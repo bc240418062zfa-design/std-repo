@@ -3,14 +3,14 @@ import { Code2, KeyRound, Gauge, Puzzle, ArrowRight, Zap, ShieldCheck, Package }
 import { ScrollReveal } from '../components/MotionPrimitives';
 
 // MIHORA MCQ API + Widget documentation (17 Dec 2026).
-// API base: https://mihora-mcq-api.hr-5aa.workers.dev — free tier 500 requests/day/key.
+// API base: https://mihora-mcq-api.hr-5aa.workers.dev — free tier 5,000 requests/day/key, 50,000 records/day/key.
 
 const API = 'https://mihora-mcq-api.hr-5aa.workers.dev';
 const CONTACT_EMAIL = 'hr@mihora.tech';
 
 const ENDPOINTS: [string, string, string][] = [
   ['POST', '/v1/auth/request-otp', 'Create account / sign in: emails a 6-digit code (form above).'],
-  ['POST', '/v1/auth/verify-otp', 'Verify code: issues your free key once (500/day) + dashboard session.'],
+  ['POST', '/v1/auth/verify-otp', 'Verify code: issues your free key once (5,000/day) + dashboard session.'],
   ['POST', '/v1/auth/login', 'Dashboard sign-in with email + password.'],
   ['GET', '/v1/health', 'API status. No key needed.'],
   ['GET', '/v1/catalog', 'Discovery: every subject + per-term counts + extraction examples.'],
@@ -90,7 +90,7 @@ function SignupForm() {
     <div className="mt-4 rounded-xl border border-green-300 bg-green-50 p-4 dark:border-green-700 dark:bg-green-950/40" role="status">
       <p className="font-bold text-green-800 dark:text-green-300">Email verified — your account is ready.</p>
       {apiKey ? <>
-        <p className="mt-1 text-sm text-slate-700 dark:text-slate-200">Your free API key (500 requests/day) — save it now, the full key is shown only once:</p>
+        <p className="mt-1 text-sm text-slate-700 dark:text-slate-200">Your free API key (5,000 requests/day) — save it now, the full key is shown only once:</p>
         <div className="mt-3 flex flex-col gap-2 sm:flex-row">
           <code className="flex-1 break-all rounded-lg bg-slate-900 px-3 py-2.5 text-[13px] text-green-300">{apiKey}</code>
           <button type="button" className="min-h-[44px] rounded-lg bg-blue-600 px-5 font-semibold text-white"
@@ -173,7 +173,7 @@ export function ApiDocsPage({ onNavigateHome }: { onNavigateHome: () => void }) 
     <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:py-12">
       <ScrollReveal>
         <section className="rounded-[2rem] bg-[radial-gradient(600px_300px_at_50%_0,#dbeafe,transparent)] px-4 py-10 text-center dark:bg-none sm:px-8">
-          <span className="inline-block rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-[13px] font-bold text-blue-700">● Free for every VU student — 500 requests/day</span>
+          <span className="inline-block rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-[13px] font-bold text-blue-700">● Free for every VU student — 5,000 requests/day</span>
           <h1 className="mx-auto mt-5 max-w-3xl text-4xl font-black leading-[1.05] tracking-tight text-slate-900 dark:text-white sm:text-6xl">
             Put VU MCQs in your<br /><span className="bg-gradient-to-r from-blue-600 via-violet-600 to-emerald-600 bg-clip-text text-transparent">own website or app</span>
           </h1>
@@ -192,7 +192,7 @@ export function ApiDocsPage({ onNavigateHome }: { onNavigateHome: () => void }) 
         </section>
 
         <section className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="API at a glance">
-          {[['269,224','MCQs'],['435','Subjects'],['500/day','Free per key'],['1 tag','Widget embed']].map(([v,l])=>(
+          {[['269,224','MCQs'],['435','Subjects'],['5,000/day','Free per key'],['1 tag','Widget embed']].map(([v,l])=>(
             <div key={l} className="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
               <strong className="block text-2xl font-black text-slate-900 dark:text-white sm:text-3xl">{v}</strong>
               <span className="text-[13px] font-semibold text-slate-500">{l}</span>
@@ -202,7 +202,7 @@ export function ApiDocsPage({ onNavigateHome }: { onNavigateHome: () => void }) 
         <h2 id="get-api-key" className="mt-10 flex scroll-mt-24 items-center gap-2 text-xl font-bold"><KeyRound size={20} /> 1. Get a free API key</h2>
         <p className="mt-2 text-slate-700">
           Create your account, set a password, and verify your email with the 6-digit code we send you — then your key is issued. One key per email,
-          500 requests/day. Keys can be revoked if the bank is bulk-scraped or attribution is removed.
+          5,000 requests/day. Keys can be revoked if the bank is bulk-scraped or attribution is removed.
           Sign in to the dashboard anytime to view usage, regenerate or revoke your key. Lost access or need a higher limit? Email <a className="font-semibold text-blue-600" href={`mailto:${CONTACT_EMAIL}?subject=MCQ%20API%20key%20help`}>{CONTACT_EMAIL}</a>.
         </p>
         <div className="grid min-w-0 gap-6 lg:grid-cols-[1.05fr_.95fr]">
@@ -273,7 +273,7 @@ const data = await res.json();
 
         <h2 className="mt-10 flex items-center gap-2 text-xl font-bold"><Gauge size={20} /> 5. Limits &amp; rules</h2>
         <ul className="mt-2 list-disc space-y-1 pl-6 text-slate-700">
-          <li>Free tier: <strong>500 requests/day per key</strong>. Check <code>/v1/usage</code>; responses include <code>x-ratelimit-limit</code> and <code>x-ratelimit-remaining</code> headers.</li>
+          <li>Free tier: <strong>5,000 requests/day per key</strong> and <strong>50,000 MCQ records/day per key</strong>. Check <code>/v1/usage</code>; responses include <code>x-ratelimit-limit</code> and <code>x-ratelimit-remaining</code> headers.</li>
           <li>Attribution is required: visible “Powered by MIHORA” credit linking to study.mihora.tech on every page/app using the data.</li>
           <li>No bulk downloading or redistributing the full MCQ bank, and no reselling the raw data.</li>
           <li>MCQ wording is served exactly as stored on MIHORA VU Study — please report any wrong answer to {CONTACT_EMAIL}.</li>
