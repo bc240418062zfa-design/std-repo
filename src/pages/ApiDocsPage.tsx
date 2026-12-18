@@ -14,14 +14,24 @@ const ENDPOINTS: [string, string, string][] = [
   ['POST', '/v1/auth/login', 'Dashboard sign-in with email + password.'],
   ['GET', '/v1/health', 'API status. No key needed.'],
   ['GET', '/v1/catalog', 'Discovery: every subject + per-term counts + extraction examples.'],
-  ['GET', '/v1/quiz?term=midterm&count=10', 'Mixed quiz from ALL subjects.'],
+  ['GET', '/v1/quiz?term=midterm&count=10', 'Mixed quiz from ALL subjects. count default 10, max 50; term default midterm.'],
   ['GET', '/v1/subjects', 'All 435 subjects with midterm/finalterm MCQ counts.'],
   ['GET', '/v1/subjects/{code}', 'One subject, e.g. /v1/subjects/CS201.'],
-  ['GET', '/v1/subjects/{code}/mcqs?term=midterm&page=1&per_page=50', 'MCQs page by page. term = midterm | finalterm, per_page max 100.'],
-  ['GET', '/v1/subjects/{code}/quiz?term=midterm&count=10', 'Random quiz questions. count max 50.'],
-  ['GET', '/v1/search?q=computer&subject=CS201', 'Search questions inside one subject.'],
+  ['GET', '/v1/subjects/{code}/mcqs?term=midterm&page=1&per_page=50', 'MCQs page by page. term = midterm | finalterm (default midterm), page default 1, per_page default 50, max 100.'],
+  ['GET', '/v1/subjects/{code}/quiz?term=midterm&count=10', 'Random quiz questions for one subject. count default 28, max 50; term default midterm.'],
+  ['GET', '/v1/search?q=computer&subject=CS201', 'Search questions inside one subject. Both q and subject are required (no global search yet); page default 1, per_page default 50, max 50.'],
   ['GET', '/v1/usage', 'Your key usage today and remaining quota.'],
   ['GET', '/widget.js', 'Embeddable quiz widget script (see below).'],
+];
+
+const ERRORS: [string, string, string][] = [
+  ['400', 'Bad request', 'Invalid or missing parameter — e.g. term other than midterm/finalterm, count outside 1–50, per_page over the max, or /v1/search without both q and subject. The error message names the parameter; fix it and retry.'],
+  ['401', 'Unauthorized', 'API key missing, invalid or revoked. Send a valid key in the x-api-key header (or Authorization: Bearer YOUR_API_KEY). Get or regenerate a key above / in the dashboard.'],
+  ['403', 'Forbidden', 'Key suspended, or a sign-in/signup request from a disallowed origin (account actions only work from study.mihora.tech/api/). Email hr@mihora.tech if your key is suspended.'],
+  ['404', 'Not found', 'Unknown endpoint, unknown subject code, or no MCQs for that subject/term. Check the code against /v1/catalog.'],
+  ['410', 'Gone', 'Old instant-signup endpoint (/v1/signup) is closed. Create your account with email verification on this page instead.'],
+  ['415', 'Unsupported media type', 'POST body was not JSON. Send Content-Type: application/json with a JSON body.'],
+  ['429', 'Too many requests', 'Rate limit hit: 60 requests/minute per key, 5,000 requests/day per key, or 50,000 MCQ records/day per key. Wait for the Retry-After header (seconds) before retrying; daily limits reset at midnight UTC.'],
 ];
 
 const Code = ({ children }: { children: string }) => (
@@ -201,7 +211,7 @@ export function ApiDocsPage({ onNavigateHome }: { onNavigateHome: () => void }) 
 
         <h2 id="get-api-key" className="mt-10 flex scroll-mt-24 items-center gap-2 text-xl font-bold"><KeyRound size={20} /> 1. Get a free API key</h2>
         <p className="mt-2 text-slate-700">
-          Create your account, set a password, and verify your email with the 6-digit code we send you — then your key is issued. One key per email,
+          Create your account (password optional — for dashboard sign-in) and verify your email with the 6-digit code we send you — then your key is issued. One key per email,
           5,000 requests/day. Keys can be revoked if the bank is bulk-scraped or attribution is removed.
           Sign in to the dashboard anytime to view usage, regenerate or revoke your key. Lost access or need a higher limit? Email <a className="font-semibold text-blue-600" href={`mailto:${CONTACT_EMAIL}?subject=MCQ%20API%20key%20help`}>{CONTACT_EMAIL}</a>.
         </p>
@@ -215,7 +225,7 @@ export function ApiDocsPage({ onNavigateHome }: { onNavigateHome: () => void }) 
 
 // or call the API directly
 const res = await fetch(
-  '…/v1/subjects/CS201/quiz?term=midterm&count=10',
+  '${API}/v1/subjects/CS201/quiz?term=midterm&count=10',
   { headers: { 'x-api-key': 'YOUR_API_KEY' } });`}</pre></div>
             <div className="mt-4 grid gap-3">
               {[
@@ -242,6 +252,21 @@ const res = await fetch(
 const data = await res.json();
 // data.mcqs -> [{ number, topic, question, options, correctIndex, unit }]
 // data.attribution -> { source: 'MIHORA VU Study', url: 'https://study.mihora.tech' }`}</Code></div>
+
+        <h3 className="mt-8 flex items-center gap-2 text-lg font-bold"><Package size={18} /> Or use the npm package</h3>
+        <p className="mt-2 text-slate-700">
+          <a className="font-semibold text-blue-600 underline" href="https://www.npmjs.com/package/mihora-mcq" target="_blank" rel="noopener">mihora-mcq on npm</a> — a small client + widget embed helper (Node 18+ / browser):
+        </p>
+        <div className="mt-3"><Code>{`npm install mihora-mcq`}</Code></div>
+        <div className="mt-3"><Code>{`import { createClient, embedWidget } from 'mihora-mcq';
+
+const api = createClient('YOUR_API_KEY');
+const quiz = await api.quiz('CS201', { term: 'midterm', count: 10 });
+console.log(quiz.mcqs, quiz.attribution);
+// also: api.subjects() · api.mcqs('CS201') · api.search('pointer', 'CS201') · api.usage()
+
+// Browser: inject the embeddable widget instead
+embedWidget({ apiKey: 'YOUR_API_KEY', subject: 'CS201', term: 'midterm', count: 10 });`}</Code></div>
 
         <h2 className="mt-10 text-xl font-bold">3. Endpoints</h2>
         <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200">
@@ -273,11 +298,22 @@ const data = await res.json();
 
         <h2 className="mt-10 flex items-center gap-2 text-xl font-bold"><Gauge size={20} /> 5. Limits &amp; rules</h2>
         <ul className="mt-2 list-disc space-y-1 pl-6 text-slate-700">
-          <li>Free tier: <strong>5,000 requests/day per key</strong> and <strong>50,000 MCQ records/day per key</strong>. Check <code>/v1/usage</code>; responses include <code>x-ratelimit-limit</code> and <code>x-ratelimit-remaining</code> headers.</li>
+          <li>Free tier: <strong>5,000 requests/day per key</strong>, <strong>60 requests/minute per key</strong> and <strong>50,000 MCQ records/day per key</strong> (daily limits reset at midnight UTC). Check <code>/v1/usage</code>; responses include <code>x-ratelimit-limit</code>, <code>x-ratelimit-remaining</code>, <code>x-ratelimit-minute-remaining</code>, <code>x-records-limit</code> and <code>x-records-remaining</code> headers.</li>
           <li>Attribution is required: visible “Powered by MIHORA” credit linking to study.mihora.tech on every page/app using the data.</li>
           <li>No bulk downloading or redistributing the full MCQ bank, and no reselling the raw data.</li>
           <li>MCQ wording is served exactly as stored on MIHORA VU Study — please report any wrong answer to {CONTACT_EMAIL}.</li>
         </ul>
+
+        <h2 className="mt-10 text-xl font-bold">6. Error codes</h2>
+        <p className="mt-2 text-slate-700">Errors return JSON like <code className="rounded bg-slate-100 px-1">{'{ "error": "…" }'}</code> with an attribution block. On <strong>429</strong>, respect the <code className="rounded bg-slate-100 px-1">Retry-After</code> header (seconds to wait) instead of retrying immediately.</p>
+        <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200">
+          <table className="w-full min-w-[560px] text-left text-sm">
+            <thead className="bg-slate-50"><tr><th className="p-3">Status</th><th className="p-3">Meaning</th><th className="p-3">What to do</th></tr></thead>
+            <tbody>{ERRORS.map(([c, m, d]) => (
+              <tr key={c} className="border-t border-slate-100"><td className="p-3 font-semibold">{c}</td><td className="p-3 font-semibold">{m}</td><td className="p-3 text-slate-600">{d}</td></tr>
+            ))}</tbody>
+          </table>
+        </div>
 
         <button onClick={onNavigateHome} className="mt-10 inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 font-semibold text-white">
           Practice MCQs on MIHORA <ArrowRight size={16} />
