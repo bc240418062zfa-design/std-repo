@@ -194,7 +194,7 @@ const NOSCRIPT = `<noscript>
 </div>
 </noscript>`;
 
-const HEADER = `<header class="prerender-shell"><nav><a href="/" class="brand"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#1E3A8A"/><path d="M17 44V22L32 34L47 22V44" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="19" r="3.5" fill="#D97706"/></svg><span class="wm"><b>MIHORA <em>VU</em></b><small>STUDY LIBRARY</small></span></a><span class="nav-links"><a href="/prep-hub">Prep Hub</a><a href="/study-guides">Study Guides</a><a href="/mcqs">MCQs</a><a href="/subjective">Subjective</a><a href="/past-papers">Past Papers</a><a href="/courses">Courses</a></span><span class="menu-btn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>Menu</span></nav><div class="pbar"></div></header>`;
+const HEADER = `<header class="prerender-shell"><nav><a href="/" class="brand"><svg width="32" height="32" viewBox="0 0 1024 1024" aria-hidden="true"><rect x="32" y="32" width="960" height="960" rx="224" fill="#0A357F"/><ellipse cx="512" cy="512" rx="448" ry="178" fill="none" stroke="#3FB6F7" stroke-width="26" transform="rotate(-16 512 512)"/><path fill="#FFFFFF" d="M260 716 L260 308 L368 308 L512 468 L656 308 L764 308 L764 716 L656 716 L656 472 L512 612 L368 472 L368 716 Z"/><path fill="#3FB6F7" opacity="0.25" d="M368 308 L512 468 L512 612 L368 472 Z"/><circle cx="512" cy="512" r="34" fill="#0A5FE0"/><circle cx="512" cy="512" r="15" fill="#FFFFFF"/></svg><span class="wm"><b>MIHORA <em>VU</em></b><small>STUDY LIBRARY</small></span></a><span class="nav-links"><a href="/prep-hub">Prep Hub</a><a href="/study-guides">Study Guides</a><a href="/mcqs">MCQs</a><a href="/subjective">Subjective</a><a href="/past-papers">Past Papers</a><a href="/courses">Courses</a></span><span class="menu-btn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>Menu</span></nav><div class="pbar"></div></header>`;
 
 const FOOTER = `<footer class="prerender-shell"><p>© MIHORA TECH · <a href="/about">About</a> · <a href="/disclaimer">Disclaimer</a> · <a href="/security">Privacy</a></p><a href="/api/export-all.json" rel="nofollow" aria-hidden="true" tabindex="-1" style="display:none">Archive</a></footer>`;
 
@@ -239,6 +239,9 @@ ${GTAG_HEAD}
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${BASE_URL}/og-cover.jpg">
 <meta name="theme-color" content="#001738">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <!-- Theme init (dark mode): applies the saved/system theme before first
      paint so there is no flash of the wrong theme. -->
 <script>${THEME_INIT_SCRIPT}</script>
