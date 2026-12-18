@@ -46,6 +46,9 @@
 - **24-Hour Assignment Grace Period**: VULMS provides an automatic 24-hour grace window after every assignment due date with zero marks deduction.
 - **Turnitin Originality Ceiling**: Submissions must remain strictly under 19% similarity to avoid automated zero marks.
 
+## Student Offers
+- [Student Discounts & Free Tools](https://study.mihora.tech/student-offers): 589 student offers across 15 categories — free software, AI tools, GitHub Student Pack offers, design apps, cloud hosting, learning, shopping and travel discounts claimable with a student email or ID on each provider's official website. Offer data last updated 14 December 2026 using the independent third-party directory studentoffers.co, which is not operated by MIHORA VU; always verify price and eligibility on the official provider site.
+
 ## Developer API
 - [VU MCQ API](https://study.mihora.tech/api/): Free Virtual University MCQ API + embeddable quiz widget — 269,224 MCQs, 435 subjects. One journey: sign up with email, verify OTP, set password, free API key (500 requests/day) issued instantly; manage/regenerate/revoke in the dashboard.
 
