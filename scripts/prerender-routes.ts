@@ -632,14 +632,35 @@ const ROUTES: RouteSEO[] = [
       <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
         <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">VU MCQ API — Free for Every VU Student</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
-          269,224 Virtual University MCQs across 435 subjects (midterm + finalterm) through a free API and an embeddable quiz widget. One journey: sign up with your email, verify the OTP code we send you, set a password, and your free API key (5,000 requests/day) is issued instantly. Manage, regenerate or revoke it anytime from the dashboard.
+          269,224 Virtual University MCQs across 435 subjects (midterm + finalterm) through a free API and an embeddable quiz widget. One journey: sign up with your email, verify the OTP code we send you (password optional), and your free API key (5,000 requests/day) is issued instantly. Manage, regenerate or revoke it anytime from the dashboard.
         </p>
         <p style="margin-top: 1rem;">
           <a href="/api/" style="display: inline-block; padding: 0.8rem 1.4rem; background: #1d4ed8; color: #ffffff; font-weight: 800; text-decoration: none; border-radius: 12px;">Get a Free API Key — Sign Up</a>
           <a href="/api/dashboard/" style="display: inline-block; padding: 0.8rem 1.4rem; background: #eff6ff; color: #1d4ed8; font-weight: 800; text-decoration: none; border-radius: 12px; border: 1px solid #bfdbfe;">API Dashboard — Sign In / Manage Key</a>
         </p>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Embed a quiz in one line</h2>
-        <p style="color: #475569; line-height: 1.6;">Add the widget script tag with your API key and subject code — an interactive quiz with answer reveal, score and retry renders on your page, with Powered by MIHORA credit built in. Full endpoint reference, npm package (mihora-mcq) and examples are on this page.</p>
+        <p style="color: #475569; line-height: 1.6;">Add the widget script tag with your API key — an interactive quiz with answer reveal, score and retry renders on your page, with access to all 435 subjects and Powered by MIHORA credit built in. Optional data-subject starts on one subject; data-term is midterm/finalterm, data-count up to 50.</p>
+        <pre style="overflow-x: auto; background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 12px; font-size: 0.85rem; line-height: 1.6;">&lt;script src="https://mihora-mcq-api.hr-5aa.workers.dev/widget.js"
+  data-api-key="YOUR_API_KEY"
+  data-term="midterm"
+  data-count="10"&gt;&lt;/script&gt;</pre>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Free tier limits</h2>
+        <p style="color: #475569; line-height: 1.6;">5,000 requests/day per key, 60 requests/minute per key and 50,000 MCQ records/day per key (daily limits reset at midnight UTC). Send your key in the x-api-key header. Base URL: https://mihora-mcq-api.hr-5aa.workers.dev — check /v1/usage for your remaining quota; on HTTP 429 wait for the Retry-After header.</p>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Endpoints</h2>
+        <ul style="color: #475569; line-height: 1.8;">
+          <li><code>GET /v1/health</code> — API status, no key needed</li>
+          <li><code>GET /v1/catalog</code> — every subject with per-term MCQ counts</li>
+          <li><code>GET /v1/subjects</code> — all 435 subjects with midterm/finalterm counts</li>
+          <li><code>GET /v1/quiz?term=midterm&amp;count=10</code> — mixed quiz from all subjects (count default 10, max 50)</li>
+          <li><code>GET /v1/subjects/{code}/quiz?term=midterm&amp;count=10</code> — random quiz for one subject (count default 28, max 50)</li>
+          <li><code>GET /v1/subjects/{code}/mcqs?term=midterm&amp;page=1&amp;per_page=50</code> — MCQs page by page (per_page max 100)</li>
+          <li><code>GET /v1/search?q=computer&amp;subject=CS201</code> — search inside one subject (both q and subject required)</li>
+          <li><code>GET /v1/usage</code> — your key usage today and remaining quota</li>
+          <li><code>GET /widget.js</code> — embeddable quiz widget script</li>
+        </ul>
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">npm package</h2>
+        <p style="color: #475569; line-height: 1.6;"><code>npm install mihora-mcq</code> — client + widget embed helper: <a href="https://www.npmjs.com/package/mihora-mcq" style="color: #1d4ed8; font-weight: 700;">mihora-mcq on npm</a>. Example: <code>const api = createClient('YOUR_API_KEY'); const quiz = await api.quiz('CS201', { term: 'midterm', count: 10 });</code></p>
+        <p style="color: #475569; line-height: 1.6;">Sign up free on this page: create your account (website, use case and password are optional), verify the 6-digit email code, and your API key is issued instantly. Attribution required: visible Powered by MIHORA credit linking to study.mihora.tech.</p>
         <p style="color: #475569; line-height: 1.6;">Also free on MIHORA VU: <a href="/mcqs/" style="color: #1d4ed8; font-weight: 700;">Demo Exam — 269,224 MCQs</a> · <a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a> · <a href="/courses/" style="color: #1d4ed8; font-weight: 700;">All Courses</a></p>
       </div>
     `
