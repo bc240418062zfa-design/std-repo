@@ -2476,6 +2476,17 @@ export default function App() {
                         icon: <FileText className="w-5 h-5 text-emerald-700" />,
                         iconBg: 'bg-emerald-50 border-emerald-200/70',
                         onClick: () => handleNavigate('assignment-guide')
+                      },
+                      {
+                        kicker: 'STUDENT OFFERS · FREE TOOLS',
+                        title: 'Student Offers & Discounts',
+                        stat: '589 Offers · 15 Categories',
+                        desc: 'Free software, AI tools, design apps, cloud hosting, shopping and travel discounts students can claim with a student email or ID.',
+                        cta: 'Browse Student Offers',
+                        href: '/student-offers',
+                        icon: <GraduationCap className="w-5 h-5 text-emerald-700" />,
+                        iconBg: 'bg-emerald-50 border-emerald-200/70',
+                        onClick: () => handleNavigate('student-offers')
                       }
                     ].map((bank) => (
                       <article

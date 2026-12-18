@@ -368,6 +368,7 @@ const fullHtml = `<!doctype html>
           <a href="/prep-hub" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Midterms</a>
           <a href="/past-papers" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Final Term</a>
           <a href="/vu-handouts-pdf" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Handouts</a>
+          <a href="/student-offers" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Student Offers — 589 Free Tools &amp; Discounts</a>
         </div>
 
         <!-- Hero studio dock (prerendered from Hero.tsx) -->
@@ -514,6 +515,7 @@ const fullHtml = `<!doctype html>
           <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> ·
           <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> ·
           <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a> ·
+          <a href="/student-offers" style="color: #cbd5e1; text-decoration: none;">Student Offers</a> ·
           <a href="/api/" style="color: #cbd5e1; text-decoration: none;">VU MCQ API — Free Key</a>
         </p>
         <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">

@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
 import { BadgePercent, ExternalLink, Search, GraduationCap, ShieldCheck, HelpCircle } from 'lucide-react';
-import { CelestialPageHeader } from '../components/CelestialBackdrop';
 import { NextSteps, youtubeNextStep } from '../components/Retention';
 import { STUDENT_OFFERS, STUDENT_OFFER_CATEGORIES, STUDENT_OFFERS_SYNCED } from '../data/studentOffers';
 
@@ -10,7 +9,7 @@ const FAQS: [string, string][] = [
   ['What are student discounts?', 'Many software, AI, design, shopping and travel companies give students free or heavily discounted plans. You usually verify with a student email address (such as your university .edu email) or a student ID, then claim the offer on the official website.'],
   ['Can Virtual University students claim these offers?', 'Yes, many of these offers accept students from Pakistan and worldwide. Each offer has its own eligibility rules, so check the official claim page — some accept a university email, others ask for a student ID card or enrolment proof.'],
   ['Are these offers really free?', 'Some are completely free for students, others are discounts (for example 50% off). The offer text on each card says what you get. Always confirm the final price on the official website before paying anything.'],
-  ['Do offers expire or change?', 'Yes. Companies change pricing and eligibility from time to time. This page was last synced on ' + STUDENT_OFFERS_SYNCED + ' from studentoffers.co. If an offer looks different on the official site, the official site is correct.'],
+  ['Do offers expire or change?', 'Yes. Companies change pricing and eligibility from time to time. Offer data on this page was last updated on ' + STUDENT_OFFERS_SYNCED + ' using the independent third-party directory studentoffers.co, which is not operated by MIHORA VU. If an offer looks different on the official site, the official site is correct.'],
   ['Is MIHORA VU selling anything here?', 'No. MIHORA VU is a free study library. These are external offers from their official providers; clicking Claim takes you to the provider\u2019s own website. We do not take payment or your password — never enter your VU LMS password on any offer site.']
 ];
 
@@ -31,14 +30,13 @@ export const StudentOffersPage: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
-      <CelestialPageHeader
-        kickerIcon={<BadgePercent className="w-4 h-4" />}
-        kickerText="Student Offers"
-        title="Student Discounts & Free Tools for VU Students"
-        description={`${STUDENT_OFFERS.length} verified student offers in one place — free software, AI tools, design apps, shopping and travel discounts you can claim with your student email. Last synced ${STUDENT_OFFERS_SYNCED} from studentoffers.co.`}
-      />
+      <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-9">
+        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-700"><BadgePercent className="w-4 h-4" /> Student Offers</p>
+        <h1 className="mt-3 text-2xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl">Student Discounts &amp; Free Tools for VU Students</h1>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">{STUDENT_OFFERS.length} student offers in one place — free software, AI tools, design apps, shopping and travel discounts you can claim with your student email. Offer data last updated {STUDENT_OFFERS_SYNCED} using the independent third-party directory studentoffers.co, which is not operated by MIHORA VU.</p>
+      </section>
 
-      <section data-reveal-stagger className="grid gap-4 sm:grid-cols-3">
+      <section className="grid gap-4 sm:grid-cols-3">
         <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
           <GraduationCap className="w-6 h-6 text-blue-700" />
           <h2 className="mt-2 font-bold text-slate-900">How it works</h2>
@@ -56,7 +54,7 @@ export const StudentOffersPage: React.FC = () => {
         </div>
       </section>
 
-      <section aria-label="Search student offers" className="space-y-4">
+      <section aria-label="Search student offers" className="relative z-10 space-y-4">
         <div className="relative">
           <Search className="pointer-events-none absolute left-4 top-1/2 w-5 h-5 -translate-y-1/2 text-slate-400" />
           <input
@@ -107,7 +105,7 @@ export const StudentOffersPage: React.FC = () => {
               <p className="mt-3 font-semibold leading-6 text-blue-800">{o.offer}</p>
               {o.desc && <p className="mt-1 text-sm leading-6 text-slate-600">{o.desc}</p>}
               <div className="mt-3 flex flex-wrap gap-1.5">
-                {o.verified && <span className="rounded-lg bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-700">✓ {o.verified}</span>}
+                {o.verified && <span className={`rounded-lg px-2 py-0.5 text-xs font-bold ${o.verified === 'Verified' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'}`}>{o.verified === 'Verified' ? '✓ Verified' : o.verified}</span>}
                 {o.github && <span className="rounded-lg bg-slate-900 px-2 py-0.5 text-xs font-bold text-white">GitHub Student Pack</span>}
                 {o.urgency && <span className="rounded-lg bg-amber-50 px-2 py-0.5 text-xs font-bold text-amber-700">{o.urgency}</span>}
                 {o.tags.map((t) => <span key={t} className="rounded-lg bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">{t}</span>)}
@@ -126,7 +124,9 @@ export const StudentOffersPage: React.FC = () => {
                   <a href={o.claim} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-blue-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-blue-800">
                     Claim offer <ExternalLink className="w-4 h-4" />
                   </a>
-                ) : null}
+                ) : (
+                  <span className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-amber-50 px-4 py-2 text-center text-sm font-bold text-amber-800">Claim link unavailable — check provider site</span>
+                )}
                 {o.slug && (
                   <a href={`https://www.studentoffers.co/offer/${o.slug}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-slate-100 px-4 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-200">
                     Details
@@ -161,7 +161,7 @@ export const StudentOffersPage: React.FC = () => {
         </p>
       </section>
 
-      <section data-reveal aria-label="Student offers frequently asked questions" className="space-y-4">
+      <section aria-label="Student offers frequently asked questions" className="space-y-4">
         <h2 className="flex items-center gap-2 text-2xl font-black text-slate-900">
           <HelpCircle className="w-6 h-6 text-blue-700" /> Student Offers — FAQs
         </h2>
@@ -174,7 +174,7 @@ export const StudentOffersPage: React.FC = () => {
           ))}
         </div>
         <p className="text-sm leading-6 text-slate-500">
-          Offers synced from <a href="https://www.studentoffers.co/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">studentoffers.co</a> on {STUDENT_OFFERS_SYNCED}. Offers change — always verify price and eligibility on the official provider website before claiming or paying.
+          Offer data last updated {STUDENT_OFFERS_SYNCED} using the independent third-party directory <a href="https://www.studentoffers.co/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">studentoffers.co</a> (not operated by MIHORA VU). Offers change — always verify price and eligibility on the official provider website before claiming or paying.
         </p>
       </section>
       <NextSteps

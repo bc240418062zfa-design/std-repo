@@ -240,7 +240,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       href: '/student-offers',
       icon: <BadgePercent className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />,
       title: 'Student Offers',
-      desc: '592 free tools & student discounts'
+      desc: '589 free tools & student discounts'
     }
   ];
 
@@ -859,7 +859,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <BadgePercent className="w-4 h-4 text-emerald-700 shrink-0" />
                       <span>Student Offers</span>
                     </span>
-                    <span className="text-xs font-mono text-slate-500 tabular-nums">592 offers</span>
+                    <span className="text-xs font-mono text-slate-500 tabular-nums">589 offers</span>
                   </a>
                 </div>
 

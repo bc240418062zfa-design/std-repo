@@ -193,13 +193,14 @@ function demoExamBannerHtml(courseCode: string, term: 'midterm' | 'finalterm'): 
         </section>`;
 }
 
-// Student Offers prerender body: intro + every category with its top offers
-// (name + offer + claim link) so crawlers see real content, not a shell.
+// Student Offers prerender body: intro + EVERY offer in every category
+// (name + offer + claim link, or an honest unavailable marking) so
+// crawlers see the complete directory, not a shell.
 const escOffer = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const studentOffersHtml = STUDENT_OFFER_CATEGORIES.map((cat) => {
   const items = STUDENT_OFFERS.filter((o) => o.cat === cat);
-  const top = items.slice(0, 12).map((o) =>
-    `<li><strong>${escOffer(o.name)}</strong> — ${escOffer(o.offer)}${o.claim ? ` <a href="${escOffer(o.claim)}" rel="noopener noreferrer" style="color: #1d4ed8; font-weight: 700;">Claim</a>` : ''}</li>`
+  const top = items.map((o) =>
+    `<li><strong>${escOffer(o.name)}</strong> — ${escOffer(o.offer)}${o.claim ? ` <a href="${escOffer(o.claim)}" rel="noopener noreferrer" style="color: #1d4ed8; font-weight: 700;">Claim</a>` : ' <span style="color: #92400e; font-weight: 700;">Claim link unavailable — check provider site</span>'}</li>`
   ).join('');
   return `<h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">${escOffer(cat)} student discounts (${items.length} offers)</h2><ul style="color: #475569; line-height: 1.7;">${top}</ul>`;
 }).join('');
@@ -207,7 +208,7 @@ const STUDENT_OFFERS_FAQS: [string, string][] = [
   ['What are student discounts?', 'Many software, AI, design, shopping and travel companies give students free or heavily discounted plans. You usually verify with a student email address (such as your university .edu email) or a student ID, then claim the offer on the official website.'],
   ['Can Virtual University students claim these offers?', 'Yes, many of these offers accept students from Pakistan and worldwide. Each offer has its own eligibility rules, so check the official claim page.'],
   ['Are these offers really free?', 'Some are completely free for students, others are discounts. The offer text on each card says what you get. Always confirm the final price on the official website before paying anything.'],
-  ['Do offers expire or change?', 'Yes. Companies change pricing and eligibility from time to time. This page was last synced on ' + STUDENT_OFFERS_SYNCED + ' from studentoffers.co. If an offer looks different on the official site, the official site is correct.']
+  ['Do offers expire or change?', 'Yes. Companies change pricing and eligibility from time to time. Offer data on this page was last updated on ' + STUDENT_OFFERS_SYNCED + ' using the independent third-party directory studentoffers.co, which is not operated by MIHORA VU. If an offer looks different on the official site, the official site is correct.']
 ];
 
 
@@ -287,6 +288,7 @@ const ROUTES: RouteSEO[] = [
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
           Read complete solved Midterm &amp; Finalterm Important MCQs (verified answer keys) and Midterm Important Subjective Q&amp;As directly on-page across ${groupedMidtermCourses.length} Virtual University courses — midterm and finalterm packs listed separately below.
         </p>
+        <p style="color: #475569; line-height: 1.6;">Also free for students: <a href="/student-offers" style="color: #1d4ed8; font-weight: 700;">Student Offers &amp; Discounts — ${STUDENT_OFFERS.length} free tools and student discounts</a>.</p>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Midterm Packs — ${midtermHubPacks} packs · ${midtermHubCourses.length} courses · ${midtermHubQuestions.toLocaleString()} questions</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; margin-top: 1.25rem;">
           ${midtermHubCourses.map((c) => {
@@ -903,29 +905,49 @@ const ROUTES: RouteSEO[] = [
     `
   },
 
-  // 8B. Student Offers — student discounts directory (592 offers, synced
-  // from studentoffers.co public API 14 Dec 2026; user decision: one blog
+  // 8B. Student Offers — student discounts directory (589 unique offers, data
+  // updated 14 Dec 2026 using the independent third-party directory studentoffers.co; user decision: one blog
   // page with all information).
   {
     path: 'student-offers',
-    title: 'Student Discounts 2026 — 592 Free Software, AI Tools & .edu Email Offers | MIHORA VU',
-    description: '592 verified student discounts in one place: free software, AI tools, GitHub Student Pack offers, design apps, cloud hosting and shopping discounts claimable with your student (.edu) email. For VU and all students.',
+    title: 'Student Discounts 2026 — 589 Free Software, AI Tools & .edu Email Offers | MIHORA VU',
+    description: '589 student discounts in one place: free software, AI tools, GitHub Student Pack offers, design apps, cloud hosting and shopping discounts claimable with your student (.edu) email. For VU and all students.',
     canonical: 'https://study.mihora.tech/student-offers',
     keywords: 'student discounts, student offers, free software for students, ai tools for students, github student developer pack, edu email offers, student discount pakistan, vu student offers, free tools for students, notion student discount, spotify student discount, mihora vu',
-    extraJsonLd: {
-      "@type": "FAQPage",
-      "@id": "https://study.mihora.tech/student-offers#faq",
-      "mainEntity": STUDENT_OFFERS_FAQS.map(([q, a]) => ({
-        "@type": "Question",
-        "name": q,
-        "acceptedAnswer": { "@type": "Answer", "text": a }
-      }))
-    },
+    extraJsonLd: [
+      {
+        "@type": "ItemList",
+        "@id": "https://study.mihora.tech/student-offers#offers",
+        "name": "Student Discounts & Free Tools Directory",
+        "description": `${STUDENT_OFFERS.length} student offers across ${STUDENT_OFFER_CATEGORIES.length} categories, claimable with a student email or ID on each provider's official website.`,
+        "numberOfItems": STUDENT_OFFERS.length,
+        "itemListElement": STUDENT_OFFERS.map((o, i) => ({
+          "@type": "ListItem",
+          "position": i + 1,
+          "item": {
+            "@type": "Offer",
+            "name": `${o.name} — ${o.offer}`,
+            "description": o.desc || o.offer,
+            "category": o.cat,
+            ...(o.claim ? { "url": o.claim } : {})
+          }
+        }))
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://study.mihora.tech/student-offers#faq",
+        "mainEntity": STUDENT_OFFERS_FAQS.map(([q, a]) => ({
+          "@type": "Question",
+          "name": q,
+          "acceptedAnswer": { "@type": "Answer", "text": a }
+        }))
+      }
+    ],
     preRenderedHtml: `
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
         <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">Student Discounts 2026 — ${STUDENT_OFFERS.length} Free Software, AI Tools &amp; .edu Email Offers</h1>
         <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
-          ${STUDENT_OFFERS.length} verified student offers in one place for Virtual University and all students: free software, AI tools, GitHub Student Developer Pack offers, design apps, cloud hosting, learning platforms, shopping and travel discounts. Claim each offer on the official provider website with your student email or ID. Last synced ${STUDENT_OFFERS_SYNCED} from studentoffers.co — offers change, so always verify on the official site.
+          ${STUDENT_OFFERS.length} student offers in one place for Virtual University and all students: free software, AI tools, GitHub Student Developer Pack offers, design apps, cloud hosting, learning platforms, shopping and travel discounts. Claim each offer on the official provider website with your student email or ID. Offer data last updated ${STUDENT_OFFERS_SYNCED} using the independent third-party directory studentoffers.co, which is not operated by MIHORA VU — offers change, so always verify on the official site.
         </p>
         <p style="margin-top: 1rem; color: #475569;">
           Also free on MIHORA VU: <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam — 269,224 MCQs</a> · <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a> · <a href="/handbook" style="color: #1d4ed8; font-weight: 700;">VU Handbook</a> · <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All 455 Courses</a>
@@ -2400,6 +2422,9 @@ ${midtermUrlEntries.join('\n')}
 - **VU 20% Two-Half Passing Rule**: Students must achieve at least 20% marks in the First Half (Quizzes, Assignments, GDBs, Midterm combined) AND independently at least 20% in the Finalterm exam paper.
 - **24-Hour Assignment Grace Period**: VULMS provides an automatic 24-hour grace window after every assignment due date with zero marks deduction.
 - **Turnitin Originality Ceiling**: Submissions must remain strictly under 19% similarity to avoid automated zero marks.
+
+## Student Offers
+- [Student Discounts & Free Tools](https://study.mihora.tech/student-offers): ${STUDENT_OFFERS.length} student offers across ${STUDENT_OFFER_CATEGORIES.length} categories — free software, AI tools, GitHub Student Pack offers, design apps, cloud hosting, learning, shopping and travel discounts claimable with a student email or ID on each provider's official website. Offer data last updated ${STUDENT_OFFERS_SYNCED} using the independent third-party directory studentoffers.co, which is not operated by MIHORA VU; always verify price and eligibility on the official provider site.
 
 ## Developer API
 - [VU MCQ API](https://study.mihora.tech/api/): Free Virtual University MCQ API + embeddable quiz widget — 269,224 MCQs, 435 subjects. One journey: sign up with email, verify OTP, set password, free API key (500 requests/day) issued instantly; manage/regenerate/revoke in the dashboard.

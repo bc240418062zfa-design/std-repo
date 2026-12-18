@@ -56,6 +56,9 @@
 - [VU Midterm Study Guides Hub](https://study.mihora.tech/study-guides): One midterm study guide per subject — scope, paper pattern, past-paper topics, videos and 1-day + 3-day study plans.
 - [Study Guides Sitemap](https://study.mihora.tech/sitemap-study-guides.xml): Complete index of all 391 guide pages.
 
+## Student Offers
+- [Student Discounts & Free Tools](https://study.mihora.tech/student-offers): 589 student offers across 15 categories — free software, AI tools, GitHub Student Pack offers, design apps, cloud hosting, learning, shopping and travel discounts claimable with a student email or ID on each provider's official website. Offer data last updated 14 December 2026 using the independent third-party directory studentoffers.co, which is not operated by MIHORA VU; always verify price and eligibility on the official provider site.
+
 ## Developer API
 - [VU MCQ API](https://study.mihora.tech/api/): Free Virtual University MCQ API + embeddable quiz widget — 269,224 MCQs, 435 subjects. Get a free API key (500 requests/day) by signing up with email OTP at https://study.mihora.tech/api/ and manage it in the dashboard.
 
