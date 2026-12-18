@@ -319,6 +319,81 @@ embedWidget({ apiKey: 'YOUR_API_KEY', subject: 'CS201', term: 'midterm', count: 
           </table>
         </div>
 
+
+        <h2 className="mt-10 text-xl font-bold">7. Copy-paste examples for every method</h2>
+        <p className="mt-2 text-slate-700">The same calls used in a real outside-developer test site. Replace <code className="rounded bg-slate-100 px-1">YOUR_API_KEY</code> with your key. Widget embed is in section 4 and MCQs pagination in section 2; everything else is below.</p>
+        <div className="mt-3"><Code>{`const API = '${API}';
+const KEY = 'YOUR_API_KEY';
+
+async function call(path) {
+  const res = await fetch(API + path, { headers: { 'x-api-key': KEY } });
+  const data = await res.json();
+  if (!res.ok) throw new Error(res.status + ': ' + (data.error || 'Request failed'));
+  return { data, remaining: res.headers.get('x-ratelimit-remaining') };
+}
+
+// Catalog — every subject + per-term counts (discovery)
+const catalog = await call('/v1/catalog');
+
+// Subjects — all 435 subjects with counts
+const subjects = await call('/v1/subjects');
+
+// Mixed quiz — random questions from ALL subjects
+const mixed = await call('/v1/quiz?term=midterm&count=5');
+
+// Subject quiz — random questions for one subject
+const subjectQuiz = await call('/v1/subjects/CS201/quiz?term=midterm&count=5');
+
+// Search — inside one subject (q and subject both required)
+const found = await call('/v1/search?q=computer&subject=CS201');
+
+// Usage — today's usage, remaining quota and rate headers
+const usage = await call('/v1/usage');
+console.log(usage.data, 'requests remaining:', usage.remaining);`}</Code></div>
+        <p className="mt-4 text-slate-700"><strong>Error handling:</strong> always check <code className="rounded bg-slate-100 px-1">res.ok</code> before using the data — errors come back as JSON with an <code className="rounded bg-slate-100 px-1">error</code> message (see section 6):</p>
+        <div className="mt-3"><Code>{`try {
+  const { data } = await call('/v1/subjects/CS201/quiz?term=midterm&count=5');
+  console.log(data.mcqs);
+} catch (err) {
+  // 401 invalid/revoked key · 404 unknown subject · 400 missing parameter · 429 rate limit
+  console.error(err.message);
+}`}</Code></div>
+
+
+        <h2 className="mt-10 text-xl font-bold">8. Building with AI? Copy-paste this prompt</h2>
+        <p className="mt-2 text-slate-700">Get your free key in section 1 above, then give this prompt to your AI coding assistant (ChatGPT, Claude, Cursor, Copilot…) with your key pasted in. It embeds everything for you — no manual setup:</p>
+        <div className="mt-3"><Code>{`Add the MIHORA MCQ API to my website/app. My API key is: YOUR_API_KEY
+
+Base URL: ${API}
+Send the key in the "x-api-key" header on every API call.
+
+What to build (pick what fits my site, default: widget + one quiz page):
+1. Widget (easiest, one tag, ready-made UI with all 435 subjects):
+   <script src="${API}/widget.js" data-api-key="YOUR_API_KEY" data-term="midterm" data-count="10"></script>
+   Optional data-subject="CS201" starts on one subject.
+2. Or call the API directly:
+   GET /v1/catalog — every subject + per-term counts (discovery)
+   GET /v1/subjects — all 435 subjects with counts
+   GET /v1/quiz?term=midterm&count=5 — mixed quiz from all subjects
+   GET /v1/subjects/{code}/quiz?term=midterm&count=5 — subject quiz
+   GET /v1/subjects/{code}/mcqs?term=midterm&page=1&per_page=50 — MCQs page by page
+   GET /v1/search?q=computer&subject=CS201 — search inside one subject
+   GET /v1/usage — my usage and remaining quota
+
+Rules you must follow:
+- Do NOT break my existing UI, layout, styling or responsiveness. Match my site's design, fonts and colours; test at phone width (390px) and desktop.
+- Keep the "Powered by MIHORA" attribution visible, linking to https://study.mihora.tech — it is required by the API terms. Never remove or hide it.
+- Handle errors properly: check res.ok, show the JSON "error" message to the user, handle 401 (bad key), 404 (unknown subject), 400 (missing parameter) and 429 (rate limit — wait for the Retry-After header).
+- Limits: 5,000 requests/day, 60/minute and 50,000 MCQ records/day per key. Cache subject/catalog lists instead of refetching on every render; never bulk-download the whole bank.
+- Show loading and empty states. Never expose my key anywhere except the widget tag / x-api-key header, and never commit it to a public repo for server-side use.
+- MCQ wording must be shown exactly as the API returns it — do not rewrite questions or options.
+
+WhatsApp bots: a ready-made WhatsApp bot prompt is coming soon (not available yet). Until then, you can still build one with this API: interactive setup (subject menu, midterm/finalterm choice, one MCQ at a time with answer buttons/replies, score at the end) so it works just like a web app inside WhatsApp. Use /v1/subjects for the menu, /v1/subjects/{code}/quiz for questions, keep session state per user, respect the same limits and attribution.
+
+When done, tell me exactly which files you changed and how to test it.`}</Code></div>
+        <p className="mt-2 text-sm text-slate-600"><strong>WhatsApp bots — prompt coming soon:</strong> a ready-made WhatsApp bot prompt is on its way and not available yet. The same API can already power an interactive WhatsApp bot (subject menu, midterm/finalterm choice, one MCQ at a time with replies/buttons, final score — just like a web app inside WhatsApp), and the prompt above tells your AI how to build it.</p>
+        <p className="mt-2 text-sm text-slate-600">Tip: replace <code>YOUR_API_KEY</code> in both places before sending. Your AI does the rest — widget, quiz, search and error handling — without touching your design.</p>
+
         <button onClick={onNavigateHome} className="mt-10 inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 font-semibold text-white">
           Practice MCQs on MIHORA <ArrowRight size={16} />
         </button>
