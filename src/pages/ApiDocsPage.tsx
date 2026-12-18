@@ -388,7 +388,10 @@ Rules you must follow:
 - Show loading and empty states. Never expose my key anywhere except the widget tag / x-api-key header, and never commit it to a public repo for server-side use.
 - MCQ wording must be shown exactly as the API returns it — do not rewrite questions or options.
 
+WhatsApp bots too: this API is ready for WhatsApp bots — build an interactive setup (subject menu, midterm/finalterm choice, one MCQ at a time with answer buttons/replies, score at the end) so it works just like a web app inside WhatsApp. Use /v1/subjects for the menu, /v1/subjects/{code}/quiz for questions, keep session state per user, respect the same limits and attribution.
+
 When done, tell me exactly which files you changed and how to test it.`}</Code></div>
+        <p className="mt-2 text-sm text-slate-600"><strong>WhatsApp bots:</strong> the same API powers interactive WhatsApp bots — subject menu, midterm/finalterm choice, one MCQ at a time with replies/buttons and a final score, working just like a web app inside WhatsApp. The prompt above tells your AI to build it that way.</p>
         <p className="mt-2 text-sm text-slate-600">Tip: replace <code>YOUR_API_KEY</code> in both places before sending. Your AI does the rest — widget, quiz, search and error handling — without touching your design.</p>
 
         <button onClick={onNavigateHome} className="mt-10 inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 font-semibold text-white">
