@@ -640,12 +640,12 @@ const ROUTES: RouteSEO[] = [
         </p>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Embed a quiz in one line</h2>
         <p style="color: #475569; line-height: 1.6;">Add the widget script tag with your API key — an interactive quiz with answer reveal, score and retry renders on your page, with access to all 435 subjects and Powered by MIHORA credit built in. Optional data-subject starts on one subject; data-term is midterm/finalterm, data-count up to 50.</p>
-        <pre style="overflow-x: auto; background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 12px; font-size: 0.85rem; line-height: 1.6;">&lt;script src="https://mihora-mcq-api.hr-5aa.workers.dev/widget.js"
+        <pre style="overflow-x: auto; background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 12px; font-size: 0.85rem; line-height: 1.6;">&lt;script src="https://api.mihora.tech/widget.js"
   data-api-key="YOUR_API_KEY"
   data-term="midterm"
   data-count="10"&gt;&lt;/script&gt;</pre>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Free tier limits</h2>
-        <p style="color: #475569; line-height: 1.6;">5,000 requests/day per key, 60 requests/minute per key and 50,000 MCQ records/day per key (daily limits reset at midnight UTC). Send your key in the x-api-key header. Base URL: https://mihora-mcq-api.hr-5aa.workers.dev — check /v1/usage for your remaining quota; on HTTP 429 wait for the Retry-After header.</p>
+        <p style="color: #475569; line-height: 1.6;">5,000 requests/day per key, 60 requests/minute per key and 50,000 MCQ records/day per key (daily limits reset at midnight UTC). Send your key in the x-api-key header. Base URL: https://api.mihora.tech — check /v1/usage for your remaining quota; on HTTP 429 wait for the Retry-After header.</p>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Endpoints</h2>
         <ul style="color: #475569; line-height: 1.8;">
           <li><code>GET /v1/health</code> — API status, no key needed</li>

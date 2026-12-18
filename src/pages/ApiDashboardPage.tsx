@@ -5,7 +5,7 @@ import { ScrollReveal } from '../components/MotionPrimitives';
 // Masked inside the website (17 Dec 2026): students only ever see
 // study.mihora.tech/api/dashboard/ — this page talks to the MCQ API
 // backend, whose URL never appears in the page UI or in any link.
-const API = 'https://mihora-mcq-api.hr-5aa.workers.dev';
+const API = 'https://api.mihora.tech';
 const CONTACT_EMAIL = 'hr@mihora.tech';
 
 const inputCls = 'mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100';
@@ -38,14 +38,17 @@ function clearToken() {
 
 async function call(path: string, body?: unknown) {
   const token = getToken();
-  const res = await fetch(`${API}${path}`, {
-    method: body === undefined ? 'GET' : 'POST',
-    headers: {
-      'content-type': 'application/json',
-      ...(token ? { authorization: `Bearer ${token}` } : {}),
-    },
-    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${API}${path}`, {
+      method: body === undefined ? 'GET' : 'POST',
+      headers: {
+        'content-type': 'application/json',
+        ...(token ? { authorization: `Bearer ${token}` } : {}),
+      },
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    });
+  } catch { throw new Error('Connection problem — please check your internet and try again.'); }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again or email ' + CONTACT_EMAIL);
   return data;

@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Code2, KeyRound, Gauge, Puzzle, ArrowRight, Zap, ShieldCheck, Package } from 'lucide-react';
 import { ScrollReveal } from '../components/MotionPrimitives';
 
 // MIHORA MCQ API + Widget documentation (17 Dec 2026).
-// API base: https://mihora-mcq-api.hr-5aa.workers.dev — free tier 5,000 requests/day/key, 50,000 records/day/key.
+// API base: https://api.mihora.tech — free tier 5,000 requests/day/key, 50,000 records/day/key.
 
-const API = 'https://mihora-mcq-api.hr-5aa.workers.dev';
+const API = 'https://api.mihora.tech';
 const CONTACT_EMAIL = 'hr@mihora.tech';
 
 const ENDPOINTS: [string, string, string][] = [
@@ -68,11 +68,15 @@ function SignupForm() {
   const [message, setMessage] = useState('');
   const [copied, setCopied] = useState(false);
   const [showPw, setShowPw] = useState(false);
+  const [cooldown, setCooldown] = useState(0);
+  useEffect(() => { if (cooldown <= 0) return; const t = setTimeout(() => setCooldown(c => c - 1), 1000); return () => clearTimeout(t); }, [cooldown]);
   const set = (k: string, v: string | boolean) => setForm(f => ({ ...f, [k]: v }));
   const score = pwScore(form.password);
   const scoreLabel = ['', 'Weak', 'Weak', 'Okay', 'Strong', 'Excellent'][score];
   async function call(path: string, body: unknown) {
-    const res = await fetch(`${API}${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    let res: Response;
+    try { res = await fetch(`${API}${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); }
+    catch { throw new Error('Connection problem — please check your internet and try again.'); }
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again or email ' + CONTACT_EMAIL);
     return data;
@@ -82,7 +86,7 @@ function SignupForm() {
     setBusy(true); setMessage('');
     try {
       await call('/v1/auth/request-otp', { name: form.name, email: form.email, website: form.website, useCase: form.useCase, company: form.company, agree: form.agree, password: form.password });
-      setStep('otp'); setMessage(`We emailed a 6-digit code to ${form.email}. It expires in 10 minutes.`);
+      setStep('otp'); setCooldown(60); setMessage(`We emailed a 6-digit code to ${form.email}. It expires in 10 minutes.`);
     } catch (err) { setMessage(err instanceof Error ? err.message : 'Could not send the code.'); }
     setBusy(false);
   }
@@ -123,7 +127,7 @@ function SignupForm() {
       <div className="mt-4 flex flex-wrap gap-2">
         <button type="submit" disabled={busy} className="min-h-[44px] rounded-full bg-blue-600 px-5 py-2.5 font-semibold text-white disabled:opacity-60">
           {busy ? 'Verifying…' : 'Verify & get my API key'}</button>
-        <button type="button" disabled={busy} onClick={() => requestOtp()} className="min-h-[44px] rounded-full border border-slate-300 px-5 py-2.5 font-semibold disabled:opacity-60">Resend code</button>
+        <button type="button" disabled={busy || cooldown > 0} onClick={() => requestOtp()} className="min-h-[44px] rounded-full border border-slate-300 px-5 py-2.5 font-semibold disabled:opacity-60">{busy ? 'Sending…' : cooldown > 0 ? `Resend code in ${cooldown}s` : 'Resend code'}</button>
         <button type="button" disabled={busy} onClick={() => { setStep('form'); setMessage(''); }} className="min-h-[44px] rounded-full px-4 py-2.5 font-semibold text-blue-700 dark:text-blue-300">Edit details</button>
       </div>
       <p className="mt-2 text-xs text-slate-500">No email? Check spam, wait a minute, then resend. Still stuck: {CONTACT_EMAIL}.</p>
