@@ -134,10 +134,10 @@ function SignupForm() {
           <input required minLength={2} maxLength={80} autoComplete="name" className={inputCls} value={form.name} onChange={e => set('name', e.target.value)} placeholder="e.g. Ahmed Khan" /></label>
         <label className="text-sm font-semibold">Email (we send a verification code)
           <input required type="email" maxLength={120} autoComplete="email" className={inputCls} value={form.email} onChange={e => set('email', e.target.value)} placeholder="you@example.com" /></label>
-        <label className="text-sm font-semibold sm:col-span-2">Website / app
-          <input required maxLength={200} className={inputCls} value={form.website} onChange={e => set('website', e.target.value)} placeholder="https://your-site.example or app name" /></label>
-        <label className="text-sm font-semibold sm:col-span-2">Use case
-          <textarea required minLength={10} maxLength={500} rows={3} className={inputCls} value={form.useCase} onChange={e => set('useCase', e.target.value)} placeholder="e.g. CS201 midterm quiz widget for VU students on my study portal" /></label>
+        <label className="text-sm font-semibold sm:col-span-2">Website / app (optional)
+          <input maxLength={200} className={inputCls} value={form.website} onChange={e => set('website', e.target.value)} placeholder="https://your-site.example or app name" /></label>
+        <label className="text-sm font-semibold sm:col-span-2">Use case (optional)
+          <textarea maxLength={500} rows={3} className={inputCls} value={form.useCase} onChange={e => set('useCase', e.target.value)} placeholder="e.g. CS201 midterm quiz widget for VU students on my study portal" /></label>
         <div className="sm:col-span-2">
           <label className="text-sm font-semibold" htmlFor="api-password">Set a password (for dashboard sign-in)</label>
           <div className="flex flex-col gap-2 sm:flex-row">
