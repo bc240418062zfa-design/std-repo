@@ -562,6 +562,14 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
         <span className="whitespace-nowrap font-bold text-amber-700 transition-transform group-hover:translate-x-0.5">Read reviews →</span>
       </a>
 
+      <a
+        href="/student-offers"
+        className="group flex min-h-[56px] flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-300/60 bg-emerald-50 px-5 py-3.5 text-sm font-semibold text-emerald-900 shadow-sm transition hover:border-emerald-400 hover:bg-emerald-100"
+      >
+        <span>🎓 <strong>589 student offers</strong> — free software, AI tools and student discounts you can claim with your student email.</span>
+        <span className="whitespace-nowrap font-bold text-emerald-700 transition-transform group-hover:translate-x-0.5">Browse offers →</span>
+      </a>
+
       {/* Search & Filter Command Bar */}
       <ScrollReveal
         direction="up"

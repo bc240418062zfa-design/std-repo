@@ -374,8 +374,8 @@ export function syncRouteSeo({
     canonicalPath = '/past-papers';
     breadcrumbs.push({ name: 'Past Papers', item: `${BASE_URL}/past-papers` });
   } else if (page === 'student-offers') {
-    title = 'Student Discounts 2026 — 592 Free Software, AI Tools & .edu Email Offers | MIHORA VU';
-    desc = '592 verified student discounts in one place: free software, AI tools, GitHub Student Pack offers, design apps and shopping discounts claimable with your student (.edu) email. For VU and all students.';
+    title = 'Student Discounts 2026 — 589 Free Software, AI Tools & .edu Email Offers | MIHORA VU';
+    desc = '589 student discounts in one place: free software, AI tools, GitHub Student Pack offers, design apps and shopping discounts claimable with your student (.edu) email. For VU and all students.';
     canonicalPath = '/student-offers';
     breadcrumbs.push({ name: 'Student Offers', item: `${BASE_URL}/student-offers` });
     graphNodes.push({
