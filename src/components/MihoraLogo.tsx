@@ -31,40 +31,25 @@ export const MihoraLogo: React.FC<MihoraLogoProps> = ({
         transition={{ type: 'spring', stiffness: 420, damping: 20 }}
         className={`relative shrink-0 ${currentSize.icon}`}
       >
-        <svg viewBox="0 0 64 64" className="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 1024 1024" className="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
-            <linearGradient id={`m-bg-${variant}`} x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor={isWhite ? '#FFFFFF' : '#1E3A8A'} />
-              <stop offset="100%" stopColor={isWhite ? '#E2E8F0' : '#091122'} />
+            <linearGradient id={`m-tile-${variant}`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#0E4DB5" />
+              <stop offset="0.45" stopColor="#0A357F" />
+              <stop offset="1" stopColor="#04163D" />
             </linearGradient>
-            <linearGradient id={`m-gold-${variant}`} x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#FBBF24" />
-              <stop offset="100%" stopColor="#D97706" />
+            <linearGradient id={`m-mark-${variant}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#FFFFFF" />
+              <stop offset="1" stopColor="#B9D9FF" />
             </linearGradient>
           </defs>
-
-          <rect
-            x="2"
-            y="2"
-            width="60"
-            height="60"
-            rx="16"
-            fill={`url(#m-bg-${variant})`}
-            stroke={isWhite ? 'rgba(255,255,255,0.2)' : 'rgba(37,99,235,0.22)'}
-            strokeWidth="1.5"
-          />
-
-          {/* Architectural Open Book / M Ribbon */}
-          <path
-            d="M17 44V22L32 34L47 22V44"
-            stroke={isWhite ? '#091122' : '#FFFFFF'}
-            strokeWidth="5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-
-          {/* Precision Apex Node */}
-          <circle cx="32" cy="19" r="3.5" fill={`url(#m-gold-${variant})`} />
+          {/* MIHORA Tech master logo: navy tile, folded M, glass facet, orbit */}
+          <rect x="32" y="32" width="960" height="960" rx="224" fill={`url(#m-tile-${variant})`} />
+          <ellipse cx="512" cy="512" rx="448" ry="178" fill="none" stroke="#3FB6F7" strokeWidth="26" opacity="0.8" transform="rotate(-16 512 512)" />
+          <path fill={`url(#m-mark-${variant})`} d="M260 716 L260 308 L368 308 L512 468 L656 308 L764 308 L764 716 L656 716 L656 472 L512 612 L368 472 L368 716 Z" />
+          <path fill="#3FB6F7" opacity="0.25" d="M368 308 L512 468 L512 612 L368 472 Z" />
+          <circle cx="512" cy="512" r="34" fill="#0A5FE0" />
+          <circle cx="512" cy="512" r="15" fill="#FFFFFF" />
         </svg>
       </motion.div>
 
