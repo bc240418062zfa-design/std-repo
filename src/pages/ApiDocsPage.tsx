@@ -319,6 +319,46 @@ embedWidget({ apiKey: 'YOUR_API_KEY', subject: 'CS201', term: 'midterm', count: 
           </table>
         </div>
 
+
+        <h2 className="mt-10 text-xl font-bold">7. Copy-paste examples for every method</h2>
+        <p className="mt-2 text-slate-700">The same calls used in a real outside-developer test site. Replace <code className="rounded bg-slate-100 px-1">YOUR_API_KEY</code> with your key. Widget embed is in section 4 and MCQs pagination in section 2; everything else is below.</p>
+        <div className="mt-3"><Code>{`const API = '${API}';
+const KEY = 'YOUR_API_KEY';
+
+async function call(path) {
+  const res = await fetch(API + path, { headers: { 'x-api-key': KEY } });
+  const data = await res.json();
+  if (!res.ok) throw new Error(res.status + ': ' + (data.error || 'Request failed'));
+  return { data, remaining: res.headers.get('x-ratelimit-remaining') };
+}
+
+// Catalog — every subject + per-term counts (discovery)
+const catalog = await call('/v1/catalog');
+
+// Subjects — all 435 subjects with counts
+const subjects = await call('/v1/subjects');
+
+// Mixed quiz — random questions from ALL subjects
+const mixed = await call('/v1/quiz?term=midterm&count=5');
+
+// Subject quiz — random questions for one subject
+const subjectQuiz = await call('/v1/subjects/CS201/quiz?term=midterm&count=5');
+
+// Search — inside one subject (q and subject both required)
+const found = await call('/v1/search?q=computer&subject=CS201');
+
+// Usage — today's usage, remaining quota and rate headers
+const usage = await call('/v1/usage');
+console.log(usage.data, 'requests remaining:', usage.remaining);`}</Code></div>
+        <p className="mt-4 text-slate-700"><strong>Error handling:</strong> always check <code className="rounded bg-slate-100 px-1">res.ok</code> before using the data — errors come back as JSON with an <code className="rounded bg-slate-100 px-1">error</code> message (see section 6):</p>
+        <div className="mt-3"><Code>{`try {
+  const { data } = await call('/v1/subjects/CS201/quiz?term=midterm&count=5');
+  console.log(data.mcqs);
+} catch (err) {
+  // 401 invalid/revoked key · 404 unknown subject · 400 missing parameter · 429 rate limit
+  console.error(err.message);
+}`}</Code></div>
+
         <button onClick={onNavigateHome} className="mt-10 inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 font-semibold text-white">
           Practice MCQs on MIHORA <ArrowRight size={16} />
         </button>
