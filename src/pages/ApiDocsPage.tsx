@@ -359,6 +359,38 @@ console.log(usage.data, 'requests remaining:', usage.remaining);`}</Code></div>
   console.error(err.message);
 }`}</Code></div>
 
+
+        <h2 className="mt-10 text-xl font-bold">8. Building with AI? Copy-paste this prompt</h2>
+        <p className="mt-2 text-slate-700">Get your free key in section 1 above, then give this prompt to your AI coding assistant (ChatGPT, Claude, Cursor, Copilot…) with your key pasted in. It embeds everything for you — no manual setup:</p>
+        <div className="mt-3"><Code>{`Add the MIHORA MCQ API to my website/app. My API key is: YOUR_API_KEY
+
+Base URL: ${API}
+Send the key in the "x-api-key" header on every API call.
+
+What to build (pick what fits my site, default: widget + one quiz page):
+1. Widget (easiest, one tag, ready-made UI with all 435 subjects):
+   <script src="${API}/widget.js" data-api-key="YOUR_API_KEY" data-term="midterm" data-count="10"></script>
+   Optional data-subject="CS201" starts on one subject.
+2. Or call the API directly:
+   GET /v1/catalog — every subject + per-term counts (discovery)
+   GET /v1/subjects — all 435 subjects with counts
+   GET /v1/quiz?term=midterm&count=5 — mixed quiz from all subjects
+   GET /v1/subjects/{code}/quiz?term=midterm&count=5 — subject quiz
+   GET /v1/subjects/{code}/mcqs?term=midterm&page=1&per_page=50 — MCQs page by page
+   GET /v1/search?q=computer&subject=CS201 — search inside one subject
+   GET /v1/usage — my usage and remaining quota
+
+Rules you must follow:
+- Do NOT break my existing UI, layout, styling or responsiveness. Match my site's design, fonts and colours; test at phone width (390px) and desktop.
+- Keep the "Powered by MIHORA" attribution visible, linking to https://study.mihora.tech — it is required by the API terms. Never remove or hide it.
+- Handle errors properly: check res.ok, show the JSON "error" message to the user, handle 401 (bad key), 404 (unknown subject), 400 (missing parameter) and 429 (rate limit — wait for the Retry-After header).
+- Limits: 5,000 requests/day, 60/minute and 50,000 MCQ records/day per key. Cache subject/catalog lists instead of refetching on every render; never bulk-download the whole bank.
+- Show loading and empty states. Never expose my key anywhere except the widget tag / x-api-key header, and never commit it to a public repo for server-side use.
+- MCQ wording must be shown exactly as the API returns it — do not rewrite questions or options.
+
+When done, tell me exactly which files you changed and how to test it.`}</Code></div>
+        <p className="mt-2 text-sm text-slate-600">Tip: replace <code>YOUR_API_KEY</code> in both places before sending. Your AI does the rest — widget, quiz, search and error handling — without touching your design.</p>
+
         <button onClick={onNavigateHome} className="mt-10 inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 font-semibold text-white">
           Practice MCQs on MIHORA <ArrowRight size={16} />
         </button>
