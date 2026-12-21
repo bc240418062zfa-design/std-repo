@@ -113,7 +113,7 @@ export const MidtermHubPage: React.FC<MidtermHubPageProps> = ({
 
           <div className="relative z-10 max-w-4xl">
             <div className="text-xs font-mono font-semibold uppercase tracking-wider text-cyan-400 mb-2">
-              Virtual University of Pakistan · Semester Examination Hub
+              Virtual University · Semester Examination Hub
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-4">
               VU Midterm Exam Sprint 2026

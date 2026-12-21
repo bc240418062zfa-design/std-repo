@@ -428,7 +428,7 @@ export const VUGPACalculatorPage: React.FC<VUGPACalculatorPageProps> = ({ onSele
       <ScrollReveal className="bg-white rounded-2xl border border-[#E5E0D5] p-6 sm:p-10 space-y-8 shadow-xs">
         <div className="max-w-3xl space-y-3">
           <h2 className="text-2xl font-black text-slate-900">
-            How GPA and CGPA Are Calculated at Virtual University of Pakistan
+            How GPA and CGPA Are Calculated at Virtual University
           </h2>
           <p className="text-slate-600 text-sm leading-relaxed">
             Detailed breakdown of HEC standards, credit hour weighting, semester aggregate determination, and transcript evaluation.

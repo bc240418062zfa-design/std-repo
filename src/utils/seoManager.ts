@@ -169,7 +169,7 @@ export function syncRouteSeo({
       ...(isMcq ? { numberOfQuestions: selectedMidtermEntry.itemCount } : {}),
       teaches: `${selectedMidtermEntry.courseCode} – ${selectedMidtermEntry.courseTitle}`,
       isAccessibleForFree: true,
-      inLanguage: 'en-PK',
+      inLanguage: 'en',
       url: `${BASE_URL}${canonicalPath}`
     });
   } else if (page === 'prep-hub') {
@@ -245,7 +245,7 @@ export function syncRouteSeo({
       description: desc,
       provider: {
         '@type': 'CollegeOrUniversity',
-        name: 'Virtual University of Pakistan'
+        name: 'Virtual University'
       },
       offers: {
         '@type': 'Offer',
@@ -451,7 +451,7 @@ export function syncRouteSeo({
     );
   } else if (page === 'about') {
     title = 'About MIHORA TECH – Free VU Study Resources';
-    desc = 'Learn about MIHORA TECH’s independent, non-commercial CSR initiative organizing Virtual University academic resources for Pakistani students.';
+    desc = 'Learn about MIHORA TECH’s independent, non-commercial CSR initiative organizing Virtual University academic resources for VU students.';
     canonicalPath = '/about';
     breadcrumbs.push({ name: 'About', item: `${BASE_URL}/about` });
   } else if (page === 'sitemap') {
@@ -487,7 +487,7 @@ export function syncRouteSeo({
   upsertMeta('meta[name="keywords"]', 'name', 'keywords', keywords);
   upsertMeta('meta[name="robots"]', 'name', 'robots', robots);
   upsertMeta('meta[property="og:type"]', 'property', 'og:type', 'website');
-  upsertMeta('meta[property="og:locale"]', 'property', 'og:locale', 'en_PK');
+  upsertMeta('meta[property="og:locale"]', 'property', 'og:locale', 'en_US');
   upsertMeta('meta[property="og:title"]', 'property', 'og:title', title);
   upsertMeta('meta[property="og:description"]', 'property', 'og:description', desc);
   upsertMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
@@ -513,7 +513,7 @@ export function syncRouteSeo({
     url: canonicalUrl,
     name: title,
     description: desc,
-    inLanguage: 'en-PK',
+    inLanguage: 'en',
     isPartOf: { '@id': `${BASE_URL}/#website` },
     speakable: {
       '@type': 'SpeakableSpecification',

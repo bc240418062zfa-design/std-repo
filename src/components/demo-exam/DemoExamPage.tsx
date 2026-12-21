@@ -805,7 +805,7 @@ export function DemoExamPage({
     win.document.write(`<!doctype html><html><head><title>Demo Exam Results</title>
       <style>body{font-family:Arial,sans-serif;margin:0.5in;color:#212529}h1{color:#1f4ea2;margin-bottom:0}
       .tag{color:#1ea43a;font-weight:bold}</style></head><body>
-      <h1>Virtual University of Pakistan</h1><div class="tag">Federal Government University</div>
+      <h1>Virtual University</h1><div class="tag">Distance Learning University</div>
       <h2>Practice Demo Exam Results Report</h2>
       <p>${escapeHtml(p.subject.courseCode)} – ${escapeHtml(p.subject.courseTitle)}<br>
       Student: ${escapeHtml(username)} (Practice Mode)<br>
@@ -828,8 +828,8 @@ export function DemoExamPage({
           onError={() => setLogoOk((s) => ({ ...s, vu: false }))} />
       )}
       <div>
-        <div className="vu-uni">Virtual University of Pakistan</div>
-        <div className="vu-tagline">Federal Government University</div>
+        <div className="vu-uni">Virtual University</div>
+        <div className="vu-tagline">Distance Learning University</div>
       </div>
       <div className="vu-exams-logo">
         {logoOk.exams ? (
@@ -1726,7 +1726,7 @@ export function DemoExamPage({
       {!inExamRoom && (
         <p className="mt-4 text-center text-xs text-slate-500 dark:text-slate-400">
           Practice demo exam on study.mihora.tech — a replica for preparation, not
-          affiliated with Virtual University of Pakistan.
+          affiliated with Virtual University.
         </p>
       )}
 

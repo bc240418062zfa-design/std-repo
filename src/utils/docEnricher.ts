@@ -180,7 +180,7 @@ export function enrichDocumentMetadata(resource: Resource): EnrichedDocMetadata 
   const contributorMention = contributor ? ` compiled by ${contributor}` : '';
   const overviewSummary =
     `${displayName} is a ${format} ${typeLabel.toLowerCase()}${contributorMention} ` +
-    `for ${code} – ${courseTitle} (${faculty}) at Virtual University of Pakistan, ` +
+    `for ${code} – ${courseTitle} (${faculty}) at Virtual University, ` +
     `covering ${termScope.toLowerCase()}. Preview it in your browser or download ` +
     `it free from the MIHORA VU Study Library, no sign-up needed.`;
 

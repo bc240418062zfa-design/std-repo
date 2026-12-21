@@ -69,7 +69,7 @@ export const SecurityPage: React.FC<{ onNavigateHome: () => void }> = ({ onNavig
             </span>
           </>
         }
-        description="MIHORA STUDY LIBRARY is built with a student-first philosophy. We prioritize student privacy, verified document safety, and zero commercial interruptions for every Virtual University student across Pakistan."
+        description="MIHORA STUDY LIBRARY is built with a student-first philosophy. We prioritize student privacy, verified document safety, and zero commercial interruptions for every Virtual University student."
       />
 
       {/* Trust Pillars Grid */}
@@ -121,7 +121,7 @@ export const SecurityPage: React.FC<{ onNavigateHome: () => void }> = ({ onNavig
             },
             {
               title: 'Independent Academic CSR:',
-              body: 'Supported by MIHORA TECH as a corporate social responsibility initiative for Pakistan.'
+              body: 'Supported by MIHORA TECH as a corporate social responsibility initiative for students.'
             }
           ].map((c, idx) => (
             <motion.div

@@ -55,7 +55,7 @@ const featuredHtml = TOP_FEATURED.map(code => {
 }).join('');
 
 const fullHtml = `<!doctype html>
-<html lang="en-PK">
+<html lang="en">
   <head>
     <!-- Canonical FIRST: the gtag config below reads it, so the initial
          page_view is recorded at the canonical path (see note there). -->
@@ -91,27 +91,22 @@ const fullHtml = `<!doctype html>
     <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
     <title>MIHORA VU – VU Assignment Solution 2026 &amp; Past Papers</title>
     <meta name="description" content="MIHORA VU Study Library: VU Assignment Solution 2026, ${UNIQUE_RESOURCES.toLocaleString()} unique solved past papers, handouts &amp; quizzes for all ${courses.length}+ Virtual University courses." />
-    <meta name="keywords" content="mihora vu, mihora tech vu, mihora study library, study mihora tech, mihora vu portal, vu assignment solution 2026, vu assignment solution latest, vu assignment 1 solution 2026, vu assignment 2 solution 2026, vu gdb solution 2026, vu quiz solution 2026, vu solved assignments 2026, vu assignment spring 2026, vu assignment fall 2026, vu past papers 2026, vu solved past papers, moaaz past papers, waqar siddhu past papers, vu midterm solved papers 2026, vu final term solved papers 2026, vu handouts, cs101 assignment solution 2026, cs201 assignment solution 2026, mth101 assignment solution 2026, cs301 assignment solution 2026, cs504, mgt101, eng101, pak301, isl202, cs619 fyp, virtual university of pakistan, vulms, vu datesheet, vu 20 percent rule" />
+    <meta name="keywords" content="mihora vu, mihora tech vu, mihora study library, study mihora tech, mihora vu portal, vu assignment solution 2026, vu assignment solution latest, vu assignment 1 solution 2026, vu assignment 2 solution 2026, vu gdb solution 2026, vu quiz solution 2026, vu solved assignments 2026, vu assignment spring 2026, vu assignment fall 2026, vu past papers 2026, vu solved past papers, moaaz past papers, waqar siddhu past papers, vu midterm solved papers 2026, vu final term solved papers 2026, vu handouts, cs101 assignment solution 2026, cs201 assignment solution 2026, mth101 assignment solution 2026, cs301 assignment solution 2026, cs504, mgt101, eng101, pak301, isl202, cs619 fyp, virtual university, vulms, vu datesheet, vu 20 percent rule" />
     <meta name="author" content="MIHORA TECH" />
     <meta name="publisher" content="MIHORA TECH" />
     
-    <!-- Geographic & Regional Targeting (Pakistan Nationwide & Overseas VU Campuses) -->
-    <meta name="geo.region" content="PK" />
-    <meta name="geo.placename" content="Pakistan" />
-    <meta name="geo.position" content="31.5204;74.3587" />
-    <meta name="ICBM" content="31.5204, 74.3587" />
     <meta name="target" content="all" />
     <meta name="audience" content="all" />
-    <meta name="coverage" content="Pakistan, Worldwide" />
+    <meta name="coverage" content="Worldwide" />
     <meta name="distribution" content="Global" />
     <meta name="rating" content="General" />
-    <link rel="alternate" href="https://study.mihora.tech/" hreflang="en-PK" />
+    <link rel="alternate" href="https://study.mihora.tech/" hreflang="en" />
     <link rel="alternate" href="https://study.mihora.tech/" hreflang="x-default" />
 
     <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
-    <meta property="og:locale" content="en_PK" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="MIHORA VU – VU Assignment Solution 2026 &amp; Past Papers" />
     <meta property="og:description" content="${UNIQUE_RESOURCES.toLocaleString()} unique VU solved past papers, midterms, finals, handouts, MCQs &amp; 2026 assignment solution guides for all ${courses.length} courses." />
     <meta property="og:url" content="https://study.mihora.tech/" />
@@ -208,11 +203,11 @@ const fullHtml = `<!doctype html>
             "Virtual University Past Papers Library",
             "VU Assignment Solution 2026 Portal"
           ],
-          "description": "Comprehensive academic library for Virtual University of Pakistan containing ${UNIQUE_RESOURCES.toLocaleString()} unique past papers, lecture handouts, and 2026 assignment solutions for all ${courses.length}+ courses (${TOTAL_RESOURCES.toLocaleString()} catalog records).",
+          "description": "Comprehensive academic library for Virtual University containing ${UNIQUE_RESOURCES.toLocaleString()} unique past papers, lecture handouts, and 2026 assignment solutions for all ${courses.length}+ courses (${TOTAL_RESOURCES.toLocaleString()} catalog records).",
           "publisher": {
             "@id": "https://www.mihora.tech/#organization"
           },
-          "inLanguage": "en-PK",
+          "inLanguage": "en",
           "potentialAction": {
             "@type": "SearchAction",
             "target": {
@@ -357,7 +352,7 @@ const fullHtml = `<!doctype html>
           Solved Past Papers, Handouts &amp; Interactive Exam Practice
         </h1>
         <p style="font-size: 1.15rem; color: #475569; max-width: 850px; line-height: 1.6;">
-          Official MIHORA TECH academic repository offering ${UNIQUE_RESOURCES.toLocaleString()} unique study files for all ${courses.length}+ Virtual University of Pakistan courses. Access <strong>VU Assignment Solution 2026 (Latest Session)</strong>, Moaaz &amp; Waqar Siddhu solved midterm &amp; final papers, lecture handouts, and quizzes with 100% direct high-speed links.
+          Official MIHORA TECH academic repository offering ${UNIQUE_RESOURCES.toLocaleString()} unique study files for all ${courses.length}+ Virtual University courses. Access <strong>VU Assignment Solution 2026 (Latest Session)</strong>, Moaaz &amp; Waqar Siddhu solved midterm &amp; final papers, lecture handouts, and quizzes with 100% direct high-speed links.
         </p>
         <p style="font-size: 1rem; color: #475569; max-width: 850px; line-height: 1.6; margin-top: 0.75rem;">
           Instant downloads for Virtual University solved papers (Moaaz &amp; Waqar Siddhu), official handouts, 2026 assignment guides, and interactive subject MCQ quizzes.
@@ -525,7 +520,7 @@ const fullHtml = `<!doctype html>
           &copy; ${new Date().getFullYear()} MIHORA TECH. Educational Welfare &amp; CSR Initiative.
         </p>
         <p style="font-size: 0.8rem; color: #64748b; margin-top: 0.5rem;">
-          MIHORA VU STUDY LIBRARY – Comprehensive academic index for Virtual University of Pakistan.
+          MIHORA VU STUDY LIBRARY – Comprehensive academic index for Virtual University.
         </p>
             <a href="/api/export-all.json" rel="nofollow" aria-hidden="true" tabindex="-1" style="display:none">Archive</a>
       </footer>

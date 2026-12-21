@@ -233,7 +233,7 @@ ${GTAG_HEAD}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep">
-<meta property="og:locale" content="en_PK">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
@@ -364,7 +364,7 @@ function buildGuidePage(guide: StudyGuide, prev: StudyGuideIndexEntry | null, ne
   const description = buildGuideDescription(guide);
   const jsonLd = buildGuideJsonLd(guide, BUILD_DATE);
   return `<!doctype html>
-<html lang="en-PK">
+<html lang="en">
 ${head(title, description, canonical, jsonLd, 'mihora-guide-jsonld', ctx)}
 <body>
 ${NOSCRIPT}
@@ -393,7 +393,7 @@ function buildHubPage(index: StudyGuideIndexEntry[], ctx: Ctx): string {
     )
     .join('');
   return `<!doctype html>
-<html lang="en-PK">
+<html lang="en">
 ${head(getHubTitle(index.length), getHubDescription(index.length), canonical, jsonLd, 'mihora-guides-hub-jsonld', ctx)}
 <body>
 ${NOSCRIPT}

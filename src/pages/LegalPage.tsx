@@ -1,4 +1,5 @@
 import React from 'react';
+import { CONTACT_EMAILS } from '../config/contact';
 import { ShieldCheck, FileText, Mail, ArrowRight } from 'lucide-react';
 import { ScrollReveal, AnimatedButton } from '../components/MotionPrimitives';
 import { CelestialPageHeader } from '../components/CelestialBackdrop';
@@ -10,7 +11,7 @@ import { CelestialPageHeader } from '../components/CelestialBackdrop';
 
 export type LegalVariant = 'privacy-policy' | 'terms' | 'contact';
 
-const CONTACT_EMAIL = 'hr@mihora.tech';
+const CONTACT_EMAIL = CONTACT_EMAILS.legal;
 const EFFECTIVE = '14 December 2026';
 
 interface Section { title: string; paragraphs: string[]; bullets?: string[]; table?: { head: string[]; rows: string[][] }; }
@@ -18,7 +19,7 @@ const slugify = (t: string) => t.toLowerCase().replace(/^\d+\.\s*/, '').replace(
 
 const PRIVACY: Section[] = [
   { title: '1. What this website is', paragraphs: [
-    'MIHORA VU Study (study.mihora.tech) is a free study-resource website for Virtual University of Pakistan students. It provides past papers, handouts and study files, an interactive MCQ demo exam, current midterm paper reviews submitted by students, and a student-offers directory. There are no user accounts, no passwords, and no payments on this website.',
+    'MIHORA VU Study (study.mihora.tech) is a free study-resource website for Virtual University students. It provides past papers, handouts and study files, an interactive MCQ demo exam, current midterm paper reviews submitted by students, and a student-offers directory. There are no user accounts, no passwords, and no payments on this website.',
   ]},
   { title: '2. Information we collect', paragraphs: [
     'Analytics: we use Google Analytics 4 (measurement ID G-87JTN1PLDL) to understand how many students visit, which pages and subjects are useful, and how visitors arrive (for example from Google, YouTube, or a shared link). Google Analytics uses cookies and collects usage data such as pages viewed, approximate location, device and browser type, and time spent. This data is aggregated; we do not use it to identify you personally.',
@@ -70,7 +71,7 @@ const TERMS: Section[] = [
     'Free study material for Virtual University students: past papers, handouts, solved MCQs and subjective questions, a demo-exam practice tool, student-submitted midterm paper reviews, guides, calculators, and a student-offers directory. Everything is provided free of charge, without accounts or subscriptions.',
   ]},
   { title: '3. Unofficial status', paragraphs: [
-    'This is an independent student-help website. It is not affiliated with, endorsed by, or an official product of the Virtual University of Pakistan. Always confirm datesheets, syllabus, results, and official announcements from VU official sources (vu.edu.pk and your LMS).',
+    'This is an independent student-help website. It is not affiliated with, endorsed by, or an official product of the Virtual University. Always confirm datesheets, syllabus, results, and official announcements from VU official sources (vu.edu.pk and your LMS).',
   ]},
   { title: '4. Acceptable use', paragraphs: [
     'Use the material for your own study. Do not misuse the website: no attempting to break, overload, or gain unauthorized access to the site or its backend; no submitting spam, abusive, misleading, or someone else\u2019s personal information in reviews; no presenting this material as your own commercial product.',
@@ -79,7 +80,7 @@ const TERMS: Section[] = [
     'By submitting a review you confirm it describes your own paper experience and you allow us to publish it (after admin approval), edit it only for formatting, or reject it. Reviews reflect individual students\u2019 experiences and may not match your paper. You may request removal of your review at any time via the contact email.',
   ]},
   { title: '6. Intellectual property', paragraphs: [
-    'Course handouts, lecture material, and exam formats belong to their respective owners, including the Virtual University of Pakistan and its faculty. Solved papers and notes were compiled by student contributors for peer help. If you are a rights holder and want material removed or corrected, contact us and we will act on valid requests promptly.',
+    'Course handouts, lecture material, and exam formats belong to their respective owners, including the Virtual University and its faculty. Solved papers and notes were compiled by student contributors for peer help. If you are a rights holder and want material removed or corrected, contact us and we will act on valid requests promptly.',
   ]},
   { title: '7. Accuracy and availability', paragraphs: [
     'Material is provided "as is" for study support. Solved answers and reviews can contain errors; cross-check with official handouts and lectures. We work to keep the website available and links working, but we do not guarantee uninterrupted availability.',
@@ -92,7 +93,7 @@ const TERMS: Section[] = [
   ]},
   { title: '10. Copyright, DMCA-style takedown and counter-notice', paragraphs: [
     'We respect intellectual property and expect our users and contributors to do the same. If you believe material on this website infringes your copyright, send a notice to hr@mihora.tech containing: (a) identification of the copyrighted work; (b) the exact URL(s) of the material on study.mihora.tech; (c) your name and contact email; (d) a statement that you have a good-faith belief the use is not authorised by the copyright owner, its agent, or the law; (e) a statement, under penalty of perjury where applicable, that the information is accurate and you are the owner or authorised to act for the owner; and (f) your physical or electronic signature. Notices missing these elements may not be actionable.',
-    'On receiving a complete, valid notice we will expeditiously remove or disable access to the identified material and, where the material was user-submitted, notify the submitter where contact details exist. Counter-notice: if you believe your material was removed by mistake or misidentification, email hr@mihora.tech with your identification of the removed material and its former URL, a statement under penalty of perjury that you have a good-faith belief it was removed by mistake, your name, address, phone and email, and your consent to the jurisdiction of the courts of Pakistan. We may restore the material after 10–14 business days unless the original complainant informs us they have filed a court action.',
+    'On receiving a complete, valid notice we will expeditiously remove or disable access to the identified material and, where the material was user-submitted, notify the submitter where contact details exist. Counter-notice: if you believe your material was removed by mistake or misidentification, email hr@mihora.tech with your identification of the removed material and its former URL, a statement under penalty of perjury that you have a good-faith belief it was removed by mistake, your name, address, phone and email, and your consent to the jurisdiction of the courts of competent jurisdiction. We may restore the material after 10–14 business days unless the original complainant informs us they have filed a court action.',
     'Designated contact for copyright notices: MIHORA VU Study, Attn: Copyright Notices, hr@mihora.tech. Email is the fastest route — postal notices cannot be processed. Put \'Copyright notice\' in the subject line with the exact URL(s) so your notice is prioritised.',
     'Repeat infringers: accounts/submitters who repeatedly submit infringing material will have their submissions rejected and may be blocked from submitting. Knowingly false or bad-faith takedown notices — including notices sent to harm a competitor rather than to protect a genuine right — may expose the sender to liability for damages, and we reserve the right to publish or forward such notices to the affected party and to our hosting providers as evidence.',
   ]},
@@ -109,13 +110,15 @@ const TERMS: Section[] = [
     'Automated scraping that burdens the service, spam submissions, impersonation, harassment, or attempts to exploit the submission system may result in submissions being rejected, IP-based blocking, and reporting to relevant providers where appropriate. We may suspend or discontinue any part of the website at any time.',
   ]},
   { title: '15. Limitation of liability and governing terms', paragraphs: [
-    'To the maximum extent permitted by law, MIHORA is not liable for losses arising from reliance on study material, reviews, or third-party offers, or from website unavailability. Nothing in these terms limits liability that cannot be limited by law. These terms are governed by the laws of Pakistan. If any provision is held unenforceable, the remaining provisions continue in effect. Legal notices must be sent to hr@mihora.tech.',
+    'To the maximum extent permitted by law, MIHORA is not liable for losses arising from reliance on study material, reviews, or third-party offers, or from website unavailability. Nothing in these terms limits liability that cannot be limited by law. These terms are governed by applicable law. If any provision is held unenforceable, the remaining provisions continue in effect. Legal notices must be sent to hr@mihora.tech.',
   ]},
 ];
 
 const CONTACT: Section[] = [
   { title: 'Email us', paragraphs: [
-    `For corrections, broken links, review removal requests, copyright/takedown requests, or any question about this website, email: ${CONTACT_EMAIL}`,
+    `General enquiries: ${CONTACT_EMAILS.general}`,
+    `Support — corrections, broken links, and review removal requests: ${CONTACT_EMAILS.support}`,
+    `Legal, copyright and takedown notices: ${CONTACT_EMAILS.legal}`,
     'Please include the page link and subject code (for example CS101) so we can find the exact material quickly. For review removal, mention the subject and the approximate date you submitted it.',
   ]},
   { title: 'What we can help with', paragraphs: [
@@ -125,7 +128,7 @@ const CONTACT: Section[] = [
     'Send legal notices to hr@mihora.tech with exact URLs and evidence. Copyright notices must include the elements listed in our Terms of Use (work identified, exact URL, good-faith statement, accuracy statement, signature). Specific, good-faith reports are investigated and acted on quickly — please contact us first before reporting to hosts or search engines.',
   ]},
   { title: 'Official VU matters', paragraphs: [
-    'We cannot help with admissions, fees, LMS login, results, or datesheet changes — those are handled only by the Virtual University of Pakistan through vu.edu.pk and your campus/LMS support.',
+    'We cannot help with admissions, fees, LMS login, results, or datesheet changes — those are handled only by the Virtual University through vu.edu.pk and your campus/LMS support.',
   ]},
 ];
 
@@ -148,7 +151,7 @@ const VARIANTS: Record<LegalVariant, { icon: React.ReactNode; kicker: string; ti
     icon: <Mail className="w-4 h-4" />,
     kicker: 'Get in Touch',
     title: <>Contact <span className="text-amber-300">Us</span></>,
-    description: 'Corrections, broken links, review removal, or copyright requests — one email reaches the team.',
+    description: 'General enquiries, support, and legal notices — pick the right inbox below.',
     sections: CONTACT,
   },
 };
@@ -179,13 +182,10 @@ export const LegalPage: React.FC<{ variant: LegalVariant; onNavigateHome: () => 
             <h2 id={slugify(sec.title)} className="text-base sm:text-lg font-bold text-slate-900 scroll-mt-28">{sec.title}</h2>
             {sec.paragraphs.map((p, i) => (
               <p key={i}>
-                {p.split(CONTACT_EMAIL).map((part, j, arr) => (
-                  <React.Fragment key={j}>
-                    {part}
-                    {j < arr.length - 1 && (
-                      <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-blue-700 underline">{CONTACT_EMAIL}</a>
-                    )}
-                  </React.Fragment>
+                {p.split(/([a-z]+@mihora\.tech)/g).map((part, j) => (
+                  /@mihora\.tech$/.test(part)
+                    ? <a key={j} href={`mailto:${part}`} className="font-semibold text-blue-700 underline">{part}</a>
+                    : <React.Fragment key={j}>{part}</React.Fragment>
                 ))}
               </p>
             ))}

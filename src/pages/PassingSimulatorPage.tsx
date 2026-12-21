@@ -395,7 +395,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
         }
         description={
           <>
-            Ground-truth simulator modeled on official Virtual University of Pakistan examination regulations: evaluate the <strong className="text-white">Two-Half 20% Evaluation Rule</strong>, calculate required Final Term scores, and download an executive Academic Intelligence Report in PDF.
+            Ground-truth simulator modeled on official Virtual University examination regulations: evaluate the <strong className="text-white">Two-Half 20% Evaluation Rule</strong>, calculate required Final Term scores, and download an executive Academic Intelligence Report in PDF.
           </>
         }
       >

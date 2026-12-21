@@ -67,7 +67,7 @@ export function buildDocJsonLdGraph(
     url: canonical,
     name: title,
     description,
-    inLanguage: 'en-PK',
+    inLanguage: 'en',
     isPartOf: { '@id': `${BASE_URL}/#website` },
     speakable: {
       '@type': 'SpeakableSpecification',
@@ -104,7 +104,7 @@ export function buildDocJsonLdGraph(
       courseCode: enriched.courseCode,
       provider: {
         '@type': 'CollegeOrUniversity',
-        name: 'Virtual University of Pakistan'
+        name: 'Virtual University'
       }
     },
     provider: {
@@ -113,7 +113,7 @@ export function buildDocJsonLdGraph(
       url: BASE_URL
     },
     isAccessibleForFree: true,
-    inLanguage: 'en-PK',
+    inLanguage: 'en',
     url: canonical
   };
 
@@ -125,7 +125,7 @@ export function buildDocJsonLdGraph(
     educationalLevel: enriched.termScope,
     teaches: `${enriched.courseCode} – ${enriched.courseTitle}`,
     isAccessibleForFree: true,
-    inLanguage: 'en-PK',
+    inLanguage: 'en',
     url: canonical
   };
 

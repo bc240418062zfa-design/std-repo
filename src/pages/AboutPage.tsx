@@ -25,6 +25,7 @@ import {
 } from '../components/MotionPrimitives';
 import { CelestialPageHeader } from '../components/CelestialBackdrop';
 import coursesData from '../data/courses.json';
+import { CONTACT_EMAILS } from '../config/contact';
 import { TOTAL_RESOURCES_FALLBACK, UNIQUE_RESOURCES_FALLBACK } from '../utils/libraryStats';
 
 interface AboutPageProps {
@@ -44,7 +45,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome, onNavigate
           <>
             Empowering Virtual University{' '}
             <span className="text-amber-300">
-              Students Across Pakistan
+              Students Everywhere
             </span>
           </>
         }
@@ -108,7 +109,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome, onNavigate
               <span>Why We Created This Initiative</span>
             </h2>
             <p>
-              The <strong>Virtual University of Pakistan (VU)</strong> is Pakistan’s premier government distance-learning institution, serving tens of thousands of undergraduate and postgraduate students nationwide across urban and remote regions.
+              The <strong>Virtual University (VU)</strong> is a premier government distance-learning institution, serving tens of thousands of undergraduate and postgraduate students across urban and remote regions.
             </p>
             <p>
               While distance education allows unprecedented geographical flexibility, students frequently face severe roadblocks: scattered study materials, broken Google Drive links in informal social groups, ad-heavy spam websites, and expired download links during high-stress exam periods.
@@ -213,7 +214,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome, onNavigate
           <StaggerItem className="flex items-start gap-2.5 p-3.5 rounded-xl bg-[#FAF8F4] border border-[#E5E0D5]">
             <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
             <div>
-              <strong className="text-slate-900">High-Speed Static Delivery:</strong> Hosted on global edge CDN nodes guaranteeing sub-100ms load times across all Pakistani ISPs.
+              <strong className="text-slate-900">High-Speed Static Delivery:</strong> Hosted on global edge CDN nodes guaranteeing sub-100ms load times across all ISPs.
             </div>
           </StaggerItem>
         </StaggerGrid>
@@ -226,14 +227,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome, onNavigate
           <span>IMPORTANT EDUCATIONAL NOTICE & DISCLAIMER</span>
         </div>
         <p className="leading-relaxed">
-          MIHORA STUDY LIBRARY is an <strong>independent student community initiative</strong> built and maintained by MIHORA TECH. This portal is not officially sponsored, endorsed, or affiliated with the Virtual University of Pakistan. All course outlines, video lecture references, and syllabus contents remain the intellectual property of their respective educators, course directors, and the Virtual University of Pakistan. All past paper solutions and study notes were prepared by dedicated student contributors (including prominent VU community alumni such as Moaaz, Waqar Siddhu, and others) for academic revision and peer assistance purposes under fair educational use principles.
+          MIHORA STUDY LIBRARY is an <strong>independent student community initiative</strong> built and maintained by MIHORA TECH. This portal is not officially sponsored, endorsed, or affiliated with the Virtual University. All course outlines, video lecture references, and syllabus contents remain the intellectual property of their respective educators, course directors, and the Virtual University. All past paper solutions and study notes were prepared by dedicated student contributors (including prominent VU community alumni such as Moaaz, Waqar Siddhu, and others) for academic revision and peer assistance purposes under fair educational use principles.
         </p>
       </div>
 
       {/* Action Navigation */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-200">
         <div className="text-xs text-slate-500">
-          Have suggestions or study resources to contribute? Contact our engineering team at <a href="https://www.mihora.tech" target="_blank" rel="noopener noreferrer" className="text-blue-600 font-semibold hover:underline">www.mihora.tech</a>.
+          Say hello at <a href={`mailto:${CONTACT_EMAILS.hello}`} className="text-blue-600 font-semibold hover:underline">{CONTACT_EMAILS.hello}</a>, ask for general information at <a href={`mailto:${CONTACT_EMAILS.info}`} className="text-blue-600 font-semibold hover:underline">{CONTACT_EMAILS.info}</a>, or contribute and join us via <a href={`mailto:${CONTACT_EMAILS.careers}`} className="text-blue-600 font-semibold hover:underline">{CONTACT_EMAILS.careers}</a> (also <a href={`mailto:${CONTACT_EMAILS.jobs}`} className="text-blue-600 font-semibold hover:underline">{CONTACT_EMAILS.jobs}</a>).
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <AnimatedButton

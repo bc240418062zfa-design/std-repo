@@ -125,7 +125,7 @@ export function buildGuideJsonLd(
         url: canonical,
         name: title,
         description: desc,
-        inLanguage: 'en-PK',
+        inLanguage: 'en',
         isPartOf: { '@id': `${BASE_URL}/#website` },
         speakable: {
           '@type': 'SpeakableSpecification',
@@ -151,7 +151,7 @@ export function buildGuideJsonLd(
         '@id': `${canonical}#article`,
         headline: buildGuideH1(guide),
         description: desc,
-        inLanguage: 'en-PK',
+        inLanguage: 'en',
         isAccessibleForFree: true,
         author: { '@type': 'Organization', name: 'MIHORA VU', url: BASE_URL },
         publisher: {
@@ -165,7 +165,7 @@ export function buildGuideJsonLd(
           '@type': 'Course',
           courseCode: guide.code,
           ...(guide.title ? { name: `${guide.code} - ${guide.title}` } : {}),
-          provider: { '@type': 'Organization', name: 'Virtual University of Pakistan' }
+          provider: { '@type': 'Organization', name: 'Virtual University' }
         }
       }
     ]
@@ -186,7 +186,7 @@ export function buildHubJsonLd(
         url: canonical,
         name: getHubTitle(index.length),
         description: getHubDescription(index.length),
-        inLanguage: 'en-PK',
+        inLanguage: 'en',
         isPartOf: { '@id': `${BASE_URL}/#website` },
         speakable: {
           '@type': 'SpeakableSpecification',
@@ -529,7 +529,7 @@ function syncGuideMeta(
   upsertMeta('meta[name="description"]', 'name', 'description', description);
   upsertMeta('meta[name="robots"]', 'name', 'robots', 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1');
   upsertMeta('meta[property="og:type"]', 'property', 'og:type', 'article');
-  upsertMeta('meta[property="og:locale"]', 'property', 'og:locale', 'en_PK');
+  upsertMeta('meta[property="og:locale"]', 'property', 'og:locale', 'en_US');
   upsertMeta('meta[property="og:title"]', 'property', 'og:title', title);
   upsertMeta('meta[property="og:description"]', 'property', 'og:description', description);
   upsertMeta('meta[property="og:url"]', 'property', 'og:url', canonical);
