@@ -109,7 +109,6 @@ function injectDocumentSsrSeo(html: string, reqPath: string): string {
         '@id': `${canonicalUrl}#document`,
         name: enriched.displayName,
         fileFormat: enriched.format,
-        numberOfPages: enriched.estimatedPages,
         educationalUse: enriched.typeLabel,
         description: enriched.overviewSummary,
         about: {
@@ -121,12 +120,6 @@ function injectDocumentSsrSeo(html: string, reqPath: string): string {
             name: 'Virtual University of Pakistan'
           }
         },
-        hasPart: enriched.curriculumModules.map((m) => ({
-          '@type': 'Chapter',
-          position: m.moduleNumber,
-          name: m.title,
-          description: `${m.lectureSpan} (${m.pageRange}): ${m.keyTopics.join('; ')}. Exam focus: ${m.examWeightage}.`
-        })),
         provider: {
           '@type': 'Organization',
           name: 'MIHORA VU STUDY LIBRARY',
@@ -142,7 +135,6 @@ function injectDocumentSsrSeo(html: string, reqPath: string): string {
         name: `${enriched.displayName} – ${enriched.courseCode} Exam Prep Material`,
         learningResourceType: enriched.typeLabel,
         educationalLevel: enriched.termScope,
-        numberOfPages: enriched.estimatedPages,
         teaches: `${enriched.courseCode} – ${enriched.courseTitle}`,
         isAccessibleForFree: true,
         inLanguage: 'en-PK',
@@ -196,7 +188,7 @@ function injectDocumentSsrSeo(html: string, reqPath: string): string {
 
       <header style="margin-bottom: 2rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 1.5rem;">
         <div style="font-family: monospace; font-size: 0.8rem; font-weight: 700; color: #1d4ed8; text-transform: uppercase; margin-bottom: 0.5rem;">
-          ${escapeHtmlValue(enriched.courseCode)} · ${escapeHtmlValue(enriched.format)} · ${escapeHtmlValue(enriched.typeLabel)} · ~${escapeHtmlValue(String(enriched.estimatedPages))} Pages
+          ${escapeHtmlValue(enriched.courseCode)} · ${escapeHtmlValue(enriched.format)} · ${escapeHtmlValue(enriched.typeLabel)}
         </div>
         <h1 style="font-size: 2.25rem; font-weight: 900; line-height: 1.25; margin-bottom: 0.75rem; color: #0f172a;">
           ${escapeHtmlValue(enriched.displayName)}
@@ -219,39 +211,19 @@ function injectDocumentSsrSeo(html: string, reqPath: string): string {
         </ul>
       </section>
 
-      <!-- Comprehensive Document Chapter & Lecture Roadmap (Thousands of Pages Depth) -->
+      <!-- About this file: facts from the file record only -->
       <section style="margin-bottom: 2rem; padding: 1.5rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; border-bottom: 1px solid #f1f5f9; padding-bottom: 0.75rem;">
           <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin: 0;">
-            Document Chapter &amp; Lecture Syllabus Roadmap (~${escapeHtmlValue(String(enriched.estimatedPages))} Pages Indexed)
+            About this file
           </h2>
           <span style="font-size: 0.8rem; font-weight: 700; color: #1d4ed8; background: #eff6ff; padding: 0.35rem 0.75rem; border-radius: 6px;">
             ${escapeHtmlValue(enriched.termScope)}
           </span>
         </div>
-        <p style="color: #475569; font-size: 0.95rem; margin-bottom: 1.25rem;">
-          This ${escapeHtmlValue(enriched.format)} study document encompasses approximately ${escapeHtmlValue(String(enriched.estimatedPages))} pages across ${escapeHtmlValue(String(enriched.curriculumModules.length))} structured academic modules. Below is the complete syllabus roadmap indexing every lecture topic, exam weightage, and solved question pattern for Googlebot and students:
-        </p>
-        <div style="display: flex; flex-direction: column; gap: 1rem;">
-          ${enriched.curriculumModules.map((m) => `
-            <div style="padding: 1rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
-              <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem;">
-                <h3 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0;">
-                  Module ${m.moduleNumber}: ${escapeHtmlValue(m.title)}
-                </h3>
-                <span style="font-size: 0.8rem; font-family: monospace; color: #64748b; font-weight: 600;">
-                  ${escapeHtmlValue(m.lectureSpan)} · ${escapeHtmlValue(m.pageRange)}
-                </span>
-              </div>
-              <div style="font-size: 0.8rem; font-weight: 600; color: #166534; margin-bottom: 0.5rem;">
-                Exam Focus: ${escapeHtmlValue(m.examWeightage)}
-              </div>
-              <ul style="color: #334155; font-size: 0.875rem; padding-left: 1.25rem; margin: 0;">
-                ${m.keyTopics.map((t) => `<li style="margin-bottom: 0.25rem;">${escapeHtmlValue(t)}</li>`).join('')}
-              </ul>
-            </div>
-          `).join('')}
-        </div>
+        <ul style="color: #334155; padding-left: 1.25rem; margin: 0;">
+          ${enriched.fileFacts.map((f) => `<li style="margin-bottom: 0.35rem;">${escapeHtmlValue(f)}</li>`).join('')}
+        </ul>
       </section>
 
       <!-- Exam Prep & 20% Two-Half Rule Strategy -->
