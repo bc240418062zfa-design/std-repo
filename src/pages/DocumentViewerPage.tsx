@@ -479,8 +479,6 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
               <span aria-hidden="true" className="text-slate-500">·</span>
               <span className="font-semibold uppercase tracking-wider">{format}</span>
               <span aria-hidden="true" className="text-slate-500">·</span>
-              <span className="text-sky-300 font-mono">~{enriched.estimatedPages} Pages</span>
-              <span aria-hidden="true" className="text-slate-500">·</span>
               <span>{enriched.typeLabel}</span>
               {enriched.contributor && (
                 <>
@@ -762,10 +760,6 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                 <dt className="text-slate-500">Curriculum Scope</dt>
                 <dd className="font-medium text-slate-900 text-right">{enriched.termScope}</dd>
               </div>
-              <div className="py-2 flex items-center justify-between gap-3">
-                <dt className="text-slate-500">Document Volume</dt>
-                <dd className="font-semibold text-slate-900 text-right">~{enriched.estimatedPages} Pages ({enriched.curriculumModules.length} Modules)</dd>
-              </div>
               {enriched.contributor && (
                 <div className="py-2 flex items-center justify-between gap-3">
                   <dt className="text-slate-500">Contributor / Author</dt>
@@ -893,7 +887,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
 
       {/* Crawlable Academic Dossier & Curriculum Grounding Section */}
       <div className="space-y-6 pt-2">
-        {/* Section 1: Academic Overview & Syllabus Highlights */}
+        {/* Section 1: Document overview & file details */}
         <section
           aria-labelledby="academic-overview-heading"
           className="rounded-2xl bg-white border border-[#DDD6C8] p-5 sm:p-8 space-y-5 shadow-xs"
@@ -904,7 +898,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
             </div>
             <div className="space-y-1 min-w-0">
               <h2 id="academic-overview-heading" className="text-lg sm:text-xl font-extrabold text-slate-950">
-                Academic Curriculum Overview: {enriched.courseCode} – {enriched.courseTitle}
+                About this document: {enriched.courseCode} – {enriched.courseTitle}
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 {enriched.overviewSummary}
@@ -914,7 +908,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
 
           <div className="border-t border-[#EFECE4] pt-4">
             <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">
-              Curriculum Scope &amp; Examination Specifications
+              File details
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
               {enriched.syllabusHighlights.map((highlight, idx) => (
@@ -930,9 +924,9 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
           </div>
         </section>
 
-        {/* Section 1.5: Comprehensive Document Chapter & Lecture Roadmap (Thousands of Pages Depth) */}
+        {/* Section 1.5: About this file — facts from the file record only */}
         <section
-          aria-labelledby="chapter-roadmap-heading"
+          aria-labelledby="about-file-heading"
           className="rounded-2xl bg-white border border-[#DDD6C8] p-5 sm:p-8 space-y-5 shadow-xs"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#EFECE4] pb-4">
@@ -941,11 +935,11 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
                 <Layers className="w-5 h-5" />
               </div>
               <div className="space-y-1 min-w-0">
-                <h2 id="chapter-roadmap-heading" className="text-lg sm:text-xl font-extrabold text-slate-950">
-                  Document Chapter &amp; Lecture Syllabus Roadmap (~{enriched.estimatedPages} Pages Indexed)
+                <h2 id="about-file-heading" className="text-lg sm:text-xl font-extrabold text-slate-950">
+                  About this file
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Exhaustive academic syllabus breakdown indexing every lecture topic, exam weightage, and solved question pattern across ~{enriched.estimatedPages} pages.
+                  Details taken from this file itself — its name, subject, format and category.
                 </p>
               </div>
             </div>
@@ -954,36 +948,17 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {enriched.curriculumModules.map((m) => (
-              <div
-                key={m.moduleNumber}
-                className="p-4 rounded-xl bg-[#FAF8F4] border border-[#E5E0D5] space-y-2.5 flex flex-col justify-between"
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            {enriched.fileFacts.map((fact, idx) => (
+              <li
+                key={idx}
+                className="p-3 rounded-xl bg-[#FAF8F4] border border-[#E5E0D5] flex items-center gap-2.5 text-xs text-slate-700"
               >
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between gap-2 text-xs font-mono text-slate-500">
-                    <span className="font-bold text-indigo-700">Module {m.moduleNumber}</span>
-                    <span className="text-slate-600">{m.lectureSpan} · {m.pageRange}</span>
-                  </div>
-                  <h3 className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
-                    {m.title}
-                  </h3>
-                  <div className="text-xs font-medium text-emerald-800">
-                    Exam Focus: {m.examWeightage}
-                  </div>
-                </div>
-
-                <ul className="space-y-1 text-xs text-slate-600 border-t border-slate-200/70 pt-2">
-                  {m.keyTopics.map((topic, tIdx) => (
-                    <li key={tIdx} className="flex items-start gap-1.5 leading-relaxed">
-                      <span aria-hidden="true" className="text-indigo-500 shrink-0 select-none">·</span>
-                      <span>{topic}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span className="font-medium">{fact}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
 
         {/* Section 2: Exam Preparation & VU 20% Two-Half Rule Strategy */}

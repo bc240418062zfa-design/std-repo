@@ -10,8 +10,8 @@
 // - JSON-LD graph: WebPage + BreadcrumbList + DigitalDocument +
 //   LearningResource + FAQPage (first 4 FAQs only). The caller merges the
 //   site-wide Organization/WebSite nodes.
-// - estimatedPages is a hardcoded heuristic: it appears ONLY inside JSON-LD
-//   (numberOfPages), never as visible page-count text.
+// - File-grounded only (21 Dec 2026): no invented page counts, modules,
+//   lecture ranges or topics anywhere, JSON-LD included.
 import type { EnrichedDocMetadata } from './docEnricher';
 
 export const DOC_TYPE_LABELS: Record<string, string> = {
@@ -91,14 +91,11 @@ export function buildDocJsonLdGraph(
     ]
   };
 
-  // hasPart carries module titles + lecture spans only — no keyTopics
-  // (boilerplate lists would cost ~2.6 KB/page for zero new information).
   const digitalDocument: Record<string, unknown> = {
     '@type': 'DigitalDocument',
     '@id': `${canonical}#document`,
     name: enriched.displayName,
     fileFormat: enriched.format,
-    numberOfPages: enriched.estimatedPages,
     educationalUse: enriched.typeLabel,
     description: enriched.overviewSummary,
     about: {
@@ -110,12 +107,6 @@ export function buildDocJsonLdGraph(
         name: 'Virtual University of Pakistan'
       }
     },
-    hasPart: enriched.curriculumModules.map((m) => ({
-      '@type': 'Chapter',
-      position: m.moduleNumber,
-      name: m.title,
-      description: `${m.lectureSpan} (${m.pageRange}): Exam focus: ${m.examWeightage}.`
-    })),
     provider: {
       '@type': 'Organization',
       name: 'MIHORA VU STUDY LIBRARY',
@@ -132,7 +123,6 @@ export function buildDocJsonLdGraph(
     name: `${enriched.displayName} – ${enriched.courseCode} Exam Prep Material`,
     learningResourceType: enriched.typeLabel,
     educationalLevel: enriched.termScope,
-    numberOfPages: enriched.estimatedPages,
     teaches: `${enriched.courseCode} – ${enriched.courseTitle}`,
     isAccessibleForFree: true,
     inLanguage: 'en-PK',

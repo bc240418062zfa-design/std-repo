@@ -189,12 +189,7 @@ export function buildSlimDocPage(entry: DocSlugEntry, ctx: SlimDocPageContext): 
     metaRows.push(`<dt>Tags</dt><dd>${esc(resource.tags.join(', '))}</dd>`);
   }
 
-  const modulesHtml = enriched.curriculumModules
-    .map(
-      (m) =>
-        `<li><strong>${esc(m.title)}</strong> — ${esc(m.lectureSpan)} (${esc(m.pageRange)}). ${esc(m.examWeightage)}</li>`
-    )
-    .join('');
+  const factsHtml = enriched.fileFacts.map((f) => `<li>${esc(f)}</li>`).join('');
 
   const faqsHtml = enriched.faqs
     .slice(0, 4)
@@ -311,7 +306,7 @@ gtag('js', new Date());
 <p>${esc(enriched.overviewSummary)}</p>
 <dl>${metaRows.join('')}</dl>
 <p><em>${esc(enriched.examTips)}</em></p>
-<section><h2>What this file covers — ${esc(code)} syllabus roadmap</h2><ol>${modulesHtml}</ol></section>
+<section><h2>About this file</h2><ul>${factsHtml}</ul></section>
 <section><h2>Frequently asked questions</h2>${faqsHtml}</section>
 ${textHtml}
 ${prevNextHtml}

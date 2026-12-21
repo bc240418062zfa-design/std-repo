@@ -61,7 +61,7 @@ export const VU_OFFICIAL_TITLES: Record<string, string> = {
   CS506: 'Enterprise Application Development',
   CS507: 'Information Systems',
   CS508: 'Modern Programming Languages',
-  CS510: 'Compiler Construction',
+  CS510: 'Software Requirements and Specifications',
   CS511: 'Distributed Systems',
   CS521: 'Data Science Principles',
   CS601: 'Data Communication',
