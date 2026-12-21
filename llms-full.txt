@@ -1165,7 +1165,7 @@
 - [CS506 – Enterprise Application Development](https://study.mihora.tech/courses/cs506) (Computer Science · 178 unique files: 38 final, 38 midterm, 51 quiz/MCQ, 12 handouts, 3 assignments, 36 other)
 - [CS507 – Information Systems](https://study.mihora.tech/courses/cs507) (Computer Science · 98 unique files: 17 final, 31 midterm, 28 quiz/MCQ, 6 handouts, 5 assignments, 11 other)
 - [CS508 – Modern Programming Languages](https://study.mihora.tech/courses/cs508) (Computer Science · 96 unique files: 34 final, 31 midterm, 11 quiz/MCQ, 10 handouts, 1 assignments, 9 other)
-- [CS510 – Compiler Construction](https://study.mihora.tech/courses/cs510) (Computer Science · 19 unique files: 7 final, 6 midterm, 2 quiz/MCQ, 0 handouts, 0 assignments, 4 other)
+- [CS510 – Software Requirements and Specifications](https://study.mihora.tech/courses/cs510) (Computer Science · 19 unique files: 7 final, 6 midterm, 2 quiz/MCQ, 0 handouts, 0 assignments, 4 other)
 - [CS511 – Distributed Systems](https://study.mihora.tech/courses/cs511) (Computer Science · 2 unique files: 0 final, 1 midterm, 0 quiz/MCQ, 1 handouts, 0 assignments, 0 other)
 - [CS521 – Data Science Principles](https://study.mihora.tech/courses/cs521) (Computer Science · 2 unique files: 1 final, 1 midterm, 0 quiz/MCQ, 0 handouts, 0 assignments, 0 other)
 - [CS601 – Data Communication](https://study.mihora.tech/courses/cs601) (Computer Science · 217 unique files: 49 final, 49 midterm, 36 quiz/MCQ, 60 handouts, 10 assignments, 13 other)
