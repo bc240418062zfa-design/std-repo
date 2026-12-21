@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { CONTACT_EMAILS } from '../config/contact';
 import { Code2, KeyRound, Gauge, Puzzle, ArrowRight, Zap, ShieldCheck, Package } from 'lucide-react';
 import { ScrollReveal } from '../components/MotionPrimitives';
 
@@ -6,7 +7,7 @@ import { ScrollReveal } from '../components/MotionPrimitives';
 // API base: https://api.mihora.tech — free tier 5,000 requests/day/key, 50,000 records/day/key.
 
 const API = 'https://api.mihora.tech';
-const CONTACT_EMAIL = 'hr@mihora.tech';
+const CONTACT_EMAIL = CONTACT_EMAILS.support;
 
 const ENDPOINTS: [string, string, string][] = [
   ['POST', '/v1/auth/request-otp', 'Create account / sign in: emails a 6-digit code (form above).'],
@@ -27,7 +28,7 @@ const ENDPOINTS: [string, string, string][] = [
 const ERRORS: [string, string, string][] = [
   ['400', 'Bad request', 'Invalid or missing parameter — e.g. term other than midterm/finalterm, count outside 1–50, per_page over the max, or /v1/search without both q and subject. The error message names the parameter; fix it and retry.'],
   ['401', 'Unauthorized', 'API key missing, invalid or revoked. Send a valid key in the x-api-key header (or Authorization: Bearer YOUR_API_KEY). Get or regenerate a key above / in the dashboard.'],
-  ['403', 'Forbidden', 'Key suspended, or a sign-in/signup request from a disallowed origin (account actions only work from study.mihora.tech/api/). Email hr@mihora.tech if your key is suspended.'],
+  ['403', 'Forbidden', 'Key suspended, or a sign-in/signup request from a disallowed origin (account actions only work from study.mihora.tech/api/). Email support@mihora.tech if your key is suspended.'],
   ['404', 'Not found', 'Unknown endpoint, unknown subject code, or no MCQs for that subject/term. Check the code against /v1/catalog.'],
   ['410', 'Gone', 'Old instant-signup endpoint (/v1/signup) is closed. Create your account with email verification on this page instead.'],
   ['415', 'Unsupported media type', 'POST body was not JSON. Send Content-Type: application/json with a JSON body.'],

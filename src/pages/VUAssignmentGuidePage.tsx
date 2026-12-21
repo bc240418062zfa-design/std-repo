@@ -76,7 +76,7 @@ export const VUAssignmentGuidePage: React.FC<VUAssignmentGuidePageProps> = ({
 
   const sampleTemplate = `/*
  * ==============================================================================
- * VIRTUAL UNIVERSITY OF PAKISTAN — 2026 ASSIGNMENT SOLUTION
+ * VIRTUAL UNIVERSITY — 2026 ASSIGNMENT SOLUTION
  * Course Code  : ${activeCourseObj.code} - ${activeCourseObj.title}
  * Student ID   : ${studentIdInput.trim() || 'BCXXXXXXXXX'}
  * Semester     : Spring 2026 / Fall 2026 (Latest Session)

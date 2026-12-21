@@ -42,7 +42,7 @@ export const DisclaimerPage: React.FC<DisclaimerPageProps> = ({ onNavigateHome, 
           <span>Independent Student Welfare Approach</span>
         </div>
         <p className="text-xs sm:text-sm leading-relaxed text-amber-900/90">
-          <strong>MIHORA STUDY LIBRARY (<a href="https://study.mihora.tech" className="underline font-semibold">study.mihora.tech</a>)</strong> is an independent digital educational portal engineered by <strong>MIHORA TECH</strong>. This portal is <strong>not</strong> officially associated with, sponsored by, or an official product of the Virtual University of Pakistan (VU).
+          <strong>MIHORA STUDY LIBRARY (<a href="https://study.mihora.tech" className="underline font-semibold">study.mihora.tech</a>)</strong> is an independent digital educational portal engineered by <strong>MIHORA TECH</strong>. This portal is <strong>not</strong> officially associated with, sponsored by, or an official product of the Virtual University (VU).
         </p>
       </ScrollReveal>
 
@@ -52,14 +52,14 @@ export const DisclaimerPage: React.FC<DisclaimerPageProps> = ({ onNavigateHome, 
           {
             title: '1. Intellectual Property & Copyright Ownership',
             paragraphs: [
-              'All course syllabus outlines, video lecture transcript references, official handouts, and institutional exam formats are and remain the exclusive intellectual property of their respective educators, course directors, and the Virtual University of Pakistan.',
+              'All course syllabus outlines, video lecture transcript references, official handouts, and institutional exam formats are and remain the exclusive intellectual property of their respective educators, course directors, and the Virtual University.',
               'Study notes, solved past papers, and objective question compilations curated within this library were authored by student community contributors (including distinguished alumni contributors such as Moaaz, Waqar Siddhu, and other senior student peers) who originally distributed them publicly for peer assistance.'
             ]
           },
           {
             title: '2. Fair Educational Use Doctrine',
             paragraphs: [
-              'This portal is provided strictly for non-commercial, non-profit academic assistance. It operates under fair educational use principles to assist remote, working, and distance-learning students in Pakistan in accessing necessary study materials without financial, technical, or geographical barriers.',
+              'This portal is provided strictly for non-commercial, non-profit academic assistance. It operates under fair educational use principles to assist remote, working, and distance-learning students in accessing necessary study materials without financial, technical, or geographical barriers.',
               'No user fees, subscriptions, or paywalls are charged. MIHORA TECH does not sell, license, or monetize any academic documents housed in this directory.'
             ]
           },

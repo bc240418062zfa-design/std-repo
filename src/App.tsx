@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef, lazy, Suspense } from 'react';
 import { MotionConfig, motion, AnimatePresence } from 'motion/react';
 import { Resource, Course, FilterState, DownloadSession } from './types';
+import { CONTACT_EMAILS } from './config/contact';
 import { searchResources, countDedupedResources } from './search/searchEngine';
 import { resolveResourceLocally } from './security/shardResolver';
 import { checkDownloadAllowed } from './security/downloadGuard';
@@ -2947,7 +2948,12 @@ export default function App() {
               <div className="space-y-3">
                 <MihoraLogo variant="white" size="md" />
                 <p className="text-sm text-slate-300 max-w-sm leading-relaxed">
-                  MIHORA STUDY LIBRARY is an independent, non-commercial educational CSR initiative engineered by <strong>MIHORA TECH</strong> for students of the Virtual University of Pakistan.
+                  MIHORA STUDY LIBRARY is an independent, non-commercial educational CSR initiative engineered by <strong>MIHORA TECH</strong> for students of the Virtual University (VU).
+                </p>
+                <p className="text-sm text-slate-300 leading-relaxed">
+                  General: <a href={`mailto:${CONTACT_EMAILS.general}`} className="font-semibold text-white hover:underline">{CONTACT_EMAILS.general}</a>
+                  <br />
+                  Support: <a href={`mailto:${CONTACT_EMAILS.support}`} className="font-semibold text-white hover:underline">{CONTACT_EMAILS.support}</a>
                 </p>
                 <div className="pt-1">
                   <a

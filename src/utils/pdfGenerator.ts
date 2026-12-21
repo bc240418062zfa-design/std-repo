@@ -61,7 +61,7 @@ export function generatePassingReportPDF(data: SimulatorData): void {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8.5);
   doc.setTextColor(203, 213, 225); // slate-300
-  doc.text('Virtual University of Pakistan — Official Examination & Grade Feasibility Report', margin, 18);
+  doc.text('Virtual University — Official Examination & Grade Feasibility Report', margin, 18);
 
   const reportId = `VU-SIM-${Math.random().toString(36).substring(2, 8).toUpperCase()}-${Date.now().toString().slice(-4)}`;
   const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
@@ -340,7 +340,7 @@ export function generatePassingReportPDF(data: SimulatorData): void {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(7);
   doc.setTextColor(148, 163, 184);
-  doc.text('MIHORA STUDY LIBRARY · Pakistan\'s Premier Academic Resource Archive for Distance Learning', margin, pageHeight - 6);
+  doc.text('MIHORA STUDY LIBRARY · Premier Academic Resource Archive for Distance Learning', margin, pageHeight - 6);
   doc.text('Official System Audit · Page 1 of 1', pageWidth - margin - 38, pageHeight - 6);
 
   // Save PDF
@@ -787,7 +787,7 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
   doc.setTextColor(255, 255, 255);
-  doc.text('Virtual University of Pakistan', headTextX, 15);
+  doc.text('Virtual University', headTextX, 15);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9.5);
   doc.setTextColor(203, 213, 225);

@@ -97,7 +97,7 @@ function injectDocumentSsrSeo(html: string, reqPath: string): string {
         url: canonicalUrl,
         name: title,
         description: desc,
-        inLanguage: 'en-PK',
+        inLanguage: 'en',
         isPartOf: { '@id': 'https://study.mihora.tech/#website' },
         speakable: {
           '@type': 'SpeakableSpecification',
@@ -117,7 +117,7 @@ function injectDocumentSsrSeo(html: string, reqPath: string): string {
           courseCode: enriched.courseCode,
           provider: {
             '@type': 'CollegeOrUniversity',
-            name: 'Virtual University of Pakistan'
+            name: 'Virtual University'
           }
         },
         provider: {
@@ -126,7 +126,7 @@ function injectDocumentSsrSeo(html: string, reqPath: string): string {
           url: 'https://study.mihora.tech'
         },
         isAccessibleForFree: true,
-        inLanguage: 'en-PK',
+        inLanguage: 'en',
         url: canonicalUrl
       },
       {
@@ -137,7 +137,7 @@ function injectDocumentSsrSeo(html: string, reqPath: string): string {
         educationalLevel: enriched.termScope,
         teaches: `${enriched.courseCode} – ${enriched.courseTitle}`,
         isAccessibleForFree: true,
-        inLanguage: 'en-PK',
+        inLanguage: 'en',
         url: canonicalUrl
       },
       {
@@ -204,7 +204,7 @@ function injectDocumentSsrSeo(html: string, reqPath: string): string {
           Academic Overview &amp; Curriculum Scope
         </h2>
         <p style="color: #334155; margin-bottom: 1rem;">
-          This resource belongs to <strong>${escapeHtmlValue(enriched.courseCode)}: ${escapeHtmlValue(enriched.courseTitle)}</strong> under the <em>${escapeHtmlValue(enriched.faculty)}</em> at Virtual University of Pakistan. It is tailored for students preparing for examinations, assignments, and semester evaluations.
+          This resource belongs to <strong>${escapeHtmlValue(enriched.courseCode)}: ${escapeHtmlValue(enriched.courseTitle)}</strong> under the <em>${escapeHtmlValue(enriched.faculty)}</em> at Virtual University. It is tailored for students preparing for examinations, assignments, and semester evaluations.
         </p>
         <ul style="color: #475569; padding-left: 1.25rem; margin-bottom: 1rem;">
           ${enriched.syllabusHighlights.map((h) => `<li style="margin-bottom: 0.35rem;">${escapeHtmlValue(h)}</li>`).join('')}
@@ -406,7 +406,7 @@ function injectMidtermHubSsrSeo(html: string): string {
         url: canonicalUrl,
         name: title,
         description: desc,
-        inLanguage: 'en-PK',
+        inLanguage: 'en',
         isPartOf: { '@id': 'https://study.mihora.tech/#website' }
       },
       {
@@ -517,7 +517,7 @@ function injectMidtermDocSsrSeo(html: string, reqPath: string, isProd: boolean):
         url: canonicalUrl,
         name: title,
         description: desc,
-        inLanguage: 'en-PK',
+        inLanguage: 'en',
         isPartOf: { '@id': 'https://study.mihora.tech/#website' },
         speakable: {
           '@type': 'SpeakableSpecification',
@@ -532,14 +532,14 @@ function injectMidtermDocSsrSeo(html: string, reqPath: string, isProd: boolean):
         learningResourceType: isMcq ? 'Midterm MCQ Bank' : 'Solved Subjective Q&A Transcript',
         educationalLevel: 'Midterm Exam 2026',
         isAccessibleForFree: true,
-        inLanguage: 'en-PK',
+        inLanguage: 'en',
         about: {
           '@type': 'Course',
           name: `${entry.courseCode} – ${courseTitle}`,
           courseCode: entry.courseCode,
           provider: {
             '@type': 'CollegeOrUniversity',
-            name: 'Virtual University of Pakistan'
+            name: 'Virtual University'
           }
         },
         hasPart: topics.slice(0, 20).map((t, i) => ({

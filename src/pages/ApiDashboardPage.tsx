@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { CONTACT_EMAILS } from '../config/contact';
 import { KeyRound, Gauge, ShieldCheck, LogOut, RefreshCw, Ban, Link2, Lock, MonitorSmartphone, ArrowRight } from 'lucide-react';
 import { ScrollReveal } from '../components/MotionPrimitives';
 
@@ -6,7 +7,7 @@ import { ScrollReveal } from '../components/MotionPrimitives';
 // study.mihora.tech/api/dashboard/ — this page talks to the MCQ API
 // backend, whose URL never appears in the page UI or in any link.
 const API = 'https://api.mihora.tech';
-const CONTACT_EMAIL = 'hr@mihora.tech';
+const CONTACT_EMAIL = CONTACT_EMAILS.support;
 
 const inputCls = 'mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100';
 const cardCls = 'rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-900/5 dark:border-slate-700 dark:bg-slate-900/60 sm:p-6';

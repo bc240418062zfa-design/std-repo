@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { CONTACT_EMAILS } from '../config/contact';
 
 // Masked inside the website (17 Dec 2026): students only ever see
 // study.mihora.tech/request/ — the form posts to the requests backend
@@ -315,6 +316,9 @@ export function RequestPage({ onNavigateHome }: { onNavigateHome: () => void }) 
       </div>
 
       <p className="mt-5 text-center text-[13px] leading-relaxed text-slate-500">
+        Prefer email? Write to{' '}
+        <a href={`mailto:${CONTACT_EMAILS.support}`} className="font-semibold text-indigo-600 hover:underline">{CONTACT_EMAILS.support}</a>.
+        <br />
         One request per 50 minutes, so every request gets proper attention.
         <br />
         <button type="button" onClick={onNavigateHome} className="font-semibold text-indigo-600 hover:underline">

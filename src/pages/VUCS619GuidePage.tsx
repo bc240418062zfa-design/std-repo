@@ -110,7 +110,7 @@ export const VUCS619GuidePage: React.FC<VUCS619GuidePageProps> = ({ onSelectCour
             CS619 Final Year Project (FYP) Complete Roadmap &amp; Viva Voce Hub
           </h1>
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Master the 5 deliverable phases, IEEE 830 SRS documentation standards, ERD database design, supervisor review cycles, and top oral defense questions for Virtual University of Pakistan.
+            Master the 5 deliverable phases, IEEE 830 SRS documentation standards, ERD database design, supervisor review cycles, and top oral defense questions for Virtual University.
           </p>
         </div>
       </ScrollReveal>

@@ -219,7 +219,7 @@ export function buildSlimDocPage(entry: DocSlugEntry, ctx: SlimDocPageContext): 
       : '';
 
   return `<!doctype html>
-<html lang="en-PK">
+<html lang="en">
 <head>
 <!-- Canonical FIRST: the gtag config below reads it, so the initial
      page_view is recorded at the canonical path (see note there). -->
@@ -264,7 +264,7 @@ gtag('js', new Date());
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep">
-<meta property="og:locale" content="en_PK">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
@@ -335,7 +335,7 @@ export function buildDocRedirectPage(fromSlug: string, targetPath: string): stri
   const targetUrl = `${BASE_URL}${targetPath}`;
   const esc = escapeHtmlAttr;
   return `<!doctype html>
-<html lang="en-PK">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

@@ -477,7 +477,7 @@ export function enrichMidtermDocument(item: {
   const faqs = [
     {
       question: `Which lectures are included in this ${code} Midterm preparation document?`,
-      answer: `This document exclusively covers Lectures 1 to 22 of ${code} (${courseTitle}), reflecting the official Virtual University of Pakistan midterm examination syllabus.`
+      answer: `This document exclusively covers Lectures 1 to 22 of ${code} (${courseTitle}), reflecting the official Virtual University midterm examination syllabus.`
     },
     {
       question: `Are these questions and MCQs solved with reference to VU handouts?`,
