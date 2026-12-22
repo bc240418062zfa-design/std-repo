@@ -219,7 +219,7 @@ export function buildSlimDocPage(entry: DocSlugEntry, ctx: SlimDocPageContext): 
       : '';
 
   return `<!doctype html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <!-- Canonical FIRST: the gtag config below reads it, so the initial
      page_view is recorded at the canonical path (see note there). -->
@@ -335,7 +335,7 @@ export function buildDocRedirectPage(fromSlug: string, targetPath: string): stri
   const targetUrl = `${BASE_URL}${targetPath}`;
   const esc = escapeHtmlAttr;
   return `<!doctype html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

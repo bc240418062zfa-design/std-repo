@@ -97,7 +97,7 @@ function injectDocumentSsrSeo(html: string, reqPath: string): string {
         url: canonicalUrl,
         name: title,
         description: desc,
-        inLanguage: 'en',
+        inLanguage: 'en-US',
         isPartOf: { '@id': 'https://study.mihora.tech/#website' },
         speakable: {
           '@type': 'SpeakableSpecification',
@@ -126,7 +126,7 @@ function injectDocumentSsrSeo(html: string, reqPath: string): string {
           url: 'https://study.mihora.tech'
         },
         isAccessibleForFree: true,
-        inLanguage: 'en',
+        inLanguage: 'en-US',
         url: canonicalUrl
       },
       {
@@ -137,7 +137,7 @@ function injectDocumentSsrSeo(html: string, reqPath: string): string {
         educationalLevel: enriched.termScope,
         teaches: `${enriched.courseCode} – ${enriched.courseTitle}`,
         isAccessibleForFree: true,
-        inLanguage: 'en',
+        inLanguage: 'en-US',
         url: canonicalUrl
       },
       {
@@ -406,7 +406,7 @@ function injectMidtermHubSsrSeo(html: string): string {
         url: canonicalUrl,
         name: title,
         description: desc,
-        inLanguage: 'en',
+        inLanguage: 'en-US',
         isPartOf: { '@id': 'https://study.mihora.tech/#website' }
       },
       {
@@ -517,7 +517,7 @@ function injectMidtermDocSsrSeo(html: string, reqPath: string, isProd: boolean):
         url: canonicalUrl,
         name: title,
         description: desc,
-        inLanguage: 'en',
+        inLanguage: 'en-US',
         isPartOf: { '@id': 'https://study.mihora.tech/#website' },
         speakable: {
           '@type': 'SpeakableSpecification',
@@ -532,7 +532,7 @@ function injectMidtermDocSsrSeo(html: string, reqPath: string, isProd: boolean):
         learningResourceType: isMcq ? 'Midterm MCQ Bank' : 'Solved Subjective Q&A Transcript',
         educationalLevel: 'Midterm Exam 2026',
         isAccessibleForFree: true,
-        inLanguage: 'en',
+        inLanguage: 'en-US',
         about: {
           '@type': 'Course',
           name: `${entry.courseCode} – ${courseTitle}`,

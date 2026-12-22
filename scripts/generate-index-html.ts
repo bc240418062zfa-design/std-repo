@@ -55,7 +55,7 @@ const featuredHtml = TOP_FEATURED.map(code => {
 }).join('');
 
 const fullHtml = `<!doctype html>
-<html lang="en">
+<html lang="en-US">
   <head>
     <!-- Canonical FIRST: the gtag config below reads it, so the initial
          page_view is recorded at the canonical path (see note there). -->
@@ -97,10 +97,12 @@ const fullHtml = `<!doctype html>
     
     <meta name="target" content="all" />
     <meta name="audience" content="all" />
-    <meta name="coverage" content="Worldwide" />
+    <meta name="geo.region" content="US" />
+    <meta name="geo.placename" content="United States" />
+    <meta name="coverage" content="United States, Worldwide" />
     <meta name="distribution" content="Global" />
     <meta name="rating" content="General" />
-    <link rel="alternate" href="https://study.mihora.tech/" hreflang="en" />
+    <link rel="alternate" href="https://study.mihora.tech/" hreflang="en-US" />
     <link rel="alternate" href="https://study.mihora.tech/" hreflang="x-default" />
 
     <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
@@ -188,6 +190,7 @@ const fullHtml = `<!doctype html>
           "url": "https://www.mihora.tech",
           "logo": "https://study.mihora.tech/logo.svg",
           "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+          "address": { "@type": "PostalAddress", "addressCountry": "US" },
           "sameAs": [
             "https://study.mihora.tech"
           ]
@@ -207,7 +210,7 @@ const fullHtml = `<!doctype html>
           "publisher": {
             "@id": "https://www.mihora.tech/#organization"
           },
-          "inLanguage": "en",
+          "inLanguage": "en-US",
           "potentialAction": {
             "@type": "SearchAction",
             "target": {

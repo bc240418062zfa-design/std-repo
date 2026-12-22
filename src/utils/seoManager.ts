@@ -169,7 +169,7 @@ export function syncRouteSeo({
       ...(isMcq ? { numberOfQuestions: selectedMidtermEntry.itemCount } : {}),
       teaches: `${selectedMidtermEntry.courseCode} – ${selectedMidtermEntry.courseTitle}`,
       isAccessibleForFree: true,
-      inLanguage: 'en',
+      inLanguage: 'en-US',
       url: `${BASE_URL}${canonicalPath}`
     });
   } else if (page === 'prep-hub') {
@@ -513,7 +513,7 @@ export function syncRouteSeo({
     url: canonicalUrl,
     name: title,
     description: desc,
-    inLanguage: 'en',
+    inLanguage: 'en-US',
     isPartOf: { '@id': `${BASE_URL}/#website` },
     speakable: {
       '@type': 'SpeakableSpecification',

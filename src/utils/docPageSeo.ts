@@ -67,7 +67,7 @@ export function buildDocJsonLdGraph(
     url: canonical,
     name: title,
     description,
-    inLanguage: 'en',
+    inLanguage: 'en-US',
     isPartOf: { '@id': `${BASE_URL}/#website` },
     speakable: {
       '@type': 'SpeakableSpecification',
@@ -113,7 +113,7 @@ export function buildDocJsonLdGraph(
       url: BASE_URL
     },
     isAccessibleForFree: true,
-    inLanguage: 'en',
+    inLanguage: 'en-US',
     url: canonical
   };
 
@@ -125,7 +125,7 @@ export function buildDocJsonLdGraph(
     educationalLevel: enriched.termScope,
     teaches: `${enriched.courseCode} – ${enriched.courseTitle}`,
     isAccessibleForFree: true,
-    inLanguage: 'en',
+    inLanguage: 'en-US',
     url: canonical
   };
 

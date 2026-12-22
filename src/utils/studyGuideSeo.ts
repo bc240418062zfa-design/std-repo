@@ -125,7 +125,7 @@ export function buildGuideJsonLd(
         url: canonical,
         name: title,
         description: desc,
-        inLanguage: 'en',
+        inLanguage: 'en-US',
         isPartOf: { '@id': `${BASE_URL}/#website` },
         speakable: {
           '@type': 'SpeakableSpecification',
@@ -151,7 +151,7 @@ export function buildGuideJsonLd(
         '@id': `${canonical}#article`,
         headline: buildGuideH1(guide),
         description: desc,
-        inLanguage: 'en',
+        inLanguage: 'en-US',
         isAccessibleForFree: true,
         author: { '@type': 'Organization', name: 'MIHORA VU', url: BASE_URL },
         publisher: {
@@ -186,7 +186,7 @@ export function buildHubJsonLd(
         url: canonical,
         name: getHubTitle(index.length),
         description: getHubDescription(index.length),
-        inLanguage: 'en',
+        inLanguage: 'en-US',
         isPartOf: { '@id': `${BASE_URL}/#website` },
         speakable: {
           '@type': 'SpeakableSpecification',
