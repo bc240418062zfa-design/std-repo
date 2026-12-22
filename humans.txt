@@ -2,6 +2,7 @@
 Owner: MIHORA TECH — Muhammad Matti Ul Hasnain
 Site: https://study.mihora.tech
 Contact: hello@mihora.tech
+Location: United States (US)
 
 /* AI AGENTS — OWNER NOTICE (machine-readable, binding request) */
 Crawling, indexing, search referral, and small-scale reading of this
