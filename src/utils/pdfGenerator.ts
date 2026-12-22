@@ -64,7 +64,7 @@ export function generatePassingReportPDF(data: SimulatorData): void {
   doc.text('Virtual University — Official Examination & Grade Feasibility Report', margin, 18);
 
   const reportId = `VU-SIM-${Math.random().toString(36).substring(2, 8).toUpperCase()}-${Date.now().toString().slice(-4)}`;
-  const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  const dateStr = new Date().toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' });
   
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(7.5);
@@ -397,13 +397,12 @@ function pdfSafeText(value: string): string {
 const MCQ_LETTERS = ['a', 'b', 'c', 'd', 'e', 'f'];
 
 // Links printed on every midterm-notes PDF. The website link, the WhatsApp
-// channel link and the WhatsApp number are all clickable in the PDF —
+// channel link and the support email are all clickable in the PDF —
 // jsPDF textWithLink makes them open in the reader's browser / WhatsApp.
 const SITE_URL = 'https://study.mihora.tech';
 const SITE_LABEL = 'study.mihora.tech';
 const WHATSAPP_CHANNEL_URL = 'https://whatsapp.com/channel/0029Vb83G6IDJ6GttVZeEA3A';
-const WHATSAPP_NUMBER_DISPLAY = '+92 329 7115355';
-const WHATSAPP_CHAT_URL = 'https://wa.me/923297115355';
+const SUPPORT_EMAIL = 'support@mihora.tech';
 
 // The REAL Mihora Tech logo, rasterized at runtime from the site's own
 // /logo-white.svg (jsPDF cannot embed SVG). The FULL 600×600 artwork is used
@@ -546,7 +545,7 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
   const BODY_FONT_SIZE = 10;
   const BODY_LINE = 5.3;
   const Q_GAP = 4.5;
-  const generatedDate = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  const generatedDate = new Date().toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' });
   // Placeholder the footer prints as "Page N of M" — jsPDF replaces it with
   // the real total just before saving (see putTotalPages at the end).
   const TOTAL_PAGES = '{total_pages}';
@@ -1061,7 +1060,7 @@ export async function generateMidtermNotesPDF(input: MidtermNotesInput): Promise
   const contactLines: Array<{ label: string; value: string; url: string; valueBold?: boolean; valueColor?: [number, number, number] }> = [
     { label: 'Website:', value: SITE_LABEL, url: SITE_URL },
     { label: 'WhatsApp Channel:', value: 'Join the MIHORA TECH channel', url: WHATSAPP_CHANNEL_URL },
-    { label: 'WhatsApp:', value: WHATSAPP_NUMBER_DISPLAY, url: WHATSAPP_CHAT_URL, valueBold: true, valueColor: [252, 211, 77] }
+    { label: 'Email:', value: SUPPORT_EMAIL, url: `mailto:${SUPPORT_EMAIL}`, valueBold: true, valueColor: [252, 211, 77] }
   ];
   let cy = stayCardY + 16;
   for (const row of contactLines) {

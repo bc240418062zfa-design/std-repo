@@ -2031,7 +2031,7 @@ export function prerenderAllRoutes() {
 
     // 1B. Hreflang alternates must self-reference this route, not the homepage
     pageHtml = pageHtml.replace(
-      /<link\s+rel="alternate"\s+href=".*?"\s+hreflang="(en|x-default)"\s*\/?>/gi,
+      /<link\s+rel="alternate"\s+href=".*?"\s+hreflang="(en-US|en|x-default)"\s*\/?>/gi,
       `<link rel="alternate" href="${route.canonical}" hreflang="$1" />`
     );
 
@@ -2137,7 +2137,7 @@ export function prerenderAllRoutes() {
         url: route.canonical,
         name: route.title,
         description: route.description,
-        inLanguage: 'en',
+        inLanguage: 'en-US',
         isPartOf: { '@id': 'https://study.mihora.tech/#website' },
         speakable: {
           '@type': 'SpeakableSpecification',

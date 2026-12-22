@@ -45,7 +45,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome, onNavigate
           <>
             Empowering Virtual University{' '}
             <span className="text-amber-300">
-              Students Everywhere
+              Students Across the US
             </span>
           </>
         }

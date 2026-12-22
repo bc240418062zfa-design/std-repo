@@ -364,7 +364,7 @@ function buildGuidePage(guide: StudyGuide, prev: StudyGuideIndexEntry | null, ne
   const description = buildGuideDescription(guide);
   const jsonLd = buildGuideJsonLd(guide, BUILD_DATE);
   return `<!doctype html>
-<html lang="en">
+<html lang="en-US">
 ${head(title, description, canonical, jsonLd, 'mihora-guide-jsonld', ctx)}
 <body>
 ${NOSCRIPT}
@@ -393,7 +393,7 @@ function buildHubPage(index: StudyGuideIndexEntry[], ctx: Ctx): string {
     )
     .join('');
   return `<!doctype html>
-<html lang="en">
+<html lang="en-US">
 ${head(getHubTitle(index.length), getHubDescription(index.length), canonical, jsonLd, 'mihora-guides-hub-jsonld', ctx)}
 <body>
 ${NOSCRIPT}
