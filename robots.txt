@@ -40,6 +40,8 @@ Allow: /vu-subjective-solved
 Allow: /vu-handouts-pdf
 Allow: /vu-assignment-solution-2026
 Allow: /assignment-guide
+Allow: /assignments
+Allow: /assignments/*
 Allow: /past-papers
 Allow: /handbook
 Allow: /simulator
@@ -97,6 +99,8 @@ Allow: /vu-subjective-solved
 Allow: /vu-handouts-pdf
 Allow: /vu-assignment-solution-2026
 Allow: /assignment-guide
+Allow: /assignments
+Allow: /assignments/*
 Allow: /past-papers
 Allow: /handbook
 Allow: /simulator
@@ -148,6 +152,8 @@ Allow: /vu-subjective-solved
 Allow: /vu-handouts-pdf
 Allow: /vu-assignment-solution-2026
 Allow: /assignment-guide
+Allow: /assignments
+Allow: /assignments/*
 Allow: /past-papers
 Allow: /handbook
 Allow: /simulator

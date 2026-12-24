@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/assignments/cs625-assignment-2-fall-2026/" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS625 Professional Practices Assignment 2 Fall 2026 — Sample Solution Studio | MIHORA</title>
+    <meta name="description" content="CS625 Professional Practices Assignment 2 (Fall 2026, 20 marks, due 31 Dec 2026): Certification vs Licensing; Computer Hacking vs Eavesdropping. Read the exact question, study the explained sample, practise interactively, pick one of 15 variants and download your own customised file. Sample for learning only — identical LMS submissions can receive zero marks." />
+    <meta name="keywords" content="CS625 assignment 2, CS625 Professional Practices assignment solution, CS625 assignment fall 2026, VU CS625 solved assignment, MIHORA" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="geo.region" content="US" />
+    <meta name="geo.placename" content="United States" />
+    <meta name="coverage" content="United States, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/assignments/cs625-assignment-2-fall-2026/" hreflang="en-US" />
+    <link rel="alternate" href="https://study.mihora.tech/assignments/cs625-assignment-2-fall-2026/" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="CS625 Professional Practices Assignment 2 Fall 2026 — Sample Solution Studio | MIHORA" />
+    <meta property="og:description" content="CS625 Professional Practices Assignment 2 (Fall 2026, 20 marks, due 31 Dec 2026): Certification vs Licensing; Computer Hacking vs Eavesdropping. Read the exact question, study the explained sample, practise interactively, pick one of 15 variants and download your own customised file. Sample for learning only — identical LMS submissions can receive zero marks." />
+    <meta property="og:url" content="https://study.mihora.tech/assignments/cs625-assignment-2-fall-2026/" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS625 Professional Practices Assignment 2 Fall 2026 — Sample Solution Studio | MIHORA" />
+    <meta name="twitter:description" content="CS625 Professional Practices Assignment 2 (Fall 2026, 20 marks, due 31 Dec 2026): Certification vs Licensing; Computer Hacking vs Eavesdropping. Read the exact question, study the explained sample, practise interactively, pick one of 15 variants and download your own customised file. Sample for learning only — identical LMS submissions can receive zero marks." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1, noai, noimageai" />
+    <meta name="tdm-reservation" content="1" />
+    <meta name="tdm-policy" content="https://study.mihora.tech/humans.txt" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-US",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/assignments/cs625-assignment-2-fall-2026/#webpage",
+      "url": "https://study.mihora.tech/assignments/cs625-assignment-2-fall-2026/",
+      "name": "CS625 Professional Practices Assignment 2 Fall 2026 — Sample Solution Studio | MIHORA",
+      "description": "CS625 Professional Practices Assignment 2 (Fall 2026, 20 marks, due 31 Dec 2026): Certification vs Licensing; Computer Hacking vs Eavesdropping. Read the exact question, study the explained sample, practise interactively, pick one of 15 variants and download your own customised file. Sample for learning only — identical LMS submissions can receive zero marks.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/assignments/cs625-assignment-2-fall-2026/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Assignment Studios",
+          "item": "https://study.mihora.tech/assignments"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS625 Assignment 2",
+          "item": "https://study.mihora.tech/assignments/cs625-assignment-2-fall-2026/"
+        }
+      ]
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://study.mihora.tech/assignments/cs625-assignment-2-fall-2026#resource",
+      "name": "CS625 Professional Practices Assignment 2 Fall 2026 — Sample Solution Studio | MIHORA",
+      "description": "CS625 Professional Practices Assignment 2 (Fall 2026, 20 marks, due 31 Dec 2026): Certification vs Licensing; Computer Hacking vs Eavesdropping. Read the exact question, study the explained sample, practise interactively, pick one of 15 variants and download your own customised file. Sample for learning only — identical LMS submissions can receive zero marks.",
+      "learningResourceType": "Assignment Studio",
+      "teaches": "CS625 – Professional Practices",
+      "isAccessibleForFree": true,
+      "inLanguage": "en-US",
+      "url": "https://study.mihora.tech/assignments/cs625-assignment-2-fall-2026"
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-D0cbb2r8.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BCiCTKAo.js">
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BjLx7v8f.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-DfdKfK8T.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-CW1gQ-_y.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+            <a href="/api/" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">VU MCQ API — Free Key</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><a href="/assignments" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Assignment Studios</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS625 Assignment 2</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width:900px;margin:2rem auto;padding:0 1rem;font-family:sans-serif;">
+        <h1 style="font-size:2.1rem;font-weight:900;color:#0f172a;">CS625 Professional Practices — Assignment 2 Studio (Fall 2026)</h1>
+        <p style="color:#475569;font-size:1.05rem;line-height:1.6;">Certification vs Licensing; Computer Hacking vs Eavesdropping · 20 marks · Due 31 Dec 2026. Understand the question, customize your own variant with your name and VU ID, practise the interactive, then download your document.</p>
+        <p style="background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:1rem;color:#9a3412;line-height:1.6;"><strong>Sample notice:</strong> Sample solution for learning only — not for exact copying. Identical or copied LMS submissions can receive zero marks. Replace every placeholder with your own details, rewrite explanations in your own words, and produce your own evidence before submitting.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Objectives and syllabus</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Objectives of this assignment (as stated in the question file): to understand software safety, liability and practice, and to understand the categories of misuse of computer and criminal law. The syllabus for the assignment is Week 8-10.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Question 1 - Certification or Licensing</h2>
+        
+        <ul style="color:#334155;line-height:1.65;"><li>Scenario 1: A company is developing a new cybersecurity training course for IT professionals. Before offering it publicly, the course must meet a recognized educational standard to ensure it is accurate and effective.</li><li>Scenario 2: A firm designs a new computer-controlled heart pacemaker. Government regulations state it cannot be sold or implanted in patients unless approved by the national medical authority.</li><li>Scenario 3: An engineer wants to work as a professional civil engineer and sign off on construction plans. He must meet requirements set by the engineering council and obtain official approval before he can legally practice.</li><li>Scenario 4: A software company creates an antivirus program. It must be assessed to verify that it follows security standards and functions correctly, but it can still exist even if it is not approved.</li><li>Scenario 5: A company develops a self-driving car. The government requires full legal authorization before the vehicle can be sold on public roads due to safety concerns.</li></ul><p style="color:#334155;line-height:1.65;">Identify whether each of the above scenarios is an example of Certification or Licensing.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Question 2 - Computer Hacking or Eavesdropping</h2>
+        
+        <p style="color:#334155;line-height:1.65;">A company named InfoTech Solutions stores sensitive employee and customer information on its internal computer network. Recently, the IT security team identified five suspicious activities involving unauthorized access and monitoring of computer systems.</p><p style="color:#334155;line-height:1.65;">The following incidents were reported:</p><ul style="color:#334155;line-height:1.65;"><li>Case 1: An employee secretly guessed a colleague&#39;s password and accessed confidential salary records without permission.</li><li>Case 2: An unknown person connected a device to the company&#39;s Wi-Fi network to secretly monitor and capture data being transmitted between computers.</li><li>Case 3: A worker used unauthorized methods to break into the company&#39;s restricted database and access confidential customer information.</li><li>Case 4: An outsider secretly intercepted emails and other communications being transmitted over the company&#39;s network without the knowledge of the users.</li><li>Case 5: An employee bypassed the company&#39;s security controls to access another department&#39;s restricted computer files without authorization.</li></ul><p style="color:#334155;line-height:1.65;">Identify whether each of the above case studies is an example of Computer Hacking or Eavesdropping.</p>
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">1. Introduction and Key Definitions</h2>
+        
+        <p style="color:#334155;line-height:1.65;">This assignment concerns two related areas of professional practice. Question 1 distinguishes certification from licensing in situations involving software, medical devices, professional engineering, and vehicle safety. Question 2 distinguishes computer hacking from eavesdropping in five incidents reported at InfoTech Solutions. In each case the classification follows from the definitions below and from the decisive cue in the scenario, rather than from surface details such as who the actor is or which technology is involved.</p><p style="color:#334155;line-height:1.65;">Certification: Certification is the assessment of a product, course, system, or person against a defined and recognised standard, in order to attest that the required criteria of quality, competence, or conformity have been met. Its central question is: does this meet the standard? A product or course may exist without certification; it simply does not carry the attestation that it has been evaluated and approved against that standard.</p><p style="color:#334155;line-height:1.65;">Licensing: Licensing is legal authorization, granted by a government or an authorised regulatory body, without which a person may not practise a profession or a product may not be sold or used. Its central question is: is this legally permitted? Where licensing applies, approval must be obtained before the activity begins, and proceeding without it is unlawful. Licensing is used where incompetence or failure would create a serious risk to public safety.</p><p style="color:#334155;line-height:1.65;">Computer Hacking: Computer hacking is gaining unauthorized access to a computer system, account, database, or files, typically by defeating or bypassing security controls such as passwords and access restrictions. Its central feature is breaking in: the intruder enters a protected system or reaches protected stored data without permission, whether the intruder is an outsider or an insider exceeding authorised access.</p><p style="color:#334155;line-height:1.65;">Eavesdropping: Eavesdropping is the secret interception or monitoring of communications while they are being transmitted, without the knowledge or consent of the communicating parties. Its central feature is listening in: information is captured in transit, for example emails or network traffic, rather than by breaking into a system to read what is stored there.</p><p style="color:#334155;line-height:1.65;">The practical test is therefore simple to state. For Question 1, ask whether approval is an assessment against a standard or a legal precondition of practice, sale, or use. For Question 2, ask whether the actor broke into a system to reach stored data, or secretly intercepted communications in transit.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">2. Question 1 - Certification or Licensing</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Summary of classifications - Question 1</p><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Scenario</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Classification</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Decisive cue</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Scenario 1</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Certification</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Assessed against a recognized educational standard</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Scenario 2</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Licensing</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Cannot be sold or implanted without government approval</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Scenario 3</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Licensing</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Official approval required before he can legally practice</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Scenario 4</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Certification</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Assessed against security standards; can exist without approval</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Scenario 5</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Licensing</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Full legal authorization required before sale for public roads</td></tr></tbody></table></div><p style="color:#334155;line-height:1.65;">Justification for each scenario</p><p style="color:#334155;line-height:1.65;">Scenario 1 - Certification: This is certification because the decisive step is assessment against a recognized educational standard. The question is whether the course content is accurate and effective enough to meet that standard, not whether the law forbids the company from existing or from teaching until a government authority grants permission. Certification attests that a product, course, or person has been evaluated and found to satisfy defined criteria. Here the standard performs exactly that role: it is the benchmark against which the course is measured before it is offered publicly.</p><p style="color:#334155;line-height:1.65;">Scenario 2 - Licensing: This is licensing because the pacemaker may not legally be sold or implanted unless the national medical authority approves it. The approval is not a voluntary quality badge; it is a legal precondition imposed by government regulation because a faulty device can directly endanger a patient&#39;s life. Licensing exists for exactly this situation: the state restricts an activity or product until the responsible authority is satisfied and grants authorization. Without that authorization, selling or implanting the pacemaker would be unlawful, which is the defining feature of licensing.</p><p style="color:#334155;line-height:1.65;">Scenario 3 - Licensing: This is licensing because the engineer cannot legally practise as a professional civil engineer, or sign off construction plans, until he satisfies the engineering council&#39;s requirements and receives official approval. Although meeting educational and professional requirements is part of the process, the outcome is a legal right to practise that he does not have before approval. That is the classic form of professional licensing: society restricts safety-critical work, such as approving buildings and infrastructure, to persons formally authorized to do it.</p><p style="color:#334155;line-height:1.65;">Scenario 4 - Certification: This is certification because the antivirus program is assessed to verify that it follows security standards and functions correctly, while the scenario expressly states that it can still exist even if it is not approved. That last point is decisive: there is no legal prohibition that makes approval a precondition of the product&#39;s existence or sale. Certification communicates that a product has been tested against defined criteria and found to satisfy them; a product that fails, or is never submitted, simply lacks that attestation.</p><p style="color:#334155;line-height:1.65;">Scenario 5 - Licensing: This is licensing because the vehicle cannot be sold for use on public roads until the government grants full legal authorization. A self-driving car places passengers, pedestrians, and other road users at risk, so the state makes authorization a legal precondition of market entry rather than leaving safety to a voluntary quality mark. Testing against standards will no doubt inform the decision, but the defining feature is that sale without authorization is not permitted. That legal gate is licensing.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">3. Question 2 - Computer Hacking or Eavesdropping</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Summary of classifications - Question 2</p><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Case</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Classification</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Decisive cue</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Case 1</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Computer Hacking</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Guessed password and accessed records without permission</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Case 2</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Eavesdropping</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Secretly monitor and capture data being transmitted</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Case 3</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Computer Hacking</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Broke into restricted database and accessed customer information</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Case 4</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Eavesdropping</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Secretly intercepted emails/communications being transmitted</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Case 5</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Computer Hacking</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Bypassed security controls to access restricted files</td></tr></tbody></table></div><p style="color:#334155;line-height:1.65;">Justification for each case</p><p style="color:#334155;line-height:1.65;">Case 1 - Computer Hacking: This is computer hacking. The employee secretly guessed a colleague&#39;s password and used it to access confidential salary records without permission. The essential act is unauthorized access: the employee defeated an authentication control in order to enter a system and obtain information he had no right to see. That he guessed the password rather than using sophisticated software makes no difference, because hacking is defined by breaking into a system without authorization, not by the technical elegance of the method. It is not eavesdropping, since no communication was intercepted or monitored while being transmitted; stored records were accessed directly.</p><p style="color:#334155;line-height:1.65;">Case 2 - Eavesdropping: This is eavesdropping. The unknown person connected a device to the company&#39;s Wi-Fi network for the purpose of secretly monitoring and capturing data being transmitted between computers. The target is the communication itself while it travels across the network, and the activity is passive interception rather than breaking into a computer or account to read stored information. Eavesdropping is precisely this secret listening-in on, or capture of, other people&#39;s communications without their knowledge or consent. The connecting of a device is the means of interception; it does not convert the act into hacking, because no system was broken into to access its stored contents.</p><p style="color:#334155;line-height:1.65;">Case 3 - Computer Hacking: This is computer hacking. The worker used unauthorized methods to break into the company&#39;s restricted database and access confidential customer information. The words &#39;break into&#39; and &#39;restricted&#39; show that a security boundary protecting stored data was deliberately overcome without authorization. Hacking covers exactly this unauthorized access to a computer system or its data, whether the intruder is an outsider or an employee exceeding his permitted access. It is not eavesdropping, because no communication was intercepted in transit; the database itself was entered and its contents accessed.</p><p style="color:#334155;line-height:1.65;">Case 4 - Eavesdropping: This is eavesdropping. The outsider secretly intercepted emails and other communications while they were being transmitted over the company&#39;s network, without the knowledge of the users. The information was taken in transit, by listening in on a communication channel, rather than by breaking into a mailbox, account, or server to read stored messages. Secret interception or monitoring of other people&#39;s communications is the defining feature of eavesdropping, and every element of the case, secrecy, interception, transmission, and lack of user knowledge, points to it.</p><p style="color:#334155;line-height:1.65;">Case 5 - Computer Hacking: This is computer hacking. The employee bypassed the company&#39;s security controls in order to access another department&#39;s restricted computer files without authorization. Security controls exist to enforce who may reach which data; deliberately circumventing them to enter a restricted area is unauthorized access, which is hacking, even though the actor is an employee and may legitimately use other parts of the system. It is not eavesdropping, because no communication was intercepted or monitored in transit; protected files were accessed directly.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">4. Comparative Analysis</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Certification compared with licensing</p><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Basis of comparison</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Certification</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Licensing</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Core question</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Does it meet the recognised standard?</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Is it legally authorised to practise, be sold, or be used?</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Nature of approval</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Attestation that defined criteria have been satisfied</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Legal permission granted by government / regulatory authority</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Effect of no approval</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Product or course may still exist, without the attestation</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Practice, sale, or use is not legally permitted</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Typical purpose</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Assure quality, competence, or conformity</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Protect the public from serious safety risk</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Examples in Question 1</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Scenarios 1 and 4</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Scenarios 2, 3 and 5</td></tr></tbody></table></div><p style="color:#334155;line-height:1.65;">The borderline that matters most is Scenario 3. Meeting the engineering council&#39;s requirements resembles assessment against a standard, but the outcome is official approval without which the engineer cannot legally practice, so the scenario is licensing. By contrast, Scenario 4 states expressly that the antivirus can still exist without approval, which is the clearest possible marker of certification.</p><p style="color:#334155;line-height:1.65;">Computer hacking compared with eavesdropping</p><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Basis of comparison</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Computer Hacking</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Eavesdropping</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Core act</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Breaking into a system, account, database, or files</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Secretly intercepting or monitoring communications</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">What is obtained</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Stored data or access to a protected system</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Information while it is being transmitted</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Role of security controls</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Controls are guessed, defeated, or bypassed</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">A communication channel is tapped or monitored</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Knowledge of victim</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Access is without permission</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Interception is without the users&#39; knowledge</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Examples in Question 2</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Cases 1, 3 and 5</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Cases 2 and 4</td></tr></tbody></table></div><p style="color:#334155;line-height:1.65;">Three cases deserve explicit attention because they can look borderline. Guessing a password (Case 1) is hacking because the guess is used to gain unauthorized access to stored salary records; the method of defeating the control does not matter. Connecting a monitoring device to Wi-Fi (Case 2) is eavesdropping because its purpose is to capture data in transit, not to break into a system and read stored contents. Bypassing security controls (Case 5) is hacking because a protected boundary is deliberately defeated to reach restricted files. In each case the classification follows the nature of the act: access to stored data means hacking, interception in transit means eavesdropping.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">5. Conclusion</h2>
+        
+        <p style="color:#334155;line-height:1.65;">In Question 1, Scenarios 1 and 4 are certification because they concern assessment against a recognised standard, and the course or product can exist without approval; Scenarios 2, 3 and 5 are licensing because legal authorization must be obtained before the pacemaker is sold or implanted, before the engineer practises, and before the self-driving car is sold for public roads. In Question 2, Cases 1, 3 and 5 are computer hacking because each involves unauthorized access obtained by guessing a password, breaking into a database, or bypassing security controls; Cases 2 and 4 are eavesdropping because each involves the secret monitoring or interception of data and communications in transit. The consistent test throughout is the nature of the act described, not the identity of the actor.</p><p style="color:#334155;line-height:1.65;">Reminder: this document is a sample for study. Customise it in your own words and replace the placeholders before any submission; an identical copy will receive zero marks.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Before you submit</h2>
+        <ul style="color:#334155;line-height:1.65;"><li>Replace [Your Full Name] and [Your Student ID] placeholders with your own details.</li><li>Rewrite the justifications in your own words; an identical copy receives zero marks.</li><li>Check Question 1 sequence: Certification, Licensing, Licensing, Certification, Licensing.</li><li>Check Question 2 sequence: Computer Hacking, Eavesdropping, Computer Hacking, Eavesdropping, Computer Hacking.</li><li>Keep all ten scenarios/cases and a justification for each; submit before 31st December 2026.</li></ul>
+        <p style="line-height:2;"><a href="/assignments" style="color:#1d4ed8;font-weight:700;">All Assignment Studios</a> · <a href="/courses/cs625" style="color:#1d4ed8;font-weight:700;">CS625 Course Page</a> · <a href="/mcqs/cs625-midterm" style="color:#1d4ed8;font-weight:700;">CS625 Demo Exam</a> · <a href="/midterm-reviews/cs625" style="color:#1d4ed8;font-weight:700;">CS625 Midterm Reviews</a> · <a href="/study-guide/CS625/" style="color:#1d4ed8;font-weight:700;">CS625 Study Guide</a></p>
+      </div>
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a> &middot;
+          <a href="/api/" style="color: #cbd5e1; text-decoration: none;">VU MCQ API</a> &middot;
+          <a href="https://mihora.tech" style="color: #cbd5e1; text-decoration: none;">MIHORA Tech</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

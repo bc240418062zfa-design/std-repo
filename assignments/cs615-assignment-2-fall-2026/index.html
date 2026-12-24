@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/assignments/cs615-assignment-2-fall-2026/" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS615 Software Project Management Assignment 2 Fall 2026 — Sample Solution Studio | MIHORA</title>
+    <meta name="description" content="CS615 Software Project Management Assignment 2 (Fall 2026, 20 marks, due 31 Dec 2026): Selecting the most appropriate SDLC model for MediCare Solutions. Read the exact question, study the explained sample, practise interactively, pick one of 15 variants and download your own customised file. Sample for learning only — identical LMS submissions can receive zero marks." />
+    <meta name="keywords" content="CS615 assignment 2, CS615 Software Project Management assignment solution, CS615 assignment fall 2026, VU CS615 solved assignment, MIHORA" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="geo.region" content="US" />
+    <meta name="geo.placename" content="United States" />
+    <meta name="coverage" content="United States, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/assignments/cs615-assignment-2-fall-2026/" hreflang="en-US" />
+    <link rel="alternate" href="https://study.mihora.tech/assignments/cs615-assignment-2-fall-2026/" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="CS615 Software Project Management Assignment 2 Fall 2026 — Sample Solution Studio | MIHORA" />
+    <meta property="og:description" content="CS615 Software Project Management Assignment 2 (Fall 2026, 20 marks, due 31 Dec 2026): Selecting the most appropriate SDLC model for MediCare Solutions. Read the exact question, study the explained sample, practise interactively, pick one of 15 variants and download your own customised file. Sample for learning only — identical LMS submissions can receive zero marks." />
+    <meta property="og:url" content="https://study.mihora.tech/assignments/cs615-assignment-2-fall-2026/" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS615 Software Project Management Assignment 2 Fall 2026 — Sample Solution Studio | MIHORA" />
+    <meta name="twitter:description" content="CS615 Software Project Management Assignment 2 (Fall 2026, 20 marks, due 31 Dec 2026): Selecting the most appropriate SDLC model for MediCare Solutions. Read the exact question, study the explained sample, practise interactively, pick one of 15 variants and download your own customised file. Sample for learning only — identical LMS submissions can receive zero marks." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1, noai, noimageai" />
+    <meta name="tdm-reservation" content="1" />
+    <meta name="tdm-policy" content="https://study.mihora.tech/humans.txt" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-US",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/assignments/cs615-assignment-2-fall-2026/#webpage",
+      "url": "https://study.mihora.tech/assignments/cs615-assignment-2-fall-2026/",
+      "name": "CS615 Software Project Management Assignment 2 Fall 2026 — Sample Solution Studio | MIHORA",
+      "description": "CS615 Software Project Management Assignment 2 (Fall 2026, 20 marks, due 31 Dec 2026): Selecting the most appropriate SDLC model for MediCare Solutions. Read the exact question, study the explained sample, practise interactively, pick one of 15 variants and download your own customised file. Sample for learning only — identical LMS submissions can receive zero marks.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/assignments/cs615-assignment-2-fall-2026/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Assignment Studios",
+          "item": "https://study.mihora.tech/assignments"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS615 Assignment 2",
+          "item": "https://study.mihora.tech/assignments/cs615-assignment-2-fall-2026/"
+        }
+      ]
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://study.mihora.tech/assignments/cs615-assignment-2-fall-2026#resource",
+      "name": "CS615 Software Project Management Assignment 2 Fall 2026 — Sample Solution Studio | MIHORA",
+      "description": "CS615 Software Project Management Assignment 2 (Fall 2026, 20 marks, due 31 Dec 2026): Selecting the most appropriate SDLC model for MediCare Solutions. Read the exact question, study the explained sample, practise interactively, pick one of 15 variants and download your own customised file. Sample for learning only — identical LMS submissions can receive zero marks.",
+      "learningResourceType": "Assignment Studio",
+      "teaches": "CS615 – Software Project Management",
+      "isAccessibleForFree": true,
+      "inLanguage": "en-US",
+      "url": "https://study.mihora.tech/assignments/cs615-assignment-2-fall-2026"
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-D0cbb2r8.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BCiCTKAo.js">
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BjLx7v8f.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-DfdKfK8T.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-CW1gQ-_y.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+            <a href="/api/" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">VU MCQ API — Free Key</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><a href="/assignments" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Assignment Studios</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS615 Assignment 2</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width:900px;margin:2rem auto;padding:0 1rem;font-family:sans-serif;">
+        <h1 style="font-size:2.1rem;font-weight:900;color:#0f172a;">CS615 Software Project Management — Assignment 2 Studio (Fall 2026)</h1>
+        <p style="color:#475569;font-size:1.05rem;line-height:1.6;">Selecting the most appropriate SDLC model for MediCare Solutions · 20 marks · Due 31 Dec 2026. Understand the question, customize your own variant with your name and VU ID, practise the interactive, then download your document.</p>
+        <p style="background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:1rem;color:#9a3412;line-height:1.6;"><strong>Sample notice:</strong> Sample solution for learning only — not for exact copying. Identical or copied LMS submissions can receive zero marks. Replace every placeholder with your own details and rewrite explanations in your own words before submitting.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Scenario</h2>
+        
+        <p style="color:#334155;line-height:1.65;">MediCare Solutions is a software development company that has traditionally developed large-scale healthcare information systems for hospitals. Due to the sensitive nature of medical records and strict regulatory requirements, the company has primarily used a documentation-heavy and sequential development approach (similar to the Waterfall Model) to ensure that every requirement is carefully documented and approved before development begins.</p><p style="color:#334155;line-height:1.65;">Recently, the company secured a contract to develop a web-based Online Healthcare Management System for private clinics. The client wants to launch the system as soon as possible, initially offering essential features such as patient registration, appointment scheduling, and medical record management. In later releases, the company plans to introduce additional features, including online payments, laboratory integration, and automated patient notifications, based on feedback from doctors and patients.</p><p style="color:#334155;line-height:1.65;">During the project planning meeting, developers and project managers expressed concerns that following the traditional sequential development approach would delay the product launch and make it difficult to accommodate changing customer needs. They proposed adopting a development approach that allows the team to deliver an initial working version and gradually enhance the system through multiple functional releases while maintaining proper planning and quality control.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Question</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Identify the most appropriate SDLC life cycle model for this project. Justify your selection by explaining how its development approach addresses the organization&#39;s requirements for early product delivery, gradual feature enhancement, and incorporation of customer feedback.</p><p style="color:#334155;line-height:1.65;">Assignment covers contents till Lecture 26. Submit only an MS Word document on the CS615 Assignments interface at VULMS; any other format is graded zero.</p>
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">1. Introduction and Selected Model</h2>
+        
+        <p style="color:#334155;line-height:1.65;">The most appropriate Software Development Life Cycle (SDLC) model for the Online Healthcare Management System is the Incremental Model.</p><p style="color:#334155;line-height:1.65;">In the Incremental Model, the complete system is divided into a series of functional increments. The first increment delivers a working core product containing the essential features. Each later increment is planned, designed, built, tested and released as an addition to the working system, until the full product is complete. Every increment follows disciplined life-cycle activities - requirements, design, implementation, testing and deployment - but the scope of each increment is deliberately limited so that a usable release reaches the customer early and repeatedly.</p><p style="color:#334155;line-height:1.65;">This model matches the MediCare Solutions situation directly. The client wants an early launch with essential features only: patient registration, appointment scheduling and medical record management. The remaining features - online payments, laboratory integration and automated patient notifications - are already identified as later releases whose exact form should be shaped by feedback from doctors and patients. At the same time, medical records are sensitive and regulated, so the company cannot abandon planning, documentation and quality control. The Incremental Model is designed for exactly this combination: early delivery of a core system, planned gradual enhancement, feedback after every release, and disciplined control within every increment.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">2. How the Incremental Model Works for This Project</h2>
+        
+        <p style="color:#334155;line-height:1.65;">The project begins with overall planning: the full requirement set is studied, the system architecture is designed so that future modules can be added without rebuilding the core, and the features are prioritised into increments. Release 1 contains the essential core. After its release, doctors and patients use the real system, and their feedback is collected before the next increment is finalised. Each subsequent increment then adds one coherent group of functionality, is regression-tested against the existing system, and is released as a new working version.</p><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Overall planning &amp; architecture</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Increment 1 - Core release</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Increment 2 - Enhancement</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Increment 3 - Enhancement</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Full requirements, prioritisation, release plan</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Registration + Scheduling + Medical records -&gt; Launch + feedback</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Online payments + Laboratory integration -&gt; Release + feedback</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Automated notifications + refinements -&gt; Complete system</td></tr></tbody></table></div><p style="color:#334155;line-height:1.65;">A suitable release plan is:</p><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Release</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Features delivered</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Purpose / feedback used</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Release 1 - Core system</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Patient registration, appointment scheduling, medical record management, user roles and access control</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Earliest possible launch; clinics start working digitally; first real feedback from doctors and patients</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Release 2 - Transactions and integration</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Online payments, laboratory integration (test requests and results)</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Added after core workflows are stable; payment and lab workflows refined using Release 1 feedback</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Release 3 - Communication and refinement</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Automated patient notifications (appointment reminders, result alerts), reporting and usability improvements</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Notification rules and timing tuned from actual appointment behaviour observed in earlier releases</td></tr></tbody></table></div><p style="color:#334155;line-height:1.65;">Within every increment the team still performs requirements confirmation, design, coding, unit and system testing, user acceptance and deployment. Planning and quality control are therefore maintained - they are applied repeatedly to smaller, well-defined scopes instead of once to the entire system. Because each increment is smaller, defects are found earlier, estimates become more accurate after the first release, and management can measure progress by working software rather than by documents alone.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">3. Justification Against the Three Requirements</h2>
+        
+        <div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Requirement in the scenario</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">How the Incremental Model addresses it</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Early product delivery - launch as soon as possible with essential features</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Only the core features are built first, so a working system is released after the first increment instead of after the whole project. Clinics begin registering patients, scheduling appointments and managing records while later features are still under development.</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Gradual feature enhancement - payments, lab integration and notifications in later releases</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Enhancement is the defining mechanism of the model: each planned increment adds a functional group to the already-working system. The product grows release by release without a risky single big-bang launch.</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Incorporation of customer feedback - later features based on doctor and patient feedback</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Feedback is collected from real use after every release and is fed into the requirements and design of the next increment. If doctors find scheduling awkward or patients miss appointments, the notification increment can be shaped by that evidence rather than by guesswork.</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Proper planning and quality control - sensitive records and strict regulation</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Overall architecture, increment planning, documentation and testing are retained. Each increment is verified and validated before release, including access control and record-integrity checks, so regulatory discipline is preserved in smaller, controllable steps.</td></tr></tbody></table></div><p style="color:#334155;line-height:1.65;">Early delivery also reduces project risk. The highest-risk and most essential functions - registration, scheduling and records - are delivered and proven first. If a later feature proves difficult, for example laboratory integration with external systems, the core product is already in productive use and the delay affects only that increment, not the entire launch. The client sees value early, which protects the contract and builds confidence for the remaining releases.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">4. Why the Other Models Are Less Suitable</h2>
+        
+        <div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Model</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Why it does not fit this project as well</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Waterfall Model</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">All requirements must be fixed and every phase completed before a working product appears. Launch would wait for payments, lab integration and notifications as well, and feedback-driven change after development begins is difficult and expensive. This is precisely the delay the team wants to avoid.</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">V-Model</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">A disciplined extension of Waterfall with testing planned against each development phase. It improves verification for regulated systems but remains sequential: no early working release and little room to reshape later features from user feedback.</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Prototype Model</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Useful when requirements are unclear and a mock-up is needed to discover them. Here the essential features are already known; a throwaway or evolutionary prototype alone does not provide the planned multi-release delivery and quality control a medical-record system needs.</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Spiral Model</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Risk-driven cycles suit very large, high-risk projects, but its heavy risk-analysis and documentation overhead is excessive for a clinic system whose requirements are largely understood and whose priority is early launch.</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Rapid Application Development (RAD)</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Fast component-based construction suits small, low-risk business systems with committed users. For sensitive medical records under strict regulation, RAD&#39;s speed-first approach weakens the planning, documentation and control this company must retain.</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Agile / Scrum (pure form)</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Agile delivers in short iterations and welcomes feedback, so it is the closest alternative. However, its light documentation, continuously changing backlog and limited upfront architecture fit less well with fixed-contract planning, regulatory audit needs and the company&#39;s documentation-heavy quality culture. The scenario asks for planned functional releases with proper planning and quality control, which the Incremental Model provides while still releasing early and often.</td></tr></tbody></table></div><p style="color:#334155;line-height:1.65;">The Incremental Model can still borrow sensible practices from Agile, such as short internal iterations and frequent demonstrations, but the governing life cycle remains incremental: planned releases of increasing functionality, each fully tested before delivery.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">5. Risks, Controls and Conclusion</h2>
+        
+        <ul style="color:#334155;line-height:1.65;"><li>Architecture must be designed upfront for growth, so payments, laboratory integration and notifications attach to the core without redesign; interfaces between modules should be defined in Release 1 planning.</li><li>Every increment needs regression testing, because new features must not break registration, scheduling or record management already in clinical use.</li><li>Medical-record privacy, role-based access, audit trails and data backup must be present from Release 1, not postponed to a later increment, because real patient data enters the system at first launch.</li><li>Feedback must be managed through change control: doctor and patient suggestions are prioritised into planned increments instead of destabilising the current release.</li><li>Integration risk (laboratory systems, payment gateways) should be prototyped or technically spiked early, even though the features ship in later increments.</li></ul><p style="color:#334155;line-height:1.65;">In conclusion, the Incremental Model is the most appropriate SDLC model for MediCare Solutions&#39; Online Healthcare Management System. It delivers a working core system early, enhances it gradually through planned functional releases, incorporates doctor and patient feedback after every release, and preserves the planning, documentation and quality control that sensitive medical records demand. It removes the launch delay and change resistance of the traditional Waterfall approach without giving up the discipline that healthcare software requires.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Before you submit</h2>
+        <ul style="color:#334155;line-height:1.65;"><li>Replace [Your Full Name] and [Your Student ID] placeholders with your own details.</li><li>Rewrite the justification in your own words; an identical copy receives zero marks.</li><li>Name the Incremental Model clearly and justify early delivery, gradual enhancement and feedback.</li><li>Include the release plan and why Waterfall/pure Agile are less suitable.</li><li>Submit only an MS Word (.doc/.docx) file before 31-12-2026.</li></ul>
+        <p style="line-height:2;"><a href="/assignments" style="color:#1d4ed8;font-weight:700;">All Assignment Studios</a> · <a href="/courses/cs615" style="color:#1d4ed8;font-weight:700;">CS615 Course Page</a> · <a href="/mcqs/cs615-midterm" style="color:#1d4ed8;font-weight:700;">CS615 Demo Exam</a> · <a href="/midterm-reviews/cs615" style="color:#1d4ed8;font-weight:700;">CS615 Midterm Reviews</a> · <a href="/study-guide/CS615/" style="color:#1d4ed8;font-weight:700;">CS615 Study Guide</a></p>
+      </div>
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a> &middot;
+          <a href="/api/" style="color: #cbd5e1; text-decoration: none;">VU MCQ API</a> &middot;
+          <a href="https://mihora.tech" style="color: #cbd5e1; text-decoration: none;">MIHORA Tech</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

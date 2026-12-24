@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/assignments/cs301-assignment-2-fall-2026/" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS301 Data Structures Assignment 2 Fall 2026 — Sample Solution Studio | MIHORA</title>
+    <meta name="description" content="CS301 Data Structures Assignment 2 (Fall 2026, 20 marks, due 29 Dec 2026): Print Job Scheduling System using a Min-Heap. Read the exact question, study the explained sample, practise interactively, pick one of 15 variants and download your own customised file. Sample for learning only — identical LMS submissions can receive zero marks." />
+    <meta name="keywords" content="CS301 assignment 2, CS301 Data Structures assignment solution, CS301 assignment fall 2026, VU CS301 solved assignment, MIHORA" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="geo.region" content="US" />
+    <meta name="geo.placename" content="United States" />
+    <meta name="coverage" content="United States, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/assignments/cs301-assignment-2-fall-2026/" hreflang="en-US" />
+    <link rel="alternate" href="https://study.mihora.tech/assignments/cs301-assignment-2-fall-2026/" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="CS301 Data Structures Assignment 2 Fall 2026 — Sample Solution Studio | MIHORA" />
+    <meta property="og:description" content="CS301 Data Structures Assignment 2 (Fall 2026, 20 marks, due 29 Dec 2026): Print Job Scheduling System using a Min-Heap. Read the exact question, study the explained sample, practise interactively, pick one of 15 variants and download your own customised file. Sample for learning only — identical LMS submissions can receive zero marks." />
+    <meta property="og:url" content="https://study.mihora.tech/assignments/cs301-assignment-2-fall-2026/" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS301 Data Structures Assignment 2 Fall 2026 — Sample Solution Studio | MIHORA" />
+    <meta name="twitter:description" content="CS301 Data Structures Assignment 2 (Fall 2026, 20 marks, due 29 Dec 2026): Print Job Scheduling System using a Min-Heap. Read the exact question, study the explained sample, practise interactively, pick one of 15 variants and download your own customised file. Sample for learning only — identical LMS submissions can receive zero marks." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1, noai, noimageai" />
+    <meta name="tdm-reservation" content="1" />
+    <meta name="tdm-policy" content="https://study.mihora.tech/humans.txt" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-US",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/assignments/cs301-assignment-2-fall-2026/#webpage",
+      "url": "https://study.mihora.tech/assignments/cs301-assignment-2-fall-2026/",
+      "name": "CS301 Data Structures Assignment 2 Fall 2026 — Sample Solution Studio | MIHORA",
+      "description": "CS301 Data Structures Assignment 2 (Fall 2026, 20 marks, due 29 Dec 2026): Print Job Scheduling System using a Min-Heap. Read the exact question, study the explained sample, practise interactively, pick one of 15 variants and download your own customised file. Sample for learning only — identical LMS submissions can receive zero marks.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/assignments/cs301-assignment-2-fall-2026/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Assignment Studios",
+          "item": "https://study.mihora.tech/assignments"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS301 Assignment 2",
+          "item": "https://study.mihora.tech/assignments/cs301-assignment-2-fall-2026/"
+        }
+      ]
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://study.mihora.tech/assignments/cs301-assignment-2-fall-2026#resource",
+      "name": "CS301 Data Structures Assignment 2 Fall 2026 — Sample Solution Studio | MIHORA",
+      "description": "CS301 Data Structures Assignment 2 (Fall 2026, 20 marks, due 29 Dec 2026): Print Job Scheduling System using a Min-Heap. Read the exact question, study the explained sample, practise interactively, pick one of 15 variants and download your own customised file. Sample for learning only — identical LMS submissions can receive zero marks.",
+      "learningResourceType": "Assignment Studio",
+      "teaches": "CS301 – Data Structures",
+      "isAccessibleForFree": true,
+      "inLanguage": "en-US",
+      "url": "https://study.mihora.tech/assignments/cs301-assignment-2-fall-2026"
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-D0cbb2r8.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BCiCTKAo.js">
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BjLx7v8f.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-DfdKfK8T.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-CW1gQ-_y.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+            <a href="/api/" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">VU MCQ API — Free Key</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><a href="/assignments" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Assignment Studios</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS301 Assignment 2</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width:900px;margin:2rem auto;padding:0 1rem;font-family:sans-serif;">
+        <h1 style="font-size:2.1rem;font-weight:900;color:#0f172a;">CS301 Data Structures — Assignment 2 Studio (Fall 2026)</h1>
+        <p style="color:#475569;font-size:1.05rem;line-height:1.6;">Print Job Scheduling System using a Min-Heap · 20 marks · Due 29 Dec 2026. Understand the question, customize your own variant with your name and VU ID, practise the interactive, then download your document.</p>
+        <p style="background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:1rem;color:#9a3412;line-height:1.6;"><strong>Sample notice:</strong> Sample solution for learning only — not for exact copying. Identical or copied LMS submissions can receive zero marks. Replace every placeholder with your own details, rewrite explanations in your own words, and produce your own evidence before submitting.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Task: Print Job Scheduling System using a Min-Heap</h2>
+        
+        <p style="color:#334155;line-height:1.65;">A university printing centre processes the job with the fewest pages first. Pending jobs are stored in a Min-Heap in the provided array (capacity 20, 1-based indexing: root at index 1, index 0 unused). Complete the provided C++ template by implementing insertJob(), deleteMin() and displayHeap() where the template says &#39;Write your code here&#39;, and replace the sample VUID in main() with your own VUID.</p><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">For a node at index i</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Index</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Parent</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">i / 2</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Left child</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">2*i</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Right child</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">2*i + 1</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Min-Heap property</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Every parent &lt;= its children, so the minimum is always at index 1</td></tr></tbody></table></div>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Rules from the template and instructions</h2>
+        
+        <ul style="color:#334155;line-height:1.65;"><li>Use ONLY the Dev-C++ IDE; compile and run the program yourself before submitting.</li><li>Do not change provided code outside the TODO areas (other than the VUID); marks are lost for changing it.</li><li>No STL containers or heap algorithms (no vector, priority_queue, make_heap, push_heap, pop_heap, sort) - only &lt;iostream&gt; and &lt;string&gt; with the provided array.</li><li>Submit only ONE .cpp file (the completed template) on VULMS before 29-Dec-2026.</li><li>Zero marks if: late, code does not compile, file is not .cpp / is corrupted, work is copied, or STL containers/heap algorithms are used instead of the provided array.</li></ul>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">What main() does</h2>
+        
+        <ol style="color:#334155;line-height:1.65;"><li>Step 1: Insert six print jobs in the given order - 28, 16, 35, 10, 23, 18 - and display the heap in array order.</li><li>Step 2: Process exactly two smallest print jobs (deleteMin twice) and display the updated heap.</li><li>Step 3: Read the last digit of the VUID. If it is &gt; 5, add jobs of 7 and 12 pages; otherwise add a job of 7 pages only.</li><li>Step 4: Display the final heap in array order.</li></ol><p style="color:#334155;line-height:1.65;">Note: the question document&#39;s sample-output heading says &#39;less than 5&#39;, but the provided template&#39;s main() uses if (lastDigit &gt; 5) ... else ..., so a last digit of exactly 5 takes the &#39;insert 7 only&#39; branch. The template governs.</p>
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Section 1 - The heap model</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Pending jobs live in a fixed array of capacity 20 with 1-based indexing: the root (smallest job) is at index 1 and index 0 is unused. For a node at index i, its parent is i/2 and its children are 2*i and 2*i+1. The min-heap property - every parent is less than or equal to its children - guarantees the minimum is always at the root, which is exactly what a fewest-pages-first print queue needs.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Section 2 - insertJob(pages): sift-up</h2>
+        
+        <ol style="color:#334155;line-height:1.65;"><li>If heapSize &gt;= 20, print &#39;Heap is full.&#39; and leave the heap unchanged.</li><li>Put the new job at the next free slot (++heapSize).</li><li>Sift-up: while the job is smaller than its parent (i &gt; 1 &amp;&amp; heap[i] &lt; heap[i/2]), swap them and move i to the parent index.</li></ol><pre style="overflow-x:auto;background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:12px;font-size:0.85rem;line-height:1.55;">    // TODO 1: Insert a print job and restore the min-heap property
+    void insertJob(int pages) {
+        // Capacity check: a full heap stays unchanged.
+        if (heapSize &gt;= CAPACITY) {
+            cout &lt;&lt; &quot;Heap is full.&quot; &lt;&lt; endl;
+            return;
+        }
+
+        // Place the new job at the next free position (the last leaf).
+        heapSize++;
+        heap[heapSize] = pages;
+
+        // Sift-up: while the job is smaller than its parent, swap them.
+        // Parent of index i is i / 2. The root (index 1) has no parent.
+        int i = heapSize;
+        while (i &gt; 1 &amp;&amp; heap[i] &lt; heap[i / 2]) {
+            int temp = heap[i];
+            heap[i] = heap[i / 2];
+            heap[i / 2] = temp;
+            i = i / 2;
+        }
+    }</pre>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Section 3 - deleteMin(): sift-down</h2>
+        
+        <ol style="color:#334155;line-height:1.65;"><li>If the heap is empty, return -1.</li><li>Save the root (heap[1]) - that is the smallest job.</li><li>Move the last job to the root and decrease heapSize by 1.</li><li>Sift-down: repeatedly compare with both children, swap with the smaller child, and continue from there until the job is &lt;= both children (or it becomes a leaf).</li><li>Return the saved minimum.</li></ol><pre style="overflow-x:auto;background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:12px;font-size:0.85rem;line-height:1.55;">    // TODO 2: Remove the job with the minimum number of pages
+    int deleteMin() {
+        int removedJob = -1;  // Return -1 if the heap is empty
+        if (heapSize == 0) {
+            return removedJob;
+        }
+
+        // The minimum is always at the root (index 1).
+        removedJob = heap[1];
+
+        // Move the last job to the root and shrink the heap by one.
+        heap[1] = heap[heapSize];
+        heapSize--;
+
+        // Sift-down: swap with the smaller child until heap order holds.
+        // Children of index i are 2*i (left) and 2*i + 1 (right).
+        int i = 1;
+        while (true) {
+            int left = 2 * i;
+            int right = 2 * i + 1;
+            int smallest = i;
+
+            if (left &lt;= heapSize &amp;&amp; heap[left] &lt; heap[smallest]) {
+                smallest = left;
+            }
+            if (right &lt;= heapSize &amp;&amp; heap[right] &lt; heap[smallest]) {
+                smallest = right;
+            }
+            if (smallest == i) {
+                break;  // Already smaller than both children.
+            }
+            int temp = heap[i];
+            heap[i] = heap[smallest];
+            heap[smallest] = temp;
+            i = smallest;
+        }
+        return removedJob;
+    }</pre>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Section 4 - displayHeap(): array order, never sorted</h2>
+        
+        <ul style="color:#334155;line-height:1.65;"><li>If empty, print &#39;Heap is empty.&#39;</li><li>Otherwise print heap[1] ... heap[heapSize] separated by single spaces, in array order - never sorted. Array order is heap order, not ascending order; that is exactly what the assignment asks to display.</li></ul><pre style="overflow-x:auto;background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:12px;font-size:0.85rem;line-height:1.55;">    // TODO 3: Display the heap in array order (index 1 to heapSize)
+    void displayHeap() const {
+        if (heapSize == 0) {
+            cout &lt;&lt; &quot;Heap is empty.&quot;;
+            return;
+        }
+        // Array order only - the values are NOT sorted for display.
+        for (int i = 1; i &lt;= heapSize; i++) {
+            cout &lt;&lt; heap[i];
+            if (i &lt; heapSize) {
+                cout &lt;&lt; &quot; &quot;;
+            }
+        }
+    }</pre>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Section 5 - Step-by-step with the actual numbers</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Step 1 - insert 28, 16, 35, 10, 23, 18 (in this order):</p><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Insert</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">What happens</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Heap (array order)</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">28</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">First job, becomes root.</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">28</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">16</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">16 &lt; parent 28, swap.</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">16 28</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">35</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">35 &gt; parent 16, stays.</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">16 28 35</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">10</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">10 &lt; 28 swap; then 10 &lt; 16 swap.</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">10 16 35 28</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">23</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">23 &gt; parent 16, stays.</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">10 16 35 28 23</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">18</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">18 &lt; parent 35 swap; 18 &gt; parent 10, stop.</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">10 16 18 28 23 35</td></tr></tbody></table></div><p style="color:#334155;line-height:1.65;">Step 2 - process two smallest jobs. deleteMin() returns 10: last job 35 moves to root (35 16 18 28 23), smaller child is 16 so swap (16 35 18 28 23), children of 35 are 28 and 23, smaller is 23 so swap (16 23 18 28 35). deleteMin() returns 16: last job 35 moves to root (35 23 18 28), smaller child is 18 so swap, giving 18 23 35 28.</p><p style="color:#334155;line-height:1.65;">Steps 3-4 depend on your VUID&#39;s last digit. Greater than 5: insert 7 (swaps above 23, then 18, giving 7 18 35 28 23), then insert 12 (swaps above 35, stops below 7), final heap 7 18 12 28 23 35. Less than or equal to 5: insert 7 only, final heap 7 18 35 28 23.</p><p style="color:#334155;line-height:1.65;">Note the final heap is not sorted ascending (e.g. 7 18 12 ...) - that is correct heap array order. If your display shows sorted numbers, it is wrong for this assignment.</p><p style="color:#334155;line-height:1.65;">Verified output, branch last digit &gt; 5 (sample placeholder VUID BC123456789):</p><pre style="overflow-x:auto;background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:12px;font-size:0.85rem;line-height:1.55;">--------------------------------------------------
+Print Job Scheduling System - (BC123456789)
+--------------------------------------------------
+Step 1: Six print jobs added to the min-heap:
+Heap (array order): 10 16 18 28 23 35
+Step 2: Processing two smallest print jobs:
+Processed: 10 pages
+Processed: 16 pages
+Updated heap (array order): 18 23 35 28
+Step 3: VUID last digit is 9.
+Added jobs of 7 and 12 pages.
+Step 4: Final heap (array order): 7 18 12 28 23 35</pre><p style="color:#334155;line-height:1.65;">Verified output, branch last digit &lt;= 5 (tested with last digit 3):</p><pre style="overflow-x:auto;background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:12px;font-size:0.85rem;line-height:1.55;">--------------------------------------------------
+Print Job Scheduling System - (BC123456783)
+--------------------------------------------------
+Step 1: Six print jobs added to the min-heap:
+Heap (array order): 10 16 18 28 23 35
+Step 2: Processing two smallest print jobs:
+Processed: 10 pages
+Processed: 16 pages
+Updated heap (array order): 18 23 35 28
+Step 3: VUID last digit is 3.
+Added a job of 7 pages only.
+Step 4: Final heap (array order): 7 18 35 28 23</pre>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Section 6 - Edge cases and personalising before submission</h2>
+        
+        <div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Case</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Required behaviour</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">deleteMin() on empty heap</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Returns -1</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">displayHeap() on empty heap</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Prints &#39;Heap is empty.&#39;</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">21st insertJob() on a full heap (capacity 20)</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Prints &#39;Heap is full.&#39; and the heap is unchanged</td></tr></tbody></table></div><ol style="color:#334155;line-height:1.65;"><li>Open your own copy of the completed template in Dev-C++.</li><li>Replace the sample VUID placeholder BC123456789 in main() (TODO 4) with your own VUID. The program reads its last digit automatically: &gt; 5 inserts 7 then 12; otherwise it inserts 7 only.</li><li>Compile and run it yourself; check the heap lines against the trace above for your branch.</li><li>Rewrite comments/variable names in your own style so the submission is genuinely your work, and upload only your single .cpp file before 29-Dec-2026.</li></ol>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Before you submit</h2>
+        <ul style="color:#334155;line-height:1.65;"><li>Replace the sample VUID placeholder BC123456789 with your own VUID (TODO 4 in main()).</li><li>Change nothing outside the TODO areas other than the VUID.</li><li>Compile and run in Dev-C++ yourself; confirm heap 10 16 18 28 23 35, processed 10 then 16, updated heap 18 23 35 28.</li><li>Confirm your branch final: last digit &gt; 5 gives 7 18 12 28 23 35; last digit &lt;= 5 (including exactly 5) gives 7 18 35 28 23.</li><li>No STL containers or heap algorithms; only &lt;iostream&gt; and &lt;string&gt; with the provided array.</li><li>Rewrite in your own style and upload only ONE .cpp file on VULMS before 29-Dec-2026.</li></ul>
+        <p style="line-height:2;"><a href="/assignments" style="color:#1d4ed8;font-weight:700;">All Assignment Studios</a> · <a href="/courses/cs301" style="color:#1d4ed8;font-weight:700;">CS301 Course Page</a> · <a href="/mcqs/cs301-midterm" style="color:#1d4ed8;font-weight:700;">CS301 Demo Exam</a> · <a href="/midterm-reviews/cs301" style="color:#1d4ed8;font-weight:700;">CS301 Midterm Reviews</a> · <a href="/study-guide/CS301/" style="color:#1d4ed8;font-weight:700;">CS301 Study Guide</a></p>
+      </div>
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a> &middot;
+          <a href="/api/" style="color: #cbd5e1; text-decoration: none;">VU MCQ API</a> &middot;
+          <a href="https://mihora.tech" style="color: #cbd5e1; text-decoration: none;">MIHORA Tech</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>
