@@ -401,17 +401,17 @@ export function exportableSolutionSections(subject: AssignmentSubject): Assignme
   return subject.solutionSections.filter((section) => !isStandaloneConclusionTitle(section.title));
 }
 
-/** Approved generic opening sentence per intro style (no answer content). */
+/** Natural student-voice opening sentence per intro style (no answer content, no meta/template phrasing). */
 export function assignmentIntroSentence(style: DocIntroStyle, subject: AssignmentSubject): string {
   const label = `${subject.code} ${subject.fullName}`;
   switch (style) {
     case 'context':
-      return `The following pages address the task set in ${label} (Assignment No. ${subject.assignmentNo}, ${subject.semester}), following the requirements stated in the question.`;
+      return `In this assignment I have solved the questions of ${label} and explained each part in simple words.`;
     case 'method':
-      return 'This document first restates the assignment question and then works through the solution step by step, showing the method and the final results.';
+      return 'I have divided the solution into parts so that every question is easy to follow, with the working shown before the final answer.';
     case 'direct':
     default:
-      return `This assignment presents the required work for ${label}, Assignment No. ${subject.assignmentNo}, in a clear and organised form.`;
+      return `This is my solution for Assignment No. ${subject.assignmentNo} of ${label}. I have answered every part step by step.`;
   }
 }
 
@@ -547,6 +547,8 @@ class DocumentBuilder {
     const borders = `<w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(border).join('')}</w:tblBorders>`;
     const headerFill = style === 'accent' ? this.accent : style === 'tint' ? this.styles.tint : '';
     const headerColor = style === 'accent' ? 'FFFFFF' : style === 'tint' ? this.accent : '1F2937';
+    const columns = Math.max(headers.length, ...rows.map((row) => row.length), 1);
+    const colTwips = Math.floor(9000 / columns);
     const cell = (value: string | number, header: boolean): string => {
       const shading = header && headerFill
         ? `<w:shd w:val="clear" w:color="auto" w:fill="${headerFill}"/>`
@@ -557,14 +559,15 @@ class DocumentBuilder {
         color: header ? headerColor : undefined,
         sizePt: Math.max(8.5, this.baseSize - 1),
       });
-      return `<w:tc><w:tcPr>${shading}<w:vAlign w:val="center"/></w:tcPr><w:p>${pPr}${run}</w:p></w:tc>`;
+      return `<w:tc><w:tcPr><w:tcW w:w="${colTwips}" w:type="dxa"/>${shading}<w:vAlign w:val="center"/></w:tcPr><w:p>${pPr}${run}</w:p></w:tc>`;
     };
     const headerRow = headers.length
       ? `<w:tr><w:trPr><w:tblHeader w:val="true"/></w:trPr>${headers.map((h) => cell(h, true)).join('')}</w:tr>`
       : '';
     const bodyRows = rows.map((row) => `<w:tr>${row.map((value) => cell(value, false)).join('')}</w:tr>`).join('');
+    const grid = `<w:tblGrid>${Array.from({ length: columns }, () => `<w:gridCol w:w="${colTwips}"/>`).join('')}</w:tblGrid>`;
     this.parts.push(
-      `<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/>${borders}</w:tblPr>${headerRow}${bodyRows}</w:tbl>`,
+      `<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblLayout w:type="fixed"/>${borders}</w:tblPr>${grid}${headerRow}${bodyRows}</w:tbl>`,
     );
     this.para('', { spaceAfterPt: 6 });
   }
@@ -591,7 +594,7 @@ class DocumentBuilder {
         numbered.push(line.replace(/^\d+[.)]\s+/, ''));
       } else {
         flush();
-        this.para(line, { align: 'both' });
+        this.para(line, { align: 'left' });
       }
     }
     flush();
@@ -607,7 +610,7 @@ class DocumentBuilder {
   private block(block: AssignmentBlock): void {
     switch (block.type) {
       case 'para':
-        this.para(block.text, { align: 'both' });
+        this.para(block.text, { align: 'left' });
         break;
       case 'list':
         this.list(block.items, Boolean(block.ordered));
@@ -739,7 +742,7 @@ export async function buildAssignmentDocx(
 
   // ---- Intro sentence (after cover) --------------------------------------
   if (options.introStyle) {
-    doc.para(assignmentIntroSentence(options.introStyle, subject), { align: 'both', spaceAfterPt: 12 });
+    doc.para(assignmentIntroSentence(options.introStyle, subject), { align: 'left', spaceAfterPt: 12 });
   }
 
   // ---- Body --------------------------------------------------------------

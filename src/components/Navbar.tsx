@@ -170,6 +170,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'home', label: 'Library', href: '/' },
     { id: 'courses', label: 'Courses', href: '/courses' },
     { id: 'prep-hub', label: 'Prep Hub', href: '/prep-hub' },
+    { id: 'assignments', label: 'Assignments', href: '/assignments' },
   { id: 'study-guides', label: 'Study Guides', href: '/study-guides' },
     { id: 'subjective', label: 'Subjective', href: '/subjective' },
     { id: 'midterm-reviews', label: 'Current Reviews', href: '/midterm-reviews' },
@@ -179,6 +180,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   // Secondary quick-nav strip shown below xl, where the primary nav is
   // hidden — the main sections stay one tap away at every width.
   const quickLinks = [
+    { id: 'assignments', label: 'Assignments', href: '/assignments' },
     { id: 'prep-hub', label: 'Prep Hub', href: '/prep-hub' },
     { id: 'handbook', label: 'Handbook', href: '/handbook' },
     { id: 'study-guides', label: 'Study Guides', href: '/study-guides' },
@@ -282,7 +284,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               currentPage === link.id ||
               (link.id === 'prep-hub' && currentPage === 'midterm-doc') ||
               (link.id === 'study-guides' && currentPage === 'study-guide') ||
-              (link.id === 'courses' && currentPage === 'course');
+              (link.id === 'courses' && currentPage === 'course') ||
+              (link.id === 'assignments' && currentPage === 'assignment-studio');
             return (
               <motion.a
                 key={link.id}
@@ -580,15 +583,16 @@ export const Navbar: React.FC<NavbarProps> = ({
           covers it there, so the sticky header stays single-decker):
           primary nav is hidden below xl, so the main sections stay
           visible and one tap away on every other page. */}
-      {currentPage !== 'home' && (
-      <nav className="hidden sm:block md:hidden border-t border-slate-200/80 bg-white" aria-label="Quick Navigation">
+      {(
+      <nav className="block xl:hidden border-t border-slate-200/80 bg-white" aria-label="Quick Navigation">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-2 overflow-x-auto scrollbar-none max-lg:[mask-image:linear-gradient(to_right,#000_92%,transparent)] max-lg:[-webkit-mask-image:linear-gradient(to_right,#000_92%,transparent)]">
           {quickLinks.map((link) => {
             const active =
               currentPage === link.id ||
               (link.id === 'prep-hub' && currentPage === 'midterm-doc') ||
               (link.id === 'study-guides' && currentPage === 'study-guide') ||
-              (link.id === 'courses' && currentPage === 'course');
+              (link.id === 'courses' && currentPage === 'course') ||
+              (link.id === 'assignments' && currentPage === 'assignment-studio');
             return (
               <a
                 key={link.id}
@@ -802,7 +806,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     }`}
                   >
                     <FileText className="w-4 h-4 text-emerald-700 shrink-0" />
-                    <span>Assignment Studios</span>
+                    <span>Assignments</span>
                   </a>
 
                   <a

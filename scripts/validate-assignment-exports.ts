@@ -33,7 +33,7 @@ import type { VariantSelection } from '../src/utils/assignmentDocx';
 import { assignmentPdfTextLines, buildAssignmentPdf } from '../src/utils/assignmentPdf';
 
 const TEST_NAME = 'Test Student';
-const FORBIDDEN = /\b(sample|template|studio|mihora|identical)\b|zero\s+marks/i;
+const FORBIDDEN = /\b(sample|template|studio|mihora|identical)\b|zero\s+marks|following pages address|address the task set|requirements stated in the question|this document first restates|presents the required work/i;
 const STANDALONE_CONCLUSION = /(^|\n)\s*(\d+\s*[.)]\s*)?conclusion\s*(\n|$)/i;
 const NO_CONCLUSION_SUBJECTS = new Set(['CS403P', 'CS601', 'CS614', 'CS625']);
 
@@ -245,6 +245,10 @@ async function main(): Promise<void> {
       check(bytes.length > 5000, `${label}: suspiciously small (${bytes.length} bytes)`);
       const lines = assignmentPdfTextLines(subject, options).join('\n');
       assertExportText(lines, subject, `${label} (fed lines)`);
+      // jsPDF WinAnsi safety: no non-ASCII (garbled minus/dash/bullet) and
+      // no stray quote standing in for a minus sign between numbers.
+      check(!/[^\x09\x0a\x20-\x7e]/.test(lines), `${label}: non-ASCII character fed to PDF`);
+      check(!/\d\s"\s\d/.test(lines), `${label}: stray quote replacing minus sign`);
       if (subject.code === 'CS301') {
         check(lines.includes('insertJob') && lines.includes('displayHeap'),
           `${label}: C++ code missing from PDF lines`);
