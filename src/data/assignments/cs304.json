@@ -1,0 +1,205 @@
+{
+ "code": "CS304",
+ "fullName": "Object Oriented Programming",
+ "assignmentNo": 2,
+ "semester": "Fall 2026",
+ "marks": 20,
+ "dueDate": "28-12-2026",
+ "route": "/assignments/cs304-assignment-2-fall-2026/",
+ "subtitle": "University transport fare system: abstract TransportPass, StudentPass (50% discount) and StaffPass (20% discount) with runtime polymorphism — complete .cpp solution",
+ "sampleNotice": "SAMPLE NOTICE — PLEASE CUSTOMIZE BEFORE SUBMITTING: This is a sample solution prepared for learning and guidance. Many variants are available — pick one and edit it a bit, replace {{STUDENT_NAME}} and {{VU_ID}} with your own name and student ID, and change ST789/SF789 to ST/SF followed by the last three digits of your own VU ID before submitting your own .cpp file. Submitting this file exactly as it is, or copying another student's identical submission, can result in zero marks under the assignment instructions.",
+ "questionSections": [
+  {
+   "title": "Assignment Question (as given)",
+   "bodyMarkdown": "Assignment No. 02 (Graded), Semester: Fall 2026, CS304 - Object Oriented Programming, Total Marks: 20, Due Date: 28 Dec 2026. Lectures covered: 22-30. Objective: implement inheritance, access control, abstract classes, function overriding, and runtime polymorphism in C++ using a university transport fare system. Submission must be a .cpp file only (scan images, PDF, zip, doc, rar, bmp etc. will not be accepted); any C++ compiler may be used. No credit if submitted after the due date, if the file does not open/execute or is corrupted, or if copied. Queries: cs304@vu.edu.pk (do not put any query on MDB).",
+   "tables": []
+  },
+  {
+   "title": "Problem Statement",
+   "bodyMarkdown": "A university provides monthly transport passes to its students and staff members. Both types of passes contain common information, including a pass ID, the holder's name, and a monthly base fare. However, the payable fare depends on the type of pass. Each pass holder must receive a separate monthly transport bill. Students receive a 50% discount, whereas staff members receive a 20% discount on the monthly base fare. Implement this system in C++ using an abstract base class and two derived classes, demonstrating inheritance, access control, function overriding, and runtime polymorphism.",
+   "tables": []
+  },
+  {
+   "title": "Requirements",
+   "bodyMarkdown": "1) Base class TransportPass (abstract): private string passID and string holderName; protected double baseFare; public parameterized constructor initializing all data members; getters for passID and holderName; pure virtual double calculateFare(); pure virtual void displayDetails(); virtual destructor. Objects of TransportPass must not be created directly.\n\n2) Derived class StudentPass (public inheritance): parameterized constructor passing values to the base constructor through a constructor initialization list; override calculateFare() as Payable Fare = Base Fare - (Base Fare x 0.50); override displayDetails() to display a separate bill heading, pass type, pass ID, holder name, monthly base fare, and discount percentage. Use the inherited getters for the private base members and the protected baseFare for the calculation.\n\n3) Derived class StaffPass (public inheritance): same structure, with Payable Fare = Base Fare - (Base Fare x 0.20).\n\n4) Main program: create one StudentPass and one StaffPass object from the predefined dataset; declare an array of two TransportPass pointers; store the student then staff addresses in that order; in a loop call displayDetails() and calculateFare() through the base-class pointers and display the monthly payable fare. Display the bills separately — do not calculate or display a combined total. No keyboard input is required.",
+   "tables": []
+  },
+  {
+   "title": "Predefined Dataset and Sample Output",
+   "bodyMarkdown": "VU ID rule (as given): if your VU ID is BC123456789, use ST789 for the student pass and SF789 for the staff pass; preserve leading zeros in the last three digits (for example, an ID ending in 007 uses ST007 and SF007). The sample-output screenshot in the question file shows the dataset values used in this sample: Student Pass ST789, Holder Name: Ali, Monthly Base Fare: Rs. 3000.00, Discount: 50%, Monthly Payable Fare: Rs. 1500.00; Staff Pass SF789, Holder Name: Ahmed, Monthly Base Fare: Rs. 3000.00, Discount: 20%, Monthly Payable Fare: Rs. 2400.00, under the heading 'University Transport Fare System', with the two bills shown separately and no combined total. Note: the holder names and the Rs. 3000.00 base fare appear in that sample-output image; the text itself only spells out the ST/SF pass-ID rule, so keep Ali/Ahmed and Rs. 3000.00 unless your instructor directs otherwise, and personalize only the pass-ID digits from your own VU ID.",
+   "tables": [
+    {
+     "headers": [
+      "Pass",
+      "Pass ID (sample)",
+      "Holder Name",
+      "Monthly Base Fare",
+      "Discount",
+      "Monthly Payable Fare"
+     ],
+     "rows": [
+      [
+       "Student Pass",
+       "ST789",
+       "Ali",
+       "Rs. 3000.00",
+       "50%",
+       "Rs. 1500.00"
+      ],
+      [
+       "Staff Pass",
+       "SF789",
+       "Ahmed",
+       "Rs. 3000.00",
+       "20%",
+       "Rs. 2400.00"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "solutionSections": [
+  {
+   "title": "1. Approach — How Each Requirement Is Met",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    CS304 Object Oriented Programming — Assignment No. 2 (Fall 2026). Submit a .cpp file only."
+    },
+    {
+     "type": "para",
+     "text": "TransportPass is abstract because calculateFare() and displayDetails() are pure virtual (= 0), so no TransportPass object can be created directly. passID and holderName are private and are reached from the derived classes only through the inherited getters getPassID() and getHolderName(); baseFare is protected, so StudentPass and StaffPass can use it directly in their fare formulas — that contrast is the access-control demonstration. Each derived constructor passes id, name and fare to the base constructor in its initialization list. StudentPass returns baseFare - (baseFare * 0.50) and StaffPass returns baseFare - (baseFare * 0.20). In main(), the addresses of the student and staff objects are stored, in that order, in a TransportPass* array, and one loop calls displayDetails() and then calculateFare() through those base-class pointers, so the derived overrides run at runtime (runtime polymorphism). The payable fare is printed in main() from calculateFare(), exactly as instructed, the bills are separate, and no combined total is calculated or displayed."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Requirement",
+      "Where it is satisfied in the code"
+     ],
+     "rows": [
+      [
+       "Abstract base class",
+       "TransportPass declares calculateFare() and displayDetails() as pure virtual functions"
+      ],
+      [
+       "Private / protected access",
+       "passID, holderName private (getters used); baseFare protected (used directly in derived classes)"
+      ],
+      [
+       "Constructor initialization lists",
+       "StudentPass and StaffPass initialize TransportPass(id, name, fare) in the initialization list"
+      ],
+      [
+       "Function overriding",
+       "Both derived classes override calculateFare() and displayDetails() with the override keyword"
+      ],
+      [
+       "Runtime polymorphism",
+       "TransportPass* passes[2] loop calls displayDetails() and calculateFare() through base pointers"
+      ],
+      [
+       "Separate bills, no total",
+       "Each bill prints under its own heading; no combined total anywhere"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "2. Complete C++ Code (.cpp file)",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Save the following as your .cpp file. Replace {{STUDENT_NAME}} and {{VU_ID}} in the header comment with your own name and student ID, and change ST789/SF789 to ST/SF plus the last three digits of your own VU ID (preserve leading zeros, e.g. ST007/SF007)."
+    },
+    {
+     "type": "code",
+     "text": "// CS304 Object Oriented Programming - Assignment No. 2 (Fall 2026)\n// Student Name: {{STUDENT_NAME}}\n// VU Student ID: {{VU_ID}}\n// Note: Replace ST789 and SF789 below with ST and SF followed by the\n// last three digits of your own VU ID (preserve leading zeros).\n\n#include <iostream>\n#include <iomanip>\n#include <string>\nusing namespace std;\n\n// Abstract base class\nclass TransportPass {\nprivate:\n    string passID;\n    string holderName;\n\nprotected:\n    double baseFare;\n\npublic:\n    TransportPass(string id, string name, double fare)\n        : passID(id), holderName(name), baseFare(fare) {\n    }\n\n    string getPassID() const {\n        return passID;\n    }\n\n    string getHolderName() const {\n        return holderName;\n    }\n\n    virtual double calculateFare() = 0;\n    virtual void displayDetails() = 0;\n\n    virtual ~TransportPass() {\n    }\n};\n\n// Derived class for students: 50% discount\nclass StudentPass : public TransportPass {\npublic:\n    StudentPass(string id, string name, double fare)\n        : TransportPass(id, name, fare) {\n    }\n\n    double calculateFare() override {\n        return baseFare - (baseFare * 0.50);\n    }\n\n    void displayDetails() override {\n        cout << \"Student Monthly Transport Bill\" << endl;\n        cout << \"Pass Type: Student Pass\" << endl;\n        cout << \"Pass ID: \" << getPassID() << endl;\n        cout << \"Holder Name: \" << getHolderName() << endl;\n        cout << \"Monthly Base Fare: Rs. \" << fixed << setprecision(2)\n             << baseFare << endl;\n        cout << \"Discount: 50%\" << endl;\n    }\n};\n\n// Derived class for staff members: 20% discount\nclass StaffPass : public TransportPass {\npublic:\n    StaffPass(string id, string name, double fare)\n        : TransportPass(id, name, fare) {\n    }\n\n    double calculateFare() override {\n        return baseFare - (baseFare * 0.20);\n    }\n\n    void displayDetails() override {\n        cout << \"Staff Monthly Transport Bill\" << endl;\n        cout << \"Pass Type: Staff Pass\" << endl;\n        cout << \"Pass ID: \" << getPassID() << endl;\n        cout << \"Holder Name: \" << getHolderName() << endl;\n        cout << \"Monthly Base Fare: Rs. \" << fixed << setprecision(2)\n             << baseFare << endl;\n        cout << \"Discount: 20%\" << endl;\n    }\n};\n\nint main() {\n    StudentPass student(\"ST789\", \"Ali\", 3000.00);\n    StaffPass staff(\"SF789\", \"Ahmed\", 3000.00);\n\n    TransportPass* passes[2];\n    passes[0] = &student;\n    passes[1] = &staff;\n\n    cout << \"University Transport Fare System\" << endl;\n    cout << \"--------------------------------\" << endl;\n\n    for (int i = 0; i < 2; i++) {\n        passes[i]->displayDetails();\n        cout << \"Monthly Payable Fare: Rs. \" << fixed << setprecision(2)\n             << passes[i]->calculateFare() << endl;\n        cout << \"--------------------------------\" << endl;\n    }\n\n    return 0;\n}\n"
+    }
+   ]
+  },
+  {
+   "title": "3. Expected Output",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "The code above was compiled with g++ (C++17, -Wall -Wextra, no warnings) and run; its actual output is reproduced below. It matches the sample-output screenshot in the question file line for line (the screenshot's IDE footer lines are not program output)."
+    },
+    {
+     "type": "code",
+     "text": "University Transport Fare System\n--------------------------------\nStudent Monthly Transport Bill\nPass Type: Student Pass\nPass ID: ST789\nHolder Name: Ali\nMonthly Base Fare: Rs. 3000.00\nDiscount: 50%\nMonthly Payable Fare: Rs. 1500.00\n--------------------------------\nStaff Monthly Transport Bill\nPass Type: Staff Pass\nPass ID: SF789\nHolder Name: Ahmed\nMonthly Base Fare: Rs. 3000.00\nDiscount: 20%\nMonthly Payable Fare: Rs. 2400.00\n--------------------------------"
+    },
+    {
+     "type": "para",
+     "text": "Fare check: student payable = 3000.00 - (3000.00 x 0.50) = Rs. 1500.00. Staff payable = 3000.00 - (3000.00 x 0.20) = Rs. 2400.00. If you personalize the pass IDs, only the Pass ID lines change; the fares stay the same."
+    }
+   ]
+  },
+  {
+   "title": "4. Explanation for Viva / Understanding",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Why base-class pointers? passes[0] actually points to a StudentPass and passes[1] to a StaffPass. Because calculateFare() and displayDetails() are virtual, the call through the TransportPass pointer is resolved at runtime to the derived override — the same loop therefore prints a 50% student bill first and a 20% staff bill second without any if/else on pass type. Why a virtual destructor? So that deleting a derived object through a base pointer would run the correct destructor; here the objects are local, but the requirement is satisfied. Why getters? passID and holderName are private in the base class, so even derived classes cannot touch them directly; the public getters are the controlled access path, while protected baseFare is intentionally shared with derived classes for the calculation."
+    }
+   ]
+  }
+ ],
+ "keyAnswers": {
+  "studentPayableFare": "Rs. 1500.00 (3000.00 - 3000.00 x 0.50)",
+  "staffPayableFare": "Rs. 2400.00 (3000.00 - 3000.00 x 0.20)",
+  "dataset": "StudentPass ST789 / Ali / Rs. 3000.00; StaffPass SF789 / Ahmed / Rs. 3000.00 (pass-ID digits personalized from own VU ID)",
+  "combinedTotal": "None — bills are separate and no combined total is displayed, as instructed",
+  "expectedOutput": "University Transport Fare System\n--------------------------------\nStudent Monthly Transport Bill\nPass Type: Student Pass\nPass ID: ST789\nHolder Name: Ali\nMonthly Base Fare: Rs. 3000.00\nDiscount: 50%\nMonthly Payable Fare: Rs. 1500.00\n--------------------------------\nStaff Monthly Transport Bill\nPass Type: Staff Pass\nPass ID: SF789\nHolder Name: Ahmed\nMonthly Base Fare: Rs. 3000.00\nDiscount: 20%\nMonthly Payable Fare: Rs. 2400.00\n--------------------------------"
+ },
+ "checklist": [
+  "Replace {{STUDENT_NAME}} and {{VU_ID}} in the header comment with your own name and student ID, and edit the code a bit so it is your own work — many variants are available, pick one and edit it a bit; an identical copy can receive zero marks.",
+  "Change ST789 and SF789 to ST and SF followed by the last three digits of your own VU ID, preserving leading zeros (for example ST007 and SF007).",
+  "Keep the dataset holder names (Ali, Ahmed) and Monthly Base Fare Rs. 3000.00 from the sample output unless your instructor directs otherwise.",
+  "Confirm TransportPass stays abstract (both functions pure virtual), passID/holderName stay private with getters, baseFare stays protected, and both displayDetails() and calculateFare() are called through the TransportPass pointer array in the loop.",
+  "Compile and run your .cpp file yourself and confirm the output shows Rs. 1500.00 for the student bill and Rs. 2400.00 for the staff bill, separately, with no combined total.",
+  "Submit the .cpp file only (no PDF, zip, doc, rar, scan or image) on or before 28 December 2026."
+ ],
+ "variants": [
+  "Navy Classic",
+  "Slate Formal",
+  "Teal Modern",
+  "Maroon Academic",
+  "Forest Clean",
+  "Indigo Banner",
+  "Charcoal Minimal",
+  "Burgundy Serif",
+  "Ocean Light",
+  "Plum Elegant",
+  "Graphite Plain",
+  "Royal Blue",
+  "Emerald Fresh",
+  "Crimson Formal",
+  "Midnight Calm"
+ ],
+ "interactive": {
+  "type": "cpp-transport-fare-calculator",
+  "baseFare": 3000.0,
+  "passes": [
+   {
+    "passType": "Student Pass",
+    "passIdSample": "ST789",
+    "holderName": "Ali",
+    "discountPercent": 50,
+    "formula": "3000.00 - (3000.00 x 0.50)",
+    "payableFare": 1500.0
+   },
+   {
+    "passType": "Staff Pass",
+    "passIdSample": "SF789",
+    "holderName": "Ahmed",
+    "discountPercent": 20,
+    "formula": "3000.00 - (3000.00 x 0.20)",
+    "payableFare": 2400.0
+   }
+  ],
+  "passIdRule": "ST/SF plus last three digits of your own VU ID, preserving leading zeros",
+  "expectedOutput": "University Transport Fare System\n--------------------------------\nStudent Monthly Transport Bill\nPass Type: Student Pass\nPass ID: ST789\nHolder Name: Ali\nMonthly Base Fare: Rs. 3000.00\nDiscount: 50%\nMonthly Payable Fare: Rs. 1500.00\n--------------------------------\nStaff Monthly Transport Bill\nPass Type: Staff Pass\nPass ID: SF789\nHolder Name: Ahmed\nMonthly Base Fare: Rs. 3000.00\nDiscount: 20%\nMonthly Payable Fare: Rs. 2400.00\n--------------------------------"
+ }
+}

@@ -1,0 +1,259 @@
+{
+ "code": "CS205",
+ "fullName": "Information Security",
+ "assignmentNo": 2,
+ "semester": "Fall 2026",
+ "marks": 20,
+ "dueDate": "29-12-2026",
+ "route": "/assignments/cs205-assignment-2-fall-2026/",
+ "subtitle": "Triage a Suspicious Portal Email — extract and defang the link in CyberChef, submit your own screenshot",
+ "sampleNotice": "SAMPLE NOTICE — YOUR OWN SCREENSHOT IS REQUIRED: This page is a step-by-step guide only. The assignment requires one original screenshot that you capture yourself in CyberChef, pasted into a Word document. No screenshot is provided here and the sample image in the question file must not be submitted — using someone else's screenshot can result in zero marks.",
+ "questionSections": [
+  {
+   "title": "Assignment Question (as given)",
+   "bodyMarkdown": "Assignment No. 02, Semester: Fall 2026, CS205: Information Security, Total Marks: 20, Due date: 29 December, 2026.\n\nTriage a Suspicious Portal Email: A fictional campus makerspace volunteer receives an email asking them to confirm their portal account. Use CyberChef to extract and safely display the message link, then identify warning signs and choose a safe first response.\n\nLearning Objectives: Use CyberChef to extract a URL from a short email and defang it for safer display. Recognize basic social-engineering warning signs in a fictional email. Connect awareness, email and browser protection, and incident reporting to a simple response.\n\nRequired Tools: CyberChef: https://gchq.github.io/CyberChef/ — Microsoft Word and a computer with a browser. No installation, account, network scan or live security testing is needed.",
+   "tables": []
+  },
+  {
+   "title": "Instructions",
+   "bodyMarkdown": "Use the final digit of your VU ID to select one email on page 2. Analyze only that assigned email. Copy the complete email text, including its URL, into CyberChef Input. Add Extract URLs to the Recipe. Confirm the Output contains the message link. Add Defang URL after Extract URLs. The final Output should show a defanged link, with its domain made safer to view (for example, dots may appear as [.] and the protocol may appear as hxxps). CyberChef display can vary slightly by version. Do not open, paste into a browser, or otherwise visit the link. The .example domain is reserved for documentation and this exercise is fictional.\n\nCourse connection: This activity draws on the course topics of security awareness, email and browser protections, and incident management. It is a text-analysis exercise; it does not test or visit a website.",
+   "tables": []
+  },
+  {
+   "title": "Assigned Emails",
+   "bodyMarkdown": "VU ID ends in 0 or 5 → Email 1; 1 or 6 → Email 2; 2 or 7 → Email 3; 3 or 8 → Email 4; 4 or 9 → Email 5. Example: an ID ending in 8 uses Email 4. Copy the email text only, including From, Subject, message and URL, replacing '(replace this text with your own VU ID here)' with your own VU ID.\n\nEmail 1: Account alert — From: Makerspace Portal Support <support@makerspace.example>, Subject: Action required today: confirm your account. Message: Your volunteer portal access will be paused today. Confirm your account now: https://account-check.makerspace.example/confirm?id=(replace this text with your own VU ID here)\n\nEmail 2: Shared inventory sheet — From: Lab Coordinator <lab.coordinator@makerspace.example>, Subject: New device inventory sheet. Message: I shared the updated equipment list. Sign in to view it: https://makerspace-files.example/view?share=(replace this text with your own VU ID here)\n\nEmail 3: Prize notification — From: Volunteer Rewards <rewards@makerspace.example>, Subject: You have been selected for a gift card. Message: Claim your gift card before the offer expires. Enter your portal username and password here: https://volunteer-reward.example/claim?offer=(replace this text with your own VU ID here)\n\nEmail 4: Password reset request — From: Makerspace IT <it@makerspace.example>, Subject: Password reset requested. Message: A password reset was requested. If this was not you, cancel it here immediately: https://secure-makerspace-login.example/cancel?request=(replace this text with your own VU ID here)\n\nEmail 5: New volunteer schedule — From: Shift Desk <shifts@makerspace.example>, Subject: Updated Saturday schedule. Message: Please review the new shift list before your next visit: https://makerspace-schedule.example/open?week=(replace this text with your own VU ID here)",
+   "tables": []
+  },
+  {
+   "title": "One Screenshot Submission",
+   "bodyMarkdown": "After completing the task, capture one original output screenshot and insert it into a Word document. Submit only the Word file containing that screenshot. Show the complete CyberChef window, including Input, Recipe, and Output. Ensure the text and result are readable in the screenshot. Resize the window or adjust zoom as needed before capturing. On Windows, use Windows + Shift + S. Save the screenshot as a PNG or JPG and paste it into MS word file upload it to VU-LMS. Submit only one image. Do not combine, annotate, or edit screenshots. The attached sample shows the expected view. Capture your own work. Helping resource: https://github.com/gchq/CyberChef#how-it-works",
+   "tables": []
+  }
+ ],
+ "solutionSections": [
+  {
+   "title": "1. Pick Your Email and Do It in CyberChef",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    CS205 Information Security — Assignment No. 2 (Fall 2026)"
+    },
+    {
+     "type": "para",
+     "text": "This assignment is marked on one screenshot of your own CyberChef work, so there is no ready-made answer to copy — follow these steps with your assigned email and your own VU ID. Never open or visit the email link; it is fictional (.example) and the whole point is to inspect it safely as text."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "VU ID ends in",
+      "Assigned email"
+     ],
+     "rows": [
+      [
+       "0 or 5",
+       "Email 1 — Account alert"
+      ],
+      [
+       "1 or 6",
+       "Email 2 — Shared inventory sheet"
+      ],
+      [
+       "2 or 7",
+       "Email 3 — Prize notification"
+      ],
+      [
+       "3 or 8",
+       "Email 4 — Password reset request"
+      ],
+      [
+       "4 or 9",
+       "Email 5 — New volunteer schedule"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      "Open CyberChef at https://gchq.github.io/CyberChef/ in your browser.",
+      "Copy your assigned email text only (From, Subject, message and URL), replacing 'replace this text with your own VU ID here' with your own VU ID and keeping the surrounding brackets, exactly as the sample in the question shows.",
+      "Paste the complete email text into the CyberChef Input pane.",
+      "Add Extract URLs to the Recipe and confirm the Output contains the message link.",
+      "Add Defang URL to the Recipe after Extract URLs. The Output must now show the defanged link (hxxps, dots as [.]).",
+      "Resize/zoom so Input, Recipe and Output are all readable, then capture one screenshot (Windows + Shift + S) and save it as PNG or JPG.",
+      "Paste that single image into a Word document and upload only that Word file to VU-LMS before 29 December, 2026. One image only — do not combine, annotate or edit screenshots."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "2. Exact Input Text and Expected Output for Each Email",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Use only your assigned email. Replace {{VU_ID}} with your own VU ID in both the Input and the expected Output check. CyberChef display can vary slightly by version, but the protocol must read hxxps and the domain dots must read [.]."
+    },
+    {
+     "type": "para",
+     "text": "Email 1 — Account alert (VU ID ends in 0 or 5) — paste into Input:"
+    },
+    {
+     "type": "code",
+     "text": "From: Makerspace Portal Support <support@makerspace.example>\nSubject: Action required today: confirm your account\nMessage: Your volunteer portal access will be paused today. Confirm your account now: https://account-check.makerspace.example/confirm?id=({{VU_ID}})"
+    },
+    {
+     "type": "para",
+     "text": "Expected Output:"
+    },
+    {
+     "type": "code",
+     "text": "hxxps[://]account-check[.]makerspace[.]example/confirm?id=({{VU_ID}})"
+    },
+    {
+     "type": "para",
+     "text": "Email 2 — Shared inventory sheet (VU ID ends in 1 or 6) — paste into Input:"
+    },
+    {
+     "type": "code",
+     "text": "From: Lab Coordinator <lab.coordinator@makerspace.example>\nSubject: New device inventory sheet\nMessage: I shared the updated equipment list. Sign in to view it: https://makerspace-files.example/view?share=({{VU_ID}})"
+    },
+    {
+     "type": "para",
+     "text": "Expected Output:"
+    },
+    {
+     "type": "code",
+     "text": "hxxps[://]makerspace-files[.]example/view?share=({{VU_ID}})"
+    },
+    {
+     "type": "para",
+     "text": "Email 3 — Prize notification (VU ID ends in 2 or 7) — paste into Input:"
+    },
+    {
+     "type": "code",
+     "text": "From: Volunteer Rewards <rewards@makerspace.example>\nSubject: You have been selected for a gift card\nMessage: Claim your gift card before the offer expires. Enter your portal username and password here: https://volunteer-reward.example/claim?offer=({{VU_ID}})"
+    },
+    {
+     "type": "para",
+     "text": "Expected Output:"
+    },
+    {
+     "type": "code",
+     "text": "hxxps[://]volunteer-reward[.]example/claim?offer=({{VU_ID}})"
+    },
+    {
+     "type": "para",
+     "text": "Email 4 — Password reset request (VU ID ends in 3 or 8) — paste into Input:"
+    },
+    {
+     "type": "code",
+     "text": "From: Makerspace IT <it@makerspace.example>\nSubject: Password reset requested\nMessage: A password reset was requested. If this was not you, cancel it here immediately: https://secure-makerspace-login.example/cancel?request=({{VU_ID}})"
+    },
+    {
+     "type": "para",
+     "text": "Expected Output:"
+    },
+    {
+     "type": "code",
+     "text": "hxxps[://]secure-makerspace-login[.]example/cancel?request=({{VU_ID}})"
+    },
+    {
+     "type": "para",
+     "text": "Email 5 — New volunteer schedule (VU ID ends in 4 or 9) — paste into Input:"
+    },
+    {
+     "type": "code",
+     "text": "From: Shift Desk <shifts@makerspace.example>\nSubject: Updated Saturday schedule\nMessage: Please review the new shift list before your next visit: https://makerspace-schedule.example/open?week=({{VU_ID}})"
+    },
+    {
+     "type": "para",
+     "text": "Expected Output:"
+    },
+    {
+     "type": "code",
+     "text": "hxxps[://]makerspace-schedule[.]example/open?week=({{VU_ID}})"
+    },
+    {
+     "type": "para",
+     "text": "If your Output still shows https:// with normal dots, Defang URL is missing or placed before Extract URLs — fix the Recipe order and check again before capturing."
+    }
+   ]
+  },
+  {
+   "title": "3. Warning Signs and Safe First Response",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "The submitted Word file contains only your screenshot, but know these points — they are the learning objectives behind the task:"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      "Urgency and pressure: 'paused today', 'confirm now', 'before the offer expires', 'cancel it here immediately' — rushing you is how social engineering stops you checking.",
+      "Unexpected request: an account confirmation, password reset, prize or shared file you were not expecting.",
+      "Credential request: Email 3 asks for your portal username and password — a genuine service does not collect your password through an email link.",
+      "Look-alike link domain: account-check, secure-makerspace-login, volunteer-reward and similar names imitate a trusted portal; defanging lets you read the real domain safely without visiting it.",
+      "Too-good-to-be-true prize: an unsolicited gift card is a classic lure."
+     ]
+    },
+    {
+     "type": "para",
+     "text": "Safe first response: do not click the link and do not enter credentials. Reach the portal yourself by typing its known address or using a saved bookmark, or verify through a known IT/makerspace contact. Report the message (phishing report / IT or security team) so it is handled as an incident, then delete it. If credentials were ever entered on such a page, change that password at once from a trusted device, enable multi-factor authentication and report it immediately — security awareness, email/browser protection and incident reporting working together."
+    }
+   ]
+  },
+  {
+   "title": "4. Your Screenshot",
+   "blocks": [
+    {
+     "type": "image-placeholder",
+     "label": "PLACEHOLDER — PASTE YOUR OWN CYBERCHEF SCREENSHOT HERE",
+     "text": "Capture your own CyberChef window showing Input (your assigned email with your own VU ID), Recipe (Extract URLs, then Defang URL) and Output (the defanged link), all readable, and paste that single image into your Microsoft Word document in place of this box. Delete all guide text so the submitted Word file contains only your one screenshot. Do not use the sample image from the question file and do not combine, annotate or edit screenshots."
+    }
+   ]
+  }
+ ],
+ "keyAnswers": {
+  "recipe": "Extract URLs, then Defang URL (in that order)",
+  "expectedOutput": "One defanged link: hxxps protocol, domain dots as [.], with your own VU ID in the link",
+  "emailSelection": "Final VU ID digit: 0/5→Email 1, 1/6→Email 2, 2/7→Email 3, 3/8→Email 4, 4/9→Email 5",
+  "submission": "Word file containing only your own single CyberChef screenshot (Input + Recipe + Output readable), by 29 December, 2026"
+ },
+ "checklist": [
+  "Your assigned email only, selected by the final digit of your VU ID, with your own VU ID inside the link brackets.",
+  "Recipe order is Extract URLs first, Defang URL second; Output shows hxxps and [.] in the domain.",
+  "Screenshot shows the complete CyberChef window (Input, Recipe, Output) and is readable; it is your own capture, one image, unedited.",
+  "Submitted Word file contains only that screenshot — no guide text, no sample image — uploaded to VU-LMS before 29 December, 2026.",
+  "Never open, paste into a browser, or visit the email link."
+ ],
+ "interactive": {
+  "type": "guidance-checklist",
+  "items": [
+   "Assigned email selected by final VU ID digit",
+   "Own VU ID inside the link",
+   "Extract URLs added, link visible in Output",
+   "Defang URL added after Extract URLs",
+   "Output shows hxxps and [.]",
+   "One readable screenshot: Input + Recipe + Output",
+   "Word file contains only my screenshot"
+  ]
+ },
+ "variants": [
+  "Navy Classic",
+  "Slate Formal",
+  "Teal Modern",
+  "Maroon Academic",
+  "Forest Clean",
+  "Indigo Banner",
+  "Charcoal Minimal",
+  "Burgundy Serif",
+  "Ocean Light",
+  "Plum Elegant",
+  "Graphite Plain",
+  "Royal Blue",
+  "Emerald Fresh",
+  "Crimson Formal",
+  "Midnight Calm"
+ ]
+}
