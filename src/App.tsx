@@ -177,9 +177,9 @@ const pagePathMap: Record<AppPage, string> = {
   'datesheet-guide': '/datesheet-guide',
   'cs619-guide': '/cs619-guide',
   'assignment-guide': '/vu-assignment-solution-2026',
-  assignments: '/assignments',
+  assignments: '/assignments/',
   // Fallback only — studio navigation always passes /assignments/<slug>.
-  'assignment-studio': '/assignments',
+  'assignment-studio': '/assignments/',
   'past-papers': '/past-papers',
   'student-offers': '/student-offers',
   'midterm-reviews': '/midterm-reviews',
@@ -1517,11 +1517,11 @@ export default function App() {
       return {
         items: [
           homeCrumb,
-          { label: 'Assignment Studios', href: '/assignments', onClick: () => handleNavigate('assignments') },
+          { label: 'Assignment Studios', href: '/assignments/', onClick: () => handleNavigate('assignments') },
           { label: studio ? `${studio.code} Assignment 2` : 'Assignment Studio' }
         ],
         actionLabel: 'All Assignment Studios',
-        actionHref: '/assignments',
+        actionHref: '/assignments/',
         onAction: () => handleNavigate('assignments')
       };
     }
@@ -3248,7 +3248,7 @@ export default function App() {
                   </li>
                   <li>
                     <a
-                      href="/assignments"
+                      href="/assignments/"
                       onClick={(e) => {
                         e.preventDefault();
                         handleNavigate('assignments');
@@ -3518,9 +3518,14 @@ export default function App() {
 
         {/* Circular Scroll-Progress Back-to-Top Floating Button — hidden in exam room */}
         {!hideSiteChrome && (
-          <FloatingScrollTop liftForBar={selectedRLHs.size > 0} />
+          <FloatingScrollTop
+            liftForBar={selectedRLHs.size > 0 || currentPage === 'assignment-studio'}
+          />
         )}
-        {!hideSiteChrome && <PwaInstallPill />}
+        {/* Studio has a fixed download bar — the install pill would stack
+            over it, so it is suppressed there (it re-arms its delay
+            timer if the student navigates elsewhere). */}
+        {!hideSiteChrome && currentPage !== 'assignment-studio' && <PwaInstallPill />}
       </div>
     </MotionConfig>
   );

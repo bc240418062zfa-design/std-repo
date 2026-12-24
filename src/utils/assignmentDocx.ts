@@ -8,7 +8,10 @@
 //   variant name 15 (UI label only — never written into the file)
 //   theme 7 x font 5 x fontSize 9 x page 2 x cover 3 x headingStyle 3
 //   x tableStyle 3 x marginStyle 3 x headerFooterStyle 3 x listStyle 2
-//   x introStyle 3  =  VARIANT_COMBINATION_COUNT combinations.
+//   =  VARIANT_COMBINATION_COUNT combinations. (introStyle was removed
+//   from the variant engine: no intro sentence is exported.)
+// Manual export customisation (not variant dimensions): lineSpacing,
+// paraSpacing, headingNumbering, pageBorder.
 
 import type { AssignmentBlock, AssignmentSection, AssignmentSubject } from '../data/assignments';
 
@@ -59,6 +62,10 @@ export type DocMarginStyle = 'narrow' | 'normal' | 'wide';
 export type DocHeaderFooterStyle = 'subject' | 'student' | 'minimal';
 export type DocListStyle = 'bullet' | 'numbered';
 export type DocIntroStyle = 'direct' | 'context' | 'method';
+export type DocLineSpacing = 'single' | 'relaxed' | 'double';
+export type DocParaSpacing = 'compact' | 'normal' | 'spacious';
+export type DocHeadingNumbering = 'numbered' | 'plain' | 'section';
+export type DocPageBorder = 'none' | 'single' | 'double';
 
 export interface DocStyleOption<T extends string = string> {
   id: T;
@@ -105,11 +112,84 @@ export const DOC_LIST_STYLES: Array<DocStyleOption<DocListStyle>> = [
   { id: 'numbered', name: 'Numbered' },
 ];
 
+/** @deprecated No intro sentence is exported; kept only so older page state compiles. Not a variant dimension. */
 export const DOC_INTRO_STYLES: Array<DocStyleOption<DocIntroStyle>> = [
   { id: 'direct', name: 'Direct opening' },
   { id: 'context', name: 'Context opening' },
   { id: 'method', name: 'Method opening' },
 ];
+
+export const DOC_LINE_SPACINGS: Array<DocStyleOption<DocLineSpacing>> = [
+  { id: 'single', name: 'Single spacing' },
+  { id: 'relaxed', name: 'Relaxed spacing' },
+  { id: 'double', name: 'Double spacing' },
+];
+
+export const DOC_PARA_SPACINGS: Array<DocStyleOption<DocParaSpacing>> = [
+  { id: 'compact', name: 'Compact paragraphs' },
+  { id: 'normal', name: 'Normal paragraphs' },
+  { id: 'spacious', name: 'Spacious paragraphs' },
+];
+
+export const DOC_HEADING_NUMBERINGS: Array<DocStyleOption<DocHeadingNumbering>> = [
+  { id: 'numbered', name: 'Numbered headings' },
+  { id: 'plain', name: 'Plain headings' },
+  { id: 'section', name: 'Section headings' },
+];
+
+export const DOC_PAGE_BORDERS: Array<DocStyleOption<DocPageBorder>> = [
+  { id: 'none', name: 'No page border' },
+  { id: 'single', name: 'Single page border' },
+  { id: 'double', name: 'Double page border' },
+];
+
+/**
+ * DOCX paragraph line spacing (w:spacing w:line, w:lineRule="auto";
+ * 240 = single). 'relaxed' is 300, the builder's original spacing, so
+ * the default output is unchanged.
+ */
+export const DOC_LINE_SPACING_TWIPS: Record<DocLineSpacing, number> = {
+  single: 240,
+  relaxed: 300,
+  double: 384,
+};
+
+/** Line-height scale relative to the original ('relaxed') spacing, for PDF/preview. */
+export const DOC_LINE_SPACING_SCALE: Record<DocLineSpacing, number> = {
+  single: DOC_LINE_SPACING_TWIPS.single / DOC_LINE_SPACING_TWIPS.relaxed,
+  relaxed: 1,
+  double: DOC_LINE_SPACING_TWIPS.double / DOC_LINE_SPACING_TWIPS.relaxed,
+};
+
+/** Paragraph space-after scale per para-spacing style. */
+export const DOC_PARA_SPACING_SCALE: Record<DocParaSpacing, number> = {
+  compact: 0.5,
+  normal: 1,
+  spacious: 1.8,
+};
+
+/**
+ * Apply a heading-numbering style to a solution section title.
+ * `index` is the section's 0-based position, so numbering stays correct
+ * after reordering. Any existing "N." / "N)" or "Section N -" / "Section
+ * N —" prefix is stripped first.
+ */
+export function applyHeadingNumbering(
+  title: string,
+  index: number,
+  style: DocHeadingNumbering,
+): string {
+  const rest = (title || '')
+    .replace(/^\s*section\s+\d+\s*(?:[-\u2014\u2013:.]\s*)?/i, '')
+    .replace(/^\s*\d+\s*[.)]\s*/, '')
+    .replace(/^\s*\d+\s*[-\u2014\u2013]\s+/, '')
+    .trim();
+  const body = rest || (title || '').trim();
+  const n = Math.max(0, Math.floor(index) || 0) + 1;
+  if (style === 'plain') return body;
+  if (style === 'section') return `Section ${n} \u2014 ${body}`;
+  return `${n}. ${body}`;
+}
 
 /** Page margins in twips (DOCX) per margin style. */
 export const DOC_MARGIN_TWIPS: Record<DocMarginStyle, number> = {
@@ -131,7 +211,7 @@ export const DOC_VARIANT_NAME_COUNT = 15;
 /**
  * Total presentation combinations:
  * 15 variants x 7 themes x 5 fonts x 9 sizes x 2 pages x 3 covers
- * x 3 heading x 3 table x 3 margin x 3 header/footer x 2 list x 3 intro.
+ * x 3 heading x 3 table x 3 margin x 3 header/footer x 2 list.
  */
 export const VARIANT_COMBINATION_COUNT: number =
   DOC_VARIANT_NAME_COUNT *
@@ -144,8 +224,7 @@ export const VARIANT_COMBINATION_COUNT: number =
   DOC_TABLE_STYLES.length *
   DOC_MARGIN_STYLES.length *
   DOC_HEADER_FOOTER_STYLES.length *
-  DOC_LIST_STYLES.length *
-  DOC_INTRO_STYLES.length;
+  DOC_LIST_STYLES.length;
 
 export interface VariantSelection {
   variantIndex: number;
@@ -159,7 +238,12 @@ export interface VariantSelection {
   marginStyle: DocMarginStyle;
   headerFooterStyle: DocHeaderFooterStyle;
   listStyle: DocListStyle;
-  introStyle: DocIntroStyle;
+  /** @deprecated Dead dimension: not seeded, not encoded, not exported. Kept optional so page state compiles. */
+  introStyle?: DocIntroStyle;
+  lineSpacing?: DocLineSpacing;
+  paraSpacing?: DocParaSpacing;
+  headingNumbering?: DocHeadingNumbering;
+  pageBorder?: DocPageBorder;
 }
 
 /** FNV-1a 32-bit hash of a seed string (e.g. a VU ID). */
@@ -202,7 +286,6 @@ export function selectionFromSeed(seed: string, variantCount: number): VariantSe
     marginStyle: pick(DOC_MARGIN_STYLES).id,
     headerFooterStyle: pick(DOC_HEADER_FOOTER_STYLES).id,
     listStyle: pick(DOC_LIST_STYLES).id,
-    introStyle: pick(DOC_INTRO_STYLES).id,
   };
 }
 
@@ -215,7 +298,7 @@ function optionIndex<T extends { id: string }>(options: T[], id: string): number
  * Deterministic short code for a selection, e.g. "V03-21401002102":
  * variant number, then one base-36 digit per remaining dimension in
  * theme/font/size/page/cover/heading/table/margin/header-footer/list/
- * intro order. Same selection -> same code; different selection ->
+ * list order. Same selection -> same code; different selection ->
  * different code.
  */
 export function variantCodeFromSelection(sel: VariantSelection): string {
@@ -231,7 +314,6 @@ export function variantCodeFromSelection(sel: VariantSelection): string {
     optionIndex(DOC_MARGIN_STYLES, sel.marginStyle),
     optionIndex(DOC_HEADER_FOOTER_STYLES, sel.headerFooterStyle),
     optionIndex(DOC_LIST_STYLES, sel.listStyle),
-    optionIndex(DOC_INTRO_STYLES, sel.introStyle),
   ]
     .map((n) => n.toString(36))
     .join('');
@@ -253,7 +335,16 @@ export interface AssignmentDocxOptions {
   marginStyle?: DocMarginStyle;
   headerFooterStyle?: DocHeaderFooterStyle;
   listStyle?: DocListStyle;
+  /** @deprecated Kept for compatibility; no intro sentence is exported. */
   introStyle?: DocIntroStyle;
+  /** Default 'relaxed' (the original spacing). */
+  lineSpacing?: DocLineSpacing;
+  /** Default 'normal'. */
+  paraSpacing?: DocParaSpacing;
+  /** Default 'numbered': solution titles renumbered by position. */
+  headingNumbering?: DocHeadingNumbering;
+  /** Default 'none'. */
+  pageBorder?: DocPageBorder;
 }
 
 /** Map a variant selection onto builder options (UI integration helper). */
@@ -276,6 +367,10 @@ export function optionsFromSelection(
     headerFooterStyle: sel.headerFooterStyle,
     listStyle: sel.listStyle,
     introStyle: sel.introStyle,
+    lineSpacing: sel.lineSpacing,
+    paraSpacing: sel.paraSpacing,
+    headingNumbering: sel.headingNumbering,
+    pageBorder: sel.pageBorder,
   };
 }
 
@@ -392,31 +487,80 @@ export function isStandaloneConclusionTitle(title: string): boolean {
 }
 
 /**
- * Solution sections that belong in an export: standalone "Conclusion"
- * sections are dropped (no big conclusion unless the instructor demanded
- * one); "Results and Conclusion" / "Risks, Controls and Conclusion" and
- * required step sections are kept.
+ * Solution sections that belong in an export: all of them, including a
+ * standalone "Conclusion" section (preview = download; audit 24 Dec 2026).
  */
 export function exportableSolutionSections(subject: AssignmentSubject): AssignmentSection[] {
-  return subject.solutionSections.filter((section) => !isStandaloneConclusionTitle(section.title));
+  return [...subject.solutionSections];
 }
 
-/** Natural student-voice opening sentence per intro style (no answer content, no meta/template phrasing). */
-export function assignmentIntroSentence(style: DocIntroStyle, subject: AssignmentSubject): string {
-  const label = `${subject.code} ${subject.fullName}`;
-  switch (style) {
-    case 'context':
-      return `In this assignment I have solved the questions of ${label} and explained each part in simple words.`;
-    case 'method':
-      return 'I have divided the solution into parts so that every question is easy to follow, with the working shown before the final answer.';
-    case 'direct':
-    default:
-      return `This is my solution for Assignment No. ${subject.assignmentNo} of ${label}. I have answered every part step by step.`;
+/**
+ * CS301 branch note for exports, or null when no note is needed. The
+ * worked numbers in the sections use a VU ID last digit of 3 (the
+ * insert-7-only branch); a student whose ID ends in a digit greater
+ * than 5 takes the insert-7-then-12 branch, so their output order
+ * differs. Digit <= 5 matches the worked numbers: no note, so matched
+ * output is unchanged.
+ */
+export function cs301BranchNote(subject: AssignmentSubject, vuid: string): string | null {
+  if (subject.code !== 'CS301') return null;
+  const digits = (vuid || '').replace(/\D/g, '');
+  if (!digits) return null;
+  const digit = Number(digits[digits.length - 1]);
+  if (digit <= 5) return null;
+  return (
+    `Note: Your student ID ends in ${digit}, so the code takes the branch ` +
+    'for a last digit greater than 5 (insert 7, then 12). The worked ' +
+    'numbers in the sections below use a last digit of 3, so your output ' +
+    'order will differ from the order shown there.'
+  );
+}
+
+export interface ExportIdentity {
+  name: string;
+  vuid: string;
+}
+
+/**
+ * Substitute student-identity placeholders in exported body text (sections,
+ * blocks, table cells, code): {{STUDENT_NAME}}, {{VU_ID}}, {{VU_ID_LAST4}}
+ * (last 4 digits of the VU ID; kept as-is when the ID has fewer than 4
+ * digits), [Your Name] / [Your Full Name], [Your Student ID] /
+ * [Your VU Student ID], and the CS301 placeholder ID BC123456789.
+ * An empty name/ID leaves its placeholders untouched. A name placeholder
+ * already inside SQL single quotes gets its apostrophes doubled so the
+ * substituted SQL string literal stays valid.
+ */
+export function substituteExportPlaceholders(text: string, identity: ExportIdentity): string {
+  if (!text) return text;
+  const name = identity.name.trim();
+  const vuid = identity.vuid.trim();
+  let out = text;
+  if (name) {
+    const sqlName = name.replace(/'/g, "''");
+    out = out.replace(/'(\{\{STUDENT_NAME\}\}|\[Your (?:Full )?Name\])'/g, () => `'${sqlName}'`);
+    out = out
+      .split('{{STUDENT_NAME}}').join(name)
+      .split('[Your Full Name]').join(name)
+      .split('[Your Name]').join(name);
   }
+  if (vuid) {
+    const digits = vuid.replace(/\D/g, '');
+    if (digits.length >= 4) {
+      out = out.split('{{VU_ID_LAST4}}').join(digits.slice(-4));
+    }
+    out = out
+      .split('{{VU_ID}}').join(vuid)
+      .split('[Your VU Student ID]').join(vuid)
+      .split('[Your Student ID]').join(vuid)
+      .split('BC123456789').join(vuid);
+  }
+  return out;
 }
 
 function esc(value: string): string {
   return value
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
@@ -446,6 +590,9 @@ interface BuilderStyles {
   headingStyle: DocHeadingStyle;
   tableStyle: DocTableStyle;
   listStyle: DocListStyle;
+  lineSpacing: DocLineSpacing;
+  paraSpacing: DocParaSpacing;
+  pageBorder: DocPageBorder;
   tint: string;
 }
 
@@ -455,12 +602,19 @@ class DocumentBuilder {
   private readonly baseSize: number;
   private readonly accent: string;
   private readonly styles: BuilderStyles;
+  private readonly identity: ExportIdentity;
 
-  constructor(font: string, sizePt: number, accent: string, styles: BuilderStyles) {
+  constructor(font: string, sizePt: number, accent: string, styles: BuilderStyles, identity: ExportIdentity) {
     this.baseFont = font;
     this.baseSize = sizePt;
     this.accent = accent;
     this.styles = styles;
+    this.identity = identity;
+  }
+
+  /** Single choke point for exported text: sanitise, then substitute identity placeholders. */
+  private clean(text: string): string {
+    return substituteExportPlaceholders(cleanExportText(text), this.identity);
   }
 
   private run(text: string, style: RunStyle): string {
@@ -483,14 +637,14 @@ class DocumentBuilder {
   }
 
   para(rawText: string, style: ParaStyle = {}): void {
-    const text = rawText ? cleanExportText(rawText) : '';
+    const text = rawText ? this.clean(rawText) : '';
     if (rawText && !text) return; // pure warning wording: omit entirely
     const pPr = [
       style.keepNext ? '<w:keepNext/>' : '',
       style.borderBottom
         ? `<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="4" w:color="${esc(style.borderBottom)}"/></w:pBdr>`
         : '',
-      `<w:spacing w:before="${Math.round((style.spaceBeforePt ?? 0) * 20)}" w:after="${Math.round((style.spaceAfterPt ?? 6) * 20)}" w:line="300" w:lineRule="auto"/>`,
+      `<w:spacing w:before="${Math.round((style.spaceBeforePt ?? 0) * 20)}" w:after="${Math.round((style.spaceAfterPt ?? 6) * DOC_PARA_SPACING_SCALE[this.styles.paraSpacing] * 20)}" w:line="${DOC_LINE_SPACING_TWIPS[this.styles.lineSpacing]}" w:lineRule="auto"/>`,
       style.shading ? `<w:shd w:val="clear" w:color="auto" w:fill="${esc(style.shading)}"/>` : '',
       style.align ? `<w:jc w:val="${style.align}"/>` : '',
     ].join('');
@@ -516,7 +670,7 @@ class DocumentBuilder {
     // always numbered and never renumbered by the variant.
     const numbered = ordered || this.styles.listStyle === 'numbered';
     items
-      .map((item) => cleanExportText(item))
+      .map((item) => this.clean(item))
       .filter(Boolean)
       .forEach((item, index) => {
         this.para(`${numbered ? `${index + 1}.` : '•'}  ${item}`, { spaceAfterPt: 3 });
@@ -524,11 +678,11 @@ class DocumentBuilder {
   }
 
   code(rawText: string): void {
-    const text = cleanExportText(rawText);
+    const text = this.clean(rawText);
     if (!text) return;
     for (const line of text.split('\n')) {
       // Lines already sanitised; write directly so code spacing survives.
-      const pPr = '<w:spacing w:before="0" w:after="0" w:line="300" w:lineRule="auto"/>' +
+      const pPr = `<w:spacing w:before="0" w:after="0" w:line="${DOC_LINE_SPACING_TWIPS[this.styles.lineSpacing]}" w:lineRule="auto"/>` +
         '<w:shd w:val="clear" w:color="auto" w:fill="F1F5F9"/>';
       const run = this.run(line || ' ', {
         font: 'Consolas',
@@ -554,7 +708,7 @@ class DocumentBuilder {
         ? `<w:shd w:val="clear" w:color="auto" w:fill="${headerFill}"/>`
         : '';
       const pPr = '<w:pPr><w:spacing w:before="40" w:after="40"/></w:pPr>';
-      const run = this.run(cleanExportText(String(value)), {
+      const run = this.run(this.clean(String(value)), {
         bold: header,
         color: header ? headerColor : undefined,
         sizePt: Math.max(8.5, this.baseSize - 1),
@@ -600,8 +754,8 @@ class DocumentBuilder {
     flush();
   }
 
-  section(section: AssignmentSection): void {
-    this.heading(section.title, 2);
+  section(section: AssignmentSection, titleOverride?: string): void {
+    this.heading(titleOverride ?? section.title, 2);
     for (const block of section.blocks ?? []) this.block(block);
     if (section.bodyMarkdown) this.markdown(section.bodyMarkdown);
     for (const table of section.tables ?? []) this.table(table.headers, table.rows);
@@ -632,7 +786,15 @@ class DocumentBuilder {
       ? '<w:pgSz w:w="12240" w:h="15840"/>'
       : '<w:pgSz w:w="11906" w:h="16838"/>';
     const margin = DOC_MARGIN_TWIPS[marginStyle] ?? DOC_MARGIN_TWIPS.normal;
-    const sectPr = `<w:sectPr>${size}<w:pgMar w:top="${margin}" w:right="${margin}" w:bottom="${margin}" w:left="${margin}" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr>`;
+    const border = this.styles.pageBorder;
+    const pgBorders = border === 'none'
+      ? ''
+      : '<w:pgBorders w:offsetFrom="page">' +
+        ['top', 'left', 'bottom', 'right']
+          .map((edge) => `<w:${edge} w:val="${border}" w:sz="6" w:space="24" w:color="${esc(this.accent)}"/>`)
+          .join('') +
+        '</w:pgBorders>';
+    const sectPr = `<w:sectPr>${size}<w:pgMar w:top="${margin}" w:right="${margin}" w:bottom="${margin}" w:left="${margin}" w:header="567" w:footer="567" w:gutter="0"/>${pgBorders}</w:sectPr>`;
     return (
       '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
@@ -674,10 +836,11 @@ export function headerFooterLine(
 }
 
 /**
- * Build the student's own DOCX: cover (chosen style/theme/font), optional
- * intro sentence, question sections, solution sections. No variant label,
- * no warning note, no checklist, no standalone conclusion section, and
- * every exported string passes through cleanExportText.
+ * Build the student's own DOCX: cover (chosen style/theme/font), then
+ * straight to question sections and solution sections (no generic intro
+ * sentence; standalone Conclusion included). No variant label, no warning
+ * note, no checklist, and every exported string passes through
+ * cleanExportText plus identity-placeholder substitution.
  */
 export async function buildAssignmentDocx(
   subject: AssignmentSubject,
@@ -694,8 +857,11 @@ export async function buildAssignmentDocx(
     headingStyle: options.headingStyle ?? 'accent',
     tableStyle: options.tableStyle ?? 'accent',
     listStyle: options.listStyle ?? 'bullet',
+    lineSpacing: options.lineSpacing ?? 'relaxed',
+    paraSpacing: options.paraSpacing ?? 'normal',
+    pageBorder: options.pageBorder ?? 'none',
     tint: theme.tint,
-  });
+  }, { name: options.name, vuid: options.vuid });
 
   // ---- Header line (first paragraph) -------------------------------------
   if (options.headerFooterStyle && options.headerFooterStyle !== 'minimal') {
@@ -740,17 +906,18 @@ export async function buildAssignmentDocx(
   doc.para(`Subject: ${subject.code} ${subject.fullName}`, { spaceAfterPt: 2 });
   doc.para(`Assignment: No. ${subject.assignmentNo} (${subject.semester}) · ${subject.marks} Marks · Due ${subject.dueDateDisplay}`, { spaceAfterPt: 14 });
 
-  // ---- Intro sentence (after cover) --------------------------------------
-  if (options.introStyle) {
-    doc.para(assignmentIntroSentence(options.introStyle, subject), { align: 'left', spaceAfterPt: 12 });
-  }
+  const branchNote = cs301BranchNote(subject, options.vuid);
+  if (branchNote) doc.para(branchNote, { italic: true, spaceAfterPt: 12 });
 
-  // ---- Body --------------------------------------------------------------
+  // ---- Body (straight after cover; no generic intro sentence) ------------
+
   doc.heading('Assignment Question', 1);
   for (const section of subject.questionSections) doc.section(section);
 
   doc.heading('Solution', 1);
-  for (const section of exportableSolutionSections(subject)) doc.section(section);
+  exportableSolutionSections(subject).forEach((section, index) => {
+    doc.section(section, applyHeadingNumbering(section.title, index, options.headingNumbering ?? 'numbered'));
+  });
 
   // ---- Footer line (last paragraph) --------------------------------------
   doc.para(

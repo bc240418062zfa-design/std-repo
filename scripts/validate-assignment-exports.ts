@@ -4,7 +4,7 @@
 // dimension varied from a seeded base + seeded selections from 5 fake
 // VU IDs (>=24 DOCX combos/subject), plus 2 PDFs per subject.
 // Asserts credentials, exact key answers, absence of warning wording,
-// absence of standalone Conclusion sections, seed determinism/distinctness.
+// presence of Conclusion sections (preview=download), no unsubstituted placeholders, seed determinism/distinctness.
 
 import JSZip from 'jszip';
 import { ASSIGNMENTS } from '../src/data/assignments';
@@ -72,8 +72,9 @@ function assertExportText(text: string, subject: AssignmentSubject, label: strin
   check(!FORBIDDEN.test(text), `${label}: forbidden wording leaked: ${text.match(FORBIDDEN)?.[0]}`);
   check(!/pre-submission checklist/i.test(text), `${label}: checklist leaked`);
   check(!/presentation variant/i.test(text), `${label}: variant line leaked`);
+  check(!/\{\{|BC123456789|\[Your (Full )?Name\]|\[Your (VU )?Student ID\]/.test(text), `${label}: unsubstituted placeholder leaked`);
   if (NO_CONCLUSION_SUBJECTS.has(subject.code)) {
-    check(!STANDALONE_CONCLUSION.test(text), `${label}: standalone Conclusion section present`);
+    check(STANDALONE_CONCLUSION.test(text), `${label}: Conclusion section missing from export`);
   }
   for (const answer of KEY_ANSWERS[subject.code] ?? []) {
     check(flat.includes(answer), `${label}: key answer missing: ${answer}`);
@@ -159,9 +160,9 @@ async function main(): Promise<void> {
     `${DOC_FONT_SIZES.length} sizes x ${DOC_PAGE_STYLES.length} pages x ${DOC_COVER_STYLES.length} covers x ` +
     `${DOC_HEADING_STYLES.length} heading x ${DOC_TABLE_STYLES.length} table x ${DOC_MARGIN_STYLES.length} margin x ` +
     `${DOC_HEADER_FOOTER_STYLES.length} header/footer x ${DOC_LIST_STYLES.length} list x ` +
-    `${DOC_INTRO_STYLES.length} intro = ${VARIANT_COMBINATION_COUNT.toLocaleString('en-US')} combinations`,
+    `intro removed = ${VARIANT_COMBINATION_COUNT.toLocaleString('en-US')} combinations`,
   );
-  check(VARIANT_COMBINATION_COUNT === 15 * 7 * 5 * 9 * 2 * 3 * 3 * 3 * 3 * 3 * 2 * 3,
+  check(VARIANT_COMBINATION_COUNT === 15 * 7 * 5 * 9 * 2 * 3 * 3 * 3 * 3 * 3 * 2,
     'VARIANT_COMBINATION_COUNT math');
 
   // Sanitizer unit checks.
