@@ -227,12 +227,64 @@ const usePreviewStyle = (): PreviewStyle => React.useContext(PreviewStyleContext
 const paraSpacingClass = (spacing: DocParaSpacing): string =>
   spacing === 'compact' ? 'space-y-1' : spacing === 'spacious' ? 'space-y-5' : 'space-y-3';
 
+/* Tap-to-edit in the preview: when a handler is provided, solution text,
+   headings, list items, table cells and code become editable in place.
+   Edits commit on blur / Ctrl+Enter and flow into state (auto-saved to
+   localStorage) and therefore into DOCX/PDF/CPP exports exactly. */
+type PreviewEditHandler = (key: string, text: string) => void;
+const PreviewEditContext = React.createContext<PreviewEditHandler | null>(null);
+const EditableText: React.FC<{
+  editKey?: string;
+  text: string;
+  className?: string;
+  style?: React.CSSProperties;
+  multiline?: boolean;
+}> = ({ editKey, text, className, style, multiline }) => {
+  const onEdit = React.useContext(PreviewEditContext);
+  if (!onEdit || !editKey) {
+    return <span className={className} style={style}>{text}</span>;
+  }
+  return (
+    <span
+      key={text}
+      role="textbox"
+      aria-label="Tap to edit this text"
+      title="Tap to edit"
+      tabIndex={0}
+      contentEditable
+      suppressContentEditableWarning
+      spellCheck
+      className={`${className ?? ''} cursor-text rounded-sm outline-none transition-shadow hover:shadow-[0_0_0_2px_rgba(29,78,216,0.35)] focus:shadow-[0_0_0_2px_rgba(29,78,216,0.7)] focus:bg-blue-50/60`}
+      style={style}
+      onBlur={(e) => { const v = e.currentTarget.innerText.replace(/\u00a0/g, ' '); if (v.trim() !== text.trim()) onEdit(editKey, v); }}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' && (!multiline || e.ctrlKey || e.metaKey)) {
+          e.preventDefault();
+          e.currentTarget.blur();
+        }
+        if (e.key === 'Escape') {
+          e.currentTarget.innerText = text;
+          e.currentTarget.blur();
+        }
+      }}
+      onPaste={(e) => {
+        e.preventDefault();
+        const plain = e.clipboardData.getData('text/plain');
+        document.execCommand('insertText', false, plain);
+      }}
+    >
+      {text}
+    </span>
+  );
+};
+
 const DataTable: React.FC<{
   headers: string[];
   rows: Array<Array<string | number>>;
   accent?: string;
   compact?: boolean;
-}> = ({ headers, rows, accent, compact }) => {
+  editKeyPrefix?: string;
+}> = ({ headers, rows, accent, compact, editKeyPrefix }) => {
   const substituteIdentity = useSubstituteIdentity();
   const { tableStyle } = usePreviewStyle();
   const headerBg =
@@ -256,7 +308,7 @@ const DataTable: React.FC<{
           >
             {headers.map((header, index) => (
               <th key={index} scope="col" className="border-b border-slate-200 px-3 py-2 font-semibold">
-                {substituteIdentity(header)}
+                <EditableText editKey={editKeyPrefix ? `${editKeyPrefix}:-1:${index}` : undefined} text={substituteIdentity(header)} />
               </th>
             ))}
           </tr>
@@ -267,7 +319,11 @@ const DataTable: React.FC<{
           <tr key={rowIndex} className={rowIndex % 2 === 1 ? 'bg-slate-50' : 'bg-white'}>
             {row.map((cell, cellIndex) => (
               <td key={cellIndex} className="border-b border-slate-100 px-3 py-2 align-top text-slate-800">
-                {renderInline(substituteIdentity(String(cell)))}
+                {editKeyPrefix ? (
+                  <EditableText editKey={`${editKeyPrefix}:${rowIndex}:${cellIndex}`} text={substituteIdentity(String(cell))} multiline />
+                ) : (
+                  renderInline(substituteIdentity(String(cell)))
+                )}
               </td>
             ))}
           </tr>
@@ -328,13 +384,28 @@ const MarkdownText: React.FC<{ markdown: string }> = ({ markdown }) => {
   return <div className={paraSpacingClass(paraSpacing)}>{blocks}</div>;
 };
 
-const CodeBlock: React.FC<{ text: string; sql?: boolean }> = ({ text, sql }) => {
+const CodeBlock: React.FC<{ text: string; sql?: boolean; editKey?: string }> = ({ text, sql, editKey }) => {
   const substituteIdentity = useSubstituteIdentity();
   const sqlSubstituteIdentity = useSqlSubstituteIdentity();
   const { codeTheme, codeLineNumbers, sqlCode } = usePreviewStyle();
   const rendered = (sql ?? sqlCode) ? sqlSubstituteIdentity(text) : substituteIdentity(text);
   const dark = codeTheme === 'dark';
   const lines = rendered.split('\n');
+  const onEdit = React.useContext(PreviewEditContext);
+  if (editKey && onEdit) {
+    return (
+      <pre className={`overflow-x-auto overscroll-x-contain rounded-xl border p-4 font-mono text-[13px] leading-relaxed ${dark ? 'border-slate-800 bg-slate-900 text-slate-100' : 'border-slate-200 bg-slate-50 text-slate-900'}`}>
+        <code
+          key={rendered}
+          role="textbox" aria-label="Tap to edit this code" title="Tap to edit code" tabIndex={0}
+          contentEditable suppressContentEditableWarning spellCheck={false}
+          className="block cursor-text outline-none focus:shadow-[0_0_0_2px_rgba(29,78,216,0.7)]"
+          onBlur={(e) => { const v = e.currentTarget.innerText.replace(/\u00a0/g, ' '); if (v.trim() !== rendered.trim()) onEdit(editKey, v); }}
+          onPaste={(e) => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); }}
+        >{rendered}</code>
+      </pre>
+    );
+  }
   return (
     <pre
       className={`overflow-x-auto overscroll-x-contain rounded-xl border p-4 font-mono text-[13px] leading-relaxed ${
@@ -360,12 +431,16 @@ const CodeBlock: React.FC<{ text: string; sql?: boolean }> = ({ text, sql }) => 
   );
 };
 
-const BlockView: React.FC<{ block: AssignmentBlock; accent?: string }> = ({ block, accent }) => {
+const BlockView: React.FC<{ block: AssignmentBlock; accent?: string; editKey?: string }> = ({ block, accent, editKey }) => {
   const substituteIdentity = useSubstituteIdentity();
   const { listStyle } = usePreviewStyle();
   switch (block.type) {
     case 'para':
-      return <p>{renderInline(substituteIdentity(block.text))}</p>;
+      return editKey ? (
+        <p><EditableText editKey={editKey} text={substituteIdentity(block.text)} multiline /></p>
+      ) : (
+        <p>{renderInline(substituteIdentity(block.text))}</p>
+      );
     case 'list': {
       // Ordered steps always stay numbered; plain lists follow listStyle.
       const numbered = Boolean(block.ordered) || listStyle === 'numbered';
@@ -373,30 +448,36 @@ const BlockView: React.FC<{ block: AssignmentBlock; accent?: string }> = ({ bloc
       return (
         <Tag className={`${numbered ? 'list-decimal' : 'list-disc'} space-y-1 pl-6`}>
           {block.items.map((item, index) => (
-            <li key={index}>{renderInline(substituteIdentity(item))}</li>
+            <li key={index}>
+              {editKey ? (
+                <EditableText editKey={`${editKey}:${index}`} text={substituteIdentity(item)} multiline />
+              ) : (
+                renderInline(substituteIdentity(item))
+              )}
+            </li>
           ))}
         </Tag>
       );
     }
     case 'table':
-      return <DataTable headers={block.headers} rows={block.rows} accent={accent} />;
+      return <DataTable headers={block.headers} rows={block.rows} accent={accent} editKeyPrefix={editKey ? `t:${editKey}` : undefined} />;
     case 'code':
-      return <CodeBlock text={block.text} />;
+      return <CodeBlock text={block.text} editKey={editKey ? `c:${editKey}` : undefined} />;
     default:
       return null;
   }
 };
 
-const SectionBody: React.FC<{ section: AssignmentSection; accent?: string }> = ({ section, accent }) => {
+const SectionBody: React.FC<{ section: AssignmentSection; accent?: string; editSectionIndex?: number }> = ({ section, accent, editSectionIndex }) => {
   const { paraSpacing } = usePreviewStyle();
   return (
   <div className={`${paraSpacingClass(paraSpacing)} leading-relaxed`}>
     {(section.blocks ?? []).map((block, index) => (
-      <BlockView key={index} block={block} accent={accent} />
+      <BlockView key={index} block={block} accent={accent} editKey={editSectionIndex !== undefined ? `${editSectionIndex}:${index}` : undefined} />
     ))}
     {section.bodyMarkdown ? <MarkdownText markdown={section.bodyMarkdown} /> : null}
     {(section.tables ?? []).map((table, index) => (
-      <DataTable key={index} headers={table.headers} rows={table.rows} accent={accent} />
+      <DataTable key={index} headers={table.headers} rows={table.rows} accent={accent} editKeyPrefix={editSectionIndex !== undefined ? `x:${editSectionIndex}:${index}` : undefined} />
     ))}
   </div>
   );
@@ -2079,7 +2160,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
       setBlockEdits(
         Object.fromEntries(
           Object.entries(savedEdits).filter(
-            ([key, v]) => typeof v === 'string' && /^\d+:\d+$/.test(key),
+            ([key, v]) => typeof v === 'string' && /^(\d+:\d+(:\d+)?|h:\d+|c:\d+:\d+|t:\d+:\d+:-?\d+:\d+|x:\d+:\d+:-?\d+:\d+|cpp)$/.test(key),
           ),
         ) as Record<string, string>,
       );
@@ -2235,22 +2316,43 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     ...subject,
     solutionSections: safeSectionOrder.map((i) => subject.solutionSections[i]),
   };
+  const applyTableEdits = (
+    headers: string[],
+    rows: Array<Array<string | number>>,
+    prefix: string,
+  ) => ({
+    headers: headers.map((h, c) => blockEdits[`${prefix}:-1:${c}`] ?? h),
+    rows: rows.map((row, r) => row.map((cell, c) => blockEdits[`${prefix}:${r}:${c}`] ?? cell)),
+  });
   const editedSubject: AssignmentSubject = {
     ...orderedSubject,
     solutionSections: orderedSubject.solutionSections.map((section, position) => {
       const originalIndex = safeSectionOrder[position];
-      if (!section.blocks) return section;
       return {
         ...section,
-        blocks: section.blocks.map((block, blockIndex) => {
-          const edit = blockEdits[`${originalIndex}:${blockIndex}`];
-          if (edit === undefined) return block;
-          if (block.type === 'para') return { ...block, text: edit };
+        title: blockEdits[`h:${originalIndex}`] ?? section.title,
+        tables: (section.tables ?? []).map((table, ti) =>
+          applyTableEdits(table.headers, table.rows, `x:${originalIndex}:${ti}`),
+        ),
+        blocks: (section.blocks ?? []).map((block, blockIndex) => {
+          const key = `${originalIndex}:${blockIndex}`;
+          const edit = blockEdits[key];
+          if (block.type === 'para') return edit === undefined ? block : { ...block, text: edit };
           if (block.type === 'list') {
+            if (edit !== undefined) {
+              return { ...block, items: edit.split('\n').map((l) => l.trim()).filter(Boolean) };
+            }
             return {
               ...block,
-              items: edit.split('\n').map((line) => line.trim()).filter(Boolean),
+              items: block.items.map((item, i) => blockEdits[`${key}:${i}`] ?? item),
             };
+          }
+          if (block.type === 'code') {
+            const codeEdit = blockEdits[`c:${key}`];
+            return codeEdit === undefined ? block : { ...block, text: codeEdit };
+          }
+          if (block.type === 'table') {
+            return { ...block, ...applyTableEdits(block.headers, block.rows, `t:${key}`) };
           }
           return block;
         }),
@@ -2266,17 +2368,9 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     const edit = blockEdits[`${originalIndex}:${blockIndex}`];
     return edit !== undefined && edit !== originalBlockText(originalIndex, blockIndex);
   };
-  const editedCount = Object.keys(blockEdits).filter((key) => {
-    const [sectionIndex, blockIndex] = key.split(':').map(Number);
-    return isBlockEdited(sectionIndex, blockIndex);
-  }).length;
+  const editedCount = Object.keys(blockEdits).length;
   /* Edited answer texts in display order, for the export builders. */
-  const editedTexts: string[] = safeSectionOrder.flatMap((originalIndex) =>
-    (subject.solutionSections[originalIndex].blocks ?? [])
-      .map((_, blockIndex) => blockIndex)
-      .filter((blockIndex) => isBlockEdited(originalIndex, blockIndex))
-      .map((blockIndex) => blockEdits[`${originalIndex}:${blockIndex}`]),
-  );
+  const editedTexts: string[] = Object.values(blockEdits);
 
   /* CS301: show ONE verified output — the student's own last-digit
      branch, computed from their VU ID — never both sample outputs. */
@@ -2328,6 +2422,20 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     };
   })();
 
+  const [editSavedAt, setEditSavedAt] = useState('');
+  const handlePreviewEdit = (key: string, rawText: string) => {
+    let text = rawText.replace(/\n{3,}/g, '\n\n').trim();
+    if (displayName && !displayName.startsWith('{{')) text = text.split(displayName).join('{{Student Name}}');
+    if (displayVuid && !displayVuid.startsWith('{{')) text = text.split(displayVuid).join('{{VU ID}}');
+    if (key.startsWith('h:')) {
+      text = text.replace(/^\d+[.)]\s+/, '').replace(/^Section\s+\d+[:.]?\s+/i, '');
+    }
+    setBlockEdits((prev) => {
+      if (prev[key] === text) return prev;
+      return { ...prev, [key]: text };
+    });
+    setEditSavedAt(new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }));
+  };
   const moveSection = (position: number, direction: -1 | 1) => {
     const target = position + direction;
     if (target < 0 || target >= safeSectionOrder.length) return;
@@ -2493,6 +2601,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
   };
 
   const cleanCpp = () => {
+    if (blockEdits.cpp !== undefined) return blockEdits.cpp;
     const header =
       `// ${subject.code} ${subject.fullName} — Assignment No. ${subject.assignmentNo} (${subject.semester})\n` +
       `// Student: ${displayName} | VU ID: ${displayVuid}\n\n`;
@@ -2894,8 +3003,8 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
         </p>
       )}
 
-      <ol className="grid grid-cols-2 gap-2 text-sm font-semibold text-slate-700 lg:grid-cols-5" aria-label="How to use this studio">
-        {['Write your name and VU ID', 'Choose a style', 'Edit & reorder answers', 'Check the preview', 'Download your file'].map((step, index) => (
+      <ol className="grid grid-cols-1 gap-2 text-sm font-semibold text-slate-700 sm:grid-cols-3" aria-label="How to use this studio">
+        {['Write your name and VU ID', 'Tap any text in the preview to edit it', 'Download your file'].map((step, index) => (
           <li key={step} className="flex min-h-[44px] items-center gap-2 rounded-xl bg-white px-3 py-2 shadow-xs">
             <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1D4ED8] text-xs font-bold text-white">{index + 1}</span>
             {step}
@@ -2909,7 +3018,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
           aria-label="Customise your file"
           className="rounded-2xl border border-[#E5E0D5] bg-white p-5 shadow-xs sm:p-6"
         >
-          <h2 className="text-xl font-bold text-slate-900">Step 1 — Your details</h2>
+          <h2 className="text-xl font-bold text-slate-900">Your details</h2>
           <p className="mt-1 flex items-start gap-1.5 text-sm leading-relaxed text-slate-600">
             <Lock className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
             <span>
@@ -2979,6 +3088,40 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                 )}
               </p>
             )}
+            <div className="space-y-3 rounded-2xl bg-slate-50 p-4">
+              <button type="button" onClick={() => { shuffleVariant(); previewRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl border-2 border-[#1D4ED8] bg-white px-4 py-3 text-base font-bold text-[#1D4ED8] hover:bg-[#1D4ED8]/5">
+                <Sparkles className="h-5 w-5" aria-hidden="true" /> Change design
+              </button>
+              <p aria-live="polite" className="text-center text-sm text-slate-500">
+                Tap to try another look — the preview below updates.
+              </p>
+              <button type="button" onClick={download} disabled={downloading} className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-4 py-3 text-base font-bold text-white hover:bg-[#1E40AF] disabled:cursor-wait disabled:bg-slate-300">
+                <Download className="h-5 w-5" aria-hidden="true" />
+                {downloading ? 'Preparing your file…' : !identityValid ? 'Add your name & VU ID' : isCpp ? 'Download my .cpp file' : 'Download my Word file'}
+              </button>
+              <button type="button" onClick={downloadPdf} disabled={downloading} className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#E5E0D5] bg-white px-4 py-3 text-base font-semibold text-slate-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8] disabled:bg-slate-100">
+                <Download className="h-5 w-5" aria-hidden="true" /> Also download PDF (reading only)
+              </button>
+              <p className="text-center text-sm leading-relaxed text-slate-500">
+                PDF is <strong>not</strong> the instructor format. Submit the {isCpp ? '.cpp' : 'Word (.docx)'} file on the LMS.
+              </p>
+              {subject.code === 'CS403P' && (
+                <button type="button" onClick={downloadSql} disabled={downloading} className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#1D4ED8] bg-[#1D4ED8]/5 px-4 py-3 text-base font-semibold text-[#1D4ED8] hover:bg-[#1D4ED8]/10 disabled:bg-slate-100">
+                  <Download className="h-5 w-5" aria-hidden="true" /> Download my .sql script (for SSMS)
+                </button>
+              )}
+              {downloadError && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm leading-relaxed text-red-900">{downloadError}</p>}
+              {downloadDone && <p role="status" className="rounded-xl bg-emerald-50 p-3 text-sm leading-relaxed text-emerald-900">{downloadDone}</p>}
+              {identityError && (
+                <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm leading-relaxed text-red-900">{identityError}</p>
+              )}
+            </div>
+
+            <details className="rounded-2xl border border-[#E5E0D5] px-4 py-2">
+              <summary className="flex min-h-[52px] cursor-pointer items-center justify-between text-base font-bold text-slate-800">
+                More options <span className="text-sm font-semibold text-slate-400">optional</span>
+              </summary>
+              <div className="space-y-5 pb-4 pt-2">
             <fieldset>
               <legend className={labelClass}>Cover page extras (optional)</legend>
               <div className="space-y-3">
@@ -3051,7 +3194,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
 
             <div>
               <label htmlFor="studio-variant" className={labelClass}>
-                Step 2 — Choose a {isCpp ? 'PDF style' : 'style'} ({subject.variants.length} options)
+                Design style ({subject.variants.length} options)
               </label>
               <select
                 id="studio-variant"
@@ -3067,7 +3210,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
               </select>
               <p className="mt-1 text-sm text-slate-500">
                 Answers are the same in all 15 styles — edit the answers to make the file your own.
-                Your style is picked from your VU ID, or press Shuffle.
+                Your style is picked from your VU ID, or tap Change design above.
               </p>
               {isCpp && (
                 <p className="mt-1 text-sm font-semibold text-slate-600">
@@ -3077,9 +3220,6 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
               )}
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 <span aria-live="polite" className={`rounded-full px-3 py-1.5 text-sm font-bold transition-colors ${styleFlash ? 'bg-[#1D4ED8] text-white' : 'bg-slate-100 text-slate-700'}`}>Your style: {variantCode}</span>
-                <button type="button" onClick={shuffleVariant} className="min-h-[44px] rounded-full border border-[#E5E0D5] bg-white px-4 py-2 text-sm font-semibold text-[#1D4ED8] hover:border-[#1D4ED8]">
-                  Shuffle my style
-                </button>
               </div>
             </div>
 
@@ -3268,7 +3408,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
 
             {/* Section order — reorder solution sections */}
             <section aria-label="Section order" className="rounded-xl border border-[#E5E0D5] px-3 py-3">
-              <h3 className="text-sm font-bold text-slate-900">Step 3a — Section order</h3>
+              <h3 className="text-sm font-bold text-slate-900">Section order</h3>
               <p className="mt-1 text-sm text-slate-500">
                 Move solution sections up or down. The preview and your downloaded file follow this order.
               </p>
@@ -3343,12 +3483,12 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
 
             {/* Edit answers — student's own wording for para/list blocks */}
             <section aria-label="Edit answers" className="rounded-xl border border-[#E5E0D5] px-3 py-3">
-              <h3 className="text-sm font-bold text-slate-900">Step 3b — Edit answers</h3>
+              <h3 className="text-sm font-bold text-slate-900">Edit answers (or tap text in the preview)</h3>
               <p className="mt-1 text-sm text-slate-500">
                 Rewrite any answer in your own words. Your edits appear in the preview and downloaded file; the sample itself is unchanged.
               </p>
               <p className="mt-1 text-sm text-slate-500">
-                Tables, code and headings cannot be edited here. Your name/VU ID placeholders fill
+                You can also tap any text, heading, table cell or code in the preview to edit it there. Your name/VU ID placeholders fill
                 automatically — you do not need to type them into the answers.
               </p>
               {isCpp && (
@@ -3470,17 +3610,8 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
             </section>
 
 
-            {credentialsMissing && (
-              <p role="status" className="rounded-xl bg-amber-50 p-3 text-sm leading-relaxed text-amber-900">
-                Add your name and a valid VU ID above — downloads stay locked until both are complete, so your file always carries your own details.
-              </p>
-            )}
-            {downloadError && (
-              <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm leading-relaxed text-red-900">
-                {downloadError}
-              </p>
-            )}
-
+              </div>
+            </details>
             {subject.checklist.length > 0 && (
               <p role="status" className="rounded-xl bg-slate-50 p-3 text-sm leading-relaxed text-slate-700">
                 Checklist: <strong>{checklistCount}/{subject.checklist.length} done</strong>
@@ -3493,29 +3624,6 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                 </a>
               </p>
             )}
-
-            <button
-              type="button"
-              onClick={download}
-              disabled={downloading}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-4 py-3 text-base font-semibold text-white transition-colors hover:bg-[#1E40AF] disabled:cursor-wait disabled:bg-slate-300"
-            >
-              <Download className="h-5 w-5" aria-hidden="true" />
-              {downloading
-                ? 'Preparing your file…'
-                : !identityValid
-                  ? 'Add your name & VU ID'
-                  : isCpp
-                    ? 'Step 5 — Download my .cpp file'
-                    : 'Step 5 — Download my Word file'}
-            </button>
-            {downloadDone && (
-              <p role="status" className="rounded-xl bg-emerald-50 p-3 text-sm leading-relaxed text-emerald-900">{downloadDone}</p>
-            )}
-            <p className="text-center text-sm text-slate-500">
-              {subject.code}-Assignment2-{normalizedVuid || 'Student'}
-              {isCpp ? '.cpp · Plain code file' : `.docx · Style ${variantCode}`}
-            </p>
             {(nameHasNonLatin || editsHaveNonLatin || coverHasNonLatin) && (
               <p role="alert" className="rounded-xl bg-amber-50 p-3 text-sm leading-relaxed text-amber-900">
                 {[
@@ -3530,44 +3638,34 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                 be missing in the PDF — the Word file keeps it correctly.
               </p>
             )}
-            <button
-              type="button"
-              onClick={downloadPdf}
-              disabled={downloading}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#E5E0D5] bg-white px-4 py-3 text-base font-semibold text-slate-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8] disabled:bg-slate-100"
-            >
-              <Download className="h-5 w-5" aria-hidden="true" />
-              {identityValid ? 'Also download PDF (reading only)' : 'Add your name & VU ID'}
-            </button>
-            <p className="text-center text-sm leading-relaxed text-slate-500">
-              PDF is <strong>not</strong> the instructor format. Submit the {isCpp ? '.cpp' : 'Word (.docx)'} file on the LMS; use PDF only for reading or printing.
-            </p>
-            {subject.code === 'CS403P' && (
-              <>
-                <button
-                  type="button"
-                  onClick={downloadSql}
-                  disabled={downloading}
-                  className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#1D4ED8] bg-[#1D4ED8]/5 px-4 py-3 text-base font-semibold text-[#1D4ED8] hover:bg-[#1D4ED8]/10 disabled:bg-slate-100"
-                >
-                  <Download className="h-5 w-5" aria-hidden="true" />
-                  {identityValid ? 'Download my .sql script (for SSMS)' : 'Add your name & VU ID'}
-                </button>
-                <p className="text-center text-sm leading-relaxed text-slate-500">
-                  The script already carries your name and EmployeeID and ends with the Question (a)
-                  and (b) queries. Keep the database name{' '}
-                  <strong>{asString(subject.interactive.databaseNamePlaceholder, 'EmployeeManagementDB')}</strong>{' '}
-                  in both the CREATE DATABASE and USE lines, or rename both together. Run it yourself
-                  in SSMS and take your own screenshots — do not submit the .sql file.
-                </p>
-              </>
-            )}
           </div>
         </section>
 
         {/* Word-like preview — document theme is scoped to this page only. */}
         <section aria-label="Document preview" className="min-w-0 scroll-mt-[190px] lg:scroll-mt-24" ref={previewRef}>
-          <h2 className="mb-3 text-xl font-bold text-slate-900">Step 4 — Check the preview</h2>
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            <h2 className="text-xl font-bold text-slate-900">Your file preview</h2>
+            <span className="rounded-full bg-blue-50 px-3 py-1.5 text-sm font-semibold text-blue-900">Tap any text to edit it</span>
+            {editedCount > 0 && (
+              <>
+                <span role="status" className="rounded-full bg-emerald-100 px-3 py-1.5 text-sm font-bold text-emerald-900">
+                  Saved in this browser{editSavedAt ? ` · ${editSavedAt}` : ''} · {editedCount} edit{editedCount > 1 ? 's' : ''}
+                </span>
+                <button type="button" onClick={() => { snapshotBeforeReset('reset all edits'); setBlockEdits({}); setEditSavedAt(''); }} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#E5E0D5] bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8]">
+                  <RotateCcw className="h-4 w-4" aria-hidden="true" /> Reset to original
+                </button>
+              </>
+            )}
+            {lastReset && (
+              <button type="button" onClick={undoReset} className="inline-flex min-h-[44px] items-center rounded-full border border-[#1D4ED8] bg-[#1D4ED8]/5 px-3 py-1.5 text-sm font-semibold text-[#1D4ED8]">
+                Undo ({lastReset.label})
+              </button>
+            )}
+          </div>
+          <p className="mb-3 text-sm leading-relaxed text-slate-600">
+            Your edits save automatically in this browser and appear in your download exactly as shown.
+            The sample answers are checked — if you change an answer, that change is yours, so read it once before submitting.
+          </p>
           <div className={`rounded-2xl border bg-slate-100 p-2 shadow-xs transition-shadow sm:p-6 ${styleFlash ? 'border-[#1D4ED8] ring-4 ring-[#1D4ED8]/30' : 'border-[#E5E0D5]'}`}>
             <article
               className="mx-auto shadow-md"
@@ -3696,16 +3794,21 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
               <h2 className="mt-10 text-[1.45em] font-bold" style={previewHeadingStyle}>
                 Solution
               </h2>
+              <PreviewEditContext.Provider value={handlePreviewEdit}>
               {previewSubject.solutionSections.map((section, index) => (
                 <div key={index} className="mt-5">
                   <h3 className="text-[1.18em] font-bold" style={previewHeadingStyle}>
-                    {substituteIdentity(applyHeadingNumbering(section.title, index, headingNumbering))}
+                    <EditableText
+                      editKey={`h:${safeSectionOrder[index]}`}
+                      text={substituteIdentity(applyHeadingNumbering(section.title, index, headingNumbering))}
+                    />
                   </h3>
                   <div className="mt-2">
-                    <SectionBody section={section} accent={theme.accent} />
+                    <SectionBody section={section} accent={theme.accent} editSectionIndex={safeSectionOrder[index]} />
                   </div>
                 </div>
               ))}
+              </PreviewEditContext.Provider>
 
               {isCpp && (
                 <div className="mt-8">
@@ -3722,7 +3825,9 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                     </p>
                   )}
                   <div className="mt-2">
-                    <CodeBlock text={cleanCpp()} />
+                    <PreviewEditContext.Provider value={handlePreviewEdit}>
+                    <CodeBlock text={cleanCpp()} editKey="cpp" />
+                  </PreviewEditContext.Provider>
                   </div>
                 </div>
               )}
