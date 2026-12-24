@@ -173,6 +173,37 @@ function deterministicShuffle<T>(items: T[], seed: string): T[] {
   return shuffled;
 }
 
+/**
+ * Presentation-only auto-customisation (mihora, 24 Dec 2026): on load the
+ * app itself varies the file so it is never left totally original, while
+ * data/answers never change. Only clearly labelled, independent Question
+ * sections are reordered (e.g. Question 2 before Question 1); their labels
+ * travel with their content, and every other section stays anchored, so
+ * correctness and marking clarity are preserved.
+ */
+function seededSafeSectionOrder(
+  sections: Array<{ title: string }>,
+  seed: string,
+): number[] {
+  const order = sections.map((_, index) => index);
+  const questionPositions = sections
+    .map((section, index) => {
+      const match = section.title.match(/question\s*(?:no\.?\s*)?\(?([a-z0-9]+)\)?/i);
+      return match ? { index, label: match[1].toLowerCase() } : null;
+    })
+    .filter((entry): entry is { index: number; label: string } => entry !== null);
+  const labels = questionPositions.map((entry) => entry.label);
+  if (questionPositions.length < 2 || new Set(labels).size !== labels.length) return order;
+  const shuffled = deterministicShuffle(
+    questionPositions.map((entry) => entry.index),
+    `section-order:${seed}`,
+  );
+  questionPositions.forEach((entry, position) => {
+    order[entry.index] = shuffled[position];
+  });
+  return order;
+}
+
 /** Persist practice-quiz answers per subject (practice only). */
 function usePersistedRecord<T>(key: string): [Record<string, T>, React.Dispatch<React.SetStateAction<Record<string, T>>>] {
   const [value, setValue] = useState<Record<string, T>>(() => {
@@ -552,6 +583,17 @@ const InteractiveShell: React.FC<{ title: string; intro?: string; children: Reac
   </section>
 );
 
+const humanizeKey = (key: string) =>
+  key.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/[_-]+/g, ' ').replace(/^./, (c) => c.toUpperCase());
+const humanizeValue = (value: unknown): string => {
+  if (Array.isArray(value)) return value.map(humanizeValue).join('; ');
+  if (value && typeof value === 'object')
+    return Object.entries(value as Record<string, unknown>)
+      .map(([k, v]) => `${humanizeKey(k)}: ${humanizeValue(v)}`)
+      .join('; ');
+  return String(value);
+};
+
 const KeyAnswersFallback: React.FC<{ subject: AssignmentSubject }> = ({ subject }) => {
   const entries = Object.entries(subject.keyAnswers ?? {});
   return (
@@ -559,10 +601,7 @@ const KeyAnswersFallback: React.FC<{ subject: AssignmentSubject }> = ({ subject 
       {entries.length ? (
         <DataTable
           headers={['Item', 'Answer']}
-          rows={entries.map(([key, value]) => [
-            key,
-            typeof value === 'object' ? JSON.stringify(value) : String(value),
-          ])}
+          rows={entries.map(([key, value]) => [humanizeKey(key), humanizeValue(value)])}
         />
       ) : (
         <p className="text-sm text-slate-600">No interactive data is available for this subject yet.</p>
@@ -2203,7 +2242,19 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
       const isPermutation =
         savedOrder.length === subject.solutionSections.length &&
         [...savedOrder].sort((a, b) => a - b).every((v, i) => v === i);
-      setSectionOrder(isPermutation ? savedOrder : defaultSectionOrder(subject));
+      /* Never leave the file totally original: a saved identity order gets
+         the student's seeded safe question order; a saved custom order is
+         the student's own choice and is kept. */
+      const savedIsOriginal =
+        !isPermutation || savedOrder.every((value, index) => value === index);
+      setSectionOrder(
+        savedIsOriginal
+          ? seededSafeSectionOrder(
+              subject.solutionSections,
+              `${subject.code}:${normalizedVuid || 'student'}`,
+            )
+          : savedOrder,
+      );
       const savedEdits = asRecord(saved.blockEdits);
       setBlockEdits(
         Object.fromEntries(
@@ -2216,16 +2267,18 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
       setSeededFor(normalizedVuid.length >= 5 ? normalizedVuid : '');
       if (studentName.trim() && /^[A-Z]{2}[0-9]{9}$/.test(normalizedVuid)) setFlowStep(3);
     } else {
-      resetSelectionDefaults(subject);
       setChecklistDone({});
-      setSectionOrder(defaultSectionOrder(subject));
       setBlockEdits({});
-      setSeededFor('');
-      /* First visit for this subject: seed once from a stored VU ID. */
-      if (normalizedVuid.length >= 5) {
-        applySelection(selectionFromSeed(`${subject.code}:${normalizedVuid}`, subject.variants.length));
-        setSeededFor(normalizedVuid);
-      }
+      /* First visit: the app customises itself on load — seeded by VU ID
+         when known, otherwise random — so the file is never the plain
+         original. Presentation only; answers/data are untouched. */
+      const loadSeed =
+        normalizedVuid.length >= 5
+          ? `${subject.code}:${normalizedVuid}`
+          : `${subject.code}:load:${Date.now()}:${Math.random()}`;
+      applySelection(selectionFromSeed(loadSeed, subject.variants.length));
+      setSectionOrder(seededSafeSectionOrder(subject.solutionSections, loadSeed));
+      setSeededFor(normalizedVuid.length >= 5 ? normalizedVuid : '');
     }
     setHydratedFor(subject.code);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -2305,6 +2358,9 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     const seed = rawVuid.trim().toUpperCase();
     if (!subject || seed.length < 5 || seededFor === seed) return;
     applySelection(selectionFromSeed(`${subject.code}:${seed}`, subject.variants.length));
+    setSectionOrder(
+      seededSafeSectionOrder(subject.solutionSections, `${subject.code}:${seed}`),
+    );
     setSeededFor(seed);
   };
   if (!subject) {
@@ -2928,6 +2984,12 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
       next = selectionFromSeed(`${subject.code}:${Date.now()}:${Math.random()}:${attempt}`, subject.variants.length);
     }
     applySelection(next);
+    setSectionOrder(
+      seededSafeSectionOrder(
+        subject.solutionSections,
+        `${subject.code}:shuffle:${Date.now()}:${Math.random()}`,
+      ),
+    );
     flashPreview();
   };
 
@@ -3107,22 +3169,22 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
       </ol>
 
       {flowStep === 3 && (
-        <div className="sticky top-0 z-20 -mx-4 border-b border-[#124a96] bg-[#185ABD] px-4 py-2 shadow-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
-          <div className="flex flex-wrap items-center gap-2">
-            <button type="button" onClick={() => { if (!designOptions.length) { setDesignOptions(makeDesignOptions(10, subject.variants.length)); setChosenDesign(0); } setFlowStep(2); }} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3 py-2 text-sm font-bold text-slate-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8]">
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Designs
+        <div className="sticky top-0 z-20 -mx-4 border-b border-[#124a96] bg-[#185ABD] px-3 py-2 shadow-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <button type="button" aria-label="Back to designs" onClick={() => { if (!designOptions.length) { setDesignOptions(makeDesignOptions(10, subject.variants.length)); setChosenDesign(0); } setFlowStep(2); }} className="inline-flex min-h-[44px] items-center gap-1 rounded-lg bg-white px-2.5 py-2 text-sm font-bold text-slate-700 hover:text-[#1D4ED8] sm:px-3">
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" /> <span className="hidden sm:inline">Designs</span>
             </button>
-            <div className="min-w-0 flex-1 px-1">
-              <p className="truncate text-base font-black text-white">{subject.code} {subject.fullName}</p>
-              <p className="truncate text-sm text-blue-100">{theme.name} · {font.name} · {editedCount > 0 ? `Saved${editSavedAt ? ` ${editSavedAt}` : ''} · ${editedCount} edit${editedCount > 1 ? 's' : ''}` : 'Tap any text to edit'}</p>
+            <div className="min-w-0 flex-1 px-0.5">
+              <p className="truncate text-sm font-black leading-tight text-white sm:text-base">{subject.code} <span className="hidden font-bold sm:inline">{subject.fullName}</span></p>
+              <p className="truncate text-xs leading-tight text-blue-100 sm:text-sm"><span className="hidden sm:inline">{theme.name} · </span>{editedCount > 0 ? `✓ Saved${editSavedAt ? ` ${editSavedAt}` : ''} · ${editedCount} edit${editedCount > 1 ? 's' : ''}` : 'Tap text to edit'}</p>
             </div>
-            <button type="button" onClick={shuffleVariant} className="inline-flex min-h-[48px] items-center gap-1.5 rounded-xl border-2 border-[#1D4ED8] bg-white px-3 py-2 text-sm font-bold text-[#1D4ED8] hover:bg-[#1D4ED8]/5">
-              <Sparkles className="h-4 w-4" aria-hidden="true" /> Shuffle design
+            <button type="button" aria-label="Shuffle design" onClick={shuffleVariant} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-white px-2.5 py-2 text-sm font-bold text-[#1D4ED8] hover:bg-blue-50 sm:px-3">
+              <Sparkles className="h-4 w-4" aria-hidden="true" /> <span className="hidden md:inline">Shuffle design</span><span className="md:hidden">Shuffle</span>
             </button>
-            <button type="button" onClick={subject.code === 'ZOO513P' ? copyInlineText : download} disabled={downloading} className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-base font-bold text-[#185ABD] hover:bg-blue-50 disabled:bg-slate-300">
+            <button type="button" onClick={subject.code === 'ZOO513P' ? copyInlineText : download} disabled={downloading} className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#FFC107] px-3 py-2 text-sm font-black text-[#102A43] shadow-sm hover:bg-[#FFD54F] disabled:bg-slate-300 sm:flex-none sm:px-4 sm:text-base">
               <Download className="h-5 w-5" aria-hidden="true" /> {downloading ? 'Preparing…' : subject.code === 'ZOO513P' ? 'Copy inline text' : isCpp ? 'Download .cpp' : 'Download Word'}
             </button>
-            <button type="button" onClick={downloadPdf} disabled={downloading} className="inline-flex min-h-[48px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8] disabled:bg-slate-100">
+            <button type="button" aria-label="Download extra PDF, not instructor format" onClick={downloadPdf} disabled={downloading} className="inline-flex min-h-[44px] items-center rounded-lg bg-white/15 px-2.5 py-2 text-sm font-bold text-white ring-1 ring-white/50 hover:bg-white/25 disabled:bg-slate-100">
               PDF
             </button>
             {subject.code === 'CS403P' && (
@@ -3844,9 +3906,8 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
 
         {/* Word-like preview — document theme is scoped to this page only. */}
         <section aria-label="Document preview" className={flowStep === 3 ? "order-1 mx-auto w-full max-w-4xl min-w-0 scroll-mt-32" : "hidden"} ref={previewRef}>
-          <div className="mb-3 flex flex-wrap items-center gap-2">
+          <div className="mb-2 flex flex-wrap items-center gap-2">
             <h2 className="sr-only">Your file preview</h2>
-            <span className="rounded-full bg-blue-50 px-3 py-1.5 text-sm font-semibold text-blue-900">Tap any text to edit it</span>
             {editedCount > 0 && (
               <>
                 <span role="status" className="rounded-full bg-emerald-100 px-3 py-1.5 text-sm font-bold text-emerald-900">
