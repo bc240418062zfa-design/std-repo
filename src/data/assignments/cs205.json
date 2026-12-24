@@ -36,10 +36,6 @@
    "blocks": [
     {
      "type": "para",
-     "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    CS205 Information Security — Assignment No. 2 (Fall 2026)"
-    },
-    {
-     "type": "para",
      "text": "This assignment is marked on one screenshot of your own CyberChef work, so there is no ready-made answer to copy — follow these steps with your assigned email and your own VU ID. Never open or visit the email link; it is fictional (.example) and the whole point is to inspect it safely as text."
     },
     {

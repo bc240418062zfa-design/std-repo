@@ -32,12 +32,8 @@
  ],
  "solutionSections": [
   {
-   "title": "Student Details and Introduction",
+   "title": "Introduction",
    "blocks": [
-    {
-     "type": "para",
-     "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    Course: CS636 Formal Methods    |    Assignment No. 02, Fall 2026"
-    },
     {
      "type": "para",
      "text": "Formal Methods describes a system precisely using mathematics, and in VDM-SL (Vienna Development Method - Specification Language) the set is one of the basic building blocks. A set is an unordered collection of distinct elements: the order in which elements are written does not matter, and writing an element twice does not change the set. This assignment exercises three set skills: defining a set by comprehension over a subrange, combining two sets with union, intersection and difference, and testing membership and subset relations. The operators used are: union (elements in either set), intersection (elements in both sets), difference A \\ B (elements in A but not in B), membership (an element belongs to a set), and subset (every element of the first set also belongs to the second)."

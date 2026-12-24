@@ -31,10 +31,6 @@
    "blocks": [
     {
      "type": "para",
-     "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    CS605 Software Engineering-II — Assignment No. 2 (Fall 2026)"
-    },
-    {
-     "type": "para",
      "text": "Software Quality Assurance (SQA) is the planned and systematic set of activities that ensures a software product and the process used to build it conform to defined quality standards. It is wider than testing alone: testing (quality control) finds defects in the finished product, whereas SQA works throughout development — setting standards, reviewing and inspecting work products, planning verification and validation, auditing the process, and taking corrective action so that defects are prevented, not merely detected. Its goal is confidence, backed by evidence, that the software will do what it is supposed to do when real users depend on it."
     },
     {
@@ -113,7 +109,7 @@
    ]
   },
   {
-   "title": "4. How SQA Would Be Implemented for Copy Pencil",
+   "title": "Student Steps — How SQA Would Be Implemented for Copy Pencil",
    "blocks": [
     {
      "type": "para",

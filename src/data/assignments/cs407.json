@@ -26,10 +26,6 @@
    "blocks": [
     {
      "type": "para",
-     "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    CS407 Routing and Switching — Assignment No. 2 (Fall 2026)"
-    },
-    {
-     "type": "para",
      "text": "On an Ethernet LAN, data is actually delivered inside frames addressed by MAC (Media Access Control) addresses, while applications and IP work with IP addresses. Computer A therefore cannot build the Ethernet frame for Computer B until it knows which MAC address belongs to B's IP address. The Address Resolution Protocol (ARP) is the mechanism that maps a known IPv4 address to the unknown MAC address on the local network. A keeps the mappings it has learned in a small table called the ARP cache, so the discovery below is needed only when B's entry is missing or has expired."
     }
    ]

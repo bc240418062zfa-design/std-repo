@@ -27,12 +27,8 @@
  ],
  "solutionSections": [
   {
-   "title": "1. How the Solution Works",
+   "title": "Student Steps — How the Solution Works",
    "blocks": [
-    {
-     "type": "para",
-     "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    CS406 Web Based Database Applications — Assignment # 02 (Fall 2026)"
-    },
     {
      "type": "para",
      "text": "One self-contained .html file reproduces the form from the assignment image — same headings, fields, placeholders, options and buttons — with the CSS in a style block and the validation in a script block, so the single file works on its own in any browser. The form uses novalidate so the browser's built-in bubbles never replace the custom messages. On Register, JavaScript checks every rule; if anything fails, submission is blocked, a custom error message appears under each failing field plus a summary at the top, and focus moves to the first problem. Only when all rules pass does the registration succeed and show a confirmation with the student's name, ID, workshop, mode and interests. Clear Form empties the form and removes all messages."
@@ -99,7 +95,7 @@
    ]
   },
   {
-   "title": "3. Test It Yourself",
+   "title": "Student Steps — Test It Yourself",
    "blocks": [
     {
      "type": "list",

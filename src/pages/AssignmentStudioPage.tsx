@@ -439,23 +439,28 @@ const CodeBlock: React.FC<{ text: string; sql?: boolean; editKey?: string }> = (
   // Window titles exactly as the real programs show them — never a
   // descriptive label like "Console output", which no real console displays.
   const trimmed = rendered.trimStart();
+  // Source first: C++ source prints its own banner ("University Transport
+  // Fare System" inside cout), so banner text must never turn source code
+  // into a pretend .exe console window.
+  const isCppSource = /#include|using namespace std|int main\s*\(|\/\/ (TODO|CS\d)/.test(rendered);
   const isOutput =
-    /^\s*-{5,}/.test(rendered) ||
-    /Print Job Scheduling System|University Transport Fare System|Housing Sensor Details/.test(rendered) ||
-    /^[^\n]{3,60}\n-{10,}\n/.test(trimmed);
-  const isSql = Boolean(sql ?? sqlCode) || /^(CREATE|INSERT|SELECT|UPDATE|DELETE|USE|GO)\b/im.test(trimmed);
-  const frameLabel = isSql
-    ? 'SQLQuery1.sql'
-    : isOutput
-      ? 'C:\\Users\\Student\\Documents\\main.exe'
-      : /^<!DOCTYPE html/i.test(trimmed)
-        ? 'index.html'
-        : /^<\?php/.test(trimmed)
-          ? 'process.php'
-          : /^\/\*[\s\S]*?\*\/\s*[^{]*\{/.test(trimmed) && /box-sizing|background-color/.test(rendered)
-            ? 'style.css'
-            : /#include|using namespace std|int main\s*\(|\/\/ (TODO|CS\d)/.test(rendered)
-              ? 'main.cpp'
+    !isCppSource &&
+    (/^\s*-{5,}/.test(rendered) ||
+      /Print Job Scheduling System|University Transport Fare System|Housing Sensor Details/.test(rendered) ||
+      /^[^\n]{3,60}\n-{10,}\n/.test(trimmed));
+  const isSql = !isCppSource && (Boolean(sql ?? sqlCode) || /^(CREATE|INSERT|SELECT|UPDATE|DELETE|USE|GO)\b/im.test(trimmed));
+  const frameLabel = isCppSource
+    ? 'main.cpp'
+    : isSql
+      ? 'SQLQuery1.sql'
+      : isOutput
+        ? 'C:\\Users\\Student\\Documents\\main.exe'
+        : /^<!DOCTYPE html/i.test(trimmed)
+          ? 'index.html'
+          : /^<\?php/.test(trimmed)
+            ? 'process.php'
+            : /^\/\*[\s\S]*?\*\/\s*[^{]*\{/.test(trimmed) && /box-sizing|background-color/.test(rendered)
+              ? 'style.css'
               : null;
   const frame = (inner: React.ReactNode) =>
     frameLabel === null ? (

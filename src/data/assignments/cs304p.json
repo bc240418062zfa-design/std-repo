@@ -81,12 +81,8 @@
  ],
  "solutionSections": [
   {
-   "title": "1. Approach — How Each Requirement Is Met",
+   "title": "Student Steps — How Each Requirement Is Met",
    "blocks": [
-    {
-     "type": "para",
-     "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    CS304P Object Oriented Programming Practical — Assignment No. 2 (Fall 2026). Submit a .cpp file only."
-    },
     {
      "type": "para",
      "text": "CityTempSensor holds location, currentTemp and maxThreshold as protected members and declares getCurrentTemp() and displayStatus() as pure virtual functions, so it is abstract and HousingSensor and IndustrialSensor are the concrete classes that must override both functions. Each derived class keeps its own private status string and initializes the base members through its parameterized constructor's initialization list. displayStatus() applies the exact comparison mapping from the question — HousingSensor: greater than threshold = Heating, less = Cooling, equal = Ideal; IndustrialSensor: greater = Unhealthy, less = Less-operational, equal = Healthy — and prints the location, current temperature, status and the explanatory line in the sample console format. In main(), the Living Room HousingSensor (24.7, threshold 30) and Boiler Room IndustrialSensor (43, threshold 40) are called through CityTempSensor base-class pointers (polymorphism), getCurrentTemp() values are summed through the same pointers, and the average temperature of both locations is displayed."
@@ -127,7 +123,7 @@
    "blocks": [
     {
      "type": "para",
-     "text": "Save the following as your .cpp file and replace {{STUDENT_NAME}} and {{VU_ID}} in the header comment with your own name and student ID. Keep the dataset values (24.7/30 and 43/40) and the status mappings exactly as given."
+     "text": "Complete program:"
     },
     {
      "type": "code",
@@ -140,7 +136,7 @@
    "blocks": [
     {
      "type": "para",
-     "text": "The code above was compiled with g++ (C++17, -Wall -Wextra, no warnings) and run; its actual output is reproduced below. It follows the sample console format, but with the written dataset: Boiler Room 43 (not the screenshot's 35) and average 33.85 (not the screenshot's 29.85)."
+     "text": "Output of the program above:"
     },
     {
      "type": "code",
@@ -153,7 +149,7 @@
    ]
   },
   {
-   "title": "4. Explanation for Viva / Understanding",
+   "title": "Student Steps — Explanation for Viva",
    "blocks": [
     {
      "type": "para",
