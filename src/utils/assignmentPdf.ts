@@ -23,6 +23,44 @@ export interface AssignmentPdfOptions extends AssignmentDocxOptions {
 
 type Rgb = [number, number, number];
 
+/**
+ * jsPDF built-in fonts use WinAnsi encoding: Unicode minus/dashes/bullets/
+ * maths symbols render as stray quotes and break width measurement (text
+ * overflow/clipping). Transliterate every string fed to the PDF to safe
+ * ASCII equivalents. DOCX keeps full Unicode (Word handles it).
+ */
+export function pdfSafeText(text: string): string {
+  return text
+    .replace(/\u2212/g, '-')
+    .replace(/[\u2013\u2014]/g, '-')
+    .replace(/\u2022/g, '-')
+    .replace(/\u00b7/g, '-')
+    .replace(/\u00d7/g, 'x')
+    .replace(/\u2229/g, ' intersect ')
+    .replace(/\u222a/g, ' union ')
+    .replace(/\u2192/g, '->')
+    .replace(/\u2190/g, '<-')
+    .replace(/\u2264/g, '<=')
+    .replace(/\u2265/g, '>=')
+    .replace(/\u2260/g, '!=')
+    .replace(/\u2713|\u2714/g, 'Yes')
+    .replace(/\u2717|\u2718/g, 'No')
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201c\u201d]/g, '"')
+    .replace(/\u2026/g, '...')
+    .replace(/\u00a0/g, ' ')
+    .replace(/\u00b2/g, '2')
+    .replace(/\u00b3/g, '3')
+    .replace(/\u221e/g, 'infinity')
+    .replace(/\u03b1/g, 'alpha')
+    .replace(/\u03b2/g, 'beta')
+    .replace(/\u03bb/g, 'lambda')
+    .replace(/\u03c3/g, 'sigma')
+    .replace(/\u2208/g, ' in ')
+    .replace(/\u2205/g, '{}')
+    .replace(/[^\x09\x0a\x20-\x7e]/g, '');
+}
+
 function hexToRgb(hex: string): Rgb {
   const value = parseInt(hex, 16);
   return [(value >> 16) & 255, (value >> 8) & 255, value & 255];
@@ -44,7 +82,7 @@ export function assignmentPdfTextLines(
 ): string[] {
   const lines: string[] = [];
   const push = (text: string) => {
-    const cleaned = cleanExportText(text);
+    const cleaned = pdfSafeText(cleanExportText(text));
     if (cleaned) lines.push(...cleaned.split('\n'));
   };
   const studentName = options.name.trim() || '{{Student Name}}';
@@ -83,7 +121,7 @@ export function assignmentPdfTextLines(
       case 'list': {
         const numbered = Boolean(block.ordered) || options.listStyle === 'numbered';
         block.items
-          .map((item) => cleanExportText(item))
+          .map((item) => pdfSafeText(cleanExportText(item)))
           .filter(Boolean)
           .forEach((item, index) => lines.push(`${numbered ? `${index + 1}.` : '•'}  ${item}`));
         break;
@@ -143,14 +181,14 @@ export async function buildAssignmentPdf(
   const contentWidth = pageWidth - margin * 2;
   let y = margin;
 
-  const footerText = cleanExportText(
-    headerFooterLine(options.headerFooterStyle ?? 'student', subject, studentName, vuid),
+  const footerText = pdfSafeText(cleanExportText(
+    headerFooterLine(options.headerFooterStyle ?? 'student', subject, studentName, vuid)),
   );
   const headerText = options.headerFooterStyle && options.headerFooterStyle !== 'minimal'
-    ? cleanExportText(headerFooterLine(options.headerFooterStyle, subject, studentName, vuid))
+    ? pdfSafeText(cleanExportText(headerFooterLine(options.headerFooterStyle, subject, studentName, vuid)))
     : '';
 
-  const drawHeaderFooter = () => {
+  const drawHeaderFooter = (page: number) => {
     doc.setFont(family, 'italic');
     doc.setFontSize(Math.max(8, size - 2.5));
     doc.setTextColor(...accent);
@@ -180,7 +218,7 @@ export async function buildAssignmentPdf(
   }
 
   const text = (raw: string, opts: TextOpts = {}) => {
-    const cleaned = cleanExportText(raw);
+    const cleaned = pdfSafeText(cleanExportText(raw));
     if (!cleaned) return;
     const sizePt = opts.sizePt ?? size;
     doc.setFont(opts.fontFamily ?? family, opts.bold ? 'bold' : opts.italic ? 'italic' : 'normal');
@@ -222,7 +260,7 @@ export async function buildAssignmentPdf(
   const list = (items: string[], ordered: boolean) => {
     const numbered = ordered || listStyle === 'numbered';
     items
-      .map((item) => cleanExportText(item))
+      .map((item) => pdfSafeText(cleanExportText(item)))
       .filter(Boolean)
       .forEach((item, index) => {
         text(`${numbered ? `${index + 1}.` : '•'}  ${item}`, { spaceAfter: 3 });
@@ -230,7 +268,7 @@ export async function buildAssignmentPdf(
   };
 
   const code = (raw: string) => {
-    const cleaned = cleanExportText(raw);
+    const cleaned = pdfSafeText(cleanExportText(raw));
     if (!cleaned) return;
     const sizePt = Math.max(8, size - 1.5);
     doc.setFont('courier', 'normal');
@@ -252,8 +290,20 @@ export async function buildAssignmentPdf(
 
   const table = (headers: string[], rows: Array<Array<string | number>>) => {
     const columns = Math.max(headers.length, ...rows.map((row) => row.length), 1);
-    const colWidth = contentWidth / columns;
-    const sizePt = Math.max(8.5, size - 1);
+    // Weight columns by their longest cell so text stays inside borders.
+    const weights = Array.from({ length: columns }, (_, i) => {
+      const longest = Math.max(
+        String(headers[i] ?? '').length,
+        ...rows.map((row) => String(row[i] ?? '').length),
+        4,
+      );
+      return Math.min(28, Math.max(6, longest));
+    });
+    const totalWeight = weights.reduce((sum, w) => sum + w, 0);
+    const colWidths = weights.map((w) => Math.max(34, (contentWidth * w) / totalWeight));
+    const widthScale = contentWidth / colWidths.reduce((sum, w) => sum + w, 0);
+    for (let i = 0; i < colWidths.length; i += 1) colWidths[i] *= widthScale;
+    const sizePt = columns >= 6 ? Math.max(7.5, size - 3) : Math.max(8.5, size - 1);
     const lineHeight = sizePt * 1.3;
     const borderColor: Rgb = tableStyle === 'plain' ? [156, 163, 175] : accent;
 
@@ -261,7 +311,7 @@ export async function buildAssignmentPdf(
       doc.setFont(family, header ? 'bold' : 'normal');
       doc.setFontSize(sizePt);
       const wrappedCells = Array.from({ length: columns }, (_, i) =>
-        doc.splitTextToSize(cleanExportText(String(cells[i] ?? '')), colWidth - 8) as string[]);
+        doc.splitTextToSize(pdfSafeText(cleanExportText(String(cells[i] ?? ''))), Math.max(24, colWidths[i] - 8)) as string[]);
       const rowHeight = Math.max(...wrappedCells.map((cell) => cell.length), 1) * lineHeight + 6;
       ensureSpace(rowHeight);
       if (header && tableStyle !== 'plain') {
@@ -280,7 +330,7 @@ export async function buildAssignmentPdf(
         : dark;
       doc.setTextColor(...textColor);
       wrappedCells.forEach((cellLines, i) => {
-        const x = margin + i * colWidth;
+        const x = margin + colWidths.slice(0, i).reduce((sum, w) => sum + w, 0);
         if (i > 0) doc.line(x, y, x, y + rowHeight);
         cellLines.forEach((line, lineIndex) => {
           doc.text(line, x + 4, y + 4 + sizePt + lineIndex * lineHeight);
@@ -405,7 +455,7 @@ export async function buildAssignmentPdf(
   const totalPages = doc.getNumberOfPages();
   for (let page = 1; page <= totalPages; page += 1) {
     doc.setPage(page);
-    drawHeaderFooter();
+    drawHeaderFooter(page);
   }
 
   return doc.output('blob');

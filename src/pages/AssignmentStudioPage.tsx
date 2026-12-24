@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -622,7 +622,7 @@ const KnapsackExplorer: React.FC<{ subject: AssignmentSubject }> = ({ subject })
           <summary className="flex min-h-[44px] cursor-pointer items-center text-sm font-semibold text-[#1D4ED8]">
             Full DP table K[i][c] — {dpValues.length} rows × {dpValues[0]?.length ?? 0} capacities (scroll sideways)
           </summary>
-          <div className="mt-3 max-h-96 overflow-auto rounded-xl border border-slate-200">
+          <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200">
             <table className="border-collapse text-center text-xs">
               <thead>
                 <tr className="bg-slate-100 text-slate-800">
@@ -1105,7 +1105,7 @@ const SqlExplorer: React.FC<{ subject: AssignmentSubject }> = ({ subject }) => {
             <ChevronDown className={`h-4 w-4 transition-transform ${showEmployees ? 'rotate-180' : ''}`} aria-hidden="true" />
           </button>
           {showEmployees && (
-            <div className="mt-3 max-h-96 overflow-auto">
+            <div className="mt-3">
               <DataTable
                 compact
                 headers={['Employee ID', 'Employee name', 'Department ID', 'Salary', 'Status']}
@@ -1469,6 +1469,9 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
   const [downloading, setDownloading] = useState(false);
   const [downloadError, setDownloadError] = useState('');
   const [downloadDone, setDownloadDone] = useState('');
+  const [styleFlash, setStyleFlash] = useState(false);
+  const previewRef = useRef<HTMLElement | null>(null);
+  const flashTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => storeValue(NAME_KEY, studentName), [studentName]);
   useEffect(() => storeValue(VUID_KEY, vuid), [vuid]);
@@ -1495,14 +1498,22 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     setIntroStyle(sel.introStyle);
   };
 
-  // VUID seed: same VU ID always gets the same unique combination;
-  // manual changes afterwards override it.
-  useEffect(() => {
-    const seed = vuid.trim().toUpperCase();
+  // VUID seed: same VU ID always gets the same unique combination.
+  // Applied only when the student finishes typing (field blur) or from a
+  // previously stored ID on first load — never per keystroke, so the
+  // design does not jump around while the ID is being typed.
+  const applySeededVariant = (rawVuid: string) => {
+    const seed = rawVuid.trim().toUpperCase();
     if (!subject || seed.length < 5 || seededFor === seed) return;
     applySelection(selectionFromSeed(`${subject.code}:${seed}`, subject.variants.length));
     setSeededFor(seed);
-  }, [vuid, subject?.code]); // eslint-disable-line react-hooks/exhaustive-deps
+  };
+  useEffect(() => {
+    // First load with a stored VU ID: seed once. Typing afterwards is
+    // handled by onBlur, not by this effect.
+    if (vuid.trim().length >= 5) applySeededVariant(vuid);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [subject?.code]);
 
   if (!subject) {
     return (
@@ -1530,7 +1541,6 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
   const tint = `#${theme.tint}`;
   const displayName = studentName.trim() || '{{Student Name}}';
   const displayVuid = vuid.trim() || '{{VU ID}}';
-  const variantName = variant ? variantDisplayName(variant, subject.code) : '—';
   const isCpp = subject.code === 'CS301';
   const lowerCode = subject.code.toLowerCase();
   const credentialsMissing = !studentName.trim() || !vuid.trim();
@@ -1659,8 +1669,38 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     }
   };
 
+  const flashPreview = () => {
+    setStyleFlash(true);
+    window.clearTimeout(flashTimer.current);
+    flashTimer.current = window.setTimeout(() => setStyleFlash(false), 1400);
+    const el = previewRef.current;
+    if (el) {
+      const rect = el.getBoundingClientRect();
+      if (rect.top > window.innerHeight * 0.6 || rect.bottom < 0) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  };
+
   const shuffleVariant = () => {
-    applySelection(selectionFromSeed(`${subject.code}:${Date.now()}:${Math.random()}`, subject.variants.length));
+    // Guarantee a visibly different style every press: different variant,
+    // different theme colour and different cover from what is on screen.
+    let next = selectionFromSeed(`${subject.code}:${Date.now()}:${Math.random()}`, subject.variants.length);
+    for (let attempt = 0; attempt < 40; attempt += 1) {
+      if (next.variantIndex !== variantIndex && next.themeId !== themeId && next.cover !== coverStyle) break;
+      next = selectionFromSeed(`${subject.code}:${Date.now()}:${Math.random()}:${attempt}`, subject.variants.length);
+    }
+    applySelection(next);
+    flashPreview();
+  };
+
+  const chooseVariant = (entry: string) => {
+    // Choosing a style visibly restyles the whole preview (theme, cover,
+    // font, headings), not just the variant name.
+    const index = Math.max(0, subject.variants.indexOf(entry));
+    const sel = selectionFromSeed(`${subject.code}:style:${index}`, subject.variants.length);
+    applySelection({ ...sel, variantIndex: index });
+    flashPreview();
   };
 
   const selectClass =
@@ -1715,7 +1755,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
       <div className="grid items-start gap-6 lg:grid-cols-[380px_1fr]">
         <section
           aria-label="Customise your file"
-          className="rounded-2xl border border-[#E5E0D5] bg-white p-5 shadow-xs sm:p-6 lg:sticky lg:top-6"
+          className="rounded-2xl border border-[#E5E0D5] bg-white p-5 shadow-xs sm:p-6"
         >
           <h2 className="text-xl font-bold text-slate-900">Step 1 — Your details</h2>
           <p className="mt-1 flex items-start gap-1.5 text-sm leading-relaxed text-slate-600">
@@ -1746,6 +1786,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                 autoComplete="off"
                 value={vuid}
                 onChange={(event) => setVuid(event.target.value)}
+                onBlur={(event) => applySeededVariant(event.target.value)}
                 placeholder="e.g. BC123456789"
                 className={inputClass}
               />
@@ -1756,7 +1797,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
               <select
                 id="studio-variant"
                 value={variant}
-                onChange={(event) => setVariant(event.target.value)}
+                onChange={(event) => chooseVariant(event.target.value)}
                 className={selectClass}
               >
                 {subject.variants.map((entry, index) => (
@@ -1766,11 +1807,13 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                 ))}
               </select>
               <p className="mt-1 text-sm text-slate-500">
-                Only the presentation changes — answers are locked and stay correct. Your VU ID
-                automatically picks a unique combination from {VARIANT_COMBINATION_COUNT.toLocaleString()} variants.
+                Only the presentation changes — answers are locked and stay correct. Pick a style
+                above or press Shuffle and watch the preview change. Your unique combination from{' '}
+                {VARIANT_COMBINATION_COUNT.toLocaleString()} variants is picked when you finish
+                typing your VU ID.
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-slate-100 px-3 py-1.5 text-sm font-bold text-slate-700">Your variant: {variantCode}</span>
+                <span aria-live="polite" className={`rounded-full px-3 py-1.5 text-sm font-bold transition-colors ${styleFlash ? 'bg-[#1D4ED8] text-white' : 'bg-slate-100 text-slate-700'}`}>Your variant: {variantCode}</span>
                 <button type="button" onClick={shuffleVariant} className="min-h-[44px] rounded-full border border-[#E5E0D5] bg-white px-4 py-2 text-sm font-semibold text-[#1D4ED8] hover:border-[#1D4ED8]">
                   Shuffle my style
                 </button>
@@ -1955,15 +1998,20 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
         </section>
 
         {/* Word-like preview — document theme is scoped to this page only. */}
-        <section aria-label="Document preview" className="min-w-0">
+        <section aria-label="Document preview" className="min-w-0 scroll-mt-4" ref={previewRef}>
           <h2 className="mb-3 text-xl font-bold text-slate-900">Step 3 — Check the preview</h2>
-          <div className="overflow-x-auto rounded-2xl border border-[#E5E0D5] bg-slate-100 p-3 shadow-xs sm:p-6">
+          <div className={`rounded-2xl border bg-slate-100 p-2 shadow-xs transition-shadow sm:p-6 ${styleFlash ? 'border-[#1D4ED8] ring-4 ring-[#1D4ED8]/30' : 'border-[#E5E0D5]'}`}>
             <article
               className="mx-auto bg-white text-slate-900 shadow-md"
               style={{
+                width: '100%',
                 maxWidth: pageStyle === 'letter' ? '816px' : '794px',
-                minHeight: pageStyle === 'letter' ? '1056px' : '1123px',
-                padding: marginStyle === 'narrow' ? '32px 36px' : marginStyle === 'wide' ? '72px 84px' : pageStyle === 'letter' ? '48px 56px' : '56px 64px',
+                padding:
+                  marginStyle === 'narrow'
+                    ? 'clamp(14px, 4vw, 36px)'
+                    : marginStyle === 'wide'
+                      ? 'clamp(20px, 8vw, 84px)'
+                      : 'clamp(16px, 6vw, 64px)',
                 fontFamily: font.css,
                 fontSize: `${fontSize}pt`,
                 lineHeight: 1.55,
@@ -2033,18 +2081,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                     {subject.dueDateDisplay}
                   </dd>
                 </div>
-                <div>
-                  <dt className="inline font-bold">Presentation variant: </dt>
-                  <dd className="inline">
-                    {variantName} · Theme: {theme.name}
-                  </dd>
-                </div>
               </dl>
-
-              <p className="mt-5 rounded-md p-3 text-[0.88em] italic" style={{ backgroundColor: tint }}>
-                Note: customise this file in your own words and presentation before submitting.
-                Identical or copied LMS submissions can receive zero marks.
-              </p>
 
               <h2 className="mt-8 text-[1.45em] font-bold" style={{ color: accent }}>
                 Assignment Question
