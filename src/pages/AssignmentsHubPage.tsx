@@ -286,7 +286,7 @@ export const AssignmentsHubPage: React.FC<AssignmentsHubPageProps> = ({ onOpenAs
                   </span>
                 </div>
                 <h2 className="mt-3 text-lg font-bold leading-snug text-slate-900 dark:text-white">
-                  {subject.code} {subject.fullName}
+                  {`${subject.code} ${subject.fullName}`}
                 </h2>
                 <p className="mt-1 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {subject.subtitle}

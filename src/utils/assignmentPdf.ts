@@ -4,6 +4,7 @@
 // (standalone Conclusion included). Uses the already-bundled jspdf via dynamic
 // import so the studio page chunk stays light until download.
 
+import { jsPDF } from 'jspdf';
 import type { AssignmentBlock, AssignmentSection, AssignmentSubject } from '../data/assignments';
 import type { AssignmentDocxOptions, ExportIdentity } from './assignmentDocx';
 import {
@@ -218,7 +219,6 @@ export async function buildAssignmentPdf(
   subject: AssignmentSubject,
   options: AssignmentPdfOptions,
 ): Promise<Blob> {
-  const { jsPDF } = await import('jspdf');
   const theme = resolveTheme(options.theme);
   const font = resolveFont(options.font);
   const family = pdfFontFamily(font.id);
@@ -296,7 +296,6 @@ export async function buildAssignmentPdf(
   };
 
   const drawHeaderFooter = (page: number) => {
-    void page;
     drawPageBorder();
     if (headerText) {
       const { lines, fontSize } = fitHeaderFooter(headerText);
@@ -308,7 +307,7 @@ export async function buildAssignmentPdf(
       });
     }
     const { lines, fontSize } = fitHeaderFooter(
-      `${footerText} - Page ${doc.getNumberOfPages()}`,
+      `${footerText} - Page ${page}`,
     );
     doc.setFont(family, 'italic');
     doc.setFontSize(fontSize);

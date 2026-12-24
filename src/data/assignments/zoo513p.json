@@ -1,0 +1,229 @@
+{
+ "code": "ZOO513P",
+ "fullName": "Animal Diversity: Chordates (Practical)",
+ "assignmentNo": 2,
+ "semester": "Fall 2026",
+ "marks": 10,
+ "dueDate": "31-Dec-2026",
+ "route": "/assignments/zoo513p-assignment-2-fall-2026/",
+ "subtitle": "Bird adaptations: beak shape, feet structure and feather types for identification, feeding habits and habitats",
+ "sampleNotice": "SAMPLE NOTICE — PLEASE CUSTOMIZE BEFORE SUBMITTING: This is a sample solution prepared for learning and guidance. Rewrite it in your own words, add your own name and student ID, and change the presentation before submitting. Submitting this file exactly as it is, or copying another student's identical submission, can result in zero marks under the assignment instructions.",
+ "questionSections": [
+  {
+   "title": "Assignment Question (as given)",
+   "bodyMarkdown": "Assignment No. 02, Semester Fall-2026. Subject: ZOO513P - Animal Diversity. Total Marks: 10. Start date: December 21st, 2026. Due date: December 31st, 2026.\n\nTopic: \"How can bird adaptations, such as beak shape, feet structure, and feather types, be used to identify different bird species and understand their feeding habits and habitats?\"\n\nImportant Instructions: No assignment will be accepted after the due date; a grace time of one day will be available and no student will be entertained after that. This assignment will be inline (inline text submission in VULMS); no other form of assignment will be accepted and graded. Follow the handouts from topics 05 to 08 for help with this assignment; you may also get help from the Internet. Avoid copy-paste while making this assignment; just write what you would learn.",
+   "tables": []
+  }
+ ],
+ "solutionSections": [
+  {
+   "title": "Student Details and Introduction",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    Course: ZOO513P Animal Diversity: Chordates (Practical)    |    Assignment No. 02, Fall 2026"
+    },
+    {
+     "type": "para",
+     "text": "Birds occupy almost every habitat on Earth, from open oceans and wetlands to forests, grasslands and deserts, and they feed on seeds, nectar, insects, fish, small mammals and carrion. This variety is possible because birds are highly adapted animals: the shape of the beak, the structure of the feet and the type and arrangement of the feathers are all closely matched to how a species obtains food, where it lives and how it moves. For this reason these three features are among the most reliable tools for identifying a bird in the field and for predicting its feeding habits and habitat even before it is seen feeding. The beak works as the bird's feeding tool, the feet show how it perches, walks, swims or catches prey, and the feathers provide flight, insulation, waterproofing and colour signals. Studying the three together gives a far more complete picture than any one feature alone."
+    },
+    {
+     "type": "para",
+     "text": "Submission note for this assignment: the answer is submitted as inline text in VULMS, so it is written below as continuous headed paragraphs that can be typed or pasted directly into the inline editor. Headings and numbered points are kept in plain text because tables and special formatting may not survive in the inline editor."
+    }
+   ]
+  },
+  {
+   "title": "1. Beak Shape: The Feeding Tool",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "The beak (bill) is made of bone covered by a horny sheath of keratin, and its size and shape reflect the food a bird eats and the way that food is obtained. A short, thick, cone-shaped beak, as in sparrows and finches, works like a pair of pliers for husking and cracking seeds, indicating a seed-eating bird of grassland, farmland or garden habitat. A strong, sharply hooked beak, as in eagles, hawks and owls, tears flesh from prey and identifies a bird of prey. A long, slender, slightly curved beak, as in sunbirds and hummingbirds, reaches deep into flowers to sip nectar, showing a nectar-feeding habit and a habitat rich in flowering plants. A broad, flat beak with comb-like edges (lamellae), as in ducks, strains small plants and invertebrates from water, identifying a filter-feeding waterbird of ponds and lakes. A long, straight, dagger-like beak, as in herons and kingfishers, spears or snatches fish, indicating a fish-eating bird of rivers, ponds or coasts. A strong chisel-shaped beak, as in woodpeckers, drills into tree trunks for insects and sap, showing a forest habitat. A short, deep, powerfully curved beak, as in parrots, cracks hard nuts and fruit and also helps in climbing. A short beak with a very wide gape, as in swallows and swifts, acts as an aerial net for catching flying insects on the wing. By observing beak shape alone, therefore, an observer can place an unknown bird into a feeding group and predict the habitat in which it is most likely to be found."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Beak shape",
+      "Example birds",
+      "Feeding habit and habitat"
+     ],
+     "rows": [
+      [
+       "Short, thick, conical",
+       "Sparrows, finches",
+       "Seed-eating; grassland, farmland, gardens"
+      ],
+      [
+       "Strong and hooked",
+       "Eagles, hawks, owls",
+       "Tearing flesh; birds of prey in many habitats"
+      ],
+      [
+       "Long, slender, curved",
+       "Sunbirds, hummingbirds",
+       "Nectar-feeding; flowering plants"
+      ],
+      [
+       "Broad, flat, with lamellae",
+       "Ducks",
+       "Filter-feeding; ponds, lakes, wetlands"
+      ],
+      [
+       "Long, straight, dagger-like",
+       "Herons, kingfishers",
+       "Fish-eating; rivers, ponds, coasts"
+      ],
+      [
+       "Strong, chisel-shaped",
+       "Woodpeckers",
+       "Drilling wood for insects; forests"
+      ],
+      [
+       "Deep, strongly curved",
+       "Parrots",
+       "Cracking nuts and fruit; forests"
+      ],
+      [
+       "Short, wide gape",
+       "Swallows, swifts",
+       "Catching insects in flight; open air"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "2. Feet Structure: Perching, Swimming, Wading and Hunting",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "The feet show how a bird supports itself and moves in its habitat, and toe arrangement is a classic identification character. Most songbirds have perching feet (anisodactyl arrangement: three toes pointing forward and one backward), which grip branches firmly, even during sleep, identifying tree- and shrub-dwelling birds. Parrots and woodpeckers have zygodactyl feet, with two toes forward and two backward, giving a powerful grip for climbing vertical trunks and branches. Birds of prey have raptorial feet: strong toes ending in long, curved, sharp talons for seizing and killing prey, confirming the hunting habit already suggested by the hooked beak. Ducks, geese and gulls have webbed (palmate) feet, in which the front toes are joined by a membrane that works like a paddle, identifying swimming waterbirds. Grebes and coots have lobed toes, each toe bordered by fleshy flaps that spread during the swimming stroke. Herons, egrets and other wading birds have very long legs and long, spread toes that distribute their weight on soft mud and allow them to walk in shallow water while hunting fish and frogs. Ground birds such as ostriches have reduced toes (only two in the ostrich) and strong legs built for running over open ground, while hens and pheasants have sturdy scratching feet for uncovering seeds and insects in soil. Foot structure therefore reveals whether a bird lives mainly in trees, on water, in marshes or on the ground, and often confirms the feeding group indicated by the beak."
+    }
+   ]
+  },
+  {
+   "title": "3. Feather Types: Flight, Warmth, Waterproofing and Display",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Feathers are the defining feature of birds, and different feather types perform different functions, so their presence, shape and colour help in identification. Contour feathers cover the body and give the bird its smooth, streamlined outline; among them, the long flight feathers of the wing (remiges) and tail (rectrices) generate lift and steering during flight, and their shape hints at flying style - long, pointed wings suit fast, sustained flight, while short, rounded wings suit quick take-off in dense forest. Down feathers, soft and fluffy with no interlocking barbs, lie beneath the contour feathers and trap air to insulate the bird, being especially thick in waterbirds and in birds of cold climates. Semiplumes add insulation and fill out the body shape, filoplumes are hair-like sensory feathers that monitor feather position, and bristles around the mouth of insect-catching birds such as swallows help funnel insects into the gape. In waterbirds the contour feathers are kept waterproof by oil from the preen (uropygial) gland spread during preening, allowing ducks and other waterbirds to float and swim without becoming waterlogged. Feather colour and pattern are equally informative: dull browns and streaks camouflage ground and reed-bed birds such as sparrows and bitterns, bright colours in many male songbirds and parrots serve in display and species recognition, and the soft, fringed flight feathers of owls muffle sound for silent night hunting. Because plumage can differ between males and females, between juveniles and adults, and between breeding and non-breeding seasons, feather characters must be read together with beak and feet for a dependable identification."
+    }
+   ]
+  },
+  {
+   "title": "4. Using the Three Adaptations Together for Identification",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "In practice, identification proceeds by combining the three sets of clues. First, the beak suggests the feeding group: conical for seeds, hooked for flesh, tubular for nectar, flat for filtering, dagger-like for fish. Second, the feet confirm the habitat and locomotion: webbed feet with a flat beak confirm a swimming, filter-feeding duck, while talons with a hooked beak confirm a bird of prey, and perching feet with a conical beak confirm a seed-eating songbird of trees and shrubs. Third, the feathers and plumage refine the identification to family or species level through wing shape, colour pattern, and special features such as the silent-flight fringes of an owl or the waterproof plumage of a waterbird. Agreement among all three features gives confidence; disagreement warns the observer to look again, because similar features can evolve in unrelated birds living in similar ways - for example, swallows and swifts both catch insects in flight but belong to different groups. Size, call, behaviour and season should also be noted, since adaptations indicate how a bird lives rather than naming it by themselves. Used in this combined way, beak, feet and feathers turn a brief sighting into a reasoned identification and a prediction of where the bird feeds, what it eats and where it is likely to be seen again."
+    }
+   ]
+  },
+  {
+   "title": "5. Conclusion",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Beak shape, feet structure and feather types are not random features; they are adaptations shaped by each species' food and habitat. The beak reveals the feeding method, the feet reveal how the bird perches, swims, wades, climbs or hunts, and the feathers reveal flight style, insulation, waterproofing and visual signals. Reading these three adaptations together allows a student of animal diversity to identify different bird species and to understand their feeding habits and habitats in a logical, evidence-based way, which is the central skill of practical bird study. Prepared by {{STUDENT_NAME}} ({{VU_ID}})."
+    }
+   ]
+  }
+ ],
+ "keyAnswers": {
+  "submissionFormat": "Inline text submission in VULMS only; no file upload. One-day grace after 31 December 2026, nothing accepted after that.",
+  "beakExamples": {
+   "conical": "sparrows/finches - seeds",
+   "hooked": "eagles/hawks/owls - flesh",
+   "longCurved": "sunbirds/hummingbirds - nectar",
+   "flatLamellae": "ducks - filter feeding",
+   "dagger": "herons/kingfishers - fish",
+   "chisel": "woodpeckers - wood-boring insects",
+   "deepCurved": "parrots - nuts/fruit",
+   "wideGape": "swallows/swifts - aerial insects"
+  },
+  "feetExamples": {
+   "anisodactyl": "songbirds - perching (3 forward, 1 back)",
+   "zygodactyl": "parrots/woodpeckers - climbing (2 forward, 2 back)",
+   "raptorial": "birds of prey - talons",
+   "palmateWebbed": "ducks/geese/gulls - swimming",
+   "lobed": "grebes/coots - swimming",
+   "longToes": "herons/egrets - wading on mud",
+   "reducedToes": "ostrich (2 toes) - running"
+  },
+  "featherTypes": [
+   "contour (incl. remiges and rectrices)",
+   "down",
+   "semiplume",
+   "filoplume",
+   "bristle"
+  ]
+ },
+ "checklist": [
+  "Replace {{STUDENT_NAME}} and {{VU_ID}} placeholders in your inline text",
+  "Rewrite in your own words - copy-paste is expressly prohibited in the instructions and can result in zero marks",
+  "Submit as INLINE TEXT in VULMS only - no file, PDF or other form will be accepted or graded",
+  "Submit on or before 31 December 2026 (one-day grace only, nothing after that)",
+  "Cover all three adaptations: beak shape, feet structure and feather types, each linked to feeding habits and habitats with examples",
+  "Use plain headings/numbered points in the inline editor; tables may not preserve formatting",
+  "Base the answer on handouts topics 05 to 08"
+ ],
+ "variants": [
+  "ZOO513P-Assignment2-SAMPLE-Variant-01-Navy-Classic.docx",
+  "ZOO513P-Assignment2-SAMPLE-Variant-02-Teal-Modern.docx",
+  "ZOO513P-Assignment2-SAMPLE-Variant-03-Maroon-Academic.docx",
+  "ZOO513P-Assignment2-SAMPLE-Variant-04-Slate-Minimal.docx",
+  "ZOO513P-Assignment2-SAMPLE-Variant-05-Emerald-Fresh.docx",
+  "ZOO513P-Assignment2-SAMPLE-Variant-06-Indigo-Formal.docx",
+  "ZOO513P-Assignment2-SAMPLE-Variant-07-Amber-Warm.docx",
+  "ZOO513P-Assignment2-SAMPLE-Variant-08-Charcoal-Serif.docx",
+  "ZOO513P-Assignment2-SAMPLE-Variant-09-Blue-Compact.docx",
+  "ZOO513P-Assignment2-SAMPLE-Variant-10-Purple-Elegant.docx",
+  "ZOO513P-Assignment2-SAMPLE-Variant-11-Forest-Traditional.docx",
+  "ZOO513P-Assignment2-SAMPLE-Variant-12-Rose-Soft.docx",
+  "ZOO513P-Assignment2-SAMPLE-Variant-13-Ocean-Deep.docx",
+  "ZOO513P-Assignment2-SAMPLE-Variant-14-Graphite-Clean.docx",
+  "ZOO513P-Assignment2-SAMPLE-Variant-15-Crimson-Bold.docx"
+ ],
+ "interactive": {
+  "type": "bird-adaptation-matching",
+  "matching": [
+   {
+    "feature": "Short, thick, conical beak",
+    "bird": "Sparrow / finch",
+    "habit": "Seed-eating"
+   },
+   {
+    "feature": "Strong, hooked beak with talons",
+    "bird": "Eagle / hawk / owl",
+    "habit": "Bird of prey"
+   },
+   {
+    "feature": "Long, slender, curved beak",
+    "bird": "Sunbird / hummingbird",
+    "habit": "Nectar-feeding"
+   },
+   {
+    "feature": "Broad, flat beak and webbed feet",
+    "bird": "Duck",
+    "habit": "Filter-feeding swimmer"
+   },
+   {
+    "feature": "Dagger beak and long wading legs",
+    "bird": "Heron",
+    "habit": "Fish-eating wader"
+   },
+   {
+    "feature": "Chisel beak and zygodactyl feet",
+    "bird": "Woodpecker",
+    "habit": "Climbing, wood-boring insects"
+   }
+  ],
+  "featherTypes": [
+   "Contour",
+   "Down",
+   "Semiplume",
+   "Filoplume",
+   "Bristle"
+  ]
+ }
+}

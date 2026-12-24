@@ -295,7 +295,8 @@ function assignmentSectionsHtml(sections: AssignmentSection[]): string {
 }
 
 function assignmentStudioBodyHtml(studio: (typeof ASSIGNMENT_STUDIOS)[number]): string {
-  const file = path.resolve(`src/data/assignments/${studio.code.toLowerCase()}.json`);
+  const slugFile = path.resolve(`src/data/assignments/${studio.slug.replace('-fall-2026', '')}.json`);
+  const file = fs.existsSync(slugFile) ? slugFile : path.resolve(`src/data/assignments/${studio.code.toLowerCase()}.json`);
   const data = JSON.parse(fs.readFileSync(file, 'utf-8'));
   const lower = studio.code.toLowerCase();
   const links = studio.code === 'CS403P'

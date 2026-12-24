@@ -1,0 +1,344 @@
+{
+ "code": "CS636",
+ "fullName": "Formal Methods",
+ "assignmentNo": 2,
+ "semester": "Fall 2026",
+ "marks": 20,
+ "dueDate": "31-Dec-2026",
+ "route": "/assignments/cs636-assignment-2-fall-2026/",
+ "subtitle": "VDM-SL set comprehension, union, intersection and difference, membership and subset relations",
+ "sampleNotice": "SAMPLE NOTICE — PLEASE CUSTOMIZE BEFORE SUBMITTING: This is a sample solution prepared for learning and guidance. Rewrite it in your own words, add your own name and student ID, and change the presentation before submitting. Submitting this file exactly as it is, or copying another student's identical submission, can result in zero marks under the assignment instructions.",
+ "questionSections": [
+  {
+   "title": "Assignment Question (as given)",
+   "bodyMarkdown": "Assignment No. 02, Semester Fall 2026. CS636 - Formal Methods. Marks: 20. Due Date: December 31, 2026. This assignment covers the contents till week 10. Cheating from any source will result in zero marks for both students involved; corrupt files and late submissions receive no marks.\n\nSymbols in the original question file: Q2 uses union, intersection and difference; Q3 uses membership (in), not-a-member (not in) for statement 2, and subset for statements 3 and 4.",
+   "tables": []
+  },
+  {
+   "title": "Question No. 1",
+   "bodyMarkdown": "Define a set evenNumbers that includes all even numbers from 2 to 20 using subrange and comprehension in VDM-SL.",
+   "tables": []
+  },
+  {
+   "title": "Question No. 2",
+   "bodyMarkdown": "Given the sets:\nA = {<JAN>, <MAR>, <MAY>, <JUL>}\nB = {<MAR>, <APR>, <JUL>, <AUG>}\nFind:\n- A union B\n- A intersection B\n- A \\ B (A difference B)",
+   "tables": []
+  },
+  {
+   "title": "Question No. 3",
+   "bodyMarkdown": "Let,\nS1 = {a, b, c}\nS2 = {a, b, c, d, e, f}\nS3 = {c, b, a}\nCheck whether the following statements are TRUE or FALSE:\n- a in S1\n- d is not in S2\n- Is S1 a subset of S2?\n- Is S1 a subset of S3?",
+   "tables": []
+  }
+ ],
+ "solutionSections": [
+  {
+   "title": "Student Details and Introduction",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    Course: CS636 Formal Methods    |    Assignment No. 02, Fall 2026"
+    },
+    {
+     "type": "para",
+     "text": "Formal Methods describes a system precisely using mathematics, and in VDM-SL (Vienna Development Method - Specification Language) the set is one of the basic building blocks. A set is an unordered collection of distinct elements: the order in which elements are written does not matter, and writing an element twice does not change the set. This assignment exercises three set skills: defining a set by comprehension over a subrange, combining two sets with union, intersection and difference, and testing membership and subset relations. The operators used are: union (elements in either set), intersection (elements in both sets), difference A \\ B (elements in A but not in B), membership (an element belongs to a set), and subset (every element of the first set also belongs to the second)."
+    }
+   ]
+  },
+  {
+   "title": "1. Question No. 1 - The Set evenNumbers in VDM-SL",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Requirement: define a set evenNumbers that includes all even numbers from 2 to 20 using subrange and comprehension in VDM-SL."
+    },
+    {
+     "type": "code",
+     "text": "values\n    evenNumbers : set of nat =\n        {x | x in set {2, ..., 20} & x mod 2 = 0};"
+    },
+    {
+     "type": "para",
+     "text": "How the definition works, piece by piece: {2, ..., 20} is a subrange expression denoting every natural number from 2 up to and including 20. The comprehension {x | x in set {2, ..., 20} & x mod 2 = 0} reads as 'the set of all x such that x is drawn from the subrange 2 to 20 and x mod 2 = 0'. The predicate x mod 2 = 0 keeps exactly the numbers that leave remainder 0 when divided by 2, that is, the even numbers, and discards the odd numbers 3, 5, 7, 9, 11, 13, 15, 17 and 19. The type ascription set of nat declares that evenNumbers is a set whose elements are natural numbers."
+    },
+    {
+     "type": "para",
+     "text": "Evaluating the comprehension gives ten elements:"
+    },
+    {
+     "type": "code",
+     "text": "evenNumbers = {2, 4, 6, 8, 10, 12, 14, 16, 18, 20}"
+    },
+    {
+     "type": "para",
+     "text": "Both endpoints are included because 2 and 20 are themselves even and lie inside the subrange. Defining the set by comprehension rather than by listing is preferable in a specification because the rule (even, between 2 and 20) is stated directly; if the upper bound later changed, only the subrange would need editing."
+    }
+   ]
+  },
+  {
+   "title": "2. Question No. 2 - Union, Intersection and Difference",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Given A = {<JAN>, <MAR>, <MAY>, <JUL>} and B = {<MAR>, <APR>, <JUL>, <AUG>}, where <JAN>, <MAR> and so on are quote values (distinct symbolic constants) naming months. Each set has four elements. The elements common to both sets are <MAR> and <JUL>; <JAN> and <MAY> occur only in A, while <APR> and <AUG> occur only in B."
+    },
+    {
+     "type": "para",
+     "text": "A union B collects every element that occurs in A or in B (or both), with common elements written once. Combining the four elements of A with the two elements of B that are new (<APR> and <AUG>) gives six elements:"
+    },
+    {
+     "type": "code",
+     "text": "A union B = {<JAN>, <MAR>, <MAY>, <JUL>, <APR>, <AUG>}"
+    },
+    {
+     "type": "para",
+     "text": "A intersection B keeps only the elements that occur in both A and B. Checking each element of A against B: <JAN> is not in B, <MAR> is in B, <MAY> is not in B, and <JUL> is in B. Hence:"
+    },
+    {
+     "type": "code",
+     "text": "A intersection B = {<MAR>, <JUL>}"
+    },
+    {
+     "type": "para",
+     "text": "A \\ B (A difference B) keeps the elements of A after removing any that also occur in B. Removing <MAR> and <JUL> from A leaves:"
+    },
+    {
+     "type": "code",
+     "text": "A \\ B = {<JAN>, <MAY>}"
+    },
+    {
+     "type": "para",
+     "text": "Consistency check: |A| = 4, |B| = 4 and |A intersection B| = 2, so |A union B| must equal 4 + 4 - 2 = 6, which matches the six elements listed. Also, (A \\ B) together with (A intersection B) rebuilds A: {<JAN>, <MAY>} combined with {<MAR>, <JUL>} is exactly {<JAN>, <MAR>, <MAY>, <JUL>} = A. For completeness, the reverse difference, which was not asked, is B \\ A = {<APR>, <AUG>}; difference is not commutative, so A \\ B and B \\ A are different sets."
+    }
+   ]
+  },
+  {
+   "title": "3. Question No. 3 - Membership and Subset Statements",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Given S1 = {a, b, c}, S2 = {a, b, c, d, e, f} and S3 = {c, b, a}. Each statement is checked against these definitions."
+    },
+    {
+     "type": "para",
+     "text": "Statement 1: a is a member of S1. S1 contains a, b and c, so a belongs to S1. The statement is TRUE."
+    },
+    {
+     "type": "para",
+     "text": "Statement 2: d is not a member of S2. But S2 contains a, b, c, d, e and f, so d does belong to S2. Therefore the statement 'd is not in S2' is FALSE."
+    },
+    {
+     "type": "para",
+     "text": "Statement 3: S1 is a subset of S2. A set X is a subset of Y when every element of X is also an element of Y. The elements of S1 are a, b and c, and all three occur in S2, so S1 is a subset of S2. The statement is TRUE. In fact S1 is a proper subset of S2, because S2 additionally contains d, e and f."
+    },
+    {
+     "type": "para",
+     "text": "Statement 4: S1 is a subset of S3. S3 = {c, b, a} contains exactly the same elements as S1 = {a, b, c}; only the writing order differs, and order does not matter in a set. Therefore S1 and S3 are equal sets, S1 = S3. Every element of S1 is an element of S3, so S1 is a subset of S3 and the statement is TRUE under the ordinary subset relation, which permits equality. It is not, however, a proper subset: a proper subset must miss at least one element of the larger set, and S1 misses none of S3. So if the question's symbol is read as proper subset, this fourth answer would be FALSE, while the third answer remains TRUE under either reading."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Statement",
+      "Reading",
+      "Answer"
+     ],
+     "rows": [
+      [
+       "a in S1",
+       "membership",
+       "TRUE"
+      ],
+      [
+       "d is not in S2",
+       "not a member",
+       "FALSE"
+      ],
+      [
+       "S1 subset of S2",
+       "subset (also proper subset)",
+       "TRUE"
+      ],
+      [
+       "S1 subset of S3",
+       "subset, since S1 = S3",
+       "TRUE (FALSE if proper subset is meant)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "4. Conclusion",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "The set evenNumbers is defined compactly in VDM-SL by comprehension over the subrange {2, ..., 20} with the predicate x mod 2 = 0, giving {2, 4, 6, 8, 10, 12, 14, 16, 18, 20}. For A = {<JAN>, <MAR>, <MAY>, <JUL>} and B = {<MAR>, <APR>, <JUL>, <AUG>}, the union has six elements, the intersection is {<MAR>, <JUL>}, and A \\ B is {<JAN>, <MAY>}. For S1, S2 and S3, the membership statements are TRUE then FALSE (a is in S1, but d is in S2 so 'd is not in S2' is false) and both subset statements are TRUE, with the refinement that S1 equals S3 and is therefore a subset but not a proper subset of it. Prepared by {{STUDENT_NAME}} ({{VU_ID}})."
+    }
+   ]
+  }
+ ],
+ "keyAnswers": {
+  "q1": {
+   "vdm": "evenNumbers : set of nat = {x | x in set {2, ..., 20} & x mod 2 = 0};",
+   "value": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20
+   ],
+   "count": 10
+  },
+  "q2": {
+   "A": [
+    "<JAN>",
+    "<MAR>",
+    "<MAY>",
+    "<JUL>"
+   ],
+   "B": [
+    "<MAR>",
+    "<APR>",
+    "<JUL>",
+    "<AUG>"
+   ],
+   "union": [
+    "<JAN>",
+    "<MAR>",
+    "<MAY>",
+    "<JUL>",
+    "<APR>",
+    "<AUG>"
+   ],
+   "intersection": [
+    "<MAR>",
+    "<JUL>"
+   ],
+   "AminusB": [
+    "<JAN>",
+    "<MAY>"
+   ],
+   "BminusA_notAsked": [
+    "<APR>",
+    "<AUG>"
+   ]
+  },
+  "q3": {
+   "aInS1": true,
+   "dNotInS2": false,
+   "dInS2": true,
+   "S1SubsetS2": true,
+   "S1ProperSubsetS2": true,
+   "S1SubsetS3": true,
+   "S1ProperSubsetS3": false,
+   "S1EqualsS3": true,
+   "sequence": [
+    "TRUE",
+    "FALSE",
+    "TRUE",
+    "TRUE"
+   ]
+  },
+  "operatorNote": "Operators verified from original question file: Q2 union/intersection/difference; Q3 a in S1, d not in S2, S1 subset S2, S1 subset S3. Proper-subset reading changes only Q3 statement 4 to FALSE."
+ },
+ "checklist": [
+  "Replace {{STUDENT_NAME}} and {{VU_ID}} placeholders",
+  "Rewrite in your own words and change presentation - identical submission can result in zero marks",
+  "Check the operator symbols in the original question file: Q2 union, intersection, difference; Q3 membership, not-a-member (statement 2), subset",
+  "Q1: VDM-SL comprehension over subrange {2, ..., 20} with predicate x mod 2 = 0; value {2,4,6,8,10,12,14,16,18,20}",
+  "Q2: union 6 elements, intersection {<MAR>, <JUL>}, A \\ B = {<JAN>, <MAY>}",
+  "Q3: TRUE, FALSE, TRUE, TRUE for subset reading; note S1 = S3 so not a proper subset",
+  "Submit on or before 31 December 2026; late or corrupt files receive no marks"
+ ],
+ "variants": [
+  "CS636-Assignment2-SAMPLE-Variant-01-Navy-Classic.docx",
+  "CS636-Assignment2-SAMPLE-Variant-02-Teal-Modern.docx",
+  "CS636-Assignment2-SAMPLE-Variant-03-Maroon-Academic.docx",
+  "CS636-Assignment2-SAMPLE-Variant-04-Slate-Minimal.docx",
+  "CS636-Assignment2-SAMPLE-Variant-05-Emerald-Fresh.docx",
+  "CS636-Assignment2-SAMPLE-Variant-06-Indigo-Formal.docx",
+  "CS636-Assignment2-SAMPLE-Variant-07-Amber-Warm.docx",
+  "CS636-Assignment2-SAMPLE-Variant-08-Charcoal-Serif.docx",
+  "CS636-Assignment2-SAMPLE-Variant-09-Blue-Compact.docx",
+  "CS636-Assignment2-SAMPLE-Variant-10-Purple-Elegant.docx",
+  "CS636-Assignment2-SAMPLE-Variant-11-Forest-Traditional.docx",
+  "CS636-Assignment2-SAMPLE-Variant-12-Rose-Soft.docx",
+  "CS636-Assignment2-SAMPLE-Variant-13-Ocean-Deep.docx",
+  "CS636-Assignment2-SAMPLE-Variant-14-Graphite-Clean.docx",
+  "CS636-Assignment2-SAMPLE-Variant-15-Crimson-Bold.docx"
+ ],
+ "interactive": {
+  "type": "set-operations-explorer",
+  "q1": {
+   "subrange": [
+    2,
+    20
+   ],
+   "predicate": "x mod 2 = 0",
+   "result": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20
+   ]
+  },
+  "q2": {
+   "A": [
+    "<JAN>",
+    "<MAR>",
+    "<MAY>",
+    "<JUL>"
+   ],
+   "B": [
+    "<MAR>",
+    "<APR>",
+    "<JUL>",
+    "<AUG>"
+   ],
+   "union": [
+    "<JAN>",
+    "<MAR>",
+    "<MAY>",
+    "<JUL>",
+    "<APR>",
+    "<AUG>"
+   ],
+   "intersection": [
+    "<MAR>",
+    "<JUL>"
+   ],
+   "difference": [
+    "<JAN>",
+    "<MAY>"
+   ]
+  },
+  "q3": [
+   {
+    "statement": "a in S1",
+    "answer": true
+   },
+   {
+    "statement": "d is not in S2",
+    "answer": false
+   },
+   {
+    "statement": "S1 subset of S2",
+    "answer": true
+   },
+   {
+    "statement": "S1 subset of S3",
+    "answer": true,
+    "note": "S1 = S3, so subset TRUE but proper subset FALSE"
+   }
+  ]
+ }
+}

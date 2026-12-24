@@ -129,10 +129,11 @@ function makeSubstituteIdentity(studentName: string, vuid: string): SubstituteId
   const last4 = digits.length >= 4 ? digits.slice(-4) : '';
   return (text: string) =>
     text.replace(
-      /\{\{STUDENT_NAME\}\}|\{\{VU_ID_LAST4\}\}|\{\{VU_ID\}\}|\[Your Full Name\]|\[Your Name\]|\[Your VU Student ID\]|\[Your Student ID\]|BC123456789/g,
+      /\{\{STUDENT_NAME\}\}|\{\{Student Name\}\}|\{\{VU_ID_LAST4\}\}|\{\{VU_ID\}\}|\{\{VU ID\}\}|\[Your Full Name\]|\[Your Name\]|\[Your VU Student ID\]|\[Your Student ID\]|BC123456789/g,
       (token) => {
         switch (token) {
           case '{{STUDENT_NAME}}':
+          case '{{Student Name}}':
           case '[Your Full Name]':
           case '[Your Name]':
             return name || token;
@@ -2122,6 +2123,9 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     setShareFeedback('');
     setLastReset(null);
     setEditSavedAt('');
+    setFlowStep(1);
+    setDesignOptions([]);
+    setChosenDesign(0);
     let saved: Record<string, unknown> | null = null;
     try {
       const raw = window.localStorage.getItem(studioStorageKey(subject.code));
@@ -2184,6 +2188,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
       );
       /* Restored choices win over re-seeding for the current VU ID. */
       setSeededFor(normalizedVuid.length >= 5 ? normalizedVuid : '');
+      if (studentName.trim() && /^[A-Z]{2}[0-9]{9}$/.test(normalizedVuid)) setFlowStep(3);
     } else {
       resetSelectionDefaults(subject);
       setChecklistDone({});
@@ -2839,6 +2844,9 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     setDownloadDone('');
     setDownloadError('');
     setIdentityError('');
+    setFlowStep(1);
+    setDesignOptions([]);
+    setChosenDesign(0);
     /* Identity-derived seeded style goes too: back to the first variant
        and default design. Section order, edits and checklist stay. */
     resetSelectionDefaults(subject);
@@ -3079,8 +3087,8 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                 autoComplete="name"
                 maxLength={80}
                 value={studentName}
-                onChange={(event) => setStudentName(event.target.value)}
-                onKeyDown={(event) => { if (event.key === 'Enter' && flowStep === 1 && identityValid) { setDesignOptions(makeDesignOptions(10, subject.variants.length)); setFlowStep(2); } }}
+                onChange={(event) => { setStudentName(event.target.value); setIdentityError(''); }}
+                onKeyDown={(event) => { if (event.key === 'Enter' && flowStep === 1) { if (!identityValid) { requireIdentity(); return; } applySeededVariant(vuid); setDesignOptions(makeDesignOptions(10, subject.variants.length)); setChosenDesign(0); setFlowStep(2); window.scrollTo({ top: 0, behavior: 'smooth' }); } }}
                 placeholder="e.g. Ali Ahmed"
                 className={inputClass}
               />
@@ -3099,11 +3107,13 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                 spellCheck={false}
                 maxLength={20}
                 value={vuid}
-                onChange={(event) => setVuid(event.target.value.replace(/\s+/g, '').toUpperCase())}
+                onChange={(event) => { setVuid(event.target.value.replace(/\s+/g, '').toUpperCase()); setIdentityError(''); }}
+                onKeyDown={(event) => { if (event.key === 'Enter' && flowStep === 1) { if (!identityValid) { requireIdentity(); return; } applySeededVariant(vuid); setDesignOptions(makeDesignOptions(10, subject.variants.length)); setChosenDesign(0); setFlowStep(2); window.scrollTo({ top: 0, behavior: 'smooth' }); } }}
                 onBlur={(event) => {
                   const normalized = event.target.value.trim().toUpperCase();
                   setVuid(normalized);
-                  applySeededVariant(normalized);
+                  if (flowStep === 3) { if (normalized.length >= 5) setSeededFor(normalized); }
+                  else applySeededVariant(normalized);
                 }}
                 placeholder="e.g. BC123456789"
                 className={inputClass}
@@ -3144,6 +3154,9 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                 Continue <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </button>
             )}
+            {flowStep === 1 && identityError && (
+              <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm leading-relaxed text-red-900">{identityError}</p>
+            )}
             {flowStep === 3 && (
               <button type="button" onClick={() => setFlowStep(2)} className="min-h-[44px] text-sm font-bold text-[#1D4ED8] hover:underline">← Change design</button>
             )}
@@ -3178,7 +3191,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                 className="mt-4 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border-2 border-[#1D4ED8] bg-white px-4 py-3 text-base font-bold text-[#1D4ED8] hover:bg-[#1D4ED8]/5">
                 <Sparkles className="h-5 w-5" aria-hidden="true" /> Show 10 different designs
               </button>
-              <button type="button" onClick={() => { const sel = designOptions[chosenDesign]; if (sel) applySelection(sel); setFlowStep(3); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              <button type="button" onClick={() => { const sel = designOptions[chosenDesign]; if (sel) applySelection(sel); if (normalizedVuid.length >= 5) setSeededFor(normalizedVuid); setFlowStep(3); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                 className="mt-3 flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1D4ED8] px-4 py-3 text-lg font-bold text-white hover:bg-[#1E40AF]">
                 Continue <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -3188,7 +3201,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
           <div className={`mt-5 space-y-4 ${flowStep === 3 ? '' : 'hidden'}`}>
             <div className="space-y-3 rounded-2xl bg-slate-50 p-4">
               <button type="button" onClick={() => { shuffleVariant(); previewRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl border-2 border-[#1D4ED8] bg-white px-4 py-3 text-base font-bold text-[#1D4ED8] hover:bg-[#1D4ED8]/5">
-                <Sparkles className="h-5 w-5" aria-hidden="true" /> Change design
+                <Sparkles className="h-5 w-5" aria-hidden="true" /> Shuffle design
               </button>
               <p aria-live="polite" className="text-center text-sm text-slate-500">
                 Tap to try another look — the preview below updates.
@@ -3308,7 +3321,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
               </select>
               <p className="mt-1 text-sm text-slate-500">
                 Answers are the same in all 15 styles — edit the answers to make the file your own.
-                Your style is picked from your VU ID, or tap Change design above.
+                Your style is picked from your VU ID, or tap Shuffle design above.
               </p>
               {isCpp && (
                 <p className="mt-1 text-sm font-semibold text-slate-600">
