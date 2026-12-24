@@ -59,9 +59,10 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
   const midtermCourseCount = getMidtermCoursesGrouped().length;
 
   // Sitemap URL counts, computed live (never hardcoded):
-  // sitemap-main.xml = courses.length + 40 non-course pages (home, hub,
-  // static pages, 12 MCQ + 6 subjective studios, study-guides hub).
-  const mainSitemapCount = courses.length + 40;
+  // sitemap-main.xml = courses.length + 48 non-course pages (home, hub,
+  // static pages, 12 MCQ + 6 subjective studios, study-guides hub,
+  // assignments hub + 7 assignment studios).
+  const mainSitemapCount = courses.length + 48;
   const totalSitemapCount =
     mainSitemapCount + midtermPackCount + TOTAL_RESOURCES_FALLBACK + studyGuidesIndex.length;
 
@@ -130,6 +131,16 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
       id: 'assignment-guide',
       title: 'Assignments 2026 & Turnitin Guide',
       description: 'Solved templates, Dev-C++ boilerplate, 24-hour grace period rules, and Turnitin <19% originality checklists.',
+      icon: FileText,
+      iconBg: 'bg-emerald-50 text-emerald-700',
+      hoverBorder: 'hover:border-emerald-700',
+      hoverText: 'group-hover:text-emerald-700',
+      spotlight: 'rgba(16, 185, 129, 0.08)'
+    },
+    {
+      id: 'assignments',
+      title: 'Assignment Studios — Fall 2026 Assignment 2',
+      description: 'Guided studios for the current Assignment 2 subjects: understand the question, customize your own variant, and export your document.',
       icon: FileText,
       iconBg: 'bg-emerald-50 text-emerald-700',
       hoverBorder: 'hover:border-emerald-700',

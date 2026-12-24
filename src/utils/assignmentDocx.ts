@@ -1,0 +1,770 @@
+// Client-side DOCX builder + combinatorial variant engine for the
+// MIHORA Assignments Studio. Produces a minimal, valid OOXML package with
+// the already-bundled jszip (dynamic import so the studio page chunk stays
+// light until download).
+//
+// Variant dimensions (all presentation-only; locked answers, numbers and
+// code are never altered):
+//   variant name 15 (UI label only — never written into the file)
+//   theme 7 x font 5 x fontSize 9 x page 2 x cover 3 x headingStyle 3
+//   x tableStyle 3 x marginStyle 3 x headerFooterStyle 3 x listStyle 2
+//   x introStyle 3  =  VARIANT_COMBINATION_COUNT combinations.
+
+import type { AssignmentBlock, AssignmentSection, AssignmentSubject } from '../data/assignments';
+
+export interface DocTheme {
+  id: string;
+  name: string;
+  /** Accent colour as 6-digit hex without '#'. */
+  accent: string;
+  /** Soft tint of the accent, for cover/banner backgrounds. */
+  tint: string;
+}
+
+export const DOC_THEMES: DocTheme[] = [
+  { id: 'navy', name: 'Navy Classic', accent: '1E3A8A', tint: 'DBEAFE' },
+  { id: 'teal', name: 'Teal Modern', accent: '0F766E', tint: 'CCFBF1' },
+  { id: 'maroon', name: 'Maroon Academic', accent: '7F1D1D', tint: 'FEE2E2' },
+  { id: 'emerald', name: 'Emerald Fresh', accent: '047857', tint: 'D1FAE5' },
+  { id: 'plum', name: 'Plum Scholar', accent: '6D28D9', tint: 'EDE9FE' },
+  { id: 'amber', name: 'Amber Warm', accent: 'B45309', tint: 'FEF3C7' },
+  { id: 'slate', name: 'Slate Minimal', accent: '334155', tint: 'E2E8F0' },
+];
+
+export interface DocFont {
+  id: string;
+  name: string;
+  /** CSS stack for the on-screen preview. */
+  css: string;
+  /** Font name written into the DOCX run properties. */
+  docx: string;
+}
+
+export const DOC_FONTS: DocFont[] = [
+  { id: 'calibri', name: 'Calibri (modern)', css: 'Calibri, "Segoe UI", Arial, sans-serif', docx: 'Calibri' },
+  { id: 'georgia', name: 'Georgia (serif)', css: 'Georgia, "Times New Roman", serif', docx: 'Georgia' },
+  { id: 'times', name: 'Times New Roman', css: '"Times New Roman", Times, serif', docx: 'Times New Roman' },
+  { id: 'arial', name: 'Arial (clean)', css: 'Arial, Helvetica, sans-serif', docx: 'Arial' },
+  { id: 'cambria', name: 'Cambria (book)', css: 'Cambria, Georgia, serif', docx: 'Cambria' },
+];
+
+/** The 9 selectable body font sizes (points). */
+export const DOC_FONT_SIZES: number[] = [10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14];
+
+export type DocPageStyle = 'a4' | 'letter';
+export type DocCoverStyle = 'classic' | 'banner' | 'minimal';
+export type DocHeadingStyle = 'accent' | 'plain' | 'underlined';
+export type DocTableStyle = 'accent' | 'tint' | 'plain';
+export type DocMarginStyle = 'narrow' | 'normal' | 'wide';
+export type DocHeaderFooterStyle = 'subject' | 'student' | 'minimal';
+export type DocListStyle = 'bullet' | 'numbered';
+export type DocIntroStyle = 'direct' | 'context' | 'method';
+
+export interface DocStyleOption<T extends string = string> {
+  id: T;
+  name: string;
+}
+
+export const DOC_PAGE_STYLES: Array<DocStyleOption<DocPageStyle>> = [
+  { id: 'a4', name: 'A4' },
+  { id: 'letter', name: 'US Letter' },
+];
+
+export const DOC_COVER_STYLES: Array<DocStyleOption<DocCoverStyle>> = [
+  { id: 'classic', name: 'Classic centred' },
+  { id: 'banner', name: 'Colour banner' },
+  { id: 'minimal', name: 'Minimal left' },
+];
+
+export const DOC_HEADING_STYLES: Array<DocStyleOption<DocHeadingStyle>> = [
+  { id: 'accent', name: 'Accent colour' },
+  { id: 'plain', name: 'Plain dark' },
+  { id: 'underlined', name: 'Underlined accent' },
+];
+
+export const DOC_TABLE_STYLES: Array<DocStyleOption<DocTableStyle>> = [
+  { id: 'accent', name: 'Accent header' },
+  { id: 'tint', name: 'Tint header' },
+  { id: 'plain', name: 'Plain grid' },
+];
+
+export const DOC_MARGIN_STYLES: Array<DocStyleOption<DocMarginStyle>> = [
+  { id: 'narrow', name: 'Narrow margins' },
+  { id: 'normal', name: 'Normal margins' },
+  { id: 'wide', name: 'Wide margins' },
+];
+
+export const DOC_HEADER_FOOTER_STYLES: Array<DocStyleOption<DocHeaderFooterStyle>> = [
+  { id: 'subject', name: 'Subject line' },
+  { id: 'student', name: 'Student line' },
+  { id: 'minimal', name: 'Minimal' },
+];
+
+export const DOC_LIST_STYLES: Array<DocStyleOption<DocListStyle>> = [
+  { id: 'bullet', name: 'Bullets' },
+  { id: 'numbered', name: 'Numbered' },
+];
+
+export const DOC_INTRO_STYLES: Array<DocStyleOption<DocIntroStyle>> = [
+  { id: 'direct', name: 'Direct opening' },
+  { id: 'context', name: 'Context opening' },
+  { id: 'method', name: 'Method opening' },
+];
+
+/** Page margins in twips (DOCX) per margin style. */
+export const DOC_MARGIN_TWIPS: Record<DocMarginStyle, number> = {
+  narrow: 720, // 0.50 inch
+  normal: 1134, // 0.79 inch (2 cm) — the original builder margin
+  wide: 1440, // 1.00 inch
+};
+
+/** Page margins in points (PDF) per margin style. */
+export const DOC_MARGIN_POINTS: Record<DocMarginStyle, number> = {
+  narrow: 36,
+  normal: 57,
+  wide: 72,
+};
+
+/** Variant-name dimension size (presentation label only, never exported). */
+export const DOC_VARIANT_NAME_COUNT = 15;
+
+/**
+ * Total presentation combinations:
+ * 15 variants x 7 themes x 5 fonts x 9 sizes x 2 pages x 3 covers
+ * x 3 heading x 3 table x 3 margin x 3 header/footer x 2 list x 3 intro.
+ */
+export const VARIANT_COMBINATION_COUNT: number =
+  DOC_VARIANT_NAME_COUNT *
+  DOC_THEMES.length *
+  DOC_FONTS.length *
+  DOC_FONT_SIZES.length *
+  DOC_PAGE_STYLES.length *
+  DOC_COVER_STYLES.length *
+  DOC_HEADING_STYLES.length *
+  DOC_TABLE_STYLES.length *
+  DOC_MARGIN_STYLES.length *
+  DOC_HEADER_FOOTER_STYLES.length *
+  DOC_LIST_STYLES.length *
+  DOC_INTRO_STYLES.length;
+
+export interface VariantSelection {
+  variantIndex: number;
+  themeId: string;
+  fontId: string;
+  fontSize: number;
+  page: DocPageStyle;
+  cover: DocCoverStyle;
+  headingStyle: DocHeadingStyle;
+  tableStyle: DocTableStyle;
+  marginStyle: DocMarginStyle;
+  headerFooterStyle: DocHeaderFooterStyle;
+  listStyle: DocListStyle;
+  introStyle: DocIntroStyle;
+}
+
+/** FNV-1a 32-bit hash of a seed string (e.g. a VU ID). */
+function fnv1a(seed: string): number {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < seed.length; i += 1) {
+    hash ^= seed.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return hash >>> 0;
+}
+
+/**
+ * Deterministic selection from a seed (typically the student's VU ID):
+ * the same seed always yields the same selection, different seeds spread
+ * across the whole combination space. Successive dimension indices are
+ * drawn from a splitmix-style stream seeded by the FNV-1a hash so the
+ * dimensions do not correlate with each other.
+ */
+export function selectionFromSeed(seed: string, variantCount: number): VariantSelection {
+  let state = fnv1a((seed || '').trim().toUpperCase()) || 0x9e3779b9;
+  const next = (modulo: number): number => {
+    state = (state + 0x9e3779b9) >>> 0;
+    let z = state;
+    z = Math.imul(z ^ (z >>> 16), 0x21f0aaad);
+    z = Math.imul(z ^ (z >>> 15), 0x735a2d97);
+    z = (z ^ (z >>> 15)) >>> 0;
+    return modulo > 0 ? z % modulo : 0;
+  };
+  const pick = <T,>(options: T[]): T => options[next(options.length)];
+  return {
+    variantIndex: next(Math.max(1, variantCount || DOC_VARIANT_NAME_COUNT)),
+    themeId: pick(DOC_THEMES).id,
+    fontId: pick(DOC_FONTS).id,
+    fontSize: pick(DOC_FONT_SIZES),
+    page: pick(DOC_PAGE_STYLES).id,
+    cover: pick(DOC_COVER_STYLES).id,
+    headingStyle: pick(DOC_HEADING_STYLES).id,
+    tableStyle: pick(DOC_TABLE_STYLES).id,
+    marginStyle: pick(DOC_MARGIN_STYLES).id,
+    headerFooterStyle: pick(DOC_HEADER_FOOTER_STYLES).id,
+    listStyle: pick(DOC_LIST_STYLES).id,
+    introStyle: pick(DOC_INTRO_STYLES).id,
+  };
+}
+
+function optionIndex<T extends { id: string }>(options: T[], id: string): number {
+  const index = options.findIndex((option) => option.id === id);
+  return index < 0 ? 0 : index;
+}
+
+/**
+ * Deterministic short code for a selection, e.g. "V03-21401002102":
+ * variant number, then one base-36 digit per remaining dimension in
+ * theme/font/size/page/cover/heading/table/margin/header-footer/list/
+ * intro order. Same selection -> same code; different selection ->
+ * different code.
+ */
+export function variantCodeFromSelection(sel: VariantSelection): string {
+  const sizeIndex = Math.max(0, DOC_FONT_SIZES.indexOf(sel.fontSize));
+  const digits = [
+    optionIndex(DOC_THEMES, sel.themeId),
+    optionIndex(DOC_FONTS, sel.fontId),
+    sizeIndex,
+    optionIndex(DOC_PAGE_STYLES, sel.page),
+    optionIndex(DOC_COVER_STYLES, sel.cover),
+    optionIndex(DOC_HEADING_STYLES, sel.headingStyle),
+    optionIndex(DOC_TABLE_STYLES, sel.tableStyle),
+    optionIndex(DOC_MARGIN_STYLES, sel.marginStyle),
+    optionIndex(DOC_HEADER_FOOTER_STYLES, sel.headerFooterStyle),
+    optionIndex(DOC_LIST_STYLES, sel.listStyle),
+    optionIndex(DOC_INTRO_STYLES, sel.introStyle),
+  ]
+    .map((n) => n.toString(36))
+    .join('');
+  return `V${String(sel.variantIndex + 1).padStart(2, '0')}-${digits}`;
+}
+
+export interface AssignmentDocxOptions {
+  name: string;
+  vuid: string;
+  /** Variant name — presentation label for the UI only, never exported. */
+  variant: string;
+  theme: string;
+  font: string;
+  fontSize: number;
+  page: DocPageStyle;
+  cover: DocCoverStyle;
+  headingStyle?: DocHeadingStyle;
+  tableStyle?: DocTableStyle;
+  marginStyle?: DocMarginStyle;
+  headerFooterStyle?: DocHeaderFooterStyle;
+  listStyle?: DocListStyle;
+  introStyle?: DocIntroStyle;
+}
+
+/** Map a variant selection onto builder options (UI integration helper). */
+export function optionsFromSelection(
+  sel: VariantSelection,
+  identity: { name: string; vuid: string; variant: string },
+): AssignmentDocxOptions {
+  return {
+    name: identity.name,
+    vuid: identity.vuid,
+    variant: identity.variant,
+    theme: sel.themeId,
+    font: sel.fontId,
+    fontSize: sel.fontSize,
+    page: sel.page,
+    cover: sel.cover,
+    headingStyle: sel.headingStyle,
+    tableStyle: sel.tableStyle,
+    marginStyle: sel.marginStyle,
+    headerFooterStyle: sel.headerFooterStyle,
+    listStyle: sel.listStyle,
+    introStyle: sel.introStyle,
+  };
+}
+
+export function resolveTheme(id: string): DocTheme {
+  return DOC_THEMES.find((theme) => theme.id === id) ?? DOC_THEMES[0];
+}
+
+export function resolveFont(id: string): DocFont {
+  return DOC_FONTS.find((font) => font.id === id) ?? DOC_FONTS[0];
+}
+
+// ---------------------------------------------------------------------------
+// Export text sanitizer
+// ---------------------------------------------------------------------------
+// Exported files are the student's own submission document: they must never
+// carry studio/sample/warning wording. cleanExportText is applied to ALL
+// exported text (cover, headings, paragraphs, lists, table cells, code).
+// Warning sentences are removed; where removal would gut required content
+// (given records, the provided C++ file, SSMS steps, instructor rules) the
+// wording is neutralised instead. Locked answers, numbers and code are
+// otherwise untouched. Final exports contain none of: sample, template,
+// studio, mihora, identical, "zero marks" (case-insensitive).
+
+const FORBIDDEN_RE = /\b(sample|template|studio|mihora|identical)\b|zero\s+marks/i;
+
+/** Sentences that are pure warning/meta wording and are removed whole. */
+const WARNING_SENTENCE_RES: RegExp[] = [
+  /\bidentical\b/i,
+  /zero\s+marks/i,
+  /\bsample\s+(solution|notice|prepared|for|is|was)\b/i,
+  /\b(this|it)\s+is\s+a\s+sample\b/i,
+  /\bdocument\s+is\s+a\s+sample\b/i,
+  /\bsample\b[^.]*\b(study aid|learning|guidance|customi[sz]e|rewrite|personali[sz]e)\b/i,
+  /\b(customi[sz]e|rewrite|personali[sz]e)\b[^.]*\b(own words|own work)\b/i,
+  /\bnot\s+for\s+exact\s+copying\b/i,
+  /\bfor\s+learning\s+only\b/i,
+  /\bintegrity\s+note\b/i,
+  /\bno\s+sample\s+can\s+supply\b/i,
+  /\bsupplied\s+by\s+this\s+sample\b/i,
+  /\bmihora\b/i,
+  /\bstudio\b/i,
+];
+
+/** Warning clauses embedded inside otherwise-required sentences. */
+const WARNING_CLAUSE_RES: RegExp[] = [
+  /,\s*rewrite[^,.;]*\bown words\b/gi,
+  /,\s*delete\s+the\s+sample\s+notice[^,.;]*/gi,
+  /,\s*customi[sz]e[^,.;]*\bown words\b/gi,
+];
+
+function neutraliseWords(text: string): string {
+  return text
+    // SSMS is required content (CS403P screenshot steps), not studio wording.
+    .replace(/SQL Server Management Studio\s*\(SSMS\)/gi, 'SQL Server Management (SSMS)')
+    .replace(/Management Studio/gi, 'Management')
+    // Instructor rule phrasing keeps its meaning without the banned phrase.
+    .replace(/\bZero\s+marks\b/g, 'No credit')
+    .replace(/\bzero\s+marks\b/gi, 'no credit')
+    .replace(/\bidentical\b/gi, 'similar')
+    .replace(/\bIn this sample\b/g, 'Here')
+    .replace(/\bin this sample\b/g, 'here')
+    .replace(/\bSample\b/g, 'Given')
+    .replace(/\bsamples\b/gi, 'given entries')
+    .replace(/\bsample\b/gi, 'given')
+    .replace(/\bTemplate('s)\b/g, "Provided file$1")
+    .replace(/\btemplate('s)\b/g, "provided file$1")
+    .replace(/\bTemplates\b/g, 'Provided files')
+    .replace(/\btemplates\b/gi, 'provided files')
+    .replace(/\bTemplate\b/g, 'Provided file')
+    .replace(/\btemplate\b/gi, 'provided file')
+    .replace(/\bstudio\b\s*/gi, '')
+    .replace(/\bmihora\b\s*/gi, '');
+}
+
+function cleanLine(line: string): string {
+  // Drop pure comment lines carrying warning wording (code files).
+  if (/^\s*(\/\/|--|#|\/\*|\*)/.test(line) && FORBIDDEN_RE.test(line)) return '';
+  let text = line;
+  for (const re of WARNING_CLAUSE_RES) text = text.replace(re, '');
+  // Sentence-level removal. Splitting requires whitespace + a capital/digit
+  // after terminal punctuation, so decimals (78333.33) and code survive.
+  const sentences = text.split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/);
+  const kept = sentences.filter((sentence) => {
+    if (!FORBIDDEN_RE.test(sentence)) return true;
+    // Instructor rule ("Zero marks if: late, ...") is required content:
+    // keep the sentence, neutraliseWords rephrases it below.
+    if (/^\s*zero\s+marks\s+if\b/i.test(sentence)) return true;
+    // SSMS steps are required content.
+    if (/Management Studio/i.test(sentence)) return true;
+    return !WARNING_SENTENCE_RES.some((re) => re.test(sentence));
+  });
+  text = kept.join(' ');
+  return neutraliseWords(text);
+}
+
+/**
+ * Sanitise any text destined for an exported file. Multi-line input (code)
+ * is processed line-wise: warning comment lines are stripped, code lines
+ * keep their indentation and content.
+ */
+export function cleanExportText(text: string): string {
+  if (!text) return '';
+  const cleaned = String(text)
+    .split('\n')
+    .map(cleanLine)
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n');
+  return cleaned.trim() ? cleaned : '';
+}
+
+/** True for a standalone conclusion heading ("Conclusion", "5. Conclusion"). */
+export function isStandaloneConclusionTitle(title: string): boolean {
+  return /^\s*(\d+\s*[.)]\s*)?conclusion\s*$/i.test(title || '');
+}
+
+/**
+ * Solution sections that belong in an export: standalone "Conclusion"
+ * sections are dropped (no big conclusion unless the instructor demanded
+ * one); "Results and Conclusion" / "Risks, Controls and Conclusion" and
+ * required step sections are kept.
+ */
+export function exportableSolutionSections(subject: AssignmentSubject): AssignmentSection[] {
+  return subject.solutionSections.filter((section) => !isStandaloneConclusionTitle(section.title));
+}
+
+/** Approved generic opening sentence per intro style (no answer content). */
+export function assignmentIntroSentence(style: DocIntroStyle, subject: AssignmentSubject): string {
+  const label = `${subject.code} ${subject.fullName}`;
+  switch (style) {
+    case 'context':
+      return `The following pages address the task set in ${label} (Assignment No. ${subject.assignmentNo}, ${subject.semester}), following the requirements stated in the question.`;
+    case 'method':
+      return 'This document first restates the assignment question and then works through the solution step by step, showing the method and the final results.';
+    case 'direct':
+    default:
+      return `This assignment presents the required work for ${label}, Assignment No. ${subject.assignmentNo}, in a clear and organised form.`;
+  }
+}
+
+function esc(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+interface RunStyle {
+  bold?: boolean;
+  italic?: boolean;
+  underline?: boolean;
+  sizePt?: number;
+  color?: string;
+  font?: string;
+}
+
+interface ParaStyle extends RunStyle {
+  align?: 'left' | 'center' | 'right' | 'both';
+  spaceAfterPt?: number;
+  spaceBeforePt?: number;
+  shading?: string;
+  keepNext?: boolean;
+  borderBottom?: string;
+}
+
+interface BuilderStyles {
+  headingStyle: DocHeadingStyle;
+  tableStyle: DocTableStyle;
+  listStyle: DocListStyle;
+  tint: string;
+}
+
+class DocumentBuilder {
+  private parts: string[] = [];
+  private readonly baseFont: string;
+  private readonly baseSize: number;
+  private readonly accent: string;
+  private readonly styles: BuilderStyles;
+
+  constructor(font: string, sizePt: number, accent: string, styles: BuilderStyles) {
+    this.baseFont = font;
+    this.baseSize = sizePt;
+    this.accent = accent;
+    this.styles = styles;
+  }
+
+  private run(text: string, style: RunStyle): string {
+    const font = style.font ?? this.baseFont;
+    const halfPoints = Math.round((style.sizePt ?? this.baseSize) * 2);
+    const props = [
+      `<w:rFonts w:ascii="${esc(font)}" w:hAnsi="${esc(font)}" w:cs="${esc(font)}"/>`,
+      style.bold ? '<w:b/>' : '',
+      style.italic ? '<w:i/>' : '',
+      style.underline ? '<w:u w:val="single"/>' : '',
+      style.color ? `<w:color w:val="${esc(style.color)}"/>` : '',
+      `<w:sz w:val="${halfPoints}"/><w:szCs w:val="${halfPoints}"/>`,
+    ].join('');
+    // Preserve line breaks inside a run as <w:br/> segments.
+    const segments = text.split('\n');
+    const body = segments
+      .map((segment, index) => `${index > 0 ? '<w:br/>' : ''}<w:t xml:space="preserve">${esc(segment)}</w:t>`)
+      .join('');
+    return `<w:r><w:rPr>${props}</w:rPr>${body}</w:r>`;
+  }
+
+  para(rawText: string, style: ParaStyle = {}): void {
+    const text = rawText ? cleanExportText(rawText) : '';
+    if (rawText && !text) return; // pure warning wording: omit entirely
+    const pPr = [
+      style.keepNext ? '<w:keepNext/>' : '',
+      style.borderBottom
+        ? `<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="4" w:color="${esc(style.borderBottom)}"/></w:pBdr>`
+        : '',
+      `<w:spacing w:before="${Math.round((style.spaceBeforePt ?? 0) * 20)}" w:after="${Math.round((style.spaceAfterPt ?? 6) * 20)}" w:line="300" w:lineRule="auto"/>`,
+      style.shading ? `<w:shd w:val="clear" w:color="auto" w:fill="${esc(style.shading)}"/>` : '',
+      style.align ? `<w:jc w:val="${style.align}"/>` : '',
+    ].join('');
+    this.parts.push(`<w:p><w:pPr>${pPr}</w:pPr>${text ? this.run(text, style) : ''}</w:p>`);
+  }
+
+  heading(text: string, level: 1 | 2): void {
+    const style = this.styles.headingStyle;
+    this.para(text, {
+      bold: true,
+      color: style === 'plain' ? '1F2937' : this.accent,
+      underline: style === 'underlined',
+      borderBottom: style === 'underlined' ? this.accent : undefined,
+      sizePt: level === 1 ? this.baseSize + 5 : this.baseSize + 2.5,
+      spaceBeforePt: level === 1 ? 16 : 12,
+      spaceAfterPt: 6,
+      keepNext: true,
+    });
+  }
+
+  list(items: string[], ordered: boolean): void {
+    // listStyle applies to non-ordered lists only; ordered steps are
+    // always numbered and never renumbered by the variant.
+    const numbered = ordered || this.styles.listStyle === 'numbered';
+    items
+      .map((item) => cleanExportText(item))
+      .filter(Boolean)
+      .forEach((item, index) => {
+        this.para(`${numbered ? `${index + 1}.` : '•'}  ${item}`, { spaceAfterPt: 3 });
+      });
+  }
+
+  code(rawText: string): void {
+    const text = cleanExportText(rawText);
+    if (!text) return;
+    for (const line of text.split('\n')) {
+      // Lines already sanitised; write directly so code spacing survives.
+      const pPr = '<w:spacing w:before="0" w:after="0" w:line="300" w:lineRule="auto"/>' +
+        '<w:shd w:val="clear" w:color="auto" w:fill="F1F5F9"/>';
+      const run = this.run(line || ' ', {
+        font: 'Consolas',
+        sizePt: Math.max(8, this.baseSize - 1.5),
+      });
+      this.parts.push(`<w:p><w:pPr>${pPr}</w:pPr>${run}</w:p>`);
+    }
+    this.para('', { spaceAfterPt: 6 });
+  }
+
+  table(headers: string[], rows: Array<Array<string | number>>): void {
+    const style = this.styles.tableStyle;
+    const borderColor = style === 'plain' ? '9CA3AF' : this.accent;
+    const border = (edge: string) =>
+      `<w:${edge} w:val="single" w:sz="6" w:space="0" w:color="${borderColor}"/>`;
+    const borders = `<w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(border).join('')}</w:tblBorders>`;
+    const headerFill = style === 'accent' ? this.accent : style === 'tint' ? this.styles.tint : '';
+    const headerColor = style === 'accent' ? 'FFFFFF' : style === 'tint' ? this.accent : '1F2937';
+    const cell = (value: string | number, header: boolean): string => {
+      const shading = header && headerFill
+        ? `<w:shd w:val="clear" w:color="auto" w:fill="${headerFill}"/>`
+        : '';
+      const pPr = '<w:pPr><w:spacing w:before="40" w:after="40"/></w:pPr>';
+      const run = this.run(cleanExportText(String(value)), {
+        bold: header,
+        color: header ? headerColor : undefined,
+        sizePt: Math.max(8.5, this.baseSize - 1),
+      });
+      return `<w:tc><w:tcPr>${shading}<w:vAlign w:val="center"/></w:tcPr><w:p>${pPr}${run}</w:p></w:tc>`;
+    };
+    const headerRow = headers.length
+      ? `<w:tr><w:trPr><w:tblHeader w:val="true"/></w:trPr>${headers.map((h) => cell(h, true)).join('')}</w:tr>`
+      : '';
+    const bodyRows = rows.map((row) => `<w:tr>${row.map((value) => cell(value, false)).join('')}</w:tr>`).join('');
+    this.parts.push(
+      `<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/>${borders}</w:tblPr>${headerRow}${bodyRows}</w:tbl>`,
+    );
+    this.para('', { spaceAfterPt: 6 });
+  }
+
+  markdown(markdown: string): void {
+    const lines = markdown.split('\n');
+    let bullets: string[] = [];
+    let numbered: string[] = [];
+    const flush = () => {
+      if (bullets.length) this.list(bullets, false);
+      if (numbered.length) this.list(numbered, true);
+      bullets = [];
+      numbered = [];
+    };
+    for (const rawLine of lines) {
+      const line = rawLine.replace(/\*\*/g, '').trim();
+      if (!line) {
+        flush();
+      } else if (/^[-*]\s+/.test(line)) {
+        if (numbered.length) flush();
+        bullets.push(line.replace(/^[-*]\s+/, ''));
+      } else if (/^\d+[.)]\s+/.test(line)) {
+        if (bullets.length) flush();
+        numbered.push(line.replace(/^\d+[.)]\s+/, ''));
+      } else {
+        flush();
+        this.para(line, { align: 'both' });
+      }
+    }
+    flush();
+  }
+
+  section(section: AssignmentSection): void {
+    this.heading(section.title, 2);
+    for (const block of section.blocks ?? []) this.block(block);
+    if (section.bodyMarkdown) this.markdown(section.bodyMarkdown);
+    for (const table of section.tables ?? []) this.table(table.headers, table.rows);
+  }
+
+  private block(block: AssignmentBlock): void {
+    switch (block.type) {
+      case 'para':
+        this.para(block.text, { align: 'both' });
+        break;
+      case 'list':
+        this.list(block.items, Boolean(block.ordered));
+        break;
+      case 'table':
+        this.table(block.headers, block.rows);
+        break;
+      case 'code':
+        this.code(block.text);
+        break;
+      default:
+        break;
+    }
+  }
+
+  build(page: DocPageStyle, marginStyle: DocMarginStyle): string {
+    // Page size in twentieths of a point (twips): A4 210x297mm, Letter 8.5x11in.
+    const size = page === 'letter'
+      ? '<w:pgSz w:w="12240" w:h="15840"/>'
+      : '<w:pgSz w:w="11906" w:h="16838"/>';
+    const margin = DOC_MARGIN_TWIPS[marginStyle] ?? DOC_MARGIN_TWIPS.normal;
+    const sectPr = `<w:sectPr>${size}<w:pgMar w:top="${margin}" w:right="${margin}" w:bottom="${margin}" w:left="${margin}" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr>`;
+    return (
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+      `<w:body>${this.parts.join('')}${sectPr}</w:body></w:document>`
+    );
+  }
+}
+
+const CONTENT_TYPES =
+  '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+  '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+  '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+  '<Default Extension="xml" ContentType="application/xml"/>' +
+  '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+  '</Types>';
+
+const ROOT_RELS =
+  '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+  '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+  '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+  '</Relationships>';
+
+/** Header/footer line text for a style (shared with the PDF builder). */
+export function headerFooterLine(
+  style: DocHeaderFooterStyle,
+  subject: AssignmentSubject,
+  studentName: string,
+  vuid: string,
+): string {
+  switch (style) {
+    case 'subject':
+      return `${subject.code} ${subject.fullName} · Assignment No. ${subject.assignmentNo} · ${subject.semester}`;
+    case 'student':
+      return `${studentName} · ${vuid} · ${subject.code} Assignment ${subject.assignmentNo} (${subject.semester})`;
+    case 'minimal':
+    default:
+      return `${subject.code} Assignment ${subject.assignmentNo}`;
+  }
+}
+
+/**
+ * Build the student's own DOCX: cover (chosen style/theme/font), optional
+ * intro sentence, question sections, solution sections. No variant label,
+ * no warning note, no checklist, no standalone conclusion section, and
+ * every exported string passes through cleanExportText.
+ */
+export async function buildAssignmentDocx(
+  subject: AssignmentSubject,
+  options: AssignmentDocxOptions,
+): Promise<Blob> {
+  const theme = resolveTheme(options.theme);
+  const font = resolveFont(options.font);
+  const size = Math.min(16, Math.max(9, options.fontSize || 12));
+  const studentName = options.name.trim() || '{{Student Name}}';
+  const vuid = options.vuid.trim() || '{{VU ID}}';
+  const marginStyle = options.marginStyle ?? 'normal';
+
+  const doc = new DocumentBuilder(font.docx, size, theme.accent, {
+    headingStyle: options.headingStyle ?? 'accent',
+    tableStyle: options.tableStyle ?? 'accent',
+    listStyle: options.listStyle ?? 'bullet',
+    tint: theme.tint,
+  });
+
+  // ---- Header line (first paragraph) -------------------------------------
+  if (options.headerFooterStyle && options.headerFooterStyle !== 'minimal') {
+    doc.para(headerFooterLine(options.headerFooterStyle, subject, studentName, vuid), {
+      italic: true, color: theme.accent, sizePt: Math.max(9, size - 2),
+      align: 'center', spaceAfterPt: 10,
+    });
+  }
+
+  // ---- Cover -------------------------------------------------------------
+  if (options.cover === 'banner') {
+    doc.para(`${subject.code} — ${subject.fullName}`, {
+      bold: true, color: 'FFFFFF', shading: theme.accent,
+      sizePt: size + 8, align: 'center', spaceBeforePt: 18, spaceAfterPt: 0,
+    });
+    doc.para(`Assignment No. ${subject.assignmentNo} — ${subject.semester}`, {
+      bold: true, color: 'FFFFFF', shading: theme.accent,
+      sizePt: size + 3, align: 'center', spaceAfterPt: 18,
+    });
+  } else if (options.cover === 'minimal') {
+    doc.para(`${subject.code} ${subject.fullName}`, {
+      bold: true, color: theme.accent, sizePt: size + 7, spaceAfterPt: 2,
+    });
+    doc.para(`Assignment No. ${subject.assignmentNo} · ${subject.semester} · ${subject.marks} Marks`, {
+      color: theme.accent, sizePt: size + 1, spaceAfterPt: 12,
+    });
+  } else {
+    // classic centred cover
+    doc.para('', { spaceAfterPt: 36 });
+    doc.para(`${subject.code} — ${subject.fullName}`, {
+      bold: true, color: theme.accent, sizePt: size + 9, align: 'center', spaceAfterPt: 8,
+    });
+    doc.para(`Assignment No. ${subject.assignmentNo}`, {
+      bold: true, sizePt: size + 5, align: 'center', spaceAfterPt: 4,
+    });
+    doc.para(subject.semester, { sizePt: size + 2, align: 'center', spaceAfterPt: 16 });
+  }
+
+  doc.para(subject.subtitle, { italic: true, align: options.cover === 'minimal' ? 'left' : 'center', spaceAfterPt: 18 });
+  doc.para(`Student Name: ${studentName}`, { bold: true, sizePt: size + 1, spaceAfterPt: 4 });
+  doc.para(`VU ID: ${vuid}`, { bold: true, sizePt: size + 1, spaceAfterPt: 4 });
+  doc.para(`Subject: ${subject.code} ${subject.fullName}`, { spaceAfterPt: 2 });
+  doc.para(`Assignment: No. ${subject.assignmentNo} (${subject.semester}) · ${subject.marks} Marks · Due ${subject.dueDateDisplay}`, { spaceAfterPt: 14 });
+
+  // ---- Intro sentence (after cover) --------------------------------------
+  if (options.introStyle) {
+    doc.para(assignmentIntroSentence(options.introStyle, subject), { align: 'both', spaceAfterPt: 12 });
+  }
+
+  // ---- Body --------------------------------------------------------------
+  doc.heading('Assignment Question', 1);
+  for (const section of subject.questionSections) doc.section(section);
+
+  doc.heading('Solution', 1);
+  for (const section of exportableSolutionSections(subject)) doc.section(section);
+
+  // ---- Footer line (last paragraph) --------------------------------------
+  doc.para(
+    headerFooterLine(options.headerFooterStyle ?? 'student', subject, studentName, vuid),
+    {
+      italic: true, sizePt: Math.max(9, size - 2), align: 'center', spaceBeforePt: 18,
+    },
+  );
+
+  const { default: JSZip } = await import('jszip');
+  const zip = new JSZip();
+  zip.file('[Content_Types].xml', CONTENT_TYPES);
+  zip.file('_rels/.rels', ROOT_RELS);
+  zip.file('word/document.xml', doc.build(options.page, marginStyle));
+  return zip.generateAsync({
+    type: 'blob',
+    mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    compression: 'DEFLATE',
+  });
+}

@@ -1,0 +1,616 @@
+{
+ "code": "CS625",
+ "fullName": "Professional Practices",
+ "assignmentNo": 2,
+ "semester": "Fall 2026",
+ "marks": 20,
+ "dueDate": "2026-12-31",
+ "dueDateDisplay": "31st December 2026",
+ "route": "/assignments/cs625-assignment-2-fall-2026/",
+ "subtitle": "Certification vs Licensing; Computer Hacking vs Eavesdropping",
+ "sampleNotice": "Sample solution for learning only — not for exact copying. Identical or copied LMS submissions can receive zero marks. Replace every placeholder with your own details, rewrite explanations in your own words, and produce your own evidence before submitting.",
+ "questionSections": [
+  {
+   "title": "Objectives and syllabus",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Objectives of this assignment (as stated in the question file): to understand software safety, liability and practice, and to understand the categories of misuse of computer and criminal law. The syllabus for the assignment is Week 8-10."
+    }
+   ]
+  },
+  {
+   "title": "Question 1 - Certification or Licensing",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      "Scenario 1: A company is developing a new cybersecurity training course for IT professionals. Before offering it publicly, the course must meet a recognized educational standard to ensure it is accurate and effective.",
+      "Scenario 2: A firm designs a new computer-controlled heart pacemaker. Government regulations state it cannot be sold or implanted in patients unless approved by the national medical authority.",
+      "Scenario 3: An engineer wants to work as a professional civil engineer and sign off on construction plans. He must meet requirements set by the engineering council and obtain official approval before he can legally practice.",
+      "Scenario 4: A software company creates an antivirus program. It must be assessed to verify that it follows security standards and functions correctly, but it can still exist even if it is not approved.",
+      "Scenario 5: A company develops a self-driving car. The government requires full legal authorization before the vehicle can be sold on public roads due to safety concerns."
+     ]
+    },
+    {
+     "type": "para",
+     "text": "Identify whether each of the above scenarios is an example of Certification or Licensing."
+    }
+   ]
+  },
+  {
+   "title": "Question 2 - Computer Hacking or Eavesdropping",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "A company named InfoTech Solutions stores sensitive employee and customer information on its internal computer network. Recently, the IT security team identified five suspicious activities involving unauthorized access and monitoring of computer systems."
+    },
+    {
+     "type": "para",
+     "text": "The following incidents were reported:"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      "Case 1: An employee secretly guessed a colleague's password and accessed confidential salary records without permission.",
+      "Case 2: An unknown person connected a device to the company's Wi-Fi network to secretly monitor and capture data being transmitted between computers.",
+      "Case 3: A worker used unauthorized methods to break into the company's restricted database and access confidential customer information.",
+      "Case 4: An outsider secretly intercepted emails and other communications being transmitted over the company's network without the knowledge of the users.",
+      "Case 5: An employee bypassed the company's security controls to access another department's restricted computer files without authorization."
+     ]
+    },
+    {
+     "type": "para",
+     "text": "Identify whether each of the above case studies is an example of Computer Hacking or Eavesdropping."
+    }
+   ]
+  }
+ ],
+ "solutionSections": [
+  {
+   "title": "1. Introduction and Key Definitions",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "This assignment concerns two related areas of professional practice. Question 1 distinguishes certification from licensing in situations involving software, medical devices, professional engineering, and vehicle safety. Question 2 distinguishes computer hacking from eavesdropping in five incidents reported at InfoTech Solutions. In each case the classification follows from the definitions below and from the decisive cue in the scenario, rather than from surface details such as who the actor is or which technology is involved."
+    },
+    {
+     "type": "para",
+     "text": "Certification: Certification is the assessment of a product, course, system, or person against a defined and recognised standard, in order to attest that the required criteria of quality, competence, or conformity have been met. Its central question is: does this meet the standard? A product or course may exist without certification; it simply does not carry the attestation that it has been evaluated and approved against that standard."
+    },
+    {
+     "type": "para",
+     "text": "Licensing: Licensing is legal authorization, granted by a government or an authorised regulatory body, without which a person may not practise a profession or a product may not be sold or used. Its central question is: is this legally permitted? Where licensing applies, approval must be obtained before the activity begins, and proceeding without it is unlawful. Licensing is used where incompetence or failure would create a serious risk to public safety."
+    },
+    {
+     "type": "para",
+     "text": "Computer Hacking: Computer hacking is gaining unauthorized access to a computer system, account, database, or files, typically by defeating or bypassing security controls such as passwords and access restrictions. Its central feature is breaking in: the intruder enters a protected system or reaches protected stored data without permission, whether the intruder is an outsider or an insider exceeding authorised access."
+    },
+    {
+     "type": "para",
+     "text": "Eavesdropping: Eavesdropping is the secret interception or monitoring of communications while they are being transmitted, without the knowledge or consent of the communicating parties. Its central feature is listening in: information is captured in transit, for example emails or network traffic, rather than by breaking into a system to read what is stored there."
+    },
+    {
+     "type": "para",
+     "text": "The practical test is therefore simple to state. For Question 1, ask whether approval is an assessment against a standard or a legal precondition of practice, sale, or use. For Question 2, ask whether the actor broke into a system to reach stored data, or secretly intercepted communications in transit."
+    }
+   ]
+  },
+  {
+   "title": "2. Question 1 - Certification or Licensing",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Summary of classifications - Question 1"
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Scenario",
+      "Classification",
+      "Decisive cue"
+     ],
+     "rows": [
+      [
+       "Scenario 1",
+       "Certification",
+       "Assessed against a recognized educational standard"
+      ],
+      [
+       "Scenario 2",
+       "Licensing",
+       "Cannot be sold or implanted without government approval"
+      ],
+      [
+       "Scenario 3",
+       "Licensing",
+       "Official approval required before he can legally practice"
+      ],
+      [
+       "Scenario 4",
+       "Certification",
+       "Assessed against security standards; can exist without approval"
+      ],
+      [
+       "Scenario 5",
+       "Licensing",
+       "Full legal authorization required before sale for public roads"
+      ]
+     ]
+    },
+    {
+     "type": "para",
+     "text": "Justification for each scenario"
+    },
+    {
+     "type": "para",
+     "text": "Scenario 1 - Certification: This is certification because the decisive step is assessment against a recognized educational standard. The question is whether the course content is accurate and effective enough to meet that standard, not whether the law forbids the company from existing or from teaching until a government authority grants permission. Certification attests that a product, course, or person has been evaluated and found to satisfy defined criteria. Here the standard performs exactly that role: it is the benchmark against which the course is measured before it is offered publicly."
+    },
+    {
+     "type": "para",
+     "text": "Scenario 2 - Licensing: This is licensing because the pacemaker may not legally be sold or implanted unless the national medical authority approves it. The approval is not a voluntary quality badge; it is a legal precondition imposed by government regulation because a faulty device can directly endanger a patient's life. Licensing exists for exactly this situation: the state restricts an activity or product until the responsible authority is satisfied and grants authorization. Without that authorization, selling or implanting the pacemaker would be unlawful, which is the defining feature of licensing."
+    },
+    {
+     "type": "para",
+     "text": "Scenario 3 - Licensing: This is licensing because the engineer cannot legally practise as a professional civil engineer, or sign off construction plans, until he satisfies the engineering council's requirements and receives official approval. Although meeting educational and professional requirements is part of the process, the outcome is a legal right to practise that he does not have before approval. That is the classic form of professional licensing: society restricts safety-critical work, such as approving buildings and infrastructure, to persons formally authorized to do it."
+    },
+    {
+     "type": "para",
+     "text": "Scenario 4 - Certification: This is certification because the antivirus program is assessed to verify that it follows security standards and functions correctly, while the scenario expressly states that it can still exist even if it is not approved. That last point is decisive: there is no legal prohibition that makes approval a precondition of the product's existence or sale. Certification communicates that a product has been tested against defined criteria and found to satisfy them; a product that fails, or is never submitted, simply lacks that attestation."
+    },
+    {
+     "type": "para",
+     "text": "Scenario 5 - Licensing: This is licensing because the vehicle cannot be sold for use on public roads until the government grants full legal authorization. A self-driving car places passengers, pedestrians, and other road users at risk, so the state makes authorization a legal precondition of market entry rather than leaving safety to a voluntary quality mark. Testing against standards will no doubt inform the decision, but the defining feature is that sale without authorization is not permitted. That legal gate is licensing."
+    }
+   ]
+  },
+  {
+   "title": "3. Question 2 - Computer Hacking or Eavesdropping",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Summary of classifications - Question 2"
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Case",
+      "Classification",
+      "Decisive cue"
+     ],
+     "rows": [
+      [
+       "Case 1",
+       "Computer Hacking",
+       "Guessed password and accessed records without permission"
+      ],
+      [
+       "Case 2",
+       "Eavesdropping",
+       "Secretly monitor and capture data being transmitted"
+      ],
+      [
+       "Case 3",
+       "Computer Hacking",
+       "Broke into restricted database and accessed customer information"
+      ],
+      [
+       "Case 4",
+       "Eavesdropping",
+       "Secretly intercepted emails/communications being transmitted"
+      ],
+      [
+       "Case 5",
+       "Computer Hacking",
+       "Bypassed security controls to access restricted files"
+      ]
+     ]
+    },
+    {
+     "type": "para",
+     "text": "Justification for each case"
+    },
+    {
+     "type": "para",
+     "text": "Case 1 - Computer Hacking: This is computer hacking. The employee secretly guessed a colleague's password and used it to access confidential salary records without permission. The essential act is unauthorized access: the employee defeated an authentication control in order to enter a system and obtain information he had no right to see. That he guessed the password rather than using sophisticated software makes no difference, because hacking is defined by breaking into a system without authorization, not by the technical elegance of the method. It is not eavesdropping, since no communication was intercepted or monitored while being transmitted; stored records were accessed directly."
+    },
+    {
+     "type": "para",
+     "text": "Case 2 - Eavesdropping: This is eavesdropping. The unknown person connected a device to the company's Wi-Fi network for the purpose of secretly monitoring and capturing data being transmitted between computers. The target is the communication itself while it travels across the network, and the activity is passive interception rather than breaking into a computer or account to read stored information. Eavesdropping is precisely this secret listening-in on, or capture of, other people's communications without their knowledge or consent. The connecting of a device is the means of interception; it does not convert the act into hacking, because no system was broken into to access its stored contents."
+    },
+    {
+     "type": "para",
+     "text": "Case 3 - Computer Hacking: This is computer hacking. The worker used unauthorized methods to break into the company's restricted database and access confidential customer information. The words 'break into' and 'restricted' show that a security boundary protecting stored data was deliberately overcome without authorization. Hacking covers exactly this unauthorized access to a computer system or its data, whether the intruder is an outsider or an employee exceeding his permitted access. It is not eavesdropping, because no communication was intercepted in transit; the database itself was entered and its contents accessed."
+    },
+    {
+     "type": "para",
+     "text": "Case 4 - Eavesdropping: This is eavesdropping. The outsider secretly intercepted emails and other communications while they were being transmitted over the company's network, without the knowledge of the users. The information was taken in transit, by listening in on a communication channel, rather than by breaking into a mailbox, account, or server to read stored messages. Secret interception or monitoring of other people's communications is the defining feature of eavesdropping, and every element of the case, secrecy, interception, transmission, and lack of user knowledge, points to it."
+    },
+    {
+     "type": "para",
+     "text": "Case 5 - Computer Hacking: This is computer hacking. The employee bypassed the company's security controls in order to access another department's restricted computer files without authorization. Security controls exist to enforce who may reach which data; deliberately circumventing them to enter a restricted area is unauthorized access, which is hacking, even though the actor is an employee and may legitimately use other parts of the system. It is not eavesdropping, because no communication was intercepted or monitored in transit; protected files were accessed directly."
+    }
+   ]
+  },
+  {
+   "title": "4. Comparative Analysis",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Certification compared with licensing"
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Basis of comparison",
+      "Certification",
+      "Licensing"
+     ],
+     "rows": [
+      [
+       "Core question",
+       "Does it meet the recognised standard?",
+       "Is it legally authorised to practise, be sold, or be used?"
+      ],
+      [
+       "Nature of approval",
+       "Attestation that defined criteria have been satisfied",
+       "Legal permission granted by government / regulatory authority"
+      ],
+      [
+       "Effect of no approval",
+       "Product or course may still exist, without the attestation",
+       "Practice, sale, or use is not legally permitted"
+      ],
+      [
+       "Typical purpose",
+       "Assure quality, competence, or conformity",
+       "Protect the public from serious safety risk"
+      ],
+      [
+       "Examples in Question 1",
+       "Scenarios 1 and 4",
+       "Scenarios 2, 3 and 5"
+      ]
+     ]
+    },
+    {
+     "type": "para",
+     "text": "The borderline that matters most is Scenario 3. Meeting the engineering council's requirements resembles assessment against a standard, but the outcome is official approval without which the engineer cannot legally practice, so the scenario is licensing. By contrast, Scenario 4 states expressly that the antivirus can still exist without approval, which is the clearest possible marker of certification."
+    },
+    {
+     "type": "para",
+     "text": "Computer hacking compared with eavesdropping"
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Basis of comparison",
+      "Computer Hacking",
+      "Eavesdropping"
+     ],
+     "rows": [
+      [
+       "Core act",
+       "Breaking into a system, account, database, or files",
+       "Secretly intercepting or monitoring communications"
+      ],
+      [
+       "What is obtained",
+       "Stored data or access to a protected system",
+       "Information while it is being transmitted"
+      ],
+      [
+       "Role of security controls",
+       "Controls are guessed, defeated, or bypassed",
+       "A communication channel is tapped or monitored"
+      ],
+      [
+       "Knowledge of victim",
+       "Access is without permission",
+       "Interception is without the users' knowledge"
+      ],
+      [
+       "Examples in Question 2",
+       "Cases 1, 3 and 5",
+       "Cases 2 and 4"
+      ]
+     ]
+    },
+    {
+     "type": "para",
+     "text": "Three cases deserve explicit attention because they can look borderline. Guessing a password (Case 1) is hacking because the guess is used to gain unauthorized access to stored salary records; the method of defeating the control does not matter. Connecting a monitoring device to Wi-Fi (Case 2) is eavesdropping because its purpose is to capture data in transit, not to break into a system and read stored contents. Bypassing security controls (Case 5) is hacking because a protected boundary is deliberately defeated to reach restricted files. In each case the classification follows the nature of the act: access to stored data means hacking, interception in transit means eavesdropping."
+    }
+   ]
+  },
+  {
+   "title": "5. Conclusion",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "In Question 1, Scenarios 1 and 4 are certification because they concern assessment against a recognised standard, and the course or product can exist without approval; Scenarios 2, 3 and 5 are licensing because legal authorization must be obtained before the pacemaker is sold or implanted, before the engineer practises, and before the self-driving car is sold for public roads. In Question 2, Cases 1, 3 and 5 are computer hacking because each involves unauthorized access obtained by guessing a password, breaking into a database, or bypassing security controls; Cases 2 and 4 are eavesdropping because each involves the secret monitoring or interception of data and communications in transit. The consistent test throughout is the nature of the act described, not the identity of the actor."
+    },
+    {
+     "type": "para",
+     "text": "Reminder: this document is a sample for study. Customise it in your own words and replace the placeholders before any submission; an identical copy will receive zero marks."
+    }
+   ]
+  }
+ ],
+ "keyAnswers": {
+  "question1": {
+   "sequence": [
+    "Certification",
+    "Licensing",
+    "Licensing",
+    "Certification",
+    "Licensing"
+   ],
+   "codes": [
+    "C",
+    "L",
+    "L",
+    "C",
+    "L"
+   ]
+  },
+  "question2": {
+   "sequence": [
+    "Computer Hacking",
+    "Eavesdropping",
+    "Computer Hacking",
+    "Eavesdropping",
+    "Computer Hacking"
+   ],
+   "codes": [
+    "H",
+    "E",
+    "H",
+    "E",
+    "H"
+   ]
+  }
+ },
+ "checklist": [
+  "Replace [Your Full Name] and [Your Student ID] placeholders with your own details.",
+  "Rewrite the justifications in your own words; an identical copy receives zero marks.",
+  "Check Question 1 sequence: Certification, Licensing, Licensing, Certification, Licensing.",
+  "Check Question 2 sequence: Computer Hacking, Eavesdropping, Computer Hacking, Eavesdropping, Computer Hacking.",
+  "Keep all ten scenarios/cases and a justification for each; submit before 31st December 2026."
+ ],
+ "variants": [
+  "01 Navy Academic",
+  "02 Teal Professional",
+  "03 Maroon Classic",
+  "04 Forest Formal",
+  "05 Slate Modern",
+  "06 Indigo Scholar",
+  "07 Plum Elegant",
+  "08 Crimson Bold",
+  "09 Ocean Blue",
+  "10 Olive Traditional",
+  "11 Charcoal Minimal",
+  "12 Royal Purple",
+  "13 Deep Cyan",
+  "14 Warm Brown",
+  "15 Steel Blue"
+ ],
+ "interactive": {
+  "type": "classification-quiz",
+  "definitions": [
+   {
+    "term": "Certification",
+    "definition": "Certification is the assessment of a product, course, system, or person against a defined and recognised standard, in order to attest that the required criteria of quality, competence, or conformity have been met. Its central question is: does this meet the standard? A product or course may exist without certification; it simply does not carry the attestation that it has been evaluated and approved against that standard."
+   },
+   {
+    "term": "Licensing",
+    "definition": "Licensing is legal authorization, granted by a government or an authorised regulatory body, without which a person may not practise a profession or a product may not be sold or used. Its central question is: is this legally permitted? Where licensing applies, approval must be obtained before the activity begins, and proceeding without it is unlawful. Licensing is used where incompetence or failure would create a serious risk to public safety."
+   },
+   {
+    "term": "Computer Hacking",
+    "definition": "Computer hacking is gaining unauthorized access to a computer system, account, database, or files, typically by defeating or bypassing security controls such as passwords and access restrictions. Its central feature is breaking in: the intruder enters a protected system or reaches protected stored data without permission, whether the intruder is an outsider or an insider exceeding authorised access."
+   },
+   {
+    "term": "Eavesdropping",
+    "definition": "Eavesdropping is the secret interception or monitoring of communications while they are being transmitted, without the knowledge or consent of the communicating parties. Its central feature is listening in: information is captured in transit, for example emails or network traffic, rather than by breaking into a system to read what is stored there."
+   }
+  ],
+  "decisionTests": {
+   "question1": "Assessment against a recognised standard (Certification) vs legal precondition of practice, sale, or use (Licensing).",
+   "question2": "Unauthorized access to stored data (Computer Hacking) vs secret interception of communications in transit (Eavesdropping)."
+  },
+  "question1": {
+   "title": "Certification or Licensing",
+   "scenarios": [
+    {
+     "label": "Scenario 1",
+     "scenario": "A company is developing a new cybersecurity training course for IT professionals. Before offering it publicly, the course must meet a recognized educational standard to ensure it is accurate and effective.",
+     "answer": "Certification",
+     "code": "C",
+     "decisiveCue": "Assessed against a recognized educational standard",
+     "justification": "This is certification because the decisive step is assessment against a recognized educational standard. The question is whether the course content is accurate and effective enough to meet that standard, not whether the law forbids the company from existing or from teaching until a government authority grants permission. Certification attests that a product, course, or person has been evaluated and found to satisfy defined criteria. Here the standard performs exactly that role: it is the benchmark against which the course is measured before it is offered publicly.",
+     "justificationConcise": "The course is judged against a recognized educational standard for accuracy and effectiveness. That is an assessment of quality against a standard, which is the essence of certification; no legal permission to practise a profession or to sell a regulated product is involved."
+    },
+    {
+     "label": "Scenario 2",
+     "scenario": "A firm designs a new computer-controlled heart pacemaker. Government regulations state it cannot be sold or implanted in patients unless approved by the national medical authority.",
+     "answer": "Licensing",
+     "code": "L",
+     "decisiveCue": "Cannot be sold or implanted without government approval",
+     "justification": "This is licensing because the pacemaker may not legally be sold or implanted unless the national medical authority approves it. The approval is not a voluntary quality badge; it is a legal precondition imposed by government regulation because a faulty device can directly endanger a patient's life. Licensing exists for exactly this situation: the state restricts an activity or product until the responsible authority is satisfied and grants authorization. Without that authorization, selling or implanting the pacemaker would be unlawful, which is the defining feature of licensing.",
+     "justificationConcise": "Government regulation forbids sale or implantation until the national medical authority approves the device. Because legal authorization is a precondition of putting the product into use, this is licensing, not merely assessment against a standard."
+    },
+    {
+     "label": "Scenario 3",
+     "scenario": "An engineer wants to work as a professional civil engineer and sign off on construction plans. He must meet requirements set by the engineering council and obtain official approval before he can legally practice.",
+     "answer": "Licensing",
+     "code": "L",
+     "decisiveCue": "Official approval required before he can legally practice",
+     "justification": "This is licensing because the engineer cannot legally practise as a professional civil engineer, or sign off construction plans, until he satisfies the engineering council's requirements and receives official approval. Although meeting educational and professional requirements is part of the process, the outcome is a legal right to practise that he does not have before approval. That is the classic form of professional licensing: society restricts safety-critical work, such as approving buildings and infrastructure, to persons formally authorized to do it.",
+     "justificationConcise": "The engineer may not legally practise or sign construction plans until he meets the engineering council's requirements and obtains official approval. Legal permission to practise a profession is licensing."
+    },
+    {
+     "label": "Scenario 4",
+     "scenario": "A software company creates an antivirus program. It must be assessed to verify that it follows security standards and functions correctly, but it can still exist even if it is not approved.",
+     "answer": "Certification",
+     "code": "C",
+     "decisiveCue": "Assessed against security standards; can exist without approval",
+     "justification": "This is certification because the antivirus program is assessed to verify that it follows security standards and functions correctly, while the scenario expressly states that it can still exist even if it is not approved. That last point is decisive: there is no legal prohibition that makes approval a precondition of the product's existence or sale. Certification communicates that a product has been tested against defined criteria and found to satisfy them; a product that fails, or is never submitted, simply lacks that attestation.",
+     "justificationConcise": "The antivirus is assessed against security standards, yet it can still exist even if it is not approved. Evaluation against a standard without a legal ban on existence is certification."
+    },
+    {
+     "label": "Scenario 5",
+     "scenario": "A company develops a self-driving car. The government requires full legal authorization before the vehicle can be sold on public roads due to safety concerns.",
+     "answer": "Licensing",
+     "code": "L",
+     "decisiveCue": "Full legal authorization required before sale for public roads",
+     "justification": "This is licensing because the vehicle cannot be sold for use on public roads until the government grants full legal authorization. A self-driving car places passengers, pedestrians, and other road users at risk, so the state makes authorization a legal precondition of market entry rather than leaving safety to a voluntary quality mark. Testing against standards will no doubt inform the decision, but the defining feature is that sale without authorization is not permitted. That legal gate is licensing.",
+     "justificationConcise": "The government requires full legal authorization before the self-driving car can be sold for use on public roads. A legal precondition on sale, imposed for public safety, is licensing."
+    }
+   ]
+  },
+  "question2": {
+   "title": "Computer Hacking or Eavesdropping (InfoTech Solutions)",
+   "intro": "A company named InfoTech Solutions stores sensitive employee and customer information on its internal computer network. Recently, the IT security team identified five suspicious activities involving unauthorized access and monitoring of computer systems.",
+   "cases": [
+    {
+     "label": "Case 1",
+     "scenario": "An employee secretly guessed a colleague's password and accessed confidential salary records without permission.",
+     "answer": "Computer Hacking",
+     "code": "H",
+     "decisiveCue": "Guessed password and accessed records without permission",
+     "justification": "This is computer hacking. The employee secretly guessed a colleague's password and used it to access confidential salary records without permission. The essential act is unauthorized access: the employee defeated an authentication control in order to enter a system and obtain information he had no right to see. That he guessed the password rather than using sophisticated software makes no difference, because hacking is defined by breaking into a system without authorization, not by the technical elegance of the method. It is not eavesdropping, since no communication was intercepted or monitored while being transmitted; stored records were accessed directly.",
+     "justificationConcise": "Guessing a colleague's password in order to enter an account and read confidential salary records is unauthorized access to a computer system. Breaking into a system, by whatever method, is computer hacking; nothing was intercepted in transit."
+    },
+    {
+     "label": "Case 2",
+     "scenario": "An unknown person connected a device to the company's Wi-Fi network to secretly monitor and capture data being transmitted between computers.",
+     "answer": "Eavesdropping",
+     "code": "E",
+     "decisiveCue": "Secretly monitor and capture data being transmitted",
+     "justification": "This is eavesdropping. The unknown person connected a device to the company's Wi-Fi network for the purpose of secretly monitoring and capturing data being transmitted between computers. The target is the communication itself while it travels across the network, and the activity is passive interception rather than breaking into a computer or account to read stored information. Eavesdropping is precisely this secret listening-in on, or capture of, other people's communications without their knowledge or consent. The connecting of a device is the means of interception; it does not convert the act into hacking, because no system was broken into to access its stored contents.",
+     "justificationConcise": "The device was connected in order to monitor and capture data while it was being transmitted between computers. Secret interception of communications in transit is eavesdropping."
+    },
+    {
+     "label": "Case 3",
+     "scenario": "A worker used unauthorized methods to break into the company's restricted database and access confidential customer information.",
+     "answer": "Computer Hacking",
+     "code": "H",
+     "decisiveCue": "Broke into restricted database and accessed customer information",
+     "justification": "This is computer hacking. The worker used unauthorized methods to break into the company's restricted database and access confidential customer information. The words 'break into' and 'restricted' show that a security boundary protecting stored data was deliberately overcome without authorization. Hacking covers exactly this unauthorized access to a computer system or its data, whether the intruder is an outsider or an employee exceeding his permitted access. It is not eavesdropping, because no communication was intercepted in transit; the database itself was entered and its contents accessed.",
+     "justificationConcise": "The worker broke into a restricted database and accessed confidential customer information. Unauthorized entry into a system to obtain stored data is computer hacking."
+    },
+    {
+     "label": "Case 4",
+     "scenario": "An outsider secretly intercepted emails and other communications being transmitted over the company's network without the knowledge of the users.",
+     "answer": "Eavesdropping",
+     "code": "E",
+     "decisiveCue": "Secretly intercepted emails/communications being transmitted",
+     "justification": "This is eavesdropping. The outsider secretly intercepted emails and other communications while they were being transmitted over the company's network, without the knowledge of the users. The information was taken in transit, by listening in on a communication channel, rather than by breaking into a mailbox, account, or server to read stored messages. Secret interception or monitoring of other people's communications is the defining feature of eavesdropping, and every element of the case, secrecy, interception, transmission, and lack of user knowledge, points to it.",
+     "justificationConcise": "Emails and other communications were secretly intercepted while being transmitted over the network, without the users' knowledge. Interception of communications in transit is eavesdropping."
+    },
+    {
+     "label": "Case 5",
+     "scenario": "An employee bypassed the company's security controls to access another department's restricted computer files without authorization.",
+     "answer": "Computer Hacking",
+     "code": "H",
+     "decisiveCue": "Bypassed security controls to access restricted files",
+     "justification": "This is computer hacking. The employee bypassed the company's security controls in order to access another department's restricted computer files without authorization. Security controls exist to enforce who may reach which data; deliberately circumventing them to enter a restricted area is unauthorized access, which is hacking, even though the actor is an employee and may legitimately use other parts of the system. It is not eavesdropping, because no communication was intercepted or monitored in transit; protected files were accessed directly.",
+     "justificationConcise": "The employee bypassed security controls to reach another department's restricted files without authorization. Defeating access controls to enter protected data is computer hacking."
+    }
+   ]
+  },
+  "comparisons": {
+   "certificationVsLicensing": {
+    "headers": [
+     "Basis of comparison",
+     "Certification",
+     "Licensing"
+    ],
+    "rows": [
+     [
+      "Core question",
+      "Does it meet the recognised standard?",
+      "Is it legally authorised to practise, be sold, or be used?"
+     ],
+     [
+      "Nature of approval",
+      "Attestation that defined criteria have been satisfied",
+      "Legal permission granted by government / regulatory authority"
+     ],
+     [
+      "Effect of no approval",
+      "Product or course may still exist, without the attestation",
+      "Practice, sale, or use is not legally permitted"
+     ],
+     [
+      "Typical purpose",
+      "Assure quality, competence, or conformity",
+      "Protect the public from serious safety risk"
+     ],
+     [
+      "Examples in Question 1",
+      "Scenarios 1 and 4",
+      "Scenarios 2, 3 and 5"
+     ]
+    ]
+   },
+   "hackingVsEavesdropping": {
+    "headers": [
+     "Basis of comparison",
+     "Computer Hacking",
+     "Eavesdropping"
+    ],
+    "rows": [
+     [
+      "Core act",
+      "Breaking into a system, account, database, or files",
+      "Secretly intercepting or monitoring communications"
+     ],
+     [
+      "What is obtained",
+      "Stored data or access to a protected system",
+      "Information while it is being transmitted"
+     ],
+     [
+      "Role of security controls",
+      "Controls are guessed, defeated, or bypassed",
+      "A communication channel is tapped or monitored"
+     ],
+     [
+      "Knowledge of victim",
+      "Access is without permission",
+      "Interception is without the users' knowledge"
+     ],
+     [
+      "Examples in Question 2",
+      "Cases 1, 3 and 5",
+      "Cases 2 and 4"
+     ]
+    ]
+   }
+  },
+  "borderlineNotes": [
+   "Q2 Case 1 password guessing is Hacking: guessing defeats an authentication control to access stored salary records; nothing was intercepted in transit.",
+   "Q2 Case 2 Wi-Fi monitoring device is Eavesdropping: data in transit is secretly monitored/captured; no account or database was broken into for stored contents.",
+   "Q2 Case 5 bypassing security controls is Hacking: insider status does not authorise access; authorization is specific to the data accessed.",
+   "Q1 Scenario 3 engineering council approval is Licensing, not Certification: the legal gate on practice is decisive.",
+   "Q1 Scenario 4 antivirus is Certification, not Licensing: it can still exist if not approved, so there is no legal precondition.",
+   "Q1 Scenario 1 training course is Certification: meeting a recognised educational standard is a quality benchmark, with no stated legal ban on teaching."
+  ]
+ },
+ "sourceFiles": [
+  "CS625/verification.md",
+  "CS625/generate_cs625_assignment2.py",
+  "CS625/CS625-Assignment2-SAMPLE-Solution.docx",
+  "CS625/variants/README.md"
+ ],
+ "verification": "All ten scenarios reproduced verbatim from the question file in sample and variants; read-back check of all 16 DOCX confirmed scenario texts, sample notice, course/assignment/semester/due-date strings and all ten classification headings; Q1 C,L,L,C,L and Q2 H,E,H,E,H (verification.md).",
+ "gaps": [
+  "Student name/ID placeholders [Your Full Name] / [Your Student ID] intentionally unfilled.",
+  "Source visual inspection covered sample pages 1, 2, 3, 7 and Variant 02 page 1 via LibreOffice rendering, not every page of every variant and not Microsoft Word itself.",
+  "Route slug /assignments/cs625/ inferred from hub plan; not stated in source files."
+ ]
+}

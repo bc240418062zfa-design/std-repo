@@ -4,6 +4,7 @@ import { enrichDocumentMetadata } from './docEnricher';
 import { getAllMidtermPrepEntries, getMidtermCoursesGrouped } from './midtermPrep';
 import { DEMO_EXAM_QUESTION_COUNT_TOTAL, DEMO_EXAM_SUBJECT_COUNT } from '../components/demo-exam/stats';
 import { MCQ_BANK_DESCRIPTION, MCQ_BANK_TITLE, buildMcqBankArticleJsonLd, buildMcqBankFaqJsonLd } from '../data/mcqBankArticle';
+import { ASSIGNMENT_STUDIOS, ASSIGNMENTS_HUB_SEO, assignmentStudioSeo, getAssignmentStudio } from '../data/assignments/meta';
 import { UNIQUE_RESOURCES_FALLBACK, UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK } from './libraryStats';
 import {
   buildDocJsonLdGraph,
@@ -18,6 +19,7 @@ export interface SeoSyncParams {
   selectedDocSlug?: string | null;
   selectedDoc?: Resource | null;
   selectedMidtermEntry?: MidtermPrepIndexEntry | null;
+  selectedAssignmentSlug?: string | null;
   selectedCourseCode: string;
   activeFilterType?: string;
   pathnameOverride?: string;
@@ -114,6 +116,7 @@ export function syncRouteSeo({
   selectedDocSlug = null,
   selectedDoc = null,
   selectedMidtermEntry = null,
+  selectedAssignmentSlug = null,
   selectedCourseCode,
   activeFilterType = '',
   pathnameOverride = '',
@@ -384,9 +387,44 @@ export function syncRouteSeo({
       name: 'Student Discounts & Free Tools Directory',
       description: desc
     });
+  } else if (page === 'assignments') {
+    title = ASSIGNMENTS_HUB_SEO.title;
+    desc = ASSIGNMENTS_HUB_SEO.description;
+    keywords = ASSIGNMENTS_HUB_SEO.keywords;
+    canonicalPath = ASSIGNMENTS_HUB_SEO.canonicalPath;
+    breadcrumbs.push({ name: 'Assignment Studios', item: `${BASE_URL}/assignments` });
+    graphNodes.push({
+      '@type': 'CollectionPage',
+      '@id': `${BASE_URL}/assignments#collection`,
+      name: ASSIGNMENTS_HUB_SEO.title,
+      description: desc,
+      numberOfItems: ASSIGNMENT_STUDIOS.length
+    });
+  } else if (page === 'assignment-studio' && selectedAssignmentSlug && getAssignmentStudio(selectedAssignmentSlug)) {
+    const studio = getAssignmentStudio(selectedAssignmentSlug)!;
+    const seo = assignmentStudioSeo(studio);
+    title = seo.title;
+    desc = seo.description;
+    keywords = seo.keywords;
+    canonicalPath = seo.canonicalPath;
+    breadcrumbs.push(
+      { name: 'Assignment Studios', item: `${BASE_URL}/assignments` },
+      { name: `${studio.code} Assignment 2`, item: `${BASE_URL}${canonicalPath}` }
+    );
+    graphNodes.push({
+      '@type': 'LearningResource',
+      '@id': `${BASE_URL}${canonicalPath}#resource`,
+      name: seo.title,
+      description: desc,
+      learningResourceType: 'Assignment Studio',
+      teaches: `${studio.code} – ${studio.fullName}`,
+      isAccessibleForFree: true,
+      inLanguage: 'en-US',
+      url: `${BASE_URL}${canonicalPath}`
+    });
   } else if (page === 'assignment-guide') {
-    title = 'VU Assignment Solution 2026 – All Courses Solved';
-    desc = 'VU assignment solution 2026: verified Assignment 1 & 2 solutions, GDB and quiz files for all 455 courses — free on MIHORA VU, Turnitin-safe under 19%.';
+    title = 'VU Assignment Solution 2026 – Fall Assignment 2 Studios';
+    desc = `VU Assignment Solution 2026: ${ASSIGNMENT_STUDIOS.length} Fall 2026 Assignment 2 studios (${ASSIGNMENT_STUDIOS.map((st) => st.code).join(', ')}) with explained sample solutions you customize and download, plus grace-period and Turnitin guidance.`;
     canonicalPath = '/vu-assignment-solution-2026';
     breadcrumbs.push(
       { name: 'VU Handbook', item: `${BASE_URL}/handbook` },

@@ -7,15 +7,10 @@ import {
   AlertTriangle, 
   Code, 
   Binary, 
-  Search, 
   Copy, 
   Check, 
   Sparkles, 
   BookOpen,
-  Calendar,
-  Layers,
-  ExternalLink,
-  GraduationCap,
   HelpCircle
 } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -31,7 +26,7 @@ import {
   EASE_OUT_EXPO
 } from '../components/MotionPrimitives';
 import { CelestialOrbitalRings, CelestialDivider } from '../components/CelestialBackdrop';
-import { uniqueFilesForCourse } from '../utils/libraryStats';
+import { ASSIGNMENT_STUDIOS } from '../data/assignments/meta';
 
 const allCourses = coursesData as Course[];
 
@@ -45,30 +40,11 @@ export const VUAssignmentGuidePage: React.FC<VUAssignmentGuidePageProps> = ({
   onNavigateHandbook,
   onSelectCourse 
 }) => {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedFaculty, setSelectedFaculty] = useState('ALL');
   const [studentIdInput, setStudentIdInput] = useState('');
-  const [visibleCourseCount, setVisibleCourseCount] = useState(24);
   const templateRef = useRef<HTMLDivElement>(null);
   const [selectedCourseForTemplate, setSelectedCourseForTemplate] = useState('CS201');
   const [copiedTemplate, setCopiedTemplate] = useState(false);
 
-  // Filtered Courses for Assignment 2026 Directory
-  const filteredCourses = useMemo(() => {
-    return allCourses.filter(c => {
-      const matchesSearch = 
-        c.code.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        c.title.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchesFaculty = selectedFaculty === 'ALL' || c.faculty === selectedFaculty;
-      return matchesSearch && matchesFaculty;
-    });
-  }, [searchQuery, selectedFaculty]);
-
-  // Unique Faculties
-  const faculties = useMemo(() => {
-    const list = Array.from(new Set(allCourses.map(c => c.faculty))).sort();
-    return ['ALL', ...list];
-  }, []);
 
   const activeCourseObj = useMemo(() => {
     return allCourses.find(c => c.code === selectedCourseForTemplate) || { code: 'CS201', title: 'Introduction to Programming' };
@@ -115,11 +91,11 @@ int main() {
             VU Assignment Solutions 2026 &amp; GDB Strategy Guide
           </h1>
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Official MIHORA VU guide for scoring full marks in Virtual University assignments. Master the 24-hour grace period, Turnitin plagiarism limits (&lt; 19%), MathType equation pasting, and download study files for all {allCourses.length} courses.
+            Official MIHORA VU guide for scoring full marks in Virtual University assignments. Master the 24-hour grace period and Turnitin plagiarism limits (&lt; 19%), then open a real Fall 2026 Assignment 2 studio below.
           </p>
           <div className="rounded-xl border border-sky-400/40 bg-sky-400/10 px-4 py-3">
             <p className="text-sky-100 text-sm sm:text-base leading-relaxed">
-              <strong className="text-white">Coming soon:</strong> Assignment solutions will be published here as soon as the exams finish — check back after exams.
+              <strong className="text-white">Now live:</strong> {ASSIGNMENT_STUDIOS.length} Fall 2026 Assignment 2 studios with explained sample solutions — customize your own variant and download it.
             </p>
           </div>
         </div>
@@ -192,6 +168,14 @@ int main() {
           <div className="flex items-center gap-2">
             <input
               type="text"
+              value={selectedCourseForTemplate}
+              onChange={(e) => setSelectedCourseForTemplate(e.target.value.toUpperCase())}
+              placeholder="Course code, e.g. CS301"
+              aria-label="Course code for template"
+              className="bg-[#FAF8F4] border border-[#DDD6C8] focus:border-blue-700 focus:outline-none px-3 min-h-[44px] rounded-lg font-mono text-base sm:text-sm font-bold text-slate-900 uppercase"
+            />
+            <input
+              type="text"
               value={studentIdInput}
               onChange={(e) => setStudentIdInput(e.target.value.toUpperCase())}
               placeholder="e.g. BC230400000"
@@ -214,127 +198,36 @@ int main() {
         </pre>
       </ScrollReveal>
 
-      {/* Directory of All 455 Courses for 2026 Assignment Solutions */}
+      {/* Real Fall 2026 Assignment 2 studios — only subjects with an actual solution */}
       <section className="bg-white rounded-2xl border border-[#E5E0D5] p-6 sm:p-10 space-y-6 shadow-xs">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-black text-slate-900 flex items-center gap-2">
-              <BookOpen className="w-6 h-6 text-emerald-600" />
-              All {allCourses.length} VU Courses Directory for 2026 Assignment Solutions
-            </h2>
-            <p className="text-slate-600 text-sm mt-1">
-              Select any Virtual University course code to access lecture handouts, past papers, and assignment guidance.
-            </p>
-          </div>
-
-          {/* Quick Filter Counts */}
-          <div className="text-xs font-mono font-semibold text-slate-600 self-start sm:self-auto tabular-nums">
-            Showing <strong className="text-slate-900">{filteredCourses.length}</strong> of {allCourses.length} Courses
-          </div>
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">Fall 2026 · Assignment No. 2</p>
+          <h2 className="mt-1 text-2xl font-black text-slate-900 flex items-center gap-2">
+            <BookOpen className="w-6 h-6 text-emerald-600" />
+            Assignment Studios — real solutions, ready now
+          </h2>
+          <p className="text-slate-600 text-sm mt-1">
+            Only subjects with a complete explained sample solution are listed here. Open your subject, add your name and VU ID, choose a style, and download your own file.
+          </p>
         </div>
-
-        {/* Filter Surface */}
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
-          <div className="sm:col-span-8 relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => { setSearchQuery(e.target.value); setVisibleCourseCount(24); }}
-              placeholder="Search CS101, MTH101, MGT101 or title..."
-              className="celestial-input w-full pl-10 pr-4 min-h-[44px] rounded-xl text-slate-900 text-base sm:text-sm font-medium"
-            />
-          </div>
-
-          <div className="sm:col-span-4">
-            <select
-              value={selectedFaculty}
-              onChange={(e) => { setSelectedFaculty(e.target.value); setVisibleCourseCount(24); }}
-              className="celestial-input w-full px-3 min-h-[44px] rounded-xl text-slate-800 text-base sm:text-sm font-semibold cursor-pointer"
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {ASSIGNMENT_STUDIOS.map((studio) => (
+            <a
+              key={studio.slug}
+              href={`/assignments/${studio.slug}/`}
+              className="block rounded-xl border border-[#E5E0D5] bg-white p-4 hover:border-blue-700 transition-colors"
             >
-              {faculties.map((f) => (
-                <option key={f} value={f}>
-                  {f === 'ALL' ? `All Faculties (${allCourses.length} Courses)` : f}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        {/* Courses Cards Grid */}
-        <div className="bg-[#FAF8F4] rounded-2xl p-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 border border-[#E5E0D5]">
-          {filteredCourses.slice(0, visibleCourseCount).map((c) => (
-            <div 
-              key={c.code}
-              className="bg-white p-4 rounded-xl border border-[#E5E0D5] hover:border-blue-700 transition-colors flex items-start justify-between gap-3 group"
-            >
-              <div className="space-y-1.5 flex-1 min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="font-mono font-bold text-slate-900 text-xs px-2 py-0.5 rounded-lg bg-slate-100/90 group-hover:bg-emerald-50 group-hover:text-emerald-800 transition-colors">
-                    {c.code}
-                  </span>
-                  <span className="text-xs font-mono text-slate-400">
-                    {uniqueFilesForCourse(c.code)} unique files
-                  </span>
-                  {selectedCourseForTemplate === c.code && (
-                    <span className="text-xs font-mono px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-bold">
-                      ACTIVE
-                    </span>
-                  )}
-                </div>
-                <div className="text-xs font-bold text-slate-900 truncate" title={c.title}>
-                  {c.title}
-                </div>
-                <div className="text-xs text-slate-500 truncate">
-                  {c.faculty}
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-1.5 shrink-0">
-                <motion.button
-                  type="button"
-                  whileTap={{ scale: 0.94 }}
-                  onClick={() => {
-                    setSelectedCourseForTemplate(c.code);
-                    templateRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                  }}
-                  className="px-3 min-h-[44px] inline-flex items-center justify-center rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white transition-colors border border-emerald-200/80 cursor-pointer text-center"
-                  title={`Use ${c.code} in solution template`}
-                >
-                  Template
-                </motion.button>
-                <a
-                  href={`/courses?course=${c.code}`}
-                  onClick={(e) => {
-                    if (onSelectCourse) {
-                      e.preventDefault();
-                      onSelectCourse(c.code);
-                    }
-                  }}
-                  className="px-3 min-h-[44px] inline-flex items-center justify-center rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition-colors border border-slate-200/80 text-center cursor-pointer"
-                  title={`Open ${c.code} study files`}
-                >
-                  Files &rarr;
-                </a>
-              </div>
-            </div>
+              <span className="font-mono font-bold text-slate-900 text-xs px-2 py-0.5 rounded-lg bg-slate-100">{studio.code}</span>
+              <span className="mt-2 block text-sm font-bold text-slate-900">{studio.code} {studio.fullName} — Assignment 2</span>
+              <span className="mt-1 block text-xs text-slate-500">{studio.subtitle}</span>
+              <span className="mt-2 block text-xs font-semibold text-slate-600">Due {studio.dueDateDisplay} · {studio.marks} marks · Open studio →</span>
+            </a>
           ))}
         </div>
-        {filteredCourses.length === 0 ? (
-          <p className="text-sm text-slate-600 text-center py-4">
-            No courses match your search. Try a course code like CS101 or clear the faculty filter.
-          </p>
-        ) : visibleCourseCount < filteredCourses.length ? (
-          <div className="text-center">
-            <button
-              type="button"
-              onClick={() => setVisibleCourseCount((n) => n + 24)}
-              className="inline-flex items-center px-5 min-h-[44px] rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs font-bold transition-colors cursor-pointer"
-            >
-              Show more courses ({filteredCourses.length - visibleCourseCount} remaining)
-            </button>
-          </div>
-        ) : null}
+        <p className="text-sm text-slate-600">
+          <a href="/assignments/" className="font-bold text-[#1D4ED8] hover:underline">See all Assignment Studios</a>
+          {' '}— sample solutions are for learning only; rewrite in your own words before submitting.
+        </p>
       </section>
 
       <CelestialDivider />

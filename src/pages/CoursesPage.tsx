@@ -28,6 +28,7 @@ import {
 } from '../components/MotionPrimitives';
 import { CelestialPageHeader } from '../components/CelestialBackdrop';
 import { UNIQUE_RESOURCES_FALLBACK, uniqueFilesForCourse } from '../utils/libraryStats';
+import { ASSIGNMENT_STUDIOS } from '../data/assignments/meta';
 
 interface CoursesPageProps {
   courses: Course[];
@@ -460,6 +461,23 @@ const CourseDetailPage: React.FC<CoursesPageProps> = ({
               </span>
             </a>
           )}
+
+          {ASSIGNMENT_STUDIOS.filter((studio) => studio.code === course.code).map((studio) => (
+            <a key={studio.slug} href={`/assignments/${studio.slug}/`} className={actionCardClass}>
+              <span className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/70 flex items-center justify-center shrink-0">
+                <FileText className="w-5 h-5 text-emerald-700" />
+              </span>
+              <span className="min-w-0 space-y-1">
+                <span className="flex items-center gap-1 text-sm sm:text-base font-bold text-slate-950 group-hover:text-blue-700">
+                  {course.code} Assignment 2 Studio — Fall 2026
+                  <ArrowRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
+                </span>
+                <span className="block text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Explained sample solution due {studio.dueDateDisplay}. Add your name and VU ID, choose a style, download your own file.
+                </span>
+              </span>
+            </a>
+          ))}
 
           {subjectiveSet && (
             <a
