@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   AlertTriangle,
   ArrowDown,
@@ -2323,6 +2324,24 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
             )
           : savedOrder,
       );
+      const savedUndo = asRecord(saved.lastReset);
+      const savedUndoEdits = asRecord(savedUndo.blockEdits);
+      const savedUndoOrder = asArray(savedUndo.sectionOrder).map((v) => asNumber(v, -1));
+      if (typeof savedUndo.label === 'string' && savedUndo.label) {
+        setLastReset({
+          label: savedUndo.label.slice(0, 80),
+          blockEdits: Object.fromEntries(
+            Object.entries(savedUndoEdits).filter(
+              ([key, v]) => typeof v === 'string' && /^(\d+:\d+(:\d+)?|h:\d+|c:\d+:\d+|t:\d+:\d+:-?\d+:\d+|x:\d+:\d+:-?\d+:\d+|cpp)$/.test(key),
+            ),
+          ) as Record<string, string>,
+          sectionOrder:
+            savedUndoOrder.length === subject.solutionSections.length &&
+            [...savedUndoOrder].sort((a, b) => a - b).every((v, i) => v === i)
+              ? savedUndoOrder
+              : seededSafeSectionOrder(subject.solutionSections, `${subject.code}:${normalizedVuid || 'student'}`),
+        });
+      }
       const savedEdits = asRecord(saved.blockEdits);
       setBlockEdits(
         Object.fromEntries(
@@ -2364,7 +2383,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
             headingStyle, tableStyle, marginStyle, headerFooterStyle,
             listStyle, introStyle, lineSpacing, paraSpacing,
             headingNumbering, pageBorder, includeQuestion, codeTheme,
-            codeLineNumbers, checklistDone, sectionOrder, blockEdits,
+            codeLineNumbers, checklistDone, sectionOrder, blockEdits, lastReset,
           }),
         );
         setSaveWarning('');
@@ -2381,7 +2400,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     headingStyle, tableStyle, marginStyle, headerFooterStyle, listStyle,
     introStyle, lineSpacing, paraSpacing, headingNumbering, pageBorder,
     includeQuestion, codeTheme, codeLineNumbers,
-    checklistDone, sectionOrder, blockEdits,
+    checklistDone, sectionOrder, blockEdits, lastReset,
   ]);
 
   /* A stale "Downloaded" / error message must not survive any change. */
@@ -2601,6 +2620,9 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
   })();
 
   const handlePreviewEdit = (key: string, rawText: string) => {
+    if (!lastReset || lastReset.label !== 'your edits') {
+      setLastReset({ label: 'your edits', blockEdits: { ...blockEdits }, sectionOrder: [...safeSectionOrder] });
+    }
     const isCode = key.startsWith('c:') || key === 'cpp';
     let text = isCode ? rawText.replace(/\n+$/, '') : rawText.replace(/\n{3,}/g, '\n\n').trim();
     if (displayName && !displayName.startsWith('{{')) text = text.split(displayName).join('{{Student Name}}');
@@ -3308,12 +3330,13 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
           {isInline ? <p className="mt-1.5 hidden text-center text-xs tracking-normal [word-spacing:0.08em] text-blue-100 sm:block">Inline text only in VULMS — Word/PDF here are study copies, not accepted for submission. Rewrite in your own words.</p> : subject.code === 'CS605' || subject.code === 'CS636' ? <p className="mt-1.5 hidden text-center text-xs tracking-normal [word-spacing:0.08em] text-blue-100 sm:block">Format not stated in the question file — check LMS. Sample for learning: rewrite in your own words.</p> : <p className="mt-1.5 hidden text-center text-xs tracking-normal [word-spacing:0.08em] text-blue-100 sm:block">PDF is <strong>not</strong> the instructor format — submit the {isCpp ? '.cpp' : isHtml ? 'index.html' : isZip ? '.zip' : 'Word (.docx)'} file. Rewrite in your own words, identical submissions can receive zero marks.</p>}
         </div>
       )}
-      {flowStep === 3 && (downloadError || downloadDone || identityError) && (
-        <div className="space-y-2">
-          {downloadError && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-900">{downloadError}</p>}
-          {downloadDone && <p role="status" className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">{downloadDone}</p>}
-          {identityError && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-900">{identityError}</p>}
-        </div>
+      {flowStep === 3 && (downloadError || downloadDone || identityError) && createPortal(
+        <div className="pointer-events-none fixed inset-x-3 bottom-3 z-50 mx-auto w-auto max-w-xl space-y-2 sm:inset-x-0">
+          {downloadError && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm leading-relaxed text-red-900 shadow-xl">{downloadError}</p>}
+          {downloadDone && <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm leading-relaxed text-emerald-900 shadow-xl">{downloadDone}</p>}
+          {identityError && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm leading-relaxed text-red-900 shadow-xl">{identityError}</p>}
+        </div>,
+        document.body,
       )}
       {/* Controls + preview */}
       <div className={flowStep === 3 ? "flex flex-col gap-6" : "grid items-start gap-6"}>
