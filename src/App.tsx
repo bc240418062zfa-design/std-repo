@@ -438,7 +438,7 @@ export default function App() {
   // footer never flash before the login screen appears. Only an
   // explicit false (select/results/dashboard) brings chrome back.
   const [demoExamRoom, setDemoExamRoom] = useState<boolean | null>(null);
-  const hideSiteChrome = currentPage === 'mcqs' && demoExamRoom !== false;
+  const hideSiteChrome: boolean = (currentPage === 'mcqs' && demoExamRoom !== false) || currentPage === 'assignment-studio' || currentPage === 'assignments';
   const demoExamStats = {
     subjects: DEMO_EXAM_SUBJECT_COUNT,
     questions: DEMO_EXAM_QUESTION_COUNT_TOTAL,
@@ -3519,7 +3519,7 @@ export default function App() {
         {/* Circular Scroll-Progress Back-to-Top Floating Button — hidden in exam room */}
         {!hideSiteChrome && (
           <FloatingScrollTop
-            liftForBar={selectedRLHs.size > 0 || currentPage === 'assignment-studio'}
+            liftForBar={selectedRLHs.size > 0 || currentPage === 'assignment-studio' || currentPage === 'assignments'}
           />
         )}
         {/* Studio has a fixed download bar — the install pill would stack
