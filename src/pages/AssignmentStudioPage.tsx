@@ -2110,18 +2110,11 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     }
     return out;
   };
-  /* First picker open: the checked design must be the applied design. */
+  /* Opening the picker must never change the applied design. The checked
+     card is always the design currently applied: it is matched against the
+     options, or prepended as the checked first option (restored session,
+     Shuffle, manual changes). Only tapping a card applies a design. */
   const openDesignPicker = () => {
-    if (!designOptions.length) {
-      const next = makeDesignOptions(10, subject?.variants.length ?? 1);
-      setDesignOptions(next);
-      setChosenDesign(0);
-      if (next[0]) applySelection(next[0]);
-      return;
-    }
-    /* Returning (e.g. after Shuffle): the checked card must be the design
-       actually applied. Match current state to an option; if none matches,
-       prepend the current design as the checked first option. */
     const current: VariantSelection = {
       variantIndex: Math.max(0, subject?.variants.indexOf(variant) ?? 0),
       themeId, fontId, fontSize, page: pageStyle, cover: coverStyle,
@@ -2132,6 +2125,12 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
       a.themeId === current.themeId && a.cover === current.cover &&
       a.fontId === current.fontId && a.headingStyle === current.headingStyle &&
       a.tableStyle === current.tableStyle && a.marginStyle === current.marginStyle;
+    if (!designOptions.length) {
+      const rest = makeDesignOptions(9, subject?.variants.length ?? 1).filter((sel) => !same(sel));
+      setDesignOptions([current, ...rest]);
+      setChosenDesign(0);
+      return;
+    }
     const idx = designOptions.findIndex(same);
     if (idx >= 0) setChosenDesign(idx);
     else { setDesignOptions([current, ...designOptions]); setChosenDesign(0); }
@@ -3539,13 +3538,13 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                   );
                 })}
               </div>
-              <button type="button" onClick={() => { const next = makeDesignOptions(10, subject.variants.length); setDesignOptions(next); setChosenDesign(0); if (next[0]) applySelection(next[0]); }}
+              <button type="button" onClick={() => { const next = makeDesignOptions(10, subject.variants.length); setDesignOptions(next); setChosenDesign(-1); }}
                 className="mt-4 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border-2 border-[#1D4ED8] bg-white px-4 py-3 text-base font-bold text-[#1D4ED8] hover:bg-[#1D4ED8]/5">
                 <Sparkles className="h-5 w-5" aria-hidden="true" /> Show different designs
               </button>
               </>)}
               <div className="mt-3 rounded-2xl bg-white/95 p-2 shadow-lg backdrop-blur sm:sticky sm:bottom-2 sm:z-20">
-              <p className="pb-1 text-center text-sm font-semibold text-slate-600">{isDocDesign ? 'Design selected — Continue, or pick another.' : 'Continue to edit your assignment.'}</p>
+              <p className="pb-1 text-center text-sm font-semibold text-slate-600">{!isDocDesign ? 'Continue to edit your assignment.' : chosenDesign >= 0 ? 'Design selected — Continue, or pick another.' : 'Tap a design to use it, or Continue to keep your current design.'}</p>
               <button type="button" onClick={() => { const sel = designOptions[chosenDesign]; if (sel && isDocDesign) applySelection(sel); if (normalizedVuid.length >= 5) setSeededFor(normalizedVuid); setFlowStep(3); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                 className="mt-3 flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1D4ED8] px-4 py-3 text-lg font-bold text-white hover:bg-[#1E40AF]">
                 Continue <ArrowRight className="h-5 w-5" aria-hidden="true" />
