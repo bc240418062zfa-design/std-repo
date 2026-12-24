@@ -617,7 +617,7 @@ function sectionTexts(section: AssignmentSection): string[] {
  */
 export function screenshotPlaceholders(subject: AssignmentSubject): ScreenshotPlaceholder[] {
   const hasScreenshotParas = subject.solutionSections.some((sec) => (sec.blocks ?? []).some((b) => b.type === 'para' && /^\s*Screenshot\s*\([a-d]\)/i.test(b.text)));
-  if (!subject.solutionSections.some(isStudentStepsSection) && !hasScreenshotParas) return [];
+  if (!hasScreenshotParas) return [];
   const found = new Map<string, { marks?: number; description?: string }>();
   const questionTexts = subject.questionSections.flatMap(sectionTexts);
   for (const text of questionTexts) {
