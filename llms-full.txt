@@ -10,7 +10,7 @@
 - [VU Demo Exam](https://study.mihora.tech/mcqs): Timed 28-question demo exam in the real VUTES screens, sampled from Midterm and Finalterm subject MCQ packs, with results review and dashboard.
 - [Subjective Fast-Learning Studio](https://study.mihora.tech/subjective): Structured 2, 3, and 5-mark subjective preparation with 10-second memory hooks, examiner rubrics, cram sheets, and all 455 subject hubs.
 - [Solved Past Papers Hub](https://study.mihora.tech/past-papers): Curated Moaaz, Waqar Siddhu, and student exam memory archives.
-- [Assignment Studios — Fall 2026 Assignment 2](https://study.mihora.tech/assignments): Guided studios for 7 subjects (CS502, CS601, CS614, CS301, CS403P, CS615, CS625) — understand the question, customize your own variant, export your document.
+- [Assignment Studios — Fall 2026 Assignment 2](https://study.mihora.tech/assignments/): Guided studios for 7 subjects (CS502, CS601, CS614, CS301, CS403P, CS615, CS625) — understand the question, customize your own variant, export your document.
 
 ## Midterm & Finalterm Prep 2026 — 975 Solved Question Banks (173,966 Questions)
 - [Prep Hub](https://study.mihora.tech/prep-hub): 975 verified packs across 382 courses — 107,918 solved Midterm MCQs and 53,172 solved Finalterm MCQs with verified answer keys and 12,876 solved Subjective Q&As with model answers, readable in full directly on-page, free, no login.
@@ -62,13 +62,13 @@
 ---
 
 ## Assignment Studios — Fall 2026 Assignment 2 (7 Studios)
-- [CS502 – Design and Analysis of Algorithms Assignment 2 Studio](https://study.mihora.tech/assignments/cs502-assignment-2-fall-2026)
-- [CS601 – Data Communication Assignment 2 Studio](https://study.mihora.tech/assignments/cs601-assignment-2-fall-2026)
-- [CS614 – Data Warehousing Assignment 2 Studio](https://study.mihora.tech/assignments/cs614-assignment-2-fall-2026)
-- [CS301 – Data Structures Assignment 2 Studio](https://study.mihora.tech/assignments/cs301-assignment-2-fall-2026)
-- [CS403P – Database Management System Assignment 2 Studio](https://study.mihora.tech/assignments/cs403p-assignment-2-fall-2026)
-- [CS615 – Software Project Management Assignment 2 Studio](https://study.mihora.tech/assignments/cs615-assignment-2-fall-2026)
-- [CS625 – Professional Practices Assignment 2 Studio](https://study.mihora.tech/assignments/cs625-assignment-2-fall-2026)
+- [CS502 – Design and Analysis of Algorithms Assignment 2 Studio](https://study.mihora.tech/assignments/cs502-assignment-2-fall-2026/)
+- [CS601 – Data Communication Assignment 2 Studio](https://study.mihora.tech/assignments/cs601-assignment-2-fall-2026/)
+- [CS614 – Data Warehousing Assignment 2 Studio](https://study.mihora.tech/assignments/cs614-assignment-2-fall-2026/)
+- [CS301 – Data Structures Assignment 2 Studio](https://study.mihora.tech/assignments/cs301-assignment-2-fall-2026/)
+- [CS403P – Database Management System Assignment 2 Studio](https://study.mihora.tech/assignments/cs403p-assignment-2-fall-2026/)
+- [CS615 – Software Project Management Assignment 2 Studio](https://study.mihora.tech/assignments/cs615-assignment-2-fall-2026/)
+- [CS625 – Professional Practices Assignment 2 Studio](https://study.mihora.tech/assignments/cs625-assignment-2-fall-2026/)
 
 ## Demo Exam by Subject (12 Preselected Subjects)
 - [CS201 Midterm – Introduction to Programming](https://study.mihora.tech/mcqs/cs201-midterm): timed 28-question demo exam
