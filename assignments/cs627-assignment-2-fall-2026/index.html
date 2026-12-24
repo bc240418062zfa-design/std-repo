@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/assignments/cs627-assignment-2-fall-2026/" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS627 Cyber Security Assignment 2 — Sample | MIHORA</title>
+    <meta name="description" content="CS627 Cyber Security Assignment 2 (Fall 2026, 10 marks, due 28 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta name="keywords" content="CS627 assignment 2, CS627 Cyber Security assignment solution, CS627 assignment fall 2026, VU CS627 solved assignment, MIHORA" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="geo.region" content="US" />
+    <meta name="geo.placename" content="United States" />
+    <meta name="coverage" content="United States, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/assignments/cs627-assignment-2-fall-2026/" hreflang="en-US" />
+    <link rel="alternate" href="https://study.mihora.tech/assignments/cs627-assignment-2-fall-2026/" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="CS627 Cyber Security Assignment 2 — Sample | MIHORA" />
+    <meta property="og:description" content="CS627 Cyber Security Assignment 2 (Fall 2026, 10 marks, due 28 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta property="og:url" content="https://study.mihora.tech/assignments/cs627-assignment-2-fall-2026/" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS627 Cyber Security Assignment 2 — Sample | MIHORA" />
+    <meta name="twitter:description" content="CS627 Cyber Security Assignment 2 (Fall 2026, 10 marks, due 28 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1, noai, noimageai" />
+    <meta name="tdm-reservation" content="1" />
+    <meta name="tdm-policy" content="https://study.mihora.tech/humans.txt" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-US",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/assignments/cs627-assignment-2-fall-2026/#webpage",
+      "url": "https://study.mihora.tech/assignments/cs627-assignment-2-fall-2026/",
+      "name": "CS627 Cyber Security Assignment 2 — Sample | MIHORA",
+      "description": "CS627 Cyber Security Assignment 2 (Fall 2026, 10 marks, due 28 Dec 2026): many variants you can use — edit a little, then download.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/assignments/cs627-assignment-2-fall-2026/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Assignment Studios",
+          "item": "https://study.mihora.tech/assignments/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS627 Assignment 2",
+          "item": "https://study.mihora.tech/assignments/cs627-assignment-2-fall-2026/"
+        }
+      ]
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://study.mihora.tech/assignments/cs627-assignment-2-fall-2026/#resource",
+      "name": "CS627 Cyber Security Assignment 2 — Sample | MIHORA",
+      "description": "CS627 Cyber Security Assignment 2 (Fall 2026, 10 marks, due 28 Dec 2026): many variants you can use — edit a little, then download.",
+      "learningResourceType": "Assignment Studio",
+      "teaches": "CS627 – Cyber Security",
+      "isAccessibleForFree": true,
+      "inLanguage": "en-US",
+      "url": "https://study.mihora.tech/assignments/cs627-assignment-2-fall-2026/"
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BVSmnoPD.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BCiCTKAo.js">
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BjLx7v8f.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-DfdKfK8T.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DMq-I_HX.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root"><main>
+      <div style="max-width:900px;margin:2rem auto;padding:0 1rem;font-family:sans-serif;">
+        <h1 style="font-size:2.1rem;font-weight:900;color:#0f172a;">CS627 Cyber Security — Assignment 2 Studio (Fall 2026)</h1>
+        <p style="color:#475569;font-size:1.05rem;line-height:1.6;">Types of intruders: classify five scenarios as Masquerader, Misfeasor or Clandestine User · 10 marks · Due 28 Dec 2026. Write your name and VU ID, tap any text in the preview to edit it in your own words, change the design with one tap, then download your file.</p>
+        <p style="background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:1rem;color:#9a3412;line-height:1.6;"><strong>Sample notice:</strong> SAMPLE NOTICE — PLEASE CUSTOMIZE BEFORE SUBMITTING: This is a sample solution prepared for learning and guidance. Rewrite it in your own words, add your own name and student ID, and change the presentation before submitting. Submitting this file exactly as it is, or copying another student&#39;s identical submission, can result in zero marks under the assignment instructions.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Assignment Question (as given)</h2>
+        <p style="color:#334155;line-height:1.65;">Assignment No. 02, Semester: Fall 2026, CS627: Cyber Security. Total Marks: 10. Due Date: 28 December, 2026. Submit an MS Word document on VU-LMS in doc or docx format. Late, wrong-format, corrupt/non-opening or copied assignments receive no credit. For any query contact CS627@vu.edu.pk; do not post assignment queries on MDB. Objectives as printed (the Objectives heading is duplicated in the file): Mobile Device Security Strategy; Types of Intruders in network security. Note: this assignment covers topics from Week 8 to Week 12.</p>
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Question (Total Marks 10)</h2>
+        <p style="color:#334155;line-height:1.65;">Read the scenarios below and determine which type of intruder best matches each situation. Choose between Masquerader, Misfeasor, and Clandestine User based on the actions described. The original file does not state a separate mark value for each scenario.</p>
+        
+        <div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">No.</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Scenario</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Type of intruder</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">1</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">An external individual gains unauthorized access to a university&#39;s learning management system by impersonating a registered faculty member using stolen login credentials.</td><td style="padding:0.5rem;border:1px solid #e2e8f0;"></td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">2</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">A bank employee with authorized access to customer accounts retrieves confidential financial information for personal benefit, violating the bank&#39;s security policies.</td><td style="padding:0.5rem;border:1px solid #e2e8f0;"></td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">3</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">An attacker gains supervisory control over an organization&#39;s server and disables security auditing mechanisms to conceal unauthorized activities.</td><td style="padding:0.5rem;border:1px solid #e2e8f0;"></td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">4</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">An unauthorized individual uses the compromised credentials of a hospital receptionist to access the hospital&#39;s patient management system.</td><td style="padding:0.5rem;border:1px solid #e2e8f0;"></td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">5</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">A human resources officer uses their legitimate system privileges to access and disclose confidential employee salary records without management approval.</td><td style="padding:0.5rem;border:1px solid #e2e8f0;"></td></tr></tbody></table></div>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">1. The Three Intruder Types</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    CS627 Cyber Security — Assignment No. 2 (Fall 2026)</p><p style="color:#334155;line-height:1.65;">A Masquerader is an outsider who penetrates access controls by impersonating a legitimate user, typically with stolen or compromised credentials. A Misfeasor is a legitimate, authorized user who misuses their privileges — accessing data or resources beyond their authorization, or using authorized access for an unauthorized purpose. A Clandestine User seizes supervisory (administrative) control and uses it to evade auditing and access controls, concealing the unauthorized activity. The deciding questions are: is the person an outsider using someone else&#39;s identity (Masquerader), an insider abusing their own legitimate access (Misfeasor), or someone who has taken supervisory control and disabled the controls/auditing that would expose them (Clandestine User)?</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">2. Classification of the Five Scenarios</h2>
+        
+        <div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">No.</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Scenario (short form)</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Type of intruder</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Justification</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">1</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">External individual impersonates a registered faculty member with stolen credentials to enter the university LMS</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Masquerader</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">An outsider gains unauthorized access by impersonating a legitimate user with stolen login credentials — the defining Masquerader pattern.</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">2</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Bank employee with authorized account access retrieves confidential financial information for personal benefit</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Misfeasor</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">A legitimate insider misuses authorized access for an unauthorized personal purpose, violating bank security policy.</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">3</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Attacker gains supervisory control of a server and disables security auditing to conceal unauthorized activities</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Clandestine User</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Supervisory control plus disabling auditing to hide activity is the defining Clandestine User pattern.</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">4</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Unauthorized individual uses a hospital receptionist&#39;s compromised credentials to access the patient management system</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Masquerader</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">An unauthorized outsider enters by using a legitimate user&#39;s compromised credentials, i.e. impersonation.</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">5</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">HR officer uses legitimate privileges to access and disclose confidential salary records without management approval</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Misfeasor</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">A legitimate insider abuses their own privileges beyond management approval; no impersonation and no supervisory-control/auditing evasion is described.</td></tr></tbody></table></div><p style="color:#334155;line-height:1.65;">In summary: Scenarios 1 and 4 are Masqueraders (outsiders using stolen/compromised credentials of legitimate users), Scenarios 2 and 5 are Misfeasors (insiders misusing their own authorized access), and Scenario 3 is a Clandestine User (supervisory control used to disable auditing and conceal activity).</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">3. Conclusion</h2>
+        
+        <p style="color:#334155;line-height:1.65;">The classification turns on identity and privilege, not on the target system: impersonation of a legitimate user indicates a Masquerader, misuse of one&#39;s own legitimate privileges indicates a Misfeasor, and seizure of supervisory control to evade auditing indicates a Clandestine User.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Before you submit</h2>
+        <ul style="color:#334155;line-height:1.65;"><li>Replace {{STUDENT_NAME}} and {{VU_ID}} with your own name and student ID, and rewrite the justifications in your own words — an identical copy can receive zero marks.</li><li>Fill the &#39;Type of intruder&#39; column for all five scenarios, choosing only from Masquerader, Misfeasor and Clandestine User, and justify each choice from the actions described.</li><li>Submit an MS Word doc/docx document on VU-LMS before 28 December 2026; late, wrong-format, corrupt or copied submissions receive no credit. Queries: CS627@vu.edu.pk (not MDB).</li></ul>
+        <p style="line-height:2;"><a href="/assignments/" style="color:#1d4ed8;font-weight:700;">All Assignment Studios</a> · <a href="/courses/cs627" style="color:#1d4ed8;font-weight:700;">CS627 Course Page</a> · <a href="/mcqs/cs627-midterm" style="color:#1d4ed8;font-weight:700;">CS627 Demo Exam</a> · <a href="/midterm-reviews/cs627" style="color:#1d4ed8;font-weight:700;">CS627 Midterm Reviews</a> · <a href="/study-guide/CS627/" style="color:#1d4ed8;font-weight:700;">CS627 Study Guide</a></p>
+      </div></main></div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

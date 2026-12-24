@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/assignments/cs304-assignment-2-fall-2026/" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS304 Object Oriented Programming Assignment 2 — Sample | MIHORA</title>
+    <meta name="description" content="CS304 Object Oriented Programming Assignment 2 (Fall 2026, 20 marks, due 28 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta name="keywords" content="CS304 assignment 2, CS304 Object Oriented Programming assignment solution, CS304 assignment fall 2026, VU CS304 solved assignment, MIHORA" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="geo.region" content="US" />
+    <meta name="geo.placename" content="United States" />
+    <meta name="coverage" content="United States, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/assignments/cs304-assignment-2-fall-2026/" hreflang="en-US" />
+    <link rel="alternate" href="https://study.mihora.tech/assignments/cs304-assignment-2-fall-2026/" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="CS304 Object Oriented Programming Assignment 2 — Sample | MIHORA" />
+    <meta property="og:description" content="CS304 Object Oriented Programming Assignment 2 (Fall 2026, 20 marks, due 28 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta property="og:url" content="https://study.mihora.tech/assignments/cs304-assignment-2-fall-2026/" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS304 Object Oriented Programming Assignment 2 — Sample | MIHORA" />
+    <meta name="twitter:description" content="CS304 Object Oriented Programming Assignment 2 (Fall 2026, 20 marks, due 28 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1, noai, noimageai" />
+    <meta name="tdm-reservation" content="1" />
+    <meta name="tdm-policy" content="https://study.mihora.tech/humans.txt" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-US",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/assignments/cs304-assignment-2-fall-2026/#webpage",
+      "url": "https://study.mihora.tech/assignments/cs304-assignment-2-fall-2026/",
+      "name": "CS304 Object Oriented Programming Assignment 2 — Sample | MIHORA",
+      "description": "CS304 Object Oriented Programming Assignment 2 (Fall 2026, 20 marks, due 28 Dec 2026): many variants you can use — edit a little, then download.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/assignments/cs304-assignment-2-fall-2026/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Assignment Studios",
+          "item": "https://study.mihora.tech/assignments/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS304 Assignment 2",
+          "item": "https://study.mihora.tech/assignments/cs304-assignment-2-fall-2026/"
+        }
+      ]
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://study.mihora.tech/assignments/cs304-assignment-2-fall-2026/#resource",
+      "name": "CS304 Object Oriented Programming Assignment 2 — Sample | MIHORA",
+      "description": "CS304 Object Oriented Programming Assignment 2 (Fall 2026, 20 marks, due 28 Dec 2026): many variants you can use — edit a little, then download.",
+      "learningResourceType": "Assignment Studio",
+      "teaches": "CS304 – Object Oriented Programming",
+      "isAccessibleForFree": true,
+      "inLanguage": "en-US",
+      "url": "https://study.mihora.tech/assignments/cs304-assignment-2-fall-2026/"
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BVSmnoPD.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BCiCTKAo.js">
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BjLx7v8f.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-DfdKfK8T.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DMq-I_HX.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root"><main>
+      <div style="max-width:900px;margin:2rem auto;padding:0 1rem;font-family:sans-serif;">
+        <h1 style="font-size:2.1rem;font-weight:900;color:#0f172a;">CS304 Object Oriented Programming — Assignment 2 Studio (Fall 2026)</h1>
+        <p style="color:#475569;font-size:1.05rem;line-height:1.6;">University transport fare system: abstract TransportPass, StudentPass and StaffPass with runtime polymorphism — complete .cpp solution · 20 marks · Due 28 Dec 2026. Write your name and VU ID, tap any text in the preview to edit it in your own words, change the design with one tap, then download your file.</p>
+        <p style="background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:1rem;color:#9a3412;line-height:1.6;"><strong>Sample notice:</strong> SAMPLE NOTICE — PLEASE CUSTOMIZE BEFORE SUBMITTING: This is a sample solution prepared for learning and guidance. Many variants are available — pick one and edit it a bit, replace {{STUDENT_NAME}} and {{VU_ID}} with your own name and student ID, and change ST789/SF789 to ST/SF followed by the last three digits of your own VU ID before submitting your own .cpp file. Submitting this file exactly as it is, or copying another student&#39;s identical submission, can result in zero marks under the assignment instructions.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Assignment Question (as given)</h2>
+        <p style="color:#334155;line-height:1.65;">Assignment No. 02 (Graded), Semester: Fall 2026, CS304 - Object Oriented Programming, Total Marks: 20, Due Date: 28 Dec 2026. Lectures covered: 22-30. Objective: implement inheritance, access control, abstract classes, function overriding, and runtime polymorphism in C++ using a university transport fare system. Submission must be a .cpp file only (scan images, PDF, zip, doc, rar, bmp etc. will not be accepted); any C++ compiler may be used. No credit if submitted after the due date, if the file does not open/execute or is corrupted, or if copied. Queries: cs304@vu.edu.pk (do not put any query on MDB).</p>
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Problem Statement</h2>
+        <p style="color:#334155;line-height:1.65;">A university provides monthly transport passes to its students and staff members. Both types of passes contain common information, including a pass ID, the holder&#39;s name, and a monthly base fare. However, the payable fare depends on the type of pass. Each pass holder must receive a separate monthly transport bill. Students receive a 50% discount, whereas staff members receive a 20% discount on the monthly base fare. Implement this system in C++ using an abstract base class and two derived classes, demonstrating inheritance, access control, function overriding, and runtime polymorphism.</p>
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Requirements</h2>
+        <p style="color:#334155;line-height:1.65;">1) Base class TransportPass (abstract): private string passID and string holderName; protected double baseFare; public parameterized constructor initializing all data members; getters for passID and holderName; pure virtual double calculateFare(); pure virtual void displayDetails(); virtual destructor. Objects of TransportPass must not be created directly.
+
+2) Derived class StudentPass (public inheritance): parameterized constructor passing values to the base constructor through a constructor initialization list; override calculateFare() as Payable Fare = Base Fare - (Base Fare x 0.50); override displayDetails() to display a separate bill heading, pass type, pass ID, holder name, monthly base fare, and discount percentage. Use the inherited getters for the private base members and the protected baseFare for the calculation.
+
+3) Derived class StaffPass (public inheritance): same structure, with Payable Fare = Base Fare - (Base Fare x 0.20).
+
+4) Main program: create one StudentPass and one StaffPass object from the predefined dataset; declare an array of two TransportPass pointers; store the student then staff addresses in that order; in a loop call displayDetails() and calculateFare() through the base-class pointers and display the monthly payable fare. Display the bills separately — do not calculate or display a combined total. No keyboard input is required.</p>
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Predefined Dataset and Sample Output</h2>
+        <p style="color:#334155;line-height:1.65;">VU ID rule (as given): if your VU ID is BC123456789, use ST789 for the student pass and SF789 for the staff pass; preserve leading zeros in the last three digits (for example, an ID ending in 007 uses ST007 and SF007). The sample-output screenshot in the question file shows the dataset values used in this sample: Student Pass ST789, Holder Name: Ali, Monthly Base Fare: Rs. 3000.00, Discount: 50%, Monthly Payable Fare: Rs. 1500.00; Staff Pass SF789, Holder Name: Ahmed, Monthly Base Fare: Rs. 3000.00, Discount: 20%, Monthly Payable Fare: Rs. 2400.00, under the heading &#39;University Transport Fare System&#39;, with the two bills shown separately and no combined total. Note: the holder names and the Rs. 3000.00 base fare appear in that sample-output image; the text itself only spells out the ST/SF pass-ID rule, so keep Ali/Ahmed and Rs. 3000.00 unless your instructor directs otherwise, and personalize only the pass-ID digits from your own VU ID.</p>
+        
+        <div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Pass</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Pass ID (sample)</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Holder Name</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Monthly Base Fare</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Discount</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Monthly Payable Fare</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Student Pass</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">ST789</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Ali</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Rs. 3000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">50%</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Rs. 1500.00</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Staff Pass</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">SF789</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Ahmed</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Rs. 3000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">20%</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Rs. 2400.00</td></tr></tbody></table></div>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">1. Approach — How Each Requirement Is Met</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    CS304 Object Oriented Programming — Assignment No. 2 (Fall 2026). Submit a .cpp file only.</p><p style="color:#334155;line-height:1.65;">TransportPass is abstract because calculateFare() and displayDetails() are pure virtual (= 0), so no TransportPass object can be created directly. passID and holderName are private and are reached from the derived classes only through the inherited getters getPassID() and getHolderName(); baseFare is protected, so StudentPass and StaffPass can use it directly in their fare formulas — that contrast is the access-control demonstration. Each derived constructor passes id, name and fare to the base constructor in its initialization list. StudentPass returns baseFare - (baseFare * 0.50) and StaffPass returns baseFare - (baseFare * 0.20). In main(), the addresses of the student and staff objects are stored, in that order, in a TransportPass* array, and one loop calls displayDetails() and then calculateFare() through those base-class pointers, so the derived overrides run at runtime (runtime polymorphism). The payable fare is printed in main() from calculateFare(), exactly as instructed, the bills are separate, and no combined total is calculated or displayed.</p><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Requirement</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Where it is satisfied in the code</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Abstract base class</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">TransportPass declares calculateFare() and displayDetails() as pure virtual functions</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Private / protected access</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">passID, holderName private (getters used); baseFare protected (used directly in derived classes)</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Constructor initialization lists</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">StudentPass and StaffPass initialize TransportPass(id, name, fare) in the initialization list</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Function overriding</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Both derived classes override calculateFare() and displayDetails() with the override keyword</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Runtime polymorphism</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">TransportPass* passes[2] loop calls displayDetails() and calculateFare() through base pointers</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Separate bills, no total</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Each bill prints under its own heading; no combined total anywhere</td></tr></tbody></table></div>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">2. Complete C++ Code (.cpp file)</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Save the following as your .cpp file. Replace {{STUDENT_NAME}} and {{VU_ID}} in the header comment with your own name and student ID, and change ST789/SF789 to ST/SF plus the last three digits of your own VU ID (preserve leading zeros, e.g. ST007/SF007).</p><pre style="overflow-x:auto;background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:12px;font-size:0.85rem;line-height:1.55;">// CS304 Object Oriented Programming - Assignment No. 2 (Fall 2026)
+// Student Name: {{STUDENT_NAME}}
+// VU Student ID: {{VU_ID}}
+// Note: Replace ST789 and SF789 below with ST and SF followed by the
+// last three digits of your own VU ID (preserve leading zeros).
+
+#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+#include &lt;string&gt;
+using namespace std;
+
+// Abstract base class
+class TransportPass {
+private:
+    string passID;
+    string holderName;
+
+protected:
+    double baseFare;
+
+public:
+    TransportPass(string id, string name, double fare)
+        : passID(id), holderName(name), baseFare(fare) {
+    }
+
+    string getPassID() const {
+        return passID;
+    }
+
+    string getHolderName() const {
+        return holderName;
+    }
+
+    virtual double calculateFare() = 0;
+    virtual void displayDetails() = 0;
+
+    virtual ~TransportPass() {
+    }
+};
+
+// Derived class for students: 50% discount
+class StudentPass : public TransportPass {
+public:
+    StudentPass(string id, string name, double fare)
+        : TransportPass(id, name, fare) {
+    }
+
+    double calculateFare() override {
+        return baseFare - (baseFare * 0.50);
+    }
+
+    void displayDetails() override {
+        cout &lt;&lt; &quot;Student Monthly Transport Bill&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Pass Type: Student Pass&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Pass ID: &quot; &lt;&lt; getPassID() &lt;&lt; endl;
+        cout &lt;&lt; &quot;Holder Name: &quot; &lt;&lt; getHolderName() &lt;&lt; endl;
+        cout &lt;&lt; &quot;Monthly Base Fare: Rs. &quot; &lt;&lt; fixed &lt;&lt; setprecision(2)
+             &lt;&lt; baseFare &lt;&lt; endl;
+        cout &lt;&lt; &quot;Discount: 50%&quot; &lt;&lt; endl;
+    }
+};
+
+// Derived class for staff members: 20% discount
+class StaffPass : public TransportPass {
+public:
+    StaffPass(string id, string name, double fare)
+        : TransportPass(id, name, fare) {
+    }
+
+    double calculateFare() override {
+        return baseFare - (baseFare * 0.20);
+    }
+
+    void displayDetails() override {
+        cout &lt;&lt; &quot;Staff Monthly Transport Bill&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Pass Type: Staff Pass&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Pass ID: &quot; &lt;&lt; getPassID() &lt;&lt; endl;
+        cout &lt;&lt; &quot;Holder Name: &quot; &lt;&lt; getHolderName() &lt;&lt; endl;
+        cout &lt;&lt; &quot;Monthly Base Fare: Rs. &quot; &lt;&lt; fixed &lt;&lt; setprecision(2)
+             &lt;&lt; baseFare &lt;&lt; endl;
+        cout &lt;&lt; &quot;Discount: 20%&quot; &lt;&lt; endl;
+    }
+};
+
+int main() {
+    StudentPass student(&quot;ST789&quot;, &quot;Ali&quot;, 3000.00);
+    StaffPass staff(&quot;SF789&quot;, &quot;Ahmed&quot;, 3000.00);
+
+    TransportPass* passes[2];
+    passes[0] = &amp;student;
+    passes[1] = &amp;staff;
+
+    cout &lt;&lt; &quot;University Transport Fare System&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;--------------------------------&quot; &lt;&lt; endl;
+
+    for (int i = 0; i &lt; 2; i++) {
+        passes[i]-&gt;displayDetails();
+        cout &lt;&lt; &quot;Monthly Payable Fare: Rs. &quot; &lt;&lt; fixed &lt;&lt; setprecision(2)
+             &lt;&lt; passes[i]-&gt;calculateFare() &lt;&lt; endl;
+        cout &lt;&lt; &quot;--------------------------------&quot; &lt;&lt; endl;
+    }
+
+    return 0;
+}
+</pre>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">3. Expected Output</h2>
+        
+        <p style="color:#334155;line-height:1.65;">The code above was compiled with g++ (C++17, -Wall -Wextra, no warnings) and run; its actual output is reproduced below. It matches the sample-output screenshot in the question file line for line (the screenshot&#39;s IDE footer lines are not program output).</p><pre style="overflow-x:auto;background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:12px;font-size:0.85rem;line-height:1.55;">University Transport Fare System
+--------------------------------
+Student Monthly Transport Bill
+Pass Type: Student Pass
+Pass ID: ST789
+Holder Name: Ali
+Monthly Base Fare: Rs. 3000.00
+Discount: 50%
+Monthly Payable Fare: Rs. 1500.00
+--------------------------------
+Staff Monthly Transport Bill
+Pass Type: Staff Pass
+Pass ID: SF789
+Holder Name: Ahmed
+Monthly Base Fare: Rs. 3000.00
+Discount: 20%
+Monthly Payable Fare: Rs. 2400.00
+--------------------------------</pre><p style="color:#334155;line-height:1.65;">Fare check: student payable = 3000.00 - (3000.00 x 0.50) = Rs. 1500.00. Staff payable = 3000.00 - (3000.00 x 0.20) = Rs. 2400.00. If you personalize the pass IDs, only the Pass ID lines change; the fares stay the same.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">4. Explanation for Viva / Understanding</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Why base-class pointers? passes[0] actually points to a StudentPass and passes[1] to a StaffPass. Because calculateFare() and displayDetails() are virtual, the call through the TransportPass pointer is resolved at runtime to the derived override — the same loop therefore prints a 50% student bill first and a 20% staff bill second without any if/else on pass type. Why a virtual destructor? So that deleting a derived object through a base pointer would run the correct destructor; here the objects are local, but the requirement is satisfied. Why getters? passID and holderName are private in the base class, so even derived classes cannot touch them directly; the public getters are the controlled access path, while protected baseFare is intentionally shared with derived classes for the calculation.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Before you submit</h2>
+        <ul style="color:#334155;line-height:1.65;"><li>Replace {{STUDENT_NAME}} and {{VU_ID}} in the header comment with your own name and student ID, and edit the code a bit so it is your own work — many variants are available, pick one and edit it a bit; an identical copy can receive zero marks.</li><li>Change ST789 and SF789 to ST and SF followed by the last three digits of your own VU ID, preserving leading zeros (for example ST007 and SF007).</li><li>Keep the dataset holder names (Ali, Ahmed) and Monthly Base Fare Rs. 3000.00 from the sample output unless your instructor directs otherwise.</li><li>Confirm TransportPass stays abstract (both functions pure virtual), passID/holderName stay private with getters, baseFare stays protected, and both displayDetails() and calculateFare() are called through the TransportPass pointer array in the loop.</li><li>Compile and run your .cpp file yourself and confirm the output shows Rs. 1500.00 for the student bill and Rs. 2400.00 for the staff bill, separately, with no combined total.</li><li>Submit the .cpp file only (no PDF, zip, doc, rar, scan or image) on or before 28 December 2026.</li></ul>
+        <p style="line-height:2;"><a href="/assignments/" style="color:#1d4ed8;font-weight:700;">All Assignment Studios</a> · <a href="/courses/cs304" style="color:#1d4ed8;font-weight:700;">CS304 Course Page</a> · <a href="/mcqs/cs304-midterm" style="color:#1d4ed8;font-weight:700;">CS304 Demo Exam</a> · <a href="/midterm-reviews/cs304" style="color:#1d4ed8;font-weight:700;">CS304 Midterm Reviews</a> · <a href="/study-guide/CS304/" style="color:#1d4ed8;font-weight:700;">CS304 Study Guide</a></p>
+      </div></main></div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

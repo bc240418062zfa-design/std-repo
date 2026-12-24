@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/assignments/cs407-assignment-2-fall-2026/" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS407 Routing and Switching Assignment 2 — Sample | MIHORA</title>
+    <meta name="description" content="CS407 Routing and Switching Assignment 2 (Fall 2026, 10 marks, due 28 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta name="keywords" content="CS407 assignment 2, CS407 Routing and Switching assignment solution, CS407 assignment fall 2026, VU CS407 solved assignment, MIHORA" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="geo.region" content="US" />
+    <meta name="geo.placename" content="United States" />
+    <meta name="coverage" content="United States, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/assignments/cs407-assignment-2-fall-2026/" hreflang="en-US" />
+    <link rel="alternate" href="https://study.mihora.tech/assignments/cs407-assignment-2-fall-2026/" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="CS407 Routing and Switching Assignment 2 — Sample | MIHORA" />
+    <meta property="og:description" content="CS407 Routing and Switching Assignment 2 (Fall 2026, 10 marks, due 28 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta property="og:url" content="https://study.mihora.tech/assignments/cs407-assignment-2-fall-2026/" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS407 Routing and Switching Assignment 2 — Sample | MIHORA" />
+    <meta name="twitter:description" content="CS407 Routing and Switching Assignment 2 (Fall 2026, 10 marks, due 28 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1, noai, noimageai" />
+    <meta name="tdm-reservation" content="1" />
+    <meta name="tdm-policy" content="https://study.mihora.tech/humans.txt" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-US",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/assignments/cs407-assignment-2-fall-2026/#webpage",
+      "url": "https://study.mihora.tech/assignments/cs407-assignment-2-fall-2026/",
+      "name": "CS407 Routing and Switching Assignment 2 — Sample | MIHORA",
+      "description": "CS407 Routing and Switching Assignment 2 (Fall 2026, 10 marks, due 28 Dec 2026): many variants you can use — edit a little, then download.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/assignments/cs407-assignment-2-fall-2026/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Assignment Studios",
+          "item": "https://study.mihora.tech/assignments/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS407 Assignment 2",
+          "item": "https://study.mihora.tech/assignments/cs407-assignment-2-fall-2026/"
+        }
+      ]
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://study.mihora.tech/assignments/cs407-assignment-2-fall-2026/#resource",
+      "name": "CS407 Routing and Switching Assignment 2 — Sample | MIHORA",
+      "description": "CS407 Routing and Switching Assignment 2 (Fall 2026, 10 marks, due 28 Dec 2026): many variants you can use — edit a little, then download.",
+      "learningResourceType": "Assignment Studio",
+      "teaches": "CS407 – Routing and Switching",
+      "isAccessibleForFree": true,
+      "inLanguage": "en-US",
+      "url": "https://study.mihora.tech/assignments/cs407-assignment-2-fall-2026/"
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BVSmnoPD.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BCiCTKAo.js">
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BjLx7v8f.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-DfdKfK8T.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DMq-I_HX.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root"><main>
+      <div style="max-width:900px;margin:2rem auto;padding:0 1rem;font-family:sans-serif;">
+        <h1 style="font-size:2.1rem;font-weight:900;color:#0f172a;">CS407 Routing and Switching — Assignment 2 Studio (Fall 2026)</h1>
+        <p style="color:#475569;font-size:1.05rem;line-height:1.6;">How ARP discovers a MAC address on a switched LAN, and what happens when there is no reply · 10 marks · Due 28 Dec 2026. Write your name and VU ID, tap any text in the preview to edit it in your own words, change the design with one tap, then download your file.</p>
+        <p style="background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:1rem;color:#9a3412;line-height:1.6;"><strong>Sample notice:</strong> SAMPLE NOTICE — PLEASE CUSTOMIZE BEFORE SUBMITTING: This is a sample solution prepared for learning and guidance. Rewrite it in your own words, add your own name and student ID, and change the presentation before submitting. Submitting this exactly as it is, or copying another student&#39;s identical submission, can result in zero marks under the assignment instructions. Many variants are available for this assignment; you can use one, but please still edit it a little before submitting.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Assignment Question (as given)</h2>
+        <p style="color:#334155;line-height:1.65;">Assignment No. 02, Semester: Fall 2026, CS407: Routing and Switching, Total Marks: 10, Due Date: 28th Dec, 2026. Objective: to understand the concept of investigating MAC and LANs with ARP allocations. Submission is in an MS Word document (doc or docx) on VU-LMS.</p>
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Question No. 1 (10 Marks)</h2>
+        <p style="color:#334155;line-height:1.65;">A university has connected multiple computers to a local area network (LAN) through a switch. When Computer A wants to communicate with Computer B, it knows Computer B&#39;s IP address but does not know its MAC address. How does ARP help Computer A discover Computer B&#39;s MAC address before transmitting data? Explain what happens if the destination device does not respond to the ARP request and how the switch handles the resulting Ethernet frame.</p>
+        
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">1. Why ARP Is Needed</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    CS407 Routing and Switching — Assignment No. 2 (Fall 2026)</p><p style="color:#334155;line-height:1.65;">On an Ethernet LAN, data is actually delivered inside frames addressed by MAC (Media Access Control) addresses, while applications and IP work with IP addresses. Computer A therefore cannot build the Ethernet frame for Computer B until it knows which MAC address belongs to B&#39;s IP address. The Address Resolution Protocol (ARP) is the mechanism that maps a known IPv4 address to the unknown MAC address on the local network. A keeps the mappings it has learned in a small table called the ARP cache, so the discovery below is needed only when B&#39;s entry is missing or has expired.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">2. How ARP Discovers Computer B&#39;s MAC Address</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Step 1 — Check the cache. Before sending, A looks in its ARP cache for B&#39;s IP address. If a valid entry exists, A uses that MAC address immediately and no ARP traffic is generated. In this question the entry is absent, so A must ask.</p><p style="color:#334155;line-height:1.65;">Step 2 — Broadcast an ARP Request. A builds an ARP Request containing its own IP and MAC addresses as the sender, B&#39;s IP address as the target, and the target MAC address left unknown. Because A does not yet know where B is, the request is sent inside an Ethernet frame addressed to the broadcast MAC address FF:FF:FF:FF:FF:FF, so every device on the LAN receives it. The switch learns A&#39;s MAC address and port from the frame&#39;s source address, and floods the broadcast frame out of all its other ports, delivering a copy to every connected computer.</p><p style="color:#334155;line-height:1.65;">Step 3 — Only B answers. Every computer compares the target IP address in the request with its own. Those that do not match silently discard it. Computer B recognises its own IP address and replies with an ARP Reply containing its MAC address. Unlike the request, the reply is unicast: it is addressed directly to A&#39;s MAC address, so the switch — which now knows A&#39;s port from step 2, and learns B&#39;s MAC address and port from the reply&#39;s source address — forwards it only to A&#39;s port.</p><p style="color:#334155;line-height:1.65;">Step 4 — Cache the mapping and send the data. A stores the IP-to-MAC mapping for B in its ARP cache (B likewise usually caches A&#39;s mapping from the request). A can now encapsulate its IP packet in an Ethernet frame with B&#39;s MAC address as the destination and its own as the source. The switch looks up B&#39;s MAC address in its MAC address table and forwards the frame only out of B&#39;s port. Later packets reuse the cached entry until it ages out, after which ARP repeats the process.</p><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Stage</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Frame type</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Destination MAC</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Switch action</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">ARP Request</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Broadcast</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">FF:FF:FF:FF:FF:FF</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Learns A&#39;s port; floods to all other ports</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">ARP Reply</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Unicast</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Computer A&#39;s MAC</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Learns B&#39;s port; forwards only to A&#39;s port</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Data frame</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Unicast</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Computer B&#39;s MAC</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Forwards only to B&#39;s port</td></tr></tbody></table></div>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">3. If the Destination Does Not Respond</h2>
+        
+        <p style="color:#334155;line-height:1.65;">If B is switched off, disconnected, misconfigured with a different IP address, or otherwise unable to answer, no ARP Reply arrives. A does not give up on the first attempt: it retransmits the ARP Request a small number of times, waiting briefly between attempts, in case the request or reply was lost. If still no reply is received, A leaves an incomplete entry in its ARP cache and reports the destination as unreachable to the application; the queued data packet is dropped rather than transmitted, because without a destination MAC address A cannot form a valid unicast Ethernet frame for B.</p><p style="color:#334155;line-height:1.65;">As for the switch, it never resolves IP addresses itself — that is ARP&#39;s job on the hosts. The switch simply handles frames by MAC address: each ARP Request from A is a broadcast frame, so the switch floods it out of all ports except the one it arrived on, exactly as in step 2, and it keeps A&#39;s entry in its MAC address table. No data frame for B follows, so there is nothing further for the switch to forward. For completeness, if a frame ever arrives whose destination MAC address is not in the switch&#39;s table — an unknown unicast — the switch floods that frame to all ports except the incoming one, behaving like a broadcast, until it learns the destination&#39;s port from a reply. But in the normal ARP failure above, A never sends such a frame: communication fails cleanly at the resolution stage, and it succeeds as soon as B comes online and answers a later ARP Request.</p><p style="color:#334155;line-height:1.65;">One boundary is worth noting: this exchange works because A and B are on the same LAN. If B were on a different IP network, A would ARP not for B but for its default gateway&#39;s MAC address, and the gateway would forward the packet onward.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Before you submit</h2>
+        <ul style="color:#334155;line-height:1.65;"><li>Replace {{STUDENT_NAME}} and {{VU_ID}} with your own name and student ID, and rewrite the explanation in your own words — an identical copy can receive zero marks.</li><li>Cover all three parts for the 10 marks: ARP discovery (cache check, broadcast request, unicast reply, caching), the no-response case (retries, incomplete entry, unreachable, data dropped), and the switch&#39;s handling (flooding broadcasts, learning ports, single-port unicast forwarding).</li><li>State the broadcast MAC address FF:FF:FF:FF:FF:FF and make clear that the switch works with MAC addresses only and does not itself resolve IP addresses.</li><li>Submit an MS Word document (doc or docx) on VU-LMS before 28th December 2026.</li></ul>
+        <p style="line-height:2;"><a href="/assignments/" style="color:#1d4ed8;font-weight:700;">All Assignment Studios</a> · <a href="/courses/cs407" style="color:#1d4ed8;font-weight:700;">CS407 Course Page</a> · <a href="/mcqs/cs407-midterm" style="color:#1d4ed8;font-weight:700;">CS407 Demo Exam</a> · <a href="/midterm-reviews/cs407" style="color:#1d4ed8;font-weight:700;">CS407 Midterm Reviews</a> · <a href="/study-guide/CS407/" style="color:#1d4ed8;font-weight:700;">CS407 Study Guide</a></p>
+      </div></main></div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/assignments/cs521-assignment-2-fall-2026/" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS521 Web Systems and Technologies Assignment 2 — Sample | MIHORA</title>
+    <meta name="description" content="CS521 Web Systems and Technologies Assignment 2 (Fall 2026, 20 marks, due 31 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta name="keywords" content="CS521 assignment 2, CS521 Web Systems and Technologies assignment solution, CS521 assignment fall 2026, VU CS521 solved assignment, MIHORA" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="geo.region" content="US" />
+    <meta name="geo.placename" content="United States" />
+    <meta name="coverage" content="United States, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/assignments/cs521-assignment-2-fall-2026/" hreflang="en-US" />
+    <link rel="alternate" href="https://study.mihora.tech/assignments/cs521-assignment-2-fall-2026/" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="CS521 Web Systems and Technologies Assignment 2 — Sample | MIHORA" />
+    <meta property="og:description" content="CS521 Web Systems and Technologies Assignment 2 (Fall 2026, 20 marks, due 31 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta property="og:url" content="https://study.mihora.tech/assignments/cs521-assignment-2-fall-2026/" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS521 Web Systems and Technologies Assignment 2 — Sample | MIHORA" />
+    <meta name="twitter:description" content="CS521 Web Systems and Technologies Assignment 2 (Fall 2026, 20 marks, due 31 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1, noai, noimageai" />
+    <meta name="tdm-reservation" content="1" />
+    <meta name="tdm-policy" content="https://study.mihora.tech/humans.txt" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-US",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/assignments/cs521-assignment-2-fall-2026/#webpage",
+      "url": "https://study.mihora.tech/assignments/cs521-assignment-2-fall-2026/",
+      "name": "CS521 Web Systems and Technologies Assignment 2 — Sample | MIHORA",
+      "description": "CS521 Web Systems and Technologies Assignment 2 (Fall 2026, 20 marks, due 31 Dec 2026): many variants you can use — edit a little, then download.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/assignments/cs521-assignment-2-fall-2026/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Assignment Studios",
+          "item": "https://study.mihora.tech/assignments/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS521 Assignment 2",
+          "item": "https://study.mihora.tech/assignments/cs521-assignment-2-fall-2026/"
+        }
+      ]
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://study.mihora.tech/assignments/cs521-assignment-2-fall-2026/#resource",
+      "name": "CS521 Web Systems and Technologies Assignment 2 — Sample | MIHORA",
+      "description": "CS521 Web Systems and Technologies Assignment 2 (Fall 2026, 20 marks, due 31 Dec 2026): many variants you can use — edit a little, then download.",
+      "learningResourceType": "Assignment Studio",
+      "teaches": "CS521 – Web Systems and Technologies",
+      "isAccessibleForFree": true,
+      "inLanguage": "en-US",
+      "url": "https://study.mihora.tech/assignments/cs521-assignment-2-fall-2026/"
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BVSmnoPD.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BCiCTKAo.js">
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BjLx7v8f.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-DfdKfK8T.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DMq-I_HX.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root"><main>
+      <div style="max-width:900px;margin:2rem auto;padding:0 1rem;font-family:sans-serif;">
+        <h1 style="font-size:2.1rem;font-weight:900;color:#0f172a;">CS521 Web Systems and Technologies — Assignment 2 Studio (Fall 2026)</h1>
+        <p style="color:#475569;font-size:1.05rem;line-height:1.6;">Warehouse Stock Check — PHP form, session classification and responsive tables · 20 marks · Due 31 Dec 2026. Write your name and VU ID, tap any text in the preview to edit it in your own words, change the design with one tap, then download your file.</p>
+        <p style="background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:1rem;color:#9a3412;line-height:1.6;"><strong>Sample notice:</strong> SAMPLE NOTICE — PLEASE CUSTOMIZE BEFORE SUBMITTING: This is a sample solution prepared for learning and guidance. Add your own name and student ID, test it yourself, and change the presentation before submitting. Submitting this file exactly as it is, or copying another student&#39;s identical submission, can result in zero marks under the assignment instructions. Many variants are available for this assignment; you can use one, but please still edit it a little before submitting.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Assignment Question (as given)</h2>
+        <p style="color:#334155;line-height:1.65;">Assignment No. 02, Semester: Fall 2026, CS521 Web Systems and Technologies, Total Marks: 20, Due Date: 31-Dec-2026. Syllabus: Assignment No. 02 covers all topics through Week 12. Learning Objectives: Use PHP to process form submissions, store records in a session and classify data. Present the results in responsive HTML tables using CSS. Uploading instructions: Submit your HTML, PHP and CSS files on the LMS in one .zip or .rar archive. No other formats will be accepted. No assignment will be accepted through email. For questions about this assignment, email cs521@vu.edu.pk.</p>
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Scenario: Warehouse Stock Check</h2>
+        <p style="color:#334155;line-height:1.65;">A warehouse supervisor checks 20 products at the end of each week. The purchasing team needs a list of products with fewer than 10 units left. Build a PHP application that records the stock count for each product and separates products that need reordering from those with sufficient stock.</p>
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Requirements</h2>
+        <p style="color:#334155;line-height:1.65;">1. User Input: Create an HTML form to enter the number of units in stock for one product at a time. Accept only whole numbers of zero or more. Submit each quantity using the POST method. Stop accepting entries after 20 products. Count equal quantities as separate entries.
+
+2. Stock Classification and Session Management: If the quantity is below 10, assign the status Reorder Required. If the quantity is 10 or more, assign the status Sufficient Stock. Store each quantity and its status in a PHP session across submissions.
+
+3. Output: After the 20th entry, display two separate HTML tables — Reorder Required (0–9 units) and Sufficient Stock (10 or more units) — each with Product Number (original entry position from 1 to 20) and Units in Stock. Provide a Reset All button to clear the session and start a new stock check.
+
+4. Front-end Styling (style.css): dark background theme with readable white/light text; styled form with padding, margin, and border-radius; table styling with borders and alternating row colors; styled buttons with hover effects.
+
+5. Responsiveness: Apply media queries to ensure the page is optimized for both desktop and mobile viewing. Adjust font sizes, table layouts, and form elements for different screen sizes.</p>
+        
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">1. How the Solution Works</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    CS521 Web Systems and Technologies — Assignment No. 2 (Fall 2026)</p><p style="color:#334155;line-height:1.65;">Three files are submitted in one zip archive: index.html (the first entry form), process.php (session handling, classification and the result tables) and style.css (dark theme with responsive media queries). Each quantity is submitted by POST, checked as a whole number of zero or more, classified — below 10 is Reorder Required, 10 or more is Sufficient Stock — and stored with its status in the PHP session. Entries are appended to a list, so equal quantities stay separate entries, and no entry is accepted after the 20th product. The two result tables keep each product&#39;s original entry position as its Product Number. Reset All destroys the session and returns to the first form. A redirect after each POST stops a browser refresh from recording the same product twice.</p><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">File</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Purpose</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">index.html</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Entry form for Product 1; submits quantity by POST to process.php</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">process.php</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Validates, classifies and stores each entry in the session; shows the next form, then the two tables; handles Reset All</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">style.css</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Dark background, white/light text, styled form/buttons with hover, bordered tables with alternating rows, media queries for tablet and mobile</td></tr></tbody></table></div>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">2. index.html</h2>
+        
+        <pre style="overflow-x:auto;background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:12px;font-size:0.85rem;line-height:1.55;">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Warehouse Stock Check — CS521&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main class=&quot;container&quot;&gt;
+  &lt;h1&gt;Warehouse Stock Check&lt;/h1&gt;
+  &lt;p class=&quot;subtitle&quot;&gt;CS521 Web Systems and Technologies — Assignment No. 02 (Fall 2026)&lt;/p&gt;
+  &lt;p class=&quot;identity&quot;&gt;Student Name: {{STUDENT_NAME}} &amp;nbsp;|&amp;nbsp; VU Student ID: {{VU_ID}}&lt;/p&gt;
+
+  &lt;section class=&quot;card&quot;&gt;
+    &lt;h2&gt;Enter Stock Count&lt;/h2&gt;
+    &lt;p class=&quot;progress&quot;&gt;Product 1 of 20&lt;/p&gt;
+    &lt;p&gt;Enter the number of units in stock for one product at a time.
+       Only whole numbers of zero or more are accepted. After the 20th entry,
+       products are separated into &lt;strong&gt;Reorder Required&lt;/strong&gt; (0–9 units)
+       and &lt;strong&gt;Sufficient Stock&lt;/strong&gt; (10 or more units).&lt;/p&gt;
+
+    &lt;form action=&quot;process.php&quot; method=&quot;post&quot;&gt;
+      &lt;label for=&quot;quantity&quot;&gt;Units in Stock (Product 1)&lt;/label&gt;
+      &lt;input type=&quot;number&quot; id=&quot;quantity&quot; name=&quot;quantity&quot; min=&quot;0&quot; step=&quot;1&quot;
+             inputmode=&quot;numeric&quot; required autofocus
+             placeholder=&quot;e.g. 25&quot;&gt;
+      &lt;button type=&quot;submit&quot; class=&quot;btn btn-primary&quot;&gt;Submit Stock Count&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">3. process.php</h2>
+        
+        <pre style="overflow-x:auto;background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:12px;font-size:0.85rem;line-height:1.55;">&lt;?php
+/**
+ * CS521 Web Systems and Technologies — Assignment No. 02 (Fall 2026)
+ * Warehouse Stock Check
+ *
+ * Student Name: {{STUDENT_NAME}}
+ * VU Student ID: {{VU_ID}}
+ *
+ * Flow:
+ *  - index.html submits the first quantity here by POST.
+ *  - Each quantity is validated (whole number, zero or more), classified
+ *    (below 10 = Reorder Required, 10 or more = Sufficient Stock) and
+ *    stored, together with its status, in the PHP session.
+ *  - Equal quantities are stored as separate entries (append, never keyed
+ *    by quantity), and entries stop after 20 products.
+ *  - After the 20th entry two HTML tables are displayed, keeping the
+ *    original entry position (Product Number 1-20).
+ *  - &quot;Reset All&quot; clears the session and starts a new stock check.
+ */
+
+session_start();
+
+const MAX_PRODUCTS = 20;
+const REORDER_LIMIT = 10; // below this = Reorder Required
+
+if (!isset($_SESSION[&#39;products&#39;]) || !is_array($_SESSION[&#39;products&#39;])) {
+    $_SESSION[&#39;products&#39;] = [];
+}
+
+/* ---------- Reset All: clear the session and start again ---------- */
+if ($_SERVER[&#39;REQUEST_METHOD&#39;] === &#39;POST&#39; &amp;&amp; isset($_POST[&#39;reset&#39;])) {
+    $_SESSION = [];
+    session_destroy();
+    header(&#39;Location: index.html&#39;);
+    exit;
+}
+
+/* ---------- Handle a submitted quantity ---------- */
+if ($_SERVER[&#39;REQUEST_METHOD&#39;] === &#39;POST&#39; &amp;&amp; isset($_POST[&#39;quantity&#39;])) {
+    if (count($_SESSION[&#39;products&#39;]) &gt;= MAX_PRODUCTS) {
+        // Stop accepting entries after 20 products.
+        $_SESSION[&#39;error&#39;] = &#39;All 20 products have already been recorded. &#39;
+            . &#39;Use Reset All to start a new stock check.&#39;;
+    } else {
+        $raw = trim((string) $_POST[&#39;quantity&#39;]);
+
+        // Accept only whole numbers of zero or more:
+        // rejects empty input, decimals (e.g. 4.5), negatives and text.
+        if ($raw === &#39;&#39; || !preg_match(&#39;/^(0|[1-9][0-9]*)$/&#39;, $raw)) {
+            $_SESSION[&#39;error&#39;] = &#39;Please enter a whole number of zero or more &#39;
+                . &#39;(for example 0, 7 or 25). Decimals and negative numbers are not accepted.&#39;;
+        } else {
+            $quantity = (int) $raw;
+            $status = ($quantity &lt; REORDER_LIMIT)
+                ? &#39;Reorder Required&#39;
+                : &#39;Sufficient Stock&#39;;
+
+            // Append: equal quantities remain separate entries.
+            $_SESSION[&#39;products&#39;][] = [
+                &#39;quantity&#39; =&gt; $quantity,
+                &#39;status&#39;   =&gt; $status,
+            ];
+            unset($_SESSION[&#39;error&#39;]);
+        }
+    }
+
+    // Post/Redirect/Get: a browser refresh cannot submit the same entry twice.
+    header(&#39;Location: process.php&#39;);
+    exit;
+}
+
+$products = $_SESSION[&#39;products&#39;];
+$count = count($products);
+$complete = ($count &gt;= MAX_PRODUCTS);
+$error = $_SESSION[&#39;error&#39;] ?? null;
+unset($_SESSION[&#39;error&#39;]);
+
+// Split into the two result groups, keeping original product numbers.
+$reorder = [];
+$sufficient = [];
+foreach ($products as $index =&gt; $product) {
+    $row = [&#39;number&#39; =&gt; $index + 1, &#39;quantity&#39; =&gt; $product[&#39;quantity&#39;]];
+    if ($product[&#39;status&#39;] === &#39;Reorder Required&#39;) {
+        $reorder[] = $row;
+    } else {
+        $sufficient[] = $row;
+    }
+}
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Warehouse Stock Check — CS521&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main class=&quot;container&quot;&gt;
+  &lt;h1&gt;Warehouse Stock Check&lt;/h1&gt;
+  &lt;p class=&quot;subtitle&quot;&gt;CS521 Web Systems and Technologies — Assignment No. 02 (Fall 2026)&lt;/p&gt;
+  &lt;p class=&quot;identity&quot;&gt;Student Name: {{STUDENT_NAME}} &amp;nbsp;|&amp;nbsp; VU Student ID: {{VU_ID}}&lt;/p&gt;
+
+  &lt;?php if ($error !== null): ?&gt;
+    &lt;p class=&quot;error&quot; role=&quot;alert&quot;&gt;&lt;?php echo htmlspecialchars($error, ENT_QUOTES, &#39;UTF-8&#39;); ?&gt;&lt;/p&gt;
+  &lt;?php endif; ?&gt;
+
+  &lt;?php if (!$complete): ?&gt;
+    &lt;section class=&quot;card&quot;&gt;
+      &lt;h2&gt;Enter Stock Count&lt;/h2&gt;
+      &lt;p class=&quot;progress&quot;&gt;
+        Product &lt;?php echo $count + 1; ?&gt; of &lt;?php echo MAX_PRODUCTS; ?&gt;
+        (&lt;?php echo $count; ?&gt; recorded so far)
+      &lt;/p&gt;
+      &lt;form action=&quot;process.php&quot; method=&quot;post&quot;&gt;
+        &lt;label for=&quot;quantity&quot;&gt;Units in Stock (Product &lt;?php echo $count + 1; ?&gt;)&lt;/label&gt;
+        &lt;input type=&quot;number&quot; id=&quot;quantity&quot; name=&quot;quantity&quot; min=&quot;0&quot; step=&quot;1&quot;
+               inputmode=&quot;numeric&quot; required autofocus placeholder=&quot;e.g. 25&quot;&gt;
+        &lt;button type=&quot;submit&quot; class=&quot;btn btn-primary&quot;&gt;Submit Stock Count&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+  &lt;?php else: ?&gt;
+    &lt;section class=&quot;card&quot;&gt;
+      &lt;h2&gt;Stock Check Complete&lt;/h2&gt;
+      &lt;p&gt;All &lt;?php echo MAX_PRODUCTS; ?&gt; products have been recorded.
+         &lt;?php echo count($reorder); ?&gt; product(s) need reordering and
+         &lt;?php echo count($sufficient); ?&gt; product(s) have sufficient stock.&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;section class=&quot;card&quot;&gt;
+      &lt;h2&gt;Reorder Required (0–9 units)&lt;/h2&gt;
+      &lt;div class=&quot;table-wrap&quot;&gt;
+        &lt;table&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;&lt;th&gt;Product Number&lt;/th&gt;&lt;th&gt;Units in Stock&lt;/th&gt;&lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;?php if ($reorder === []): ?&gt;
+              &lt;tr&gt;&lt;td colspan=&quot;2&quot;&gt;No products need reordering.&lt;/td&gt;&lt;/tr&gt;
+            &lt;?php else: ?&gt;
+              &lt;?php foreach ($reorder as $row): ?&gt;
+                &lt;tr&gt;
+                  &lt;td&gt;&lt;?php echo $row[&#39;number&#39;]; ?&gt;&lt;/td&gt;
+                  &lt;td&gt;&lt;?php echo $row[&#39;quantity&#39;]; ?&gt;&lt;/td&gt;
+                &lt;/tr&gt;
+              &lt;?php endforeach; ?&gt;
+            &lt;?php endif; ?&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section class=&quot;card&quot;&gt;
+      &lt;h2&gt;Sufficient Stock (10 or more units)&lt;/h2&gt;
+      &lt;div class=&quot;table-wrap&quot;&gt;
+        &lt;table&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;&lt;th&gt;Product Number&lt;/th&gt;&lt;th&gt;Units in Stock&lt;/th&gt;&lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;?php if ($sufficient === []): ?&gt;
+              &lt;tr&gt;&lt;td colspan=&quot;2&quot;&gt;No products have sufficient stock.&lt;/td&gt;&lt;/tr&gt;
+            &lt;?php else: ?&gt;
+              &lt;?php foreach ($sufficient as $row): ?&gt;
+                &lt;tr&gt;
+                  &lt;td&gt;&lt;?php echo $row[&#39;number&#39;]; ?&gt;&lt;/td&gt;
+                  &lt;td&gt;&lt;?php echo $row[&#39;quantity&#39;]; ?&gt;&lt;/td&gt;
+                &lt;/tr&gt;
+              &lt;?php endforeach; ?&gt;
+            &lt;?php endif; ?&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;?php endif; ?&gt;
+
+  &lt;form action=&quot;process.php&quot; method=&quot;post&quot; class=&quot;reset-form&quot;&gt;
+    &lt;button type=&quot;submit&quot; name=&quot;reset&quot; value=&quot;1&quot; class=&quot;btn btn-reset&quot;&gt;Reset All&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">4. style.css</h2>
+        
+        <pre style="overflow-x:auto;background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:12px;font-size:0.85rem;line-height:1.55;">/* CS521 Warehouse Stock Check — dark theme, responsive */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px 16px;
+    background-color: #12161d;          /* dark background theme */
+    color: #f2f5f9;                     /* readable white/light text */
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+.container {
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+h1 {
+    margin: 0 0 6px;
+    font-size: 2rem;
+    color: #ffffff;
+}
+
+h2 {
+    margin: 0 0 14px;
+    font-size: 1.35rem;
+    color: #ffffff;
+}
+
+.subtitle {
+    margin: 0 0 4px;
+    color: #b9c6d6;
+}
+
+.identity {
+    margin: 0 0 22px;
+    color: #8fa3ba;
+    font-size: 0.95rem;
+}
+
+/* Styled form / card: padding, margin and border-radius */
+.card {
+    background-color: #1c232e;
+    border: 1px solid #323e4f;
+    border-radius: 12px;
+    padding: 24px;
+    margin: 0 0 22px;
+}
+
+form {
+    margin: 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+input[type=&quot;number&quot;] {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    border: 1px solid #46566c;
+    border-radius: 8px;
+    background-color: #0f141b;
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+input[type=&quot;number&quot;]:focus {
+    outline: 2px solid #4da3ff;
+    outline-offset: 1px;
+    border-color: #4da3ff;
+}
+
+.progress {
+    font-weight: bold;
+    color: #7fc1ff;
+}
+
+.error {
+    background-color: #4a1f24;
+    border: 1px solid #a33b46;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 0 0 22px;
+    color: #ffd7db;
+}
+
+/* Styled buttons with hover effects */
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-primary {
+    background-color: #1f6fd6;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #2b83f0;
+}
+
+.btn-primary:active {
+    transform: translateY(1px);
+}
+
+.btn-reset {
+    background-color: #39465a;
+    color: #ffffff;
+}
+
+.btn-reset:hover {
+    background-color: #b03a46;
+}
+
+.reset-form {
+    margin-top: 4px;
+}
+
+/* Table styling: borders and alternating row colours */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 6px;
+}
+
+th,
+td {
+    border: 1px solid #46566c;
+    padding: 10px 14px;
+    text-align: left;
+}
+
+thead th {
+    background-color: #27344a;
+    color: #ffffff;
+}
+
+tbody tr:nth-child(odd) {
+    background-color: #1c232e;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #252f3e;          /* alternating row colour */
+}
+
+tbody tr:hover {
+    background-color: #2e3c52;
+}
+
+/* ---------- Responsiveness: tablet ---------- */
+@media (max-width: 768px) {
+    body {
+        padding: 18px 12px;
+        font-size: 15px;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    h2 {
+        font-size: 1.2rem;
+    }
+
+    .card {
+        padding: 18px;
+        margin-bottom: 16px;
+    }
+
+    input[type=&quot;number&quot;] {
+        max-width: 100%;
+    }
+
+    th,
+    td {
+        padding: 9px 10px;
+    }
+}
+
+/* ---------- Responsiveness: mobile ---------- */
+@media (max-width: 480px) {
+    body {
+        padding: 14px 10px;
+        font-size: 14px;
+    }
+
+    h1 {
+        font-size: 1.35rem;
+    }
+
+    h2 {
+        font-size: 1.1rem;
+    }
+
+    .card {
+        padding: 14px;
+        border-radius: 10px;
+    }
+
+    .btn {
+        display: block;
+        width: 100%;
+        padding: 13px 16px;
+        text-align: center;
+    }
+
+    table {
+        font-size: 0.92rem;
+    }
+
+    th,
+    td {
+        padding: 8px;
+    }
+}
+</pre>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">5. Test It Yourself</h2>
+        
+        <ol style="color:#334155;line-height:1.65;"><li>Run the files through a PHP server (for example XAMPP htdocs, then open index.html via http://localhost) — PHP does not run by double-clicking the file.</li><li>Enter 20 quantities, including 0, 9, 10 and the same value twice (for example 5 and 5). The 0 and 9 must appear under Reorder Required, 10 under Sufficient Stock, and both 5 entries must appear as separate rows with their own product numbers.</li><li>Try -3, 4.5 and an empty box: each must be rejected with an error and must not count as an entry.</li><li>After the 20th entry both tables must show, with Product Number and Units in Stock columns, and no further entry form.</li><li>Click Reset All: the session clears and a fresh stock check starts at Product 1.</li><li>Resize the browser to a phone width: fonts, form and tables must adjust without horizontal scrolling of the page.</li></ol>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Before you submit</h2>
+        <ul style="color:#334155;line-height:1.65;"><li>Replace {{STUDENT_NAME}} and {{VU_ID}} with your own name and student ID, and customize the presentation — an identical copy can receive zero marks.</li><li>Test on a PHP server with 0, 9, 10 and a repeated value before zipping; check both tables and Reset All.</li><li>Zip index.html, process.php and style.css together (one .zip or .rar) and upload on the LMS before 31-Dec-2026; email submissions are not accepted.</li></ul>
+        <p style="line-height:2;"><a href="/assignments/" style="color:#1d4ed8;font-weight:700;">All Assignment Studios</a> · <a href="/courses/cs521" style="color:#1d4ed8;font-weight:700;">CS521 Course Page</a> · <a href="/mcqs/cs521-midterm" style="color:#1d4ed8;font-weight:700;">CS521 Demo Exam</a> · <a href="/midterm-reviews/cs521" style="color:#1d4ed8;font-weight:700;">CS521 Midterm Reviews</a> · <a href="/study-guide/CS521/" style="color:#1d4ed8;font-weight:700;">CS521 Study Guide</a></p>
+      </div></main></div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/assignments/cs508-assignment-2-fall-2026/" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS508 Modern Programming Languages Assignment 2 — Sample | MIHORA</title>
+    <meta name="description" content="CS508 Modern Programming Languages Assignment 2 (Fall 2026, 20 marks, due 28 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta name="keywords" content="CS508 assignment 2, CS508 Modern Programming Languages assignment solution, CS508 assignment fall 2026, VU CS508 solved assignment, MIHORA" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="geo.region" content="US" />
+    <meta name="geo.placename" content="United States" />
+    <meta name="coverage" content="United States, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/assignments/cs508-assignment-2-fall-2026/" hreflang="en-US" />
+    <link rel="alternate" href="https://study.mihora.tech/assignments/cs508-assignment-2-fall-2026/" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="CS508 Modern Programming Languages Assignment 2 — Sample | MIHORA" />
+    <meta property="og:description" content="CS508 Modern Programming Languages Assignment 2 (Fall 2026, 20 marks, due 28 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta property="og:url" content="https://study.mihora.tech/assignments/cs508-assignment-2-fall-2026/" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS508 Modern Programming Languages Assignment 2 — Sample | MIHORA" />
+    <meta name="twitter:description" content="CS508 Modern Programming Languages Assignment 2 (Fall 2026, 20 marks, due 28 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1, noai, noimageai" />
+    <meta name="tdm-reservation" content="1" />
+    <meta name="tdm-policy" content="https://study.mihora.tech/humans.txt" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-US",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/assignments/cs508-assignment-2-fall-2026/#webpage",
+      "url": "https://study.mihora.tech/assignments/cs508-assignment-2-fall-2026/",
+      "name": "CS508 Modern Programming Languages Assignment 2 — Sample | MIHORA",
+      "description": "CS508 Modern Programming Languages Assignment 2 (Fall 2026, 20 marks, due 28 Dec 2026): many variants you can use — edit a little, then download.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/assignments/cs508-assignment-2-fall-2026/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Assignment Studios",
+          "item": "https://study.mihora.tech/assignments/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS508 Assignment 2",
+          "item": "https://study.mihora.tech/assignments/cs508-assignment-2-fall-2026/"
+        }
+      ]
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://study.mihora.tech/assignments/cs508-assignment-2-fall-2026/#resource",
+      "name": "CS508 Modern Programming Languages Assignment 2 — Sample | MIHORA",
+      "description": "CS508 Modern Programming Languages Assignment 2 (Fall 2026, 20 marks, due 28 Dec 2026): many variants you can use — edit a little, then download.",
+      "learningResourceType": "Assignment Studio",
+      "teaches": "CS508 – Modern Programming Languages",
+      "isAccessibleForFree": true,
+      "inLanguage": "en-US",
+      "url": "https://study.mihora.tech/assignments/cs508-assignment-2-fall-2026/"
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BVSmnoPD.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BCiCTKAo.js">
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BjLx7v8f.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-DfdKfK8T.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DMq-I_HX.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root"><main>
+      <div style="max-width:900px;margin:2rem auto;padding:0 1rem;font-family:sans-serif;">
+        <h1 style="font-size:2.1rem;font-weight:900;color:#0f172a;">CS508 Modern Programming Languages — Assignment 2 Studio (Fall 2026)</h1>
+        <p style="color:#475569;font-size:1.05rem;line-height:1.6;">IBM mainframe instruction trace: final register and memory values · 20 marks · Due 28 Dec 2026. Write your name and VU ID, tap any text in the preview to edit it in your own words, change the design with one tap, then download your file.</p>
+        <p style="background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:1rem;color:#9a3412;line-height:1.6;"><strong>Sample notice:</strong> SAMPLE NOTICE — PLEASE CUSTOMIZE BEFORE SUBMITTING: This is a sample solution prepared for learning and guidance. Rewrite it in your own words, add your own name and student ID, and change the presentation before submitting. Submitting this exactly as it is, or copying another student&#39;s identical submission, can result in zero marks under the assignment instructions. Many variants are available for this assignment; you can use one, but please still edit it a little before submitting.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Assignment Question (as given)</h2>
+        <p style="color:#334155;line-height:1.65;">Lectures Covered: 8 to 15. IBM Mainframe has two instruction sets: Register to Register (for example AR Reg1, Reg2 adds two registers and stores the result in the first register) and Register to/from Memory (for example A Reg1, memory_cell adds a register and a memory cell and stores the result in the register). VAX has one instruction set for both types (for example ADDL operand1, operand2), so VAX is more orthogonal than IBM Mainframe. For any confusion, the question file gives CS508@vu.edu.pk. Submission is in an MS Word document on VU-LMS.</p>
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Question Statement (20 Marks)</h2>
+        <p style="color:#334155;line-height:1.65;">Guess the flow of the given IBM mainframe instructions and write the resultant values of registers A, B, C, D and E and memory locations x101, x102, x103, x104 and x105 after execution. Initially A = 7, B = 3, C = 4, D = 5, E = 6, and x101 = 10, x102 = 15, x103 = 20, x104 = 25, x105 = 30.
+
+Instructions, in order: AR A, B; MR B, A; A C, x101; A C, x102; AR C, A; SR C, D; ST x101, A; A D, x104; ST x103, D; MR D, E; AR C, A; ST x102, C; A A, x101; A B, x103; ST x104, B; M E, x105; ST x105, E; AR C, B; AR E, A.</p>
+        
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">1. Rule Used for Every Instruction</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    CS508 Modern Programming Languages — Assignment No. 2 (Fall 2026)</p><p style="color:#334155;line-height:1.65;">The first operand is the destination and receives the result; the second operand is only read. AR, SR and MR add, subtract and multiply register by register (AR A, B means A = A + B). A and M add and multiply a register by a memory location (A C, x101 means C = C + x101). ST stores a register value into memory (ST x101, A means x101 = A) and leaves the register unchanged. Trace strictly in order, always using current values.</p><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;"></th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">A</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">B</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">C</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">D</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">E</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">x101</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">x102</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">x103</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">x104</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">x105</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Initial value</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">7</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">3</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">4</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">5</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">6</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">10</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">15</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">20</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">25</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">30</td></tr></tbody></table></div>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">2. Step-by-Step Trace</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Each row uses the values current at that moment and shows the one location changed; all other values stay as they were. Note AR C, A occurs twice, at steps 5 and 11.</p><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Step</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Instruction</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Working</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">New value</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">1</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">AR A, B</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">A = 7 + 3</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">A = 10</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">2</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">MR B, A</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">B = 3 x 10</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">B = 30</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">3</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">A C, x101</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">C = 4 + 10</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">C = 14</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">4</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">A C, x102</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">C = 14 + 15</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">C = 29</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">5</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">AR C, A</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">C = 29 + 10</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">C = 39</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">6</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">SR C, D</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">C = 39 - 5</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">C = 34</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">7</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">ST x101, A</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">x101 = A</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">x101 = 10</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">8</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">A D, x104</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">D = 5 + 25</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">D = 30</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">9</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">ST x103, D</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">x103 = D</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">x103 = 30</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">10</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">MR D, E</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">D = 30 x 6</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">D = 180</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">11</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">AR C, A</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">C = 34 + 10</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">C = 44</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">12</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">ST x102, C</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">x102 = C</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">x102 = 44</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">13</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">A A, x101</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">A = 10 + 10</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">A = 20</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">14</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">A B, x103</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">B = 30 + 30</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">B = 60</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">15</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">ST x104, B</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">x104 = B</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">x104 = 60</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">16</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">M E, x105</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">E = 6 x 30</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">E = 180</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">17</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">ST x105, E</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">x105 = E</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">x105 = 180</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">18</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">AR C, B</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">C = 44 + 60</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">C = 104</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">19</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">AR E, A</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">E = 180 + 20</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">E = 200</td></tr></tbody></table></div><p style="color:#334155;line-height:1.65;">Stored values are read back later: x101 = 10 is added into A at step 13, and x103 = 30 is added into B at step 14. Multiplication also uses updated values, for example D is 30, not its initial 5, at step 10.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">3. Resultant Values</h2>
+        
+        <div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Register</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">A</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">B</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">C</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">D</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">E</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Final value</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">20</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">60</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">104</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">180</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">200</td></tr></tbody></table></div><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Memory location</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">x101</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">x102</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">x103</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">x104</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">x105</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Final value</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">10</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">44</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">30</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">60</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">180</td></tr></tbody></table></div><p style="color:#334155;line-height:1.65;">Therefore A = 20, B = 60, C = 104, D = 180 and E = 200, and x101 = 10, x102 = 44, x103 = 30, x104 = 60 and x105 = 180.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Before you submit</h2>
+        <ul style="color:#334155;line-height:1.65;"><li>Replace {{STUDENT_NAME}} and {{VU_ID}} with your own name and student ID, and edit the presentation a little — an identical copy can receive zero marks.</li><li>Trace all instructions in order using current values, including AR C, A at both of its occurrences, and fill both resultant-value tables (registers and memory locations).</li><li>Submit an MS Word document on VU-LMS before 28-12-2026.</li></ul>
+        <p style="line-height:2;"><a href="/assignments/" style="color:#1d4ed8;font-weight:700;">All Assignment Studios</a> · <a href="/courses/cs508" style="color:#1d4ed8;font-weight:700;">CS508 Course Page</a> · <a href="/mcqs/cs508-midterm" style="color:#1d4ed8;font-weight:700;">CS508 Demo Exam</a> · <a href="/midterm-reviews/cs508" style="color:#1d4ed8;font-weight:700;">CS508 Midterm Reviews</a> · <a href="/study-guide/CS508/" style="color:#1d4ed8;font-weight:700;">CS508 Study Guide</a></p>
+      </div></main></div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>
