@@ -1967,6 +1967,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
   const [codeLineNumbers, setCodeLineNumbers] = useState(false);
   const [saveWarning, setSaveWarning] = useState('');
   const [moveAnnouncement, setMoveAnnouncement] = useState('');
+  const [editSavedAt, setEditSavedAt] = useState('');
   const [lastReset, setLastReset] = useState<{
     label: string;
     blockEdits: Record<string, string>;
@@ -2104,6 +2105,8 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     setDownloadDone('');
     setIdentityError('');
     setShareFeedback('');
+    setLastReset(null);
+    setEditSavedAt('');
     let saved: Record<string, unknown> | null = null;
     try {
       const raw = window.localStorage.getItem(studioStorageKey(subject.code));
@@ -2422,9 +2425,9 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     };
   })();
 
-  const [editSavedAt, setEditSavedAt] = useState('');
   const handlePreviewEdit = (key: string, rawText: string) => {
-    let text = rawText.replace(/\n{3,}/g, '\n\n').trim();
+    const isCode = key.startsWith('c:') || key === 'cpp';
+    let text = isCode ? rawText.replace(/\n+$/, '') : rawText.replace(/\n{3,}/g, '\n\n').trim();
     if (displayName && !displayName.startsWith('{{')) text = text.split(displayName).join('{{Student Name}}');
     if (displayVuid && !displayVuid.startsWith('{{')) text = text.split(displayVuid).join('{{VU ID}}');
     if (key.startsWith('h:')) {
@@ -2432,7 +2435,10 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     }
     setBlockEdits((prev) => {
       if (prev[key] === text) return prev;
-      return { ...prev, [key]: text };
+      const next = { ...prev, [key]: text.slice(0, 20000) };
+      const itemMatch = /^(\d+:\d+):\d+$/.exec(key);
+      if (itemMatch) delete next[itemMatch[1]];
+      return next;
     });
     setEditSavedAt(new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }));
   };
@@ -2601,7 +2607,12 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
   };
 
   const cleanCpp = () => {
-    if (blockEdits.cpp !== undefined) return blockEdits.cpp;
+    if (blockEdits.cpp !== undefined) {
+      return blockEdits.cpp
+        .split('{{Student Name}}').join(displayName)
+        .split('{{VU ID}}').join(displayVuid)
+        .split('BC123456789').join(normalizedVuid || 'BC123456789');
+    }
     const header =
       `// ${subject.code} ${subject.fullName} — Assignment No. ${subject.assignmentNo} (${subject.semester})\n` +
       `// Student: ${displayName} | VU ID: ${displayVuid}\n\n`;
@@ -3502,9 +3513,18 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                   const editableBlocks = (section.blocks ?? [])
                     .map((block, blockIndex) => ({ block, blockIndex }))
                     .filter(({ block }) => block.type === 'para' || block.type === 'list');
-                  const edited = editableBlocks.some(({ blockIndex }) =>
-                    isBlockEdited(originalIndex, blockIndex),
-                  );
+                  const edited =
+                    editableBlocks.some(({ blockIndex }) =>
+                      isBlockEdited(originalIndex, blockIndex),
+                    ) ||
+                    Object.keys(blockEdits).some(
+                      (key) =>
+                        key === `h:${originalIndex}` ||
+                        key.startsWith(`c:${originalIndex}:`) ||
+                        key.startsWith(`t:${originalIndex}:`) ||
+                        key.startsWith(`x:${originalIndex}:`) ||
+                        key.startsWith(`${originalIndex}:`),
+                    );
                   return (
                     <details key={originalIndex} className="rounded-xl bg-slate-50 px-3 py-2">
                       <summary className="flex min-h-[44px] cursor-pointer items-center gap-2 text-sm font-semibold text-slate-800">
@@ -3569,7 +3589,12 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                               setBlockEdits((prev) =>
                                 Object.fromEntries(
                                   Object.entries(prev).filter(
-                                    ([key]) => !key.startsWith(`${originalIndex}:`),
+                                    ([key]) =>
+                                      !key.startsWith(`${originalIndex}:`) &&
+                                      key !== `h:${originalIndex}` &&
+                                      !key.startsWith(`c:${originalIndex}:`) &&
+                                      !key.startsWith(`t:${originalIndex}:`) &&
+                                      !key.startsWith(`x:${originalIndex}:`),
                                   ),
                                 ),
                               );
@@ -3804,7 +3829,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                     />
                   </h3>
                   <div className="mt-2">
-                    <SectionBody section={section} accent={theme.accent} editSectionIndex={safeSectionOrder[index]} />
+                    <SectionBody section={section} accent={theme.accent} editSectionIndex={isCpp && (subject.solutionSections[safeSectionOrder[index]].blocks ?? []).some((b) => b.type === 'para' && /^verified output/i.test(b.text)) ? undefined : safeSectionOrder[index]} />
                   </div>
                 </div>
               ))}
