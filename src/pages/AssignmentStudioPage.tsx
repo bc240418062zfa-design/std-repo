@@ -2958,7 +2958,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
               onNavigateHub();
             }
           }}
-          className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#1D4ED8] hover:underline"
+          className="hidden min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#1D4ED8] hover:underline sm:inline-flex"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All Assignment 2 studios
         </a>
@@ -3014,9 +3014,9 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
         </p>
       )}
 
-      <ol className="grid grid-cols-1 gap-2 text-sm font-semibold text-slate-700 sm:grid-cols-3" aria-label="How to use this studio">
+      <ol className="grid grid-cols-3 gap-1.5 text-xs font-semibold text-slate-700 sm:gap-2 sm:text-sm" aria-label="How to use this studio">
         {['Write your name and VU ID', 'Tap any text in the preview to edit it', 'Download your file'].map((step, index) => (
-          <li key={step} className="flex min-h-[44px] items-center gap-2 rounded-xl bg-white px-3 py-2 shadow-xs">
+          <li key={step} className="flex min-h-[44px] items-center gap-1.5 rounded-xl bg-white px-2 py-2 shadow-xs sm:gap-2 sm:px-3">
             <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1D4ED8] text-xs font-bold text-white">{index + 1}</span>
             {step}
           </li>

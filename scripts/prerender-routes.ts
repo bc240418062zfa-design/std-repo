@@ -304,7 +304,7 @@ function assignmentStudioBodyHtml(studio: (typeof ASSIGNMENT_STUDIOS)[number]): 
   return `
       <div style="max-width:900px;margin:2rem auto;padding:0 1rem;font-family:sans-serif;">
         <h1 style="font-size:2.1rem;font-weight:900;color:#0f172a;">${escapeHtmlAttr(studio.code)} ${escapeHtmlAttr(studio.fullName)} — Assignment 2 Studio (Fall 2026)</h1>
-        <p style="color:#475569;font-size:1.05rem;line-height:1.6;">${escapeHtmlAttr(studio.subtitle)} · ${studio.marks} marks · Due ${escapeHtmlAttr(studio.dueDateDisplay)}. Understand the question, customize your own variant with your name and VU ID, practise the interactive, then download your document.</p>
+        <p style="color:#475569;font-size:1.05rem;line-height:1.6;">${escapeHtmlAttr(studio.subtitle)} · ${studio.marks} marks · Due ${escapeHtmlAttr(studio.dueDateDisplay)}. Write your name and VU ID, tap any text in the preview to edit it in your own words, change the design with one tap, then download your file.</p>
         <p style="background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:1rem;color:#9a3412;line-height:1.6;"><strong>Sample notice:</strong> ${escapeHtmlAttr(data.sampleNotice || 'Sample for learning only — customize in your own words. Identical submissions can receive zero marks.')}</p>
         ${assignmentSectionsHtml(data.questionSections || [])}
         ${assignmentSectionsHtml(data.solutionSections || [])}
@@ -317,7 +317,7 @@ function assignmentStudioBodyHtml(studio: (typeof ASSIGNMENT_STUDIOS)[number]): 
 const assignmentsHubBodyHtml = `
       <div style="max-width:1100px;margin:2rem auto;padding:0 1rem;font-family:sans-serif;">
         <h1 style="font-size:2.25rem;font-weight:900;color:#0f172a;">Assignment Studios — Fall 2026 Assignment 2</h1>
-        <p style="color:#475569;font-size:1.05rem;line-height:1.6;">${ASSIGNMENT_STUDIOS.length} guided studios: read the exact question, study the verified sample solution, customize your own variant with your name and VU ID, practise the subject interactive, and download your document. Samples are for learning — identical submissions can receive zero marks.</p>
+        <p style="color:#475569;font-size:1.05rem;line-height:1.6;">${ASSIGNMENT_STUDIOS.length} guided studios: read the exact question, study the verified sample solution, write your name and VU ID, tap any text in the preview to edit it, change the design with one tap, and download your file. Samples are for learning — identical submissions can receive zero marks.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem;margin-top:1.5rem;">
           ${ASSIGNMENT_STUDIOS.map((s) => `<div style="padding:1.25rem;border:1px solid #e2e8f0;border-radius:12px;background:#ffffff;"><a href="/assignments/${s.slug}/" style="text-decoration:none;font-weight:800;color:#1d4ed8;font-size:1.05rem;display:block;">${escapeHtmlAttr(s.code)} ${escapeHtmlAttr(s.fullName)}</a><div style="color:#475569;font-size:0.92rem;margin-top:0.4rem;line-height:1.5;">${escapeHtmlAttr(s.subtitle)}</div><div style="color:#64748b;font-size:0.85rem;margin-top:0.5rem;">Assignment 2 · ${s.marks} marks · Due ${escapeHtmlAttr(s.dueDateDisplay)} · 15 variants</div></div>`).join('')}
         </div>
