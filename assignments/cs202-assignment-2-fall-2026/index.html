@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/assignments/cs202-assignment-2-fall-2026/" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS202 Fundamentals of Front End Development Assignment 2 — Sample | MIHORA</title>
+    <meta name="description" content="CS202 Fundamentals of Front End Development Assignment 2 (Fall 2026, 20 marks, due 30 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta name="keywords" content="CS202 assignment 2, CS202 Fundamentals of Front End Development assignment solution, CS202 assignment fall 2026, VU CS202 solved assignment, MIHORA" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="geo.region" content="US" />
+    <meta name="geo.placename" content="United States" />
+    <meta name="coverage" content="United States, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/assignments/cs202-assignment-2-fall-2026/" hreflang="en-US" />
+    <link rel="alternate" href="https://study.mihora.tech/assignments/cs202-assignment-2-fall-2026/" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="CS202 Fundamentals of Front End Development Assignment 2 — Sample | MIHORA" />
+    <meta property="og:description" content="CS202 Fundamentals of Front End Development Assignment 2 (Fall 2026, 20 marks, due 30 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta property="og:url" content="https://study.mihora.tech/assignments/cs202-assignment-2-fall-2026/" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS202 Fundamentals of Front End Development Assignment 2 — Sample | MIHORA" />
+    <meta name="twitter:description" content="CS202 Fundamentals of Front End Development Assignment 2 (Fall 2026, 20 marks, due 30 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1, noai, noimageai" />
+    <meta name="tdm-reservation" content="1" />
+    <meta name="tdm-policy" content="https://study.mihora.tech/humans.txt" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-US",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/assignments/cs202-assignment-2-fall-2026/#webpage",
+      "url": "https://study.mihora.tech/assignments/cs202-assignment-2-fall-2026/",
+      "name": "CS202 Fundamentals of Front End Development Assignment 2 — Sample | MIHORA",
+      "description": "CS202 Fundamentals of Front End Development Assignment 2 (Fall 2026, 20 marks, due 30 Dec 2026): many variants you can use — edit a little, then download.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/assignments/cs202-assignment-2-fall-2026/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Assignment Studios",
+          "item": "https://study.mihora.tech/assignments/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS202 Assignment 2",
+          "item": "https://study.mihora.tech/assignments/cs202-assignment-2-fall-2026/"
+        }
+      ]
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://study.mihora.tech/assignments/cs202-assignment-2-fall-2026/#resource",
+      "name": "CS202 Fundamentals of Front End Development Assignment 2 — Sample | MIHORA",
+      "description": "CS202 Fundamentals of Front End Development Assignment 2 (Fall 2026, 20 marks, due 30 Dec 2026): many variants you can use — edit a little, then download.",
+      "learningResourceType": "Assignment Studio",
+      "teaches": "CS202 – Fundamentals of Front End Development",
+      "isAccessibleForFree": true,
+      "inLanguage": "en-US",
+      "url": "https://study.mihora.tech/assignments/cs202-assignment-2-fall-2026/"
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-Bnw_3Tuq.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BCiCTKAo.js">
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BjLx7v8f.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-DfdKfK8T.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BOe_tliv.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root"><main>
+      <div style="max-width:900px;margin:2rem auto;padding:0 1rem;font-family:sans-serif;">
+        <h1 style="font-size:2.1rem;font-weight:900;color:#0f172a;">CS202 Fundamentals of Front End Development — Assignment 2 Studio (Fall 2026)</h1>
+        <p style="color:#475569;font-size:1.05rem;line-height:1.6;">CampusBite cafeteria pre-order webpage: cart, bill calculation and form validation · 20 marks · Due 30 Dec 2026. Write your name and VU ID, tap any text in the preview to edit it in your own words, change the design with one tap, then download your file.</p>
+        <p style="background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:1rem;color:#9a3412;line-height:1.6;"><strong>Sample notice:</strong> Many variants are available — use one, but edit a little in your own words and add your own name and student ID before submitting.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Assignment Question (as given)</h2>
+        <p style="color:#334155;line-height:1.65;">Assignment No. 02, Total Marks: 20, Semester: Fall 2026, CS202: Fundamentals of Front-End Development, Due Date: Dec 30, 2026. Header states Lectures 15 to 26 (Topics 57 to 108); a later note states Lectures 15-27 (Topics 57 to 108). Upload only a .html file; any other format will not be accepted. If the system does not accept a .html file, zip the .html file and upload the zip on LMS. Objectives: develop a cafeteria pre-order webpage using HTML, CSS and JavaScript; calculate bills and apply discounts using JavaScript; validate student details using JavaScript; handle invalid inputs and display error messages.</p>
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">File Instructions (as given)</h2>
+        <p style="color:#334155;line-height:1.65;">Develop a single-page web application in a single file named index.html, with CSS and JavaScript embedded internally using &lt;style&gt; and &lt;script&gt; tags. Write the menu directly in index.html using HTML, organised into three categories: Rice, Fast Food, and Beverages. Each category must have a heading, and every dish must have a quantity input field. Do not create a separate JavaScript file or use external libraries such as jQuery. Marks will be awarded solely for the completion of the specified JavaScript tasks. A sample output is provided at the end of the question file (images were not present in the extracted text, so exact layout could not be matched).</p>
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Question 1: Cart and Bill Calculation</h2>
+        <p style="color:#334155;line-height:1.65;">Create an array of objects to store the cafeteria menu; each object must contain dish name, price and stock availability. Include Chicken Biryani (250, in stock), Veg Sandwich (120, in stock), Zinger Burger (320, out of stock) and Chai (60, in stock), and add at least two additional dishes of your choice. Assign a quantity input of type number to each dish; disable the quantity input for any dish that is out of stock. Add a Calculate Bill button. 1) Implement calculateBill() called through the button onclick event; calculate the subtotal of all selected dishes. 2) Skip out-of-stock dishes; if a student enters a negative quantity, terminate the calculation and display a warning message. 3) Apply a 10% discount when the subtotal exceeds Rs. 1000; display subtotal, discount amount and final payable total on the webpage.</p>
+        
+        <div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Dish</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Price (Rs.)</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">In stock</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Chicken Biryani</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">250</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">true</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Veg Sandwich</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">120</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">true</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Zinger Burger</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">320</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">false</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Chai</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">60</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">true</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Plus at least two dishes of your choice</td><td style="padding:0.5rem;border:1px solid #e2e8f0;"></td><td style="padding:0.5rem;border:1px solid #e2e8f0;"></td></tr></tbody></table></div>
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Question 2: Student Details Form Validation</h2>
+        <p style="color:#334155;line-height:1.65;">Create an order form with Full Name, Student ID, Mobile Number and Email fields. 1) Implement validateForm() called through the form onsubmit event; display an appropriate error message next to the relevant field. 2) Use regular expressions: Student ID = two uppercase letters followed by nine digits (e.g. BC123456789); Mobile Number = 03XX-XXXXXXX. Before checking email, apply a string method such as trim() or toLowerCase(); verify the email contains both an @ symbol and a dot. 3) Use try...catch with throw to generate a custom error message for the first invalid field, and display the caught error message on the webpage.</p>
+        
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">1. Page Design and Menu Structure</h2>
+        
+        <p style="color:#334155;line-height:1.65;">The page is a single index.html file: CSS inside one &lt;style&gt; tag in the head, HTML menu and form in the body, and all JavaScript inside one &lt;script&gt; tag at the end of the body. No external file and no library is used, as required. The menu is written directly in HTML under three headings — Rice, Fast Food and Beverages — and every dish has a quantity input of type number. The two added dishes are Veg Fried Rice (Rs. 180, Rice) and Cold Drink (Rs. 80, Beverages), which satisfies the &#39;at least two additional dishes&#39; requirement while keeping each category populated.</p><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Category</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Dish</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Price (Rs.)</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">In stock</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Quantity input</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Rice</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Chicken Biryani</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">250</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">true</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">qty-0</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Rice</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Veg Fried Rice</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">180</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">true</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">qty-1</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Fast Food</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Veg Sandwich</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">120</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">true</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">qty-2</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Fast Food</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Zinger Burger</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">320</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">false</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">qty-3 (disabled)</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Beverages</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Chai</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">60</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">true</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">qty-4</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Beverages</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Cold Drink</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">80</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">true</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">qty-5</td></tr></tbody></table></div><p style="color:#334155;line-height:1.65;">The order of dishes in the HTML matches the order of objects in the JavaScript menu array, and each quantity input id is qty-0, qty-1, and so on. This index matching is what lets calculateBill() pair every input with the correct price and stock flag without any extra lookup code. Zinger Burger is out of stock, so its input carries the disabled attribute and the dish is labelled Out of Stock; a student cannot type a quantity for it at all.</p><p style="color:#334155;line-height:1.65;">Replace the placeholders in the file before submitting: {{STUDENT_NAME}} in the comment and Full Name placeholder, and {{VU_ID}} in the comment and Student ID placeholder, become the submitting student&#39;s own name and ID.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">2. Question 1 — calculateBill(): Cart, Discount and Warning</h2>
+        
+        <p style="color:#334155;line-height:1.65;">calculateBill() loops over the menu array. Out-of-stock dishes are skipped with continue, so even a forced value in a disabled field can never enter the bill. Each quantity is read as text from its input, trimmed and converted with Number(), which is the type-conversion step the question targets; an empty field counts as 0. Quantities must be whole numbers of 0 or more (the inputs also carry min=&quot;0&quot; step=&quot;1&quot;). If any quantity is negative, the function writes a warning naming that dish and returns immediately — the calculation is terminated, exactly as instructed, and no totals are shown for an invalid order. A fractional quantity such as 1.5, or a non-numeric value, is rejected the same way: Number.isInteger() fails, a warning naming the dish is displayed, and the calculation terminates with no totals, because half a dish cannot be ordered.</p><p style="color:#334155;line-height:1.65;">The discount rule is applied strictly as worded: 10% only when the subtotal exceeds Rs. 1000. A subtotal of exactly Rs. 1000 therefore receives no discount, while Rs. 1250 receives Rs. 125 discount and a final payable total of Rs. 1125. Subtotal, discount and final total are all displayed on the webpage in the billResult area, formatted to two decimal places with toFixed(2).</p><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Test order</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Subtotal (Rs.)</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Discount (Rs.)</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Final payable (Rs.)</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">2 x Chicken Biryani + 1 x Chai</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">560.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">0.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">560.00</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">4 x Chicken Biryani (exactly 1000, no discount)</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">1000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">0.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">1000.00</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">5 x Chicken Biryani (exceeds 1000, 10% off)</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">1250.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">125.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">1125.00</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Zinger Burger quantity forced to 9 (out of stock, skipped)</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">0.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">0.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">0.00</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Chicken Biryani quantity -1</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Warning displayed, calculation terminated</td><td style="padding:0.5rem;border:1px solid #e2e8f0;"></td><td style="padding:0.5rem;border:1px solid #e2e8f0;"></td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Chicken Biryani quantity 1.5 (fractional)</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Warning displayed, calculation terminated</td><td style="padding:0.5rem;border:1px solid #e2e8f0;"></td><td style="padding:0.5rem;border:1px solid #e2e8f0;"></td></tr></tbody></table></div>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">3. Question 2 — validateForm(): Regex, String Methods and try...catch</h2>
+        
+        <p style="color:#334155;line-height:1.65;">validateForm() is called from the form onsubmit event as return validateForm(), so its return value controls submission. It first clears every error span, then runs all checks inside one try block. The first invalid field writes its message into the error span next to that field and then throws a custom Error; the catch block displays the caught message in the formMessage area. Because throw exits the try block at once, only the first invalid field is reported, which is precisely the behaviour asked for.</p><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Field</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Check applied</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Valid example</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Invalid example</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Full Name</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">trim() then non-empty</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">{{STUDENT_NAME}}</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">(blank)</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Student ID</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Regex /^[A-Z]{2}[0-9]{9}$/</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">BC123456789</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">bc123456789 (lowercase)</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Mobile Number</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Regex /^03[0-9]{2}-[0-9]{7}$/</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">0300-1234567</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">03001234567 (no dash)</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Email</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">trim().toLowerCase(), then one @ with text before it and a dot in the domain after it (regex checked)</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">first.last@example.com</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">a@.com or @. (no domain name before the dot)</td></tr></tbody></table></div><p style="color:#334155;line-height:1.65;">In the Student ID pattern, [A-Z]{2} means exactly two uppercase letters and [0-9]{9} exactly nine digits; the ^ and $ anchors force the whole value to match, so extra characters at either end fail. In the mobile pattern, 03 is literal, [0-9]{2} completes the 03XX part, the dash is literal, and [0-9]{7} requires exactly seven digits after it. For email, trim() removes surrounding spaces and toLowerCase() normalises the address before the @ and dot checks, satisfying the string-method requirement. The check uses indexOf(&#39;@&#39;) and lastIndexOf(&#39;.&#39;): there must be exactly one @ with text before it, and the last dot must sit inside the domain — after the @, not immediately after it, and not as the final character — confirmed by the pattern /^[a-z0-9]+([._%+-][a-z0-9]+)*@[a-z0-9]+(-[a-z0-9]+)*(\.[a-z0-9]+(-[a-z0-9]+)*)+$/. Using the last dot (not the first) is essential: a valid dotted address such as first.last@example.com has a dot before the @ as well as in the domain and must be accepted, while @., a@. and a@.com have no domain name before the dot and are rejected, as are a.b@ccom (no dot in the domain), a@example. (trailing dot) and a@@example.com (two @ symbols).</p><p style="color:#334155;line-height:1.65;">When every field passes, a success message naming the student and ID is displayed and the function returns false so the single page does not reload and lose the calculated bill. The same return false in the catch block stops an invalid submission.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">4. Complete index.html Code</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Save the following as index.html and upload that single file (zip it only if LMS refuses the .html upload, as the instructions allow).</p><pre style="overflow-x:auto;background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:12px;font-size:0.85rem;line-height:1.55;">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;CampusBite Cafeteria Pre-Order&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: Arial, sans-serif; margin: 24px; background: #fff8ef; color: #222; }
+  h1 { color: #8a3b12; }
+  h2 { color: #8a3b12; margin-top: 28px; }
+  .dish { display: flex; justify-content: space-between; max-width: 520px; padding: 8px 0; border-bottom: 1px solid #e5d5c3; }
+  .dish input { width: 70px; }
+  .out { color: #b00020; font-weight: bold; }
+  button { background: #8a3b12; color: #fff; border: 0; padding: 10px 18px; margin-top: 16px; cursor: pointer; }
+  label { display: block; margin-top: 14px; font-weight: bold; }
+  .field input { width: 320px; max-width: 90%; padding: 8px; margin-top: 4px; }
+  .error { color: #b00020; margin-left: 8px; }
+  #billResult, #formMessage { margin-top: 16px; font-weight: bold; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;!-- Student: {{STUDENT_NAME}} | VU ID: {{VU_ID}} --&gt;
+&lt;h1&gt;CampusBite Cafeteria Pre-Order&lt;/h1&gt;
+&lt;p&gt;Select quantities, calculate your bill, then enter your details to place the pre-order.&lt;/p&gt;
+
+&lt;h2&gt;Rice&lt;/h2&gt;
+&lt;div class=&quot;dish&quot;&gt;&lt;span&gt;Chicken Biryani — Rs. 250&lt;/span&gt;&lt;input type=&quot;number&quot; id=&quot;qty-0&quot; min=&quot;0&quot; step=&quot;1&quot; value=&quot;0&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;dish&quot;&gt;&lt;span&gt;Veg Fried Rice — Rs. 180&lt;/span&gt;&lt;input type=&quot;number&quot; id=&quot;qty-1&quot; min=&quot;0&quot; step=&quot;1&quot; value=&quot;0&quot;&gt;&lt;/div&gt;
+
+&lt;h2&gt;Fast Food&lt;/h2&gt;
+&lt;div class=&quot;dish&quot;&gt;&lt;span&gt;Veg Sandwich — Rs. 120&lt;/span&gt;&lt;input type=&quot;number&quot; id=&quot;qty-2&quot; min=&quot;0&quot; step=&quot;1&quot; value=&quot;0&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;dish&quot;&gt;&lt;span&gt;Zinger Burger — Rs. 320 &lt;span class=&quot;out&quot;&gt;(Out of Stock)&lt;/span&gt;&lt;/span&gt;&lt;input type=&quot;number&quot; id=&quot;qty-3&quot; min=&quot;0&quot; step=&quot;1&quot; value=&quot;0&quot; disabled&gt;&lt;/div&gt;
+
+&lt;h2&gt;Beverages&lt;/h2&gt;
+&lt;div class=&quot;dish&quot;&gt;&lt;span&gt;Chai — Rs. 60&lt;/span&gt;&lt;input type=&quot;number&quot; id=&quot;qty-4&quot; min=&quot;0&quot; step=&quot;1&quot; value=&quot;0&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;dish&quot;&gt;&lt;span&gt;Cold Drink — Rs. 80&lt;/span&gt;&lt;input type=&quot;number&quot; id=&quot;qty-5&quot; min=&quot;0&quot; step=&quot;1&quot; value=&quot;0&quot;&gt;&lt;/div&gt;
+
+&lt;button type=&quot;button&quot; onclick=&quot;calculateBill()&quot;&gt;Calculate Bill&lt;/button&gt;
+&lt;div id=&quot;billResult&quot;&gt;&lt;/div&gt;
+
+&lt;h2&gt;Student Details&lt;/h2&gt;
+&lt;form onsubmit=&quot;return validateForm()&quot;&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label for=&quot;fullName&quot;&gt;Full Name&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;fullName&quot; placeholder=&quot;{{STUDENT_NAME}}&quot;&gt;
+    &lt;span class=&quot;error&quot; id=&quot;fullNameError&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label for=&quot;studentId&quot;&gt;Student ID&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;studentId&quot; placeholder=&quot;{{VU_ID}}&quot;&gt;
+    &lt;span class=&quot;error&quot; id=&quot;studentIdError&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label for=&quot;mobile&quot;&gt;Mobile Number&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;mobile&quot; placeholder=&quot;03XX-XXXXXXX&quot;&gt;
+    &lt;span class=&quot;error&quot; id=&quot;mobileError&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;email&quot; placeholder=&quot;name@example.com&quot;&gt;
+    &lt;span class=&quot;error&quot; id=&quot;emailError&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;submit&quot;&gt;Submit Order&lt;/button&gt;
+  &lt;div id=&quot;formMessage&quot;&gt;&lt;/div&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+  var menu = [
+    { name: &quot;Chicken Biryani&quot;, price: 250, inStock: true },
+    { name: &quot;Veg Fried Rice&quot;, price: 180, inStock: true },
+    { name: &quot;Veg Sandwich&quot;, price: 120, inStock: true },
+    { name: &quot;Zinger Burger&quot;, price: 320, inStock: false },
+    { name: &quot;Chai&quot;, price: 60, inStock: true },
+    { name: &quot;Cold Drink&quot;, price: 80, inStock: true }
+  ];
+
+  function calculateBill() {
+    var subtotal = 0;
+    var result = document.getElementById(&quot;billResult&quot;);
+
+    for (var i = 0; i &lt; menu.length; i++) {
+      if (!menu[i].inStock) {
+        continue;
+      }
+      var quantityText = document.getElementById(&quot;qty-&quot; + i).value.trim();
+      var quantity = quantityText === &quot;&quot; ? 0 : Number(quantityText);
+      if (quantity &lt; 0) {
+        result.innerHTML = &quot;Warning: Quantity for &quot; + menu[i].name +
+          &quot; cannot be negative. Please correct it and calculate again.&quot;;
+        return;
+      }
+      if (isNaN(quantity) || !Number.isInteger(quantity)) {
+        result.innerHTML = &quot;Warning: Quantity for &quot; + menu[i].name +
+          &quot; must be a whole number (0 or more). Please correct it and calculate again.&quot;;
+        return;
+      }
+      subtotal += menu[i].price * quantity;
+    }
+
+    var discount = 0;
+    if (subtotal &gt; 1000) {
+      discount = subtotal * 0.10;
+    }
+    var finalTotal = subtotal - discount;
+
+    result.innerHTML =
+      &quot;Subtotal: Rs. &quot; + subtotal.toFixed(2) + &quot;&lt;br&gt;&quot; +
+      &quot;Discount: Rs. &quot; + discount.toFixed(2) + &quot;&lt;br&gt;&quot; +
+      &quot;Final Payable Total: Rs. &quot; + finalTotal.toFixed(2);
+  }
+
+  function validateForm() {
+    var errorIds = [&quot;fullNameError&quot;, &quot;studentIdError&quot;, &quot;mobileError&quot;, &quot;emailError&quot;];
+    for (var i = 0; i &lt; errorIds.length; i++) {
+      document.getElementById(errorIds[i]).textContent = &quot;&quot;;
+    }
+    document.getElementById(&quot;formMessage&quot;).textContent = &quot;&quot;;
+
+    try {
+      var fullName = document.getElementById(&quot;fullName&quot;).value.trim();
+      if (fullName === &quot;&quot;) {
+        document.getElementById(&quot;fullNameError&quot;).textContent = &quot;Full Name is required.&quot;;
+        throw new Error(&quot;Full Name is required.&quot;);
+      }
+
+      var studentId = document.getElementById(&quot;studentId&quot;).value.trim();
+      var studentIdPattern = /^[A-Z]{2}[0-9]{9}$/;
+      if (!studentIdPattern.test(studentId)) {
+        document.getElementById(&quot;studentIdError&quot;).textContent =
+          &quot;Student ID must be two uppercase letters followed by nine digits (e.g. BC123456789).&quot;;
+        throw new Error(&quot;Invalid Student ID format.&quot;);
+      }
+
+      var mobile = document.getElementById(&quot;mobile&quot;).value.trim();
+      var mobilePattern = /^03[0-9]{2}-[0-9]{7}$/;
+      if (!mobilePattern.test(mobile)) {
+        document.getElementById(&quot;mobileError&quot;).textContent =
+          &quot;Mobile Number must be in the format 03XX-XXXXXXX.&quot;;
+        throw new Error(&quot;Invalid Mobile Number format.&quot;);
+      }
+
+      var email = document.getElementById(&quot;email&quot;).value.trim().toLowerCase();
+      var atIndex = email.indexOf(&quot;@&quot;);
+      var lastDotIndex = email.lastIndexOf(&quot;.&quot;);
+      var emailPattern =
+        /^[a-z0-9]+([._%+-][a-z0-9]+)*@[a-z0-9]+(-[a-z0-9]+)*(\.[a-z0-9]+(-[a-z0-9]+)*)+$/;
+      if (atIndex &lt;= 0 || atIndex !== email.lastIndexOf(&quot;@&quot;) ||
+          lastDotIndex &lt;= atIndex + 1 || lastDotIndex === email.length - 1 ||
+          !emailPattern.test(email)) {
+        document.getElementById(&quot;emailError&quot;).textContent =
+          &quot;Email must be valid, e.g. first.last@example.com (an @ symbol and a dot in the domain after it).&quot;;
+        throw new Error(&quot;Invalid Email format.&quot;);
+      }
+
+      document.getElementById(&quot;formMessage&quot;).textContent =
+        &quot;Order submitted successfully for &quot; + fullName + &quot; (&quot; + studentId + &quot;).&quot;;
+      return false;
+    } catch (error) {
+      document.getElementById(&quot;formMessage&quot;).textContent = &quot;Error: &quot; + error.message;
+      return false;
+    }
+  }
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">5. How the Requirements Map to the Code</h2>
+        
+        <div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Requirement</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Where it is satisfied</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Single index.html, internal CSS/JS, no libraries</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">One &lt;style&gt; tag, one &lt;script&gt; tag, no external references</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Three categories with headings, quantity input per dish</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Rice, Fast Food, Beverages headings; six type=number inputs qty-0 to qty-5</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Menu array of objects with name, price, inStock</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">menu array with the four given dishes plus Veg Fried Rice and Cold Drink</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Out-of-stock input disabled and skipped</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Zinger Burger input disabled; continue in the loop</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">calculateBill() via onclick, negative/fractional quantity warning</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Button onclick; min=0 step=1 inputs; warning message and immediate return for quantity &lt; 0 or not a whole number (Number.isInteger)</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">10% discount when subtotal exceeds Rs. 1000</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">if (subtotal &gt; 1000) discount = subtotal * 0.10</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">validateForm() via onsubmit, error next to field</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Form onsubmit; per-field error spans</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Regex for Student ID and Mobile Number</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">/^[A-Z]{2}[0-9]{9}$/ and /^03[0-9]{2}-[0-9]{7}$/</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">String method before email check</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">trim().toLowerCase(), then exactly one @ and a dot inside the domain after it (lastIndexOf + email regex); first.last@example.com valid, @. / a@.com invalid</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">try...catch with throw for first invalid field</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">throw new Error(...) per field; catch displays error.message</td></tr></tbody></table></div>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Before you submit</h2>
+        <ul style="color:#334155;line-height:1.65;"><li>Replace {{STUDENT_NAME}} and {{VU_ID}} placeholders with your own name and student ID, and change the two added dishes/colours/wording so the file is your own work</li><li>File saved as index.html only; CSS in &lt;style&gt;, JavaScript in &lt;script&gt;, no external files or libraries</li><li>Menu under Rice, Fast Food and Beverages headings; every dish has a type=number quantity input</li><li>Menu array contains the four given dishes plus at least two added dishes, each with name, price and inStock</li><li>Zinger Burger (out of stock) quantity input is disabled and skipped in calculateBill()</li><li>Calculate Bill button uses onclick; negative or fractional (e.g. 1.5) quantity shows a warning and terminates the calculation — quantities are whole numbers, 0 or more</li><li>10% discount applied only when subtotal exceeds Rs. 1000; subtotal, discount and final total displayed</li><li>Form has Full Name, Student ID, Mobile Number and Email; validateForm() runs on onsubmit with error messages next to fields</li><li>Student ID regex /^[A-Z]{2}[0-9]{9}$/ and Mobile regex /^03[0-9]{2}-[0-9]{7}$/ applied</li><li>Email checked after trim()/toLowerCase(): exactly one @ and a dot inside the domain after it, so first.last@example.com passes and @. / a@.com fail; try...catch with throw reports the first invalid field</li><li>Upload the .html file on LMS before 30 December 2026 (zip only if LMS rejects the .html file)</li></ul>
+        <p style="line-height:2;"><a href="/assignments/" style="color:#1d4ed8;font-weight:700;">All Assignment Studios</a> · <a href="/courses/cs202" style="color:#1d4ed8;font-weight:700;">CS202 Course Page</a> · <a href="/mcqs/cs202-midterm" style="color:#1d4ed8;font-weight:700;">CS202 Demo Exam</a> · <a href="/midterm-reviews/cs202" style="color:#1d4ed8;font-weight:700;">CS202 Midterm Reviews</a> · <a href="/study-guide/CS202/" style="color:#1d4ed8;font-weight:700;">CS202 Study Guide</a></p>
+      </div></main></div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

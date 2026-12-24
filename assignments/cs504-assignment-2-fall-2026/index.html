@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/assignments/cs504-assignment-2-fall-2026/" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS504 Software Engineering-I Assignment 2 — Sample | MIHORA</title>
+    <meta name="description" content="CS504 Software Engineering-I Assignment 2 (Fall 2026, 20 marks, due 31 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta name="keywords" content="CS504 assignment 2, CS504 Software Engineering-I assignment solution, CS504 assignment fall 2026, VU CS504 solved assignment, MIHORA" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="geo.region" content="US" />
+    <meta name="geo.placename" content="United States" />
+    <meta name="coverage" content="United States, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/assignments/cs504-assignment-2-fall-2026/" hreflang="en-US" />
+    <link rel="alternate" href="https://study.mihora.tech/assignments/cs504-assignment-2-fall-2026/" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="CS504 Software Engineering-I Assignment 2 — Sample | MIHORA" />
+    <meta property="og:description" content="CS504 Software Engineering-I Assignment 2 (Fall 2026, 20 marks, due 31 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta property="og:url" content="https://study.mihora.tech/assignments/cs504-assignment-2-fall-2026/" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS504 Software Engineering-I Assignment 2 — Sample | MIHORA" />
+    <meta name="twitter:description" content="CS504 Software Engineering-I Assignment 2 (Fall 2026, 20 marks, due 31 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1, noai, noimageai" />
+    <meta name="tdm-reservation" content="1" />
+    <meta name="tdm-policy" content="https://study.mihora.tech/humans.txt" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-US",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/assignments/cs504-assignment-2-fall-2026/#webpage",
+      "url": "https://study.mihora.tech/assignments/cs504-assignment-2-fall-2026/",
+      "name": "CS504 Software Engineering-I Assignment 2 — Sample | MIHORA",
+      "description": "CS504 Software Engineering-I Assignment 2 (Fall 2026, 20 marks, due 31 Dec 2026): many variants you can use — edit a little, then download.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/assignments/cs504-assignment-2-fall-2026/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Assignment Studios",
+          "item": "https://study.mihora.tech/assignments/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS504 Assignment 2",
+          "item": "https://study.mihora.tech/assignments/cs504-assignment-2-fall-2026/"
+        }
+      ]
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://study.mihora.tech/assignments/cs504-assignment-2-fall-2026/#resource",
+      "name": "CS504 Software Engineering-I Assignment 2 — Sample | MIHORA",
+      "description": "CS504 Software Engineering-I Assignment 2 (Fall 2026, 20 marks, due 31 Dec 2026): many variants you can use — edit a little, then download.",
+      "learningResourceType": "Assignment Studio",
+      "teaches": "CS504 – Software Engineering-I",
+      "isAccessibleForFree": true,
+      "inLanguage": "en-US",
+      "url": "https://study.mihora.tech/assignments/cs504-assignment-2-fall-2026/"
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-Bnw_3Tuq.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BCiCTKAo.js">
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BjLx7v8f.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-DfdKfK8T.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BOe_tliv.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root"><main>
+      <div style="max-width:900px;margin:2rem auto;padding:0 1rem;font-family:sans-serif;">
+        <h1 style="font-size:2.1rem;font-weight:900;color:#0f172a;">CS504 Software Engineering-I — Assignment 2 Studio (Fall 2026)</h1>
+        <p style="color:#475569;font-size:1.05rem;line-height:1.6;">UML class diagram — Municipal Complaint Management System · 20 marks · Due 31 Dec 2026. Write your name and VU ID, tap any text in the preview to edit it in your own words, change the design with one tap, then download your file.</p>
+        <p style="background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:1rem;color:#9a3412;line-height:1.6;"><strong>Sample notice:</strong> Many variants are available — use one, but edit a little in your own words and add your own name and student ID before submitting.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Assignment Question (as given)</h2>
+        <p style="color:#334155;line-height:1.65;">Assignment No. 02, Semester: Fall 2026, Software Engineering-1 (CS504), Total Marks: 20, Due Date: 31/12/2026. Assignment No. 2 covers lecture 10 to lecture 19. Objectives: to understand the concept of UML Object Model Notations; to have hands-on experience in Class Diagram. The solution must be submitted through VULMS in Microsoft Word document format, in the student&#39;s own work and own words.</p>
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Case Study: Municipal Complaint Management System</h2>
+        <p style="color:#334155;line-height:1.65;">A Municipal Complaint Management System is a web-based application developed for a municipal corporation to facilitate the reporting and resolution of public service issues. Citizens can use the application to report problems such as damaged roads, faulty streetlights, water supply interruptions, garbage collection issues, and sanitation concerns. Each complaint is recorded with the necessary details and its status, ensuring that all reported issues are properly monitored until they are resolved.
+
+After a complaint is submitted by a citizen, it is assigned to the concerned municipal officer for review and necessary action. The officer investigates the reported issue, updates the complaint status, and records the resolution once the issue has been addressed. The Administrator is responsible for maintaining the complaint records and complaint history to ensure that all resolved and pending complaints are properly documented for future reference, reporting, and monitoring. The application provides a secure and user-friendly interface that improves transparency, reduces manual paperwork, and ensures efficient complaint management.</p>
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Question Statement</h2>
+        <p style="color:#334155;line-height:1.65;">Read the case study given above carefully. Based on the information provided, create a Class Diagram for a Municipal Complaint Management System. Your class diagram must include: proper class name; relevant attributes and operations (methods); correct use of access modifiers (+ for public, - for private, # for protected); appropriate relationships between classes: association, aggregation, composition.
+
+Important notes: use any drawing tool in which standard UML notations for class diagram (as used in lectures) are available; after completing the diagram, take a screenshot or export it as an image file; paste the final diagram image into an MS Word document and submit that document. Suggested tools include diagrams.net, StarUML, SmartDraw, Visual Paradigm Online and Creately. Any diagram created without using a UML diagramming tool will be awarded zero marks.</p>
+        
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">1. Introduction — From Case Study to Classes</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    CS504 Software Engineering-I — Assignment No. 2 (Fall 2026)</p><p style="color:#334155;line-height:1.65;">A UML (Unified Modeling Language) class diagram shows the static structure of a system: its classes, the attributes (data) and operations (methods) of each class, and the relationships between classes. The classes taken directly from the case study are Citizen, MunicipalOfficer, Administrator and Complaint: a citizen submits a complaint, the complaint is assigned to the concerned municipal officer, the officer investigates, updates the status and records the resolution, and the administrator maintains the complaint records and complaint history.</p><p style="color:#334155;line-height:1.65;">Four further classes are honest design choices made to model the case study, and they are labelled as such rather than presented as words from the case study. (i) User is an abstract parent class: the case study requires a secure interface, so the login data shared by Citizen, MunicipalOfficer and Administrator is written once in User and inherited. (ii) Department models the &#39;concerned&#39; part of the municipal corporation to which a complaint is assigned and in which officers work. (iii) ComplaintCategory models the kinds of problem named in the case study — damaged roads, faulty streetlights, water supply interruptions, garbage collection and sanitation. (iv) StatusUpdate models one entry of the complaint history that the case study requires to be maintained for future reference, reporting and monitoring. No other classes are used: in particular there is no Attachment/evidence class, because the case study never mentions attaching photographs or documents, and no attribute is duplicated where a relationship already carries the information (for example Complaint has no category text attribute, because the ComplaintCategory relationship states its category).</p><p style="color:#334155;line-height:1.65;">Access modifiers follow standard UML notation throughout: + means public (usable from outside the class, e.g. operations other classes call), - means private (internal data of the class, e.g. a complaint&#39;s status value, changed only through its operations), and # means protected (available to the class and its subclasses, used in User so Citizen, MunicipalOfficer and Administrator inherit the login data without exposing it publicly).</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">2. Class Specification — Attributes and Operations</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Each class is drawn as a rectangle of three compartments: class name at the top, attributes in the middle, operations at the bottom. The complete specification of every class is:</p><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Class</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Attributes (middle compartment)</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Operations / Methods (bottom compartment)</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">User (abstract)</td><td style="padding:0.5rem;border:1px solid #e2e8f0;"># userId : String
+# fullName : String
+# email : String
+# password : String</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">+ login(email, password) : Boolean
++ logout() : void</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Citizen</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">- address : String</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">+ register() : void
++ submitComplaint(details) : Complaint
++ viewMyComplaints() : List
++ trackComplaint(id) : String</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">MunicipalOfficer</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">- designation : String</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">+ viewAssignedComplaints() : List
++ investigateComplaint(id) : void
++ updateStatus(id, status) : void
++ recordResolution(id, remarks) : void</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Administrator</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">- role : String</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">+ assignComplaint(id, officerId) : void
++ maintainComplaintRecords() : void
++ viewComplaintHistory() : List
++ generateReport() : Report</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Complaint</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">- complaintId : String
+- title : String
+- description : String
+- location : String
+- status : String
+- submissionDate : Date
+- resolutionRemarks : String</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">+ assignToOfficer(officerId) : void
++ updateStatus(newStatus) : void
++ addStatusUpdate(remarks) : void
++ closeComplaint() : void</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Department</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">- departmentId : String
+- departmentName : String</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">+ addOfficer(officer) : void
++ removeOfficer(officerId) : void
++ viewDepartmentComplaints() : List</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">ComplaintCategory</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">- categoryId : String
+- categoryName : String
+- description : String</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">+ viewComplaintsByCategory() : List</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">StatusUpdate</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">- updateId : String
+- previousStatus : String
+- newStatus : String
+- remarks : String
+- updateDateTime : DateTime</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">+ recordUpdate() : void
++ viewUpdateDetails() : String</td></tr></tbody></table></div><p style="color:#334155;line-height:1.65;">Design notes: (i) Complaint.status takes values such as Submitted, Assigned, Under Investigation, Resolved and Closed, which is how every issue is &#39;monitored until it is resolved&#39; as the case study requires; each change of status also creates one StatusUpdate history entry. (ii) ComplaintCategory.categoryName takes the values named in the case study — damaged road, faulty streetlight, water supply interruption, garbage collection, sanitation. (iii) Password is protected data in User and is never a public attribute; login is a public operation. (iv) Citizen, MunicipalOfficer and Administrator carry no separate identifier attribute because they inherit userId from User; likewise MunicipalOfficer has no departmentId attribute and Complaint has no category attribute, because those facts are stated once by their relationships to Department and ComplaintCategory.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">3. Relationships and Multiplicities</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Multiplicity states how many objects of one class can be linked to one object of the other class: 1 means exactly one, 0..* means zero or many, 1..* means one or many, and 0..1 means zero or one. Note the 0..1 multiplicities: a newly submitted complaint has no officer and no department until it is assigned/routed, so those ends are 0..1, not 1. The diagram uses all three relationship types demanded in the question — association, aggregation and composition — plus generalization for the shared User parent:</p><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Relationship type</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Classes and multiplicities</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Role / label on line</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Justification from the case study</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Generalization (inheritance)</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Citizen, MunicipalOfficer, Administrator → User</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">—</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Design choice (see Section 1): each actor is a kind of User and inherits the login attributes and operations. Drawn as a solid line with a hollow triangular arrowhead pointing to User.</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Association — submits</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Citizen 1 — 0..* Complaint</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">submits</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">One citizen may submit zero or many complaints; each complaint is submitted by exactly one citizen.</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Association — assigned to / handles</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">MunicipalOfficer 0..1 — 0..* Complaint</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">handles</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">One officer may be assigned zero or many complaints. A complaint has zero or one officer: 0 before it is assigned (the case study says it is assigned after submission) and exactly 1 officer at a time afterwards — so the multiplicity at the MunicipalOfficer end is 0..1, not 1.</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Association — maintains / monitors</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Administrator 1 — 0..* Complaint</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">maintains</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">The Administrator maintains/monitors zero or many complaint records and their history.</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Association — responsible for</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Department 0..1 — 0..* Complaint</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">responsible for</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">One department is responsible for zero or many complaints. A complaint belongs to zero or one department: 0 before it is routed to the concerned department and 1 afterwards.</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Aggregation (hollow diamond at Department)</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Department 1 ◇— 1..* MunicipalOfficer</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">has</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">A department has one or many officers, and each officer belongs to exactly one department at a time; but an officer is a person who can exist independently of, and be transferred between, departments (weak whole–part).</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Association — classifies</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">ComplaintCategory 1 — 0..* Complaint</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">classifies</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Each complaint is classified under exactly one category (damaged road, faulty streetlight, water supply interruption, garbage collection, sanitation), and one category classifies zero or many complaints. This is a plain association, not aggregation: a complaint is not a part of a category, the category only labels it — so no diamond is drawn.</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Composition (filled diamond at Complaint)</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Complaint 1 ◆— 1..* StatusUpdate</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">has history</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">The status history belongs exclusively to its complaint: at least the initial &#39;Submitted&#39; update exists, and deleting the complaint deletes its history (strong whole–part).</td></tr></tbody></table></div><p style="color:#334155;line-height:1.65;">The distinction between aggregation and composition is deliberate. Aggregation (hollow diamond) is the weak whole–part relationship: the part can exist without the whole, as an officer exists independently of a department. Composition (filled diamond) is the strong whole–part relationship: the part cannot exist without the whole, as a status-history entry has no meaning once its complaint is deleted. Association (plain line, no diamond) is used where classes simply work with or label each other — a citizen submitting complaints, an officer handling them, an administrator maintaining records, a department being responsible for complaints, and a category classifying a complaint. Classifying is association only: a complaint is not a part of its category, so drawing an aggregation diamond there would be wrong.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">4. Class Diagram — Reference Image and Your Own UML-Tool Export</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Use the class specification and layout below to draw the diagram in a UML tool, export your own image, and paste it into the placeholder box.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">5. How to Draw the Diagram (Precise Layout)</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Draw the diagram in a UML tool (for example diagrams.net, StarUML or Visual Paradigm Online, as suggested in the question), export it as an image, and paste your exported image into the placeholder box in Section 4 of the Word document. The reference image in Section 4 shows the finished layout; the following sketch and steps are precise enough to reproduce it exactly:</p><pre style="overflow-x:auto;background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:12px;font-size:0.85rem;line-height:1.55;">                         +----------------------+
+                         |   User (abstract)    |
+                         +----------------------+
+                            ^       ^       ^        generalization
+                            |       |       |        (hollow triangle to User)
+              +-------------+  +----+----+  +--------------+
+              |   Citizen   |  |Municipal|  |Administrator |
+              +-------------+  | Officer |  +--------------+
+                    | 1        +---------+         | 1
+              submits|    handles| 0..1     maintains|
+                    | 0..*         | 0..*         | 0..*
+   +------------+   |        +-----+------+        |   +------------------+
+   | Department |---+--------|  Complaint |--------+---|ComplaintCategory |
+   +------------+ 0..1 0..*  +------------+  0..* 1   +------------------+
+        | 1                        | 1  (filled diamond at Complaint)
+        | has (hollow diamond      | composition
+        |  at Department)          | 1..*
+        | 1..*               +-------------+
+   (to MunicipalOfficer)    | StatusUpdate|
+                            +-------------+
+   ComplaintCategory 1 ---- 0..* Complaint  (plain association &#39;classifies&#39;, NO diamond)</pre><p style="color:#334155;line-height:1.65;">Step by step: (1) Place User at the top centre and Citizen, MunicipalOfficer and Administrator in a row beneath it; connect each of the three to User with a solid line ending in a hollow triangular arrowhead at User. (2) Place Complaint in the centre, Department on its left and ComplaintCategory on its right. (3) Connect Citizen to Complaint labelled &#39;submits&#39; with 1 at the Citizen end and 0..* at the Complaint end; connect MunicipalOfficer to Complaint labelled &#39;handles&#39; with 0..1 at the MunicipalOfficer end (a complaint has no officer before assignment) and 0..* at the Complaint end; connect Administrator to Complaint labelled &#39;maintains&#39; (1 to 0..*); connect Department to Complaint labelled &#39;responsible for&#39; with 0..1 at the Department end and 0..* at the Complaint end. (4) Connect Department to MunicipalOfficer with a hollow diamond touching Department, 1 at Department and 1..* at MunicipalOfficer, labelled &#39;has&#39; — this is the aggregation. (5) Connect ComplaintCategory to Complaint with a plain line (association, no diamond), 1 at ComplaintCategory and 0..* at Complaint, labelled &#39;classifies&#39;. (6) Place StatusUpdate below Complaint and connect it to Complaint with a filled diamond touching Complaint, 1 at Complaint and 1..* at StatusUpdate, labelled &#39;has history&#39; — this is the composition. (7) In every class box write the attributes and operations from Section 2 with their +, - and # modifiers, keeping the three compartments separated by horizontal lines. (8) Export/screenshot your finished diagram from the UML tool and paste that image into the placeholder box in Section 4; never paste the code-drawn reference image as your own diagram.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">6. Conclusion</h2>
+        
+        <p style="color:#334155;line-height:1.65;">The class diagram models the Municipal Complaint Management System as described: citizens submit categorized complaints, the concerned department&#39;s officer investigates and resolves them while updating their status, and the administrator maintains the records and history for reporting and monitoring. Correct access modifiers protect internal data, multiplicities state how many objects may be linked (including 0..1 for a complaint not yet assigned to an officer or department), and association, aggregation and composition are each used only where their meaning fits — plain working/labelling links, the weak whole–part grouping of officers in a department, and strong whole–part ownership of the status history respectively. The submitted Word document must contain the student&#39;s own diagram exported from a UML tool, pasted into the placeholder box in Section 4.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Before you submit</h2>
+        <ul style="color:#334155;line-height:1.65;"><li>Replace {{STUDENT_NAME}} and {{VU_ID}} with your own name and student ID, and rewrite the explanation in your own words — an identical copy can receive zero marks.</li><li>Draw the diagram yourself in a UML tool (diagrams.net, StarUML, Visual Paradigm Online, SmartDraw or Creately): the question awards zero marks to any diagram created without a UML diagramming tool. The reference image in Section 4 is a code-drawn aid only — never submit it as your diagram.</li><li>Export/screenshot your finished diagram as an image and paste it into the placeholder box in Section 4 of a Microsoft Word document (replacing the placeholder text); submit the Word document through VULMS before 31/12/2026.</li><li>Check every class box has three compartments (name, attributes, operations) with + public, - private and # protected modifiers, and no duplicated data (no category text on Complaint, no departmentId on MunicipalOfficer, no separate IDs under User).</li><li>Check all three required relationships appear with multiplicities at both ends: association (plain lines, including ComplaintCategory classifies Complaint with NO diamond), aggregation (hollow diamond at Department only) and composition (filled diamond at Complaint to StatusUpdate); MunicipalOfficer end of &#39;handles&#39; must read 0..1, not 1.</li></ul>
+        <p style="line-height:2;"><a href="/assignments/" style="color:#1d4ed8;font-weight:700;">All Assignment Studios</a> · <a href="/courses/cs504" style="color:#1d4ed8;font-weight:700;">CS504 Course Page</a> · <a href="/mcqs/cs504-midterm" style="color:#1d4ed8;font-weight:700;">CS504 Demo Exam</a> · <a href="/midterm-reviews/cs504" style="color:#1d4ed8;font-weight:700;">CS504 Midterm Reviews</a> · <a href="/study-guide/CS504/" style="color:#1d4ed8;font-weight:700;">CS504 Study Guide</a></p>
+      </div></main></div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

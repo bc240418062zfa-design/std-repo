@@ -237,6 +237,24 @@
     <priority>0.90</priority>
   </url>
   <url>
+    <loc>https://study.mihora.tech/assignments/cs403-assignment-2-fall-2026/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://study.mihora.tech/assignments/cs202-assignment-2-fall-2026/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://study.mihora.tech/assignments/cs504-assignment-2-fall-2026/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
     <loc>https://study.mihora.tech/midterm-reviews/acc101/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>

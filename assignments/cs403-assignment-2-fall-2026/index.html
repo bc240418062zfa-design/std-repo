@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/assignments/cs403-assignment-2-fall-2026/" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS403 Database Management System Assignment 2 — Sample | MIHORA</title>
+    <meta name="description" content="CS403 Database Management System Assignment 2 (Fall 2026, 20 marks, due 29 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta name="keywords" content="CS403 assignment 2, CS403 Database Management System assignment solution, CS403 assignment fall 2026, VU CS403 solved assignment, MIHORA" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="geo.region" content="US" />
+    <meta name="geo.placename" content="United States" />
+    <meta name="coverage" content="United States, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/assignments/cs403-assignment-2-fall-2026/" hreflang="en-US" />
+    <link rel="alternate" href="https://study.mihora.tech/assignments/cs403-assignment-2-fall-2026/" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="CS403 Database Management System Assignment 2 — Sample | MIHORA" />
+    <meta property="og:description" content="CS403 Database Management System Assignment 2 (Fall 2026, 20 marks, due 29 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta property="og:url" content="https://study.mihora.tech/assignments/cs403-assignment-2-fall-2026/" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS403 Database Management System Assignment 2 — Sample | MIHORA" />
+    <meta name="twitter:description" content="CS403 Database Management System Assignment 2 (Fall 2026, 20 marks, due 29 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1, noai, noimageai" />
+    <meta name="tdm-reservation" content="1" />
+    <meta name="tdm-policy" content="https://study.mihora.tech/humans.txt" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-US",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/assignments/cs403-assignment-2-fall-2026/#webpage",
+      "url": "https://study.mihora.tech/assignments/cs403-assignment-2-fall-2026/",
+      "name": "CS403 Database Management System Assignment 2 — Sample | MIHORA",
+      "description": "CS403 Database Management System Assignment 2 (Fall 2026, 20 marks, due 29 Dec 2026): many variants you can use — edit a little, then download.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/assignments/cs403-assignment-2-fall-2026/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Assignment Studios",
+          "item": "https://study.mihora.tech/assignments/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS403 Assignment 2",
+          "item": "https://study.mihora.tech/assignments/cs403-assignment-2-fall-2026/"
+        }
+      ]
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://study.mihora.tech/assignments/cs403-assignment-2-fall-2026/#resource",
+      "name": "CS403 Database Management System Assignment 2 — Sample | MIHORA",
+      "description": "CS403 Database Management System Assignment 2 (Fall 2026, 20 marks, due 29 Dec 2026): many variants you can use — edit a little, then download.",
+      "learningResourceType": "Assignment Studio",
+      "teaches": "CS403 – Database Management System",
+      "isAccessibleForFree": true,
+      "inLanguage": "en-US",
+      "url": "https://study.mihora.tech/assignments/cs403-assignment-2-fall-2026/"
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-Bnw_3Tuq.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BCiCTKAo.js">
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BjLx7v8f.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-DfdKfK8T.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BOe_tliv.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root"><main>
+      <div style="max-width:900px;margin:2rem auto;padding:0 1rem;font-family:sans-serif;">
+        <h1 style="font-size:2.1rem;font-weight:900;color:#0f172a;">CS403 Database Management System — Assignment 2 Studio (Fall 2026)</h1>
+        <p style="color:#475569;font-size:1.05rem;line-height:1.6;">Employee Management System in MS SQL Server: COUNT, MAX, GROUP BY and AVG · 20 marks · Due 29 Dec 2026. Write your name and VU ID, tap any text in the preview to edit it in your own words, change the design with one tap, then download your file.</p>
+        <p style="background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:1rem;color:#9a3412;line-height:1.6;"><strong>Sample notice:</strong> Many variants are available — use one, but edit a little in your own words and add your own name and student ID before submitting.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Assignment Question (as given)</h2>
+        <p style="color:#334155;line-height:1.65;">Assignment No. 02 (Graded), Fall 2026. Total Marks: 20. Due Date: 29/12/2026. Lectures Covered: Lecture 22 - Lecture 32. Contact: cs403@vu.edu.pk. Submission must be in .doc or .docx format; late, corrupt or copied submissions receive zero marks.
+
+Scenario: A software company wants to develop an Employee Management System. The company has multiple departments, and each department can have several employees. However, every employee must belong to exactly one department. You are required to create two related tables, Departments and Employees, using CREATE TABLE queries to store and manage the company&#39;s departmental and employee information in Microsoft SQL Server where Name is the name of the database (Any available and supported version of MS-SQL Server).
+
+Business Rules: Each department must have a unique DepartmentID and DepartmentName. Every employee must have a unique EmployeeID. Each employee must be associated with an existing department through DepartmentID. Employee salaries must be greater than zero. If no location is specified for a department, its location should automatically be set to &#39;Head Office&#39;. If no employment status is specified for an employee, it should automatically be set to &#39;Active&#39;.
+
+Notes: Create Table 1 and Table 2 in MS-SQL Server. The column data types are exactly those defined in Table 1 and Table 2. Assume that departments 10, 20, 30, and 40 already exist in the Departments table. 25 entries are required in the Employee Table including your Emp ID as your VU ID (only the last four numerical parts of your VU ID) and your name. Sample entries are provided in the Employee Table (the eight rows below).
+
+Note on the course code in the source file: the header of the question file reads &#39;CS403P- Database Management System&#39;, but the contact given in the same file is cs403@vu.edu.pk and the coverage is &#39;Lecture 22 - Lecture 32&#39;, so this is treated as the CS403 Database Management System assignment (Questions (a) and (b) below are the CS403 questions). Do not confuse it with the separate CS403P (Practical) assignment, which has different Questions (a) and (b).</p>
+        
+        <div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Table 1: Departments - Column Name</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Data Type</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Constraints</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">DepartmentID</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">INT</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">PRIMARY KEY</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">DepartmentName</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">VARCHAR(50)</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">NOT NULL, UNIQUE</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Location</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">VARCHAR(40)</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">NOT NULL, DEFAULT &#39;Head Office&#39;</td></tr></tbody></table></div><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Table 2: Employees - Column Name</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Data Type</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Constraints</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">EmployeeID</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">INT</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">PRIMARY KEY</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">EmployeeName</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">VARCHAR(60)</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">NOT NULL</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">DepartmentID</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">INT</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">NOT NULL, FOREIGN KEY</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">Salary</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">DECIMAL(10,2)</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">NOT NULL, CHECK (Salary &gt; 0)</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">EmploymentStatus</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">VARCHAR(10)</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">NOT NULL, DEFAULT &#39;Active&#39;</td></tr></tbody></table></div><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">EmployeeID</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">EmployeeName</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">DepartmentID</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Salary</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">EmploymentStatus</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">101</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Ayesha Khan</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">10</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">72000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">102</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Bilal Ahmed</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">20</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">55000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">103</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Sara Ali</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">10</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">68000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">104</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Hamza Raza</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">30</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">82000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">105</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Fatima Noor</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">20</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">62000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">106</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Usman Tariq</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">30</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">75000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">107</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Mariam Iqbal</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">10</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">80000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">108</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Danish Malik</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">30</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">48000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Inactive</td></tr></tbody></table></div>
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Question (a)</h2>
+        <p style="color:#334155;line-height:1.65;">Write an SQL query to display the total number of employees and the highest salary recorded in the Employees table. Use the column aliases TotalEmployees and HighestSalary.</p>
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Question (b)</h2>
+        <p style="color:#334155;line-height:1.65;">Write an SQL query to display each DepartmentID, the number of employees in that department, and their average salary. Use the column aliases TotalEmployees and AverageSalary.</p>
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">What to Submit (marks)</h2>
+        <p style="color:#334155;line-height:1.65;">1. Assignment must be submitted in MS-Word supported format i.e. doc/docx.
+2. Screenshot of: (a) Database and tables name implemented in MS-SQL Server [Marks: 3]; (b) Employee Table having 25 entries including your VU ID and name [Marks: 3]; (c) Question (a) query written in SQL Server and result of query [Marks: 7]; (d) Question (b) query written in SQL Server and result of query [Marks: 7].</p>
+        
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Student Details and Introduction</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    EmployeeID used in this assignment (last four numerical digits of the VU ID): {{VU_ID_LAST4}}    |    Course: CS403 Database Management System    |    Assignment No. 02, Fall 2026</p><p style="color:#334155;line-height:1.65;">This assignment builds a small Employee Management System in Microsoft SQL Server. Two related tables are created: Departments, which stores one row for each department, and Employees, which stores one row for each employee. The relationship is one-to-many: one department can have several employees, while every employee belongs to exactly one department. That rule is enforced in the database itself, not left to the person typing the data: Employees.DepartmentID is a NOT NULL foreign key referencing Departments.DepartmentID, so an employee cannot be inserted without a department and cannot point to a department that does not exist. Primary keys give every department and every employee a unique identity, a UNIQUE constraint keeps department names distinct, a CHECK constraint rejects any salary that is not greater than zero, and DEFAULT values supply &#39;Head Office&#39; for a missing department location and &#39;Active&#39; for a missing employment status. Two reporting queries are then written for the HR department: one summarises the whole Employees table, and one summarises it department by department.</p><p style="color:#334155;line-height:1.65;">Before running any code, replace every identity placeholder inside this solution: {{STUDENT_NAME}} with your own name, {{VU_ID}} with your full VU ID, and {{VU_ID_LAST4}} with only the last four numerical digits of your VU ID (digits only, because EmployeeID is INT; if those digits begin with 0, SQL Server stores the INT value without the leading zero). If your last four digits happen to equal one of the EmployeeIDs 101-124 used below, change that other entry&#39;s EmployeeID to an unused number first, because EmployeeID is the PRIMARY KEY and must be unique. Note: the question file&#39;s header reads &#39;CS403P- Database Management System&#39; while its contact is cs403@vu.edu.pk and its coverage is Lecture 22 - Lecture 32; this solution therefore answers the CS403 questions (a) and (b) exactly as given in that file.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">1. Creating the Database and Tables (Screenshot a - 3 Marks)</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Run the following script in SQL Server Management Studio (SSMS). Database name: the question states that the tables are to be created &#39;in Microsoft SQL Server where Name is the name of the database&#39;, so the database is named after the student: replace {{STUDENT_NAME}} with your own name, giving CREATE DATABASE [Your Name]. Square brackets are used so that a name containing a space is still accepted by SQL Server. The table names, column names, data types and constraints must remain exactly as specified in the question.</p><pre style="overflow-x:auto;background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:12px;font-size:0.85rem;line-height:1.55;">CREATE DATABASE [{{STUDENT_NAME}}];
+GO
+USE [{{STUDENT_NAME}}];
+GO
+
+CREATE TABLE Departments (
+    DepartmentID   INT PRIMARY KEY,
+    DepartmentName VARCHAR(50) NOT NULL UNIQUE,
+    Location       VARCHAR(40) NOT NULL DEFAULT &#39;Head Office&#39;
+);
+
+CREATE TABLE Employees (
+    EmployeeID       INT PRIMARY KEY,
+    EmployeeName     VARCHAR(60) NOT NULL,
+    DepartmentID     INT NOT NULL,
+    Salary           DECIMAL(10,2) NOT NULL CHECK (Salary &gt; 0),
+    EmploymentStatus VARCHAR(10) NOT NULL DEFAULT &#39;Active&#39;,
+    CONSTRAINT FK_Employees_Departments
+        FOREIGN KEY (DepartmentID) REFERENCES Departments (DepartmentID)
+);</pre><p style="color:#334155;line-height:1.65;">Why each constraint is present: PRIMARY KEY on DepartmentID and EmployeeID guarantees uniqueness and disallows NULL in those columns. UNIQUE on DepartmentName prevents two departments sharing one name. NOT NULL on EmployeeName, DepartmentID and Salary makes those facts compulsory for every employee. CHECK (Salary &gt; 0) rejects zero or negative salaries at insert and update time. The two DEFAULT clauses implement the business rules for omitted Location and EmploymentStatus values. The named foreign key FK_Employees_Departments links each employee to an existing department; SQL Server will reject an employee row whose DepartmentID is not present in Departments, and will also prevent deleting a department that still has employees.</p><p style="color:#334155;line-height:1.65;">Departments 10, 20, 30 and 40 are stated to already exist. On a fresh database they must be inserted before any employee rows, for example:</p><pre style="overflow-x:auto;background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:12px;font-size:0.85rem;line-height:1.55;">INSERT INTO Departments (DepartmentID, DepartmentName, Location) VALUES
+    (10, &#39;Information Technology&#39;, &#39;Head Office&#39;),
+    (20, &#39;Human Resources&#39;,        &#39;Head Office&#39;),
+    (30, &#39;Finance&#39;,                &#39;Head Office&#39;),
+    (40, &#39;Operations&#39;,             &#39;Head Office&#39;);</pre><p style="color:#334155;line-height:1.65;">Department names are not fixed by the question, so meaningful names of your own choice may be used, provided each name is unique. Screenshot (a) — 3 marks: in the SSMS Object Explorer, expand Databases, then expand your database [{{STUDENT_NAME}}], then expand Tables, so that the database name (your own name) and both table names (dbo.Departments and dbo.Employees) are visible together; refresh Object Explorer if the new tables do not appear immediately.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">2. Inserting 25 Employee Entries (Screenshot b - 3 Marks)</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Exactly 25 entries are inserted in one statement: the 8 entries given in the question (EmployeeID 101-108, copied exactly), 16 additional concrete entries (EmployeeID 109-124, every name and EmployeeID unique, every DepartmentID one of 10, 20, 30 or 40, every Salary greater than 0), and my own entry, EmployeeName {{STUDENT_NAME}} with EmployeeID {{VU_ID_LAST4}} (the last four numerical digits of {{VU_ID}}), placed in DepartmentID 10 with Salary 65000.00. 8 + 16 + 1 = 25 entries. Department-wise the table then holds DepartmentID 10: 6 employees (including {{STUDENT_NAME}}), 20: 6 employees, 30: 6 employees and 40: 7 employees; 6 + 6 + 6 + 7 = 25. Because my own entry&#39;s department and salary are fixed here, substituting my real name and ID digits does not change the numerical results in Questions (a) and (b); if you change any salary or DepartmentID while customizing, re-run the queries and report your own new results.</p><pre style="overflow-x:auto;background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:12px;font-size:0.85rem;line-height:1.55;">INSERT INTO Employees (EmployeeID, EmployeeName, DepartmentID, Salary, EmploymentStatus) VALUES
+    -- 8 entries given in the question (EmployeeID 101-108)
+    (101, &#39;Ayesha Khan&#39;, 10, 72000.00, &#39;Active&#39;),
+    (102, &#39;Bilal Ahmed&#39;, 20, 55000.00, &#39;Active&#39;),
+    (103, &#39;Sara Ali&#39;, 10, 68000.00, &#39;Active&#39;),
+    (104, &#39;Hamza Raza&#39;, 30, 82000.00, &#39;Active&#39;),
+    (105, &#39;Fatima Noor&#39;, 20, 62000.00, &#39;Active&#39;),
+    (106, &#39;Usman Tariq&#39;, 30, 75000.00, &#39;Active&#39;),
+    (107, &#39;Mariam Iqbal&#39;, 10, 80000.00, &#39;Active&#39;),
+    (108, &#39;Danish Malik&#39;, 30, 48000.00, &#39;Inactive&#39;),
+    -- 16 additional entries (EmployeeID 109-124)
+    (109, &#39;Zainab Tariq&#39;, 10, 65000.00, &#39;Active&#39;),
+    (110, &#39;Omar Farooq&#39;, 10, 70000.00, &#39;Active&#39;),
+    (111, &#39;Hira Shahid&#39;, 20, 58000.00, &#39;Active&#39;),
+    (112, &#39;Ali Imran&#39;, 20, 60000.00, &#39;Active&#39;),
+    (113, &#39;Iqra Aslam&#39;, 20, 63000.00, &#39;Active&#39;),
+    (114, &#39;Shahzaib Nawaz&#39;, 20, 62000.00, &#39;Active&#39;),
+    (115, &#39;Mahnoor Khalid&#39;, 30, 75000.00, &#39;Active&#39;),
+    (116, &#39;Abdul Rehman&#39;, 30, 72000.00, &#39;Active&#39;),
+    (117, &#39;Rabia Anwar&#39;, 30, 68000.00, &#39;Active&#39;),
+    (118, &#39;Khalid Mehmood&#39;, 40, 60000.00, &#39;Active&#39;),
+    (119, &#39;Sana Javed&#39;, 40, 62000.00, &#39;Inactive&#39;),
+    (120, &#39;Imran Nazir&#39;, 40, 64000.00, &#39;Active&#39;),
+    (121, &#39;Areeba Saleem&#39;, 40, 65000.00, &#39;Active&#39;),
+    (122, &#39;Faisal Nawaz&#39;, 40, 66000.00, &#39;Active&#39;),
+    (123, &#39;Amna Zahid&#39;, 40, 68000.00, &#39;Active&#39;),
+    (124, &#39;Waqas Akram&#39;, 40, 70000.00, &#39;Active&#39;),
+    -- Own entry: EmployeeID = last four numerical digits of {{VU_ID}}, name = {{STUDENT_NAME}}
+    ({{VU_ID_LAST4}}, &#39;{{STUDENT_NAME}}&#39;, 10, 65000.00, &#39;Active&#39;);
+
+SELECT * FROM Employees ORDER BY EmployeeID;
+
+SELECT COUNT(*) AS TotalEmployees FROM Employees;   -- must show 25</pre><p style="color:#334155;line-height:1.65;">The 25 entries inserted above are listed here for checking (the own entry is shown last; in the screenshot, ORDER BY EmployeeID places it according to the actual last four digits of {{VU_ID}}):</p><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">EmployeeID</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">EmployeeName</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">DepartmentID</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Salary</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">EmploymentStatus</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">101</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Ayesha Khan</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">10</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">72000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">102</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Bilal Ahmed</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">20</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">55000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">103</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Sara Ali</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">10</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">68000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">104</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Hamza Raza</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">30</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">82000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">105</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Fatima Noor</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">20</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">62000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">106</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Usman Tariq</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">30</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">75000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">107</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Mariam Iqbal</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">10</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">80000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">108</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Danish Malik</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">30</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">48000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Inactive</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">109</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Zainab Tariq</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">10</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">65000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">110</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Omar Farooq</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">10</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">70000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">111</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Hira Shahid</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">20</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">58000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">112</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Ali Imran</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">20</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">60000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">113</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Iqra Aslam</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">20</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">63000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">114</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Shahzaib Nawaz</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">20</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">62000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">115</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Mahnoor Khalid</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">30</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">75000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">116</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Abdul Rehman</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">30</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">72000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">117</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Rabia Anwar</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">30</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">68000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">118</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Khalid Mehmood</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">40</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">60000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">119</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Sana Javed</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">40</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">62000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Inactive</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">120</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Imran Nazir</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">40</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">64000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">121</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Areeba Saleem</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">40</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">65000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">122</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Faisal Nawaz</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">40</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">66000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">123</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Amna Zahid</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">40</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">68000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">124</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Waqas Akram</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">40</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">70000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">{{VU_ID_LAST4}}</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">{{STUDENT_NAME}}</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">10</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">65000.00</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Active</td></tr></tbody></table></div><p style="color:#334155;line-height:1.65;">Screenshot (b) — 3 marks: run SELECT * FROM Employees ORDER BY EmployeeID; in SSMS and screenshot the query together with the full result grid showing all 25 entries, making sure the own row (EmployeeID {{VU_ID_LAST4}}, {{STUDENT_NAME}}) is visible; the COUNT(*) check must show 25. If the grid is too tall for one screenshot, reduce the SSMS zoom or take two clearly labelled screenshots that together show all 25 rows without gaps.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">3. Question (a) - Total Employees and Highest Salary (7 Marks)</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Requirement: display the total number of employees and the highest salary recorded in the Employees table, using the column aliases TotalEmployees and HighestSalary.</p><pre style="overflow-x:auto;background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:12px;font-size:0.85rem;line-height:1.55;">SELECT COUNT(*) AS TotalEmployees,
+       MAX(Salary) AS HighestSalary
+FROM Employees;</pre><p style="color:#334155;line-height:1.65;">Explanation: COUNT(*) counts every row in Employees, so it returns the total number of employees, including employees whose EmploymentStatus is &#39;Inactive&#39;, because the question asks for the total recorded in the table and applies no filter. MAX(Salary) scans the Salary column and returns its largest value. Both are aggregate functions, so without a GROUP BY clause the query collapses the whole table into a single summary row. The AS keyword renames the two output columns to the exact aliases required, TotalEmployees and HighestSalary.</p><p style="color:#334155;line-height:1.65;">Result on the full 25-row Employees table inserted in Section 2: there are 25 employees and the highest salary is 82000.00, earned by Hamza Raza (EmployeeID 104, DepartmentID 30); the next highest salary is 80000.00 (Mariam Iqbal), so the maximum is unique.</p><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">TotalEmployees</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">HighestSalary</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">25</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">82000.00</td></tr></tbody></table></div><p style="color:#334155;line-height:1.65;">Screenshot (c) — 7 marks: show this query typed in SQL Server together with its result grid on the 25-row table: TotalEmployees = 25 and HighestSalary = 82000.00.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">4. Question (b) - Employees and Average Salary per Department (7 Marks)</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Requirement: display each DepartmentID, the number of employees in that department, and their average salary, using the column aliases TotalEmployees and AverageSalary.</p><pre style="overflow-x:auto;background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:12px;font-size:0.85rem;line-height:1.55;">SELECT DepartmentID,
+       COUNT(*) AS TotalEmployees,
+       AVG(Salary) AS AverageSalary
+FROM Employees
+GROUP BY DepartmentID
+ORDER BY DepartmentID;</pre><p style="color:#334155;line-height:1.65;">Explanation: GROUP BY DepartmentID first partitions the 25 employee rows into one group per department. COUNT(*) is then evaluated separately inside each group, giving the number of employees in that department, and AVG(Salary) averages the salaries inside the same group. DepartmentID itself may appear in the SELECT list because it is the grouping column. ORDER BY DepartmentID is not compulsory, but it presents the departments in ascending order (10, 20, 30, 40), which makes the screenshot easier to read and check.</p><p style="color:#334155;line-height:1.65;">Working on the full 25-row table from Section 2 (salaries in rupees): Department 10 has 6 employees — Ayesha Khan (72000.00), Sara Ali (68000.00), Mariam Iqbal (80000.00), Zainab Tariq (65000.00), Omar Farooq (70000.00) and {{STUDENT_NAME}} (65000.00) — salary sum 420000.00, average 420000.00 / 6 = 70000.00. Department 20 has 6 employees — Bilal Ahmed (55000.00), Fatima Noor (62000.00), Hira Shahid (58000.00), Ali Imran (60000.00), Iqra Aslam (63000.00) and Shahzaib Nawaz (62000.00) — salary sum 360000.00, average 360000.00 / 6 = 60000.00. Department 30 has 6 employees — Hamza Raza (82000.00), Usman Tariq (75000.00), Danish Malik (48000.00), Mahnoor Khalid (75000.00), Abdul Rehman (72000.00) and Rabia Anwar (68000.00) — salary sum 420000.00, average 420000.00 / 6 = 70000.00. Department 40 has 7 employees — Khalid Mehmood (60000.00), Sana Javed (62000.00), Imran Nazir (64000.00), Areeba Saleem (65000.00), Faisal Nawaz (66000.00), Amna Zahid (68000.00) and Waqas Akram (70000.00) — salary sum 455000.00, average 455000.00 / 7 = 65000.00. The department counts add up to the whole table: 6 + 6 + 6 + 7 = 25. Danish Malik (DepartmentID 30) and Sana Javed (DepartmentID 40) are counted even though their EmploymentStatus is &#39;Inactive&#39;, because the question applies no status filter.</p><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">DepartmentID</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">TotalEmployees</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">AverageSalary</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">10</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">6</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">70000.000000</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">20</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">6</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">60000.000000</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">30</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">6</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">70000.000000</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">40</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">7</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">65000.000000</td></tr></tbody></table></div><p style="color:#334155;line-height:1.65;">SQL Server returns AVG over a DECIMAL(10,2) column with extra decimal places, as shown above; rounded to two decimal places the averages are 70000.00, 60000.00, 70000.00 and 65000.00. All four departments appear because every DepartmentID (10, 20, 30 and 40) has employees in the 25-row table: GROUP BY over Employees forms one group for each DepartmentID value that actually occurs in Employees. Screenshot (d) — 7 marks: show this query in SQL Server together with its 4-row result grid on the 25-row table.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">5. Conclusion</h2>
+        
+        <p style="color:#334155;line-height:1.65;">The Departments and Employees tables implement the scenario faithfully in the database [{{STUDENT_NAME}}] (named after the student, as the question requires): primary keys identify each department and employee, the NOT NULL foreign key guarantees that every employee belongs to exactly one existing department while a department may hold many employees, UNIQUE, CHECK and DEFAULT constraints encode the remaining business rules inside the database, and the Employees table holds exactly 25 entries including {{STUDENT_NAME}} (EmployeeID {{VU_ID_LAST4}}). The two aggregate queries answer the HR reporting needs on that 25-row table: COUNT(*) with MAX(Salary) gives TotalEmployees = 25 and HighestSalary = 82000.00, and GROUP BY DepartmentID with COUNT(*) and AVG(Salary) gives 6 employees averaging 70000.00 in DepartmentID 10, 6 averaging 60000.00 in DepartmentID 20, 6 averaging 70000.00 in DepartmentID 30 and 7 averaging 65000.00 in DepartmentID 40. Prepared by {{STUDENT_NAME}} ({{VU_ID}}).</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Before you submit</h2>
+        <ul style="color:#334155;line-height:1.65;"><li>Replace every identity placeholder inside the solution: {{STUDENT_NAME}} (your name — also the database name [{{STUDENT_NAME}}] and your EmployeeName), {{VU_ID}} (full VU ID) and {{VU_ID_LAST4}} (last four numerical digits = your EmployeeID); if those digits collide with EmployeeID 101-124, renumber that other entry</li><li>Rewrite in your own words and change presentation - identical submission can result in zero marks; if you change any salary or DepartmentID, re-run the queries and use your own results/screenshots</li><li>Submit .doc/.docx only, on or before 29 December 2026</li><li>Screenshot (a) 3 marks: database [{{STUDENT_NAME}}] and both table names (Departments, Employees) in MS SQL Server</li><li>Screenshot (b) 3 marks: Employees table with exactly 25 entries (8 given 101-108 + 16 additional 109-124 + your own row) including your name and VU ID digits; COUNT(*) check shows 25</li><li>Screenshot (c) 7 marks: Question (a) query with aliases TotalEmployees and HighestSalary plus its result on the 25-row table: 25 and 82000.00</li><li>Screenshot (d) 7 marks: Question (b) GROUP BY query with aliases TotalEmployees and AverageSalary plus its 4-row result: dept 10 = 6 / 70000.00, dept 20 = 6 / 60000.00, dept 30 = 6 / 70000.00, dept 40 = 7 / 65000.00</li><li>Exact data types used: INT, VARCHAR(50), VARCHAR(40), VARCHAR(60), DECIMAL(10,2), VARCHAR(10); defaults &#39;Head Office&#39; and &#39;Active&#39;; CHECK (Salary &gt; 0)</li><li>Source-file note: header reads CS403P but contact is cs403@vu.edu.pk and coverage is Lecture 22 - Lecture 32 — answer the CS403 Questions (a)/(b), not the CS403P practical questions</li></ul>
+        <p style="line-height:2;"><a href="/assignments/" style="color:#1d4ed8;font-weight:700;">All Assignment Studios</a> · <a href="/courses/cs403" style="color:#1d4ed8;font-weight:700;">CS403 Course Page</a> · <a href="/mcqs/cs403-midterm" style="color:#1d4ed8;font-weight:700;">CS403 Demo Exam</a> · <a href="/midterm-reviews/cs403" style="color:#1d4ed8;font-weight:700;">CS403 Midterm Reviews</a> · <a href="/study-guide/CS403/" style="color:#1d4ed8;font-weight:700;">CS403 Study Guide</a></p>
+      </div></main></div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>
