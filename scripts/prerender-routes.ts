@@ -320,7 +320,7 @@ const assignmentsHubBodyHtml = `
         <h1 style="font-size:2.25rem;font-weight:900;color:#0f172a;">Assignment Studios — Fall 2026 Assignment 2</h1>
         <p style="color:#475569;font-size:1.05rem;line-height:1.6;">${ASSIGNMENT_STUDIOS.length} guided studios: read the exact question, study the verified sample solution, write your name and VU ID, tap any text in the preview to edit it, change the design with one tap, and download your file. Samples are for learning — identical submissions can receive zero marks.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem;margin-top:1.5rem;">
-          ${ASSIGNMENT_STUDIOS.map((s) => `<div style="padding:1.25rem;border:1px solid #e2e8f0;border-radius:12px;background:#ffffff;"><a href="/assignments/${s.slug}/" style="text-decoration:none;font-weight:800;color:#1d4ed8;font-size:1.05rem;display:block;">${escapeHtmlAttr(s.code)} ${escapeHtmlAttr(s.fullName)}</a><div style="color:#475569;font-size:0.92rem;margin-top:0.4rem;line-height:1.5;">${escapeHtmlAttr(s.subtitle)}</div><div style="color:#64748b;font-size:0.85rem;margin-top:0.5rem;">Assignment 2 · ${s.marks} marks · Due ${escapeHtmlAttr(s.dueDateDisplay)} · 15 variants</div></div>`).join('')}
+          ${ASSIGNMENT_STUDIOS.map((s) => `<div style="padding:1.25rem;border:1px solid #e2e8f0;border-radius:12px;background:#ffffff;"><a href="/assignments/${s.slug}/" style="text-decoration:none;font-weight:800;color:#1d4ed8;font-size:1.05rem;display:block;">${escapeHtmlAttr(s.code)} ${escapeHtmlAttr(s.fullName)}</a><div style="color:#475569;font-size:0.92rem;margin-top:0.4rem;line-height:1.5;">${escapeHtmlAttr(s.subtitle)}</div><div style="color:#64748b;font-size:0.85rem;margin-top:0.5rem;">Assignment 2 · ${s.marks} marks · Due ${escapeHtmlAttr(s.dueDateDisplay)} · thousands of presentation variants</div></div>`).join('')}
         </div>
         <p style="margin-top:1.5rem;line-height:2;"><a href="/vu-assignment-solution-2026" style="color:#1d4ed8;font-weight:700;">Assignments 2026 &amp; Turnitin Guide</a> · <a href="/prep-hub" style="color:#1d4ed8;font-weight:700;">Prep Hub</a> · <a href="/mcqs" style="color:#1d4ed8;font-weight:700;">Demo Exam</a></p>
       </div>`;
@@ -2316,7 +2316,8 @@ export function prerenderAllRoutes() {
       </div>
     `;
 
-    const semanticContent = `
+    const isAssignmentsApp = route.path === 'assignments' || route.path.startsWith('assignments/');
+    const semanticContent = isAssignmentsApp ? `<main>${route.preRenderedHtml}</main>` : `
       <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
         <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
           <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>

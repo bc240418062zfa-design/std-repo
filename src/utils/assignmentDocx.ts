@@ -487,8 +487,7 @@ const WARNING_CLAUSE_RES: RegExp[] = [
 function neutraliseWords(text: string): string {
   return text
     // SSMS is required content (CS403P screenshot steps), not studio wording.
-    .replace(/SQL Server Management Studio\s*\(SSMS\)/gi, 'SQL Server Management (SSMS)')
-    .replace(/Management Studio/gi, 'Management')
+    .replace(/SQL Server Management Studio/gi, '\u0001SSMSFULL\u0001')
     // Instructor rule phrasing keeps its meaning without the banned phrase.
     .replace(/\bZero\s+marks\b/g, 'No credit')
     .replace(/\bzero\s+marks\b/gi, 'no credit')
@@ -505,7 +504,8 @@ function neutraliseWords(text: string): string {
     .replace(/\bTemplate\b/g, 'Provided file')
     .replace(/\btemplate\b/gi, 'provided file')
     .replace(/\bstudio\b\s*/gi, '')
-    .replace(/\bmihora\b\s*/gi, '');
+    .replace(/\bmihora\b\s*/gi, '')
+    .replace(/\u0001SSMSFULL\u0001/g, 'SQL Server Management Studio');
 }
 
 function cleanLine(line: string): string {
@@ -567,7 +567,18 @@ export function isStudentStepsSection(section: AssignmentSection): boolean {
  * replaced in exports by labelled screenshot placeholder boxes.
  */
 export function exportableSolutionSections(subject: AssignmentSubject): AssignmentSection[] {
-  return subject.solutionSections.filter((section) => !isStudentStepsSection(section));
+  return subject.solutionSections
+    .filter((section) => !isStudentStepsSection(section))
+    .map((section) => {
+      const blocks: AssignmentBlock[] = [];
+      for (const block of section.blocks ?? []) {
+        // Screenshot instructions are UI-only; exports get labelled boxes.
+        if (block.type === 'para' && /^\s*Screenshot\s*\([a-d]\)/i.test(block.text)) continue;
+        if (block.type === 'table') blocks.push({ type: 'para', text: 'Expected result:' } as AssignmentBlock);
+        blocks.push(block);
+      }
+      return { ...section, blocks };
+    });
 }
 
 export interface ScreenshotPlaceholder {
@@ -601,7 +612,8 @@ function sectionTexts(section: AssignmentSection): string[] {
  * student-steps section.
  */
 export function screenshotPlaceholders(subject: AssignmentSubject): ScreenshotPlaceholder[] {
-  if (!subject.solutionSections.some(isStudentStepsSection)) return [];
+  const hasScreenshotParas = subject.solutionSections.some((sec) => (sec.blocks ?? []).some((b) => b.type === 'para' && /^\s*Screenshot\s*\([a-d]\)/i.test(b.text)));
+  if (!subject.solutionSections.some(isStudentStepsSection) && !hasScreenshotParas) return [];
   const found = new Map<string, { marks?: number; description?: string }>();
   const questionTexts = subject.questionSections.flatMap(sectionTexts);
   for (const text of questionTexts) {
@@ -616,12 +628,8 @@ export function screenshotPlaceholders(subject: AssignmentSubject): ScreenshotPl
     }
   }
   for (const text of subject.checklist ?? []) {
-    for (const match of text.matchAll(/\(([a-d])\)[^[\]]*\[(\d+(?:\.\d+)?)\]/gi)) {
-      const key = match[1].toLowerCase();
-      if (found.get(key)?.marks === undefined) {
-        found.set(key, { ...found.get(key), marks: Number(match[2]) });
-      }
-    }
+    const m = text.match(/^Screenshot\s*\(([a-d])\)\s*\[(\d+(?:\.\d+)?)\s*marks?\]\s*:\s*(.+)$/i);
+    if (m) found.set(m[1].toLowerCase(), { marks: Number(m[2]), description: m[3].trim() });
   }
   return ['a', 'b', 'c', 'd'].map((label) => {
     const info = found.get(label);
@@ -698,19 +706,20 @@ export function substituteExportPlaceholders(text: string, identity: ExportIdent
       .split('{{STUDENT_NAME}}').join(name)
       .split('{{Student Name}}').join(name)
       .split('[Your Full Name]').join(name)
-      .split('[Your Name]').join(name);
+      .split('[Your Name]').join(name)
+      .replace(/\bAli Ahmed\b/g, name);
   }
   if (vuid) {
     const digits = vuid.replace(/\D/g, '');
     if (digits.length >= 4) {
-      out = out.split('{{VU_ID_LAST4}}').join(digits.slice(-4));
+      out = out.split('{{VU_ID_LAST4}}').join(digits.slice(-4)).replace(/\b6789\b/g, digits.slice(-4));
     }
     out = out
       .split('{{VU_ID}}').join(vuid)
       .split('{{VU ID}}').join(vuid)
       .split('[Your VU Student ID]').join(vuid)
       .split('[Your Student ID]').join(vuid)
-      .split('BC123456789').join(vuid);
+      .replace(/BC12345678\d/g, vuid);
   }
   return out;
 }
