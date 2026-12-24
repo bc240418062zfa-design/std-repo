@@ -266,6 +266,32 @@ async function main(): Promise<void> {
     console.log(`  ${subject.code}: ${selections.length} DOCX combos + 2 PDFs checked`);
   }
 
+  // Editable preview: student edits (heading, paragraph, table cell) must
+  // appear in DOCX + PDF exactly; the unedited original must not contain
+  // them (reset restores original).
+  {
+    const base = ASSIGNMENTS.find((x) => x.code === 'CS502')!;
+    const edited: AssignmentSubject = JSON.parse(JSON.stringify(base));
+    edited.solutionSections[0].title = 'EDITEDHEADINGMARKER';
+    const para = edited.solutionSections.flatMap((x) => x.blocks ?? []).find((b) => b.type === 'para') as { text: string };
+    para.text = 'EDITEDPARAGRAPHMARKER in my own words.';
+    const table = edited.solutionSections.flatMap((x) => x.blocks ?? []).find((b) => b.type === 'table') as { rows: Array<Array<string | number>> };
+    table.rows[0][0] = 'EDITEDCELLMARKER';
+    const sel = selectionFromSeed('BC240499001', base.variants.length || 15);
+    const options = optionsFromSelection(sel, { name: TEST_NAME, vuid: 'BC240499001', variant: base.variants[0] });
+    const { text } = await docxText(await buildAssignmentDocx(edited, options));
+    for (const m of ['EDITEDHEADINGMARKER', 'EDITEDPARAGRAPHMARKER', 'EDITEDCELLMARKER']) {
+      check(text.includes(m), `edited preview: ${m} missing from DOCX`);
+    }
+    const lines = assignmentPdfTextLines(edited, options).join('\n');
+    for (const m of ['EDITEDHEADINGMARKER', 'EDITEDPARAGRAPHMARKER', 'EDITEDCELLMARKER']) {
+      check(lines.includes(m), `edited preview: ${m} missing from PDF lines`);
+    }
+    const { text: originalText } = await docxText(await buildAssignmentDocx(base, options));
+    check(!originalText.includes('EDITEDPARAGRAPHMARKER'), 'reset: original unexpectedly contains edit marker');
+    console.log('  editable-preview export checks done');
+  }
+
   console.log(`\nDOCX built: ${docxCount}, PDF built: ${pdfCount} (text extracted from ${pdfExtracted})`);
   console.log(`PASS ${passes} / FAIL ${failures}`);
   if (failureMessages.length) {
