@@ -2325,8 +2325,8 @@ export function prerenderAllRoutes() {
             <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (${allCoursesList.length})</a>
             <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (${allMidtermEntries.length})</a>
             <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
-            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
-            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective</a>
+            <a href="/assignments/" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments</a>
             <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
             <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
             <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>

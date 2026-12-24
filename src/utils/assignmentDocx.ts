@@ -578,7 +578,6 @@ export function exportableSolutionSections(subject: AssignmentSubject): Assignme
       for (const block of section.blocks ?? []) {
         // Screenshot instructions are UI-only; exports get labelled boxes.
         if (block.type === 'para' && /^\s*Screenshot\s*\([a-d]\)/i.test(block.text)) continue;
-        if (block.type === 'table') blocks.push({ type: 'para', text: 'Expected result:' } as AssignmentBlock);
         blocks.push(block);
       }
       return { ...section, blocks };

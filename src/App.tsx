@@ -1733,7 +1733,7 @@ export default function App() {
         {/* Contextual Accessible Breadcrumb Rail. On home it renders
             only when a search/filter is active (no reserved empty
             band above the hero) and merges into the dark hero stage. */}
-        {!hideSiteChrome && (
+        {!hideSiteChrome && breadcrumbConfig.items.length > 2 && (
         <BreadcrumbBar
           onDark={currentPage === 'home'}
           items={breadcrumbConfig.items}
@@ -1796,7 +1796,7 @@ export default function App() {
                         <span>Interactive Exam Preparation</span>
                       </div>
                       <h2 className="section-title">
-                        Dual-Track Demo Exam &amp; Subjective Studio
+                        Practice MCQs &amp; Subjective Questions
                       </h2>
                       <p className="section-lede">
                         Sit a timed 28-question VUTES-style demo exam sampled lecture-wise from the full MCQ bank — login, instructions, summary palette, Save and Flag — or switch to structured 2/3/5-mark subjective fast-learning decks designed for rapid exam recall.
@@ -1864,7 +1864,7 @@ export default function App() {
                         <span>
                           {examStudioTab === 'mcqs'
                             ? 'Open Demo Exam — All Subjects'
-                            : `Open All ${subjectiveSets.length} Subjective Studios`}
+                            : `Open All Subjective Questions`}
                         </span>
                         <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                       </motion.a>
@@ -2002,7 +2002,7 @@ export default function App() {
                             onClick={() => handleSelectSubjectiveSet(null)}
                             className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold flex items-center justify-between gap-2 transition-colors cursor-pointer"
                           >
-                            <span>Open All {subjectiveSets.length} Subjective Studios</span>
+                            <span>Open All Subjective Questions</span>
                             <ArrowRight className="w-4 h-4" />
                           </button>
                           <button
@@ -2420,7 +2420,7 @@ export default function App() {
                         question: 'How should I prepare both Objective MCQs and Subjective 2/3/5-mark prompts?',
                         answer:
                           'Combine rapid MCQ pattern drills with 10-second memory hooks and examiner key points. Practicing both tracks cuts subjective writing hesitation while locking in repeat Midterm and Final-Term MCQs.',
-                        cta: 'Open Subjective Studio',
+                        cta: 'Open Subjective',
                         page: 'subjective' as AppPage
                       }
                     ].map((item) => (

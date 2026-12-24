@@ -615,7 +615,7 @@ const SectionAccordion: React.FC<{
 };
 
 /* ------------------------------------------------------------------ */
-/* Interactive practice — one real-logic widget per subject type.      */
+/* Key answers — one real-logic widget per subject type.      */
 /* Every branch guards its payload shape and never crashes on gaps.    */
 /* ------------------------------------------------------------------ */
 
@@ -651,7 +651,7 @@ const humanizeValue = (value: unknown): string => {
 const KeyAnswersFallback: React.FC<{ subject: AssignmentSubject }> = ({ subject }) => {
   const entries = Object.entries(subject.keyAnswers ?? {});
   return (
-    <InteractiveShell title="Interactive practice" intro="Key answers for this subject — check your own working against them.">
+    <InteractiveShell title="Key answers" intro="Key answers for this subject — check your own working against them.">
       {entries.length ? (
         <DataTable
           headers={['Item', 'Answer']}
@@ -2029,7 +2029,7 @@ const GenericInteractive: React.FC<{ subject: AssignmentSubject }> = ({ subject 
   if (it.q1) { push('Q1 evenNumbers', asRecord(it.q1).result); push('Q2 union', asRecord(asRecord(it.q2).union ? it.q2 : {}).union); push('Q2 intersection', asRecord(it.q2).intersection); push('Q2 difference', asRecord(it.q2).difference); push('Q3 answers', 'TRUE, FALSE, TRUE, TRUE'); }
   if (Array.isArray(it.matching)) { for (const r of it.matching as Array<Record<string, unknown>>) push(String(r.feature ?? r.bird ?? 'Feature'), `${r.bird ?? ''} — ${r.habit ?? r.habitat ?? ''}`.trim()); push('Feather types', it.featherTypes); }
   return (
-    <InteractiveShell title="Interactive practice" intro="Check your own working against the key points.">
+    <InteractiveShell title="Key answers" intro="Check your own working against the key points.">
       <DataTable headers={['Item', 'Answer']} rows={rows.length ? rows : [['Practice', 'See the solution above']]} />
     </InteractiveShell>
   );
@@ -2654,10 +2654,10 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
 
   const previewHeadingStyle: React.CSSProperties =
     headingStyle === 'plain'
-      ? { color: '#0f172a' }
+      ? { color: '#0f172a', wordSpacing: '0.14em', letterSpacing: 'normal' }
       : headingStyle === 'underlined'
-        ? { color: accent, textDecoration: 'underline', textUnderlineOffset: '4px' }
-        : { color: accent };
+        ? { color: accent, textDecoration: 'underline', textUnderlineOffset: '4px', wordSpacing: '0.14em', letterSpacing: 'normal' }
+        : { color: accent, wordSpacing: '0.14em', letterSpacing: 'normal' };
   const checklistCount = Object.values(checklistDone).filter(Boolean).length;
 
   // Link existence verified by the coordinator: CS403P has no course page,
@@ -2669,7 +2669,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
           { label: 'CS403P in the course library', href: '/?course=CS403P' },
           { label: 'CS403P Demo Exam (midterm MCQs)', href: '/mcqs/cs403p-midterm' },
           { label: 'CS403P finalterm reviews', href: '/finalterm-reviews/cs403p' },
-          { label: 'All Assignment 2 studios', href: '/assignments/' },
+          { label: 'All assignments', href: '/assignments/' },
           { label: 'VU Assignment Solution 2026 guide', href: '/vu-assignment-solution-2026' },
         ]
       : [
@@ -2678,7 +2678,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
           { label: `${subject.code} midterm reviews`, href: `/midterm-reviews/${lowerCode}` },
           { label: `${subject.code} finalterm reviews`, href: `/finalterm-reviews/${lowerCode}` },
           { label: `${subject.code} study guide`, href: `/study-guide/${subject.code}/` },
-          { label: 'All Assignment 2 studios', href: '/assignments/' },
+          { label: 'All assignments', href: '/assignments/' },
           { label: 'VU Assignment Solution 2026 guide', href: '/vu-assignment-solution-2026' },
         ];
 
@@ -2903,7 +2903,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
       setDownloadDone(
         isCpp
           ? `Downloaded ${filename}. ${beforeLmsLine} ${webviewLine}`
-          : `Downloaded ${filename} (style ${seeded.code}). ${beforeLmsLine} ${webviewLine}`,
+          : `Downloaded ${filename}. ${beforeLmsLine} ${webviewLine}`,
       );
     } catch {
       setDownloadError('The download could not be created in this browser. Please try again, or use a desktop browser.');
@@ -3180,7 +3180,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
       {flowStep === 1 && (
         <div className="pt-4 text-center sm:pt-10">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#1D4ED8]">{subject.code} {subject.fullName} · Assignment {subject.assignmentNo}</p>
-          <h1 className="mt-3 font-serif text-4xl font-black leading-tight text-slate-900 sm:text-6xl">Automatic Assignment Maker</h1>
+          <h1 className="mt-3 font-serif text-4xl font-black leading-tight text-slate-900 sm:text-6xl">Make your assignment</h1>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
             Write your name and student ID. Then pick a design, edit your assignment, and download it.
           </p>
@@ -3207,7 +3207,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
           }}
           className="hidden min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#1D4ED8] hover:underline sm:inline-flex"
         >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All Assignment 2 studios
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All assignments
         </a>
         <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">Assignment {subject.assignmentNo} · {subject.semester}</p>
         <h1 className="mt-1 text-2xl font-bold leading-tight text-slate-900 sm:text-4xl">
@@ -3276,7 +3276,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
       </ol>
 
       {flowStep === 3 && (
-        <div className="sticky top-0 z-20 mx-auto w-full max-w-4xl rounded-b-2xl border border-t-0 border-[#124a96] bg-[#185ABD] px-3 py-2 shadow-lg xl:top-[75px] sm:px-4">
+        <div className="sticky top-0 z-20 mx-auto w-full max-w-4xl rounded-b-2xl border border-t-0 border-[#124a96] bg-[#185ABD] px-3 py-2 shadow-lg sm:px-4">
           <div className="flex flex-nowrap items-center gap-1.5 sm:gap-2">
             <button type="button" aria-label="Back to designs" onClick={() => { openDesignPicker(); setFlowStep(2); }} className="inline-flex h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-white px-2.5 text-sm font-bold text-slate-700 hover:text-[#1D4ED8] sm:px-3">
               <ArrowLeft className="h-4 w-4" aria-hidden="true" /> <span className="hidden sm:inline">Designs</span>
@@ -3579,7 +3579,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                 </p>
               )}
               <div className="mt-2 flex flex-wrap items-center gap-2">
-                <span aria-live="polite" className={`rounded-full px-3 py-1.5 text-sm font-bold transition-colors ${styleFlash ? 'bg-[#1D4ED8] text-white' : 'bg-slate-100 text-slate-700'}`}>Your style: {variantCode}</span>
+                <span aria-live="polite" className={`rounded-full px-3 py-1.5 text-sm font-bold transition-colors ${styleFlash ? 'bg-[#1D4ED8] text-white' : 'bg-slate-100 text-slate-700'}`}>Your style: {theme.name}</span>
               </div>
             </div>
 
@@ -3790,7 +3790,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                   return (
                     <li key={originalIndex} className="flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2">
                       <span className="min-w-0 flex-1 text-sm font-semibold text-slate-800">
-                        {position + 1}. {substituteIdentity(title)}
+                        {substituteIdentity(title.replace(/^\s*(?:section\s+)?\d+\s*[.)\-—:]\s*/i, ''))}
                       </span>
                       <button
                         type="button"
@@ -3878,7 +3878,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                     <details key={originalIndex} className="rounded-xl bg-slate-50 px-3 py-2">
                       <summary className="flex min-h-[44px] cursor-pointer items-center gap-2 text-sm font-semibold text-slate-800">
                         <span className="min-w-0 flex-1">
-                          {position + 1}. {substituteIdentity(section.title)}
+                          {substituteIdentity(section.title.replace(/^\s*(?:section\s+)?\d+\s*[.)\-—:]\s*/i, ''))}
                         </span>
                         {edited && (
                           <span className="shrink-0 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-900">

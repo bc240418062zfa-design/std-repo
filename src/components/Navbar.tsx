@@ -167,30 +167,33 @@ export const Navbar: React.FC<NavbarProps> = ({
     'cs619-guide',
     'assignment-guide',
     'student-offers',
-    'past-papers'
+    'past-papers',
+    'study-guides',
+    'study-guide',
+    'subjective',
+    'handbook'
   ].includes(currentPage);
 
+  // Simplified primary nav (mihora 24 Dec: navigation too difficult):
+  // five everyday destinations only. Study Guides, Subjective and
+  // Handbook live in the Tools menu below — same routes, fewer choices.
   const primaryLinks = [
     { id: 'home', label: 'Library', href: '/' },
     { id: 'courses', label: 'Courses', href: '/courses' },
-    { id: 'prep-hub', label: 'Prep Hub', href: '/prep-hub' },
     { id: 'assignments', label: 'Assignments', href: '/assignments/' },
-  { id: 'study-guides', label: 'Study Guides', href: '/study-guides' },
-    { id: 'subjective', label: 'Subjective', href: '/subjective' },
-    { id: 'midterm-reviews', label: 'Current Reviews', href: '/midterm-reviews' },
-    { id: 'handbook', label: 'Handbook', href: '/handbook' }
+    { id: 'prep-hub', label: 'Prep Hub', href: '/prep-hub' },
+    { id: 'midterm-reviews', label: 'Reviews', href: '/midterm-reviews' }
   ];
 
   // Secondary quick-nav strip shown below xl, where the primary nav is
   // hidden — the main sections stay one tap away at every width.
+  // Four everyday destinations, all visible without sideways scrolling
+  // on a phone. Everything else is one tap away in the Menu drawer.
   const quickLinks = [
     { id: 'assignments', label: 'Assignments', href: '/assignments/' },
     { id: 'prep-hub', label: 'Prep Hub', href: '/prep-hub' },
-    { id: 'handbook', label: 'Handbook', href: '/handbook' },
-    { id: 'study-guides', label: 'Study Guides', href: '/study-guides' },
-    { id: 'midterm-reviews', label: 'Current Reviews', href: '/midterm-reviews' },
     { id: 'courses', label: 'Courses', href: '/courses' },
-    { id: 'subjective', label: 'Subjective', href: '/subjective' }
+    { id: 'midterm-reviews', label: 'Reviews', href: '/midterm-reviews' }
   ];
 
   const toolsItems = [
@@ -198,8 +201,8 @@ export const Navbar: React.FC<NavbarProps> = ({
       id: 'assignments',
       href: '/assignments/',
       icon: <FileText className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />,
-      title: 'Assignment Studios',
-      desc: 'Fall 2026 Assignment 2 — build your own variant'
+      title: 'Assignments',
+      desc: 'Fall 2026 Assignment 2 — many variants, edit a little'
     },
     {
       id: 'assignment-guide',
@@ -209,11 +212,25 @@ export const Navbar: React.FC<NavbarProps> = ({
       desc: '24h grace period & Turnitin guidelines'
     },
     {
+      id: 'study-guides',
+      href: '/study-guides',
+      icon: <BookOpen className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />,
+      title: 'Study Guides',
+      desc: 'Subject guides for midterm and finalterm'
+    },
+    {
+      id: 'subjective',
+      href: '/subjective',
+      icon: <FileText className="w-4 h-4 text-slate-700 shrink-0 mt-0.5" />,
+      title: 'Subjective',
+      desc: 'Short and long questions with answers'
+    },
+    {
       id: 'handbook',
       href: '/handbook',
       icon: <GraduationCap className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />,
       title: 'VU Handbook & FAQs',
-      desc: 'Official rules, grading scheme & policies'
+      desc: 'Rules, grading scheme & policies'
     },
     {
       id: 'simulator',
@@ -227,20 +244,20 @@ export const Navbar: React.FC<NavbarProps> = ({
       href: '/gpa-calculator',
       icon: <Award className="w-4 h-4 text-slate-700 shrink-0 mt-0.5" />,
       title: 'VU GPA & CGPA Calculator',
-      desc: 'Official 4.0 scale & semester forecaster'
+      desc: '4.0 scale & semester forecaster'
     },
     {
       id: 'datesheet-guide',
       href: '/datesheet-guide',
       icon: <Calendar className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />,
-      title: 'Datesheet Maker Guide',
+      title: 'Datesheet Guide',
       desc: 'Exam seat strategy & lab slot tips'
     },
     {
       id: 'cs619-guide',
       href: '/cs619-guide',
       icon: <FolderGit2 className="w-4 h-4 text-sky-700 shrink-0 mt-0.5" />,
-      title: 'CS619 FYP Capstone Hub',
+      title: 'CS619 Final Year Project Guide',
       desc: 'Project milestones & viva preparation'
     },
     {
@@ -300,7 +317,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 aria-current={active ? 'page' : undefined}
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.96 }}
-                className={`relative py-2 px-1.5 min-[1400px]:px-2 2xl:px-2.5 min-h-[44px] ${link.id === 'handbook' ? 'hidden min-[1400px]:inline-flex' : 'inline-flex'} items-center rounded-full text-[12px] min-[1400px]:text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`relative py-2 px-1.5 min-[1400px]:px-2 2xl:px-2.5 min-h-[44px] inline-flex items-center rounded-full text-[13px] min-[1400px]:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active ? 'text-blue-800 font-semibold bg-blue-50' : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100'
                 }`}
               >
@@ -326,7 +343,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setToolsDropdownOpen(!toolsDropdownOpen);
                 setMoreDropdownOpen(false);
               }}
-              className={`relative py-2 px-1.5 min-[1400px]:px-2 2xl:px-2.5 min-h-[44px] inline-flex items-center rounded-full text-[12px] min-[1400px]:text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer gap-1 ${
+              className={`relative py-2 px-1.5 min-[1400px]:px-2 2xl:px-2.5 min-h-[44px] inline-flex items-center rounded-full text-[13px] min-[1400px]:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer gap-1 ${
                 isToolsActive ? 'text-blue-800 font-semibold bg-blue-50' : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100'
               }`}
               aria-expanded={toolsDropdownOpen}
@@ -390,8 +407,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             </AnimatePresence>
           </div>
 
-          {/* Portal Info Dropdown */}
-          <div ref={dropdownRef} className="relative shrink-0 hidden min-[1400px]:block">
+          {/* More Dropdown */}
+          <div ref={dropdownRef} className="relative shrink-0">
             <motion.button
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.96 }}
@@ -400,13 +417,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setMoreDropdownOpen(!moreDropdownOpen);
                 setToolsDropdownOpen(false);
               }}
-              className={`relative py-2 px-1.5 min-[1400px]:px-2 2xl:px-2.5 min-h-[44px] inline-flex items-center rounded-full text-[12px] min-[1400px]:text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer gap-1 ${
+              className={`relative py-2 px-1.5 min-[1400px]:px-2 2xl:px-2.5 min-h-[44px] inline-flex items-center rounded-full text-[13px] min-[1400px]:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer gap-1 ${
                 isMoreActive ? 'text-blue-800 font-semibold bg-blue-50' : 'text-slate-600 hover:text-slate-950 hover:bg-slate-100'
               }`}
               aria-expanded={moreDropdownOpen}
               aria-haspopup="true"
             >
-              <span>Portal Info</span>
+              <span>More</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
                   moreDropdownOpen ? 'rotate-180 text-blue-600' : ''
@@ -442,7 +459,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
                     <div>
                       <div className="text-xs font-semibold text-slate-900">Privacy &amp; Safety</div>
-                      <div className="text-xs text-slate-500 mt-0.5">Zero tracking, verified documents</div>
+                      <div className="text-xs text-slate-500 mt-0.5">How your data is handled</div>
                     </div>
                   </motion.a>
 
@@ -602,7 +619,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           instead of forming a triple-decker sticky header. */}
       {(
       <nav className="block xl:hidden border-t border-slate-200/80 bg-white" aria-label="Quick Navigation">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-2 overflow-x-auto scrollbar-none max-lg:[mask-image:linear-gradient(to_right,#000_92%,transparent)] max-lg:[-webkit-mask-image:linear-gradient(to_right,#000_92%,transparent)]">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-1.5 sm:gap-2">
           {quickLinks.map((link) => {
             const active =
               currentPage === link.id ||
@@ -616,7 +633,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 href={link.href}
                 onClick={(e) => handleNavClick(link.id, e)}
                 aria-current={active ? 'page' : undefined}
-                className={`inline-flex items-center min-h-[44px] px-4 rounded-full border text-[13px] whitespace-nowrap shrink-0 transition-colors shadow-xs ${
+                className={`inline-flex flex-1 items-center justify-center min-h-[44px] px-2 sm:px-4 rounded-full border text-[13px] whitespace-nowrap transition-colors shadow-xs ${
                   active
                     ? 'bg-blue-50 text-blue-800 border-blue-200 font-semibold'
                     : 'bg-slate-50 text-slate-700 border-slate-200 font-medium hover:bg-slate-100 hover:text-slate-950'
