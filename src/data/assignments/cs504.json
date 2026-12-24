@@ -31,10 +31,6 @@
       "blocks": [
         {
           "type": "para",
-          "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    CS504 Software Engineering-I — Assignment No. 2 (Fall 2026)"
-        },
-        {
-          "type": "para",
           "text": "A UML (Unified Modeling Language) class diagram shows the static structure of a system: its classes, the attributes (data) and operations (methods) of each class, and the relationships between classes. The classes taken directly from the case study are Citizen, MunicipalOfficer, Administrator and Complaint: a citizen submits a complaint, the complaint is assigned to the concerned municipal officer, the officer investigates, updates the status and records the resolution, and the administrator maintains the complaint records and complaint history."
         },
         {

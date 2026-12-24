@@ -17,12 +17,8 @@
  ],
  "solutionSections": [
   {
-   "title": "Student Details and Introduction",
+   "title": "Introduction",
    "blocks": [
-    {
-     "type": "para",
-     "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    Course: ZOO513P Animal Diversity    |    Assignment No. 02, Fall 2026"
-    },
     {
      "type": "para",
      "text": "Birds occupy almost every habitat on Earth, from open oceans and wetlands to forests, grasslands and deserts, and they feed on seeds, nectar, insects, fish, small mammals and carrion. This variety is possible because birds are highly adapted animals: the shape of the beak, the structure of the feet and the type and arrangement of the feathers are all closely matched to how a species obtains food, where it lives and how it moves. For this reason these three features are among the most reliable tools for identifying a bird in the field and for predicting its feeding habits and habitat even before it is seen feeding. The beak works as the bird's feeding tool, the feet show how it perches, walks, swims or catches prey, and the feathers provide flight, insulation, waterproofing and colour signals. Studying the three together gives a far more complete picture than any one feature alone."

@@ -27,12 +27,8 @@
  ],
  "solutionSections": [
   {
-   "title": "1. How the Solution Works",
+   "title": "Student Steps — How the Solution Works",
    "blocks": [
-    {
-     "type": "para",
-     "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    CS521 Web Systems and Technologies — Assignment No. 2 (Fall 2026)"
-    },
     {
      "type": "para",
      "text": "Three files are submitted in one zip archive: index.html (the first entry form), process.php (session handling, classification and the result tables) and style.css (dark theme with responsive media queries). Each quantity is submitted by POST, checked as a whole number of zero or more, classified — below 10 is Reorder Required, 10 or more is Sufficient Stock — and stored with its status in the PHP session. Entries are appended to a list, so equal quantities stay separate entries, and no entry is accepted after the 20th product. The two result tables keep each product's original entry position as its Product Number. Reset All destroys the session and returns to the first form. A redirect after each POST stops a browser refresh from recording the same product twice."
@@ -88,7 +84,7 @@
    ]
   },
   {
-   "title": "5. Test It Yourself",
+   "title": "Student Steps — Test It Yourself",
    "blocks": [
     {
      "type": "list",

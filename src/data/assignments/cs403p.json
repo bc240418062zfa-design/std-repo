@@ -169,10 +169,6 @@
    "blocks": [
     {
      "type": "para",
-     "text": "Student Name: {{STUDENT_NAME}}    |    VU ID: {{VU_ID}}    |    EmployeeID used in this assignment (last four numerical digits of the VU ID): {{VU_ID_LAST4}}"
-    },
-    {
-     "type": "para",
      "text": "This solution is executed by the student in Microsoft SQL Server (SQL Server Management Studio, SSMS). First a database named after the student is created, then the Departments table is created, then the Employees table with a foreign key to Departments. Departments 10, 20, 30 and 40 are inserted, followed by 25 employee entries: the 8 entries given in the question, 16 further entries, and the student's own entry with EmployeeID {{VU_ID_LAST4}} and EmployeeName {{STUDENT_NAME}}. Question (a) is answered with SELECT, WHERE and ORDER BY ... DESC, and Question (b) with a single UPDATE restricted by WHERE EmployeeID = {{VU_ID_LAST4}}, so that no other record changes. Every screenshot in the submitted document must be the student's own screenshot of these queries running in MS SQL Server."
     },
     {
@@ -507,7 +503,7 @@
    ]
   },
   {
-   "title": "6. What to Submit and Conclusion",
+   "title": "Student Steps — What to Submit",
    "blocks": [
     {
      "type": "para",

@@ -158,12 +158,8 @@
   ],
   "solutionSections": [
     {
-      "title": "Student Details and Introduction",
+      "title": "Introduction",
       "blocks": [
-        {
-          "type": "para",
-          "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    EmployeeID used in this assignment (last four numerical digits of the VU ID): {{VU_ID_LAST4}}    |    Course: CS403 Database Management System    |    Assignment No. 02, Fall 2026"
-        },
         {
           "type": "para",
           "text": "This assignment builds a small Employee Management System in Microsoft SQL Server. Two related tables are created: Departments, which stores one row for each department, and Employees, which stores one row for each employee. The relationship is one-to-many: one department can have several employees, while every employee belongs to exactly one department. That rule is enforced in the database itself, not left to the person typing the data: Employees.DepartmentID is a NOT NULL foreign key referencing Departments.DepartmentID, so an employee cannot be inserted without a department and cannot point to a department that does not exist. Primary keys give every department and every employee a unique identity, a UNIQUE constraint keeps department names distinct, a CHECK constraint rejects any salary that is not greater than zero, and DEFAULT values supply 'Head Office' for a missing department location and 'Active' for a missing employment status. Two reporting queries are then written for the HR department: one summarises the whole Employees table, and one summarises it department by department."

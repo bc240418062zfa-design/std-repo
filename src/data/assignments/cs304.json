@@ -61,12 +61,8 @@
  ],
  "solutionSections": [
   {
-   "title": "1. Approach — How Each Requirement Is Met",
+   "title": "Student Steps — How Each Requirement Is Met",
    "blocks": [
-    {
-     "type": "para",
-     "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    CS304 Object Oriented Programming — Assignment No. 2 (Fall 2026). Submit a .cpp file only."
-    },
     {
      "type": "para",
      "text": "TransportPass is abstract because calculateFare() and displayDetails() are pure virtual (= 0), so no TransportPass object can be created directly. passID and holderName are private and are reached from the derived classes only through the inherited getters getPassID() and getHolderName(); baseFare is protected, so StudentPass and StaffPass can use it directly in their fare formulas — that contrast is the access-control demonstration. Each derived constructor passes id, name and fare to the base constructor in its initialization list. StudentPass returns baseFare - (baseFare * 0.50) and StaffPass returns baseFare - (baseFare * 0.20). In main(), the addresses of the student and staff objects are stored, in that order, in a TransportPass* array, and one loop calls displayDetails() and then calculateFare() through those base-class pointers, so the derived overrides run at runtime (runtime polymorphism). The payable fare is printed in main() from calculateFare(), exactly as instructed, the bills are separate, and no combined total is calculated or displayed."
@@ -111,7 +107,7 @@
    "blocks": [
     {
      "type": "para",
-     "text": "Save the following as your .cpp file. Replace {{STUDENT_NAME}} and {{VU_ID}} in the header comment with your own name and student ID, and change ST789/SF789 to ST/SF plus the last three digits of your own VU ID (preserve leading zeros, e.g. ST007/SF007)."
+     "text": "Complete program:"
     },
     {
      "type": "code",
@@ -124,7 +120,7 @@
    "blocks": [
     {
      "type": "para",
-     "text": "The code above was compiled with g++ (C++17, -Wall -Wextra, no warnings) and run; its actual output is reproduced below. It matches the sample-output screenshot in the question file line for line (the screenshot's IDE footer lines are not program output)."
+     "text": "Output of the program above:"
     },
     {
      "type": "code",
@@ -137,7 +133,7 @@
    ]
   },
   {
-   "title": "4. Explanation for Viva / Understanding",
+   "title": "Student Steps — Explanation for Viva",
    "blocks": [
     {
      "type": "para",

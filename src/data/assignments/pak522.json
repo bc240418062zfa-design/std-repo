@@ -26,10 +26,6 @@
    "blocks": [
     {
      "type": "para",
-     "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    PAK522 Ideology and Constitution of Pakistan — Assignment No. 2 (Fall 2026)"
-    },
-    {
-     "type": "para",
      "text": "Between the Lahore Resolution of 23 March 1940 and the creation of Pakistan on 14 August 1947, the demand for a separate Muslim homeland changed from a resolution passed by a political party into a mass movement. That transformation could not have been achieved by leaders alone. Two groups who held no formal power — women, who were largely excluded from public life by custom, and students, who were too young to vote or hold office — supplied much of the movement's energy, organisation and moral force. Their contribution is best evaluated not as decoration around the main story but as one of the reasons the Muslim League could claim, by 1945-46, to speak for the Muslims of India as a whole."
     }
    ]

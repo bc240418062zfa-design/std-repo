@@ -26,10 +26,6 @@
    "blocks": [
     {
      "type": "para",
-     "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    CS508 Modern Programming Languages — Assignment No. 2 (Fall 2026)"
-    },
-    {
-     "type": "para",
      "text": "The first operand is the destination and receives the result; the second operand is only read. AR, SR and MR add, subtract and multiply register by register (AR A, B means A = A + B). A and M add and multiply a register by a memory location (A C, x101 means C = C + x101). ST stores a register value into memory (ST x101, A means x101 = A) and leaves the register unchanged. Trace strictly in order, always using current values."
     },
     {

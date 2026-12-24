@@ -61,10 +61,6 @@
    "blocks": [
     {
      "type": "para",
-     "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    CS627 Cyber Security — Assignment No. 2 (Fall 2026)"
-    },
-    {
-     "type": "para",
      "text": "A Masquerader is an outsider who penetrates access controls by impersonating a legitimate user, typically with stolen or compromised credentials. A Misfeasor is a legitimate, authorized user who misuses their privileges — accessing data or resources beyond their authorization, or using authorized access for an unauthorized purpose. A Clandestine User seizes supervisory (administrative) control and uses it to evade auditing and access controls, concealing the unauthorized activity. The deciding questions are: is the person an outsider using someone else's identity (Masquerader), an insider abusing their own legitimate access (Misfeasor), or someone who has taken supervisory control and disabled the controls/auditing that would expose them (Clandestine User)?"
     }
    ]
@@ -116,15 +112,6 @@
     {
      "type": "para",
      "text": "In summary: Scenarios 1 and 4 are Masqueraders (outsiders using stolen/compromised credentials of legitimate users), Scenarios 2 and 5 are Misfeasors (insiders misusing their own authorized access), and Scenario 3 is a Clandestine User (supervisory control used to disable auditing and conceal activity)."
-    }
-   ]
-  },
-  {
-   "title": "3. Conclusion",
-   "blocks": [
-    {
-     "type": "para",
-     "text": "The classification turns on identity and privilege, not on the target system: impersonation of a legitimate user indicates a Masquerader, misuse of one's own legitimate privileges indicates a Misfeasor, and seizure of supervisory control to evade auditing indicates a Clandestine User."
     }
    ]
   }
