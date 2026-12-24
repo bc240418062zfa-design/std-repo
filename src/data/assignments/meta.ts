@@ -82,7 +82,7 @@ export const ASSIGNMENT_STUDIOS: AssignmentMeta[] = [
   },
   {
     code: 'CS403P',
-    fullName: 'Database Management System',
+    fullName: 'Database Management System (Practical)',
     title: 'CS403P Database Management System',
     assignmentNo: 2,
     semester: 'Fall 2026',
@@ -152,8 +152,8 @@ export const ASSIGNMENT_STUDIOS: AssignmentMeta[] = [
   },
   {
     code: 'ZOO513P',
-    fullName: 'Animal Diversity: Chordates (Practical)',
-    title: 'ZOO513P Animal Diversity: Chordates (Practical)',
+    fullName: 'Animal Diversity',
+    title: 'ZOO513P Animal Diversity',
     assignmentNo: 2,
     semester: 'Fall 2026',
     marks: 10,

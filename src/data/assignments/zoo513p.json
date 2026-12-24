@@ -1,6 +1,6 @@
 {
  "code": "ZOO513P",
- "fullName": "Animal Diversity: Chordates (Practical)",
+ "fullName": "Animal Diversity",
  "assignmentNo": 2,
  "semester": "Fall 2026",
  "marks": 10,
@@ -21,7 +21,7 @@
    "blocks": [
     {
      "type": "para",
-     "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    Course: ZOO513P Animal Diversity: Chordates (Practical)    |    Assignment No. 02, Fall 2026"
+     "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    Course: ZOO513P Animal Diversity    |    Assignment No. 02, Fall 2026"
     },
     {
      "type": "para",

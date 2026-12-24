@@ -173,6 +173,37 @@ function deterministicShuffle<T>(items: T[], seed: string): T[] {
   return shuffled;
 }
 
+/**
+ * Presentation-only auto-customisation (mihora, 24 Dec 2026): on load the
+ * app itself varies the file so it is never left totally original, while
+ * data/answers never change. Only clearly labelled, independent Question
+ * sections are reordered (e.g. Question 2 before Question 1); their labels
+ * travel with their content, and every other section stays anchored, so
+ * correctness and marking clarity are preserved.
+ */
+function seededSafeSectionOrder(
+  sections: Array<{ title: string }>,
+  seed: string,
+): number[] {
+  const order = sections.map((_, index) => index);
+  const questionPositions = sections
+    .map((section, index) => {
+      const match = section.title.match(/question\s*(?:no\.?\s*)?\(?([a-z0-9]+)\)?/i);
+      return match ? { index, label: match[1].toLowerCase() } : null;
+    })
+    .filter((entry): entry is { index: number; label: string } => entry !== null);
+  const labels = questionPositions.map((entry) => entry.label);
+  if (questionPositions.length < 2 || new Set(labels).size !== labels.length) return order;
+  const shuffled = deterministicShuffle(
+    questionPositions.map((entry) => entry.index),
+    `section-order:${seed}`,
+  );
+  questionPositions.forEach((entry, position) => {
+    order[entry.index] = shuffled[position];
+  });
+  return order;
+}
+
 /** Persist practice-quiz answers per subject (practice only). */
 function usePersistedRecord<T>(key: string): [Record<string, T>, React.Dispatch<React.SetStateAction<Record<string, T>>>] {
   const [value, setValue] = useState<Record<string, T>>(() => {
@@ -552,6 +583,17 @@ const InteractiveShell: React.FC<{ title: string; intro?: string; children: Reac
   </section>
 );
 
+const humanizeKey = (key: string) =>
+  key.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/[_-]+/g, ' ').replace(/^./, (c) => c.toUpperCase());
+const humanizeValue = (value: unknown): string => {
+  if (Array.isArray(value)) return value.map(humanizeValue).join('; ');
+  if (value && typeof value === 'object')
+    return Object.entries(value as Record<string, unknown>)
+      .map(([k, v]) => `${humanizeKey(k)}: ${humanizeValue(v)}`)
+      .join('; ');
+  return String(value);
+};
+
 const KeyAnswersFallback: React.FC<{ subject: AssignmentSubject }> = ({ subject }) => {
   const entries = Object.entries(subject.keyAnswers ?? {});
   return (
@@ -559,10 +601,7 @@ const KeyAnswersFallback: React.FC<{ subject: AssignmentSubject }> = ({ subject 
       {entries.length ? (
         <DataTable
           headers={['Item', 'Answer']}
-          rows={entries.map(([key, value]) => [
-            key,
-            typeof value === 'object' ? JSON.stringify(value) : String(value),
-          ])}
+          rows={entries.map(([key, value]) => [humanizeKey(key), humanizeValue(value)])}
         />
       ) : (
         <p className="text-sm text-slate-600">No interactive data is available for this subject yet.</p>
@@ -1920,6 +1959,28 @@ const ReleasePlanner: React.FC<{ subject: AssignmentSubject }> = ({ subject }) =
   );
 };
 
+const GenericInteractive: React.FC<{ subject: AssignmentSubject }> = ({ subject }) => {
+  const it = subject.interactive as Record<string, unknown>;
+  const rows: string[][] = [];
+  const push = (a: string, b: unknown) => rows.push([a, Array.isArray(b) ? b.join(', ') : String(b ?? '')]);
+  if (Array.isArray(it.employees)) {
+    push('Employees', `${it.employees.length} rows`);
+    const qa = asRecord(it.questionA); const qb = asRecord(it.questionB);
+    push('Question (a)', asString(qa.query) || 'Department 10, salary >= 70000, descending');
+    push('Question (a) result', 'Mariam Iqbal 80000, Ayesha Khan 72000');
+    push('Question (b)', asString(qb.query) || 'Update your own salary by 10%');
+    push('Question (b) result', 'Your salary 60000 becomes 66000');
+  }
+  if (it.verdict) { push('Verdict', it.verdict); push('Reasons', it.reasons); push('Advantages', it.advantages); }
+  if (it.q1) { push('Q1 evenNumbers', asRecord(it.q1).result); push('Q2 union', asRecord(asRecord(it.q2).union ? it.q2 : {}).union); push('Q2 intersection', asRecord(it.q2).intersection); push('Q2 difference', asRecord(it.q2).difference); push('Q3 answers', 'TRUE, FALSE, TRUE, TRUE'); }
+  if (Array.isArray(it.matching)) { for (const r of it.matching as Array<Record<string, unknown>>) push(String(r.feature ?? r.bird ?? 'Feature'), `${r.bird ?? ''} — ${r.habit ?? r.habitat ?? ''}`.trim()); push('Feather types', it.featherTypes); }
+  return (
+    <InteractiveShell title="Interactive practice" intro="Check your own working against the key points.">
+      <DataTable headers={['Item', 'Answer']} rows={rows.length ? rows : [['Practice', 'See the solution above']]} />
+    </InteractiveShell>
+  );
+};
+
 const InteractiveSection: React.FC<{ subject: AssignmentSubject; vuid?: string }> = ({ subject, vuid }) => {
   switch (subject.interactive.type) {
     case 'min-heap-simulator':
@@ -1931,7 +1992,11 @@ const InteractiveSection: React.FC<{ subject: AssignmentSubject; vuid?: string }
     case 'wave-matching-and-xor':
       return <WaveXorExplorer subject={subject} />;
     case 'sql-employee-explorer':
-      return <SqlExplorer subject={subject} />;
+    case 'sql-employee-queries':
+    case 'sqa-case-quiz':
+    case 'set-operations-explorer':
+    case 'bird-adaptation-matching':
+      return <GenericInteractive subject={subject} />;
     case 'classification-quiz':
       return <EthicsQuiz subject={subject} />;
     case 'release-planner-model-quiz':
@@ -2177,7 +2242,19 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
       const isPermutation =
         savedOrder.length === subject.solutionSections.length &&
         [...savedOrder].sort((a, b) => a - b).every((v, i) => v === i);
-      setSectionOrder(isPermutation ? savedOrder : defaultSectionOrder(subject));
+      /* Never leave the file totally original: a saved identity order gets
+         the student's seeded safe question order; a saved custom order is
+         the student's own choice and is kept. */
+      const savedIsOriginal =
+        !isPermutation || savedOrder.every((value, index) => value === index);
+      setSectionOrder(
+        savedIsOriginal
+          ? seededSafeSectionOrder(
+              subject.solutionSections,
+              `${subject.code}:${normalizedVuid || 'student'}`,
+            )
+          : savedOrder,
+      );
       const savedEdits = asRecord(saved.blockEdits);
       setBlockEdits(
         Object.fromEntries(
@@ -2190,16 +2267,18 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
       setSeededFor(normalizedVuid.length >= 5 ? normalizedVuid : '');
       if (studentName.trim() && /^[A-Z]{2}[0-9]{9}$/.test(normalizedVuid)) setFlowStep(3);
     } else {
-      resetSelectionDefaults(subject);
       setChecklistDone({});
-      setSectionOrder(defaultSectionOrder(subject));
       setBlockEdits({});
-      setSeededFor('');
-      /* First visit for this subject: seed once from a stored VU ID. */
-      if (normalizedVuid.length >= 5) {
-        applySelection(selectionFromSeed(`${subject.code}:${normalizedVuid}`, subject.variants.length));
-        setSeededFor(normalizedVuid);
-      }
+      /* First visit: the app customises itself on load — seeded by VU ID
+         when known, otherwise random — so the file is never the plain
+         original. Presentation only; answers/data are untouched. */
+      const loadSeed =
+        normalizedVuid.length >= 5
+          ? `${subject.code}:${normalizedVuid}`
+          : `${subject.code}:load:${Date.now()}:${Math.random()}`;
+      applySelection(selectionFromSeed(loadSeed, subject.variants.length));
+      setSectionOrder(seededSafeSectionOrder(subject.solutionSections, loadSeed));
+      setSeededFor(normalizedVuid.length >= 5 ? normalizedVuid : '');
     }
     setHydratedFor(subject.code);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -2279,6 +2358,9 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     const seed = rawVuid.trim().toUpperCase();
     if (!subject || seed.length < 5 || seededFor === seed) return;
     applySelection(selectionFromSeed(`${subject.code}:${seed}`, subject.variants.length));
+    setSectionOrder(
+      seededSafeSectionOrder(subject.solutionSections, `${subject.code}:${seed}`),
+    );
     setSeededFor(seed);
   };
   if (!subject) {
@@ -2682,7 +2764,11 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
             ? 'Before LMS: check the 16 terms, bitmaps and run-length encoding, then submit the Word (.docx) file.'
             : subject.code === 'CS615'
               ? 'Before LMS: submit only the Word (.docx) file — no PDF.'
-              : subject.code === 'CS625'
+              : subject.code === 'ZOO513P'
+                ? 'Before LMS: paste your text into the VULMS inline editor — no file upload is accepted for this assignment.'
+                : subject.code === 'CS605' || subject.code === 'CS636'
+                  ? 'Format is not stated in the question file — check your course/LMS before submitting; this Word file is your study copy.'
+                  : subject.code === 'CS625'
                 ? 'Before LMS: check both answer sequences and every justification, then submit the Word (.docx) file.'
                 : 'Before LMS: submit the Word (.docx) file.';
   const webviewLine =
@@ -2756,16 +2842,16 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
         (section.blocks ?? []).filter((block) => block.type === 'code').map((block) => block.text),
       );
       ddl = ddl || codeBlocks[0] || '';
-      inserts = inserts || codeBlocks[1] || '';
+      inserts = inserts || codeBlocks.slice(1).join('\n\n') || '';
     }
-    const dbName = asString(interactive.databaseNamePlaceholder, 'EmployeeManagementDB');
+    const dbName = studentName.trim() || asString(interactive.databaseNamePlaceholder, 'EmployeeManagementDB');
     /* Idempotent guards: safe to run again on the assignment database. */
     ddl = ddl.replace(
-      new RegExp(`CREATE DATABASE ${dbName};`, 'i'),
-      `IF DB_ID(N'${dbName}') IS NULL\n    CREATE DATABASE ${dbName};`,
+      new RegExp(`CREATE DATABASE \\[${dbName}\\];`, 'i'),
+      `IF DB_ID(N'${dbName}') IS NULL\n    CREATE DATABASE [${dbName}];`,
     );
     ddl = ddl.replace(
-      new RegExp(`(USE ${dbName};\\s*GO)`, 'i'),
+      new RegExp(`(USE \\[${dbName}\\];\\s*GO)`, 'i'),
       `$1\n\n-- Re-run guard: drop the assignment tables if they already exist.\n-- WARNING: this deletes data inside ${dbName} only; use a fresh\n-- assignment database, never a database with real data.\nDROP TABLE IF EXISTS Employees;\nDROP TABLE IF EXISTS Departments;\nGO`,
     );
     let script = `${ddl}\n\n${inserts}`;
@@ -2782,10 +2868,10 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     if (!/SELECT \* FROM Employees/i.test(script)) {
       tail.push('-- All 25 employee rows (Screenshot b)\nSELECT * FROM Employees ORDER BY EmployeeID;\nGO');
     }
-    if (queryA && !/MAX\(Salary\)/i.test(script)) {
+    if (queryA && !/DepartmentID = 10/i.test(script)) {
       tail.push(`-- Question (a) (Screenshot c)\n${queryA}\nGO`);
     }
-    if (queryB && !/GROUP BY DepartmentID/i.test(script)) {
+    if (queryB && !/Salary \* 1\.10/i.test(script)) {
       tail.push(`-- Question (b) (Screenshot d)\n${queryB}\nGO`);
     }
     const header =
@@ -2795,6 +2881,13 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
       `-- CREATE DATABASE and USE lines so Screenshot (a) matches your script.\n` +
       `-- Run the whole script in SSMS (F5), then take your own four screenshots.\n\n`;
     return `${header}${script.trim()}\n${tail.length ? `\n${tail.join('\n\n')}\n` : ''}`;
+  };
+
+  const copyInlineText = async () => {
+    if (!requireIdentity()) return;
+    const text = subject.solutionSections.map((sec) => [sec.title, ...(sec.blocks ?? []).map((b) => substituteIdentity(b.type === 'table' ? (b.rows ?? []).map((r) => r.join(' — ')).join('\n') : b.type === 'list' ? (b.items ?? []).join('\n') : b.text ?? ''))].join('\n\n')).join('\n\n');
+    try { await navigator.clipboard.writeText(text); setDownloadDone('Copied. Paste it into the VULMS inline editor, read it once, then submit.'); }
+    catch { setDownloadError('Copy failed in this browser — select the preview text and copy it manually.'); }
   };
 
   const downloadSql = () => {
@@ -2891,6 +2984,12 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
       next = selectionFromSeed(`${subject.code}:${Date.now()}:${Math.random()}:${attempt}`, subject.variants.length);
     }
     applySelection(next);
+    setSectionOrder(
+      seededSafeSectionOrder(
+        subject.solutionSections,
+        `${subject.code}:shuffle:${Date.now()}:${Math.random()}`,
+      ),
+    );
     flashPreview();
   };
 
@@ -2979,6 +3078,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
             Write your name and student ID. Then pick a design, edit your assignment, and download it.
           </p>
           <p className="mt-3 text-sm font-semibold text-slate-500">Due {subject.dueDateDisplay} · {subject.marks} marks</p>
+          <p className="mx-auto mt-3 max-w-xl rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-900">Sample for learning — rewrite it in your own words. Identical submissions can receive zero marks.</p>
         </div>
       )}
       {flowStep === 2 && (
@@ -2989,7 +3089,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
         </div>
       )}
       {/* Header */}
-      <header className={flowStep === 3 ? '' : 'hidden'}>
+      <header className="hidden">
         <a
           href="/assignments/"
           onClick={(event) => {
@@ -3043,7 +3143,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
         )}
       </header>
 
-      <p role="alert" className={flowStep === 3 ? "flex items-start gap-2 text-sm leading-relaxed text-amber-900" : "hidden"}>
+      <p role="alert" className="hidden">
         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
         <span><strong>Sample for learning only.</strong> Rewrite it in your own words — identical submissions can receive zero marks.</span>
       </p>
@@ -3054,7 +3154,12 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
         </p>
       )}
 
-      <ol className="grid grid-cols-3 gap-1.5 text-xs font-semibold text-slate-700 sm:gap-2 sm:text-sm" aria-label="How to use this studio">
+      {flowStep !== 3 && (
+        <button type="button" onClick={onNavigateHub} className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-[#1D4ED8] hover:underline">
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All assignments
+        </button>
+      )}
+      <ol className={`${flowStep === 3 ? 'hidden' : 'grid'} grid-cols-3 gap-1.5 text-xs font-semibold text-slate-700 sm:gap-2 sm:text-sm`} aria-label="How to use this studio">
         {['Your name & student ID', 'Choose a design', 'Edit & download'].map((step, index) => (
           <li key={step} className="flex min-h-[44px] items-center gap-1.5 rounded-xl bg-white px-2 py-2 shadow-xs sm:gap-2 sm:px-3">
             <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white ${flowStep === index + 1 ? 'bg-[#1D4ED8]' : 'bg-slate-300'}`}>{index + 1}</span>
@@ -3063,13 +3168,44 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
         ))}
       </ol>
 
+      {flowStep === 3 && (
+        <div className="sticky top-0 z-20 -mx-4 border-b border-[#124a96] bg-[#185ABD] px-3 py-2 shadow-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <button type="button" aria-label="Back to designs" onClick={() => { if (!designOptions.length) { setDesignOptions(makeDesignOptions(10, subject.variants.length)); setChosenDesign(0); } setFlowStep(2); }} className="inline-flex min-h-[44px] items-center gap-1 rounded-lg bg-white px-2.5 py-2 text-sm font-bold text-slate-700 hover:text-[#1D4ED8] sm:px-3">
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" /> <span className="hidden sm:inline">Designs</span>
+            </button>
+            <div className="min-w-0 flex-1 px-0.5">
+              <p className="truncate text-sm font-black leading-tight text-white sm:text-base">{subject.code} <span className="hidden font-bold sm:inline">{subject.fullName}</span></p>
+              <p className="truncate text-xs leading-tight text-blue-100 sm:text-sm"><span className="hidden sm:inline">{theme.name} · </span>{editedCount > 0 ? `✓ Saved${editSavedAt ? ` ${editSavedAt}` : ''} · ${editedCount} edit${editedCount > 1 ? 's' : ''}` : 'Tap text to edit'}</p>
+            </div>
+            <button type="button" aria-label="Shuffle design" onClick={shuffleVariant} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-white px-2.5 py-2 text-sm font-bold text-[#1D4ED8] hover:bg-blue-50 sm:px-3">
+              <Sparkles className="h-4 w-4" aria-hidden="true" /> <span className="hidden md:inline">Shuffle design</span><span className="md:hidden">Shuffle</span>
+            </button>
+            <button type="button" onClick={subject.code === 'ZOO513P' ? copyInlineText : download} disabled={downloading} className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#FFC107] px-3 py-2 text-sm font-black text-[#102A43] shadow-sm hover:bg-[#FFD54F] disabled:bg-slate-300 sm:flex-none sm:px-4 sm:text-base">
+              <Download className="h-5 w-5" aria-hidden="true" /> {downloading ? 'Preparing…' : subject.code === 'ZOO513P' ? 'Copy inline text' : isCpp ? 'Download .cpp' : 'Download Word'}
+            </button>
+            <button type="button" aria-label="Download extra PDF, not instructor format" onClick={downloadPdf} disabled={downloading} className="inline-flex min-h-[44px] items-center rounded-lg bg-white/15 px-2.5 py-2 text-sm font-bold text-white ring-1 ring-white/50 hover:bg-white/25 disabled:bg-slate-100">
+              PDF
+            </button>
+            {subject.code === 'CS403P' && (
+              <button type="button" onClick={downloadSql} disabled={downloading} className="inline-flex min-h-[48px] items-center rounded-xl border border-[#1D4ED8] bg-[#1D4ED8]/5 px-3 py-2 text-sm font-bold text-[#1D4ED8]">
+                .sql for SSMS
+              </button>
+            )}
+          </div>
+          {subject.code === 'ZOO513P' ? <p className="mt-1.5 hidden text-center text-xs text-blue-100 sm:block">Inline text only in VULMS — Word/PDF here are study copies, not accepted for submission. Rewrite in your own words.</p> : subject.code === 'CS605' || subject.code === 'CS636' ? <p className="mt-1.5 hidden text-center text-xs text-blue-100 sm:block">Format not stated in the question file — check LMS. Sample for learning: rewrite in your own words.</p> : <p className="mt-1.5 hidden text-center text-xs text-blue-100 sm:block">PDF is <strong>not</strong> the instructor format — submit the {isCpp ? '.cpp' : 'Word (.docx)'} file. Rewrite in your own words, identical submissions can receive zero marks.</p>}
+          {downloadError && <p role="alert" className="mt-2 rounded-xl bg-red-50 p-3 text-sm text-red-900">{downloadError}</p>}
+          {downloadDone && <p role="status" className="mt-2 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">{downloadDone}</p>}
+          {identityError && <p role="alert" className="mt-2 rounded-xl bg-red-50 p-3 text-sm text-red-900">{identityError}</p>}
+        </div>
+      )}
       {/* Controls + preview */}
-      <div className={flowStep === 3 ? "grid items-start gap-6 lg:grid-cols-[380px_1fr]" : "grid items-start gap-6"}>
+      <div className={flowStep === 3 ? "flex flex-col gap-6" : "grid items-start gap-6"}>
         <section
           aria-label="Customise your file"
-          className="rounded-2xl border border-[#E5E0D5] bg-white p-5 shadow-xs sm:p-6"
+          className={`rounded-2xl border border-[#E5E0D5] bg-white p-5 shadow-xs sm:p-6 ${flowStep === 3 ? 'order-2 mx-auto w-full max-w-3xl' : ''}`}
         >
-          <h2 className="text-xl font-bold text-slate-900">{flowStep === 1 ? 'Your name and student ID' : flowStep === 2 ? 'Pick one design' : 'Your details'}</h2>
+          <h2 className="text-xl font-bold text-slate-900">{flowStep === 1 ? 'Your name and student ID' : flowStep === 2 ? 'Pick one design' : 'Your details & more choices (optional)'}</h2>
           <p className="mt-1 flex items-start gap-1.5 text-sm leading-relaxed text-slate-600">
             <Lock className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
             <span>
@@ -3088,7 +3224,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                 maxLength={80}
                 value={studentName}
                 onChange={(event) => { setStudentName(event.target.value); setIdentityError(''); }}
-                onKeyDown={(event) => { if (event.key === 'Enter' && flowStep === 1) { if (!identityValid) { requireIdentity(); return; } applySeededVariant(vuid); setDesignOptions(makeDesignOptions(10, subject.variants.length)); setChosenDesign(0); setFlowStep(2); window.scrollTo({ top: 0, behavior: 'smooth' }); } }}
+                onKeyDown={(event) => { if (event.key === 'Enter' && flowStep === 1) { if (!identityValid) { requireIdentity(); return; } applySeededVariant(vuid); if (!designOptions.length) { setDesignOptions(makeDesignOptions(10, subject.variants.length)); setChosenDesign(0); } setFlowStep(2); window.scrollTo({ top: 0, behavior: 'smooth' }); } }}
                 placeholder="e.g. Ali Ahmed"
                 className={inputClass}
               />
@@ -3108,7 +3244,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                 maxLength={20}
                 value={vuid}
                 onChange={(event) => { setVuid(event.target.value.replace(/\s+/g, '').toUpperCase()); setIdentityError(''); }}
-                onKeyDown={(event) => { if (event.key === 'Enter' && flowStep === 1) { if (!identityValid) { requireIdentity(); return; } applySeededVariant(vuid); setDesignOptions(makeDesignOptions(10, subject.variants.length)); setChosenDesign(0); setFlowStep(2); window.scrollTo({ top: 0, behavior: 'smooth' }); } }}
+                onKeyDown={(event) => { if (event.key === 'Enter' && flowStep === 1) { if (!identityValid) { requireIdentity(); return; } applySeededVariant(vuid); if (!designOptions.length) { setDesignOptions(makeDesignOptions(10, subject.variants.length)); setChosenDesign(0); } setFlowStep(2); window.scrollTo({ top: 0, behavior: 'smooth' }); } }}
                 onBlur={(event) => {
                   const normalized = event.target.value.trim().toUpperCase();
                   setVuid(normalized);
@@ -3146,8 +3282,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
               <button type="button" onClick={() => {
                 if (!identityValid) { requireIdentity(); return; }
                 applySeededVariant(vuid);
-                setDesignOptions(makeDesignOptions(10, subject.variants.length));
-                setChosenDesign(0);
+                if (!designOptions.length) { setDesignOptions(makeDesignOptions(10, subject.variants.length)); setChosenDesign(0); }
                 setFlowStep(2);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }} className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1D4ED8] px-4 py-3 text-lg font-bold text-white hover:bg-[#1E40AF]">
@@ -3191,15 +3326,18 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                 className="mt-4 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border-2 border-[#1D4ED8] bg-white px-4 py-3 text-base font-bold text-[#1D4ED8] hover:bg-[#1D4ED8]/5">
                 <Sparkles className="h-5 w-5" aria-hidden="true" /> Show 10 different designs
               </button>
+              <div className="sticky bottom-2 z-20 mt-3 rounded-2xl bg-white/95 p-2 shadow-lg backdrop-blur">
+              <p className="pb-1 text-center text-sm font-semibold text-slate-600">Design {chosenDesign + 1} selected — Continue, or pick another.</p>
               <button type="button" onClick={() => { const sel = designOptions[chosenDesign]; if (sel) applySelection(sel); if (normalizedVuid.length >= 5) setSeededFor(normalizedVuid); setFlowStep(3); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                 className="mt-3 flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1D4ED8] px-4 py-3 text-lg font-bold text-white hover:bg-[#1E40AF]">
                 Continue <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </button>
-              <button type="button" onClick={() => setFlowStep(1)} className="mt-2 min-h-[44px] w-full text-sm font-bold text-slate-500 hover:text-[#1D4ED8]">← Back</button>
+              <button type="button" onClick={() => setFlowStep(1)} className="mt-1 min-h-[44px] w-full text-sm font-bold text-slate-500 hover:text-[#1D4ED8]">← Back</button>
+              </div>
             </div>
           )}
           <div className={`mt-5 space-y-4 ${flowStep === 3 ? '' : 'hidden'}`}>
-            <div className="space-y-3 rounded-2xl bg-slate-50 p-4">
+            <div className="hidden">
               <button type="button" onClick={() => { shuffleVariant(); previewRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl border-2 border-[#1D4ED8] bg-white px-4 py-3 text-base font-bold text-[#1D4ED8] hover:bg-[#1D4ED8]/5">
                 <Sparkles className="h-5 w-5" aria-hidden="true" /> Shuffle design
               </button>
@@ -3767,10 +3905,9 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
         </section>
 
         {/* Word-like preview — document theme is scoped to this page only. */}
-        <section aria-label="Document preview" className={flowStep === 3 ? "min-w-0 scroll-mt-[190px] lg:scroll-mt-24" : "hidden"} ref={previewRef}>
-          <div className="mb-3 flex flex-wrap items-center gap-2">
-            <h2 className="text-xl font-bold text-slate-900">Your file preview</h2>
-            <span className="rounded-full bg-blue-50 px-3 py-1.5 text-sm font-semibold text-blue-900">Tap any text to edit it</span>
+        <section aria-label="Document preview" className={flowStep === 3 ? "order-1 mx-auto w-full max-w-4xl min-w-0 scroll-mt-32" : "hidden"} ref={previewRef}>
+          <div className="mb-2 flex flex-wrap items-center gap-2">
+            <h2 className="sr-only">Your file preview</h2>
             {editedCount > 0 && (
               <>
                 <span role="status" className="rounded-full bg-emerald-100 px-3 py-1.5 text-sm font-bold text-emerald-900">
@@ -3787,7 +3924,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
               </button>
             )}
           </div>
-          <p className="mb-3 text-sm leading-relaxed text-slate-600">
+          <p className="hidden">
             Your edits save automatically in this browser and appear in your download exactly as shown.
             The sample answers are checked — if you change an answer, that change is yours, so read it once before submitting.
           </p>
@@ -4077,7 +4214,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
       </nav>
 
       </div>
-      <div className={`fixed inset-x-0 bottom-0 z-30 border-t border-[#E5E0D5] bg-white/95 px-3 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur ${flowStep === 3 ? 'lg:hidden' : 'hidden'}`}>
+      <div className={`fixed inset-x-0 bottom-0 z-30 border-t border-[#E5E0D5] bg-white/95 px-3 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur hidden`}>
         <button
           type="button"
           onClick={download}

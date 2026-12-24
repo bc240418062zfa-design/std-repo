@@ -159,7 +159,7 @@
       [
        "S1 subset of S3",
        "subset, since S1 = S3",
-       "TRUE (FALSE if proper subset is meant)"
+       "TRUE"
       ]
      ]
     }
