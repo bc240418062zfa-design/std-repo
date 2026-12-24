@@ -129,15 +129,17 @@ function makeSubstituteIdentity(studentName: string, vuid: string): SubstituteId
   const last4 = digits.length >= 4 ? digits.slice(-4) : '';
   return (text: string) =>
     text.replace(
-      /\{\{STUDENT_NAME\}\}|\{\{Student Name\}\}|\{\{VU_ID_LAST4\}\}|\{\{VU_ID\}\}|\{\{VU ID\}\}|\[Your Full Name\]|\[Your Name\]|\[Your VU Student ID\]|\[Your Student ID\]|BC123456789/g,
+      /\{\{STUDENT_NAME\}\}|\{\{Student Name\}\}|\{\{VU_ID_LAST4\}\}|\{\{VU_ID\}\}|\{\{VU ID\}\}|\[Your Full Name\]|\[Your Name\]|\[Your VU Student ID\]|\[Your Student ID\]|BC12345678\d|Ali Ahmed|\b6789\b/g,
       (token) => {
         switch (token) {
           case '{{STUDENT_NAME}}':
           case '{{Student Name}}':
           case '[Your Full Name]':
           case '[Your Name]':
+          case 'Ali Ahmed':
             return name || token;
           case '{{VU_ID_LAST4}}':
+          case '6789':
             return last4 || token;
           default:
             return id || token;
@@ -3170,21 +3172,21 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
 
       {flowStep === 3 && (
         <div className="sticky top-0 z-20 -mx-4 border-b border-[#124a96] bg-[#185ABD] px-3 py-2 shadow-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <button type="button" aria-label="Back to designs" onClick={() => { if (!designOptions.length) { setDesignOptions(makeDesignOptions(10, subject.variants.length)); setChosenDesign(0); } setFlowStep(2); }} className="inline-flex min-h-[44px] items-center gap-1 rounded-lg bg-white px-2.5 py-2 text-sm font-bold text-slate-700 hover:text-[#1D4ED8] sm:px-3">
+          <div className="flex flex-nowrap items-center gap-1.5 sm:gap-2">
+            <button type="button" aria-label="Back to designs" onClick={() => { if (!designOptions.length) { setDesignOptions(makeDesignOptions(10, subject.variants.length)); setChosenDesign(0); } setFlowStep(2); }} className="inline-flex h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-white px-2.5 text-sm font-bold text-slate-700 hover:text-[#1D4ED8] sm:px-3">
               <ArrowLeft className="h-4 w-4" aria-hidden="true" /> <span className="hidden sm:inline">Designs</span>
             </button>
             <div className="min-w-0 flex-1 px-0.5">
               <p className="truncate text-sm font-black leading-tight text-white sm:text-base">{subject.code} <span className="hidden font-bold sm:inline">{subject.fullName}</span></p>
               <p className="truncate text-xs leading-tight text-blue-100 sm:text-sm"><span className="hidden sm:inline">{theme.name} · </span>{editedCount > 0 ? `✓ Saved${editSavedAt ? ` ${editSavedAt}` : ''} · ${editedCount} edit${editedCount > 1 ? 's' : ''}` : 'Tap text to edit'}</p>
             </div>
-            <button type="button" aria-label="Shuffle design" onClick={shuffleVariant} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-white px-2.5 py-2 text-sm font-bold text-[#1D4ED8] hover:bg-blue-50 sm:px-3">
+            <button type="button" aria-label="Shuffle design" onClick={shuffleVariant} className="inline-flex h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-white px-2.5 text-sm font-bold text-[#1D4ED8] hover:bg-blue-50 sm:px-3">
               <Sparkles className="h-4 w-4" aria-hidden="true" /> <span className="hidden md:inline">Shuffle design</span><span className="md:hidden">Shuffle</span>
             </button>
-            <button type="button" onClick={subject.code === 'ZOO513P' ? copyInlineText : download} disabled={downloading} className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#FFC107] px-3 py-2 text-sm font-black text-[#102A43] shadow-sm hover:bg-[#FFD54F] disabled:bg-slate-300 sm:flex-none sm:px-4 sm:text-base">
-              <Download className="h-5 w-5" aria-hidden="true" /> {downloading ? 'Preparing…' : subject.code === 'ZOO513P' ? 'Copy inline text' : isCpp ? 'Download .cpp' : 'Download Word'}
+            <button type="button" onClick={subject.code === 'ZOO513P' ? copyInlineText : download} disabled={downloading} className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#FFC107] px-3 text-sm font-black text-[#102A43] shadow-sm hover:bg-[#FFD54F] disabled:bg-slate-300 sm:px-4 sm:text-base">
+              <Download className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" /> {downloading ? 'Preparing…' : subject.code === 'ZOO513P' ? 'Copy inline text' : isCpp ? 'Download .cpp' : 'Download Word'}
             </button>
-            <button type="button" aria-label="Download extra PDF, not instructor format" onClick={downloadPdf} disabled={downloading} className="inline-flex min-h-[44px] items-center rounded-lg bg-white/15 px-2.5 py-2 text-sm font-bold text-white ring-1 ring-white/50 hover:bg-white/25 disabled:bg-slate-100">
+            <button type="button" aria-label="Download extra PDF, not instructor format" onClick={downloadPdf} disabled={downloading} className="inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-lg bg-white/15 px-2.5 text-sm font-bold text-white ring-1 ring-white/50 hover:bg-white/25 disabled:bg-slate-100">
               PDF
             </button>
             {subject.code === 'CS403P' && (
@@ -3345,18 +3347,18 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                 Tap to try another look — the preview below updates.
               </p>
               <button type="button" onClick={download} disabled={downloading} className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-4 py-3 text-base font-bold text-white hover:bg-[#1E40AF] disabled:cursor-wait disabled:bg-slate-300">
-                <Download className="h-5 w-5" aria-hidden="true" />
+                <Download className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />
                 {downloading ? 'Preparing your file…' : !identityValid ? 'Add your name & VU ID' : isCpp ? 'Download my .cpp file' : 'Download my Word file'}
               </button>
               <button type="button" onClick={downloadPdf} disabled={downloading} className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#E5E0D5] bg-white px-4 py-3 text-base font-semibold text-slate-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8] disabled:bg-slate-100">
-                <Download className="h-5 w-5" aria-hidden="true" /> Also download PDF (reading only)
+                <Download className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" /> Also download PDF (reading only)
               </button>
               <p className="text-center text-sm leading-relaxed text-slate-500">
                 PDF is <strong>not</strong> the instructor format. Submit the {isCpp ? '.cpp' : 'Word (.docx)'} file on the LMS.
               </p>
               {subject.code === 'CS403P' && (
                 <button type="button" onClick={downloadSql} disabled={downloading} className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#1D4ED8] bg-[#1D4ED8]/5 px-4 py-3 text-base font-semibold text-[#1D4ED8] hover:bg-[#1D4ED8]/10 disabled:bg-slate-100">
-                  <Download className="h-5 w-5" aria-hidden="true" /> Download my .sql script (for SSMS)
+                  <Download className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" /> Download my .sql script (for SSMS)
                 </button>
               )}
               {downloadError && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm leading-relaxed text-red-900">{downloadError}</p>}
@@ -4221,7 +4223,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
           disabled={downloading}
           className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-4 py-3 text-base font-semibold text-white hover:bg-[#1E40AF] disabled:bg-slate-300"
         >
-          <Download className="h-5 w-5" aria-hidden="true" />
+          <Download className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />
           {downloading ? 'Preparing your file…' : !identityValid ? 'Add your name & VU ID' : isCpp ? 'Download my .cpp file' : 'Download my Word file'}
         </button>
       </div>
