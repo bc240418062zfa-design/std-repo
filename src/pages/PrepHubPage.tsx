@@ -16,6 +16,7 @@ import {
   getMidtermCoursesGrouped,
   getPastPaperDocLinks
 } from '../utils/midtermPrep';
+import { ASSIGNMENT_STUDIOS } from '../data/assignments/meta';
 import { CelestialPageHeader } from '../components/CelestialBackdrop';
 import { DemoExamBanner } from '../components/DemoExamBanner';
 import { BASE_REVIEWS_SUBJECTS, useReviewsCount } from '../utils/reviewsApi';
@@ -39,6 +40,18 @@ type GroupedCourse = ReturnType<typeof getMidtermCoursesGrouped>[number];
  *  both the query and the haystack before comparing. */
 const normalizeSearch = (value: string): string =>
   value.toLowerCase().replace(/[\s-]+/g, '');
+
+/** Seasonal Assignment Studios strip: shown until the last studio's due
+ *  date plus VU's 24-hour grace day has passed, then it removes itself. */
+const ASSIGNMENT_SEASON_OPEN = (() => {
+  const lastDue = ASSIGNMENT_STUDIOS.reduce(
+    (max, s) => (s.dueDateIso > max ? s.dueDateIso : max),
+    '',
+  );
+  const [y, m, d] = lastDue.split('-').map(Number);
+  const graceEnd = new Date(y, m - 1, d + 1, 23, 59, 59);
+  return Date.now() <= graceEnd.getTime();
+})();
 
 /** Initial hub state from ?q=&term=&track= so Back from a pack (and
  *  deep links like /prep-hub?q=CS101) restore the exact filtered view. */
@@ -569,6 +582,25 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
         <span>🎓 <strong>589 student offers</strong> — free software, AI tools and student discounts you can claim with your student email.</span>
         <span className="whitespace-nowrap font-bold text-emerald-700 transition-transform group-hover:translate-x-0.5">Browse offers →</span>
       </a>
+
+      {ASSIGNMENT_SEASON_OPEN && (
+        <a
+          href="/assignments/"
+          className="group flex min-h-[56px] flex-wrap items-center justify-between gap-2 rounded-2xl border border-blue-300/60 bg-blue-50 px-5 py-3.5 text-sm font-semibold text-blue-900 shadow-sm transition hover:border-blue-400 hover:bg-blue-100 dark:border-blue-400/40 dark:bg-blue-500/10 dark:text-blue-100 dark:hover:bg-blue-500/20"
+        >
+          <span>
+            📝 <strong>Assignment Studios — Fall 2026 Assignment 2</strong> is live for{' '}
+            {ASSIGNMENT_STUDIOS.length} subjects (
+            {ASSIGNMENT_STUDIOS.map((s) => s.code).join(', ')}) — explained sample, 15 variants
+            and your own customised download, due{' '}
+            {ASSIGNMENT_STUDIOS[0].dueDateDisplay.replace(/\s+\d{4}$/, '')}–
+            {ASSIGNMENT_STUDIOS[ASSIGNMENT_STUDIOS.length - 1].dueDateDisplay}.
+          </span>
+          <span className="whitespace-nowrap font-bold text-blue-700 transition-transform group-hover:translate-x-0.5 dark:text-blue-300">
+            Open studios →
+          </span>
+        </a>
+      )}
 
       {/* Search & Filter Command Bar */}
       <ScrollReveal

@@ -69,16 +69,24 @@
     {
      "type": "table",
      "headers": [
-      "Overall planning & architecture",
-      "Increment 1 - Core release",
-      "Increment 2 - Enhancement",
-      "Increment 3 - Enhancement"
+      "Stage",
+      "What happens"
      ],
      "rows": [
       [
-       "Full requirements, prioritisation, release plan",
-       "Registration + Scheduling + Medical records -> Launch + feedback",
-       "Online payments + Laboratory integration -> Release + feedback",
+       "Overall planning & architecture",
+       "Full requirements, prioritisation, release plan"
+      ],
+      [
+       "Increment 1 - Core release",
+       "Registration + Scheduling + Medical records -> Launch + feedback"
+      ],
+      [
+       "Increment 2 - Enhancement",
+       "Online payments + Laboratory integration -> Release + feedback"
+      ],
+      [
+       "Increment 3 - Enhancement",
        "Automated notifications + refinements -> Complete system"
       ]
      ]
@@ -219,7 +227,7 @@
   "selectedModel": "Incremental Model",
   "oneLineJustification": "Planned functional increments deliver the essential core early, add payments/lab/notifications in later releases shaped by doctor/patient feedback, and retain planning and quality control in every increment.",
   "releasePlan": [
-   "Release 1: patient registration, appointment scheduling, medical record management",
+   "Release 1: patient registration, appointment scheduling, medical record management, user roles and access control",
    "Release 2: online payments, laboratory integration",
    "Release 3: automated patient notifications and refinements"
   ]

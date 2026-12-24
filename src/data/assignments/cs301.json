@@ -308,12 +308,11 @@
   ]
  },
  "checklist": [
-  "Replace the sample VUID placeholder BC123456789 with your own VUID (TODO 4 in main()).",
-  "Change nothing outside the TODO areas other than the VUID.",
-  "Compile and run in Dev-C++ yourself; confirm heap 10 16 18 28 23 35, processed 10 then 16, updated heap 18 23 35 28.",
-  "Confirm your branch final: last digit > 5 gives 7 18 12 28 23 35; last digit <= 5 (including exactly 5) gives 7 18 35 28 23.",
+  "Your name and VUID are filled in automatically in the downloaded .cpp file — open it and confirm they are correct before you submit.",
+  "Compile and run the downloaded .cpp yourself (for example in Dev-C++); confirm heap 10 16 18 28 23 35, processed 10 then 16, updated heap 18 23 35 28.",
+  "Confirm your branch final heap: last digit of your VUID > 5 gives 7 18 12 28 23 35; last digit <= 5 (including exactly 5) gives 7 18 35 28 23.",
   "No STL containers or heap algorithms; only <iostream> and <string> with the provided array.",
-  "Rewrite in your own style and upload only ONE .cpp file on VULMS before 29-Dec-2026."
+  "Make the code your own (comments and presentation) without changing the heap logic, and upload only ONE .cpp file on VULMS before 29-Dec-2026."
  ],
  "variants": [
   "variant-01-iterative-while",

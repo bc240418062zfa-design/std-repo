@@ -6,12 +6,12 @@
  "marks": 15,
  "dueDate": "28-Dec-2026",
  "route": "/assignments/cs601-assignment-2-fall-2026/",
- "subtitle": "Hamming distance, types of waves, radio waves, micro waves",
+ "subtitle": "Hamming distance, types of waves, radio waves, microwaves",
  "sampleNotice": "SAMPLE NOTICE — PLEASE CUSTOMIZE BEFORE SUBMITTING: This is a sample solution prepared for learning and guidance. Rewrite it in your own words, add your own name and student ID, and change the presentation before submitting. Submitting this file exactly as it is, or copying another student's identical submission, can result in zero marks under the assignment instructions.",
  "questionSections": [
   {
    "title": "Assignment Question (as given)",
-   "bodyMarkdown": "Objectives: The objectives of this assignment is to enhance the learning capabilities of students about: 1. Hamming distance  2. Types of waves  3. Radio waves  4. Micro waves",
+   "bodyMarkdown": "Objectives: The objectives of this assignment is to enhance the learning capabilities of students about: 1. Hamming distance  2. Types of waves  3. Radio waves  4. Microwaves",
    "tables": []
   },
   {
@@ -21,34 +21,28 @@
     {
      "headers": [
       "Wave",
-      "Range",
-      "Correct choice"
+      "Range"
      ],
      "rows": [
       [
        "Ground wave (low frequency)",
-       "Large area",
-       ""
+       "Large area"
       ],
       [
        "Line-of-sight (higher frequency)",
-       "Medium area (city and surroundings)",
-       ""
+       "Medium area (city and surroundings)"
       ],
       [
        "Phase-modulated carrier (\"changes in time\")",
-       "Very small area, short-range high-precision",
-       ""
+       "Very small area, short-range high-precision"
       ],
       [
        "Short-range wireless (microwave)",
-       "~30-100 meters",
-       ""
+       "~30-100 meters"
       ],
       [
        "Short-range wireless (microwave)",
-       "~10 meters",
-       ""
+       "~10 meters"
       ]
      ]
     }

@@ -152,7 +152,7 @@ export interface AssignmentSeo {
 export const ASSIGNMENTS_HUB_SEO: AssignmentSeo = {
   title: 'VU Assignment 2 Fall 2026 Studios | MIHORA',
   description:
-    'Fall 2026 Assignment 2 studios for CS502, CS601, CS614, CS301, CS403P, CS615 & CS625: explained sample, 15 variants, practice & customised Word download.',
+    'Fall 2026 Assignment 2 studios for CS502, CS601, CS614, CS301, CS403P, CS615 & CS625: sample, practice, 15 presentation styles & customised Word download.',
   keywords:
     'VU assignment 2 fall 2026, Virtual University assignment solution, CS614 assignment, CS502 assignment, CS601 assignment, CS403P assignment, CS301 assignment, CS625 assignment, CS615 assignment, MIHORA',
   canonicalPath: '/assignments/',
@@ -164,11 +164,16 @@ export function assignmentStudioSeo(
     'code' | 'fullName' | 'assignmentNo' | 'semester' | 'marks' | 'dueDateDisplay' | 'subtitle' | 'route'
   >,
 ): AssignmentSeo {
+  const head =
+    `${subject.code} ${subject.fullName} Assignment ${subject.assignmentNo} ` +
+    `(${subject.semester}, ${subject.marks} marks, due ${subject.dueDateDisplay}): `;
+  // Longer tail where it fits, shorter for long subject names — either way
+  // the description stays within ~150–160 characters and names the styles.
+  const longTail = 'explained sample, practice, 15 presentation styles & customised Word download.';
+  const shortTail = 'sample, practice, 15 presentation styles & customised download.';
   return {
     title: `${subject.code} ${subject.fullName} Assignment ${subject.assignmentNo} — Sample | MIHORA`,
-    description:
-      `${subject.code} ${subject.fullName} Assignment ${subject.assignmentNo} (${subject.semester}, ${subject.marks} marks, due ${subject.dueDateDisplay}): ` +
-      'explained sample, practice, 15 variants & your customised download.',
+    description: head + (head.length + longTail.length <= 160 ? longTail : shortTail),
     keywords:
       `${subject.code} assignment ${subject.assignmentNo}, ${subject.code} ${subject.fullName} assignment solution, ` +
       `${subject.code} assignment ${subject.semester.toLowerCase()}, VU ${subject.code} solved assignment, MIHORA`,

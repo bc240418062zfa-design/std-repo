@@ -736,11 +736,10 @@
   }
  },
  "checklist": [
-  "Replace {{VU_ID_LAST4}} with the last four numerical digits of your VU ID and {{STUDENT_NAME}} / {{VU_ID}} with your own name and full VU ID.",
-  "Run the SQL yourself in Microsoft SQL Server (SSMS); the script does not run until {{VU_ID_LAST4}} is replaced with a number.",
-  "Confirm exactly 25 employee rows, including your own row (DepartmentID 40, Salary 76000.00, 'Active' in this sample).",
-  "Take your own four SSMS screenshots: (a) database + tables [3], (b) 25 entries incl. your VU ID/name [3], (c) Question (a) query + result [7], (d) Question (b) query + result [7].",
-  "Check Question (a) shows 25 / 95000.00 and Question (b) shows 78333.33, 58000.00, 72571.43, 66500.00 - or report your own values if you changed the placeholder row's department or salary.",
+  "Your name, VU ID and its last four digits are filled in automatically in the downloaded file and SQL script — check they are correct before you run anything.",
+  "Run the SQL yourself in Microsoft SQL Server (SSMS) and confirm exactly 25 employee rows, including your own row (DepartmentID 40, Salary 76000.00, 'Active' in this sample).",
+  "Take your own four SSMS screenshots: (a) database + tables [3 marks], (b) 25 entries incl. your VU ID/name [3 marks], (c) Question (a) query + result [7 marks], (d) Question (b) query + result [7 marks].",
+  "Check Question (a) shows 25 / 95000.00 and Question (b) shows 78333.33, 58000.00, 72571.43, 66500.00 - or report your own values if you changed your row's department or salary.",
   "Rewrite explanations in your own words, delete the sample notice and any local execution proof images, save as .docx, submit on the LMS before 29/12/2026."
  ],
  "variants": [
