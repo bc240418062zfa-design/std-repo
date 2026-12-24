@@ -180,7 +180,70 @@ export const ASSIGNMENT_STUDIOS: AssignmentMeta[] = [
     subtitle: 'UML class diagram — Municipal Complaint Management System',
     route: '/assignments/cs504-assignment-2-fall-2026/', slug: 'cs504-assignment-2-fall-2026',
   },
-];
+  {
+    code: 'CS304', fullName: 'Object Oriented Programming', title: 'CS304 Object Oriented Programming',
+    assignmentNo: 2, semester: 'Fall 2026', marks: 20,
+    dueDateDisplay: '28 Dec 2026', dueDateIso: '2026-12-28',
+    subtitle: 'University transport fare system: abstract TransportPass, StudentPass and StaffPass with runtime polymorphism — complete .cpp solution',
+    route: '/assignments/cs304-assignment-2-fall-2026/', slug: 'cs304-assignment-2-fall-2026',
+  },
+  {
+    code: 'CS407', fullName: 'Routing and Switching', title: 'CS407 Routing and Switching',
+    assignmentNo: 2, semester: 'Fall 2026', marks: 10,
+    dueDateDisplay: '28 Dec 2026', dueDateIso: '2026-12-28',
+    subtitle: 'How ARP discovers a MAC address on a switched LAN, and what happens when there is no reply',
+    route: '/assignments/cs407-assignment-2-fall-2026/', slug: 'cs407-assignment-2-fall-2026',
+  },
+  {
+    code: 'CS508', fullName: 'Modern Programming Languages', title: 'CS508 Modern Programming Languages',
+    assignmentNo: 2, semester: 'Fall 2026', marks: 20,
+    dueDateDisplay: '28 Dec 2026', dueDateIso: '2026-12-28',
+    subtitle: 'IBM mainframe instruction trace: final register and memory values',
+    route: '/assignments/cs508-assignment-2-fall-2026/', slug: 'cs508-assignment-2-fall-2026',
+  },
+  {
+    code: 'CS627', fullName: 'Cyber Security', title: 'CS627 Cyber Security',
+    assignmentNo: 2, semester: 'Fall 2026', marks: 10,
+    dueDateDisplay: '28 Dec 2026', dueDateIso: '2026-12-28',
+    subtitle: 'Types of intruders: classify five scenarios as Masquerader, Misfeasor or Clandestine User',
+    route: '/assignments/cs627-assignment-2-fall-2026/', slug: 'cs627-assignment-2-fall-2026',
+  },
+  {
+    code: 'CS205', fullName: 'Information Security', title: 'CS205 Information Security',
+    assignmentNo: 2, semester: 'Fall 2026', marks: 20,
+    dueDateDisplay: '29 Dec 2026', dueDateIso: '2026-12-29',
+    subtitle: 'Triage a suspicious portal email in CyberChef and submit your own screenshot',
+    route: '/assignments/cs205-assignment-2-fall-2026/', slug: 'cs205-assignment-2-fall-2026',
+  },
+  {
+    code: 'CS304P', fullName: 'Object Oriented Programming Practical', title: 'CS304P Object Oriented Programming Practical',
+    assignmentNo: 2, semester: 'Fall 2026', marks: 20,
+    dueDateDisplay: '29 Dec 2026', dueDateIso: '2026-12-29',
+    subtitle: 'City Temperature System: abstract CityTempSensor with HousingSensor and IndustrialSensor — complete .cpp solution',
+    route: '/assignments/cs304p-assignment-2-fall-2026/', slug: 'cs304p-assignment-2-fall-2026',
+  },
+  {
+    code: 'CS406', fullName: 'Web Based Database Applications', title: 'CS406 Web Based Database Applications',
+    assignmentNo: 2, semester: 'Fall 2026', marks: 20,
+    dueDateDisplay: '29 Dec 2026', dueDateIso: '2026-12-29',
+    subtitle: 'University Workshop Registration form with custom JavaScript validation (single .html file)',
+    route: '/assignments/cs406-assignment-2-fall-2026/', slug: 'cs406-assignment-2-fall-2026',
+  },
+  {
+    code: 'PAK522', fullName: 'Ideology and Constitution of Pakistan', title: 'PAK522 Ideology and Constitution of Pakistan',
+    assignmentNo: 2, semester: 'Fall 2026', marks: 10,
+    dueDateDisplay: '30 Dec 2026', dueDateIso: '2026-12-30',
+    subtitle: 'Women and students in the Pakistan Movement, 1940-1947: an evaluation',
+    route: '/assignments/pak522-assignment-2-fall-2026/', slug: 'pak522-assignment-2-fall-2026',
+  },
+  {
+    code: 'CS521', fullName: 'Web Systems and Technologies', title: 'CS521 Web Systems and Technologies',
+    assignmentNo: 2, semester: 'Fall 2026', marks: 20,
+    dueDateDisplay: '31 Dec 2026', dueDateIso: '2026-12-31',
+    subtitle: 'Warehouse Stock Check — PHP form, session classification and responsive tables',
+    route: '/assignments/cs521-assignment-2-fall-2026/', slug: 'cs521-assignment-2-fall-2026',
+  },
+].sort((a, b) => a.dueDateIso.localeCompare(b.dueDateIso) || a.code.localeCompare(b.code));
 
 export const ASSIGNMENT_STUDIO_SLUGS: ReadonlySet<string> = new Set(
   ASSIGNMENT_STUDIOS.map((subject) => subject.slug),

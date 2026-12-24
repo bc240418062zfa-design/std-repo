@@ -129,7 +129,7 @@ function makeSubstituteIdentity(studentName: string, vuid: string): SubstituteId
   const last4 = digits.length >= 4 ? digits.slice(-4) : '';
   return (text: string) =>
     text.replace(
-      /\{\{STUDENT_NAME\}\}|\{\{Student Name\}\}|\{\{VU_ID_LAST4\}\}|\{\{VU_ID\}\}|\{\{VU ID\}\}|\[Your Full Name\]|\[Your Name\]|\[Your VU Student ID\]|\[Your Student ID\]|BC12345678\d|Ali Ahmed|\b6789\b/g,
+      /\{\{STUDENT_NAME\}\}|\{\{Student Name\}\}|\{\{VU_ID_LAST4\}\}|\{\{VU_ID\}\}|\{\{VU ID\}\}|\[Your Full Name\]|\[Your Name\]|\[Your VU Student ID\]|\[Your Student ID\]|BC12345678\d|Ali Ahmed|\b6789\b|\b(?:ST|SF)789\b/g,
       (token) => {
         switch (token) {
           case '{{STUDENT_NAME}}':
@@ -141,6 +141,9 @@ function makeSubstituteIdentity(studentName: string, vuid: string): SubstituteId
           case '{{VU_ID_LAST4}}':
           case '6789':
             return last4 || token;
+          case 'ST789':
+          case 'SF789':
+            return digits.length >= 3 ? `${token.slice(0, 2)}${digits.slice(-3)}` : token;
           default:
             return id || token;
         }
@@ -280,7 +283,7 @@ const EditableText: React.FC<{
   }
   return (
     <span
-      key={text}
+      key={editKey}
       role="textbox"
       aria-label="Tap to edit this text"
       title="Tap to edit"
@@ -290,14 +293,18 @@ const EditableText: React.FC<{
       spellCheck
       className={`${className ?? ''} cursor-text rounded-sm outline-none transition-shadow hover:shadow-[0_0_0_2px_rgba(29,78,216,0.35)] focus:shadow-[0_0_0_2px_rgba(29,78,216,0.7)] focus:bg-blue-50/60`}
       style={style}
+      onFocus={(e) => { e.currentTarget.dataset.original = e.currentTarget.innerText; }}
       onBlur={(e) => { const v = e.currentTarget.innerText.replace(/\u00a0/g, ' '); if (v.trim() !== text.trim()) onEdit(editKey, v); }}
+      onInput={(e) => { const v = e.currentTarget.innerText.replace(/\u00a0/g, ' '); if (v.trim() !== text.trim()) onEdit(editKey, v); }}
       onKeyDown={(e) => {
         if (e.key === 'Enter' && (!multiline || e.ctrlKey || e.metaKey)) {
           e.preventDefault();
           e.currentTarget.blur();
         }
         if (e.key === 'Escape') {
-          e.currentTarget.innerText = text;
+          const original = e.currentTarget.dataset.original ?? text;
+          e.currentTarget.innerText = original;
+          onEdit(editKey, original);
           e.currentTarget.blur();
         }
       }}
@@ -332,8 +339,8 @@ const DataTable: React.FC<{
           ? `#${accent}`
           : '#1D4ED8';
   return (
-  <div className="overflow-x-auto overscroll-x-contain rounded-xl border border-slate-200">
-    <table className={`w-full min-w-[440px] border-collapse text-left ${compact ? 'text-[13px]' : 'text-sm'}`}>
+  <div className="overflow-hidden rounded-xl border border-slate-200">
+    <table className={`w-full table-fixed border-collapse text-left ${compact ? 'text-[13px]' : 'text-sm'}`}>
       {headers.length > 0 && (
         <thead>
           <tr
@@ -341,7 +348,7 @@ const DataTable: React.FC<{
             className={tableStyle === 'accent' ? 'text-white' : 'bg-slate-100 text-slate-800'}
           >
             {headers.map((header, index) => (
-              <th key={index} scope="col" className="border-b border-slate-200 px-3 py-2 font-semibold">
+              <th key={index} scope="col" className="border-b border-slate-200 px-3 py-2 font-semibold [overflow-wrap:anywhere]">
                 <EditableText editKey={editKeyPrefix ? `${editKeyPrefix}:-1:${index}` : undefined} text={substituteIdentity(header)} />
               </th>
             ))}
@@ -352,7 +359,7 @@ const DataTable: React.FC<{
         {rows.map((row, rowIndex) => (
           <tr key={rowIndex} className={rowIndex % 2 === 1 ? 'bg-slate-50' : 'bg-white'}>
             {row.map((cell, cellIndex) => (
-              <td key={cellIndex} className="border-b border-slate-100 px-3 py-2 align-top text-slate-800">
+              <td key={cellIndex} className="border-b border-slate-100 px-3 py-2 align-top text-slate-800 [overflow-wrap:anywhere]">
                 {editKeyPrefix ? (
                   <EditableText editKey={`${editKeyPrefix}:${rowIndex}:${cellIndex}`} text={substituteIdentity(String(cell))} multiline />
                 ) : (
@@ -426,26 +433,36 @@ const CodeBlock: React.FC<{ text: string; sql?: boolean; editKey?: string }> = (
   const dark = codeTheme === 'dark';
   const lines = rendered.split('\n');
   const onEdit = React.useContext(PreviewEditContext);
+  const frameLabel = (sql ?? sqlCode) ? 'SQL query' : 'Code';
+  const frame = (inner: React.ReactNode) => (
+    <div className={`overflow-hidden rounded-xl border shadow-[0_10px_30px_rgba(15,23,42,0.18)] ${dark ? 'border-slate-700' : 'border-slate-300'}`}>
+      <div className={`flex items-center gap-2 px-3.5 py-2 ${dark ? 'bg-gradient-to-b from-slate-700 to-slate-800' : 'bg-gradient-to-b from-slate-100 to-slate-200'}`} aria-hidden="true">
+        <span className="h-3 w-3 shrink-0 rounded-full bg-[#FF5F57] shadow-inner" />
+        <span className="h-3 w-3 shrink-0 rounded-full bg-[#FEBC2E] shadow-inner" />
+        <span className="h-3 w-3 shrink-0 rounded-full bg-[#28C840] shadow-inner" />
+        <span className={`ml-1.5 truncate text-xs font-semibold tracking-wide ${dark ? 'text-slate-300' : 'text-slate-600'}`}>{frameLabel}</span>
+      </div>
+      {inner}
+    </div>
+  );
+  const preClass = `whitespace-pre-wrap [overflow-wrap:anywhere] p-4 font-mono text-[13px] leading-relaxed ${dark ? 'bg-[#0B1220] text-slate-100' : 'bg-slate-50 text-slate-900'}`;
   if (editKey && onEdit) {
-    return (
-      <pre className={`overflow-x-auto overscroll-x-contain rounded-xl border p-4 font-mono text-[13px] leading-relaxed ${dark ? 'border-slate-800 bg-slate-900 text-slate-100' : 'border-slate-200 bg-slate-50 text-slate-900'}`}>
+    return frame(
+      <pre className={preClass}>
         <code
-          key={rendered}
+          key={editKey}
           role="textbox" aria-label="Tap to edit this code" title="Tap to edit code" tabIndex={0}
           contentEditable suppressContentEditableWarning spellCheck={false}
-          className="block cursor-text outline-none focus:shadow-[0_0_0_2px_rgba(29,78,216,0.7)]"
+          className="block cursor-text whitespace-pre-wrap [overflow-wrap:anywhere] outline-none focus:shadow-[0_0_0_2px_rgba(29,78,216,0.7)]"
           onBlur={(e) => { const v = e.currentTarget.innerText.replace(/\u00a0/g, ' '); if (v.trim() !== rendered.trim()) onEdit(editKey, v); }}
+          onInput={(e) => { const v = e.currentTarget.innerText.replace(/\u00a0/g, ' '); if (v.trim() !== rendered.trim()) onEdit(editKey, v); }}
           onPaste={(e) => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); }}
         >{rendered}</code>
-      </pre>
+      </pre>,
     );
   }
-  return (
-    <pre
-      className={`overflow-x-auto overscroll-x-contain rounded-xl border p-4 font-mono text-[13px] leading-relaxed ${
-        dark ? 'border-slate-800 bg-slate-900 text-slate-100' : 'border-slate-200 bg-slate-50 text-slate-900'
-      }`}
-    >
+  return frame(
+    <pre className={preClass}>
       <code>
         {codeLineNumbers
           ? lines.map((line, index) => (
@@ -456,12 +473,12 @@ const CodeBlock: React.FC<{ text: string; sql?: boolean; editKey?: string }> = (
                 >
                   {index + 1}
                 </span>
-                <span className="whitespace-pre">{line || ' '}</span>
+                <span className="min-w-0 whitespace-pre-wrap [overflow-wrap:anywhere]">{line || ' '}</span>
               </span>
             ))
           : rendered}
       </code>
-    </pre>
+    </pre>,
   );
 };
 
@@ -986,9 +1003,9 @@ const KnapsackExplorer: React.FC<{ subject: AssignmentSubject }> = ({ subject })
       {dpValues.length > 0 && (
         <details className="mt-5">
           <summary className="flex min-h-[44px] cursor-pointer items-center text-sm font-semibold text-[#1D4ED8]">
-            Full answer table (dynamic programming) — {dpValues.length} rows × {dpValues[0]?.length ?? 0} capacities (scroll sideways)
+            Full answer table (dynamic programming) — {dpValues.length} rows × {dpValues[0]?.length ?? 0} capacities
           </summary>
-          <div className="mt-3 overflow-x-auto overscroll-x-contain rounded-xl border border-slate-200">
+          <div className="scrollbar-none mt-3 overflow-x-auto overscroll-x-contain rounded-xl border border-slate-200">
             <table className="min-w-[560px] border-collapse text-center text-[13px]">
               <thead>
                 <tr className="bg-slate-100 text-slate-800">
@@ -2395,13 +2412,17 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
   const tint = `#${theme.tint}`;
   const displayName = studentName.trim() || '{{Student Name}}';
   const displayVuid = normalizedVuid || '{{VU ID}}';
-  const isCpp = subject.code === 'CS301';
-  const isHtml = subject.code === 'CS202';
+  const isCpp = ['CS301', 'CS304', 'CS304P'].includes(subject.code);
+  const isHtml = ['CS202', 'CS406'].includes(subject.code);
+  const isZip = subject.code === 'CS521';
+  const isInline = ['ZOO513P', 'PAK522'].includes(subject.code);
+  const isGuidanceScreenshot = subject.code === 'CS205';
+  const isCs301 = subject.code === 'CS301';
   const lowerCode = subject.code.toLowerCase();
   const credentialsMissing = !identityValid;
-  const nameHasNonLatin = /[^\u0000-\u024F]/.test(studentName);
-  const editsHaveNonLatin = Object.values(blockEdits).some((text) => /[^\u0000-\u024F]/.test(text));
-  const coverHasNonLatin = /[^\u0000-\u024F]/.test(
+  const nameHasNonLatin = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(studentName);
+  const editsHaveNonLatin = Object.values(blockEdits).some((text) => /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(text));
+  const coverHasNonLatin = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(
     `${coverSemester} ${coverSection} ${coverInstructor}`,
   );
   const last4 = validVuid ? normalizedVuid.slice(-4) : '';
@@ -2487,7 +2508,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
   /* CS301: show ONE verified output — the student's own last-digit
      branch, computed from their VU ID — never both sample outputs. */
   const previewSubject: AssignmentSubject = (() => {
-    if (!isCpp) return editedSubject;
+    if (!isCs301) return editedSubject;
     const branches = asRecord(subject.interactive.branches);
     const branch =
       branchDigit === null
@@ -2716,6 +2737,15 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
   };
 
   const cleanCpp = () => {
+    if (subject.code !== 'CS301') {
+      const codeSection = previewSubject.solutionSections.find((sec) => /complete c\+\+ code/i.test(sec.title));
+      const codeBlock = (codeSection?.blocks ?? []).find((b) => b.type === 'code');
+      const raw = codeBlock && codeBlock.type === 'code' ? codeBlock.text : '';
+      const header =
+        `// ${subject.code} ${subject.fullName} — Assignment No. ${subject.assignmentNo} (${subject.semester})\n` +
+        `// Student: ${displayName} | VU ID: ${displayVuid}\n\n`;
+      return header + substituteIdentity(raw).replace(/^\n+/, '');
+    }
     if (blockEdits.cpp !== undefined) {
       return blockEdits.cpp
         .split('{{Student Name}}').join(displayName)
@@ -2763,7 +2793,13 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     ? 'Before LMS: open index.html in your browser, test the bill and form yourself, then submit only index.html (zip it only if LMS rejects .html).'
     : isCpp
     ? 'Before LMS: compile and run the .cpp yourself in Dev-C++, check the final heap for your last digit, then submit only the .cpp file.'
-    : subject.code === 'CS403P'
+    : isZip
+      ? 'Before LMS: unzip, test index.html with process.php and style.css yourself, then submit the .zip file.'
+      : isGuidanceScreenshot
+        ? 'Before LMS: paste your own CyberChef screenshot into the Word file and delete the placeholder box — the file must contain only your screenshot.'
+        : subject.code === 'PAK522'
+          ? 'Before LMS: paste your text into the VULMS inline editor — no file upload for this assignment.'
+          : subject.code === 'CS403P'
       ? 'Before LMS: run the .sql script yourself in SSMS, attach your own four screenshots, and submit the Word (.docx) file.'
       : subject.code === 'CS502'
         ? 'Before LMS: check the full answer table and all five results, then submit the Word (.docx) file.'
@@ -2798,12 +2834,27 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
         blob = new Blob([cleanCpp()], { type: 'text/plain;charset=utf-8' });
         filename = `${subject.code}-Assignment2-${fileId}.cpp`;
       } else if (isHtml) {
-        const codeBlock = subject.solutionSections.flatMap((s) => s.blocks ?? []).find((b) => b.type === 'code');
-        const html = (codeBlock && codeBlock.type === 'code' ? codeBlock.text : '')
-          .split('{{STUDENT_NAME}}').join(displayName).split('{{VU_ID}}').join(displayVuid)
-          .split('BC123456789').join(normalizedVuid || 'BC123456789');
+        const codeBlock = previewSubject.solutionSections.flatMap((sec) => sec.blocks ?? []).find((b) => b.type === 'code');
+        const html = substituteIdentity(codeBlock && codeBlock.type === 'code' ? codeBlock.text : '');
         blob = new Blob([html], { type: 'text/html;charset=utf-8' });
         filename = 'index.html';
+      } else if (isZip) {
+        const { default: JSZip } = await import('jszip');
+        const zip = new JSZip();
+        for (const name of ['index.html', 'process.php', 'style.css']) {
+          const sec = previewSubject.solutionSections.find((entry) => entry.title.toLowerCase().includes(name));
+          const block = (sec?.blocks ?? []).find((b) => b.type === 'code');
+          zip.file(name, substituteIdentity(block && block.type === 'code' ? block.text : ''));
+        }
+        blob = await zip.generateAsync({ type: 'blob', mimeType: 'application/zip' });
+        filename = `${subject.code}-Assignment2-${fileId}.zip`;
+      } else if (isGuidanceScreenshot) {
+        const screenshotSection = previewSubject.solutionSections[previewSubject.solutionSections.length - 1];
+        blob = await buildAssignmentDocx(
+          { ...previewSubject, questionSections: [], solutionSections: screenshotSection ? [screenshotSection] : [] },
+          { ...seeded.options, includeQuestion: false },
+        );
+        filename = `${subject.code}-Assignment2-${fileId}.docx`;
       } else {
         blob = await buildAssignmentDocx(previewSubject, seeded.options);
         filename = `${subject.code}-Assignment2-${fileId}.docx`;
@@ -2901,7 +2952,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
 
   const copyInlineText = async () => {
     if (!requireIdentity()) return;
-    const text = subject.solutionSections.map((sec) => [sec.title, ...(sec.blocks ?? []).map((b) => substituteIdentity(b.type === 'table' ? (b.rows ?? []).map((r) => r.join(' — ')).join('\n') : b.type === 'list' ? (b.items ?? []).join('\n') : 'text' in b ? b.text ?? '' : ''))].join('\n\n')).join('\n\n');
+    const text = previewSubject.solutionSections.map((sec) => [sec.title, ...(sec.blocks ?? []).map((b) => substituteIdentity(b.type === 'table' ? (b.rows ?? []).map((r) => r.join(' — ')).join('\n') : b.type === 'list' ? (b.items ?? []).join('\n') : 'text' in b ? b.text ?? '' : ''))].join('\n\n')).join('\n\n');
     try { await navigator.clipboard.writeText(text); setDownloadDone('Copied. Paste it into the VULMS inline editor, read it once, then submit.'); }
     catch { setDownloadError('Copy failed in this browser — select the preview text and copy it manually.'); }
   };
@@ -3149,7 +3200,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
             This assignment is past its due date. A 24-hour grace period may apply — submit as soon as possible.
           </p>
         )}
-        {isCpp && branchDigit !== null && (
+        {isCs301 && branchDigit !== null && (
           <p role="status" className="mt-3 rounded-xl bg-blue-50 p-3 text-sm leading-relaxed text-blue-900">
             Your VU ID ends in {branchDigit}.{' '}
             {branchDigit <= 5
@@ -3187,29 +3238,29 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
       {flowStep === 3 && (
         <div className="sticky top-0 z-20 -mx-4 border-b border-[#124a96] bg-[#185ABD] px-3 py-2 shadow-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
           <div className="flex flex-nowrap items-center gap-1.5 sm:gap-2">
-            <button type="button" aria-label="Back to designs" onClick={() => { if (!designOptions.length) { setDesignOptions(makeDesignOptions(10, subject.variants.length)); setChosenDesign(0); } setFlowStep(2); }} className="inline-flex h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-white px-2.5 text-sm font-bold text-slate-700 hover:text-[#1D4ED8] sm:px-3">
+            <button type="button" aria-label="Back to designs" onClick={() => { if (!designOptions.length) { const next = makeDesignOptions(10, subject.variants.length); setDesignOptions(next); setChosenDesign(0); if (next[0]) applySelection(next[0]); } setFlowStep(2); }} className="inline-flex h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-white px-2.5 text-sm font-bold text-slate-700 hover:text-[#1D4ED8] sm:px-3">
               <ArrowLeft className="h-4 w-4" aria-hidden="true" /> <span className="hidden sm:inline">Designs</span>
             </button>
-            <div className="min-w-0 flex-1 px-0.5">
-              <p className="truncate text-sm font-black leading-tight text-white sm:text-base">{subject.code} <span className="hidden font-bold sm:inline">{subject.fullName}</span></p>
+            <div className="hidden min-w-0 flex-1 px-0.5 sm:block">
+              <p className="truncate text-sm font-black leading-tight tracking-normal [word-spacing:0.08em] text-white sm:text-base">{subject.code} <span className="hidden font-bold sm:inline">{subject.fullName}</span></p>
               <p className="truncate text-xs leading-tight text-blue-100 sm:text-sm"><span className="hidden sm:inline">{theme.name} · </span>{editedCount > 0 ? `✓ Saved${editSavedAt ? ` ${editSavedAt}` : ''} · ${editedCount} edit${editedCount > 1 ? 's' : ''}` : 'Tap text to edit'}</p>
             </div>
             <button type="button" aria-label="Shuffle design" onClick={shuffleVariant} className="inline-flex h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-white px-2.5 text-sm font-bold text-[#1D4ED8] hover:bg-blue-50 sm:px-3">
               <Sparkles className="h-4 w-4" aria-hidden="true" /> <span className="hidden md:inline">Shuffle design</span><span className="md:hidden">Shuffle</span>
             </button>
-            <button type="button" onClick={subject.code === 'ZOO513P' ? copyInlineText : download} disabled={downloading} className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#FFC107] px-3 text-sm font-black text-[#102A43] shadow-sm hover:bg-[#FFD54F] disabled:bg-slate-300 sm:px-4 sm:text-base">
-              <Download className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" /> {downloading ? 'Preparing…' : subject.code === 'ZOO513P' ? 'Copy inline text' : isCpp ? 'Download .cpp' : isHtml ? 'Download index.html' : 'Download Word'}
+            <button type="button" onClick={isInline ? copyInlineText : download} disabled={downloading} className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#FFC107] px-3 text-sm font-black text-[#102A43] shadow-sm hover:bg-[#FFD54F] disabled:bg-slate-300 sm:px-4 sm:text-base">
+              <Download className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" /> {downloading ? 'Preparing…' : isInline ? 'Copy inline text' : isCpp ? 'Download .cpp' : isHtml ? 'Download index.html' : isZip ? 'Download .zip' : <><span className="sm:hidden">Word</span><span className="hidden sm:inline">Download Word</span></>}
             </button>
             <button type="button" aria-label="Download extra PDF, not instructor format" onClick={downloadPdf} disabled={downloading} className="inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-lg bg-white/15 px-2.5 text-sm font-bold text-white ring-1 ring-white/50 hover:bg-white/25 disabled:bg-slate-100">
               PDF
             </button>
             {subject.code === 'CS403P' && (
-              <button type="button" onClick={downloadSql} disabled={downloading} className="inline-flex min-h-[48px] items-center rounded-xl border border-[#1D4ED8] bg-[#1D4ED8]/5 px-3 py-2 text-sm font-bold text-[#1D4ED8]">
-                .sql for SSMS
+              <button type="button" onClick={downloadSql} disabled={downloading} className="inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-lg bg-white px-3 text-sm font-bold text-[#1D4ED8] hover:bg-blue-50">
+                <span className="sm:hidden">.sql</span><span className="hidden sm:inline">.sql for SSMS</span>
               </button>
             )}
           </div>
-          {subject.code === 'ZOO513P' ? <p className="mt-1.5 hidden text-center text-xs text-blue-100 sm:block">Inline text only in VULMS — Word/PDF here are study copies, not accepted for submission. Rewrite in your own words.</p> : subject.code === 'CS605' || subject.code === 'CS636' ? <p className="mt-1.5 hidden text-center text-xs text-blue-100 sm:block">Format not stated in the question file — check LMS. Sample for learning: rewrite in your own words.</p> : <p className="mt-1.5 hidden text-center text-xs text-blue-100 sm:block">PDF is <strong>not</strong> the instructor format — submit the {isCpp ? '.cpp' : isHtml ? 'index.html' : 'Word (.docx)'} file. Rewrite in your own words, identical submissions can receive zero marks.</p>}
+          {isInline ? <p className="mt-1.5 hidden text-center text-xs tracking-normal [word-spacing:0.08em] text-blue-100 sm:block">Inline text only in VULMS — Word/PDF here are study copies, not accepted for submission. Rewrite in your own words.</p> : subject.code === 'CS605' || subject.code === 'CS636' ? <p className="mt-1.5 hidden text-center text-xs tracking-normal [word-spacing:0.08em] text-blue-100 sm:block">Format not stated in the question file — check LMS. Sample for learning: rewrite in your own words.</p> : <p className="mt-1.5 hidden text-center text-xs tracking-normal [word-spacing:0.08em] text-blue-100 sm:block">PDF is <strong>not</strong> the instructor format — submit the {isCpp ? '.cpp' : isHtml ? 'index.html' : isZip ? '.zip' : 'Word (.docx)'} file. Rewrite in your own words, identical submissions can receive zero marks.</p>}
           {downloadError && <p role="alert" className="mt-2 rounded-xl bg-red-50 p-3 text-sm text-red-900">{downloadError}</p>}
           {downloadDone && <p role="status" className="mt-2 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">{downloadDone}</p>}
           {identityError && <p role="alert" className="mt-2 rounded-xl bg-red-50 p-3 text-sm text-red-900">{identityError}</p>}
@@ -3332,18 +3383,18 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                         <span className="block h-2 w-4/5 rounded bg-slate-100" />
                         <span className="block h-2 w-3/5 rounded bg-slate-100" />
                       </span>
-                      <span className="mt-3 block text-sm font-bold text-slate-900">Design {i + 1}{active ? ' ✓' : ''}</span>
+                      <span className="mt-3 block text-sm font-bold text-slate-900">{active ? 'Selected ✓' : 'Tap to use'}</span>
                       <span className="block text-xs text-slate-500">{t.name} · {f.name}</span>
                     </button>
                   );
                 })}
               </div>
-              <button type="button" onClick={() => { setDesignOptions(makeDesignOptions(10, subject.variants.length)); setChosenDesign(0); }}
+              <button type="button" onClick={() => { const next = makeDesignOptions(10, subject.variants.length); setDesignOptions(next); setChosenDesign(0); if (next[0]) applySelection(next[0]); }}
                 className="mt-4 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border-2 border-[#1D4ED8] bg-white px-4 py-3 text-base font-bold text-[#1D4ED8] hover:bg-[#1D4ED8]/5">
-                <Sparkles className="h-5 w-5" aria-hidden="true" /> Show 10 different designs
+                <Sparkles className="h-5 w-5" aria-hidden="true" /> Show different designs
               </button>
               <div className="sticky bottom-2 z-20 mt-3 rounded-2xl bg-white/95 p-2 shadow-lg backdrop-blur">
-              <p className="pb-1 text-center text-sm font-semibold text-slate-600">Design {chosenDesign + 1} selected — Continue, or pick another.</p>
+              <p className="pb-1 text-center text-sm font-semibold text-slate-600">Design selected — Continue, or pick another.</p>
               <button type="button" onClick={() => { const sel = designOptions[chosenDesign]; if (sel) applySelection(sel); if (normalizedVuid.length >= 5) setSeededFor(normalizedVuid); setFlowStep(3); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                 className="mt-3 flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1D4ED8] px-4 py-3 text-lg font-bold text-white hover:bg-[#1E40AF]">
                 Continue <ArrowRight className="h-5 w-5" aria-hidden="true" />
@@ -3459,7 +3510,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
 
             <div>
               <label htmlFor="studio-variant" className={labelClass}>
-                Design style ({subject.variants.length} options)
+                Design style
               </label>
               <select
                 id="studio-variant"
@@ -3469,7 +3520,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
               >
                 {subject.variants.map((entry, index) => (
                   <option key={`${entry}-${index}`} value={entry}>
-                    {index + 1}. {variantDisplayName(entry, subject.code)}
+                    {variantDisplayName(entry, subject.code)}
                   </option>
                 ))}
               </select>
@@ -3679,7 +3730,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
               </p>
               {isCpp && (
                 <p className="mt-1 text-sm font-semibold text-slate-600">
-                  Reordering applies to the PDF preview; the .cpp file is unchanged.
+                  Reordering applies to the PDF preview; the .cpp code itself is unchanged.
                 </p>
               )}
               {orderChanged && (
@@ -3758,7 +3809,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
               </p>
               {isCpp && (
                 <p className="mt-1 text-sm font-semibold text-slate-600">
-                  Editing applies to the PDF preview; the .cpp file is unchanged.
+                  Code edits in the preview are kept in the .cpp download.
                 </p>
               )}
               <div className="mt-2 space-y-2">
@@ -4058,9 +4109,11 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                   </h2>
                   {subject.questionSections.map((section, index) => (
                     <div key={index} className="mt-5">
+                      {!/^assignment question/i.test(section.title.trim()) && (
                       <h3 className="text-[1.18em] font-bold" style={previewHeadingStyle}>
                         {substituteIdentity(section.title)}
                       </h3>
+                      )}
                       <div className="mt-2">
                         <SectionBody section={section} accent={theme.accent} />
                       </div>
@@ -4082,13 +4135,13 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                     />
                   </h3>
                   <div className="mt-2">
-                    <SectionBody section={section} accent={theme.accent} editSectionIndex={isCpp && (subject.solutionSections[safeSectionOrder[index]].blocks ?? []).some((b) => b.type === 'para' && /^verified output/i.test(b.text)) ? undefined : safeSectionOrder[index]} />
+                    <SectionBody section={section} accent={theme.accent} editSectionIndex={isCs301 && (subject.solutionSections[safeSectionOrder[index]].blocks ?? []).some((b) => b.type === 'para' && /^verified output/i.test(b.text)) ? undefined : safeSectionOrder[index]} />
                   </div>
                 </div>
               ))}
               </PreviewEditContext.Provider>
 
-              {isCpp && (
+              {isCs301 && (
                 <div className="mt-8">
                   <h3 className="text-[1.18em] font-bold" style={previewHeadingStyle}>
                     Complete C++ code listing (.cpp file)
@@ -4119,7 +4172,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
             </article>
           </div>
           <p className="mt-2 text-sm text-slate-500">
-            Preview only — the downloaded {isCpp ? '.cpp' : 'Word'} file uses the same{' '}
+            Preview only — the downloaded {isCpp ? '.cpp' : isHtml ? 'index.html' : isZip ? '.zip' : isInline ? 'inline text' : 'Word'} file uses the same{' '}
             {isCpp ? 'code' : 'style, colour, font, size, page and cover choices'}.{' '}
             {editedCount > 0
               ? `Your ${editedCount} edited answer${editedCount > 1 ? 's are' : ' is'} kept in the download. `

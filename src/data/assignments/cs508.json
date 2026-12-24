@@ -1,0 +1,440 @@
+{
+ "code": "CS508",
+ "fullName": "Modern Programming Languages",
+ "assignmentNo": 2,
+ "semester": "Fall 2026",
+ "marks": 20,
+ "dueDate": "28-12-2026",
+ "route": "/assignments/cs508-assignment-2-fall-2026/",
+ "subtitle": "IBM mainframe instruction trace: final register and memory values",
+ "sampleNotice": "SAMPLE NOTICE — PLEASE CUSTOMIZE BEFORE SUBMITTING: This is a sample solution prepared for learning and guidance. Rewrite it in your own words, add your own name and student ID, and change the presentation before submitting. Submitting this exactly as it is, or copying another student's identical submission, can result in zero marks under the assignment instructions. Many variants are available for this assignment; you can use one, but please still edit it a little before submitting.",
+ "questionSections": [
+  {
+   "title": "Assignment Question (as given)",
+   "bodyMarkdown": "Lectures Covered: 8 to 15. IBM Mainframe has two instruction sets: Register to Register (for example AR Reg1, Reg2 adds two registers and stores the result in the first register) and Register to/from Memory (for example A Reg1, memory_cell adds a register and a memory cell and stores the result in the register). VAX has one instruction set for both types (for example ADDL operand1, operand2), so VAX is more orthogonal than IBM Mainframe. For any confusion, the question file gives CS508@vu.edu.pk. Submission is in an MS Word document on VU-LMS.",
+   "tables": []
+  },
+  {
+   "title": "Question Statement (20 Marks)",
+   "bodyMarkdown": "Guess the flow of the given IBM mainframe instructions and write the resultant values of registers A, B, C, D and E and memory locations x101, x102, x103, x104 and x105 after execution. Initially A = 7, B = 3, C = 4, D = 5, E = 6, and x101 = 10, x102 = 15, x103 = 20, x104 = 25, x105 = 30.\n\nInstructions, in order: AR A, B; MR B, A; A C, x101; A C, x102; AR C, A; SR C, D; ST x101, A; A D, x104; ST x103, D; MR D, E; AR C, A; ST x102, C; A A, x101; A B, x103; ST x104, B; M E, x105; ST x105, E; AR C, B; AR E, A.",
+   "tables": []
+  }
+ ],
+ "solutionSections": [
+  {
+   "title": "1. Rule Used for Every Instruction",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    CS508 Modern Programming Languages — Assignment No. 2 (Fall 2026)"
+    },
+    {
+     "type": "para",
+     "text": "The first operand is the destination and receives the result; the second operand is only read. AR, SR and MR add, subtract and multiply register by register (AR A, B means A = A + B). A and M add and multiply a register by a memory location (A C, x101 means C = C + x101). ST stores a register value into memory (ST x101, A means x101 = A) and leaves the register unchanged. Trace strictly in order, always using current values."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "",
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "x101",
+      "x102",
+      "x103",
+      "x104",
+      "x105"
+     ],
+     "rows": [
+      [
+       "Initial value",
+       "7",
+       "3",
+       "4",
+       "5",
+       "6",
+       "10",
+       "15",
+       "20",
+       "25",
+       "30"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "2. Step-by-Step Trace",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Each row uses the values current at that moment and shows the one location changed; all other values stay as they were. Note AR C, A occurs twice, at steps 5 and 11."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Step",
+      "Instruction",
+      "Working",
+      "New value"
+     ],
+     "rows": [
+      [
+       "1",
+       "AR A, B",
+       "A = 7 + 3",
+       "A = 10"
+      ],
+      [
+       "2",
+       "MR B, A",
+       "B = 3 x 10",
+       "B = 30"
+      ],
+      [
+       "3",
+       "A C, x101",
+       "C = 4 + 10",
+       "C = 14"
+      ],
+      [
+       "4",
+       "A C, x102",
+       "C = 14 + 15",
+       "C = 29"
+      ],
+      [
+       "5",
+       "AR C, A",
+       "C = 29 + 10",
+       "C = 39"
+      ],
+      [
+       "6",
+       "SR C, D",
+       "C = 39 - 5",
+       "C = 34"
+      ],
+      [
+       "7",
+       "ST x101, A",
+       "x101 = A",
+       "x101 = 10"
+      ],
+      [
+       "8",
+       "A D, x104",
+       "D = 5 + 25",
+       "D = 30"
+      ],
+      [
+       "9",
+       "ST x103, D",
+       "x103 = D",
+       "x103 = 30"
+      ],
+      [
+       "10",
+       "MR D, E",
+       "D = 30 x 6",
+       "D = 180"
+      ],
+      [
+       "11",
+       "AR C, A",
+       "C = 34 + 10",
+       "C = 44"
+      ],
+      [
+       "12",
+       "ST x102, C",
+       "x102 = C",
+       "x102 = 44"
+      ],
+      [
+       "13",
+       "A A, x101",
+       "A = 10 + 10",
+       "A = 20"
+      ],
+      [
+       "14",
+       "A B, x103",
+       "B = 30 + 30",
+       "B = 60"
+      ],
+      [
+       "15",
+       "ST x104, B",
+       "x104 = B",
+       "x104 = 60"
+      ],
+      [
+       "16",
+       "M E, x105",
+       "E = 6 x 30",
+       "E = 180"
+      ],
+      [
+       "17",
+       "ST x105, E",
+       "x105 = E",
+       "x105 = 180"
+      ],
+      [
+       "18",
+       "AR C, B",
+       "C = 44 + 60",
+       "C = 104"
+      ],
+      [
+       "19",
+       "AR E, A",
+       "E = 180 + 20",
+       "E = 200"
+      ]
+     ]
+    },
+    {
+     "type": "para",
+     "text": "Stored values are read back later: x101 = 10 is added into A at step 13, and x103 = 30 is added into B at step 14. Multiplication also uses updated values, for example D is 30, not its initial 5, at step 10."
+    }
+   ]
+  },
+  {
+   "title": "3. Resultant Values",
+   "blocks": [
+    {
+     "type": "table",
+     "headers": [
+      "Register",
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "rows": [
+      [
+       "Final value",
+       "20",
+       "60",
+       "104",
+       "180",
+       "200"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Memory location",
+      "x101",
+      "x102",
+      "x103",
+      "x104",
+      "x105"
+     ],
+     "rows": [
+      [
+       "Final value",
+       "10",
+       "44",
+       "30",
+       "60",
+       "180"
+      ]
+     ]
+    },
+    {
+     "type": "para",
+     "text": "Therefore A = 20, B = 60, C = 104, D = 180 and E = 200, and x101 = 10, x102 = 44, x103 = 30, x104 = 60 and x105 = 180."
+    }
+   ]
+  }
+ ],
+ "keyAnswers": {
+  "registers": {
+   "A": 20,
+   "B": 60,
+   "C": 104,
+   "D": 180,
+   "E": 200
+  },
+  "memory": {
+   "x101": 10,
+   "x102": 44,
+   "x103": 30,
+   "x104": 60,
+   "x105": 180
+  },
+  "rule": "First operand is the destination; ST memory, register copies the register into memory."
+ },
+ "checklist": [
+  "Replace {{STUDENT_NAME}} and {{VU_ID}} with your own name and student ID, and edit the presentation a little — an identical copy can receive zero marks.",
+  "Trace all instructions in order using current values, including AR C, A at both of its occurrences, and fill both resultant-value tables (registers and memory locations).",
+  "Submit an MS Word document on VU-LMS before 28-12-2026."
+ ],
+ "variants": [
+  "Navy Classic",
+  "Slate Formal",
+  "Teal Modern",
+  "Maroon Academic",
+  "Forest Clean",
+  "Indigo Banner",
+  "Charcoal Minimal",
+  "Burgundy Serif",
+  "Ocean Light",
+  "Plum Elegant",
+  "Graphite Plain",
+  "Royal Blue",
+  "Emerald Fresh",
+  "Crimson Formal",
+  "Midnight Calm"
+ ],
+ "interactive": {
+  "type": "instruction-trace-stepper",
+  "initial": {
+   "A": 7,
+   "B": 3,
+   "C": 4,
+   "D": 5,
+   "E": 6,
+   "x101": 10,
+   "x102": 15,
+   "x103": 20,
+   "x104": 25,
+   "x105": 30
+  },
+  "steps": [
+   {
+    "step": 1,
+    "instruction": "AR A, B",
+    "working": "A = 7 + 3",
+    "result": "A = 10"
+   },
+   {
+    "step": 2,
+    "instruction": "MR B, A",
+    "working": "B = 3 x 10",
+    "result": "B = 30"
+   },
+   {
+    "step": 3,
+    "instruction": "A C, x101",
+    "working": "C = 4 + 10",
+    "result": "C = 14"
+   },
+   {
+    "step": 4,
+    "instruction": "A C, x102",
+    "working": "C = 14 + 15",
+    "result": "C = 29"
+   },
+   {
+    "step": 5,
+    "instruction": "AR C, A",
+    "working": "C = 29 + 10",
+    "result": "C = 39"
+   },
+   {
+    "step": 6,
+    "instruction": "SR C, D",
+    "working": "C = 39 - 5",
+    "result": "C = 34"
+   },
+   {
+    "step": 7,
+    "instruction": "ST x101, A",
+    "working": "x101 = A",
+    "result": "x101 = 10"
+   },
+   {
+    "step": 8,
+    "instruction": "A D, x104",
+    "working": "D = 5 + 25",
+    "result": "D = 30"
+   },
+   {
+    "step": 9,
+    "instruction": "ST x103, D",
+    "working": "x103 = D",
+    "result": "x103 = 30"
+   },
+   {
+    "step": 10,
+    "instruction": "MR D, E",
+    "working": "D = 30 x 6",
+    "result": "D = 180"
+   },
+   {
+    "step": 11,
+    "instruction": "AR C, A",
+    "working": "C = 34 + 10",
+    "result": "C = 44"
+   },
+   {
+    "step": 12,
+    "instruction": "ST x102, C",
+    "working": "x102 = C",
+    "result": "x102 = 44"
+   },
+   {
+    "step": 13,
+    "instruction": "A A, x101",
+    "working": "A = 10 + 10",
+    "result": "A = 20"
+   },
+   {
+    "step": 14,
+    "instruction": "A B, x103",
+    "working": "B = 30 + 30",
+    "result": "B = 60"
+   },
+   {
+    "step": 15,
+    "instruction": "ST x104, B",
+    "working": "x104 = B",
+    "result": "x104 = 60"
+   },
+   {
+    "step": 16,
+    "instruction": "M E, x105",
+    "working": "E = 6 x 30",
+    "result": "E = 180"
+   },
+   {
+    "step": 17,
+    "instruction": "ST x105, E",
+    "working": "x105 = E",
+    "result": "x105 = 180"
+   },
+   {
+    "step": 18,
+    "instruction": "AR C, B",
+    "working": "C = 44 + 60",
+    "result": "C = 104"
+   },
+   {
+    "step": 19,
+    "instruction": "AR E, A",
+    "working": "E = 180 + 20",
+    "result": "E = 200"
+   }
+  ],
+  "final": {
+   "A": 20,
+   "B": 60,
+   "C": 104,
+   "D": 180,
+   "E": 200,
+   "x101": 10,
+   "x102": 44,
+   "x103": 30,
+   "x104": 60,
+   "x105": 180
+  }
+ }
+}

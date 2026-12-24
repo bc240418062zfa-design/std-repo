@@ -33,9 +33,10 @@ import type { VariantSelection } from '../src/utils/assignmentDocx';
 import { assignmentPdfTextLines, buildAssignmentPdf } from '../src/utils/assignmentPdf';
 
 const TEST_NAME = 'Test Student';
+const stripSsms = (t: string) => t.replace(/SQL\s+Server\s+Management\s+Studio/gi, 'SSMS');
 const FORBIDDEN = /\b(sample|template|studio|mihora|identical)\b|zero\s+marks|following pages address|address the task set|requirements stated in the question|this document first restates|presents the required work/i;
 const STANDALONE_CONCLUSION = /(^|\n)\s*(\d+\s*[.)]\s*)?conclusion\s*(\n|$)/i;
-const NO_CONCLUSION_SUBJECTS = new Set(['CS601', 'CS614', 'CS625']);
+const NO_CONCLUSION_SUBJECTS = new Set(['CS601','CS614','CS625','CS403','CS504','CS605','CS636','ZOO513P','CS407','CS304','CS304P','CS406','CS508','CS521','CS205']);
 
 /** Exact key answers that must survive every export, per subject. */
 const KEY_ANSWERS: Record<string, string[]> = {
@@ -47,6 +48,9 @@ const KEY_ANSWERS: Record<string, string[]> = {
   CS301: ['7 18 12 28 23 35', '7 18 35 28 23'],
   CS625: ['Certification', 'Licensing', 'Computer Hacking', 'Eavesdropping'],
   CS615: ['Incremental Model'],
+  CS304: ['1500', '2400'], CS304P: ['33.85'], CS508: ['104'], CS407: ['ARP'],
+  CS627: ['Masquerader', 'Misfeasor', 'Clandestine'], PAK522: ['Pakistan Movement'],
+  CS406: ['Workshop'], CS521: ['Warehouse'], CS205: ['CyberChef'],
 };
 
 let passes = 0;
@@ -70,13 +74,14 @@ function assertExportText(text: string, subject: AssignmentSubject, label: strin
   const flat = normalise(text);
   check(flat.includes(TEST_NAME), `${label}: student name missing`);
   check(flat.includes('BC240499001'), `${label}: VU ID missing`);
-  check(!FORBIDDEN.test(text), `${label}: forbidden wording leaked: ${text.match(FORBIDDEN)?.[0]}`);
+  check(!FORBIDDEN.test(stripSsms(text)), `${label}: forbidden wording leaked: ${text.match(FORBIDDEN)?.[0]}`);
   check(!/pre-submission checklist/i.test(text), `${label}: checklist leaked`);
   check(!/presentation variant/i.test(text), `${label}: variant line leaked`);
   check(!/\{\{|BC123456789|\[Your (Full )?Name\]|\[Your (VU )?Student ID\]/.test(text), `${label}: unsubstituted placeholder leaked`);
   if (NO_CONCLUSION_SUBJECTS.has(subject.code)) {
-    check(STANDALONE_CONCLUSION.test(text), `${label}: Conclusion section missing from export`);
+    check(!STANDALONE_CONCLUSION.test(text), `${label}: standalone Conclusion should not be in export`);
   }
+  check((text.match(/Assignment Question/g) ?? []).length <= 1, `${label}: duplicate Assignment Question heading`);
   for (const answer of KEY_ANSWERS[subject.code] ?? []) {
     check(flat.includes(answer), `${label}: key answer missing: ${answer}`);
   }
@@ -172,7 +177,7 @@ async function main(): Promise<void> {
   check(cleanExportText('The 8 sample entries are given.') === 'The 8 given entries are given.',
     'sanitizer neutralises sample');
   check(cleanExportText('Open SQL Server Management Studio (SSMS) and connect.')
-    === 'Open SQL Server Management (SSMS) and connect.', 'sanitizer keeps SSMS steps');
+    === 'Open SQL Server Management Studio (SSMS) and connect.', 'sanitizer keeps SSMS steps');
   check(cleanExportText('Zero marks if: late or copied.') === 'No credit if: late or copied.',
     'sanitizer keeps instructor rule');
   check(!FORBIDDEN.test(cleanExportText(CS301_SAMPLE_CPP)), 'sanitizer cleans C++ source');
@@ -208,7 +213,7 @@ async function main(): Promise<void> {
       const { xml, text } = await docxText(blob);
       const label = `${subject.code} DOCX ${variantCodeFromSelection(sel)}`;
       assertExportText(text, subject, label);
-      check(!FORBIDDEN.test(xml), `${label}: forbidden wording in document.xml`);
+      check(!FORBIDDEN.test(stripSsms(xml)), `${label}: forbidden wording in document.xml`);
       check(!text.includes(options.variant), `${label}: variant name leaked into file`);
       // Dimension visibility spot checks.
       const marginTwips = { narrow: 720, normal: 1134, wide: 1440 }[sel.marginStyle];

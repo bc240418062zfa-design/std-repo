@@ -1,0 +1,221 @@
+{
+ "code": "CS304P",
+ "fullName": "Object Oriented Programming Practical",
+ "assignmentNo": 2,
+ "semester": "Fall 2026",
+ "marks": 20,
+ "dueDate": "29-12-2026",
+ "route": "/assignments/cs304p-assignment-2-fall-2026/",
+ "subtitle": "City Temperature System: abstract CityTempSensor with HousingSensor and IndustrialSensor, exact status mappings and average temperature — complete .cpp solution",
+ "sampleNotice": "SAMPLE NOTICE — PLEASE CUSTOMIZE BEFORE SUBMITTING: This is a sample solution prepared for learning and guidance. Many variants are available — pick one and edit it a bit, and replace {{STUDENT_NAME}} and {{VU_ID}} with your own name and student ID before submitting your own .cpp file. Submitting this file exactly as it is, or copying another student's identical submission, can result in zero marks under the assignment instructions.",
+ "questionSections": [
+  {
+   "title": "Assignment Question (as given)",
+   "bodyMarkdown": "Assignment No. 02 (Graded), Semester: Fall 2026, CS304P - Object Oriented Programming Practical, Total Marks: 20, Due Date: 29 December 2026. Labs covered: 8-10. Objective: learn inheritance, abstract class, concrete classes, and polymorphism; learning outcomes are to implement inheritance and polymorphism in C++. Submission must be a .cpp file only (scan images, PDF, zip, doc, rar, bmp etc. will not be accepted); any C++ compiler may be used. No credit if submitted after the due date, if the file does not open/execute or is corrupted, or if copied. Queries: cs304@vu.edu.pk (do not put any query on MDB).",
+   "tables": []
+  },
+  {
+   "title": "Problem Statement",
+   "bodyMarkdown": "Implement the City Temperature System. There are two main types of Sensors: HousingSensor and IndustrialSensor. HousingSensor and IndustrialSensor are inherited from the CityTempSensor class, which is an abstract class, whereas HousingSensor and IndustrialSensor are the concrete classes. The city temperature and threshold level need to be calculated for each specific location based on the requirements below.",
+   "tables": []
+  },
+  {
+   "title": "Class Requirements and Exact Status Mappings",
+   "bodyMarkdown": "CityTempSensor: protected data members location, currentTemp, maxThreshold; member functions without definition getCurrentTemp() and displayStatus() (pure virtual, making the class abstract).\n\nHousingSensor: private status (\"Heating\", \"Cooling\", or \"Ideal\"); parameterized constructor initializing the base-class data members; override getCurrentTemp() to return the current temperature; override displayStatus() to set status by comparing current temperature with the maximum threshold and display it as in the console output. Exact mapping as given: heating if current temperature is greater than the maximum threshold; cooling if it is less than the maximum threshold; else ideal. Follow this mapping exactly even though the labels read unusually (a temperature above the threshold is labelled Heating and below it Cooling).\n\nIndustrialSensor: private status (listed as \"healthy\", \"unhealthy\", or \"Less working\"); parameterized constructor initializing the base-class data members; override getCurrentTemp(); override displayStatus() with this exact mapping: unhealthy if current temperature is greater than the maximum threshold; less-operational if it is less than the maximum threshold; else healthy. Note the wording inconsistency in the question: the private-member comment says \"Less working\" while the mapping instruction says less-operational; this solution uses Less-operational, following the mapping instruction.",
+   "tables": [
+    {
+     "headers": [
+      "Class",
+      "currentTemp > maxThreshold",
+      "currentTemp < maxThreshold",
+      "Equal (else)"
+     ],
+     "rows": [
+      [
+       "HousingSensor",
+       "Heating",
+       "Cooling",
+       "Ideal"
+      ],
+      [
+       "IndustrialSensor",
+       "Unhealthy",
+       "Less-operational",
+       "Healthy"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Main Program Dataset — and a Sample-Output Inconsistency to Note",
+   "bodyMarkdown": "In main(): create a HousingSensor object for the Living Room with current temperature 24.7 degrees C and pass maximum threshold 30 degrees C to its parameterized constructor; create an IndustrialSensor object for the Boiler Room with current temperature 43 degrees C and pass maximum threshold 40 degrees C. Display the temperature status of each location as in the console output and find the average temperature of both locations.\n\nImportant oddity: the sample-output screenshot in the question file does not match this dataset. It shows Living Room 24.7 / Status: Cooling (consistent: 24.7 < 30), but Boiler Room Current Temperature: 35 with Status: Unhealthy and 'Temperature exceeds the safe limit', and an average of 29.85, which equals (24.7 + 35) / 2. Under the written dataset the Boiler Room temperature is 43 (not 35), and under the written mapping a temperature of 35 against a threshold of 40 would be less-operational, not unhealthy. This solution follows the written dataset and mapping exactly: Boiler Room 43 > 40, so Unhealthy, and average = (24.7 + 43) / 2 = 33.85. Do not copy the screenshot's 35 or 29.85 into a program built on the written dataset.",
+   "tables": [
+    {
+     "headers": [
+      "Object",
+      "Location",
+      "Current Temperature",
+      "Max Threshold",
+      "Status by the given mapping"
+     ],
+     "rows": [
+      [
+       "HousingSensor",
+       "Living Room",
+       "24.7",
+       "30",
+       "Cooling (24.7 < 30)"
+      ],
+      [
+       "IndustrialSensor",
+       "Boiler Room",
+       "43",
+       "40",
+       "Unhealthy (43 > 40)"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "solutionSections": [
+  {
+   "title": "1. Approach — How Each Requirement Is Met",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    CS304P Object Oriented Programming Practical — Assignment No. 2 (Fall 2026). Submit a .cpp file only."
+    },
+    {
+     "type": "para",
+     "text": "CityTempSensor holds location, currentTemp and maxThreshold as protected members and declares getCurrentTemp() and displayStatus() as pure virtual functions, so it is abstract and HousingSensor and IndustrialSensor are the concrete classes that must override both functions. Each derived class keeps its own private status string and initializes the base members through its parameterized constructor's initialization list. displayStatus() applies the exact comparison mapping from the question — HousingSensor: greater than threshold = Heating, less = Cooling, equal = Ideal; IndustrialSensor: greater = Unhealthy, less = Less-operational, equal = Healthy — and prints the location, current temperature, status and the explanatory line in the sample console format. In main(), the Living Room HousingSensor (24.7, threshold 30) and Boiler Room IndustrialSensor (43, threshold 40) are called through CityTempSensor base-class pointers (polymorphism), getCurrentTemp() values are summed through the same pointers, and the average temperature of both locations is displayed."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Location",
+      "Comparison",
+      "Status",
+      "Reason"
+     ],
+     "rows": [
+      [
+       "Living Room",
+       "24.7 < 30",
+       "Cooling",
+       "HousingSensor: below threshold = Cooling (exact given mapping)"
+      ],
+      [
+       "Boiler Room",
+       "43 > 40",
+       "Unhealthy",
+       "IndustrialSensor: above threshold = Unhealthy (exact given mapping)"
+      ],
+      [
+       "Average",
+       "(24.7 + 43) / 2",
+       "33.85",
+       "Average temperature of both locations"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "2. Complete C++ Code (.cpp file)",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Save the following as your .cpp file and replace {{STUDENT_NAME}} and {{VU_ID}} in the header comment with your own name and student ID. Keep the dataset values (24.7/30 and 43/40) and the status mappings exactly as given."
+    },
+    {
+     "type": "code",
+     "text": "// CS304P Object Oriented Programming Practical - Assignment No. 2 (Fall 2026)\n// Student Name: {{STUDENT_NAME}}\n// VU Student ID: {{VU_ID}}\n\n#include <iostream>\n#include <string>\nusing namespace std;\n\n// Abstract base class\nclass CityTempSensor {\nprotected:\n    string location;\n    double currentTemp;\n    double maxThreshold;\n\npublic:\n    CityTempSensor(string loc, double temp, double threshold)\n        : location(loc), currentTemp(temp), maxThreshold(threshold) {\n    }\n\n    virtual double getCurrentTemp() = 0;\n    virtual void displayStatus() = 0;\n\n    virtual ~CityTempSensor() {\n    }\n};\n\n// Concrete class for housing locations\nclass HousingSensor : public CityTempSensor {\nprivate:\n    string status;  // \"Heating\", \"Cooling\", or \"Ideal\"\n\npublic:\n    HousingSensor(string loc, double temp, double threshold)\n        : CityTempSensor(loc, temp, threshold), status(\"\") {\n    }\n\n    double getCurrentTemp() override {\n        return currentTemp;\n    }\n\n    void displayStatus() override {\n        cout << \"----- Housing Sensor Details -----\" << endl;\n        cout << endl;\n        cout << \"Location: \" << location << endl;\n        cout << \"Current Temperature: \" << currentTemp << endl;\n\n        if (currentTemp > maxThreshold) {\n            status = \"Heating\";\n            cout << \"Status: \" << status << endl;\n            cout << \"Temperature exceeds the safe limit, it is heating weather in \"\n                 << location << endl;\n        } else if (currentTemp < maxThreshold) {\n            status = \"Cooling\";\n            cout << \"Status: \" << status << endl;\n            cout << \"Temperature under the safe limit, it is cooling weather in \"\n                 << location << endl;\n        } else {\n            status = \"Ideal\";\n            cout << \"Status: \" << status << endl;\n            cout << \"Temperature is equal to the safe limit, it is ideal weather in \"\n                 << location << endl;\n        }\n    }\n};\n\n// Concrete class for industrial locations\nclass IndustrialSensor : public CityTempSensor {\nprivate:\n    string status;  // \"Healthy\", \"Unhealthy\", or \"Less-operational\"\n\npublic:\n    IndustrialSensor(string loc, double temp, double threshold)\n        : CityTempSensor(loc, temp, threshold), status(\"\") {\n    }\n\n    double getCurrentTemp() override {\n        return currentTemp;\n    }\n\n    void displayStatus() override {\n        cout << \"----- Industrial Sensor Details -----\" << endl;\n        cout << endl;\n        cout << \"Location: \" << location << endl;\n        cout << \"Current Temperature: \" << currentTemp << endl;\n\n        if (currentTemp > maxThreshold) {\n            status = \"Unhealthy\";\n            cout << \"Status: \" << status << endl;\n            cout << \"Temperature exceeds the safe limit, it is unhealthy weather in \"\n                 << location << endl;\n        } else if (currentTemp < maxThreshold) {\n            status = \"Less-operational\";\n            cout << \"Status: \" << status << endl;\n            cout << \"Temperature under the safe limit, it is less-operational weather in \"\n                 << location << endl;\n        } else {\n            status = \"Healthy\";\n            cout << \"Status: \" << status << endl;\n            cout << \"Temperature is equal to the safe limit, it is healthy weather in \"\n                 << location << endl;\n        }\n    }\n};\n\nint main() {\n    HousingSensor housing(\"Living Room\", 24.7, 30);\n    IndustrialSensor industrial(\"Boiler Room\", 43, 40);\n\n    CityTempSensor* sensors[2];\n    sensors[0] = &housing;\n    sensors[1] = &industrial;\n\n    double totalTemp = 0;\n\n    for (int i = 0; i < 2; i++) {\n        sensors[i]->displayStatus();\n        totalTemp += sensors[i]->getCurrentTemp();\n        cout << endl;\n        cout << \"-----------------------------------\" << endl;\n        cout << endl;\n    }\n\n    double averageTemp = totalTemp / 2;\n    cout << \"The average temperature of the city: \" << averageTemp << endl;\n    cout << endl;\n    cout << \"-----------------------------------\" << endl;\n\n    return 0;\n}\n"
+    }
+   ]
+  },
+  {
+   "title": "3. Expected Output",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "The code above was compiled with g++ (C++17, -Wall -Wextra, no warnings) and run; its actual output is reproduced below. It follows the sample console format, but with the written dataset: Boiler Room 43 (not the screenshot's 35) and average 33.85 (not the screenshot's 29.85)."
+    },
+    {
+     "type": "code",
+     "text": "----- Housing Sensor Details -----\n\nLocation: Living Room\nCurrent Temperature: 24.7\nStatus: Cooling\nTemperature under the safe limit, it is cooling weather in Living Room\n\n-----------------------------------\n\n----- Industrial Sensor Details -----\n\nLocation: Boiler Room\nCurrent Temperature: 43\nStatus: Unhealthy\nTemperature exceeds the safe limit, it is unhealthy weather in Boiler Room\n\n-----------------------------------\n\nThe average temperature of the city: 33.85\n\n-----------------------------------"
+    },
+    {
+     "type": "para",
+     "text": "Average check: (24.7 + 43) / 2 = 67.7 / 2 = 33.85. The screenshot's 29.85 comes from (24.7 + 35) / 2 and belongs to its inconsistent 35-degree Boiler Room value, so it must not appear in output produced from the written 43-degree dataset."
+    }
+   ]
+  },
+  {
+   "title": "4. Explanation for Viva / Understanding",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "CityTempSensor cannot be instantiated because getCurrentTemp() and displayStatus() are pure virtual; each concrete sensor supplies its own status logic, which is why the same displayStatus() call through a CityTempSensor pointer prints Cooling for the Living Room and Unhealthy for the Boiler Room — runtime polymorphism. The protected base members are directly accessible in the derived classes, while each status stays private to its own class. The equal-to-threshold case is the else branch in both classes (Ideal for housing, Healthy for industrial), so every possible comparison has a defined status even though neither dataset object lands exactly on its threshold."
+    }
+   ]
+  }
+ ],
+ "keyAnswers": {
+  "livingRoom": "24.7 against threshold 30: 24.7 < 30, so Status: Cooling",
+  "boilerRoom": "43 against threshold 40: 43 > 40, so Status: Unhealthy",
+  "averageTemperature": "33.85, from (24.7 + 43) / 2",
+  "sampleScreenshotOddity": "Screenshot shows Boiler Room 35 / Unhealthy / average 29.85, inconsistent with the written 43-degree dataset and with the mapping (35 < 40 would be Less-operational); written dataset and mapping are followed instead",
+  "expectedOutput": "----- Housing Sensor Details -----\n\nLocation: Living Room\nCurrent Temperature: 24.7\nStatus: Cooling\nTemperature under the safe limit, it is cooling weather in Living Room\n\n-----------------------------------\n\n----- Industrial Sensor Details -----\n\nLocation: Boiler Room\nCurrent Temperature: 43\nStatus: Unhealthy\nTemperature exceeds the safe limit, it is unhealthy weather in Boiler Room\n\n-----------------------------------\n\nThe average temperature of the city: 33.85\n\n-----------------------------------"
+ },
+ "checklist": [
+  "Replace {{STUDENT_NAME}} and {{VU_ID}} in the header comment with your own name and student ID, and edit the code a bit so it is your own work — many variants are available, pick one and edit it a bit; an identical copy can receive zero marks.",
+  "Keep the exact dataset: HousingSensor Living Room 24.7 with threshold 30, IndustrialSensor Boiler Room 43 with threshold 40.",
+  "Keep the exact status mappings even where they read unusually: HousingSensor greater = Heating, less = Cooling, equal = Ideal; IndustrialSensor greater = Unhealthy, less = Less-operational, equal = Healthy.",
+  "Do not reproduce the sample screenshot's Boiler Room 35 or average 29.85; with the written dataset the correct average is 33.85.",
+  "Compile and run your .cpp file yourself and confirm Living Room shows Cooling, Boiler Room shows Unhealthy, and the average temperature of the city shows 33.85.",
+  "Submit the .cpp file only (no PDF, zip, doc, rar, scan or image) on or before 29 December 2026."
+ ],
+ "variants": [
+  "Navy Classic",
+  "Slate Formal",
+  "Teal Modern",
+  "Maroon Academic",
+  "Forest Clean",
+  "Indigo Banner",
+  "Charcoal Minimal",
+  "Burgundy Serif",
+  "Ocean Light",
+  "Plum Elegant",
+  "Graphite Plain",
+  "Royal Blue",
+  "Emerald Fresh",
+  "Crimson Formal",
+  "Midnight Calm"
+ ],
+ "interactive": {
+  "type": "cpp-city-temperature-status",
+  "sensors": [
+   {
+    "sensorType": "HousingSensor",
+    "location": "Living Room",
+    "currentTemp": 24.7,
+    "maxThreshold": 30,
+    "comparison": "24.7 < 30",
+    "status": "Cooling"
+   },
+   {
+    "sensorType": "IndustrialSensor",
+    "location": "Boiler Room",
+    "currentTemp": 43,
+    "maxThreshold": 40,
+    "comparison": "43 > 40",
+    "status": "Unhealthy"
+   }
+  ],
+  "averageTemperature": 33.85,
+  "averageFormula": "(24.7 + 43) / 2 = 33.85",
+  "expectedOutput": "----- Housing Sensor Details -----\n\nLocation: Living Room\nCurrent Temperature: 24.7\nStatus: Cooling\nTemperature under the safe limit, it is cooling weather in Living Room\n\n-----------------------------------\n\n----- Industrial Sensor Details -----\n\nLocation: Boiler Room\nCurrent Temperature: 43\nStatus: Unhealthy\nTemperature exceeds the safe limit, it is unhealthy weather in Boiler Room\n\n-----------------------------------\n\nThe average temperature of the city: 33.85\n\n-----------------------------------"
+ }
+}

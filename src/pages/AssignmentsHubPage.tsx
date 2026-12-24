@@ -197,7 +197,7 @@ export const AssignmentsHubPage: React.FC<AssignmentsHubPageProps> = ({ onOpenAs
       </div>
 
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <label className="relative block w-full sm:max-w-sm">
+        <label className="relative block w-full">
           <span className="sr-only">Search subjects</span>
           <Search
             className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 dark:text-slate-500"
@@ -207,7 +207,7 @@ export const AssignmentsHubPage: React.FC<AssignmentsHubPageProps> = ({ onOpenAs
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="e.g. CS614 Data Warehousing"
+            placeholder="Search your subject, e.g. CS614"
             className="min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-white py-2.5 pl-10 pr-3 text-base text-slate-900 shadow-xs outline-none placeholder:text-slate-400 focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/30 dark:border-white/15 dark:bg-white/5 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-blue-300 dark:focus:ring-blue-300/30 sm:text-sm"
           />
         </label>
@@ -285,7 +285,7 @@ export const AssignmentsHubPage: React.FC<AssignmentsHubPageProps> = ({ onOpenAs
                     {subject.marks} marks
                   </span>
                 </div>
-                <h2 className="mt-3 text-lg font-bold leading-snug text-slate-900 dark:text-white">
+                <h2 className="mt-3 text-lg font-bold leading-snug tracking-normal [word-spacing:0.08em] text-slate-900 dark:text-white">
                   {`${subject.code} ${subject.fullName}`}
                 </h2>
                 <p className="hidden">

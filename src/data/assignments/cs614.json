@@ -427,19 +427,6 @@
      "text": "The question title mentions Run-Length Encoding (RLE), although the only numbered task asks for the bitmap vectors above. As a short illustration: RLE compresses a bitmap by storing runs of equal bits as (bit, run length) pairs. For Status = Active = 11011100, the runs are 11 | 0 | 111 | 00, so the RLE form is (1,2), (0,1), (1,3), (0,2). Decoding expands each pair back to the original 8 bits. RLE helps most when vectors contain long runs, which is typical in large warehouse tables; on this 8-bit example it is shown for understanding, not compression gain."
     }
    ]
-  },
-  {
-   "title": "5. Conclusion",
-   "blocks": [
-    {
-     "type": "para",
-     "text": "Question 1 produced a 16-term inverted index over D1–D3; intersecting the posting lists for computer ({D1}) and science ({D1, D2}) retrieves exactly D1 (Ali Khan). Question 2 produced five 8-bit bitmap vectors — Lahore 10101010, Karachi 01000100, Islamabad 00010001, Active 11011100, Inactive 00100011 — whose bitwise AND answers compound queries directly, with RLE illustrated on the Active vector. Together the two structures show the warehouse principle: precompute an index once, then answer many queries by list intersection or bitwise operations instead of full scans."
-    },
-    {
-     "type": "para",
-     "text": "Integrity note: this is a sample solution. Personalize the wording, layout and explanations, verify every value yourself, and submit only your own work."
-    }
-   ]
   }
  ],
  "keyAnswers": {

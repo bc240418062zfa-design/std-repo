@@ -540,7 +540,11 @@ export function cleanExportText(text: string, editedTexts?: Iterable<string>): s
   // warning removal / neutralising). Placeholder substitution happens in
   // the builders after this, so it still applies.
   if (editedTexts) {
-    for (const edited of editedTexts) if (edited === text) return text;
+    for (const edited of editedTexts) {
+      if (edited === text) return text;
+      // Edited heading with numbering prefix added by the builder.
+      if (text.endsWith(edited) && /^\s*(\d+\s*[.)]|section\s+\d+[:.]?)\s*$/i.test(text.slice(0, text.length - edited.length))) return text;
+    }
   }
   const cleaned = String(text)
     .split('\n')
@@ -714,6 +718,7 @@ export function substituteExportPlaceholders(text: string, identity: ExportIdent
     if (digits.length >= 4) {
       out = out.split('{{VU_ID_LAST4}}').join(digits.slice(-4)).replace(/\b6789\b/g, digits.slice(-4));
     }
+    if (digits.length >= 3) out = out.replace(/\b(ST|SF)789\b/g, `$1${digits.slice(-3)}`);
     out = out
       .split('{{VU_ID}}').join(vuid)
       .split('{{VU ID}}').join(vuid)
@@ -1001,7 +1006,7 @@ class DocumentBuilder {
   }
 
   section(section: AssignmentSection, titleOverride?: string): void {
-    this.heading(titleOverride ?? section.title, 2);
+    if (titleOverride !== '') this.heading(titleOverride ?? section.title, 2);
     for (const block of section.blocks ?? []) this.block(block);
     if (section.bodyMarkdown) this.markdown(section.bodyMarkdown);
     for (const table of section.tables ?? []) this.table(table.headers, table.rows);
@@ -1181,7 +1186,7 @@ export async function buildAssignmentDocx(
 
   if (options.includeQuestion !== false) {
     doc.heading('Assignment Question', 1);
-    for (const section of subject.questionSections) doc.section(section);
+    for (const section of subject.questionSections) doc.section(section, /^assignment question/i.test(section.title.trim()) ? '' : undefined);
   }
 
   doc.heading('Solution', 1);

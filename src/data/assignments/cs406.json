@@ -1,0 +1,157 @@
+{
+ "code": "CS406",
+ "fullName": "Web Based Database Applications",
+ "assignmentNo": 2,
+ "semester": "Fall 2026",
+ "marks": 20,
+ "dueDate": "29-12-2026",
+ "route": "/assignments/cs406-assignment-2-fall-2026/",
+ "subtitle": "University Workshop Registration form with custom JavaScript validation (single .html file)",
+ "sampleNotice": "SAMPLE NOTICE — PLEASE CUSTOMIZE BEFORE SUBMITTING: This is a sample solution prepared for learning and guidance. Add your own name and student ID, test it yourself, and change the presentation before submitting. Submitting this file exactly as it is, or copying another student's identical submission, can result in zero marks under the assignment instructions. Many variants are available for this assignment; you can use one, but please still edit it a little before submitting.",
+ "questionSections": [
+  {
+   "title": "Assignment Question (as given)",
+   "bodyMarkdown": "Web Based Database Applications (CS406), Assignment # 02, Total marks = 20, Deadline Date: December 29, 2026. Topic Covered: All topics in Week 9-11. You are supposed to submit your assignment in .html format; any other formats like scan images, zip, rar, doc, docx, ppt and bmp etc. will not be accepted. For any query, feel free to email at cs406@vu.edu.pk.",
+   "tables": []
+  },
+  {
+   "title": "Assignment Statement",
+   "bodyMarkdown": "A university is organizing technical workshops for its students. Currently, the registration process is performed manually. The university intends to develop a web-based registration system that allows students to register for their desired workshops.\n\nAs a web developer, you are required to develop an HTML registration form as shown below, and validate the entered information using JavaScript. The html page should only allow submission when all validation requirements are satisfied. Custom error messages should be displayed when any validation fails.\n\nWhat to submit: Submit .html file.",
+   "tables": []
+  },
+  {
+   "title": "Form Shown in the Assignment (image)",
+   "bodyMarkdown": "The image in the question file shows a 'University Workshop Registration' form. Header: 'Complete the form below to register for a technical workshop.' Note: 'All fields marked with an asterisk (*) are required.'\n\nStudent Information: Student Name * (placeholder 'e.g. Ali Ahmed'), Student ID * (placeholder 'BC123456789'), Email Address * (placeholder 'student@example.com'), Contact Number * (placeholder '03001234567'), Degree Program * (Select degree program), Semester * (Select semester).\n\nWorkshop Preferences: Workshop * (Select workshop), Mode of Participation * (Online / On-campus radio buttons), Areas of Interest * ('Select at least one area. You may select multiple options.' — Web Programming, Artificial Intelligence, Database Management, Computer Networks, Cloud Computing, Cybersecurity), terms checkbox 'I accept the terms and conditions of workshop registration. *', and Register / Clear Form buttons.",
+   "tables": []
+  }
+ ],
+ "solutionSections": [
+  {
+   "title": "1. How the Solution Works",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    CS406 Web Based Database Applications — Assignment # 02 (Fall 2026)"
+    },
+    {
+     "type": "para",
+     "text": "One self-contained .html file reproduces the form from the assignment image — same headings, fields, placeholders, options and buttons — with the CSS in a style block and the validation in a script block, so the single file works on its own in any browser. The form uses novalidate so the browser's built-in bubbles never replace the custom messages. On Register, JavaScript checks every rule; if anything fails, submission is blocked, a custom error message appears under each failing field plus a summary at the top, and focus moves to the first problem. Only when all rules pass does the registration succeed and show a confirmation with the student's name, ID, workshop, mode and interests. Clear Form empties the form and removes all messages."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Field",
+      "Validation rule",
+      "Custom error message (example)"
+     ],
+     "rows": [
+      [
+       "Student Name",
+       "Required, at least 3 characters, letters/spaces/dots/hyphens/apostrophes only",
+       "Student Name is required."
+      ],
+      [
+       "Student ID",
+       "Required, two letters + nine digits (BC123456789 format)",
+       "Student ID must be in the format BC123456789 (two letters followed by nine digits)."
+      ],
+      [
+       "Email Address",
+       "Required, valid email format",
+       "Please enter a valid Email Address, for example student@example.com."
+      ],
+      [
+       "Contact Number",
+       "Required, 11 digits starting with 03",
+       "Contact Number must be an 11-digit mobile number starting with 03, for example 03001234567."
+      ],
+      [
+       "Degree Program / Semester / Workshop",
+       "An option must be selected",
+       "Please select your Degree Program."
+      ],
+      [
+       "Mode of Participation",
+       "Online or On-campus must be chosen",
+       "Please select a Mode of Participation (Online or On-campus)."
+      ],
+      [
+       "Areas of Interest",
+       "At least one checkbox selected",
+       "Please select at least one Area of Interest."
+      ],
+      [
+       "Terms and conditions",
+       "Checkbox must be accepted",
+       "You must accept the terms and conditions of workshop registration."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "2. Complete .html File",
+   "blocks": [
+    {
+     "type": "code",
+     "text": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>University Workshop Registration — CS406</title>\n<!--\n  CS406 Web Based Database Applications — Assignment # 02 (Fall 2026)\n  Student Name: {{STUDENT_NAME}}\n  VU Student ID: {{VU_ID}}\n  One .html file only, as required. The form is validated with JavaScript:\n  submission is allowed only when every validation rule is satisfied, and a\n  custom error message is shown under each field that fails.\n-->\n<style>\n  * { box-sizing: border-box; }\n  body {\n    margin: 0;\n    padding: 28px 16px;\n    background: #eef2f7;\n    color: #1d2b3a;\n    font-family: Arial, Helvetica, sans-serif;\n    font-size: 16px;\n    line-height: 1.5;\n  }\n  .card {\n    max-width: 980px;\n    margin: 0 auto;\n    background: #ffffff;\n    border: 1px solid #d7e0ea;\n    border-radius: 14px;\n    overflow: hidden;\n    box-shadow: 0 4px 18px rgba(18, 52, 86, 0.10);\n  }\n  .card-header {\n    background: #123a63;\n    color: #ffffff;\n    padding: 28px 36px;\n  }\n  .card-header h1 { margin: 0 0 8px; font-size: 1.9rem; }\n  .card-header p { margin: 0; color: #d6e4f2; }\n  .card-body { padding: 26px 36px 32px; }\n  .required-note { color: #5b6b7c; font-size: 0.92rem; margin: 0 0 22px; }\n  h2 {\n    color: #123a63;\n    font-size: 1.35rem;\n    margin: 26px 0 18px;\n    padding-bottom: 10px;\n    border-bottom: 1px solid #d7e0ea;\n  }\n  h2:first-of-type { margin-top: 0; }\n  .grid {\n    display: grid;\n    grid-template-columns: 1fr 1fr;\n    gap: 18px 28px;\n  }\n  .field { margin-bottom: 4px; }\n  .field.full { grid-column: 1 / -1; }\n  label, .group-label {\n    display: block;\n    font-weight: bold;\n    margin-bottom: 8px;\n    color: #16283c;\n  }\n  .asterisk { color: #c0392b; }\n  input[type=\"text\"], input[type=\"email\"], input[type=\"tel\"], select {\n    width: 100%;\n    padding: 12px 14px;\n    border: 1px solid #9fb2c6;\n    border-radius: 8px;\n    font-size: 1rem;\n    background: #ffffff;\n    color: #16283c;\n  }\n  input:focus, select:focus {\n    outline: 2px solid #2b6cb0;\n    outline-offset: 1px;\n    border-color: #2b6cb0;\n  }\n  .hint { color: #5b6b7c; font-size: 0.92rem; margin: -2px 0 12px; }\n  .choices { display: flex; flex-wrap: wrap; gap: 12px 34px; }\n  .choices label, .interest-grid label, .terms label {\n    font-weight: normal;\n    display: flex;\n    align-items: center;\n    gap: 9px;\n    margin-bottom: 10px;\n    cursor: pointer;\n  }\n  .interest-grid {\n    display: grid;\n    grid-template-columns: 1fr 1fr;\n    gap: 2px 28px;\n  }\n  input[type=\"radio\"], input[type=\"checkbox\"] {\n    width: 17px; height: 17px; accent-color: #123a63; flex: none;\n  }\n  .terms { margin-top: 20px; }\n  .error {\n    display: none;\n    color: #b42318;\n    font-size: 0.92rem;\n    margin-top: 6px;\n  }\n  .error.visible { display: block; }\n  .invalid { border-color: #b42318 !important; }\n  .summary {\n    display: none;\n    border: 1px solid #b42318;\n    background: #fdf1f0;\n    color: #7a1d15;\n    border-radius: 8px;\n    padding: 14px 18px;\n    margin-bottom: 22px;\n  }\n  .summary.visible { display: block; }\n  .success {\n    display: none;\n    border: 1px solid #1e7d46;\n    background: #eefaf2;\n    color: #14532d;\n    border-radius: 8px;\n    padding: 16px 18px;\n    margin-top: 24px;\n  }\n  .success.visible { display: block; }\n  .actions {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 14px;\n    margin-top: 28px;\n    padding-top: 22px;\n    border-top: 1px solid #d7e0ea;\n  }\n  button {\n    padding: 13px 28px;\n    border-radius: 8px;\n    font-size: 1rem;\n    font-weight: bold;\n    cursor: pointer;\n    transition: background-color 0.2s ease;\n  }\n  .btn-register { background: #123a63; color: #ffffff; border: 1px solid #123a63; }\n  .btn-register:hover { background: #1c4f84; }\n  .btn-clear { background: #ffffff; color: #123a63; border: 1px solid #9fb2c6; }\n  .btn-clear:hover { background: #eef2f7; }\n  @media (max-width: 700px) {\n    body { padding: 14px 10px; font-size: 15px; }\n    .card-header { padding: 22px 20px; }\n    .card-header h1 { font-size: 1.45rem; }\n    .card-body { padding: 20px; }\n    .grid, .interest-grid { grid-template-columns: 1fr; }\n    .actions button { flex: 1 1 100%; }\n  }\n</style>\n</head>\n<body>\n<main class=\"card\">\n  <header class=\"card-header\">\n    <h1>University Workshop Registration</h1>\n    <p>Complete the form below to register for a technical workshop.</p>\n  </header>\n\n  <div class=\"card-body\">\n    <p class=\"required-note\">All fields marked with an asterisk (*) are required.</p>\n\n    <div id=\"errorSummary\" class=\"summary\" role=\"alert\"></div>\n\n    <!-- novalidate: validation is done by the custom JavaScript below,\n         so the browser's built-in bubbles do not replace our messages. -->\n    <form id=\"registrationForm\" novalidate>\n      <h2>Student Information</h2>\n\n      <div class=\"grid\">\n        <div class=\"field\">\n          <label for=\"studentName\">Student Name <span class=\"asterisk\">*</span></label>\n          <input type=\"text\" id=\"studentName\" name=\"studentName\"\n                 placeholder=\"e.g. Ali Ahmed\" autocomplete=\"name\"\n                 aria-describedby=\"studentNameError\">\n          <span class=\"error\" id=\"studentNameError\"></span>\n        </div>\n\n        <div class=\"field\">\n          <label for=\"studentId\">Student ID <span class=\"asterisk\">*</span></label>\n          <input type=\"text\" id=\"studentId\" name=\"studentId\"\n                 placeholder=\"BC123456789\" aria-describedby=\"studentIdError\">\n          <span class=\"error\" id=\"studentIdError\"></span>\n        </div>\n\n        <div class=\"field\">\n          <label for=\"email\">Email Address <span class=\"asterisk\">*</span></label>\n          <input type=\"email\" id=\"email\" name=\"email\"\n                 placeholder=\"student@example.com\" autocomplete=\"email\"\n                 aria-describedby=\"emailError\">\n          <span class=\"error\" id=\"emailError\"></span>\n        </div>\n\n        <div class=\"field\">\n          <label for=\"contactNumber\">Contact Number <span class=\"asterisk\">*</span></label>\n          <input type=\"tel\" id=\"contactNumber\" name=\"contactNumber\"\n                 placeholder=\"03001234567\" autocomplete=\"tel\"\n                 aria-describedby=\"contactNumberError\">\n          <span class=\"error\" id=\"contactNumberError\"></span>\n        </div>\n\n        <div class=\"field\">\n          <label for=\"degreeProgram\">Degree Program <span class=\"asterisk\">*</span></label>\n          <select id=\"degreeProgram\" name=\"degreeProgram\" aria-describedby=\"degreeProgramError\">\n            <option value=\"\">Select degree program</option>\n            <option value=\"BS Computer Science\">BS Computer Science</option>\n            <option value=\"BS Software Engineering\">BS Software Engineering</option>\n            <option value=\"BS Information Technology\">BS Information Technology</option>\n            <option value=\"BS Data Science\">BS Data Science</option>\n            <option value=\"MCS\">MCS</option>\n            <option value=\"MS Computer Science\">MS Computer Science</option>\n          </select>\n          <span class=\"error\" id=\"degreeProgramError\"></span>\n        </div>\n\n        <div class=\"field\">\n          <label for=\"semester\">Semester <span class=\"asterisk\">*</span></label>\n          <select id=\"semester\" name=\"semester\" aria-describedby=\"semesterError\">\n            <option value=\"\">Select semester</option>\n            <option value=\"1\">Semester 1</option>\n            <option value=\"2\">Semester 2</option>\n            <option value=\"3\">Semester 3</option>\n            <option value=\"4\">Semester 4</option>\n            <option value=\"5\">Semester 5</option>\n            <option value=\"6\">Semester 6</option>\n            <option value=\"7\">Semester 7</option>\n            <option value=\"8\">Semester 8</option>\n          </select>\n          <span class=\"error\" id=\"semesterError\"></span>\n        </div>\n      </div>\n\n      <h2>Workshop Preferences</h2>\n\n      <div class=\"field\">\n        <label for=\"workshop\">Workshop <span class=\"asterisk\">*</span></label>\n        <select id=\"workshop\" name=\"workshop\" aria-describedby=\"workshopError\">\n          <option value=\"\">Select workshop</option>\n          <option value=\"Web Programming\">Web Programming</option>\n          <option value=\"Artificial Intelligence\">Artificial Intelligence</option>\n          <option value=\"Database Management\">Database Management</option>\n          <option value=\"Computer Networks\">Computer Networks</option>\n          <option value=\"Cloud Computing\">Cloud Computing</option>\n          <option value=\"Cybersecurity\">Cybersecurity</option>\n        </select>\n        <span class=\"error\" id=\"workshopError\"></span>\n      </div>\n\n      <div class=\"field\" style=\"margin-top:18px;\">\n        <span class=\"group-label\">Mode of Participation <span class=\"asterisk\">*</span></span>\n        <div class=\"choices\">\n          <label><input type=\"radio\" name=\"mode\" value=\"Online\"> Online</label>\n          <label><input type=\"radio\" name=\"mode\" value=\"On-campus\"> On-campus</label>\n        </div>\n        <span class=\"error\" id=\"modeError\"></span>\n      </div>\n\n      <div class=\"field\" style=\"margin-top:18px;\">\n        <span class=\"group-label\">Areas of Interest <span class=\"asterisk\">*</span></span>\n        <p class=\"hint\">Select at least one area. You may select multiple options.</p>\n        <div class=\"interest-grid\">\n          <label><input type=\"checkbox\" name=\"interests\" value=\"Web Programming\"> Web Programming</label>\n          <label><input type=\"checkbox\" name=\"interests\" value=\"Artificial Intelligence\"> Artificial Intelligence</label>\n          <label><input type=\"checkbox\" name=\"interests\" value=\"Database Management\"> Database Management</label>\n          <label><input type=\"checkbox\" name=\"interests\" value=\"Computer Networks\"> Computer Networks</label>\n          <label><input type=\"checkbox\" name=\"interests\" value=\"Cloud Computing\"> Cloud Computing</label>\n          <label><input type=\"checkbox\" name=\"interests\" value=\"Cybersecurity\"> Cybersecurity</label>\n        </div>\n        <span class=\"error\" id=\"interestsError\"></span>\n      </div>\n\n      <div class=\"terms\">\n        <label>\n          <input type=\"checkbox\" id=\"terms\" name=\"terms\">\n          <span>I accept the terms and conditions of workshop registration.\n            <span class=\"asterisk\">*</span></span>\n        </label>\n        <span class=\"error\" id=\"termsError\"></span>\n      </div>\n\n      <div class=\"actions\">\n        <button type=\"submit\" class=\"btn-register\">Register</button>\n        <button type=\"button\" class=\"btn-clear\" id=\"clearButton\">Clear Form</button>\n      </div>\n\n      <div id=\"successMessage\" class=\"success\" role=\"status\"></div>\n    </form>\n  </div>\n</main>\n\n<script>\n\"use strict\";\n\n/* ------------------------------------------------------------------ *\n * Validation rules. Each function returns \"\" when the value is valid,\n * or the custom error message to display when it is not.\n * ------------------------------------------------------------------ */\nvar validators = {\n  studentName: function (value) {\n    value = (value || \"\").trim();\n    if (value === \"\") return \"Student Name is required.\";\n    if (value.length < 3) return \"Student Name must be at least 3 characters long.\";\n    if (!/^[A-Za-z]+(?:[ .'-][A-Za-z]+)*$/.test(value)) {\n      return \"Student Name may contain letters, spaces, dots, hyphens and apostrophes only.\";\n    }\n    return \"\";\n  },\n  studentId: function (value) {\n    value = (value || \"\").trim().toUpperCase();\n    if (value === \"\") return \"Student ID is required.\";\n    if (!/^[A-Z]{2}\\d{9}$/.test(value)) {\n      return \"Student ID must be in the format BC123456789 (two letters followed by nine digits).\";\n    }\n    return \"\";\n  },\n  email: function (value) {\n    value = (value || \"\").trim();\n    if (value === \"\") return \"Email Address is required.\";\n    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(value)) {\n      return \"Please enter a valid Email Address, for example student@example.com.\";\n    }\n    return \"\";\n  },\n  contactNumber: function (value) {\n    value = (value || \"\").replace(/[\\s-]/g, \"\");\n    if (value === \"\") return \"Contact Number is required.\";\n    if (!/^03\\d{9}$/.test(value)) {\n      return \"Contact Number must be an 11-digit mobile number starting with 03, for example 03001234567.\";\n    }\n    return \"\";\n  },\n  degreeProgram: function (value) {\n    return value ? \"\" : \"Please select your Degree Program.\";\n  },\n  semester: function (value) {\n    return value ? \"\" : \"Please select your Semester.\";\n  },\n  workshop: function (value) {\n    return value ? \"\" : \"Please select a Workshop.\";\n  },\n  mode: function (value) {\n    return value ? \"\" : \"Please select a Mode of Participation (Online or On-campus).\";\n  },\n  interests: function (values) {\n    return (values && values.length > 0)\n      ? \"\"\n      : \"Please select at least one Area of Interest.\";\n  },\n  terms: function (checked) {\n    return checked\n      ? \"\"\n      : \"You must accept the terms and conditions of workshop registration.\";\n  }\n};\n\n/* Validate a whole set of values at once.\n   Returns an object of field -> error message (empty when all valid). */\nfunction validateRegistration(data) {\n  var errors = {};\n  var checks = {\n    studentName: validators.studentName(data.studentName),\n    studentId: validators.studentId(data.studentId),\n    email: validators.email(data.email),\n    contactNumber: validators.contactNumber(data.contactNumber),\n    degreeProgram: validators.degreeProgram(data.degreeProgram),\n    semester: validators.semester(data.semester),\n    workshop: validators.workshop(data.workshop),\n    mode: validators.mode(data.mode),\n    interests: validators.interests(data.interests),\n    terms: validators.terms(data.terms)\n  };\n  Object.keys(checks).forEach(function (field) {\n    if (checks[field]) errors[field] = checks[field];\n  });\n  return errors;\n}\n\nif (typeof module !== \"undefined\" && module.exports) {\n  module.exports = { validators: validators, validateRegistration: validateRegistration };\n}\n\n/* ------------------------------------------------------------------ *\n * Page wiring (browser only)\n * ------------------------------------------------------------------ */\nif (typeof document !== \"undefined\") {\n  var form = document.getElementById(\"registrationForm\");\n  var summary = document.getElementById(\"errorSummary\");\n  var success = document.getElementById(\"successMessage\");\n\n  function readForm() {\n    var mode = form.querySelector('input[name=\"mode\"]:checked');\n    var interests = Array.prototype.map.call(\n      form.querySelectorAll('input[name=\"interests\"]:checked'),\n      function (box) { return box.value; }\n    );\n    return {\n      studentName: document.getElementById(\"studentName\").value,\n      studentId: document.getElementById(\"studentId\").value,\n      email: document.getElementById(\"email\").value,\n      contactNumber: document.getElementById(\"contactNumber\").value,\n      degreeProgram: document.getElementById(\"degreeProgram\").value,\n      semester: document.getElementById(\"semester\").value,\n      workshop: document.getElementById(\"workshop\").value,\n      mode: mode ? mode.value : \"\",\n      interests: interests,\n      terms: document.getElementById(\"terms\").checked\n    };\n  }\n\n  function showErrors(errors) {\n    [\"studentName\", \"studentId\", \"email\", \"contactNumber\", \"degreeProgram\",\n     \"semester\", \"workshop\", \"mode\", \"interests\", \"terms\"].forEach(function (field) {\n      var box = document.getElementById(field + \"Error\");\n      var input = document.getElementById(field);\n      if (errors[field]) {\n        box.textContent = errors[field];\n        box.classList.add(\"visible\");\n        if (input) input.classList.add(\"invalid\");\n      } else {\n        box.textContent = \"\";\n        box.classList.remove(\"visible\");\n        if (input) input.classList.remove(\"invalid\");\n      }\n    });\n  }\n\n  function clearMessages() {\n    showErrors({});\n    summary.textContent = \"\";\n    summary.classList.remove(\"visible\");\n    success.textContent = \"\";\n    success.classList.remove(\"visible\");\n  }\n\n  form.addEventListener(\"submit\", function (event) {\n    event.preventDefault(); // submission is allowed only when all rules pass\n    var data = readForm();\n    var errors = validateRegistration(data);\n    var fields = Object.keys(errors);\n\n    if (fields.length > 0) {\n      showErrors(errors);\n      success.classList.remove(\"visible\");\n      summary.textContent = \"Please correct the following \" + fields.length +\n        (fields.length === 1 ? \" error\" : \" errors\") +\n        \" before registering: \" +\n        fields.map(function (f) { return errors[f]; }).join(\" \");\n      summary.classList.add(\"visible\");\n      var first = document.getElementById(fields[0]) ||\n        form.querySelector('input[name=\"' + fields[0] + '\"]');\n      if (first) first.focus();\n      return;\n    }\n\n    clearMessages();\n    success.textContent = \"Registration successful. Thank you, \" +\n      data.studentName.trim() + \" (\" + data.studentId.trim().toUpperCase() +\n      \"). You are registered for the \" + data.workshop + \" workshop (\" +\n      data.mode + \"). Areas of interest: \" + data.interests.join(\", \") + \".\";\n    success.classList.add(\"visible\");\n  });\n\n  document.getElementById(\"clearButton\").addEventListener(\"click\", function () {\n    form.reset();\n    clearMessages();\n    document.getElementById(\"studentName\").focus();\n  });\n\n  // Clear a field's error as soon as the student starts correcting it.\n  form.addEventListener(\"input\", function (event) {\n    var id = event.target.id || event.target.name;\n    var box = document.getElementById(id + \"Error\");\n    if (box) { box.textContent = \"\"; box.classList.remove(\"visible\"); }\n    if (event.target.classList) event.target.classList.remove(\"invalid\");\n  });\n  form.addEventListener(\"change\", function (event) {\n    var id = event.target.id || event.target.name;\n    var box = document.getElementById(id + \"Error\");\n    if (box) { box.textContent = \"\"; box.classList.remove(\"visible\"); }\n  });\n}\n</script>\n</body>\n</html>\n"
+    }
+   ]
+  },
+  {
+   "title": "3. Test It Yourself",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      "Open the .html file in a browser and click Register with everything empty: every field must show its own custom error and nothing must submit.",
+      "Fill valid data (for example Ali Ahmed, BC123456789, student@example.com, 03001234567, a degree program, semester and workshop, Online, at least one interest, terms accepted) and click Register: the green success message must appear.",
+      "Break one rule at a time — short ID, bad email, 10-digit contact number, no interest, terms unchecked — and confirm only that field's message appears.",
+      "Click Clear Form: all values and messages must disappear.",
+      "Check the layout at phone width: fields stack in one column."
+     ]
+    }
+   ]
+  }
+ ],
+ "keyAnswers": {
+  "submission": "One .html file only (zip/rar/docx etc. not accepted), by December 29, 2026",
+  "validation": "JavaScript blocks submission until all rules pass; custom error message under each failing field",
+  "fields": "Student Name, Student ID, Email Address, Contact Number, Degree Program, Semester, Workshop, Mode of Participation (Online/On-campus), Areas of Interest (at least one of six), terms acceptance"
+ },
+ "checklist": [
+  "Replace {{STUDENT_NAME}} and {{VU_ID}} in the file comment with your own name and student ID, and customize the presentation — an identical copy can receive zero marks.",
+  "Open the file in a browser and test empty, invalid and fully valid submissions before uploading.",
+  "Upload only the single .html file on the LMS before December 29, 2026 — do not zip it."
+ ],
+ "variants": [
+  "Navy Classic",
+  "Slate Formal",
+  "Teal Modern",
+  "Maroon Academic",
+  "Forest Clean",
+  "Indigo Banner",
+  "Charcoal Minimal",
+  "Burgundy Serif",
+  "Ocean Light",
+  "Plum Elegant",
+  "Graphite Plain",
+  "Royal Blue",
+  "Emerald Fresh",
+  "Crimson Formal",
+  "Midnight Calm"
+ ],
+ "interactive": {
+  "type": "guidance-checklist",
+  "items": [
+   "Empty submit shows a custom error under every field",
+   "Valid data shows the success message",
+   "Bad Student ID / email / contact number blocked",
+   "No area of interest blocked",
+   "Terms unchecked blocked",
+   "Clear Form resets values and messages",
+   "Phone-width layout checked"
+  ]
+ }
+}

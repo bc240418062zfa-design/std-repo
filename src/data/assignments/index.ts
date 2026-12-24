@@ -17,6 +17,15 @@ import zoo513p from './zoo513p.json';
 import cs202 from './cs202.json';
 import cs403 from './cs403.json';
 import cs504 from './cs504.json';
+import cs304 from './cs304.json';
+import cs407 from './cs407.json';
+import cs508 from './cs508.json';
+import cs627 from './cs627.json';
+import cs205 from './cs205.json';
+import cs304p from './cs304p.json';
+import cs406 from './cs406.json';
+import pak522 from './pak522.json';
+import cs521 from './cs521.json';
 
 export type AssignmentBlock =
   | { type: 'para'; text: string }
@@ -135,7 +144,7 @@ function normalise(raw: RawAssignment): AssignmentSubject {
 }
 
 const RAW: RawAssignment[] = [
-  cs614, cs502, cs601, cs403p, cs301, cs625, cs615, cs605, cs636, zoo513p, cs202, cs403, cs504,
+  cs614, cs502, cs601, cs403p, cs301, cs625, cs615, cs605, cs636, zoo513p, cs202, cs403, cs504, cs304, cs407, cs508, cs627, cs205, cs304p, cs406, pak522, cs521,
 ] as unknown as RawAssignment[];
 
 /** All studio subjects, sorted by due date, then subject code. */
@@ -162,6 +171,8 @@ export function variantDisplayName(variant: string, code?: string): string {
   name = name
     .replace(/^assignment\s*2[-_\s]*/i, '')
     .replace(/^sample[-_\s]*/i, '')
+    .replace(/^variant[-_\s]*\d+[-_\s]*/i, '')
+    .replace(/^\d+[-_\s]*/, '')
     .replace(/[-_]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
