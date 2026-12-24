@@ -164,15 +164,6 @@
      ]
     }
    ]
-  },
-  {
-   "title": "4. Conclusion",
-   "blocks": [
-    {
-     "type": "para",
-     "text": "The set evenNumbers is defined compactly in VDM-SL by comprehension over the subrange {2, ..., 20} with the predicate x mod 2 = 0, giving {2, 4, 6, 8, 10, 12, 14, 16, 18, 20}. For A = {<JAN>, <MAR>, <MAY>, <JUL>} and B = {<MAR>, <APR>, <JUL>, <AUG>}, the union has six elements, the intersection is {<MAR>, <JUL>}, and A \\ B is {<JAN>, <MAY>}. For S1, S2 and S3, the membership statements are TRUE then FALSE (a is in S1, but d is in S2 so 'd is not in S2' is false) and both subset statements are TRUE, with the refinement that S1 equals S3 and is therefore a subset but not a proper subset of it. Prepared by {{STUDENT_NAME}} ({{VU_ID}})."
-    }
-   ]
   }
  ],
  "keyAnswers": {

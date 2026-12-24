@@ -1,0 +1,139 @@
+{
+ "code": "PAK522",
+ "fullName": "Ideology and Constitution of Pakistan",
+ "assignmentNo": 2,
+ "semester": "Fall 2026",
+ "marks": 10,
+ "dueDate": "30-Dec-2026",
+ "route": "/assignments/pak522-assignment-2-fall-2026/",
+ "subtitle": "Women and students in the Pakistan Movement, 1940-1947: an evaluation",
+ "sampleNotice": "SAMPLE NOTICE — PLEASE CUSTOMIZE BEFORE SUBMITTING: This is a sample solution prepared for learning and guidance. Rewrite it in your own words, add your own name and student ID, and change the presentation before submitting. Submitting this exactly as it is, or copying another student's identical submission, can result in zero marks under the assignment instructions. INLINE SUBMISSION: this assignment is inline — the solution must be typed directly in the LMS answer box. Do not upload a file for it, and do not copy-paste; write the answer yourself in the LMS, using this sample only to understand the structure and arguments. Many variants are available for this assignment; you can use one, but please still edit it a little before submitting.",
+ "questionSections": [
+  {
+   "title": "Assignment Question (as given)",
+   "bodyMarkdown": "Assignment No. 2, Pak-522, Fall 2026, Total Marks: 10, Due Date: December 30, 2026. Objectives: to assess students' knowledge of the subject and to motivate them towards conceptual knowledge and practical application of the subject. It is an inline assignment; students must write the solution directly on the LMS. Copy-pasting is not allowed to avoid plagiarism. No assignment will be accepted via e-mail. A 24-hour extra/grace period after the due date is usually available for emergencies only.",
+   "tables": []
+  },
+  {
+   "title": "Question (10 Marks)",
+   "bodyMarkdown": "Evaluate the contributions of women and students to the Pakistan Movement between 1940 and 1947.",
+   "tables": []
+  }
+ ],
+ "solutionSections": [
+  {
+   "title": "1. Introduction",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    PAK522 Ideology and Constitution of Pakistan — Assignment No. 2 (Fall 2026)"
+    },
+    {
+     "type": "para",
+     "text": "Between the Lahore Resolution of 23 March 1940 and the creation of Pakistan on 14 August 1947, the demand for a separate Muslim homeland changed from a resolution passed by a political party into a mass movement. That transformation could not have been achieved by leaders alone. Two groups who held no formal power — women, who were largely excluded from public life by custom, and students, who were too young to vote or hold office — supplied much of the movement's energy, organisation and moral force. Their contribution is best evaluated not as decoration around the main story but as one of the reasons the Muslim League could claim, by 1945-46, to speak for the Muslims of India as a whole."
+    }
+   ]
+  },
+  {
+   "title": "2. Contributions of Women",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "First, women gave the movement respected public leadership. Fatima Jinnah stood beside her brother Muhammad Ali Jinnah throughout these years, addressed women's meetings and became a symbol that the cause was a family and national duty, not merely party politics. Begum Ra'ana Liaquat Ali Khan organised Muslim women for political and welfare work, while leaders such as Begum Jahanara Shahnawaz and Shaista Ikramullah carried the Muslim League's case into legislatures, conferences and print. Their presence answered the Congress claim that the League represented only a narrow elite."
+    },
+    {
+     "type": "para",
+     "text": "Second, women built the movement's grassroots organisation. Women's committees and sub-committees of the Muslim League held meetings in homes and mohallas, enrolled members, collected funds, and carried the Pakistan message to women who could not attend public rallies. This mattered electorally: although the franchise was limited, women voters and, still more, women's influence within families helped produce the Muslim League's sweeping success in the elections of 1945-46, which Jinnah used as proof that Muslims wanted Pakistan."
+    },
+    {
+     "type": "para",
+     "text": "Third, women moved from persuasion to sacrifice. In the Punjab civil disobedience movement of early 1947, women joined processions, courted arrest and faced police action alongside men; during the violence and migration that accompanied Partition, women organised relief, shelter and medical help for refugees. A movement whose women were willing to be arrested for it could no longer be dismissed as a bargaining tactic."
+    }
+   ]
+  },
+  {
+   "title": "3. Contributions of Students",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Students supplied the movement's most mobile and tireless workers. Through the All India Muslim Students Federation and provincial bodies such as the Punjab Muslim Students Federation, students at Aligarh, Lahore, Dhaka and other centres debated, published and propagated the idea of Pakistan, turning the Lahore Resolution into a slogan understood in hostels, colleges and small towns. Their conferences and study circles trained a generation of organisers who later staffed the new state."
+    },
+    {
+     "type": "para",
+     "text": "Their decisive practical contribution came in the elections of 1945-46 and the referendums of 1947. Students travelled to villages, explained the League's programme, countered rival propaganda and brought voters to the polls; in the North-West Frontier Province and Sylhet referendums, student campaigners worked for a vote in favour of Pakistan. Because students could go where senior leaders could not, and spoke the language of the young, they converted sympathy into votes — the currency in which the British and Congress finally had to settle."
+    },
+    {
+     "type": "para",
+     "text": "Students also kept the movement disciplined and visible. They volunteered at League sessions, managed crowds and processions, and maintained pressure during negotiations such as the Simla Conference and the Cabinet Mission, reminding all parties that Muslim youth would not accept a settlement that buried the Pakistan demand."
+    }
+   ]
+  },
+  {
+   "title": "4. Evaluation",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Weighed together, these contributions were substantial but not unlimited. Their strength was legitimacy and mobilisation: women proved the movement reached into the home, and students proved it commanded the future; together they helped turn the League's claim into the demonstrated electoral verdict of 1945-46. Their limits were real. Participation was strongest among urban, educated families; the franchise itself excluded most Indians; and final decisions still rested with the League leadership, Congress and the British government. Women and students did not by themselves create Pakistan — but without them, the demand might have remained an elite resolution instead of becoming a people's movement, and the elections that made Pakistan unavoidable might not have been won so decisively."
+    }
+   ]
+  },
+  {
+   "title": "5. Conclusion",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Between 1940 and 1947, women contributed leadership, organisation, funds, votes and, in 1947, open sacrifice, while students contributed propaganda, electioneering and disciplined volunteer force. Evaluated fairly, they were not auxiliaries to the Pakistan Movement but among its principal makers: they carried the idea of Pakistan from the conference hall to the home and the village, and that is why, when the final decision came, it could be presented — truthfully — as the will of a nation."
+    }
+   ]
+  }
+ ],
+ "keyAnswers": {
+  "women": "Public leadership (Fatima Jinnah, Begum Ra'ana Liaquat Ali Khan, Begum Jahanara Shahnawaz, Shaista Ikramullah); grassroots organisation through League women's committees, membership and fundraising; voter and family mobilisation behind the 1945-46 election success; processions, arrests in the Punjab civil disobedience of 1947 and refugee relief at Partition.",
+  "students": "Propagation of the Pakistan idea through the All India Muslim Students Federation and provincial student federations; village-level electioneering in 1945-46 and campaigning in the NWFP and Sylhet referendums of 1947; disciplined volunteering and pressure during negotiations.",
+  "evaluation": "Decisive for legitimacy and mobilisation — they turned an elite resolution into a mass movement and helped win the 1945-46 verdict — but participation was mainly urban and educated, the franchise was limited, and final decisions rested with the League leadership, Congress and the British."
+ },
+ "checklist": [
+  "INLINE ONLY: type your answer directly in the LMS answer box before 30th December 2026 — do not upload a file, do not e-mail it, and do not copy-paste; the instructions state copy-pasting is not allowed.",
+  "Use {{STUDENT_NAME}} and {{VU_ID}} only as placeholders for your own name and ID if the LMS box asks for them; write the answer in your own words, since copied work receives zero marks.",
+  "Evaluate, do not only describe: cover women's and students' contributions across 1940-1947 and end with a judgement that also notes their limits.",
+  "Treat the 24-hour grace period as emergency-only and aim to submit by the due date."
+ ],
+ "variants": [
+  "Navy Classic",
+  "Slate Formal",
+  "Teal Modern",
+  "Maroon Academic",
+  "Forest Clean",
+  "Indigo Banner",
+  "Charcoal Minimal",
+  "Burgundy Serif",
+  "Ocean Light",
+  "Plum Elegant",
+  "Graphite Plain",
+  "Royal Blue",
+  "Emerald Fresh",
+  "Crimson Formal",
+  "Midnight Calm"
+ ],
+ "interactive": {
+  "type": "contribution-timeline",
+  "items": [
+   {
+    "period": "1940",
+    "detail": "Lahore Resolution: women and student organisations take up the Pakistan demand."
+   },
+   {
+    "period": "1940-45",
+    "detail": "Women's committees organise, enrol members and raise funds; student federations propagate the idea in colleges and towns."
+   },
+   {
+    "period": "1945-46",
+    "detail": "Elections: women mobilise voters and families; students campaign village to village for the Muslim League."
+   },
+   {
+    "period": "1947",
+    "detail": "Punjab civil disobedience, NWFP and Sylhet referendums, then Partition relief work — sacrifice alongside persuasion."
+   }
+  ]
+ }
+}

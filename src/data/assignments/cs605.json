@@ -120,15 +120,6 @@
      "text": "Implemented in proportion to this project, SQA would mean: (1) defining quality criteria from the scenario itself — secure Customer and Admin login, English-language login/profile management, correct stock items, and orders stored with correct number of items and category; (2) reviewing the design and the module interfaces, especially where the Admin's inputs pass to the other interface module; (3) planned testing of login/profile flows for both users, stock management by the Admin, order placement and storage, and billing against the stored order; (4) recording defects, fixing them, and re-verifying the fixes; and (5) a final pre-release check that every criterion is met before the website goes online, with the same checks repeated whenever items, categories or modules change. This is the implementation side of the assignment objectives: SQA methods applied to a real, if small, system."
     }
    ]
-  },
-  {
-   "title": "5. Conclusion",
-   "blocks": [
-    {
-     "type": "para",
-     "text": "Software Quality Assurance is necessary for the Copy Pencil website. It protects secure login, profiles, stock, orders and billing (Reason 1), and it verifies that the collaborating modules work together correctly before real customers depend on them online (Reason 2). Its five advantages — early and cheaper defect detection, higher reliability and correctness, better security, improved usability and customer satisfaction, and reduced rework, risk and maintenance cost — directly serve the shop's aim of maintaining stock accurately and receiving customer orders in a timely manner."
-    }
-   ]
   }
  ],
  "keyAnswers": {

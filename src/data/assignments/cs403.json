@@ -503,15 +503,6 @@
           "text": "SQL Server returns AVG over a DECIMAL(10,2) column with extra decimal places, as shown above; rounded to two decimal places the averages are 70000.00, 60000.00, 70000.00 and 65000.00. All four departments appear because every DepartmentID (10, 20, 30 and 40) has employees in the 25-row table: GROUP BY over Employees forms one group for each DepartmentID value that actually occurs in Employees. Screenshot (d) — 7 marks: show this query in SQL Server together with its 4-row result grid on the 25-row table."
         }
       ]
-    },
-    {
-      "title": "5. Conclusion",
-      "blocks": [
-        {
-          "type": "para",
-          "text": "The Departments and Employees tables implement the scenario faithfully in the database [{{STUDENT_NAME}}] (named after the student, as the question requires): primary keys identify each department and employee, the NOT NULL foreign key guarantees that every employee belongs to exactly one existing department while a department may hold many employees, UNIQUE, CHECK and DEFAULT constraints encode the remaining business rules inside the database, and the Employees table holds exactly 25 entries including {{STUDENT_NAME}} (EmployeeID {{VU_ID_LAST4}}). The two aggregate queries answer the HR reporting needs on that 25-row table: COUNT(*) with MAX(Salary) gives TotalEmployees = 25 and HighestSalary = 82000.00, and GROUP BY DepartmentID with COUNT(*) and AVG(Salary) gives 6 employees averaging 70000.00 in DepartmentID 10, 6 averaging 60000.00 in DepartmentID 20, 6 averaging 70000.00 in DepartmentID 30 and 7 averaging 65000.00 in DepartmentID 40. Prepared by {{STUDENT_NAME}} ({{VU_ID}})."
-        }
-      ]
     }
   ],
   "keyAnswers": {

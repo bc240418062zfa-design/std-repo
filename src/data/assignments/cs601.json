@@ -209,19 +209,6 @@
      "text": "Meaning: The received word differs from the valid codeword in 4 bit positions (positions 1, 2, 4 and 5; only position 3 is the same). A Hamming distance greater than zero means the received word is not the valid codeword, so an error is detected: the data was changed during transmission. The distance tells us how many bit positions differ; by itself it detects the error but does not say which original valid codeword was sent."
     }
    ]
-  },
-  {
-   "title": "4. Conclusion",
-   "blocks": [
-    {
-     "type": "para",
-     "text": "In Question 1, propagation behaviour and range identify each wave type uniquely: AM for large-area ground-wave coverage, FM for medium-area line-of-sight coverage, PM for the phase/timing (\"changes in time\") short-range high-precision row, Wi-Fi for microwave coverage of about 30-100 meters, and Bluetooth for microwave coverage of about 10 meters. In Question 2, XOR of the valid codeword 11110 and the received word 00101 gives 11011, which contains four 1s, so the Hamming distance is 4 and an error in the received word is detected."
-    },
-    {
-     "type": "para",
-     "text": "Integrity note: This sample was prepared as a study aid. The submitted assignment should be written in the student's own words and presentation."
-    }
-   ]
   }
  ],
  "keyAnswers": {

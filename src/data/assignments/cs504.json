@@ -212,15 +212,6 @@
           "text": "Step by step: (1) Place User at the top centre and Citizen, MunicipalOfficer and Administrator in a row beneath it; connect each of the three to User with a solid line ending in a hollow triangular arrowhead at User. (2) Place Complaint in the centre, Department on its left and ComplaintCategory on its right. (3) Connect Citizen to Complaint labelled 'submits' with 1 at the Citizen end and 0..* at the Complaint end; connect MunicipalOfficer to Complaint labelled 'handles' with 0..1 at the MunicipalOfficer end (a complaint has no officer before assignment) and 0..* at the Complaint end; connect Administrator to Complaint labelled 'maintains' (1 to 0..*); connect Department to Complaint labelled 'responsible for' with 0..1 at the Department end and 0..* at the Complaint end. (4) Connect Department to MunicipalOfficer with a hollow diamond touching Department, 1 at Department and 1..* at MunicipalOfficer, labelled 'has' — this is the aggregation. (5) Connect ComplaintCategory to Complaint with a plain line (association, no diamond), 1 at ComplaintCategory and 0..* at Complaint, labelled 'classifies'. (6) Place StatusUpdate below Complaint and connect it to Complaint with a filled diamond touching Complaint, 1 at Complaint and 1..* at StatusUpdate, labelled 'has history' — this is the composition. (7) In every class box write the attributes and operations from Section 2 with their +, - and # modifiers, keeping the three compartments separated by horizontal lines. (8) Export/screenshot your finished diagram from the UML tool and paste that image into the placeholder box in Section 4; never paste the code-drawn reference image as your own diagram."
         }
       ]
-    },
-    {
-      "title": "6. Conclusion",
-      "blocks": [
-        {
-          "type": "para",
-          "text": "The class diagram models the Municipal Complaint Management System as described: citizens submit categorized complaints, the concerned department's officer investigates and resolves them while updating their status, and the administrator maintains the records and history for reporting and monitoring. Correct access modifiers protect internal data, multiplicities state how many objects may be linked (including 0..1 for a complaint not yet assigned to an officer or department), and association, aggregation and composition are each used only where their meaning fits — plain working/labelling links, the weak whole–part grouping of officers in a department, and strong whole–part ownership of the status history respectively. The submitted Word document must contain the student's own diagram exported from a UML tool, pasted into the placeholder box in Section 4."
-        }
-      ]
     }
   ],
   "keyAnswers": {

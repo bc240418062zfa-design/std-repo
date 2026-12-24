@@ -1,0 +1,177 @@
+{
+ "code": "CS627",
+ "fullName": "Cyber Security",
+ "assignmentNo": 2,
+ "semester": "Fall 2026",
+ "marks": 10,
+ "dueDate": "28-12-2026",
+ "route": "/assignments/cs627-assignment-2-fall-2026/",
+ "subtitle": "Types of intruders: classify five scenarios as Masquerader, Misfeasor or Clandestine User",
+ "sampleNotice": "SAMPLE NOTICE — PLEASE CUSTOMIZE BEFORE SUBMITTING: This is a sample solution prepared for learning and guidance. Rewrite it in your own words, add your own name and student ID, and change the presentation before submitting. Submitting this file exactly as it is, or copying another student's identical submission, can result in zero marks under the assignment instructions.",
+ "questionSections": [
+  {
+   "title": "Assignment Question (as given)",
+   "bodyMarkdown": "Assignment No. 02, Semester: Fall 2026, CS627: Cyber Security. Total Marks: 10. Due Date: 28 December, 2026. Submit an MS Word document on VU-LMS in doc or docx format. Late, wrong-format, corrupt/non-opening or copied assignments receive no credit. For any query contact CS627@vu.edu.pk; do not post assignment queries on MDB. Objectives as printed (the Objectives heading is duplicated in the file): Mobile Device Security Strategy; Types of Intruders in network security. Note: this assignment covers topics from Week 8 to Week 12.",
+   "tables": []
+  },
+  {
+   "title": "Question (Total Marks 10)",
+   "bodyMarkdown": "Read the scenarios below and determine which type of intruder best matches each situation. Choose between Masquerader, Misfeasor, and Clandestine User based on the actions described. The original file does not state a separate mark value for each scenario.",
+   "tables": [
+    {
+     "headers": [
+      "No.",
+      "Scenario",
+      "Type of intruder"
+     ],
+     "rows": [
+      [
+       "1",
+       "An external individual gains unauthorized access to a university's learning management system by impersonating a registered faculty member using stolen login credentials.",
+       ""
+      ],
+      [
+       "2",
+       "A bank employee with authorized access to customer accounts retrieves confidential financial information for personal benefit, violating the bank's security policies.",
+       ""
+      ],
+      [
+       "3",
+       "An attacker gains supervisory control over an organization's server and disables security auditing mechanisms to conceal unauthorized activities.",
+       ""
+      ],
+      [
+       "4",
+       "An unauthorized individual uses the compromised credentials of a hospital receptionist to access the hospital's patient management system.",
+       ""
+      ],
+      [
+       "5",
+       "A human resources officer uses their legitimate system privileges to access and disclose confidential employee salary records without management approval.",
+       ""
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "solutionSections": [
+  {
+   "title": "1. The Three Intruder Types",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    CS627 Cyber Security — Assignment No. 2 (Fall 2026)"
+    },
+    {
+     "type": "para",
+     "text": "A Masquerader is an outsider who penetrates access controls by impersonating a legitimate user, typically with stolen or compromised credentials. A Misfeasor is a legitimate, authorized user who misuses their privileges — accessing data or resources beyond their authorization, or using authorized access for an unauthorized purpose. A Clandestine User seizes supervisory (administrative) control and uses it to evade auditing and access controls, concealing the unauthorized activity. The deciding questions are: is the person an outsider using someone else's identity (Masquerader), an insider abusing their own legitimate access (Misfeasor), or someone who has taken supervisory control and disabled the controls/auditing that would expose them (Clandestine User)?"
+    }
+   ]
+  },
+  {
+   "title": "2. Classification of the Five Scenarios",
+   "blocks": [
+    {
+     "type": "table",
+     "headers": [
+      "No.",
+      "Scenario (short form)",
+      "Type of intruder",
+      "Justification"
+     ],
+     "rows": [
+      [
+       "1",
+       "External individual impersonates a registered faculty member with stolen credentials to enter the university LMS",
+       "Masquerader",
+       "An outsider gains unauthorized access by impersonating a legitimate user with stolen login credentials — the defining Masquerader pattern."
+      ],
+      [
+       "2",
+       "Bank employee with authorized account access retrieves confidential financial information for personal benefit",
+       "Misfeasor",
+       "A legitimate insider misuses authorized access for an unauthorized personal purpose, violating bank security policy."
+      ],
+      [
+       "3",
+       "Attacker gains supervisory control of a server and disables security auditing to conceal unauthorized activities",
+       "Clandestine User",
+       "Supervisory control plus disabling auditing to hide activity is the defining Clandestine User pattern."
+      ],
+      [
+       "4",
+       "Unauthorized individual uses a hospital receptionist's compromised credentials to access the patient management system",
+       "Masquerader",
+       "An unauthorized outsider enters by using a legitimate user's compromised credentials, i.e. impersonation."
+      ],
+      [
+       "5",
+       "HR officer uses legitimate privileges to access and disclose confidential salary records without management approval",
+       "Misfeasor",
+       "A legitimate insider abuses their own privileges beyond management approval; no impersonation and no supervisory-control/auditing evasion is described."
+      ]
+     ]
+    },
+    {
+     "type": "para",
+     "text": "In summary: Scenarios 1 and 4 are Masqueraders (outsiders using stolen/compromised credentials of legitimate users), Scenarios 2 and 5 are Misfeasors (insiders misusing their own authorized access), and Scenario 3 is a Clandestine User (supervisory control used to disable auditing and conceal activity)."
+    }
+   ]
+  },
+  {
+   "title": "3. Conclusion",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "The classification turns on identity and privilege, not on the target system: impersonation of a legitimate user indicates a Masquerader, misuse of one's own legitimate privileges indicates a Misfeasor, and seizure of supervisory control to evade auditing indicates a Clandestine User."
+    }
+   ]
+  }
+ ],
+ "keyAnswers": {
+  "scenario1": "Masquerader",
+  "scenario2": "Misfeasor",
+  "scenario3": "Clandestine User",
+  "scenario4": "Masquerader",
+  "scenario5": "Misfeasor",
+  "perScenarioMarks": "Not stated in the original file (10 marks total for the question)"
+ },
+ "checklist": [
+  "Replace {{STUDENT_NAME}} and {{VU_ID}} with your own name and student ID, and rewrite the justifications in your own words — an identical copy can receive zero marks.",
+  "Fill the 'Type of intruder' column for all five scenarios, choosing only from Masquerader, Misfeasor and Clandestine User, and justify each choice from the actions described.",
+  "Submit an MS Word doc/docx document on VU-LMS before 28 December 2026; late, wrong-format, corrupt or copied submissions receive no credit. Queries: CS627@vu.edu.pk (not MDB)."
+ ],
+ "variants": [
+  "Navy Classic",
+  "Slate Formal",
+  "Teal Modern",
+  "Maroon Academic",
+  "Forest Clean",
+  "Indigo Banner",
+  "Charcoal Minimal",
+  "Burgundy Serif",
+  "Ocean Light",
+  "Plum Elegant",
+  "Graphite Plain",
+  "Royal Blue",
+  "Emerald Fresh",
+  "Crimson Formal",
+  "Midnight Calm"
+ ],
+ "interactive": {
+  "type": "intruder-classification-quiz",
+  "options": [
+   "Masquerader",
+   "Misfeasor",
+   "Clandestine User"
+  ],
+  "answers": [
+   "Masquerader",
+   "Misfeasor",
+   "Clandestine User",
+   "Masquerader",
+   "Misfeasor"
+  ]
+ }
+}
