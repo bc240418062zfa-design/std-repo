@@ -524,12 +524,37 @@ const BlockView: React.FC<{ block: AssignmentBlock; accent?: string; editKey?: s
   const substituteIdentity = useSubstituteIdentity();
   const { listStyle } = usePreviewStyle();
   switch (block.type) {
-    case 'para':
+    case 'para': {
+      /* Screenshot instructions are not editable answer text: preview shows
+         the same labelled placeholder box the download contains. */
+      const shot = block.text.match(/\bScreenshot\s*\(([a-d])\)\s*[\u2014\u2013-]\s*(\d+(?:\.\d+)?)\s*marks?/i);
+      if (shot) {
+        const cut = block.text.search(/\bScreenshot\s*\([a-d]\)\s*[\u2014\u2013-]/i);
+        const lead = cut > 0 ? block.text.slice(0, cut).trim() : '';
+        return (
+          <>
+            {lead ? (
+              editKey ? (
+                <p><EditableText editKey={editKey} text={substituteIdentity(lead)} multiline /></p>
+              ) : (
+                <p>{renderInline(substituteIdentity(lead))}</p>
+              )
+            ) : null}
+            <div className="rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 p-6 text-center">
+              <p className="font-bold">Screenshot ({shot[1].toLowerCase()}) — {shot[2]} Marks</p>
+              <p className="mt-2 text-sm text-slate-600">
+                Paste your own screenshot here in the downloaded Word file.
+              </p>
+            </div>
+          </>
+        );
+      }
       return editKey ? (
         <p><EditableText editKey={editKey} text={substituteIdentity(block.text)} multiline /></p>
       ) : (
         <p>{renderInline(substituteIdentity(block.text))}</p>
       );
+    }
     case 'list': {
       // Ordered steps always stay numbered; plain lists follow listStyle.
       const numbered = Boolean(block.ordered) || listStyle === 'numbered';
