@@ -3236,7 +3236,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
       </ol>
 
       {flowStep === 3 && (
-        <div className="sticky top-0 z-20 -mx-4 border-b border-[#124a96] bg-[#185ABD] px-3 py-2 shadow-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+        <div className="sticky top-0 z-20 -mx-4 xl:top-[75px] border-b border-[#124a96] bg-[#185ABD] px-3 py-2 shadow-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
           <div className="flex flex-nowrap items-center gap-1.5 sm:gap-2">
             <button type="button" aria-label="Back to designs" onClick={() => { if (!designOptions.length) { const next = makeDesignOptions(10, subject.variants.length); setDesignOptions(next); setChosenDesign(0); if (next[0]) applySelection(next[0]); } setFlowStep(2); }} className="inline-flex h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-white px-2.5 text-sm font-bold text-slate-700 hover:text-[#1D4ED8] sm:px-3">
               <ArrowLeft className="h-4 w-4" aria-hidden="true" /> <span className="hidden sm:inline">Designs</span>
