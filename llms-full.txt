@@ -66,12 +66,12 @@
 - [CS601 – Data Communication Assignment 2 Studio](https://study.mihora.tech/assignments/cs601-assignment-2-fall-2026/)
 - [CS614 – Data Warehousing Assignment 2 Studio](https://study.mihora.tech/assignments/cs614-assignment-2-fall-2026/)
 - [CS301 – Data Structures Assignment 2 Studio](https://study.mihora.tech/assignments/cs301-assignment-2-fall-2026/)
-- [CS403P – Database Management System Assignment 2 Studio](https://study.mihora.tech/assignments/cs403p-assignment-2-fall-2026/)
+- [CS403P – Database Management System (Practical) Assignment 2 Studio](https://study.mihora.tech/assignments/cs403p-assignment-2-fall-2026/)
 - [CS615 – Software Project Management Assignment 2 Studio](https://study.mihora.tech/assignments/cs615-assignment-2-fall-2026/)
 - [CS625 – Professional Practices Assignment 2 Studio](https://study.mihora.tech/assignments/cs625-assignment-2-fall-2026/)
 - [CS605 – Software Engineering-II Assignment 2 Studio](https://study.mihora.tech/assignments/cs605-assignment-2-fall-2026/)
 - [CS636 – Formal Methods Assignment 2 Studio](https://study.mihora.tech/assignments/cs636-assignment-2-fall-2026/)
-- [ZOO513P – Animal Diversity: Chordates (Practical) Assignment 2 Studio](https://study.mihora.tech/assignments/zoo513p-assignment-2-fall-2026/)
+- [ZOO513P – Animal Diversity Assignment 2 Studio](https://study.mihora.tech/assignments/zoo513p-assignment-2-fall-2026/)
 
 ## Demo Exam by Subject (12 Preselected Subjects)
 - [CS201 Midterm – Introduction to Programming](https://study.mihora.tech/mcqs/cs201-midterm): timed 28-question demo exam
