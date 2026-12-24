@@ -292,6 +292,23 @@ async function main(): Promise<void> {
     console.log('  editable-preview export checks done');
   }
 
+  // Identity everywhere: entered name+ID on cover, header/footer, inner
+  // mentions, SQL row (CS403P), cpp VUID (CS301); no placeholder remains.
+  for (const subject of ASSIGNMENTS) {
+    const sel = selectionFromSeed('BC240499001', subject.variants.length || 15);
+    const options = { ...optionsFromSelection(sel, { name: TEST_NAME, vuid: 'BC240499001', variant: subject.variants[0] }), ...(subject.code === 'CS301' ? { cppCode: CS301_SAMPLE_CPP.split('BC123456789').join('BC240499001') } : {}) };
+    const { text } = await docxText(await buildAssignmentDocx(subject, options));
+    const nameCount = text.split(TEST_NAME).length - 1;
+    const idCount = text.split('BC240499001').length - 1;
+    console.log(`  identity ${subject.code}: name x${nameCount}, VU ID x${idCount} in DOCX`);
+    check(nameCount >= 2, `${subject.code}: name not on cover+elsewhere (${nameCount})`);
+    check(idCount >= 2, `${subject.code}: VU ID not on cover+elsewhere (${idCount})`);
+    check(!/\{\{|BC123456789|Student Name\}|VU ID\}/.test(text), `${subject.code}: placeholder identity remains`);
+    if (subject.code === 'CS403P') check(text.includes('99001') || text.includes('9001'), 'CS403P: student EmployeeID row missing');
+    const lines = assignmentPdfTextLines(subject, options).join('\n');
+    check(lines.includes(TEST_NAME) && lines.includes('BC240499001'), `${subject.code}: identity missing in PDF`);
+  }
+
   console.log(`\nDOCX built: ${docxCount}, PDF built: ${pdfCount} (text extracted from ${pdfExtracted})`);
   console.log(`PASS ${passes} / FAIL ${failures}`);
   if (failureMessages.length) {

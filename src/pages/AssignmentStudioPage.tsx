@@ -1968,6 +1968,21 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
   const [saveWarning, setSaveWarning] = useState('');
   const [moveAnnouncement, setMoveAnnouncement] = useState('');
   const [editSavedAt, setEditSavedAt] = useState('');
+  const [flowStep, setFlowStep] = useState<1 | 2 | 3>(1);
+  const [designOptions, setDesignOptions] = useState<VariantSelection[]>([]);
+  const [chosenDesign, setChosenDesign] = useState(0);
+  const makeDesignOptions = (count: number, variantCount: number): VariantSelection[] => {
+    const out: VariantSelection[] = [];
+    const seen = new Set<string>();
+    for (let i = 0; out.length < count && i < 300; i += 1) {
+      const sel = selectionFromSeed(`flow:${Date.now()}:${Math.random()}:${i}`, variantCount);
+      const key = `${sel.themeId}|${sel.cover}|${sel.fontId}|${sel.variantIndex}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(sel);
+    }
+    return out;
+  };
   const [lastReset, setLastReset] = useState<{
     label: string;
     blockEdits: Record<string, string>;
@@ -2947,9 +2962,26 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
         codeTheme, codeLineNumbers, sqlCode: subject.code === 'CS403P',
       }}
     >
-    <div className="mx-auto w-full max-w-7xl space-y-6 px-4 pb-28 pt-6 sm:px-6 sm:py-12 lg:px-8 lg:pb-12">
+    <div className={`mx-auto w-full space-y-6 px-4 pb-28 pt-6 sm:px-6 sm:py-12 lg:px-8 lg:pb-12 ${flowStep === 3 ? 'max-w-7xl' : 'max-w-3xl'}`}>
+      {flowStep === 1 && (
+        <div className="pt-4 text-center sm:pt-10">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#1D4ED8]">{subject.code} {subject.fullName} · Assignment {subject.assignmentNo}</p>
+          <h1 className="mt-3 font-serif text-4xl font-black leading-tight text-slate-900 sm:text-6xl">Automatic Assignment Maker</h1>
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            Write your name and student ID. Then pick a design, edit your assignment, and download it.
+          </p>
+          <p className="mt-3 text-sm font-semibold text-slate-500">Due {subject.dueDateDisplay} · {subject.marks} marks</p>
+        </div>
+      )}
+      {flowStep === 2 && (
+        <div className="pt-4 text-center sm:pt-8">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#1D4ED8]">Step 2 of 3</p>
+          <h1 className="mt-3 font-serif text-4xl font-black leading-tight text-slate-900 sm:text-5xl">Choose your design</h1>
+          <p className="mx-auto mt-3 max-w-xl text-base text-slate-600">Every design is different. Tap the one you like, then continue.</p>
+        </div>
+      )}
       {/* Header */}
-      <header>
+      <header className={flowStep === 3 ? '' : 'hidden'}>
         <a
           href="/assignments/"
           onClick={(event) => {
@@ -3003,7 +3035,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
         )}
       </header>
 
-      <p role="alert" className="flex items-start gap-2 text-sm leading-relaxed text-amber-900">
+      <p role="alert" className={flowStep === 3 ? "flex items-start gap-2 text-sm leading-relaxed text-amber-900" : "hidden"}>
         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
         <span><strong>Sample for learning only.</strong> Rewrite it in your own words — identical submissions can receive zero marks.</span>
       </p>
@@ -3015,21 +3047,21 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
       )}
 
       <ol className="grid grid-cols-3 gap-1.5 text-xs font-semibold text-slate-700 sm:gap-2 sm:text-sm" aria-label="How to use this studio">
-        {['Write your name and VU ID', 'Tap any text in the preview to edit it', 'Download your file'].map((step, index) => (
+        {['Your name & student ID', 'Choose a design', 'Edit & download'].map((step, index) => (
           <li key={step} className="flex min-h-[44px] items-center gap-1.5 rounded-xl bg-white px-2 py-2 shadow-xs sm:gap-2 sm:px-3">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1D4ED8] text-xs font-bold text-white">{index + 1}</span>
+            <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white ${flowStep === index + 1 ? 'bg-[#1D4ED8]' : 'bg-slate-300'}`}>{index + 1}</span>
             {step}
           </li>
         ))}
       </ol>
 
       {/* Controls + preview */}
-      <div className="grid items-start gap-6 lg:grid-cols-[380px_1fr]">
+      <div className={flowStep === 3 ? "grid items-start gap-6 lg:grid-cols-[380px_1fr]" : "grid items-start gap-6"}>
         <section
           aria-label="Customise your file"
           className="rounded-2xl border border-[#E5E0D5] bg-white p-5 shadow-xs sm:p-6"
         >
-          <h2 className="text-xl font-bold text-slate-900">Your details</h2>
+          <h2 className="text-xl font-bold text-slate-900">{flowStep === 1 ? 'Your name and student ID' : flowStep === 2 ? 'Pick one design' : 'Your details'}</h2>
           <p className="mt-1 flex items-start gap-1.5 text-sm leading-relaxed text-slate-600">
             <Lock className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
             <span>
@@ -3037,7 +3069,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
             </span>
           </p>
 
-          <div className="mt-5 space-y-4">
+          <div className={`mt-5 space-y-4 ${flowStep === 2 ? 'hidden' : ''}`}>
             <div>
               <label htmlFor="studio-name" className={labelClass}>Student name</label>
               <input
@@ -3048,6 +3080,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                 maxLength={80}
                 value={studentName}
                 onChange={(event) => setStudentName(event.target.value)}
+                onKeyDown={(event) => { if (event.key === 'Enter' && flowStep === 1 && identityValid) { setDesignOptions(makeDesignOptions(10, subject.variants.length)); setFlowStep(2); } }}
                 placeholder="e.g. Ali Ahmed"
                 className={inputClass}
               />
@@ -3099,6 +3132,60 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                 )}
               </p>
             )}
+            {flowStep === 1 && (
+              <button type="button" onClick={() => {
+                if (!identityValid) { requireIdentity(); return; }
+                applySeededVariant(vuid);
+                setDesignOptions(makeDesignOptions(10, subject.variants.length));
+                setChosenDesign(0);
+                setFlowStep(2);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }} className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1D4ED8] px-4 py-3 text-lg font-bold text-white hover:bg-[#1E40AF]">
+                Continue <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </button>
+            )}
+            {flowStep === 3 && (
+              <button type="button" onClick={() => setFlowStep(2)} className="min-h-[44px] text-sm font-bold text-[#1D4ED8] hover:underline">← Change design</button>
+            )}
+          </div>
+          {flowStep === 2 && (
+            <div className="mt-5">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3" role="radiogroup" aria-label="Choose a design">
+                {designOptions.map((sel, i) => {
+                  const t = resolveTheme(sel.themeId);
+                  const f = resolveFont(sel.fontId);
+                  const active = chosenDesign === i;
+                  return (
+                    <button key={i} type="button" role="radio" aria-checked={active}
+                      onClick={() => { setChosenDesign(i); applySelection(sel); }}
+                      className={`min-h-[150px] rounded-2xl border-2 bg-white p-3 text-left transition-all ${active ? 'border-[#1D4ED8] ring-4 ring-[#1D4ED8]/20' : 'border-[#E5E0D5] hover:border-[#1D4ED8]/50'}`}>
+                      <span className="block rounded-lg px-3 py-4 text-center text-white" style={{ backgroundColor: `#${t.accent}`, fontFamily: f.css }}>
+                        <span className="block text-sm font-black leading-tight">{subject.code}</span>
+                        <span className="block text-[11px] font-semibold">Assignment {subject.assignmentNo}</span>
+                      </span>
+                      <span className="mt-3 block space-y-1.5" aria-hidden="true">
+                        <span className="block h-2 rounded" style={{ backgroundColor: `#${t.tint}` }} />
+                        <span className="block h-2 w-4/5 rounded bg-slate-100" />
+                        <span className="block h-2 w-3/5 rounded bg-slate-100" />
+                      </span>
+                      <span className="mt-3 block text-sm font-bold text-slate-900">Design {i + 1}{active ? ' ✓' : ''}</span>
+                      <span className="block text-xs text-slate-500">{t.name} · {f.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              <button type="button" onClick={() => { setDesignOptions(makeDesignOptions(10, subject.variants.length)); setChosenDesign(0); }}
+                className="mt-4 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border-2 border-[#1D4ED8] bg-white px-4 py-3 text-base font-bold text-[#1D4ED8] hover:bg-[#1D4ED8]/5">
+                <Sparkles className="h-5 w-5" aria-hidden="true" /> Show 10 different designs
+              </button>
+              <button type="button" onClick={() => { const sel = designOptions[chosenDesign]; if (sel) applySelection(sel); setFlowStep(3); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                className="mt-3 flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1D4ED8] px-4 py-3 text-lg font-bold text-white hover:bg-[#1E40AF]">
+                Continue <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </button>
+              <button type="button" onClick={() => setFlowStep(1)} className="mt-2 min-h-[44px] w-full text-sm font-bold text-slate-500 hover:text-[#1D4ED8]">← Back</button>
+            </div>
+          )}
+          <div className={`mt-5 space-y-4 ${flowStep === 3 ? '' : 'hidden'}`}>
             <div className="space-y-3 rounded-2xl bg-slate-50 p-4">
               <button type="button" onClick={() => { shuffleVariant(); previewRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl border-2 border-[#1D4ED8] bg-white px-4 py-3 text-base font-bold text-[#1D4ED8] hover:bg-[#1D4ED8]/5">
                 <Sparkles className="h-5 w-5" aria-hidden="true" /> Change design
@@ -3667,7 +3754,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
         </section>
 
         {/* Word-like preview — document theme is scoped to this page only. */}
-        <section aria-label="Document preview" className="min-w-0 scroll-mt-[190px] lg:scroll-mt-24" ref={previewRef}>
+        <section aria-label="Document preview" className={flowStep === 3 ? "min-w-0 scroll-mt-[190px] lg:scroll-mt-24" : "hidden"} ref={previewRef}>
           <div className="mb-3 flex flex-wrap items-center gap-2">
             <h2 className="text-xl font-bold text-slate-900">Your file preview</h2>
             <span className="rounded-full bg-blue-50 px-3 py-1.5 text-sm font-semibold text-blue-900">Tap any text to edit it</span>
@@ -3878,6 +3965,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
         </section>
       </div>
 
+      <div className={flowStep === 3 ? 'space-y-6' : 'hidden'}>
       <SectionAccordion heading="Assignment question (exact)" sections={subject.questionSections} defaultOpenFirst />
       <SectionAccordion
         heading="Sample solution (explained)"
@@ -3975,7 +4063,8 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
         </div>
       </nav>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#E5E0D5] bg-white/95 px-3 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
+      </div>
+      <div className={`fixed inset-x-0 bottom-0 z-30 border-t border-[#E5E0D5] bg-white/95 px-3 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur ${flowStep === 3 ? 'lg:hidden' : 'hidden'}`}>
         <button
           type="button"
           onClick={download}
