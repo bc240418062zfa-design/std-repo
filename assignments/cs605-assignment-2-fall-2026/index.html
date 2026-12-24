@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/assignments/cs605-assignment-2-fall-2026/" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS605 Software Engineering-II Assignment 2 — Sample | MIHORA</title>
+    <meta name="description" content="CS605 Software Engineering-II Assignment 2 (Fall 2026, 20 marks, due 31 Dec 2026): sample, practice, 15 presentation styles & customised download." />
+    <meta name="keywords" content="CS605 assignment 2, CS605 Software Engineering-II assignment solution, CS605 assignment fall 2026, VU CS605 solved assignment, MIHORA" />
+    <meta name="author" content="MIHORA TECH" />
+    <meta name="publisher" content="MIHORA TECH" />
+    
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="geo.region" content="US" />
+    <meta name="geo.placename" content="United States" />
+    <meta name="coverage" content="United States, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/assignments/cs605-assignment-2-fall-2026/" hreflang="en-US" />
+    <link rel="alternate" href="https://study.mihora.tech/assignments/cs605-assignment-2-fall-2026/" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="CS605 Software Engineering-II Assignment 2 — Sample | MIHORA" />
+    <meta property="og:description" content="CS605 Software Engineering-II Assignment 2 (Fall 2026, 20 marks, due 31 Dec 2026): sample, practice, 15 presentation styles & customised download." />
+    <meta property="og:url" content="https://study.mihora.tech/assignments/cs605-assignment-2-fall-2026/" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS605 Software Engineering-II Assignment 2 — Sample | MIHORA" />
+    <meta name="twitter:description" content="CS605 Software Engineering-II Assignment 2 (Fall 2026, 20 marks, due 31 Dec 2026): sample, practice, 15 presentation styles & customised download." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1, noai, noimageai" />
+    <meta name="tdm-reservation" content="1" />
+    <meta name="tdm-policy" content="https://study.mihora.tech/humans.txt" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.mihora.tech/#organization",
+      "name": "MIHORA TECH",
+      "url": "https://www.mihora.tech",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://study.mihora.tech"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU STUDY LIBRARY",
+      "alternateName": [
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://www.mihora.tech/#organization"
+      },
+      "inLanguage": "en-US",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/assignments/cs605-assignment-2-fall-2026/#webpage",
+      "url": "https://study.mihora.tech/assignments/cs605-assignment-2-fall-2026/",
+      "name": "CS605 Software Engineering-II Assignment 2 — Sample | MIHORA",
+      "description": "CS605 Software Engineering-II Assignment 2 (Fall 2026, 20 marks, due 31 Dec 2026): sample, practice, 15 presentation styles & customised download.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/assignments/cs605-assignment-2-fall-2026/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Assignment Studios",
+          "item": "https://study.mihora.tech/assignments/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS605 Assignment 2",
+          "item": "https://study.mihora.tech/assignments/cs605-assignment-2-fall-2026/"
+        }
+      ]
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://study.mihora.tech/assignments/cs605-assignment-2-fall-2026/#resource",
+      "name": "CS605 Software Engineering-II Assignment 2 — Sample | MIHORA",
+      "description": "CS605 Software Engineering-II Assignment 2 (Fall 2026, 20 marks, due 31 Dec 2026): sample, practice, 15 presentation styles & customised download.",
+      "learningResourceType": "Assignment Studio",
+      "teaches": "CS605 – Software Engineering-II",
+      "isAccessibleForFree": true,
+      "inLanguage": "en-US",
+      "url": "https://study.mihora.tech/assignments/cs605-assignment-2-fall-2026/"
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-A7ql9H3Q.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BCiCTKAo.js">
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BjLx7v8f.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-DfdKfK8T.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Cx6gGZEt.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root">
+      <header style="padding: 1rem; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+        <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
+          <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (455)</a>
+            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (975)</a>
+            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective Studio</a>
+            <a href="/vu-assignment-solution-2026" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments 2026</a>
+            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+            <a href="/api/" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">VU MCQ API — Free Key</a>
+          </div>
+        </nav>
+      </header>
+      
+      <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.55rem 1rem; font-family: sans-serif;">
+        <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; font-size: 0.8rem;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;">
+            <li style="display: inline-flex; align-items: center; gap: 0.4rem;"><a href="/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Library</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><a href="/assignments/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">Assignment Studios</a></li><li style="display: inline-flex; align-items: center; gap: 0.4rem;"><span aria-hidden="true" style="color: #94a3b8;">&rsaquo;</span><span aria-current="page" style="color: #0f172a; font-weight: 700;">CS605 Assignment 2</span></li>
+          </ol>
+        </nav>
+      </div>
+    
+      <main>
+        
+      <div style="max-width:900px;margin:2rem auto;padding:0 1rem;font-family:sans-serif;">
+        <h1 style="font-size:2.1rem;font-weight:900;color:#0f172a;">CS605 Software Engineering-II — Assignment 2 Studio (Fall 2026)</h1>
+        <p style="color:#475569;font-size:1.05rem;line-height:1.6;">Is Software Quality Assurance necessary for the Copy Pencil website? Two reasons and five advantages · 20 marks · Due 31 Dec 2026. Write your name and VU ID, tap any text in the preview to edit it in your own words, change the design with one tap, then download your file.</p>
+        <p style="background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:1rem;color:#9a3412;line-height:1.6;"><strong>Sample notice:</strong> SAMPLE NOTICE — PLEASE CUSTOMIZE BEFORE SUBMITTING: This is a sample solution prepared for learning and guidance. Rewrite it in your own words, add your own name and student ID, and change the presentation before submitting. Submitting this file exactly as it is, or copying another student&#39;s identical submission, can result in zero marks under the assignment instructions.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Assignment Question (as given)</h2>
+        <p style="color:#334155;line-height:1.65;">Assignment No. 02, Semester: Fall 2026, CS605 - Software Engineering II, Total Marks: 20, Due Date: 31st December, 2026. (The question file states: &#39;Assignment No. 1 covers lectures 21 to 30.&#39;) Objectives: understanding of Software Quality Assurance methods; understanding of the implementation of Software Quality Assurance. For any query about the assignment, contact at cs605@vu.edu.pk.</p>
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Scenario: Copy Pencil</h2>
+        <p style="color:#334155;line-height:1.65;">Copy Pencil is an online stationery store management software application that helps with stock maintenance and billing. Specifically, it provides guidelines for designing the above-mentioned project. The system is made of a combination of modules that work in collaboration with each other and make it beneficial to accomplish the main aim of the system. Secure login: the main user will be the Customer. The login id, password, and profile management should be in the English language.
+
+The stock interface is the main module of this system. The admin manages the stationery items available in the shop. Orders from the shop by the users are stored in this entity, along with the no. of items and the category of the item. Secure login: the next user will be the Admin. The login id, password, and profile management should be in the English language. Admin makes the user data relevant and then gives the inputs to the other interface module to make it work optimistically and get customer orders in a timely. The website is ready and ready to go online.</p>
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Question No. 1 (20 Marks)</h2>
+        <p style="color:#334155;line-height:1.65;">Based on this scenario, is Software Quality Assurance necessary for the Copy Pencil website? Support your answer with two valid reasons. Also, write five advantages of Software Quality Assurance.</p>
+        
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">1. Introduction — What Software Quality Assurance Means</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    CS605 Software Engineering-II — Assignment No. 2 (Fall 2026)</p><p style="color:#334155;line-height:1.65;">Software Quality Assurance (SQA) is the planned and systematic set of activities that ensures a software product and the process used to build it conform to defined quality standards. It is wider than testing alone: testing (quality control) finds defects in the finished product, whereas SQA works throughout development — setting standards, reviewing and inspecting work products, planning verification and validation, auditing the process, and taking corrective action so that defects are prevented, not merely detected. Its goal is confidence, backed by evidence, that the software will do what it is supposed to do when real users depend on it.</p><p style="color:#334155;line-height:1.65;">Copy Pencil, as described in the scenario, is an online stationery store management application for stock maintenance and billing. It is built from modules that work in collaboration with each other. It has two kinds of user with secure login — the Customer (the main user) and the Admin — with login id, password and profile management in the English language. Its main module is the stock interface: the Admin manages the stationery items available in the shop, and customer orders are stored together with the number of items and the category of each item, so that customer orders are received in a timely manner. The website is stated to be ready to go online.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">2. Is SQA Necessary for Copy Pencil? — Yes: Two Valid Reasons</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Yes — Software Quality Assurance is necessary for the Copy Pencil website before it goes online. Two valid reasons, drawn directly from the scenario, are:</p><p style="color:#334155;line-height:1.65;">Reason 1 — It handles secure login, user profiles and order/billing data, so a quality failure is a security and trust failure. The scenario requires secure login for both the Customer and the Admin, with login id, password and profile management, and the system stores customer orders and supports billing. If login or profile handling is defective, one user could reach another user&#39;s profile or orders, or Admin functions — managing the stationery items in stock — could be reached by someone who is not the Admin. Wrong order or billing data directly costs the shop money and costs customers their trust. Such risks cannot be left to chance or to a quick look at the finished website; they require the planned standards, reviews and verification that SQA provides, including explicit quality criteria for security and for the English-language login/profile requirement stated in the scenario.</p><p style="color:#334155;line-height:1.65;">Reason 2 — Its modules must collaborate correctly, and it is about to go online, so integration defects would reach real customers immediately. The scenario stresses that the system is a combination of modules working in collaboration: the stock interface is the main module, the Admin prepares user data and gives inputs to the other interface module, and orders (with number of items and item category) are stored so customer orders arrive in a timely manner. When modules collaborate, the most damaging faults are interface faults — stock showing an item as available when it is not, an order storing the wrong number of items or category, or billing disagreeing with the order. The scenario says the website is ready to go online, which means there is no longer a private testing audience: the first people to meet any remaining defect will be paying customers. SQA — planned reviews, integration verification and acceptance checks against defined criteria before release — is what turns &#39;ready to go online&#39; from a hope into a justified claim.</p><p style="color:#334155;line-height:1.65;">In short, the necessity does not come from the size of the website but from what it does: it protects identities, records stock and orders, supports billing, and is about to serve the public. Each of those is a recognised quality risk that SQA exists to control.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">3. Five Advantages of Software Quality Assurance</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Five advantages of Software Quality Assurance, each applied to Copy Pencil, are:</p><div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Advantage</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Explanation</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">What it means for Copy Pencil</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">1. Early detection of defects, at lower cost</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Reviews, inspections and planned testing find faults in login, stock and order handling while they are still cheap to fix, instead of after customers have met them online.</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">A stock-count or billing fault is caught before go-live rather than after wrong bills reach customers.</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">2. Higher reliability and correctness</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Defined quality standards and verification make the collaborating modules behave consistently, so stock, orders and billing agree with each other.</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">The number of items and category recorded for an order match what stock shows and what billing charges.</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">3. Better security</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">SQA includes checking access control and data protection as quality criteria, not as an afterthought.</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Customer and Admin login IDs, passwords and profiles are protected, and Admin functions stay restricted to the Admin.</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">4. Improved usability and customer satisfaction</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Quality criteria cover how the system feels to use, including clear language and understandable profile/order screens.</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">Login and profile management in English, as the scenario requires, is verified instead of assumed.</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">5. Reduced rework, risk and maintenance cost</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">A controlled process with documented standards, audits and corrective action prevents the same faults recurring and makes later changes safer.</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">When new stationery items or categories are added, documented quality checks keep stock and order data consistent, protecting revenue and trust.</td></tr></tbody></table></div><p style="color:#334155;line-height:1.65;">Together these advantages show why SQA is an investment rather than an overhead: defects prevented or found early are cheaper than defects found by customers, and the confidence SQA produces is exactly what a shop needs before trusting its stock, orders and billing to a website.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">4. How SQA Would Be Implemented for Copy Pencil</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Implemented in proportion to this project, SQA would mean: (1) defining quality criteria from the scenario itself — secure Customer and Admin login, English-language login/profile management, correct stock items, and orders stored with correct number of items and category; (2) reviewing the design and the module interfaces, especially where the Admin&#39;s inputs pass to the other interface module; (3) planned testing of login/profile flows for both users, stock management by the Admin, order placement and storage, and billing against the stored order; (4) recording defects, fixing them, and re-verifying the fixes; and (5) a final pre-release check that every criterion is met before the website goes online, with the same checks repeated whenever items, categories or modules change. This is the implementation side of the assignment objectives: SQA methods applied to a real, if small, system.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">5. Conclusion</h2>
+        
+        <p style="color:#334155;line-height:1.65;">Software Quality Assurance is necessary for the Copy Pencil website. It protects secure login, profiles, stock, orders and billing (Reason 1), and it verifies that the collaborating modules work together correctly before real customers depend on them online (Reason 2). Its five advantages — early and cheaper defect detection, higher reliability and correctness, better security, improved usability and customer satisfaction, and reduced rework, risk and maintenance cost — directly serve the shop&#39;s aim of maintaining stock accurately and receiving customer orders in a timely manner.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Before you submit</h2>
+        <ul style="color:#334155;line-height:1.65;"><li>Replace {{STUDENT_NAME}} and {{VU_ID}} with your own name and student ID, and rewrite the answer in your own words — an identical copy can receive zero marks.</li><li>State the verdict clearly (Yes, SQA is necessary), support it with exactly two valid reasons tied to the Copy Pencil scenario, and list five advantages of SQA — all three parts are required for the 20 marks.</li><li>Keep the answer grounded in the scenario (Customer/Admin secure login in English, stock interface, orders with number of items and category, billing, ready to go online); do not invent features the scenario does not mention.</li><li>Submit before 31st December 2026 through the channel your course requires (the question file gives cs605@vu.edu.pk for queries).</li></ul>
+        <p style="line-height:2;"><a href="/assignments/" style="color:#1d4ed8;font-weight:700;">All Assignment Studios</a> · <a href="/courses/cs605" style="color:#1d4ed8;font-weight:700;">CS605 Course Page</a> · <a href="/mcqs/cs605-midterm" style="color:#1d4ed8;font-weight:700;">CS605 Demo Exam</a> · <a href="/midterm-reviews/cs605" style="color:#1d4ed8;font-weight:700;">CS605 Midterm Reviews</a> · <a href="/study-guide/CS605/" style="color:#1d4ed8;font-weight:700;">CS605 Study Guide</a></p>
+      </div>
+      </main>
+      <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
+        <p style="font-size: 0.9rem; color: #cbd5e1;">
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a> &middot;
+          <a href="/api/" style="color: #cbd5e1; text-decoration: none;">VU MCQ API</a> &middot;
+          <a href="https://mihora.tech" style="color: #cbd5e1; text-decoration: none;">MIHORA Tech</a>
+        </p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
+          &copy; 2026 MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>
