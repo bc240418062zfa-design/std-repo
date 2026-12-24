@@ -11,6 +11,9 @@ import cs601 from './cs601.json';
 import cs614 from './cs614.json';
 import cs615 from './cs615.json';
 import cs625 from './cs625.json';
+import cs605 from './cs605.json';
+import cs636 from './cs636.json';
+import zoo513p from './zoo513p.json';
 
 export type AssignmentBlock =
   | { type: 'para'; text: string }
@@ -127,7 +130,7 @@ function normalise(raw: RawAssignment): AssignmentSubject {
 }
 
 const RAW: RawAssignment[] = [
-  cs614, cs502, cs601, cs403p, cs301, cs625, cs615,
+  cs614, cs502, cs601, cs403p, cs301, cs625, cs615, cs605, cs636, zoo513p,
 ] as unknown as RawAssignment[];
 
 /** All studio subjects, sorted by due date, then subject code. */

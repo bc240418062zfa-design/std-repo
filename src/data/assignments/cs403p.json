@@ -1,37 +1,24 @@
 {
  "code": "CS403P",
- "fullName": "Database Management System",
+ "fullName": "Database Management System (Practical)",
  "assignmentNo": 2,
  "semester": "Fall 2026",
  "marks": 20,
- "dueDate": "2026-12-29",
- "dueDateDisplay": "29/12/2026",
+ "dueDate": "29-Dec-2026",
  "route": "/assignments/cs403p-assignment-2-fall-2026/",
- "subtitle": "Employee Management System in MS SQL Server - Departments, Employees, aggregate queries",
- "sampleNotice": "Sample solution for learning only — not for exact copying. Identical or copied LMS submissions can receive zero marks. Replace every placeholder with your own details, rewrite explanations in your own words, and produce your own evidence before submitting.",
+ "subtitle": "SQL Server: Departments and Employees tables, SELECT with WHERE and ORDER BY, UPDATE by EmployeeID (Lab 8 - Lab 11)",
+ "sampleNotice": "SAMPLE NOTICE — PLEASE CUSTOMIZE BEFORE SUBMITTING: This is a sample solution prepared for learning and guidance. Run every query yourself in Microsoft SQL Server, replace {{STUDENT_NAME}}, {{VU_ID}} and {{VU_ID_LAST4}} with your own name and VU ID, take your own screenshots, and change the presentation before submitting. Submitting this file exactly as it is, copying another student's screenshots, or copying another student's identical submission can result in zero marks under the assignment instructions.",
  "questionSections": [
   {
-   "title": "Scenario and task",
-   "blocks": [
-    {
-     "type": "para",
-     "text": "Scenario: A software company wants to develop an Employee Management System. The company has multiple departments, and each department can have several employees. However, every employee must belong to exactly one department."
-    },
-    {
-     "type": "para",
-     "text": "You are required to create two related tables, Departments and Employees, using CREATE TABLE queries to store and manage the company's departmental and employee information in Microsoft SQL Server where Name is the name of the database (Any available and supported version of MS-SQL Server)."
-    },
-    {
-     "type": "para",
-     "text": "Lectures Covered: Lecture 22 - Lecture 32. Deadline: your assignment must be uploaded/submitted on or before the due date December 29, 2026."
-    }
-   ]
+   "title": "Assignment Question (as given)",
+   "bodyMarkdown": "Assignment No. 02 (Graded), Fall 2026, CS403P - Database Management System (Practical). Total Marks: 20. Due Date: 29/12/2026. Lectures Covered: Lab 8 - Lab 11. Submission must be in .doc or .docx format; scanned images, PDFs, .zip, .rar, .bmp etc. will not be accepted. Late, corrupt/non-opening, or copied submissions get zero marks. Contact: cs403p@vu.edu.pk.\n\nObjectives: understand SQL fundamentals; create and manage database structures with DDL (Data Definition Language); manipulate records with DML (Data Manipulation Language); retrieve and filter data using SELECT, WHERE, ORDER BY and DISTINCT; establish relationships using primary keys, foreign keys and JOIN operations.\n\nScenario: A software company wants to develop an Employee Management System. The company has multiple departments, and each department can have several employees. However, every employee must belong to exactly one department. Create two related tables, Departments and Employees, using CREATE TABLE queries in Microsoft SQL Server (any available and supported version), where Name is the name of the database.\n\nBusiness Rules: Each department must have a unique DepartmentID and DepartmentName. Every employee must have a unique EmployeeID. Each employee must be associated with an existing department through DepartmentID. Employee salaries must be greater than zero. If no location is specified for a department, its location should automatically be set to 'Head Office'. If no employment status is specified for an employee, it should automatically be set to 'Active'.\n\nNotes: Create Table 1 and Table 2 in MS-SQL Server. The column data types are exactly those defined in Table 1 and Table 2. Assume that departments 10, 20, 30, and 40 already exist in the Departments table. 25 entries are required in the Employee Table including your Emp ID as your VU ID (only the last four numerical parts of your VU ID) and your name. Sample entries are provided in the Employee Table.",
+   "tables": []
   },
   {
    "title": "Table 1: Departments",
-   "blocks": [
+   "bodyMarkdown": "Exact schema as given in the question.",
+   "tables": [
     {
-     "type": "table",
      "headers": [
       "Column Name",
       "Data Type",
@@ -59,9 +46,9 @@
   },
   {
    "title": "Table 2: Employees",
-   "blocks": [
+   "bodyMarkdown": "Exact schema as given in the question.",
+   "tables": [
     {
-     "type": "table",
      "headers": [
       "Column Name",
       "Data Type",
@@ -98,31 +85,10 @@
    ]
   },
   {
-   "title": "Business rules",
-   "blocks": [
+   "title": "Employees Table — records given in the question",
+   "bodyMarkdown": "Assume that the Employees table contains the following records (8 entries given; 25 entries are required in total, including your own EmployeeID as the last four numerical digits of your VU ID and your name).",
+   "tables": [
     {
-     "type": "list",
-     "ordered": false,
-     "items": [
-      "Each department must have a unique DepartmentID and DepartmentName.",
-      "Every employee must have a unique EmployeeID.",
-      "Each employee must be associated with an existing department through DepartmentID.",
-      "Employee salaries must be greater than zero.",
-      "If no location is specified for a department, its location should automatically be set to 'Head Office'.",
-      "If no employment status is specified for an employee, it should automatically be set to 'Active'."
-     ]
-    }
-   ]
-  },
-  {
-   "title": "Sample records and notes",
-   "blocks": [
-    {
-     "type": "para",
-     "text": "The HR department of the same software company uses the Employees table created to maintain employee records and generate reports regarding employee salaries and departmental staffing. Assume that the Employees table contains the following records:"
-    },
-    {
-     "type": "table",
      "headers": [
       "EmployeeID",
       "EmployeeName",
@@ -132,204 +98,128 @@
      ],
      "rows": [
       [
-       101,
+       "101",
        "Ayesha Khan",
-       10,
+       "10",
        "72000.00",
        "Active"
       ],
       [
-       102,
+       "102",
        "Bilal Ahmed",
-       20,
+       "20",
        "55000.00",
        "Active"
       ],
       [
-       103,
+       "103",
        "Sara Ali",
-       10,
+       "10",
        "68000.00",
        "Active"
       ],
       [
-       104,
+       "104",
        "Hamza Raza",
-       30,
+       "30",
        "82000.00",
        "Active"
       ],
       [
-       105,
+       "105",
        "Fatima Noor",
-       20,
+       "20",
        "62000.00",
        "Active"
       ],
       [
-       106,
+       "106",
        "Usman Tariq",
-       30,
+       "30",
        "75000.00",
        "Active"
       ],
       [
-       107,
+       "107",
        "Mariam Iqbal",
-       10,
+       "10",
        "80000.00",
        "Active"
       ],
       [
-       108,
+       "108",
        "Danish Malik",
-       30,
+       "30",
        "48000.00",
        "Inactive"
       ]
-     ]
-    },
-    {
-     "type": "list",
-     "ordered": false,
-     "items": [
-      "Create Table 1 and Table 2 in MS-SQL Server.",
-      "The column data types are exactly those defined in Table 1 and Table 2.",
-      "Assume that departments 10, 20, 30, and 40 already exist in the Departments table.",
-      "25 entries are required in the Employee Table including your Emp ID as your VU ID (only the last four numerical parts of your VU ID) and your name.",
-      "Sample entries are provided in the Employee Table."
      ]
     }
    ]
   },
   {
-   "title": "Questions and what to submit",
-   "blocks": [
-    {
-     "type": "list",
-     "ordered": false,
-     "items": [
-      "(a) Write an SQL query to display the total number of employees and the highest salary recorded in the Employees table. Use the column aliases TotalEmployees and HighestSalary.",
-      "(b) Write an SQL query to display each DepartmentID, the number of employees in that department, and their average salary. Use the column aliases TotalEmployees and AverageSalary."
-     ]
-    },
-    {
-     "type": "para",
-     "text": "Assignment must be submitted in MS-Word supported format i.e. doc/docx, with screenshots of:"
-    },
-    {
-     "type": "list",
-     "ordered": false,
-     "items": [
-      "a - Database and tables name implemented in MS-SQL Server [Marks: 3]",
-      "b - Employee Table having 25 entries including your VU ID and name [Marks: 3]",
-      "c - Question (a) query written in SQL Server and result of query [Marks: 7]",
-      "d - Question (b) query written in SQL Server and result of query [Marks: 7]"
-     ]
-    }
-   ]
+   "title": "Questions",
+   "bodyMarkdown": "Write an appropriate SQL statement for each of the following requirements:\n\n(a) Display the EmployeeName and Salary of employees who belong to DepartmentID 10 and earn Rs. 70,000 or more. Arrange the results in descending order of Salary.\n\n(b) The company has approved a 10% salary increase for the employee whose EmployeeID is your VU ID. Write an SQL UPDATE statement to increase this employee's existing salary by 10%, without modifying any other employee's record.\n\nWhat to submit: 1) Assignment in MS-Word supported format i.e. doc/docx. 2) Screenshots of: (a) Database and tables name implemented in MS-SQL Server [Marks: 3]; (b) Employee Table having 25 entries including your VU ID and name [Marks: 3]; (c) Question (a) query written in SQL Server and result of query [Marks: 7]; (d) Question (b) query written in SQL Server and result of query [Marks: 7]. Deadline: on or before December 29, 2026.",
+   "tables": []
   }
  ],
  "solutionSections": [
   {
-   "title": "Section 1 - Database and Table Creation (DDL)",
+   "title": "1. Student Details and Approach",
    "blocks": [
     {
      "type": "para",
-     "text": "The Employee Management System is modelled with two tables. Departments is the parent table: each row is one department, identified by DepartmentID. Employees is the child table: each row is one employee, and its DepartmentID foreign key links the employee to exactly one existing department. This one-to-many relationship (one department, many employees) directly implements the scenario rule that every employee must belong to exactly one department."
+     "text": "Student Name: {{STUDENT_NAME}}    |    VU ID: {{VU_ID}}    |    EmployeeID used in this assignment (last four numerical digits of the VU ID): {{VU_ID_LAST4}}"
     },
     {
      "type": "para",
-     "text": "EmployeeManagementDB is used below as the placeholder database name. If a different database name is required, rename it in both CREATE DATABASE and USE so that the tables are created inside that database. The GO keyword is the SQL Server batch separator used in SQL Server Management Studio (SSMS)."
-    },
-    {
-     "type": "code",
-     "language": "sql",
-     "text": "CREATE DATABASE EmployeeManagementDB;\nGO\n\nUSE EmployeeManagementDB;\nGO\n\nCREATE TABLE Departments\n(\n    DepartmentID   INT          PRIMARY KEY,\n    DepartmentName VARCHAR(50)  NOT NULL UNIQUE,\n    Location       VARCHAR(40)  NOT NULL DEFAULT 'Head Office'\n);\nGO\n\nCREATE TABLE Employees\n(\n    EmployeeID       INT           PRIMARY KEY,\n    EmployeeName     VARCHAR(60)   NOT NULL,\n    DepartmentID     INT           NOT NULL,\n    Salary           DECIMAL(10,2) NOT NULL CHECK (Salary > 0),\n    EmploymentStatus VARCHAR(10)   NOT NULL DEFAULT 'Active',\n    CONSTRAINT FK_Employees_Departments\n        FOREIGN KEY (DepartmentID) REFERENCES Departments (DepartmentID)\n);\nGO"
+     "text": "This solution is executed by the student in Microsoft SQL Server (SQL Server Management Studio, SSMS). First a database named after the student is created, then the Departments table is created, then the Employees table with a foreign key to Departments. Departments 10, 20, 30 and 40 are inserted, followed by 25 employee entries: the 8 entries given in the question, 16 further entries, and the student's own entry with EmployeeID {{VU_ID_LAST4}} and EmployeeName {{STUDENT_NAME}}. Question (a) is answered with SELECT, WHERE and ORDER BY ... DESC, and Question (b) with a single UPDATE restricted by WHERE EmployeeID = {{VU_ID_LAST4}}, so that no other record changes. Every screenshot in the submitted document must be the student's own screenshot of these queries running in MS SQL Server."
     },
     {
      "type": "para",
-     "text": "How each business rule is enforced:"
-    },
-    {
-     "type": "table",
-     "headers": [
-      "Business Rule",
-      "SQL Mechanism"
-     ],
-     "rows": [
-      [
-       "Unique DepartmentID",
-       "PRIMARY KEY on Departments.DepartmentID"
-      ],
-      [
-       "Unique DepartmentName",
-       "UNIQUE on Departments.DepartmentName"
-      ],
-      [
-       "Unique EmployeeID",
-       "PRIMARY KEY on Employees.EmployeeID"
-      ],
-      [
-       "Employee belongs to an existing department",
-       "FOREIGN KEY (DepartmentID) REFERENCES Departments (DepartmentID), plus NOT NULL"
-      ],
-      [
-       "Salary greater than zero",
-       "CHECK (Salary > 0) on Employees.Salary"
-      ],
-      [
-       "Default location 'Head Office'",
-       "DEFAULT 'Head Office' on Departments.Location"
-      ],
-      [
-       "Default status 'Active'",
-       "DEFAULT 'Active' on Employees.EmploymentStatus"
-      ]
-     ]
+     "text": "Before running the code, replace every placeholder: {{STUDENT_NAME}} with your own name, {{VU_ID}} with your full VU ID, and {{VU_ID_LAST4}} with only the last four numerical digits of your VU ID (digits only, no letters, because EmployeeID is INT). If your last four digits happen to equal one of the EmployeeIDs 101-124 used below, change that other entry's EmployeeID to an unused number first, because EmployeeID is the PRIMARY KEY and must be unique. If your last four digits begin with 0, SQL Server stores the INT value without the leading zero; that is expected."
     }
    ]
   },
   {
-   "title": "Section 2 - Inserting Departments and 25 Employee Entries (DML)",
+   "title": "2. Creating the Database and Tables [Screenshot (a): 3 Marks]",
    "blocks": [
     {
      "type": "para",
-     "text": "Departments 10, 20, 30 and 40 are assumed to already exist; they are inserted here so the script is complete and runnable on a fresh database. Location is deliberately omitted for departments 20 and 40, so SQL Server fills it with the default value 'Head Office', demonstrating the DEFAULT rule. The department names are sample names; changing a name does not affect the query results, because the queries use DepartmentID."
+     "text": "The question states that Name is the name of the database, so the database is named after the student, {{STUDENT_NAME}}. Square brackets are used so that a name containing a space is still accepted by SQL Server. Departments is created before Employees because Employees.DepartmentID is a FOREIGN KEY referencing Departments.DepartmentID; the referenced table must exist first. Data types and constraints are exactly as defined in Table 1 and Table 2 of the question: PRIMARY KEY, UNIQUE, NOT NULL, DEFAULT 'Head Office', DEFAULT 'Active', and CHECK (Salary > 0)."
     },
     {
-     "type": "table",
-     "headers": [
-      "DepartmentID",
-      "DepartmentName",
-      "Location"
-     ],
-     "rows": [
-      [
-       10,
-       "Information Technology",
-       "Main Campus"
-      ],
-      [
-       20,
-       "Human Resources",
-       "Head Office (by DEFAULT)"
-      ],
-      [
-       30,
-       "Finance",
-       "Main Campus"
-      ],
-      [
-       40,
-       "Operations",
-       "Head Office (by DEFAULT)"
-      ]
-     ]
+     "type": "code",
+     "text": "CREATE DATABASE [{{STUDENT_NAME}}];\nGO\n\nUSE [{{STUDENT_NAME}}];\nGO\n\nCREATE TABLE Departments (\n    DepartmentID   INT PRIMARY KEY,\n    DepartmentName VARCHAR(50) NOT NULL UNIQUE,\n    Location       VARCHAR(40) NOT NULL DEFAULT 'Head Office'\n);\nGO\n\nCREATE TABLE Employees (\n    EmployeeID       INT PRIMARY KEY,\n    EmployeeName     VARCHAR(60) NOT NULL,\n    DepartmentID     INT NOT NULL,\n    Salary           DECIMAL(10,2) NOT NULL CHECK (Salary > 0),\n    EmploymentStatus VARCHAR(10) NOT NULL DEFAULT 'Active',\n    CONSTRAINT FK_Employees_Departments\n        FOREIGN KEY (DepartmentID) REFERENCES Departments (DepartmentID)\n);\nGO"
     },
     {
      "type": "para",
-     "text": "The Employees table holds exactly 25 entries: the 8 sample entries given in the assignment (EmployeeID 101-108), 16 additional entries (EmployeeID 109-124) spread across departments 10, 20, 30 and 40, and one row for the student. In this sample the student's row is written with placeholders - EmployeeID {{VU_ID_LAST4}} (the last four numerical digits of the VU ID) and EmployeeName {{STUDENT_NAME}} - fixed in DepartmentID 40 with Salary 76000.00 and EmploymentStatus 'Active' so that the results in Sections 3 and 4 are reproducible. Replace the ID and name with your own; if you also change that row's department or salary, your results will change accordingly and must be reported as your own query shows them."
+     "text": "Why each constraint is there: DepartmentID and EmployeeID PRIMARY KEYs enforce the unique-ID business rules; DepartmentName UNIQUE prevents two departments sharing a name; the FOREIGN KEY guarantees every employee belongs to an existing department (an INSERT with a DepartmentID that is not in Departments is rejected); CHECK (Salary > 0) rejects zero or negative salaries; the two DEFAULTs supply 'Head Office' and 'Active' automatically when those columns are omitted from an INSERT."
+    },
+    {
+     "type": "para",
+     "text": "Screenshot (a) — 3 marks: In SSMS Object Explorer, expand Databases, then expand your database [{{STUDENT_NAME}}], then expand Tables, so that the database name and both table names (dbo.Departments and dbo.Employees) are visible together. Take the screenshot yourself and paste it into the Word document under a heading such as 'Screenshot (a): Database and Tables [3 Marks]'. Refresh Object Explorer (right-click Tables, then Refresh) if the new tables do not appear immediately."
+    }
+   ]
+  },
+  {
+   "title": "3. Inserting Departments and 25 Employee Entries [Screenshot (b): 3 Marks]",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "The question says to assume departments 10, 20, 30 and 40 already exist in the Departments table, so those four rows are inserted first; without them the foreign key would reject every employee row. Department names and locations are not specified in the question, so the names below may be changed, but the DepartmentIDs 10, 20, 30 and 40 must be kept. Location is omitted for departments 10, 20 and 40 so the DEFAULT 'Head Office' is applied, which also demonstrates the default rule."
+    },
+    {
+     "type": "code",
+     "text": "INSERT INTO Departments (DepartmentID, DepartmentName) VALUES (10, 'Administration');\nINSERT INTO Departments (DepartmentID, DepartmentName) VALUES (20, 'Finance');\nINSERT INTO Departments (DepartmentID, DepartmentName, Location) VALUES (30, 'Information Technology', 'Head Office');\nINSERT INTO Departments (DepartmentID, DepartmentName) VALUES (40, 'Operations');\n\nSELECT * FROM Departments;"
+    },
+    {
+     "type": "para",
+     "text": "Now insert exactly 25 employee entries. Entries 101-108 are the 8 entries given in the question, copied exactly. Entries 109-124 are 16 additional entries (names, departments and salaries may be changed, keeping every Salary greater than 0 and every DepartmentID one of 10, 20, 30, 40). The 25th entry is the student's own: EmployeeID {{VU_ID_LAST4}} (last four numerical digits of {{VU_ID}}) and EmployeeName {{STUDENT_NAME}}, placed in DepartmentID 20 with Salary 60000.00. The additional DepartmentID 10 entries (109, 113, 120) are deliberately kept below Rs. 70,000, and the student's own entry is in DepartmentID 20, so the result of Question (a) on the full 25-entry table remains exactly the two rows derived from the given entries. If you change any additional salary or department, re-check the Question (a) result before taking its screenshot."
+    },
+    {
+     "type": "code",
+     "text": "INSERT INTO Employees (EmployeeID, EmployeeName, DepartmentID, Salary, EmploymentStatus)\nVALUES\n(101, 'Ayesha Khan', 10, 72000.00, 'Active'),\n(102, 'Bilal Ahmed', 20, 55000.00, 'Active'),\n(103, 'Sara Ali', 10, 68000.00, 'Active'),\n(104, 'Hamza Raza', 30, 82000.00, 'Active'),\n(105, 'Fatima Noor', 20, 62000.00, 'Active'),\n(106, 'Usman Tariq', 30, 75000.00, 'Active'),\n(107, 'Mariam Iqbal', 10, 80000.00, 'Active'),\n(108, 'Danish Malik', 30, 48000.00, 'Inactive'),\n(109, 'Ali Hassan', 10, 65000.00, 'Active'),\n(110, 'Noor Fatima', 20, 58000.00, 'Active'),\n(111, 'Ahmed Raza', 30, 69000.00, 'Active'),\n(112, 'Zainab Tariq', 40, 52000.00, 'Active'),\n(113, 'Hassan Ali', 10, 60000.00, 'Active'),\n(114, 'Maryam Shah', 20, 71000.00, 'Active'),\n(115, 'Omar Farooq', 30, 88000.00, 'Active'),\n(116, 'Hira Shahid', 40, 47000.00, 'Inactive'),\n(117, 'Shahid Mahmood', 20, 64000.00, 'Active'),\n(118, 'Iqra Aslam', 40, 59000.00, 'Active'),\n(119, 'Talha Aziz', 30, 73000.00, 'Active'),\n(120, 'Rabia Khan', 10, 66000.00, 'Active'),\n(121, 'Faisal Iqbal', 20, 77000.00, 'Active'),\n(122, 'Sana Tariq', 40, 51000.00, 'Active'),\n(123, 'Waqas Ahmed', 30, 56000.00, 'Inactive'),\n(124, 'Amna Saleem', 40, 63000.00, 'Active'),\n({{VU_ID_LAST4}}, '{{STUDENT_NAME}}', 20, 60000.00, 'Active');"
     },
     {
      "type": "table",
@@ -342,811 +232,577 @@
      ],
      "rows": [
       [
-       101,
+       "101",
        "Ayesha Khan",
-       10,
+       "10",
        "72000.00",
        "Active"
       ],
       [
-       102,
+       "102",
        "Bilal Ahmed",
-       20,
+       "20",
        "55000.00",
        "Active"
       ],
       [
-       103,
+       "103",
        "Sara Ali",
-       10,
+       "10",
        "68000.00",
        "Active"
       ],
       [
-       104,
+       "104",
        "Hamza Raza",
-       30,
+       "30",
        "82000.00",
        "Active"
       ],
       [
-       105,
+       "105",
        "Fatima Noor",
-       20,
+       "20",
        "62000.00",
        "Active"
       ],
       [
-       106,
+       "106",
        "Usman Tariq",
-       30,
+       "30",
        "75000.00",
        "Active"
       ],
       [
-       107,
+       "107",
        "Mariam Iqbal",
-       10,
+       "10",
        "80000.00",
        "Active"
       ],
       [
-       108,
+       "108",
        "Danish Malik",
-       30,
+       "30",
        "48000.00",
        "Inactive"
       ],
       [
-       109,
-       "Zainab Shah",
-       40,
-       "59000.00",
-       "Active"
-      ],
-      [
-       110,
+       "109",
        "Ali Hassan",
-       40,
-       "66000.00",
+       "10",
+       "65000.00",
        "Active"
       ],
       [
-       111,
-       "Hira Shahid",
-       20,
-       "51000.00",
-       "Active"
-      ],
-      [
-       112,
-       "Ahmed Raza",
-       10,
-       "91000.00",
-       "Active"
-      ],
-      [
-       113,
+       "110",
        "Noor Fatima",
-       30,
-       "70000.00",
-       "Active"
-      ],
-      [
-       114,
-       "Hassan Sheikh",
-       40,
-       "73000.00",
-       "Active"
-      ],
-      [
-       115,
-       "Iqra Aslam",
-       20,
+       "20",
        "58000.00",
        "Active"
       ],
       [
-       116,
-       "Talha Mehmood",
-       10,
-       "64000.00",
-       "Active"
-      ],
-      [
-       117,
-       "Mahnoor Tariq",
-       30,
-       "88000.00",
-       "Active"
-      ],
-      [
-       118,
-       "Shayan Ali",
-       40,
-       "47000.00",
-       "Inactive"
-      ],
-      [
-       119,
-       "Amna Khalid",
-       20,
+       "111",
+       "Ahmed Raza",
+       "30",
        "69000.00",
        "Active"
       ],
       [
-       120,
+       "112",
+       "Zainab Tariq",
+       "40",
+       "52000.00",
+       "Active"
+      ],
+      [
+       "113",
+       "Hassan Ali",
+       "10",
+       "60000.00",
+       "Active"
+      ],
+      [
+       "114",
+       "Maryam Shah",
+       "20",
+       "71000.00",
+       "Active"
+      ],
+      [
+       "115",
        "Omar Farooq",
-       10,
-       "95000.00",
+       "30",
+       "88000.00",
        "Active"
       ],
       [
-       121,
-       "Sana Javed",
-       30,
-       "61000.00",
+       "116",
+       "Hira Shahid",
+       "40",
+       "47000.00",
+       "Inactive"
+      ],
+      [
+       "117",
+       "Shahid Mahmood",
+       "20",
+       "64000.00",
        "Active"
       ],
       [
-       122,
+       "118",
+       "Iqra Aslam",
+       "40",
+       "59000.00",
+       "Active"
+      ],
+      [
+       "119",
+       "Talha Aziz",
+       "30",
+       "73000.00",
+       "Active"
+      ],
+      [
+       "120",
+       "Rabia Khan",
+       "10",
+       "66000.00",
+       "Active"
+      ],
+      [
+       "121",
+       "Faisal Iqbal",
+       "20",
+       "77000.00",
+       "Active"
+      ],
+      [
+       "122",
+       "Sana Tariq",
+       "40",
+       "51000.00",
+       "Active"
+      ],
+      [
+       "123",
        "Waqas Ahmed",
-       40,
-       "78000.00",
-       "Active"
+       "30",
+       "56000.00",
+       "Inactive"
       ],
       [
-       123,
-       "Rabia Naz",
-       20,
-       "53000.00",
-       "Active"
-      ],
-      [
-       124,
-       "Jawad Akram",
-       30,
-       "84000.00",
+       "124",
+       "Amna Saleem",
+       "40",
+       "63000.00",
        "Active"
       ],
       [
        "{{VU_ID_LAST4}}",
        "{{STUDENT_NAME}}",
-       40,
-       "76000.00",
+       "20",
+       "60000.00",
        "Active"
       ]
      ]
     },
     {
      "type": "para",
-     "text": "Complete INSERT script (also supplied as CS403-solution.sql):"
+     "text": "Count check: 8 given entries + 16 additional entries + 1 own entry ({{VU_ID_LAST4}}, {{STUDENT_NAME}}) = 25 entries. Department-wise the table holds DepartmentID 10: 6 employees, 20: 7 employees (including {{STUDENT_NAME}}), 30: 7 employees, 40: 5 employees; 6 + 7 + 7 + 5 = 25."
     },
     {
      "type": "code",
-     "language": "sql",
-     "text": "INSERT INTO Departments (DepartmentID, DepartmentName, Location) VALUES\n    (10, 'Information Technology', 'Main Campus'),\n    (30, 'Finance',                'Main Campus');\n\nINSERT INTO Departments (DepartmentID, DepartmentName) VALUES\n    (20, 'Human Resources'),\n    (40, 'Operations');\nGO\n\nINSERT INTO Employees\n    (EmployeeID, EmployeeName, DepartmentID, Salary, EmploymentStatus)\nVALUES\n    (101, 'Ayesha Khan',   10, 72000.00, 'Active'),\n    (102, 'Bilal Ahmed',   20, 55000.00, 'Active'),\n    (103, 'Sara Ali',      10, 68000.00, 'Active'),\n    (104, 'Hamza Raza',    30, 82000.00, 'Active'),\n    (105, 'Fatima Noor',   20, 62000.00, 'Active'),\n    (106, 'Usman Tariq',   30, 75000.00, 'Active'),\n    (107, 'Mariam Iqbal',  10, 80000.00, 'Active'),\n    (108, 'Danish Malik',  30, 48000.00, 'Inactive'),\n    (109, 'Zainab Shah',   40, 59000.00, 'Active'),\n    (110, 'Ali Hassan',    40, 66000.00, 'Active'),\n    (111, 'Hira Shahid',   20, 51000.00, 'Active'),\n    (112, 'Ahmed Raza',    10, 91000.00, 'Active'),\n    (113, 'Noor Fatima',   30, 70000.00, 'Active'),\n    (114, 'Hassan Sheikh', 40, 73000.00, 'Active'),\n    (115, 'Iqra Aslam',    20, 58000.00, 'Active'),\n    (116, 'Talha Mehmood', 10, 64000.00, 'Active'),\n    (117, 'Mahnoor Tariq', 30, 88000.00, 'Active'),\n    (118, 'Shayan Ali',    40, 47000.00, 'Inactive'),\n    (119, 'Amna Khalid',   20, 69000.00, 'Active'),\n    (120, 'Omar Farooq',   10, 95000.00, 'Active'),\n    (121, 'Sana Javed',    30, 61000.00, 'Active'),\n    (122, 'Waqas Ahmed',   40, 78000.00, 'Active'),\n    (123, 'Rabia Naz',     20, 53000.00, 'Active'),\n    (124, 'Jawad Akram',   30, 84000.00, 'Active'),\n    ({{VU_ID_LAST4}}, '{{STUDENT_NAME}}', 40, 76000.00, 'Active');\nGO"
+     "text": "SELECT * FROM Employees ORDER BY EmployeeID;\n\nSELECT COUNT(*) AS TotalEmployees FROM Employees;   -- must show 25"
+    },
+    {
+     "type": "para",
+     "text": "Screenshot (b) — 3 marks: Run SELECT * FROM Employees ORDER BY EmployeeID; in SSMS and screenshot the query together with the full result grid showing all 25 entries, making sure your own row (EmployeeID {{VU_ID_LAST4}}, {{STUDENT_NAME}}) is visible. If the grid is too tall for one screenshot, reduce the SSMS zoom or take two clearly labelled screenshots that together show all 25 rows without overlap gaps. Paste the screenshot(s) into the Word document under 'Screenshot (b): Employees Table with 25 Entries [3 Marks]'."
     }
    ]
   },
   {
-   "title": "Section 3 - Question (a): Total Employees and Highest Salary [7 Marks]",
+   "title": "4. Question (a) — Department 10 Employees Earning Rs. 70,000 or More [7 Marks]",
    "blocks": [
     {
      "type": "para",
-     "text": "Write an SQL query to display the total number of employees and the highest salary recorded in the Employees table. Use the column aliases TotalEmployees and HighestSalary."
+     "text": "Requirement: display EmployeeName and Salary of employees who belong to DepartmentID 10 and earn Rs. 70,000 or more, arranged in descending order of Salary. Only the two named columns are selected (not SELECT *). Both conditions must hold together, so they are joined with AND. 'Rs. 70,000 or more' is Salary >= 70000 (greater than or equal to, so exactly 70000 would also qualify). Descending order is ORDER BY Salary DESC."
     },
     {
      "type": "code",
-     "language": "sql",
-     "text": "SELECT COUNT(*) AS TotalEmployees,\n       MAX(Salary) AS HighestSalary\nFROM Employees;"
+     "text": "SELECT EmployeeName, Salary\nFROM Employees\nWHERE DepartmentID = 10 AND Salary >= 70000\nORDER BY Salary DESC;"
     },
     {
      "type": "para",
-     "text": "COUNT(*) counts every row in the Employees table, so it returns the total number of employees (25), including the inactive ones, because the question asks for the total recorded in the table and applies no filter. MAX(Salary) scans the Salary column and returns its largest value. The AS keyword renames the two output columns to the required aliases TotalEmployees and HighestSalary. Because both are aggregate functions without a GROUP BY clause, the query returns exactly one summary row for the whole table."
-    },
-    {
-     "type": "para",
-     "text": "Result:"
+     "text": "Working through the given entries: DepartmentID 10 contains Ayesha Khan (72000.00), Sara Ali (68000.00) and Mariam Iqbal (80000.00). Sara Ali is excluded because 68000.00 is less than 70000. Ayesha Khan and Mariam Iqbal satisfy both conditions. Employees in other departments with high salaries, such as Hamza Raza (DepartmentID 30, 82000.00) and Usman Tariq (DepartmentID 30, 75000.00), are excluded by the DepartmentID = 10 condition. The additional DepartmentID 10 entries inserted in Section 3 (65000.00, 60000.00, 66000.00) are all below 70000, so they do not enter the result either. In descending salary order, 80000.00 comes before 72000.00."
     },
     {
      "type": "table",
      "headers": [
-      "TotalEmployees",
-      "HighestSalary"
+      "EmployeeName",
+      "Salary"
      ],
      "rows": [
       [
-       25,
-       "95000.00"
+       "Mariam Iqbal",
+       "80000.00"
+      ],
+      [
+       "Ayesha Khan",
+       "72000.00"
       ]
      ]
     },
     {
      "type": "para",
-     "text": "Interpretation: the Employees table contains 25 employees, and the highest salary recorded is 95000.00 (EmployeeID 120, Omar Farooq, DepartmentID 10). In SQL Server the DECIMAL(10,2) salary is displayed as 95000.00."
+     "text": "Result: exactly 2 rows — Mariam Iqbal, 80000.00 first, then Ayesha Khan, 72000.00. Run this query and take its screenshot before running the UPDATE of Question (b), so the two screenshots cannot interfere with each other."
+    },
+    {
+     "type": "para",
+     "text": "Screenshot (c) — 7 marks: Screenshot the Question (a) query written in the SSMS query window together with its result grid showing the 2 rows above, in that order. Both the query text and the result must be readable in the same screenshot. Paste it into the Word document under 'Screenshot (c): Question (a) Query and Result [7 Marks]'."
     }
    ]
   },
   {
-   "title": "Section 4 - Question (b): Employees and Average Salary per Department [7 Marks]",
+   "title": "5. Question (b) — 10% Salary Increase for Your Own EmployeeID [7 Marks]",
    "blocks": [
     {
      "type": "para",
-     "text": "Write an SQL query to display each DepartmentID, the number of employees in that department, and their average salary. Use the column aliases TotalEmployees and AverageSalary."
+     "text": "Requirement: increase by 10% the existing salary of the employee whose EmployeeID is your VU ID (last four numerical digits, {{VU_ID_LAST4}}), without modifying any other employee's record. A 10% increase means new salary = existing salary + 10% of existing salary = existing salary x 1.10, written in SQL as Salary = Salary * 1.10. The WHERE EmployeeID = {{VU_ID_LAST4}} clause restricts the UPDATE to that one row; because EmployeeID is the PRIMARY KEY, at most one row can match, so exactly one record is modified and every other salary stays unchanged. Omitting the WHERE clause would wrongly increase every employee's salary, which the question forbids."
     },
     {
      "type": "code",
-     "language": "sql",
-     "text": "SELECT DepartmentID,\n       COUNT(*) AS TotalEmployees,\n       AVG(Salary) AS AverageSalary\nFROM Employees\nGROUP BY DepartmentID\nORDER BY DepartmentID;"
+     "text": "-- Salary before the update (for the screenshot record)\nSELECT EmployeeID, EmployeeName, Salary\nFROM Employees\nWHERE EmployeeID = {{VU_ID_LAST4}};\n\n-- Question (b): 10% increase for this employee only\nUPDATE Employees\nSET Salary = Salary * 1.10\nWHERE EmployeeID = {{VU_ID_LAST4}};\n\n-- Salary after the update\nSELECT EmployeeID, EmployeeName, Salary\nFROM Employees\nWHERE EmployeeID = {{VU_ID_LAST4}};"
     },
     {
      "type": "para",
-     "text": "GROUP BY DepartmentID first divides the 25 employee rows into one group per department. Within each group, COUNT(*) counts that department's employees and AVG(Salary) averages that department's salaries. The output therefore has one row per department - four rows here - with the required aliases TotalEmployees and AverageSalary. ORDER BY DepartmentID is added only to present the departments in ascending order; it does not change the values."
-    },
-    {
-     "type": "para",
-     "text": "Result:"
+     "text": "Expected effect for {{STUDENT_NAME}} (EmployeeID {{VU_ID_LAST4}}): salary before = 60000.00; increase = 60000.00 x 0.10 = 6000.00; salary after = 60000.00 x 1.10 = 66000.00. SSMS reports '(1 row affected)' for the UPDATE, confirming that exactly one record changed. If you chose a different starting salary for your own entry, your after-salary will be your starting salary multiplied by 1.10; the '(1 row affected)' message must still appear."
     },
     {
      "type": "table",
      "headers": [
-      "DepartmentID",
-      "TotalEmployees",
-      "AverageSalary"
+      "EmployeeID",
+      "EmployeeName",
+      "Salary Before",
+      "Salary After (x 1.10)"
      ],
      "rows": [
       [
-       10,
-       6,
-       "78333.33"
-      ],
-      [
-       20,
-       6,
-       "58000.00"
-      ],
-      [
-       30,
-       7,
-       "72571.43"
-      ],
-      [
-       40,
-       6,
-       "66500.00"
+       "{{VU_ID_LAST4}}",
+       "{{STUDENT_NAME}}",
+       "60000.00",
+       "66000.00"
       ]
      ]
     },
     {
      "type": "para",
-     "text": "Checking the averages by hand (salary total / employee count): Department 10: 470000.00 / 6 = 78333.33; Department 20: 348000.00 / 6 = 58000.00; Department 30: 508000.00 / 7 = 72571.43; Department 40: 399000.00 / 6 = 66500.00. The department counts add up to 6 + 6 + 7 + 6 = 25, which matches the TotalEmployees value from Question (a). Averages are shown rounded to two decimal places; SQL Server may display more decimal digits for the repeating values (78333.333333... and 72571.428571...), which is the same result."
+     "text": "Important: run the UPDATE only once. Running it a second time applies another 10% on the already increased salary (66000.00 would become 72600.00), which is not what the question asks. If you run it twice by mistake, correct the row with UPDATE Employees SET Salary = 60000.00 WHERE EmployeeID = {{VU_ID_LAST4}}; and then run the Question (b) UPDATE once, freshly, for the screenshot."
     },
     {
      "type": "para",
-     "text": "Interpretation: Department 30 has the most employees (7), while Department 10 has the highest average salary (78333.33), helped by the table's highest individual salary of 95000.00."
+     "text": "Screenshot (d) — 7 marks: Screenshot the Question (b) UPDATE query in the SSMS query window together with its result: the Messages pane showing '(1 row affected)' and/or the after-update SELECT showing EmployeeID {{VU_ID_LAST4}}, {{STUDENT_NAME}}, Salary 66000.00. The query text and the result must both be readable. Paste it into the Word document under 'Screenshot (d): Question (b) Query and Result [7 Marks]'."
     }
    ]
   },
   {
-   "title": "Section 5 - Student Steps: Taking the Four Required Screenshots",
+   "title": "6. What to Submit and Conclusion",
    "blocks": [
     {
      "type": "para",
-     "text": "The assignment awards 20 marks entirely through four screenshots taken in Microsoft SQL Server: database and tables (3), the 25-entry Employees table including your own VU ID and name (3), Question (a) query and result (7), and Question (b) query and result (7). No sample can supply these for you - they must come from your own SQL Server, showing your own ID and name. These SSMS screenshots are a student step and are never fabricated or supplied by this sample."
+     "text": "Marks breakdown of the submission: Screenshot (a) database and table names implemented in MS SQL Server — 3 marks; Screenshot (b) Employees table having 25 entries including your VU ID ({{VU_ID_LAST4}}) and name ({{STUDENT_NAME}}) — 3 marks; Screenshot (c) Question (a) query and result — 7 marks; Screenshot (d) Question (b) query and result — 7 marks. Total: 3 + 3 + 7 + 7 = 20 marks. The document must be submitted in MS-Word format (.doc or .docx) on or before December 29, 2026; PDFs, scanned images, .zip/.rar and other formats are not accepted, and late, corrupt or copied submissions receive zero marks."
     },
-    {
-     "type": "list",
-     "ordered": true,
-     "items": [
-      "Open SQL Server Management Studio (SSMS) and connect to your SQL Server instance.",
-      "Open the supplied script CS403-solution.sql (File > Open > File), or paste its contents into a New Query window.",
-      "Replace {{VU_ID_LAST4}} with the last four numerical digits of your VU ID and {{STUDENT_NAME}} with your own full name. If your ID collides with a sample EmployeeID (101-124), change that sample row's ID to an unused number, keeping its department and salary unchanged.",
-      "Execute the whole script (F5). Confirm it completes without errors and that the final SELECTs show 25 employees, Question (a) = 25 / 95000.00, and the four department rows of Question (b). If you changed the placeholder row's department or salary, your numbers will differ - report your own.",
-      "In Object Explorer, expand Databases > your database > Tables so the database name and both table names (Departments and Employees) are visible, then take Screenshot (a). If the tables do not appear, right-click the database and choose Refresh.",
-      "Run SELECT * FROM Employees ORDER BY EmployeeID; and make sure all 25 rows, including your own ID and name, are visible in the results grid, then take Screenshot (b).",
-      "Run the Question (a) query so that both the query text and its result grid (TotalEmployees, HighestSalary) are visible in one screenshot, then take Screenshot (c).",
-      "Run the Question (b) query so that both the query text and its result grid (DepartmentID, TotalEmployees, AverageSalary) are visible in one screenshot, then take Screenshot (d).",
-      "Paste each screenshot into the matching placeholder, replace the cover placeholders with your name and VU ID, rewrite the explanations in your own words, delete the sample notice and any local execution proof images, and save your file as .docx before submitting on the LMS before 29/12/2026."
-     ]
-    },
-    {
-     "type": "list",
-     "ordered": false,
-     "items": [
-      "Keep each screenshot readable: capture the SSMS window at full size, do not crop out the query text or the result column headings, and check that your own EmployeeID and name can be read in Screenshot (b).",
-      "If you re-run the script, CREATE DATABASE / CREATE TABLE will fail because the objects already exist. Either drop the database first or run only the part you need; do not insert the 25 rows twice, or the counts will double and the primary keys will clash."
-     ]
-    }
-   ]
-  },
-  {
-   "title": "Conclusion",
-   "blocks": [
     {
      "type": "para",
-     "text": "Two related tables were created in Microsoft SQL Server exactly with the specified data types and constraints: Departments, and Employees linked to it by a foreign key so that every employee belongs to exactly one existing department. With 25 employee entries inserted - including the student's own ID and name - Question (a) reports 25 total employees with a highest salary of 95000.00, and Question (b) reports 6, 6, 7 and 6 employees in departments 10, 20, 30 and 40 with average salaries of 78333.33, 58000.00, 72571.43 and 66500.00 respectively. Aggregate functions (COUNT, MAX, AVG) with column aliases and GROUP BY turn the stored records into the HR summary reports the scenario required."
+     "text": "Conclusion: The Departments and Employees tables were created in MS SQL Server with the exact data types and constraints specified, linked by a foreign key so every employee belongs to exactly one existing department. The Employees table holds 25 entries, including {{STUDENT_NAME}} with EmployeeID {{VU_ID_LAST4}}. Question (a) returns Mariam Iqbal (80000.00) and Ayesha Khan (72000.00), the DepartmentID 10 employees earning Rs. 70,000 or more, in descending salary order. Question (b) raises only the salary of EmployeeID {{VU_ID_LAST4}} by 10%, from 60000.00 to 66000.00, affecting exactly one row."
+    },
+    {
+     "type": "para",
+     "text": "Integrity note: All queries must be run by the student in MS SQL Server and all four screenshots must be the student's own. Rewrite the explanation in your own words and change the presentation before submitting; an identical or copied submission can receive zero marks."
     }
    ]
   }
  ],
  "keyAnswers": {
+  "marksBreakdown": {
+   "screenshotA_databaseAndTables": 3,
+   "screenshotB_employees25Entries": 3,
+   "screenshotC_questionA": 7,
+   "screenshotD_questionB": 7,
+   "total": 20
+  },
+  "departmentsInserted": [
+   10,
+   20,
+   30,
+   40
+  ],
+  "totalEmployeeEntries": 25,
+  "givenEntries": 8,
+  "additionalEntries": 16,
+  "ownEntry": {
+   "employeeID": "{{VU_ID_LAST4}}",
+   "employeeName": "{{STUDENT_NAME}}",
+   "departmentID": 20,
+   "salaryBefore": "60000.00",
+   "salaryAfter": "66000.00"
+  },
   "questionA": {
-   "totalEmployees": 25,
-   "highestSalary": 95000,
-   "highestSalaryDisplay": "95000.00",
-   "highestSalaryEmployee": {
-    "employeeId": 120,
-    "employeeName": "Omar Farooq",
-    "departmentId": 10
-   }
+   "query": "SELECT EmployeeName, Salary FROM Employees WHERE DepartmentID = 10 AND Salary >= 70000 ORDER BY Salary DESC;",
+   "result": [
+    {
+     "employeeName": "Mariam Iqbal",
+     "salary": "80000.00"
+    },
+    {
+     "employeeName": "Ayesha Khan",
+     "salary": "72000.00"
+    }
+   ],
+   "rowCount": 2
   },
   "questionB": {
-   "departments": [
-    {
-     "departmentId": 10,
-     "totalEmployees": 6,
-     "salaryTotal": 470000.0,
-     "salaryTotalDisplay": "470000.00",
-     "averageSalary": 78333.33,
-     "averageSalaryDisplay": "78333.33",
-     "averageExact": "470000/6 = 78333.333333..."
-    },
-    {
-     "departmentId": 20,
-     "totalEmployees": 6,
-     "salaryTotal": 348000.0,
-     "salaryTotalDisplay": "348000.00",
-     "averageSalary": 58000,
-     "averageSalaryDisplay": "58000.00",
-     "averageExact": "58000 exactly"
-    },
-    {
-     "departmentId": 30,
-     "totalEmployees": 7,
-     "salaryTotal": 508000.0,
-     "salaryTotalDisplay": "508000.00",
-     "averageSalary": 72571.43,
-     "averageSalaryDisplay": "72571.43",
-     "averageExact": "508000/7 = 72571.428571..."
-    },
-    {
-     "departmentId": 40,
-     "totalEmployees": 6,
-     "salaryTotal": 399000.0,
-     "salaryTotalDisplay": "399000.00",
-     "averageSalary": 66500,
-     "averageSalaryDisplay": "66500.00",
-     "averageExact": "66500 exactly"
-    }
-   ],
-   "averageSalaries": [
-    78333.33,
-    58000,
-    72571.43,
-    66500
-   ],
-   "departmentCounts": [
-    6,
-    6,
-    7,
-    6
-   ],
-   "countsSum": 25
-  }
+   "query": "UPDATE Employees SET Salary = Salary * 1.10 WHERE EmployeeID = {{VU_ID_LAST4}};",
+   "rowsAffected": 1,
+   "salaryBefore": "60000.00",
+   "salaryAfter": "66000.00"
+  },
+  "submissionFormat": "doc/docx",
+  "lecturesCovered": "Lab 8 - Lab 11"
  },
  "checklist": [
-  "Your name, VU ID and its last four digits are filled in automatically in the downloaded file and SQL script — check they are correct before you run anything.",
-  "Run the SQL yourself in Microsoft SQL Server (SSMS) and confirm exactly 25 employee rows, including your own row (DepartmentID 40, Salary 76000.00, 'Active' in this sample).",
-  "Take your own four SSMS screenshots: (a) database + tables [3 marks], (b) 25 entries incl. your VU ID/name [3 marks], (c) Question (a) query + result [7 marks], (d) Question (b) query + result [7 marks].",
-  "Check Question (a) shows 25 / 95000.00 and Question (b) shows 78333.33, 58000.00, 72571.43, 66500.00 - or report your own values if you changed your row's department or salary.",
-  "Rewrite explanations in your own words, delete the sample notice and any local execution proof images, save as .docx, submit on the LMS before 29/12/2026."
+  "Replace {{STUDENT_NAME}} with your own name, {{VU_ID}} with your full VU ID, and {{VU_ID_LAST4}} with only the last four numerical digits of your VU ID everywhere, including inside the SQL code",
+  "Run every query yourself in Microsoft SQL Server (SSMS) — take your own screenshots; never copy or fabricate screenshots",
+  "Screenshot (a) [3 marks]: Object Explorer showing your database name and both tables dbo.Departments and dbo.Employees expanded and visible together",
+  "Departments 10, 20, 30 and 40 inserted before the employees, so the foreign key accepts all employee rows",
+  "Screenshot (b) [3 marks]: SELECT * FROM Employees result showing all 25 entries, including your own row with EmployeeID = last four digits of your VU ID and your name; COUNT(*) check shows 25",
+  "Entries 101-108 copied exactly as given; if your last four digits collide with an EmployeeID 101-124, renumber that other entry first",
+  "Screenshot (c) [7 marks]: Question (a) query and result in one readable screenshot — SELECT EmployeeName, Salary ... WHERE DepartmentID = 10 AND Salary >= 70000 ORDER BY Salary DESC returns Mariam Iqbal 80000.00, then Ayesha Khan 72000.00",
+  "Take the Question (a) screenshot before running the Question (b) UPDATE",
+  "Screenshot (d) [7 marks]: Question (b) UPDATE query and result in one readable screenshot — UPDATE Employees SET Salary = Salary * 1.10 WHERE EmployeeID = your last four digits, with '(1 row affected)' and after-salary 66000.00 (from 60000.00) visible",
+  "Run the Question (b) UPDATE only once — running it twice compounds the 10% increase",
+  "Rewrite the explanation in your own words and change the presentation — identical or copied submission can result in zero marks",
+  "Save and submit only as .doc or .docx (no PDF, scanned image, .zip or .rar) on or before 29-Dec-2026; check the file opens before uploading"
  ],
  "variants": [
-  "01-Navy-Classic",
-  "02-Teal-Modern",
-  "03-Maroon-Academic",
-  "04-Slate-Minimal",
-  "05-Emerald-Fresh",
-  "06-Indigo-Formal",
-  "07-Amber-Warm",
-  "08-Charcoal-Serif",
-  "09-Blue-Compact",
-  "10-Purple-Elegant",
-  "11-Forest-Traditional",
-  "12-Rose-Soft",
-  "13-Ocean-Deep",
-  "14-Graphite-Clean",
-  "15-Crimson-Bold"
+  "CS403P-Assignment2-SAMPLE-Variant-01-Navy-Classic.docx",
+  "CS403P-Assignment2-SAMPLE-Variant-02-Teal-Modern.docx",
+  "CS403P-Assignment2-SAMPLE-Variant-03-Maroon-Academic.docx",
+  "CS403P-Assignment2-SAMPLE-Variant-04-Slate-Minimal.docx",
+  "CS403P-Assignment2-SAMPLE-Variant-05-Emerald-Fresh.docx",
+  "CS403P-Assignment2-SAMPLE-Variant-06-Indigo-Formal.docx",
+  "CS403P-Assignment2-SAMPLE-Variant-07-Amber-Warm.docx",
+  "CS403P-Assignment2-SAMPLE-Variant-08-Charcoal-Serif.docx",
+  "CS403P-Assignment2-SAMPLE-Variant-09-Blue-Compact.docx",
+  "CS403P-Assignment2-SAMPLE-Variant-10-Purple-Elegant.docx",
+  "CS403P-Assignment2-SAMPLE-Variant-11-Forest-Traditional.docx",
+  "CS403P-Assignment2-SAMPLE-Variant-12-Rose-Soft.docx",
+  "CS403P-Assignment2-SAMPLE-Variant-13-Ocean-Deep.docx",
+  "CS403P-Assignment2-SAMPLE-Variant-14-Graphite-Clean.docx",
+  "CS403P-Assignment2-SAMPLE-Variant-15-Crimson-Bold.docx"
  ],
  "interactive": {
-  "type": "sql-employee-explorer",
-  "databaseNamePlaceholder": "EmployeeManagementDB",
-  "departments": [
-   {
-    "departmentId": 10,
-    "departmentName": "Information Technology",
-    "location": "Main Campus",
-    "locationByDefault": false
-   },
-   {
-    "departmentId": 20,
-    "departmentName": "Human Resources",
-    "location": "Head Office",
-    "locationByDefault": true
-   },
-   {
-    "departmentId": 30,
-    "departmentName": "Finance",
-    "location": "Main Campus",
-    "locationByDefault": false
-   },
-   {
-    "departmentId": 40,
-    "departmentName": "Operations",
-    "location": "Head Office",
-    "locationByDefault": true
-   }
-  ],
+  "type": "sql-employee-queries",
   "employees": [
    {
-    "employeeId": 101,
+    "employeeID": 101,
     "employeeName": "Ayesha Khan",
-    "departmentId": 10,
-    "salary": 72000.0,
-    "salaryDisplay": "72000.00",
-    "employmentStatus": "Active",
-    "rowKind": "assignment-sample"
+    "departmentID": 10,
+    "salary": "72000.00",
+    "employmentStatus": "Active"
    },
    {
-    "employeeId": 102,
+    "employeeID": 102,
     "employeeName": "Bilal Ahmed",
-    "departmentId": 20,
-    "salary": 55000.0,
-    "salaryDisplay": "55000.00",
-    "employmentStatus": "Active",
-    "rowKind": "assignment-sample"
+    "departmentID": 20,
+    "salary": "55000.00",
+    "employmentStatus": "Active"
    },
    {
-    "employeeId": 103,
+    "employeeID": 103,
     "employeeName": "Sara Ali",
-    "departmentId": 10,
-    "salary": 68000.0,
-    "salaryDisplay": "68000.00",
-    "employmentStatus": "Active",
-    "rowKind": "assignment-sample"
+    "departmentID": 10,
+    "salary": "68000.00",
+    "employmentStatus": "Active"
    },
    {
-    "employeeId": 104,
+    "employeeID": 104,
     "employeeName": "Hamza Raza",
-    "departmentId": 30,
-    "salary": 82000.0,
-    "salaryDisplay": "82000.00",
-    "employmentStatus": "Active",
-    "rowKind": "assignment-sample"
+    "departmentID": 30,
+    "salary": "82000.00",
+    "employmentStatus": "Active"
    },
    {
-    "employeeId": 105,
+    "employeeID": 105,
     "employeeName": "Fatima Noor",
-    "departmentId": 20,
-    "salary": 62000.0,
-    "salaryDisplay": "62000.00",
-    "employmentStatus": "Active",
-    "rowKind": "assignment-sample"
+    "departmentID": 20,
+    "salary": "62000.00",
+    "employmentStatus": "Active"
    },
    {
-    "employeeId": 106,
+    "employeeID": 106,
     "employeeName": "Usman Tariq",
-    "departmentId": 30,
-    "salary": 75000.0,
-    "salaryDisplay": "75000.00",
-    "employmentStatus": "Active",
-    "rowKind": "assignment-sample"
+    "departmentID": 30,
+    "salary": "75000.00",
+    "employmentStatus": "Active"
    },
    {
-    "employeeId": 107,
+    "employeeID": 107,
     "employeeName": "Mariam Iqbal",
-    "departmentId": 10,
-    "salary": 80000.0,
-    "salaryDisplay": "80000.00",
-    "employmentStatus": "Active",
-    "rowKind": "assignment-sample"
+    "departmentID": 10,
+    "salary": "80000.00",
+    "employmentStatus": "Active"
    },
    {
-    "employeeId": 108,
+    "employeeID": 108,
     "employeeName": "Danish Malik",
-    "departmentId": 30,
-    "salary": 48000.0,
-    "salaryDisplay": "48000.00",
-    "employmentStatus": "Inactive",
-    "rowKind": "assignment-sample"
+    "departmentID": 30,
+    "salary": "48000.00",
+    "employmentStatus": "Inactive"
    },
    {
-    "employeeId": 109,
-    "employeeName": "Zainab Shah",
-    "departmentId": 40,
-    "salary": 59000.0,
-    "salaryDisplay": "59000.00",
-    "employmentStatus": "Active",
-    "rowKind": "additional-sample"
-   },
-   {
-    "employeeId": 110,
+    "employeeID": 109,
     "employeeName": "Ali Hassan",
-    "departmentId": 40,
-    "salary": 66000.0,
-    "salaryDisplay": "66000.00",
-    "employmentStatus": "Active",
-    "rowKind": "additional-sample"
+    "departmentID": 10,
+    "salary": "65000.00",
+    "employmentStatus": "Active"
    },
    {
-    "employeeId": 111,
-    "employeeName": "Hira Shahid",
-    "departmentId": 20,
-    "salary": 51000.0,
-    "salaryDisplay": "51000.00",
-    "employmentStatus": "Active",
-    "rowKind": "additional-sample"
-   },
-   {
-    "employeeId": 112,
-    "employeeName": "Ahmed Raza",
-    "departmentId": 10,
-    "salary": 91000.0,
-    "salaryDisplay": "91000.00",
-    "employmentStatus": "Active",
-    "rowKind": "additional-sample"
-   },
-   {
-    "employeeId": 113,
+    "employeeID": 110,
     "employeeName": "Noor Fatima",
-    "departmentId": 30,
-    "salary": 70000.0,
-    "salaryDisplay": "70000.00",
-    "employmentStatus": "Active",
-    "rowKind": "additional-sample"
+    "departmentID": 20,
+    "salary": "58000.00",
+    "employmentStatus": "Active"
    },
    {
-    "employeeId": 114,
-    "employeeName": "Hassan Sheikh",
-    "departmentId": 40,
-    "salary": 73000.0,
-    "salaryDisplay": "73000.00",
-    "employmentStatus": "Active",
-    "rowKind": "additional-sample"
+    "employeeID": 111,
+    "employeeName": "Ahmed Raza",
+    "departmentID": 30,
+    "salary": "69000.00",
+    "employmentStatus": "Active"
    },
    {
-    "employeeId": 115,
-    "employeeName": "Iqra Aslam",
-    "departmentId": 20,
-    "salary": 58000.0,
-    "salaryDisplay": "58000.00",
-    "employmentStatus": "Active",
-    "rowKind": "additional-sample"
+    "employeeID": 112,
+    "employeeName": "Zainab Tariq",
+    "departmentID": 40,
+    "salary": "52000.00",
+    "employmentStatus": "Active"
    },
    {
-    "employeeId": 116,
-    "employeeName": "Talha Mehmood",
-    "departmentId": 10,
-    "salary": 64000.0,
-    "salaryDisplay": "64000.00",
-    "employmentStatus": "Active",
-    "rowKind": "additional-sample"
+    "employeeID": 113,
+    "employeeName": "Hassan Ali",
+    "departmentID": 10,
+    "salary": "60000.00",
+    "employmentStatus": "Active"
    },
    {
-    "employeeId": 117,
-    "employeeName": "Mahnoor Tariq",
-    "departmentId": 30,
-    "salary": 88000.0,
-    "salaryDisplay": "88000.00",
-    "employmentStatus": "Active",
-    "rowKind": "additional-sample"
+    "employeeID": 114,
+    "employeeName": "Maryam Shah",
+    "departmentID": 20,
+    "salary": "71000.00",
+    "employmentStatus": "Active"
    },
    {
-    "employeeId": 118,
-    "employeeName": "Shayan Ali",
-    "departmentId": 40,
-    "salary": 47000.0,
-    "salaryDisplay": "47000.00",
-    "employmentStatus": "Inactive",
-    "rowKind": "additional-sample"
-   },
-   {
-    "employeeId": 119,
-    "employeeName": "Amna Khalid",
-    "departmentId": 20,
-    "salary": 69000.0,
-    "salaryDisplay": "69000.00",
-    "employmentStatus": "Active",
-    "rowKind": "additional-sample"
-   },
-   {
-    "employeeId": 120,
+    "employeeID": 115,
     "employeeName": "Omar Farooq",
-    "departmentId": 10,
-    "salary": 95000.0,
-    "salaryDisplay": "95000.00",
-    "employmentStatus": "Active",
-    "rowKind": "additional-sample"
+    "departmentID": 30,
+    "salary": "88000.00",
+    "employmentStatus": "Active"
    },
    {
-    "employeeId": 121,
-    "employeeName": "Sana Javed",
-    "departmentId": 30,
-    "salary": 61000.0,
-    "salaryDisplay": "61000.00",
-    "employmentStatus": "Active",
-    "rowKind": "additional-sample"
+    "employeeID": 116,
+    "employeeName": "Hira Shahid",
+    "departmentID": 40,
+    "salary": "47000.00",
+    "employmentStatus": "Inactive"
    },
    {
-    "employeeId": 122,
+    "employeeID": 117,
+    "employeeName": "Shahid Mahmood",
+    "departmentID": 20,
+    "salary": "64000.00",
+    "employmentStatus": "Active"
+   },
+   {
+    "employeeID": 118,
+    "employeeName": "Iqra Aslam",
+    "departmentID": 40,
+    "salary": "59000.00",
+    "employmentStatus": "Active"
+   },
+   {
+    "employeeID": 119,
+    "employeeName": "Talha Aziz",
+    "departmentID": 30,
+    "salary": "73000.00",
+    "employmentStatus": "Active"
+   },
+   {
+    "employeeID": 120,
+    "employeeName": "Rabia Khan",
+    "departmentID": 10,
+    "salary": "66000.00",
+    "employmentStatus": "Active"
+   },
+   {
+    "employeeID": 121,
+    "employeeName": "Faisal Iqbal",
+    "departmentID": 20,
+    "salary": "77000.00",
+    "employmentStatus": "Active"
+   },
+   {
+    "employeeID": 122,
+    "employeeName": "Sana Tariq",
+    "departmentID": 40,
+    "salary": "51000.00",
+    "employmentStatus": "Active"
+   },
+   {
+    "employeeID": 123,
     "employeeName": "Waqas Ahmed",
-    "departmentId": 40,
-    "salary": 78000.0,
-    "salaryDisplay": "78000.00",
-    "employmentStatus": "Active",
-    "rowKind": "additional-sample"
+    "departmentID": 30,
+    "salary": "56000.00",
+    "employmentStatus": "Inactive"
    },
    {
-    "employeeId": 123,
-    "employeeName": "Rabia Naz",
-    "departmentId": 20,
-    "salary": 53000.0,
-    "salaryDisplay": "53000.00",
-    "employmentStatus": "Active",
-    "rowKind": "additional-sample"
+    "employeeID": 124,
+    "employeeName": "Amna Saleem",
+    "departmentID": 40,
+    "salary": "63000.00",
+    "employmentStatus": "Active"
    },
    {
-    "employeeId": 124,
-    "employeeName": "Jawad Akram",
-    "departmentId": 30,
-    "salary": 84000.0,
-    "salaryDisplay": "84000.00",
-    "employmentStatus": "Active",
-    "rowKind": "additional-sample"
-   },
-   {
-    "employeeId": "{{VU_ID_LAST4}}",
+    "employeeID": "{{VU_ID_LAST4}}",
     "employeeName": "{{STUDENT_NAME}}",
-    "departmentId": 40,
-    "salary": 76000.0,
-    "salaryDisplay": "76000.00",
-    "employmentStatus": "Active",
-    "rowKind": "placeholder-student-row"
+    "departmentID": 20,
+    "salary": "60000.00",
+    "employmentStatus": "Active"
    }
   ],
-  "placeholderRow": {
-   "employeeIdPlaceholder": "{{VU_ID_LAST4}}",
-   "employeeNamePlaceholder": "{{STUDENT_NAME}}",
-   "fullVuIdPlaceholder": "{{VU_ID}}",
-   "departmentId": 40,
-   "salary": 76000.0,
-   "salaryDisplay": "76000.00",
-   "employmentStatus": "Active",
-   "note": "Replacing only the ID/name does not change any result. If the student changes that row's department or salary, the results change accordingly. If the last four digits collide with a sample EmployeeID (101-124), change the colliding sample row's EmployeeID to an unused number, keeping its DepartmentID and Salary unchanged."
-  },
-  "queries": {
-   "a": {
-    "marks": 7,
-    "sql": "SELECT COUNT(*) AS TotalEmployees,\n       MAX(Salary) AS HighestSalary\nFROM Employees;",
-    "resultTable": {
-     "headers": [
-      "TotalEmployees",
-      "HighestSalary"
-     ],
-     "rows": [
-      [
-       25,
-       "95000.00"
-      ]
-     ]
+  "questionA": {
+   "departmentID": 10,
+   "minimumSalary": 70000,
+   "order": "Salary DESC",
+   "result": [
+    {
+     "employeeName": "Mariam Iqbal",
+     "salary": "80000.00"
+    },
+    {
+     "employeeName": "Ayesha Khan",
+     "salary": "72000.00"
     }
-   },
-   "b": {
-    "marks": 7,
-    "sql": "SELECT DepartmentID,\n       COUNT(*) AS TotalEmployees,\n       AVG(Salary) AS AverageSalary\nFROM Employees\nGROUP BY DepartmentID\nORDER BY DepartmentID;",
-    "resultTable": {
-     "headers": [
-      "DepartmentID",
-      "TotalEmployees",
-      "AverageSalary"
-     ],
-     "rows": [
-      [
-       10,
-       6,
-       "78333.33"
-      ],
-      [
-       20,
-       6,
-       "58000.00"
-      ],
-      [
-       30,
-       7,
-       "72571.43"
-      ],
-      [
-       40,
-       6,
-       "66500.00"
-      ]
-     ]
-    },
-    "salaryTotals": {
-     "10": "470000.00",
-     "20": "348000.00",
-     "30": "508000.00",
-     "40": "399000.00"
-    }
-   }
+   ]
   },
-  "ddlSql": "CREATE DATABASE EmployeeManagementDB;\nGO\n\nUSE EmployeeManagementDB;\nGO\n\nCREATE TABLE Departments\n(\n    DepartmentID   INT          PRIMARY KEY,\n    DepartmentName VARCHAR(50)  NOT NULL UNIQUE,\n    Location       VARCHAR(40)  NOT NULL DEFAULT 'Head Office'\n);\nGO\n\nCREATE TABLE Employees\n(\n    EmployeeID       INT           PRIMARY KEY,\n    EmployeeName     VARCHAR(60)   NOT NULL,\n    DepartmentID     INT           NOT NULL,\n    Salary           DECIMAL(10,2) NOT NULL CHECK (Salary > 0),\n    EmploymentStatus VARCHAR(10)   NOT NULL DEFAULT 'Active',\n    CONSTRAINT FK_Employees_Departments\n        FOREIGN KEY (DepartmentID) REFERENCES Departments (DepartmentID)\n);\nGO",
-  "insertSql": "INSERT INTO Departments (DepartmentID, DepartmentName, Location) VALUES\n    (10, 'Information Technology', 'Main Campus'),\n    (30, 'Finance',                'Main Campus');\n\nINSERT INTO Departments (DepartmentID, DepartmentName) VALUES\n    (20, 'Human Resources'),\n    (40, 'Operations');\nGO\n\nINSERT INTO Employees\n    (EmployeeID, EmployeeName, DepartmentID, Salary, EmploymentStatus)\nVALUES\n    (101, 'Ayesha Khan',   10, 72000.00, 'Active'),\n    (102, 'Bilal Ahmed',   20, 55000.00, 'Active'),\n    (103, 'Sara Ali',      10, 68000.00, 'Active'),\n    (104, 'Hamza Raza',    30, 82000.00, 'Active'),\n    (105, 'Fatima Noor',   20, 62000.00, 'Active'),\n    (106, 'Usman Tariq',   30, 75000.00, 'Active'),\n    (107, 'Mariam Iqbal',  10, 80000.00, 'Active'),\n    (108, 'Danish Malik',  30, 48000.00, 'Inactive'),\n    (109, 'Zainab Shah',   40, 59000.00, 'Active'),\n    (110, 'Ali Hassan',    40, 66000.00, 'Active'),\n    (111, 'Hira Shahid',   20, 51000.00, 'Active'),\n    (112, 'Ahmed Raza',    10, 91000.00, 'Active'),\n    (113, 'Noor Fatima',   30, 70000.00, 'Active'),\n    (114, 'Hassan Sheikh', 40, 73000.00, 'Active'),\n    (115, 'Iqra Aslam',    20, 58000.00, 'Active'),\n    (116, 'Talha Mehmood', 10, 64000.00, 'Active'),\n    (117, 'Mahnoor Tariq', 30, 88000.00, 'Active'),\n    (118, 'Shayan Ali',    40, 47000.00, 'Inactive'),\n    (119, 'Amna Khalid',   20, 69000.00, 'Active'),\n    (120, 'Omar Farooq',   10, 95000.00, 'Active'),\n    (121, 'Sana Javed',    30, 61000.00, 'Active'),\n    (122, 'Waqas Ahmed',   40, 78000.00, 'Active'),\n    (123, 'Rabia Naz',     20, 53000.00, 'Active'),\n    (124, 'Jawad Akram',   30, 84000.00, 'Active'),\n    ({{VU_ID_LAST4}}, '{{STUDENT_NAME}}', 40, 76000.00, 'Active');\nGO",
-  "fullScriptFile": "CS403-solution.sql",
-  "screenshotChecklist": {
-   "screenshots": [
-    {
-     "id": "a",
-     "title": "Database and tables name implemented in MS-SQL Server",
-     "marks": 3,
-     "mustShow": "Database name plus both table names (Departments, Employees) in Object Explorer."
-    },
-    {
-     "id": "b",
-     "title": "Employee Table having 25 entries including your VU ID and name",
-     "marks": 3,
-     "mustShow": "All 25 employee rows in the results grid, including the student's own VU ID (last four digits) and name."
-    },
-    {
-     "id": "c",
-     "title": "Question (a) query written in SQL Server and result of query",
-     "marks": 7,
-     "mustShow": "Question (a) query text and result grid (TotalEmployees, HighestSalary) in one screenshot."
-    },
-    {
-     "id": "d",
-     "title": "Question (b) query written in SQL Server and result of query",
-     "marks": 7,
-     "mustShow": "Question (b) query text and result grid (DepartmentID, TotalEmployees, AverageSalary) in one screenshot."
-    }
-   ],
-   "steps": [
-    "Open SQL Server Management Studio (SSMS) and connect to your SQL Server instance.",
-    "Open the supplied script CS403-solution.sql (File > Open > File), or paste its contents into a New Query window.",
-    "Replace {{VU_ID_LAST4}} with the last four numerical digits of your VU ID and {{STUDENT_NAME}} with your own full name. If your ID collides with a sample EmployeeID (101-124), change that sample row's ID to an unused number, keeping its department and salary unchanged.",
-    "Execute the whole script (F5). Confirm it completes without errors and that the final SELECTs show 25 employees, Question (a) = 25 / 95000.00, and the four department rows of Question (b). If you changed the placeholder row's department or salary, your numbers will differ - report your own.",
-    "In Object Explorer, expand Databases > your database > Tables so the database name and both table names (Departments and Employees) are visible, then take Screenshot (a). If the tables do not appear, right-click the database and choose Refresh.",
-    "Run SELECT * FROM Employees ORDER BY EmployeeID; and make sure all 25 rows, including your own ID and name, are visible in the results grid, then take Screenshot (b).",
-    "Run the Question (a) query so that both the query text and its result grid (TotalEmployees, HighestSalary) are visible in one screenshot, then take Screenshot (c).",
-    "Run the Question (b) query so that both the query text and its result grid (DepartmentID, TotalEmployees, AverageSalary) are visible in one screenshot, then take Screenshot (d).",
-    "Paste each screenshot into the matching placeholder, replace the cover placeholders with your name and VU ID, rewrite the explanations in your own words, delete the sample notice and any local execution proof images, and save your file as .docx before submitting on the LMS before 29/12/2026."
-   ],
-   "studentStepOnly": true,
-   "warning": "SSMS screenshots must be taken by the student in MS SQL Server; they are never fabricated or supplied by the sample."
-  },
-  "constraintChecks": [
-   "Duplicate EmployeeID 101 rejected (PRIMARY KEY).",
-   "Employee with DepartmentID 99 rejected (FOREIGN KEY).",
-   "Employee with Salary 0 rejected (CHECK Salary > 0).",
-   "Duplicate DepartmentName 'Finance' rejected (UNIQUE).",
-   "Department inserted without Location stored 'Head Office' (DEFAULT).",
-   "Employee inserted without EmploymentStatus stored 'Active' (DEFAULT)."
-  ]
- },
- "sourceFiles": [
-  "CS403/verification.md",
-  "CS403/build_docx.py",
-  "CS403/CS403-solution.sql",
-  "CS403/CS403-Assignment2-SAMPLE-Solution.docx",
-  "CS403/variants/README.md"
- ],
- "verification": "SQL executed locally via SQLite adaptation of the exact script (only CREATE DATABASE/USE/GO removed, placeholders replaced with stand-ins); Question (a) 25 / 95000.00 and Question (b) averages 78333.33 / 58000.00 / 72571.43 / 66500.00 asserted; all constraint/default checks behaved as required (verification.md).",
- "gaps": [
-  "No MS SQL Server / SSMS screenshots exist in the source - the four screenshots are a student step, never fabricated.",
-  "Student VU ID digits and name unknown; placeholders {{VU_ID_LAST4}} / {{STUDENT_NAME}} / {{VU_ID}} retained.",
-  "EmployeeManagementDB and department names are sample placeholders; department names do not affect results.",
-  "Route slug /assignments/cs403p/ inferred from hub plan; not stated in source files."
- ]
+  "questionB": {
+   "employeeID": "{{VU_ID_LAST4}}",
+   "increasePercent": 10,
+   "multiplier": 1.1,
+   "rowsAffected": 1,
+   "salaryBefore": "60000.00",
+   "salaryAfter": "66000.00"
+  }
+ }
 }

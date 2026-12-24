@@ -693,9 +693,10 @@ export function substituteExportPlaceholders(text: string, identity: ExportIdent
   let out = text;
   if (name) {
     const sqlName = name.replace(/'/g, "''");
-    out = out.replace(/'(\{\{STUDENT_NAME\}\}|\[Your (?:Full )?Name\])'/g, () => `'${sqlName}'`);
+    out = out.replace(/'(\{\{STUDENT_NAME\}\}|\{\{Student Name\}\}|\[Your (?:Full )?Name\])'/g, () => `'${sqlName}'`);
     out = out
       .split('{{STUDENT_NAME}}').join(name)
+      .split('{{Student Name}}').join(name)
       .split('[Your Full Name]').join(name)
       .split('[Your Name]').join(name);
   }
@@ -706,6 +707,7 @@ export function substituteExportPlaceholders(text: string, identity: ExportIdent
     }
     out = out
       .split('{{VU_ID}}').join(vuid)
+      .split('{{VU ID}}').join(vuid)
       .split('[Your VU Student ID]').join(vuid)
       .split('[Your Student ID]').join(vuid)
       .split('BC123456789').join(vuid);

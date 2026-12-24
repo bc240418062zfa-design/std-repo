@@ -1,0 +1,206 @@
+{
+ "code": "CS605",
+ "fullName": "Software Engineering-II",
+ "assignmentNo": 2,
+ "semester": "Fall 2026",
+ "marks": 20,
+ "dueDate": "31-12-2026",
+ "route": "/assignments/cs605-assignment-2-fall-2026/",
+ "subtitle": "Is Software Quality Assurance necessary for the Copy Pencil website? Two reasons and five advantages",
+ "sampleNotice": "SAMPLE NOTICE — PLEASE CUSTOMIZE BEFORE SUBMITTING: This is a sample solution prepared for learning and guidance. Rewrite it in your own words, add your own name and student ID, and change the presentation before submitting. Submitting this file exactly as it is, or copying another student's identical submission, can result in zero marks under the assignment instructions.",
+ "questionSections": [
+  {
+   "title": "Assignment Question (as given)",
+   "bodyMarkdown": "Assignment No. 02, Semester: Fall 2026, CS605 - Software Engineering II, Total Marks: 20, Due Date: 31st December, 2026. (The question file states: 'Assignment No. 1 covers lectures 21 to 30.') Objectives: understanding of Software Quality Assurance methods; understanding of the implementation of Software Quality Assurance. For any query about the assignment, contact at cs605@vu.edu.pk.",
+   "tables": []
+  },
+  {
+   "title": "Scenario: Copy Pencil",
+   "bodyMarkdown": "Copy Pencil is an online stationery store management software application that helps with stock maintenance and billing. Specifically, it provides guidelines for designing the above-mentioned project. The system is made of a combination of modules that work in collaboration with each other and make it beneficial to accomplish the main aim of the system. Secure login: the main user will be the Customer. The login id, password, and profile management should be in the English language.\n\nThe stock interface is the main module of this system. The admin manages the stationery items available in the shop. Orders from the shop by the users are stored in this entity, along with the no. of items and the category of the item. Secure login: the next user will be the Admin. The login id, password, and profile management should be in the English language. Admin makes the user data relevant and then gives the inputs to the other interface module to make it work optimistically and get customer orders in a timely. The website is ready and ready to go online.",
+   "tables": []
+  },
+  {
+   "title": "Question No. 1 (20 Marks)",
+   "bodyMarkdown": "Based on this scenario, is Software Quality Assurance necessary for the Copy Pencil website? Support your answer with two valid reasons. Also, write five advantages of Software Quality Assurance.",
+   "tables": []
+  }
+ ],
+ "solutionSections": [
+  {
+   "title": "1. Introduction — What Software Quality Assurance Means",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    CS605 Software Engineering-II — Assignment No. 2 (Fall 2026)"
+    },
+    {
+     "type": "para",
+     "text": "Software Quality Assurance (SQA) is the planned and systematic set of activities that ensures a software product and the process used to build it conform to defined quality standards. It is wider than testing alone: testing (quality control) finds defects in the finished product, whereas SQA works throughout development — setting standards, reviewing and inspecting work products, planning verification and validation, auditing the process, and taking corrective action so that defects are prevented, not merely detected. Its goal is confidence, backed by evidence, that the software will do what it is supposed to do when real users depend on it."
+    },
+    {
+     "type": "para",
+     "text": "Copy Pencil, as described in the scenario, is an online stationery store management application for stock maintenance and billing. It is built from modules that work in collaboration with each other. It has two kinds of user with secure login — the Customer (the main user) and the Admin — with login id, password and profile management in the English language. Its main module is the stock interface: the Admin manages the stationery items available in the shop, and customer orders are stored together with the number of items and the category of each item, so that customer orders are received in a timely manner. The website is stated to be ready to go online."
+    }
+   ]
+  },
+  {
+   "title": "2. Is SQA Necessary for Copy Pencil? — Yes: Two Valid Reasons",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Yes — Software Quality Assurance is necessary for the Copy Pencil website before it goes online. Two valid reasons, drawn directly from the scenario, are:"
+    },
+    {
+     "type": "para",
+     "text": "Reason 1 — It handles secure login, user profiles and order/billing data, so a quality failure is a security and trust failure. The scenario requires secure login for both the Customer and the Admin, with login id, password and profile management, and the system stores customer orders and supports billing. If login or profile handling is defective, one user could reach another user's profile or orders, or Admin functions — managing the stationery items in stock — could be reached by someone who is not the Admin. Wrong order or billing data directly costs the shop money and costs customers their trust. Such risks cannot be left to chance or to a quick look at the finished website; they require the planned standards, reviews and verification that SQA provides, including explicit quality criteria for security and for the English-language login/profile requirement stated in the scenario."
+    },
+    {
+     "type": "para",
+     "text": "Reason 2 — Its modules must collaborate correctly, and it is about to go online, so integration defects would reach real customers immediately. The scenario stresses that the system is a combination of modules working in collaboration: the stock interface is the main module, the Admin prepares user data and gives inputs to the other interface module, and orders (with number of items and item category) are stored so customer orders arrive in a timely manner. When modules collaborate, the most damaging faults are interface faults — stock showing an item as available when it is not, an order storing the wrong number of items or category, or billing disagreeing with the order. The scenario says the website is ready to go online, which means there is no longer a private testing audience: the first people to meet any remaining defect will be paying customers. SQA — planned reviews, integration verification and acceptance checks against defined criteria before release — is what turns 'ready to go online' from a hope into a justified claim."
+    },
+    {
+     "type": "para",
+     "text": "In short, the necessity does not come from the size of the website but from what it does: it protects identities, records stock and orders, supports billing, and is about to serve the public. Each of those is a recognised quality risk that SQA exists to control."
+    }
+   ]
+  },
+  {
+   "title": "3. Five Advantages of Software Quality Assurance",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Five advantages of Software Quality Assurance, each applied to Copy Pencil, are:"
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Advantage",
+      "Explanation",
+      "What it means for Copy Pencil"
+     ],
+     "rows": [
+      [
+       "1. Early detection of defects, at lower cost",
+       "Reviews, inspections and planned testing find faults in login, stock and order handling while they are still cheap to fix, instead of after customers have met them online.",
+       "A stock-count or billing fault is caught before go-live rather than after wrong bills reach customers."
+      ],
+      [
+       "2. Higher reliability and correctness",
+       "Defined quality standards and verification make the collaborating modules behave consistently, so stock, orders and billing agree with each other.",
+       "The number of items and category recorded for an order match what stock shows and what billing charges."
+      ],
+      [
+       "3. Better security",
+       "SQA includes checking access control and data protection as quality criteria, not as an afterthought.",
+       "Customer and Admin login IDs, passwords and profiles are protected, and Admin functions stay restricted to the Admin."
+      ],
+      [
+       "4. Improved usability and customer satisfaction",
+       "Quality criteria cover how the system feels to use, including clear language and understandable profile/order screens.",
+       "Login and profile management in English, as the scenario requires, is verified instead of assumed."
+      ],
+      [
+       "5. Reduced rework, risk and maintenance cost",
+       "A controlled process with documented standards, audits and corrective action prevents the same faults recurring and makes later changes safer.",
+       "When new stationery items or categories are added, documented quality checks keep stock and order data consistent, protecting revenue and trust."
+      ]
+     ]
+    },
+    {
+     "type": "para",
+     "text": "Together these advantages show why SQA is an investment rather than an overhead: defects prevented or found early are cheaper than defects found by customers, and the confidence SQA produces is exactly what a shop needs before trusting its stock, orders and billing to a website."
+    }
+   ]
+  },
+  {
+   "title": "4. How SQA Would Be Implemented for Copy Pencil",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Implemented in proportion to this project, SQA would mean: (1) defining quality criteria from the scenario itself — secure Customer and Admin login, English-language login/profile management, correct stock items, and orders stored with correct number of items and category; (2) reviewing the design and the module interfaces, especially where the Admin's inputs pass to the other interface module; (3) planned testing of login/profile flows for both users, stock management by the Admin, order placement and storage, and billing against the stored order; (4) recording defects, fixing them, and re-verifying the fixes; and (5) a final pre-release check that every criterion is met before the website goes online, with the same checks repeated whenever items, categories or modules change. This is the implementation side of the assignment objectives: SQA methods applied to a real, if small, system."
+    }
+   ]
+  },
+  {
+   "title": "5. Conclusion",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Software Quality Assurance is necessary for the Copy Pencil website. It protects secure login, profiles, stock, orders and billing (Reason 1), and it verifies that the collaborating modules work together correctly before real customers depend on them online (Reason 2). Its five advantages — early and cheaper defect detection, higher reliability and correctness, better security, improved usability and customer satisfaction, and reduced rework, risk and maintenance cost — directly serve the shop's aim of maintaining stock accurately and receiving customer orders in a timely manner."
+    }
+   ]
+  }
+ ],
+ "keyAnswers": {
+  "verdict": "Yes, SQA is necessary",
+  "twoReasons": [
+   "Secure login/profiles plus stored orders and billing: defects become security, money and trust failures.",
+   "Collaborating modules (stock interface, Admin inputs, order storage) about to go online: integration defects would reach real customers without planned verification."
+  ],
+  "fiveAdvantages": [
+   "1. Early detection of defects, at lower cost",
+   "2. Higher reliability and correctness",
+   "3. Better security",
+   "4. Improved usability and customer satisfaction",
+   "5. Reduced rework, risk and maintenance cost"
+  ]
+ },
+ "checklist": [
+  "Replace {{STUDENT_NAME}} and {{VU_ID}} with your own name and student ID, and rewrite the answer in your own words — an identical copy can receive zero marks.",
+  "State the verdict clearly (Yes, SQA is necessary), support it with exactly two valid reasons tied to the Copy Pencil scenario, and list five advantages of SQA — all three parts are required for the 20 marks.",
+  "Keep the answer grounded in the scenario (Customer/Admin secure login in English, stock interface, orders with number of items and category, billing, ready to go online); do not invent features the scenario does not mention.",
+  "Submit before 31st December 2026 through the channel your course requires (the question file gives cs605@vu.edu.pk for queries)."
+ ],
+ "variants": [
+  "CS605-Assignment2-SAMPLE-Variant-01-Navy-Classic.docx",
+  "CS605-Assignment2-SAMPLE-Variant-02-Teal-Modern.docx",
+  "CS605-Assignment2-SAMPLE-Variant-03-Maroon-Academic.docx",
+  "CS605-Assignment2-SAMPLE-Variant-04-Slate-Minimal.docx",
+  "CS605-Assignment2-SAMPLE-Variant-05-Emerald-Fresh.docx",
+  "CS605-Assignment2-SAMPLE-Variant-06-Indigo-Formal.docx",
+  "CS605-Assignment2-SAMPLE-Variant-07-Amber-Warm.docx",
+  "CS605-Assignment2-SAMPLE-Variant-08-Charcoal-Serif.docx",
+  "CS605-Assignment2-SAMPLE-Variant-09-Blue-Compact.docx",
+  "CS605-Assignment2-SAMPLE-Variant-10-Purple-Elegant.docx",
+  "CS605-Assignment2-SAMPLE-Variant-11-Forest-Traditional.docx",
+  "CS605-Assignment2-SAMPLE-Variant-12-Rose-Soft.docx",
+  "CS605-Assignment2-SAMPLE-Variant-13-Ocean-Deep.docx",
+  "CS605-Assignment2-SAMPLE-Variant-14-Graphite-Clean.docx",
+  "CS605-Assignment2-SAMPLE-Variant-15-Crimson-Bold.docx"
+ ],
+ "interactive": {
+  "type": "sqa-case-quiz",
+  "verdict": "Yes, SQA is necessary",
+  "reasons": [
+   "Secure login/profiles plus stored orders and billing",
+   "Collaborating modules about to go online"
+  ],
+  "advantages": [
+   {
+    "title": "1. Early detection of defects, at lower cost",
+    "explanation": "Reviews, inspections and planned testing find faults in login, stock and order handling while they are still cheap to fix, instead of after customers have met them online.",
+    "copyPencil": "A stock-count or billing fault is caught before go-live rather than after wrong bills reach customers."
+   },
+   {
+    "title": "2. Higher reliability and correctness",
+    "explanation": "Defined quality standards and verification make the collaborating modules behave consistently, so stock, orders and billing agree with each other.",
+    "copyPencil": "The number of items and category recorded for an order match what stock shows and what billing charges."
+   },
+   {
+    "title": "3. Better security",
+    "explanation": "SQA includes checking access control and data protection as quality criteria, not as an afterthought.",
+    "copyPencil": "Customer and Admin login IDs, passwords and profiles are protected, and Admin functions stay restricted to the Admin."
+   },
+   {
+    "title": "4. Improved usability and customer satisfaction",
+    "explanation": "Quality criteria cover how the system feels to use, including clear language and understandable profile/order screens.",
+    "copyPencil": "Login and profile management in English, as the scenario requires, is verified instead of assumed."
+   },
+   {
+    "title": "5. Reduced rework, risk and maintenance cost",
+    "explanation": "A controlled process with documented standards, audits and corrective action prevents the same faults recurring and makes later changes safer.",
+    "copyPencil": "When new stationery items or categories are added, documented quality checks keep stock and order data consistent, protecting revenue and trust."
+   }
+  ]
+ }
+}

@@ -35,14 +35,15 @@ import { assignmentPdfTextLines, buildAssignmentPdf } from '../src/utils/assignm
 const TEST_NAME = 'Test Student';
 const FORBIDDEN = /\b(sample|template|studio|mihora|identical)\b|zero\s+marks|following pages address|address the task set|requirements stated in the question|this document first restates|presents the required work/i;
 const STANDALONE_CONCLUSION = /(^|\n)\s*(\d+\s*[.)]\s*)?conclusion\s*(\n|$)/i;
-const NO_CONCLUSION_SUBJECTS = new Set(['CS403P', 'CS601', 'CS614', 'CS625']);
+const NO_CONCLUSION_SUBJECTS = new Set(['CS601', 'CS614', 'CS625']);
 
 /** Exact key answers that must survive every export, per subject. */
 const KEY_ANSWERS: Record<string, string[]> = {
   CS614: ['D1', '10101010', '01000100', '00010001', '11011100', '00100011'],
   CS502: ['48', '220', 'Item 1', 'Item 3', 'Item 7', 'Item 8', 'Item 10'],
   CS601: ['AM', 'FM', 'PM', 'Wi-Fi', 'Bluetooth', '11011', 'Hamming distance = 4'],
-  CS403P: ['25', '95000', '78333.33', '58000', '72571.43', '66500'],
+  CS403P: ['Mariam Iqbal', '80000', 'Ayesha Khan', '72000', '66000'],
+  CS202: ['Chicken Biryani','1125'], CS403: ['TotalEmployees','HighestSalary'], CS504: ['Citizen','Complaint','Department'], CS605: ['SQA'], CS636: ['evenNumbers'], ZOO513P: ['sparrows'],
   CS301: ['7 18 12 28 23 35', '7 18 35 28 23'],
   CS625: ['Certification', 'Licensing', 'Computer Hacking', 'Eavesdropping'],
   CS615: ['Incremental Model'],
@@ -215,11 +216,11 @@ async function main(): Promise<void> {
       if (sel.headingStyle === 'underlined') {
         check(xml.includes('<w:u w:val="single"/>'), `${label}: underlined headings not applied`);
       }
-      if (sel.tableStyle === 'tint') {
+      if (sel.tableStyle === 'tint' && xml.includes('<w:tbl>')) {
         const tint = DOC_THEMES.find((t) => t.id === sel.themeId)!.tint;
         check(xml.includes(`w:fill="${tint}"`), `${label}: tint table header not applied`);
       }
-      if (sel.tableStyle === 'plain') {
+      if (sel.tableStyle === 'plain' && xml.includes('<w:tbl>')) {
         check(xml.includes('w:color="9CA3AF"'), `${label}: plain table borders not applied`);
       }
     }
