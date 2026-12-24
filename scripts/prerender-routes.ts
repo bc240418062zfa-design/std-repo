@@ -310,7 +310,7 @@ function assignmentStudioBodyHtml(studio: (typeof ASSIGNMENT_STUDIOS)[number]): 
         ${assignmentSectionsHtml(data.solutionSections || [])}
         <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Before you submit</h2>
         <ul style="color:#334155;line-height:1.65;">${(data.checklist || []).map((c: string) => `<li>${escapeHtmlAttr(c)}</li>`).join('')}</ul>
-        <p style="line-height:2;"><a href="/assignments" style="color:#1d4ed8;font-weight:700;">All Assignment Studios</a> · ${links}</p>
+        <p style="line-height:2;"><a href="/assignments/" style="color:#1d4ed8;font-weight:700;">All Assignment Studios</a> · ${links}</p>
       </div>`;
 }
 
@@ -319,7 +319,7 @@ const assignmentsHubBodyHtml = `
         <h1 style="font-size:2.25rem;font-weight:900;color:#0f172a;">Assignment Studios — Fall 2026 Assignment 2</h1>
         <p style="color:#475569;font-size:1.05rem;line-height:1.6;">${ASSIGNMENT_STUDIOS.length} guided studios: read the exact question, study the verified sample solution, customize your own variant with your name and VU ID, practise the subject interactive, and download your document. Samples are for learning — identical submissions can receive zero marks.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem;margin-top:1.5rem;">
-          ${ASSIGNMENT_STUDIOS.map((s) => `<div style="padding:1.25rem;border:1px solid #e2e8f0;border-radius:12px;background:#ffffff;"><a href="/assignments/${s.slug}" style="text-decoration:none;font-weight:800;color:#1d4ed8;font-size:1.05rem;display:block;">${escapeHtmlAttr(s.code)} ${escapeHtmlAttr(s.fullName)}</a><div style="color:#475569;font-size:0.92rem;margin-top:0.4rem;line-height:1.5;">${escapeHtmlAttr(s.subtitle)}</div><div style="color:#64748b;font-size:0.85rem;margin-top:0.5rem;">Assignment 2 · ${s.marks} marks · Due ${escapeHtmlAttr(s.dueDateDisplay)} · 15 variants</div></div>`).join('')}
+          ${ASSIGNMENT_STUDIOS.map((s) => `<div style="padding:1.25rem;border:1px solid #e2e8f0;border-radius:12px;background:#ffffff;"><a href="/assignments/${s.slug}/" style="text-decoration:none;font-weight:800;color:#1d4ed8;font-size:1.05rem;display:block;">${escapeHtmlAttr(s.code)} ${escapeHtmlAttr(s.fullName)}</a><div style="color:#475569;font-size:0.92rem;margin-top:0.4rem;line-height:1.5;">${escapeHtmlAttr(s.subtitle)}</div><div style="color:#64748b;font-size:0.85rem;margin-top:0.5rem;">Assignment 2 · ${s.marks} marks · Due ${escapeHtmlAttr(s.dueDateDisplay)} · 15 variants</div></div>`).join('')}
         </div>
         <p style="margin-top:1.5rem;line-height:2;"><a href="/vu-assignment-solution-2026" style="color:#1d4ed8;font-weight:700;">Assignments 2026 &amp; Turnitin Guide</a> · <a href="/prep-hub" style="color:#1d4ed8;font-weight:700;">Prep Hub</a> · <a href="/mcqs" style="color:#1d4ed8;font-weight:700;">Demo Exam</a></p>
       </div>`;
@@ -446,8 +446,8 @@ const ROUTES: RouteSEO[] = [
   // 2. Dedicated VU Assignment Solution 2026 Landing Hub
   {
     path: 'vu-assignment-solution-2026',
-    title: 'VU Assignment Solution 2026 – Fall Assignment 2 Studios',
-    description: `VU Assignment Solution 2026: ${ASSIGNMENT_STUDIOS.length} Fall 2026 Assignment 2 studios (${ASSIGNMENT_STUDIOS.map((st) => st.code).join(', ')}) with explained sample solutions you customize and download, plus grace-period and Turnitin guidance.`,
+    title: 'VU Assignment Guide 2026 – Turnitin, Grace Period & Formatting',
+    description: 'VU assignment guide 2026: Turnitin similarity under 19%, the 24-hour grace period, MathType equation formatting, allowed file formats and GDB word limits.',
     canonical: 'https://study.mihora.tech/vu-assignment-solution-2026',
     keywords: 'mihora vu, vu assignment solution 2026, vu assignment solution latest, vu assignment 1 solution 2026, vu assignment 2 solution 2026, vu gdb solution 2026, vu quiz solution 2026, vu solved assignments 2026, cs101 assignment solution 2026, cs201 assignment solution 2026, mth101 assignment solution 2026, cs301 assignment solution 2026, cs504 assignment solution 2026, mgt101 assignment solution 2026, vu assignment grace period 24 hours, turnitin plagiarism vu',
     extraJsonLd: {
@@ -459,7 +459,7 @@ const ROUTES: RouteSEO[] = [
           "name": "Which VU Assignment 2 solutions are available for Fall 2026?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "MIHORA VU Assignment Studios (https://study.mihora.tech/assignments) provide explained Fall 2026 Assignment 2 sample solutions for CS614, CS502, CS601, CS403P, CS301, CS625 and CS615. Each studio lets you add your name and VU ID, choose a presentation style, preview and download your own customized file. Samples are for learning only; identical submissions can receive zero marks."
+            "text": "MIHORA VU Assignment Studios (https://study.mihora.tech/assignments/) provide explained Fall 2026 Assignment 2 sample solutions for CS614, CS502, CS601, CS403P, CS301, CS625 and CS615. Each studio lets you add your name and VU ID, choose a presentation style, preview and download your own customized file. Samples are for learning only; identical submissions can receive zero marks."
           }
         },
         {
@@ -502,7 +502,7 @@ const ROUTES: RouteSEO[] = [
           </p>
         </div>
         <p style="margin-top: 0.75rem; color: #475569; font-size: 0.95rem;">
-          Formatting help: <a href="/assignment-guide" style="color: #0066ff; font-weight: 700;">VU Assignment &amp; GDB Formatting Guide – Turnitin &lt;19%, MathType, Dev-C++ commenting</a>
+          Formatting help: <a href="/vu-assignment-solution-2026" style="color: #0066ff; font-weight: 700;">VU Assignment &amp; GDB Formatting Guide – Turnitin &lt;19%, MathType, Dev-C++ commenting</a>
         </p>
 
         <section style="margin-top: 2rem; padding: 1.5rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 16px;">
@@ -542,8 +542,8 @@ const ROUTES: RouteSEO[] = [
   // 2B. Alias Route for assignment-guide
   {
     path: 'assignment-guide',
-    title: 'VU Assignment Solution 2026 – Fall Assignment 2 Studios',
-    description: `VU Assignment Solution 2026: ${ASSIGNMENT_STUDIOS.length} Fall 2026 Assignment 2 studios (${ASSIGNMENT_STUDIOS.map((st) => st.code).join(', ')}) with explained sample solutions you customize and download, plus grace-period and Turnitin guidance.`,
+    title: 'VU Assignment Guide 2026 – Turnitin, Grace Period & Formatting',
+    description: 'VU assignment guide 2026: Turnitin similarity under 19%, the 24-hour grace period, MathType equation formatting, allowed file formats and GDB word limits.',
     canonical: 'https://study.mihora.tech/vu-assignment-solution-2026',
     keywords: 'vu assignment solution 2026, vu assignment grace period, vu turnitin plagiarism rules, vu math type equations word, vu dev c plus plus assignment, vu gdb format, mihora vu',
     preRenderedHtml: `
@@ -562,11 +562,11 @@ const ROUTES: RouteSEO[] = [
     path: 'assignments',
     title: ASSIGNMENTS_HUB_SEO.title,
     description: ASSIGNMENTS_HUB_SEO.description,
-    canonical: 'https://study.mihora.tech/assignments',
+    canonical: 'https://study.mihora.tech/assignments/',
     keywords: ASSIGNMENTS_HUB_SEO.keywords,
     extraJsonLd: {
       "@type": "CollectionPage",
-      "@id": "https://study.mihora.tech/assignments#collection",
+      "@id": "https://study.mihora.tech/assignments/#collection",
       "name": ASSIGNMENTS_HUB_SEO.title,
       "description": ASSIGNMENTS_HUB_SEO.description,
       "numberOfItems": ASSIGNMENT_STUDIOS.length
@@ -1158,7 +1158,7 @@ const ROUTES: RouteSEO[] = [
           <h2 style="font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-top: 1.5rem;">Guides &amp; Calculators</h2>
           <p style="color: #475569; line-height: 2; margin-top: 0.5rem;">
             <a href="/handbook" style="color: #1d4ed8; font-weight: 700;">VU Student Handbook 2026</a> ·
-            <a href="/assignment-guide" style="color: #1d4ed8; font-weight: 700;">VU Assignment &amp; GDB Formatting Guide</a> ·
+            <a href="/vu-assignment-solution-2026" style="color: #1d4ed8; font-weight: 700;">VU Assignment &amp; GDB Formatting Guide</a> ·
             <a href="/datesheet-guide" style="color: #1d4ed8; font-weight: 700;">VU Datesheet Maker &amp; Seat Booking Guide</a> ·
             <a href="/cs619-guide" style="color: #1d4ed8; font-weight: 700;">CS619 Final Year Project Guide</a> ·
             <a href="/simulator" style="color: #1d4ed8; font-weight: 700;">VU Mid Calculator &amp; Passing Marks Simulator</a> ·
@@ -1256,18 +1256,18 @@ for (const studio of ASSIGNMENT_STUDIOS) {
     path: `assignments/${studio.slug}`,
     title: seo.title,
     description: seo.description,
-    canonical: `https://study.mihora.tech/assignments/${studio.slug}`,
+    canonical: `https://study.mihora.tech/assignments/${studio.slug}/`,
     keywords: seo.keywords,
     extraJsonLd: {
       "@type": "LearningResource",
-      "@id": `https://study.mihora.tech/assignments/${studio.slug}#resource`,
+      "@id": `https://study.mihora.tech/assignments/${studio.slug}/#resource`,
       "name": seo.title,
       "description": seo.description,
       "learningResourceType": "Assignment Studio",
       "teaches": `${studio.code} – ${studio.fullName}`,
       "isAccessibleForFree": true,
       "inLanguage": "en-US",
-      "url": `https://study.mihora.tech/assignments/${studio.slug}`
+      "url": `https://study.mihora.tech/assignments/${studio.slug}/`
     },
     preRenderedHtml: assignmentStudioBodyHtml(studio)
   });
@@ -2206,7 +2206,7 @@ export function prerenderAllRoutes() {
     } else if (route.path.startsWith('assignments/')) {
       const studio = ASSIGNMENT_STUDIOS.find((st) => `assignments/${st.slug}` === route.path);
       routeBreadcrumbs.push(
-        { name: 'Assignment Studios', item: 'https://study.mihora.tech/assignments' },
+        { name: 'Assignment Studios', item: 'https://study.mihora.tech/assignments/' },
         { name: studio ? `${studio.code} Assignment 2` : route.title.split('|')[0].trim(), item: route.canonical }
       );
     } else if (route.path === 'vu-assignment-solution-2026' || route.path === 'assignment-guide' || route.path === 'datesheet-guide') {
@@ -2390,13 +2390,16 @@ export function prerenderAllRoutes() {
     if (r.path === '' || r.path === '/') {
       priority = '1.00';
       freq = 'daily';
-    } else if (r.path === 'vu-assignment-solution-2026') {
+    } else if (r.path === 'assignments') {
       priority = '0.99';
+      freq = 'daily';
+    } else if (r.path === 'vu-assignment-solution-2026') {
+      priority = '0.90';
       freq = 'daily';
     } else if (r.path.startsWith('assignments/')) {
       priority = '0.90';
       freq = 'daily';
-    } else if (['courses', 'past-papers', 'mcqs', 'subjective', 'handbook', 'simulator', 'gpa-calculator', 'assignment-guide', 'assignments', 'midterm-reviews', 'vu-mcqs-bank', 'live-mids-mcqs', 'vu-handouts-pdf', 'vu-subjective-solved'].includes(r.path)) {
+    } else if (['courses', 'past-papers', 'mcqs', 'subjective', 'handbook', 'simulator', 'gpa-calculator', 'assignment-guide', 'midterm-reviews', 'vu-mcqs-bank', 'live-mids-mcqs', 'vu-handouts-pdf', 'vu-subjective-solved'].includes(r.path)) {
       priority = '0.95';
       freq = 'daily';
     } else if (['datesheet-guide', 'cs619-guide', 'security', 'about', 'sitemap'].includes(r.path)) {
@@ -2522,7 +2525,7 @@ ${midtermUrlEntries.join('\n')}
 - [VU Demo Exam](https://study.mihora.tech/mcqs): Timed 28-question demo exam in the real VUTES screens, sampled from Midterm and Finalterm subject MCQ packs, with results review and dashboard.
 - [Subjective Fast-Learning Studio](https://study.mihora.tech/subjective): Structured 2, 3, and 5-mark subjective preparation with 10-second memory hooks, examiner rubrics, cram sheets, and all ${allCoursesList.length} subject hubs.
 - [Solved Past Papers Hub](https://study.mihora.tech/past-papers): Curated Moaaz, Waqar Siddhu, and student exam memory archives.
-- [Assignment Studios — Fall 2026 Assignment 2](https://study.mihora.tech/assignments): Guided studios for ${ASSIGNMENT_STUDIOS.length} subjects (${ASSIGNMENT_STUDIOS.map((st) => st.code).join(', ')}) — understand the question, customize your own variant, export your document.
+- [Assignment Studios — Fall 2026 Assignment 2](https://study.mihora.tech/assignments/): Guided studios for ${ASSIGNMENT_STUDIOS.length} subjects (${ASSIGNMENT_STUDIOS.map((st) => st.code).join(', ')}) — understand the question, customize your own variant, export your document.
 
 ## Midterm & Finalterm Prep 2026 — ${allMidtermEntries.length} Solved Question Banks (${(totalMidtermMcqs + totalFinaltermMcqs + totalMidtermSubj).toLocaleString()} Questions)
 - [Prep Hub](https://study.mihora.tech/prep-hub): ${allMidtermEntries.length} verified packs across ${groupedMidtermCourses.length} courses — ${totalMidtermMcqs.toLocaleString()} solved Midterm MCQs and ${totalFinaltermMcqs.toLocaleString()} solved Finalterm MCQs with verified answer keys and ${totalMidtermSubj.toLocaleString()} solved Subjective Q&As with model answers, readable in full directly on-page, free, no login.
@@ -2576,7 +2579,7 @@ ${midtermUrlEntries.join('\n')}
 ---
 
 ## Assignment Studios — Fall 2026 Assignment 2 (${ASSIGNMENT_STUDIOS.length} Studios)
-${ASSIGNMENT_STUDIOS.map((st) => `- [${st.code} – ${st.fullName} Assignment 2 Studio](https://study.mihora.tech/assignments/${st.slug})`).join('\n')}
+${ASSIGNMENT_STUDIOS.map((st) => `- [${st.code} – ${st.fullName} Assignment 2 Studio](https://study.mihora.tech/assignments/${st.slug}/)`).join('\n')}
 
 ## Demo Exam by Subject (${mcqSets.length} Preselected Subjects)
 ${mcqSets

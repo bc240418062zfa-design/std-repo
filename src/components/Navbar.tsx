@@ -153,6 +153,12 @@ export const Navbar: React.FC<NavbarProps> = ({
     };
   }, [mobileMenuOpen]);
 
+  // Assignments hub/studio: below xl the header (logo row + phone
+  // Practice MCQs row + quick-nav strip) must not stick as a
+  // triple-decker eating the phone viewport — it scrolls away there.
+  // Desktop (xl+) keeps the sticky one-row header unchanged.
+  const isAssignmentsRoute =
+    currentPage === 'assignments' || currentPage === 'assignment-studio';
   const isMoreActive = ['security', 'about', 'sitemap', 'disclaimer'].includes(currentPage);
   const isToolsActive = [
     'simulator',
@@ -160,8 +166,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     'datesheet-guide',
     'cs619-guide',
     'assignment-guide',
-    'assignments',
-    'assignment-studio',
     'student-offers',
     'past-papers'
   ].includes(currentPage);
@@ -170,7 +174,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'home', label: 'Library', href: '/' },
     { id: 'courses', label: 'Courses', href: '/courses' },
     { id: 'prep-hub', label: 'Prep Hub', href: '/prep-hub' },
-    { id: 'assignments', label: 'Assignments', href: '/assignments' },
+    { id: 'assignments', label: 'Assignments', href: '/assignments/' },
   { id: 'study-guides', label: 'Study Guides', href: '/study-guides' },
     { id: 'subjective', label: 'Subjective', href: '/subjective' },
     { id: 'midterm-reviews', label: 'Current Reviews', href: '/midterm-reviews' },
@@ -180,7 +184,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   // Secondary quick-nav strip shown below xl, where the primary nav is
   // hidden — the main sections stay one tap away at every width.
   const quickLinks = [
-    { id: 'assignments', label: 'Assignments', href: '/assignments' },
+    { id: 'assignments', label: 'Assignments', href: '/assignments/' },
     { id: 'prep-hub', label: 'Prep Hub', href: '/prep-hub' },
     { id: 'handbook', label: 'Handbook', href: '/handbook' },
     { id: 'study-guides', label: 'Study Guides', href: '/study-guides' },
@@ -192,7 +196,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const toolsItems = [
     {
       id: 'assignments',
-      href: '/assignments',
+      href: '/assignments/',
       icon: <FileText className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />,
       title: 'Assignment Studios',
       desc: 'Fall 2026 Assignment 2 — build your own variant'
@@ -258,6 +262,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header
       className={`surface-header upscale-header sticky top-0 z-40 w-full transition-all duration-300 border-b bg-white ${
+        isAssignmentsRoute ? 'max-xl:static' : ''
+      } ${
         scrolled
           ? 'border-slate-200/90 shadow-[0_6px_30px_-12px_rgba(15,23,42,0.12)]'
           : 'border-slate-200/80'
@@ -359,9 +365,17 @@ export const Navbar: React.FC<NavbarProps> = ({
                       whileHover={{ x: 3 }}
                       href={item.href}
                       onClick={(e) => handleNavClick(item.id, e)}
-                      aria-current={currentPage === item.id ? 'page' : undefined}
+                      aria-current={
+                        currentPage === item.id ||
+                        (item.id === 'assignments' && currentPage === 'assignment-studio')
+                          ? 'page'
+                          : undefined
+                      }
                       className={`w-full p-2.5 rounded-lg flex items-start gap-3 transition-colors text-left ${
-                        currentPage === item.id ? 'bg-slate-100 text-slate-950' : 'hover:bg-slate-50 text-slate-700'
+                        currentPage === item.id ||
+                        (item.id === 'assignments' && currentPage === 'assignment-studio')
+                          ? 'bg-slate-100 text-slate-950'
+                          : 'hover:bg-slate-50 text-slate-700'
                       }`}
                     >
                       {item.icon}
@@ -582,7 +596,10 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* Quick-nav strip (below xl only, never on home — the hero
           covers it there, so the sticky header stays single-decker):
           primary nav is hidden below xl, so the main sections stay
-          visible and one tap away on every other page. */}
+          visible and one tap away on every other page. On the
+          assignments hub/studio the whole header is non-sticky below
+          xl (see isAssignmentsRoute), so this strip scrolls away
+          instead of forming a triple-decker sticky header. */}
       {(
       <nav className="block xl:hidden border-t border-slate-200/80 bg-white" aria-label="Quick Navigation">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-2 overflow-x-auto scrollbar-none max-lg:[mask-image:linear-gradient(to_right,#000_92%,transparent)] max-lg:[-webkit-mask-image:linear-gradient(to_right,#000_92%,transparent)]">
@@ -643,7 +660,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 360, damping: 36 }}
-              className="relative w-[92vw] max-w-sm bg-white h-full shadow-2xl flex flex-col z-10 border-l border-slate-200"
+              className="relative w-[92vw] max-w-sm bg-white h-[100dvh] shadow-2xl flex flex-col z-10 border-l border-slate-200"
             >
               <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
                 <MihoraLogo variant={isDark ? 'white' : 'dark'} size="sm" />
@@ -709,6 +726,22 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <span>Prep Hub</span>
                     </span>
                     <span className="text-xs font-mono text-blue-700 tabular-nums">{getAllMidtermPrepEntries().length.toLocaleString()} Packs</span>
+                  </a>
+
+                  <a
+                    href="/assignments/"
+                    onClick={(e) => handleNavClick('assignments', e)}
+                    aria-current={(currentPage === 'assignments' || currentPage === 'assignment-studio') ? 'page' : undefined}
+                    className={`w-full min-h-[44px] px-3 py-2.5 rounded-lg text-sm font-medium flex items-center justify-between transition-colors ${
+                      currentPage === 'assignments' || currentPage === 'assignment-studio'
+                        ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]'
+                        : 'text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    <span className="flex items-center gap-3">
+                      <FileText className="w-4 h-4 text-emerald-700" />
+                      <span>Assignments</span>
+                    </span>
                   </a>
 
                   <a
@@ -796,18 +829,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <div className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500 px-2 pb-1">
                     Tools &amp; Guides
                   </div>
-
-                  <a
-                    href="/assignments"
-                    onClick={(e) => handleNavClick('assignments', e)}
-                    aria-current={(currentPage === 'assignments' || currentPage === 'assignment-studio') ? 'page' : undefined}
-                    className={`w-full min-h-[44px] px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-3 ${
-                      currentPage === 'assignments' || currentPage === 'assignment-studio' ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]' : 'text-slate-700 hover:bg-slate-50'
-                    }`}
-                  >
-                    <FileText className="w-4 h-4 text-emerald-700 shrink-0" />
-                    <span>Assignments</span>
-                  </a>
 
                   <a
                     href="/simulator"

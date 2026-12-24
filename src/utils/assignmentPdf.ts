@@ -1,22 +1,28 @@
 // Client-side PDF builder for the MIHORA Assignments Studio.
 // Mirrors assignmentDocx.ts: same options, same variant dimensions, same
-// cleanExportText sanitizer, no variant label / warning note / checklist /
-// standalone conclusion section. Uses the already-bundled jspdf via dynamic
+// cleanExportText sanitizer, no variant label / warning note / checklist
+// (standalone Conclusion included). Uses the already-bundled jspdf via dynamic
 // import so the studio page chunk stays light until download.
 
 import type { AssignmentBlock, AssignmentSection, AssignmentSubject } from '../data/assignments';
-import type { AssignmentDocxOptions } from './assignmentDocx';
+import type { AssignmentDocxOptions, ExportIdentity } from './assignmentDocx';
 import {
+  DOC_LINE_SPACING_SCALE,
   DOC_MARGIN_POINTS,
-  assignmentIntroSentence,
+  DOC_PARA_SPACING_SCALE,
+  applyHeadingNumbering,
   cleanExportText,
+  cs301BranchNote,
   exportableSolutionSections,
   headerFooterLine,
   resolveFont,
   resolveTheme,
+  substituteExportPlaceholders,
 } from './assignmentDocx';
 
 export interface AssignmentPdfOptions extends AssignmentDocxOptions {
+  // lineSpacing / paraSpacing / headingNumbering / pageBorder are
+  // inherited from AssignmentDocxOptions with the same defaults.
   /** Optional C++ source (CS301) appended as a code section. */
   cppCode?: string;
 }
@@ -61,6 +67,14 @@ export function pdfSafeText(text: string): string {
     .replace(/[^\x09\x0a\x20-\x7e]/g, '');
 }
 
+/**
+ * Single choke point for exported PDF text: sanitise, substitute identity
+ * placeholders, then transliterate to jsPDF-safe ASCII.
+ */
+function pdfExportText(text: string, identity: ExportIdentity): string {
+  return pdfSafeText(substituteExportPlaceholders(cleanExportText(text), identity));
+}
+
 function hexToRgb(hex: string): Rgb {
   const value = parseInt(hex, 16);
   return [(value >> 16) & 255, (value >> 8) & 255, value & 255];
@@ -81,8 +95,9 @@ export function assignmentPdfTextLines(
   options: AssignmentPdfOptions,
 ): string[] {
   const lines: string[] = [];
+  const identity: ExportIdentity = { name: options.name, vuid: options.vuid };
   const push = (text: string) => {
-    const cleaned = pdfSafeText(cleanExportText(text));
+    const cleaned = pdfExportText(text, identity);
     if (cleaned) lines.push(...cleaned.split('\n'));
   };
   const studentName = options.name.trim() || '{{Student Name}}';
@@ -98,14 +113,14 @@ export function assignmentPdfTextLines(
   push(`VU ID: ${vuid}`);
   push(`Subject: ${subject.code} ${subject.fullName}`);
   push(`Assignment: No. ${subject.assignmentNo} (${subject.semester}) · ${subject.marks} Marks · Due ${subject.dueDateDisplay}`);
-  if (options.introStyle) push(assignmentIntroSentence(options.introStyle, subject));
-
-  const sectionLines = (section: AssignmentSection) => {
-    push(section.title);
+  const branchNote = cs301BranchNote(subject, options.vuid);
+  if (branchNote) push(branchNote);
+  const sectionLines = (section: AssignmentSection, titleOverride?: string) => {
+    push(titleOverride ?? section.title);
     for (const block of section.blocks ?? []) blockLines(block);
     if (section.bodyMarkdown) {
       for (const raw of section.bodyMarkdown.split('\n')) {
-        push(raw.replace(/\*\*/g, '').replace(/^[-*]\s+/, '•  ').trim());
+        push(raw.replace(/\*\*/g, '').replace(/^[-*]\s+/, '-  ').trim());
       }
     }
     for (const table of section.tables ?? []) {
@@ -121,9 +136,9 @@ export function assignmentPdfTextLines(
       case 'list': {
         const numbered = Boolean(block.ordered) || options.listStyle === 'numbered';
         block.items
-          .map((item) => pdfSafeText(cleanExportText(item)))
+          .map((item) => pdfExportText(item, identity))
           .filter(Boolean)
-          .forEach((item, index) => lines.push(`${numbered ? `${index + 1}.` : '•'}  ${item}`));
+          .forEach((item, index) => lines.push(`${numbered ? `${index + 1}.` : '-'}  ${item}`));
         break;
       }
       case 'table':
@@ -141,7 +156,9 @@ export function assignmentPdfTextLines(
   push('Assignment Question');
   for (const section of subject.questionSections) sectionLines(section);
   push('Solution');
-  for (const section of exportableSolutionSections(subject)) sectionLines(section);
+  exportableSolutionSections(subject).forEach((section, index) => {
+    sectionLines(section, applyHeadingNumbering(section.title, index, options.headingNumbering ?? 'numbered'));
+  });
   if (options.cppCode) {
     push('C++ Source Code');
     push(options.cppCode); // line-wise: warning comment lines stripped
@@ -151,10 +168,11 @@ export function assignmentPdfTextLines(
 }
 
 /**
- * Build the student's own PDF: cover (chosen style/theme/font), optional
- * intro sentence, question sections, solution sections, optional C++ code.
- * Multi-page with margins per marginStyle; tables render as wrapped rows;
- * code renders in monospace.
+ * Build the student's own PDF: cover (chosen style/theme/font), then
+ * straight to question sections, solution sections (standalone Conclusion
+ * included), optional C++ code (no generic intro sentence). Multi-page
+ * with margins per marginStyle;
+ * tables render as wrapped rows; code renders in monospace.
  */
 export async function buildAssignmentPdf(
   subject: AssignmentSubject,
@@ -167,6 +185,7 @@ export async function buildAssignmentPdf(
   const size = Math.min(16, Math.max(9, options.fontSize || 12));
   const studentName = options.name.trim() || '{{Student Name}}';
   const vuid = options.vuid.trim() || '{{VU ID}}';
+  const identity: ExportIdentity = { name: options.name, vuid: options.vuid };
   const margin = DOC_MARGIN_POINTS[options.marginStyle ?? 'normal'];
   const accent = hexToRgb(theme.accent);
   const tint = hexToRgb(theme.tint);
@@ -174,6 +193,9 @@ export async function buildAssignmentPdf(
   const headingStyle = options.headingStyle ?? 'accent';
   const tableStyle = options.tableStyle ?? 'accent';
   const listStyle = options.listStyle ?? 'bullet';
+  const lineScale = DOC_LINE_SPACING_SCALE[options.lineSpacing ?? 'relaxed'];
+  const paraScale = DOC_PARA_SPACING_SCALE[options.paraSpacing ?? 'normal'];
+  const pageBorder = options.pageBorder ?? 'none';
 
   const doc = new jsPDF({ unit: 'pt', format: options.page === 'letter' ? 'letter' : 'a4' });
   const pageWidth = doc.internal.pageSize.getWidth();
@@ -181,20 +203,29 @@ export async function buildAssignmentPdf(
   const contentWidth = pageWidth - margin * 2;
   let y = margin;
 
-  const footerText = pdfSafeText(cleanExportText(
-    headerFooterLine(options.headerFooterStyle ?? 'student', subject, studentName, vuid)),
+  const footerText = pdfExportText(
+    headerFooterLine(options.headerFooterStyle ?? 'student', subject, studentName, vuid), identity,
   );
   const headerText = options.headerFooterStyle && options.headerFooterStyle !== 'minimal'
-    ? pdfSafeText(cleanExportText(headerFooterLine(options.headerFooterStyle, subject, studentName, vuid)))
+    ? pdfExportText(headerFooterLine(options.headerFooterStyle, subject, studentName, vuid), identity)
     : '';
 
+  const drawPageBorder = () => {
+    if (pageBorder === 'none') return;
+    doc.setDrawColor(...accent);
+    doc.setLineWidth(0.75);
+    doc.rect(24, 24, pageWidth - 48, pageHeight - 48);
+    if (pageBorder === 'double') doc.rect(28.5, 28.5, pageWidth - 57, pageHeight - 57);
+  };
+
   const drawHeaderFooter = (page: number) => {
+    drawPageBorder();
     doc.setFont(family, 'italic');
     doc.setFontSize(Math.max(8, size - 2.5));
     doc.setTextColor(...accent);
     if (headerText) doc.text(headerText, pageWidth / 2, margin - 14, { align: 'center' });
     doc.setTextColor(...dark);
-    doc.text(`${footerText} · Page ${doc.getNumberOfPages()}`, pageWidth / 2, pageHeight - margin + 22, {
+    doc.text(`${footerText} - Page ${doc.getNumberOfPages()}`, pageWidth / 2, pageHeight - margin + 22, {
       align: 'center',
     });
   };
@@ -218,13 +249,13 @@ export async function buildAssignmentPdf(
   }
 
   const text = (raw: string, opts: TextOpts = {}) => {
-    const cleaned = pdfSafeText(cleanExportText(raw));
+    const cleaned = pdfExportText(raw, identity);
     if (!cleaned) return;
     const sizePt = opts.sizePt ?? size;
     doc.setFont(opts.fontFamily ?? family, opts.bold ? 'bold' : opts.italic ? 'italic' : 'normal');
     doc.setFontSize(sizePt);
     doc.setTextColor(...(opts.color ?? dark));
-    const lineHeight = sizePt * 1.35;
+    const lineHeight = sizePt * 1.35 * lineScale;
     y += opts.spaceBefore ?? 0;
     for (const paragraph of cleaned.split('\n')) {
       const wrapped = doc.splitTextToSize(paragraph || ' ', contentWidth) as string[];
@@ -235,12 +266,12 @@ export async function buildAssignmentPdf(
         y += lineHeight;
       }
     }
-    y += opts.spaceAfter ?? 6;
+    y += (opts.spaceAfter ?? 6) * paraScale;
   };
 
   const heading = (title: string, level: 1 | 2) => {
     const sizePt = level === 1 ? size + 5 : size + 2.5;
-    ensureSpace(sizePt * 1.35 + 22);
+    ensureSpace(sizePt * 1.35 * lineScale + 22);
     const startY = y + (level === 1 ? 14 : 10);
     text(title, {
       bold: true,
@@ -260,21 +291,21 @@ export async function buildAssignmentPdf(
   const list = (items: string[], ordered: boolean) => {
     const numbered = ordered || listStyle === 'numbered';
     items
-      .map((item) => pdfSafeText(cleanExportText(item)))
+      .map((item) => pdfExportText(item, identity))
       .filter(Boolean)
       .forEach((item, index) => {
-        text(`${numbered ? `${index + 1}.` : '•'}  ${item}`, { spaceAfter: 3 });
+        text(`${numbered ? `${index + 1}.` : '-'}  ${item}`, { spaceAfter: 3 });
       });
   };
 
   const code = (raw: string) => {
-    const cleaned = pdfSafeText(cleanExportText(raw));
+    const cleaned = pdfExportText(raw, identity);
     if (!cleaned) return;
     const sizePt = Math.max(8, size - 1.5);
     doc.setFont('courier', 'normal');
     doc.setFontSize(sizePt);
     doc.setTextColor(...dark);
-    const lineHeight = sizePt * 1.3;
+    const lineHeight = sizePt * 1.3 * lineScale;
     for (const rawLine of cleaned.split('\n')) {
       const wrapped = doc.splitTextToSize(rawLine || ' ', contentWidth) as string[];
       for (const line of wrapped) {
@@ -285,7 +316,7 @@ export async function buildAssignmentPdf(
         y += lineHeight;
       }
     }
-    y += 8;
+    y += 8 * paraScale;
   };
 
   const table = (headers: string[], rows: Array<Array<string | number>>) => {
@@ -311,7 +342,7 @@ export async function buildAssignmentPdf(
       doc.setFont(family, header ? 'bold' : 'normal');
       doc.setFontSize(sizePt);
       const wrappedCells = Array.from({ length: columns }, (_, i) =>
-        doc.splitTextToSize(pdfSafeText(cleanExportText(String(cells[i] ?? ''))), Math.max(24, colWidths[i] - 8)) as string[]);
+        doc.splitTextToSize(pdfExportText(String(cells[i] ?? ''), identity), Math.max(24, colWidths[i] - 8)) as string[]);
       const rowHeight = Math.max(...wrappedCells.map((cell) => cell.length), 1) * lineHeight + 6;
       ensureSpace(rowHeight);
       if (header && tableStyle !== 'plain') {
@@ -341,7 +372,7 @@ export async function buildAssignmentPdf(
 
     if (headers.length) renderRow(headers, true);
     for (const row of rows) renderRow(row, false);
-    y += 8;
+    y += 8 * paraScale;
   };
 
   const markdown = (md: string) => {
@@ -389,8 +420,8 @@ export async function buildAssignmentPdf(
     }
   };
 
-  const section = (s: AssignmentSection) => {
-    heading(s.title, 2);
+  const section = (s: AssignmentSection, titleOverride?: string) => {
+    heading(titleOverride ?? s.title, 2);
     for (const b of s.blocks ?? []) block(b);
     if (s.bodyMarkdown) markdown(s.bodyMarkdown);
     for (const t of s.tables ?? []) table(t.headers, t.rows);
@@ -436,15 +467,16 @@ export async function buildAssignmentPdf(
     { spaceAfter: 14 },
   );
 
-  if (options.introStyle) {
-    text(assignmentIntroSentence(options.introStyle, subject), { spaceAfter: 12 });
-  }
+  const branchNote = cs301BranchNote(subject, options.vuid);
+  if (branchNote) text(branchNote, { italic: true, spaceAfter: 12 });
 
   heading('Assignment Question', 1);
   for (const s of subject.questionSections) section(s);
 
   heading('Solution', 1);
-  for (const s of exportableSolutionSections(subject)) section(s);
+  exportableSolutionSections(subject).forEach((s, index) => {
+    section(s, applyHeadingNumbering(s.title, index, options.headingNumbering ?? 'numbered'));
+  });
 
   if (options.cppCode) {
     heading('C++ Source Code', 1);

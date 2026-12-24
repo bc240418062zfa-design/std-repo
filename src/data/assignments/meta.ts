@@ -47,7 +47,7 @@ export const ASSIGNMENT_STUDIOS: AssignmentMeta[] = [
     marks: 15,
     dueDateDisplay: '28 Dec 2026',
     dueDateIso: '2026-12-28',
-    subtitle: 'Hamming distance, types of waves, radio waves, micro waves',
+    subtitle: 'Hamming distance, types of waves, radio waves, microwaves',
     route: '/assignments/cs601-assignment-2-fall-2026/',
     slug: 'cs601-assignment-2-fall-2026',
     variantCount: 15,
@@ -61,7 +61,7 @@ export const ASSIGNMENT_STUDIOS: AssignmentMeta[] = [
     marks: 20,
     dueDateDisplay: '28 Dec 2026',
     dueDateIso: '2026-12-28',
-    subtitle: 'Inverted Index Construction  •  Bitmap Indexing & Run-Length Encoding',
+    subtitle: 'Inverted Index Construction • Bitmap Indexing & Run-Length Encoding',
     route: '/assignments/cs614-assignment-2-fall-2026/',
     slug: 'cs614-assignment-2-fall-2026',
     variantCount: 15,
@@ -89,7 +89,7 @@ export const ASSIGNMENT_STUDIOS: AssignmentMeta[] = [
     marks: 20,
     dueDateDisplay: '29 Dec 2026',
     dueDateIso: '2026-12-29',
-    subtitle: 'Employee Management System in MS SQL Server - Departments, Employees, aggregate queries',
+    subtitle: 'Employee Management System in MS SQL Server — Departments, Employees, aggregate queries',
     route: '/assignments/cs403p-assignment-2-fall-2026/',
     slug: 'cs403p-assignment-2-fall-2026',
     variantCount: 15,
@@ -150,9 +150,9 @@ export interface AssignmentSeo {
 }
 
 export const ASSIGNMENTS_HUB_SEO: AssignmentSeo = {
-  title: 'VU Assignment 2 Fall 2026 Studio — Solved Samples, Variants & Downloads | MIHORA',
+  title: 'VU Assignment 2 Fall 2026 Studios | MIHORA',
   description:
-    'Assignment No. 2 (Fall 2026) studios for CS614, CS502, CS601, CS403P, CS301, CS625 and CS615: exact question, explained sample solution, 15 presentation variants, interactive practice and a downloadable Word file you customise with your own name and VU ID.',
+    'Fall 2026 Assignment 2 studios for CS502, CS601, CS614, CS301, CS403P, CS615 & CS625: explained sample, 15 variants, practice & customised Word download.',
   keywords:
     'VU assignment 2 fall 2026, Virtual University assignment solution, CS614 assignment, CS502 assignment, CS601 assignment, CS403P assignment, CS301 assignment, CS625 assignment, CS615 assignment, MIHORA',
   canonicalPath: '/assignments/',
@@ -165,10 +165,10 @@ export function assignmentStudioSeo(
   >,
 ): AssignmentSeo {
   return {
-    title: `${subject.code} ${subject.fullName} Assignment ${subject.assignmentNo} ${subject.semester} — Sample Solution Studio | MIHORA`,
+    title: `${subject.code} ${subject.fullName} Assignment ${subject.assignmentNo} — Sample | MIHORA`,
     description:
-      `${subject.code} ${subject.fullName} Assignment ${subject.assignmentNo} (${subject.semester}, ${subject.marks} marks, due ${subject.dueDateDisplay}): ${subject.subtitle}. ` +
-      'Read the exact question, study the explained sample, practise interactively, pick one of 15 variants and download your own customised file. Sample for learning only — identical LMS submissions can receive zero marks.',
+      `${subject.code} ${subject.fullName} Assignment ${subject.assignmentNo} (${subject.semester}, ${subject.marks} marks, due ${subject.dueDateDisplay}): ` +
+      'explained sample, practice, 15 variants & your customised download.',
     keywords:
       `${subject.code} assignment ${subject.assignmentNo}, ${subject.code} ${subject.fullName} assignment solution, ` +
       `${subject.code} assignment ${subject.semester.toLowerCase()}, VU ${subject.code} solved assignment, MIHORA`,

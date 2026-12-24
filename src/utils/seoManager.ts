@@ -392,10 +392,10 @@ export function syncRouteSeo({
     desc = ASSIGNMENTS_HUB_SEO.description;
     keywords = ASSIGNMENTS_HUB_SEO.keywords;
     canonicalPath = ASSIGNMENTS_HUB_SEO.canonicalPath;
-    breadcrumbs.push({ name: 'Assignment Studios', item: `${BASE_URL}/assignments` });
+    breadcrumbs.push({ name: 'Assignment Studios', item: `${BASE_URL}/assignments/` });
     graphNodes.push({
       '@type': 'CollectionPage',
-      '@id': `${BASE_URL}/assignments#collection`,
+      '@id': `${BASE_URL}/assignments/#collection`,
       name: ASSIGNMENTS_HUB_SEO.title,
       description: desc,
       numberOfItems: ASSIGNMENT_STUDIOS.length
@@ -408,7 +408,7 @@ export function syncRouteSeo({
     keywords = seo.keywords;
     canonicalPath = seo.canonicalPath;
     breadcrumbs.push(
-      { name: 'Assignment Studios', item: `${BASE_URL}/assignments` },
+      { name: 'Assignment Studios', item: `${BASE_URL}/assignments/` },
       { name: `${studio.code} Assignment 2`, item: `${BASE_URL}${canonicalPath}` }
     );
     graphNodes.push({
@@ -423,12 +423,12 @@ export function syncRouteSeo({
       url: `${BASE_URL}${canonicalPath}`
     });
   } else if (page === 'assignment-guide') {
-    title = 'VU Assignment Solution 2026 – Fall Assignment 2 Studios';
-    desc = `VU Assignment Solution 2026: ${ASSIGNMENT_STUDIOS.length} Fall 2026 Assignment 2 studios (${ASSIGNMENT_STUDIOS.map((st) => st.code).join(', ')}) with explained sample solutions you customize and download, plus grace-period and Turnitin guidance.`;
+    title = 'VU Assignment Guide 2026 – Turnitin, Grace Period & Formatting';
+    desc = 'VU assignment guide 2026: Turnitin similarity under 19%, the 24-hour grace period, MathType equation formatting, allowed file formats and GDB word limits.';
     canonicalPath = '/vu-assignment-solution-2026';
     breadcrumbs.push(
       { name: 'VU Handbook', item: `${BASE_URL}/handbook` },
-      { name: 'Assignments 2026', item: `${BASE_URL}${canonicalPath}` }
+      { name: 'Assignment Guide 2026', item: `${BASE_URL}${canonicalPath}` }
     );
   } else if (page === 'handbook') {
     title = 'VU Student Handbook 2026 – FAQs, Rules & Grading';
