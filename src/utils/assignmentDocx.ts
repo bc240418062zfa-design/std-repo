@@ -577,7 +577,17 @@ export function exportableSolutionSections(subject: AssignmentSubject): Assignme
       const blocks: AssignmentBlock[] = [];
       for (const block of section.blocks ?? []) {
         // Screenshot instructions are UI-only; exports get labelled boxes.
-        if (block.type === 'para' && /^\s*Screenshot\s*\([a-d]\)/i.test(block.text)) continue;
+        // They may start a paragraph or follow a real sentence (CS403 (a)/(d)).
+        if (block.type === 'para' && /^\s*(submission note|student steps)\b/i.test(block.text)) continue;
+        if (block.type === 'para') {
+          const cut = block.text.search(/\bScreenshot\s*\([a-d]\)\s*[\u2014\u2013-]/i);
+          if (cut === 0) continue;
+          if (cut > 0) {
+            const kept = block.text.slice(0, cut).trim();
+            if (kept) blocks.push({ ...block, text: kept });
+            continue;
+          }
+        }
         blocks.push(block);
       }
       return { ...section, blocks };
@@ -631,7 +641,7 @@ export function screenshotPlaceholders(subject: AssignmentSubject): ScreenshotPl
     }
   }
   for (const text of subject.checklist ?? []) {
-    const m = text.match(/^Screenshot\s*\(([a-d])\)\s*\[(\d+(?:\.\d+)?)\s*marks?\]\s*:\s*(.+)$/i);
+    const m = text.match(/^Screenshot\s*\(([a-d])\)\s*\[?(\d+(?:\.\d+)?)\s*marks?\]?\s*:\s*(.+)$/i);
     if (m) found.set(m[1].toLowerCase(), { marks: Number(m[2]), description: m[3].trim() });
   }
   return ['a', 'b', 'c', 'd'].map((label) => {
@@ -1169,9 +1179,8 @@ export async function buildAssignmentDocx(
   doc.para(subject.subtitle, { italic: true, align: options.cover === 'minimal' ? 'left' : 'center', spaceAfterPt: 18 });
   doc.para(`Student Name: ${studentName}`, { bold: true, sizePt: size + 1, spaceAfterPt: 4 });
   doc.para(`VU ID: ${vuid}`, { bold: true, sizePt: size + 1, spaceAfterPt: 4 });
-  doc.para(`Subject: ${subject.code} ${subject.fullName}`, { spaceAfterPt: 2 });
   const extraCoverLines = coverExtraLines(options);
-  doc.para(`Assignment: No. ${subject.assignmentNo} (${subject.semester}) · ${subject.marks} Marks · Due ${subject.dueDateDisplay}`, {
+  doc.para(`${subject.marks} Marks · Due ${subject.dueDateDisplay}`, {
     spaceAfterPt: extraCoverLines.length ? 4 : 14,
   });
   extraCoverLines.forEach((line, index) => {
@@ -1209,9 +1218,9 @@ export async function buildAssignmentDocx(
   }
   emitPlaceholders();
 
-  // ---- Footer line (last paragraph) --------------------------------------
-  doc.para(
-    headerFooterLine(options.headerFooterStyle ?? 'student', subject, studentName, vuid),
+  // ---- Footer line (last paragraph; 'minimal' means no footer) ----------
+  if (options.headerFooterStyle !== 'minimal') doc.para(
+    headerFooterLine(options.headerFooterStyle ?? 'subject', subject, studentName, vuid),
     {
       italic: true, sizePt: Math.max(9, size - 2), align: 'center', spaceBeforePt: 18,
     },
