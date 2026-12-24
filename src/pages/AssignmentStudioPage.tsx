@@ -436,9 +436,33 @@ const CodeBlock: React.FC<{ text: string; sql?: boolean; editKey?: string }> = (
   const dark = codeTheme === 'dark';
   const lines = rendered.split('\n');
   const onEdit = React.useContext(PreviewEditContext);
-  const isOutput = /^\s*-{10,}/.test(rendered) || /Print Job Scheduling System/.test(rendered);
-  const frameLabel = (sql ?? sqlCode) ? 'SQLQuery.sql' : isOutput ? 'Console output' : 'main.cpp';
-  const frame = (inner: React.ReactNode) => (
+  // Window titles exactly as the real programs show them — never a
+  // descriptive label like "Console output", which no real console displays.
+  const trimmed = rendered.trimStart();
+  const isOutput =
+    /^\s*-{5,}/.test(rendered) ||
+    /Print Job Scheduling System|University Transport Fare System|Housing Sensor Details/.test(rendered) ||
+    /^[^\n]{3,60}\n-{10,}\n/.test(trimmed);
+  const isSql = Boolean(sql ?? sqlCode) || /^(CREATE|INSERT|SELECT|UPDATE|DELETE|USE|GO)\b/im.test(trimmed);
+  const frameLabel = isSql
+    ? 'SQLQuery1.sql'
+    : isOutput
+      ? 'C:\\Users\\Student\\Documents\\main.exe'
+      : /^<!DOCTYPE html/i.test(trimmed)
+        ? 'index.html'
+        : /^<\?php/.test(trimmed)
+          ? 'process.php'
+          : /^\/\*[\s\S]*?\*\/\s*[^{]*\{/.test(trimmed) && /box-sizing|background-color/.test(rendered)
+            ? 'style.css'
+            : /#include|using namespace std|int main\s*\(|\/\/ (TODO|CS\d)/.test(rendered)
+              ? 'main.cpp'
+              : null;
+  const frame = (inner: React.ReactNode) =>
+    frameLabel === null ? (
+      // Not code or console output (email text, working, diagram): plain
+      // block, no pretend window around it.
+      <div className="overflow-hidden rounded-md border border-slate-300">{inner}</div>
+    ) : (
     <div className="rounded-lg bg-gradient-to-br from-slate-200 via-slate-100 to-blue-100 p-2 sm:p-3">
       <div className="overflow-hidden rounded-md border border-slate-400 bg-white shadow-[0_8px_24px_rgba(15,23,42,0.25)]">
         <div className="flex items-center gap-2 bg-[#E9E9E9] px-3 py-1.5" aria-hidden="true">
