@@ -1,0 +1,669 @@
+{
+ "code": "CS301",
+ "fullName": "Data Structures",
+ "assignmentNo": 2,
+ "semester": "Fall 2026",
+ "marks": 20,
+ "dueDate": "2026-12-29",
+ "dueDateDisplay": "29-Dec-2026",
+ "route": "/assignments/cs301-assignment-2-fall-2026/",
+ "subtitle": "Print Job Scheduling System using a Min-Heap",
+ "sampleNotice": "Sample solution for learning only — not for exact copying. Identical or copied LMS submissions can receive zero marks. Replace every placeholder with your own details, rewrite explanations in your own words, and produce your own evidence before submitting.",
+ "questionSections": [
+  {
+   "title": "Task: Print Job Scheduling System using a Min-Heap",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "A university printing centre processes the job with the fewest pages first. Pending jobs are stored in a Min-Heap in the provided array (capacity 20, 1-based indexing: root at index 1, index 0 unused). Complete the provided C++ template by implementing insertJob(), deleteMin() and displayHeap() where the template says 'Write your code here', and replace the sample VUID in main() with your own VUID."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "For a node at index i",
+      "Index"
+     ],
+     "rows": [
+      [
+       "Parent",
+       "i / 2"
+      ],
+      [
+       "Left child",
+       "2*i"
+      ],
+      [
+       "Right child",
+       "2*i + 1"
+      ],
+      [
+       "Min-Heap property",
+       "Every parent <= its children, so the minimum is always at index 1"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Rules from the template and instructions",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      "Use ONLY the Dev-C++ IDE; compile and run the program yourself before submitting.",
+      "Do not change provided code outside the TODO areas (other than the VUID); marks are lost for changing it.",
+      "No STL containers or heap algorithms (no vector, priority_queue, make_heap, push_heap, pop_heap, sort) - only <iostream> and <string> with the provided array.",
+      "Submit only ONE .cpp file (the completed template) on VULMS before 29-Dec-2026.",
+      "Zero marks if: late, code does not compile, file is not .cpp / is corrupted, work is copied, or STL containers/heap algorithms are used instead of the provided array."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What main() does",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      "Step 1: Insert six print jobs in the given order - 28, 16, 35, 10, 23, 18 - and display the heap in array order.",
+      "Step 2: Process exactly two smallest print jobs (deleteMin twice) and display the updated heap.",
+      "Step 3: Read the last digit of the VUID. If it is > 5, add jobs of 7 and 12 pages; otherwise add a job of 7 pages only.",
+      "Step 4: Display the final heap in array order."
+     ]
+    },
+    {
+     "type": "para",
+     "text": "Note: the question document's sample-output heading says 'less than 5', but the provided template's main() uses if (lastDigit > 5) ... else ..., so a last digit of exactly 5 takes the 'insert 7 only' branch. The template governs."
+    }
+   ]
+  }
+ ],
+ "solutionSections": [
+  {
+   "title": "Section 1 - The heap model",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Pending jobs live in a fixed array of capacity 20 with 1-based indexing: the root (smallest job) is at index 1 and index 0 is unused. For a node at index i, its parent is i/2 and its children are 2*i and 2*i+1. The min-heap property - every parent is less than or equal to its children - guarantees the minimum is always at the root, which is exactly what a fewest-pages-first print queue needs."
+    }
+   ]
+  },
+  {
+   "title": "Section 2 - insertJob(pages): sift-up",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      "If heapSize >= 20, print 'Heap is full.' and leave the heap unchanged.",
+      "Put the new job at the next free slot (++heapSize).",
+      "Sift-up: while the job is smaller than its parent (i > 1 && heap[i] < heap[i/2]), swap them and move i to the parent index."
+     ]
+    },
+    {
+     "type": "code",
+     "language": "cpp",
+     "text": "    // TODO 1: Insert a print job and restore the min-heap property\n    void insertJob(int pages) {\n        // Capacity check: a full heap stays unchanged.\n        if (heapSize >= CAPACITY) {\n            cout << \"Heap is full.\" << endl;\n            return;\n        }\n\n        // Place the new job at the next free position (the last leaf).\n        heapSize++;\n        heap[heapSize] = pages;\n\n        // Sift-up: while the job is smaller than its parent, swap them.\n        // Parent of index i is i / 2. The root (index 1) has no parent.\n        int i = heapSize;\n        while (i > 1 && heap[i] < heap[i / 2]) {\n            int temp = heap[i];\n            heap[i] = heap[i / 2];\n            heap[i / 2] = temp;\n            i = i / 2;\n        }\n    }"
+    }
+   ]
+  },
+  {
+   "title": "Section 3 - deleteMin(): sift-down",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      "If the heap is empty, return -1.",
+      "Save the root (heap[1]) - that is the smallest job.",
+      "Move the last job to the root and decrease heapSize by 1.",
+      "Sift-down: repeatedly compare with both children, swap with the smaller child, and continue from there until the job is <= both children (or it becomes a leaf).",
+      "Return the saved minimum."
+     ]
+    },
+    {
+     "type": "code",
+     "language": "cpp",
+     "text": "    // TODO 2: Remove the job with the minimum number of pages\n    int deleteMin() {\n        int removedJob = -1;  // Return -1 if the heap is empty\n        if (heapSize == 0) {\n            return removedJob;\n        }\n\n        // The minimum is always at the root (index 1).\n        removedJob = heap[1];\n\n        // Move the last job to the root and shrink the heap by one.\n        heap[1] = heap[heapSize];\n        heapSize--;\n\n        // Sift-down: swap with the smaller child until heap order holds.\n        // Children of index i are 2*i (left) and 2*i + 1 (right).\n        int i = 1;\n        while (true) {\n            int left = 2 * i;\n            int right = 2 * i + 1;\n            int smallest = i;\n\n            if (left <= heapSize && heap[left] < heap[smallest]) {\n                smallest = left;\n            }\n            if (right <= heapSize && heap[right] < heap[smallest]) {\n                smallest = right;\n            }\n            if (smallest == i) {\n                break;  // Already smaller than both children.\n            }\n            int temp = heap[i];\n            heap[i] = heap[smallest];\n            heap[smallest] = temp;\n            i = smallest;\n        }\n        return removedJob;\n    }"
+    }
+   ]
+  },
+  {
+   "title": "Section 4 - displayHeap(): array order, never sorted",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      "If empty, print 'Heap is empty.'",
+      "Otherwise print heap[1] ... heap[heapSize] separated by single spaces, in array order - never sorted. Array order is heap order, not ascending order; that is exactly what the assignment asks to display."
+     ]
+    },
+    {
+     "type": "code",
+     "language": "cpp",
+     "text": "    // TODO 3: Display the heap in array order (index 1 to heapSize)\n    void displayHeap() const {\n        if (heapSize == 0) {\n            cout << \"Heap is empty.\";\n            return;\n        }\n        // Array order only - the values are NOT sorted for display.\n        for (int i = 1; i <= heapSize; i++) {\n            cout << heap[i];\n            if (i < heapSize) {\n                cout << \" \";\n            }\n        }\n    }"
+    }
+   ]
+  },
+  {
+   "title": "Section 5 - Step-by-step with the actual numbers",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Step 1 - insert 28, 16, 35, 10, 23, 18 (in this order):"
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Insert",
+      "What happens",
+      "Heap (array order)"
+     ],
+     "rows": [
+      [
+       "28",
+       "First job, becomes root.",
+       "28"
+      ],
+      [
+       "16",
+       "16 < parent 28, swap.",
+       "16 28"
+      ],
+      [
+       "35",
+       "35 > parent 16, stays.",
+       "16 28 35"
+      ],
+      [
+       "10",
+       "10 < 28 swap; then 10 < 16 swap.",
+       "10 16 35 28"
+      ],
+      [
+       "23",
+       "23 > parent 16, stays.",
+       "10 16 35 28 23"
+      ],
+      [
+       "18",
+       "18 < parent 35 swap; 18 > parent 10, stop.",
+       "10 16 18 28 23 35"
+      ]
+     ]
+    },
+    {
+     "type": "para",
+     "text": "Step 2 - process two smallest jobs. deleteMin() returns 10: last job 35 moves to root (35 16 18 28 23), smaller child is 16 so swap (16 35 18 28 23), children of 35 are 28 and 23, smaller is 23 so swap (16 23 18 28 35). deleteMin() returns 16: last job 35 moves to root (35 23 18 28), smaller child is 18 so swap, giving 18 23 35 28."
+    },
+    {
+     "type": "para",
+     "text": "Steps 3-4 depend on your VUID's last digit. Greater than 5: insert 7 (swaps above 23, then 18, giving 7 18 35 28 23), then insert 12 (swaps above 35, stops below 7), final heap 7 18 12 28 23 35. Less than or equal to 5: insert 7 only, final heap 7 18 35 28 23."
+    },
+    {
+     "type": "para",
+     "text": "Note the final heap is not sorted ascending (e.g. 7 18 12 ...) - that is correct heap array order. If your display shows sorted numbers, it is wrong for this assignment."
+    },
+    {
+     "type": "para",
+     "text": "Verified output, branch last digit > 5 (sample placeholder VUID BC123456789):"
+    },
+    {
+     "type": "code",
+     "language": "text",
+     "text": "--------------------------------------------------\nPrint Job Scheduling System - (BC123456789)\n--------------------------------------------------\nStep 1: Six print jobs added to the min-heap:\nHeap (array order): 10 16 18 28 23 35\nStep 2: Processing two smallest print jobs:\nProcessed: 10 pages\nProcessed: 16 pages\nUpdated heap (array order): 18 23 35 28\nStep 3: VUID last digit is 9.\nAdded jobs of 7 and 12 pages.\nStep 4: Final heap (array order): 7 18 12 28 23 35"
+    },
+    {
+     "type": "para",
+     "text": "Verified output, branch last digit <= 5 (tested with last digit 3):"
+    },
+    {
+     "type": "code",
+     "language": "text",
+     "text": "--------------------------------------------------\nPrint Job Scheduling System - (BC123456783)\n--------------------------------------------------\nStep 1: Six print jobs added to the min-heap:\nHeap (array order): 10 16 18 28 23 35\nStep 2: Processing two smallest print jobs:\nProcessed: 10 pages\nProcessed: 16 pages\nUpdated heap (array order): 18 23 35 28\nStep 3: VUID last digit is 3.\nAdded a job of 7 pages only.\nStep 4: Final heap (array order): 7 18 35 28 23"
+    }
+   ]
+  },
+  {
+   "title": "Section 6 - Edge cases and personalising before submission",
+   "blocks": [
+    {
+     "type": "table",
+     "headers": [
+      "Case",
+      "Required behaviour"
+     ],
+     "rows": [
+      [
+       "deleteMin() on empty heap",
+       "Returns -1"
+      ],
+      [
+       "displayHeap() on empty heap",
+       "Prints 'Heap is empty.'"
+      ],
+      [
+       "21st insertJob() on a full heap (capacity 20)",
+       "Prints 'Heap is full.' and the heap is unchanged"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      "Open your own copy of the completed template in Dev-C++.",
+      "Replace the sample VUID placeholder BC123456789 in main() (TODO 4) with your own VUID. The program reads its last digit automatically: > 5 inserts 7 then 12; otherwise it inserts 7 only.",
+      "Compile and run it yourself; check the heap lines against the trace above for your branch.",
+      "Rewrite comments/variable names in your own style so the submission is genuinely your work, and upload only your single .cpp file before 29-Dec-2026."
+     ]
+    }
+   ]
+  }
+ ],
+ "keyAnswers": {
+  "insertSequence": [
+   28,
+   16,
+   35,
+   10,
+   23,
+   18
+  ],
+  "heapAfterInserts": [
+   10,
+   16,
+   18,
+   28,
+   23,
+   35
+  ],
+  "processed": [
+   10,
+   16
+  ],
+  "heapAfterProcessing": [
+   18,
+   23,
+   35,
+   28
+  ],
+  "finalHeapLastDigitGreaterThan5": [
+   7,
+   18,
+   12,
+   28,
+   23,
+   35
+  ],
+  "finalHeapLastDigitLessOrEqual5": [
+   7,
+   18,
+   35,
+   28,
+   23
+  ]
+ },
+ "checklist": [
+  "Replace the sample VUID placeholder BC123456789 with your own VUID (TODO 4 in main()).",
+  "Change nothing outside the TODO areas other than the VUID.",
+  "Compile and run in Dev-C++ yourself; confirm heap 10 16 18 28 23 35, processed 10 then 16, updated heap 18 23 35 28.",
+  "Confirm your branch final: last digit > 5 gives 7 18 12 28 23 35; last digit <= 5 (including exactly 5) gives 7 18 35 28 23.",
+  "No STL containers or heap algorithms; only <iostream> and <string> with the provided array.",
+  "Rewrite in your own style and upload only ONE .cpp file on VULMS before 29-Dec-2026."
+ ],
+ "variants": [
+  "variant-01-iterative-while",
+  "variant-02-helper-functions",
+  "variant-03-for-loops",
+  "variant-04-minimal-comments",
+  "variant-05-verbose-comments",
+  "variant-06-recursive-sift-up",
+  "variant-07-recursive-both",
+  "variant-08-shift-insert",
+  "variant-09-flag-loop",
+  "variant-10-step-comments",
+  "variant-11-ternary-child",
+  "variant-12-guard-style",
+  "variant-13-child-aware",
+  "variant-14-percolate-names",
+  "variant-15-beginner-style"
+ ],
+ "interactive": {
+  "type": "min-heap-simulator",
+  "template": {
+   "language": "cpp",
+   "includes": [
+    "iostream",
+    "string"
+   ],
+   "className": "MinHeap",
+   "capacity": 20,
+   "indexing": "1-based (root at index 1, index 0 unused)",
+   "privateMembers": [
+    "enum { CAPACITY = 20 }",
+    "int heap[CAPACITY + 1]",
+    "int heapSize"
+   ],
+   "indexRelations": {
+    "parent": "i / 2",
+    "leftChild": "2*i",
+    "rightChild": "2*i + 1"
+   },
+   "todos": [
+    {
+     "id": 1,
+     "function": "void insertJob(int pages)",
+     "task": "Insert a print job and restore the min-heap property (sift-up); full heap prints 'Heap is full.'"
+    },
+    {
+     "id": 2,
+     "function": "int deleteMin()",
+     "task": "Remove the job with the minimum number of pages (sift-down); empty heap returns -1"
+    },
+    {
+     "id": 3,
+     "function": "void displayHeap() const",
+     "task": "Display the heap in array order (index 1 to heapSize); empty heap prints 'Heap is empty.'"
+    },
+    {
+     "id": 4,
+     "function": "main(): string studentID",
+     "task": "Replace the sample VUID placeholder BC123456789 with your own VUID"
+    }
+   ],
+   "mainFlow": [
+    "Print header with studentID",
+    "Insert 28, 16, 35, 10, 23, 18 and display heap",
+    "deleteMin twice (Processed: ... pages) and display updated heap",
+    "If lastDigit > 5 insert 7 and 12, else insert 7 only",
+    "Display final heap"
+   ],
+   "placeholderVuid": "BC123456789",
+   "branchRule": "lastDigit > 5 inserts 7 then 12; otherwise (including exactly 5) inserts 7 only",
+   "templateCode": "#include <iostream>\n#include <string>\nusing namespace std;\n\n// Min-Heap class implemented using an array (1-based indexing)\nclass MinHeap {\nprivate:\n    enum { CAPACITY = 20 };\n    int heap[CAPACITY + 1];  // Index 0 is not used\n    int heapSize;           // Number of stored print jobs\n\npublic:\n    MinHeap() { heapSize = 0; }\n\n    // TODO 1: Insert a print job and restore the min-heap property\n    void insertJob(int pages) {\n        // Write your code here\n    }\n\n    // TODO 2: Remove the job with the minimum number of pages\n    int deleteMin() {\n        int removedJob = -1;  // Return -1 if the heap is empty\n        // Write your code here\n        return removedJob;\n    }\n\n    // TODO 3: Display the heap in array order (index 1 to heapSize)\n    void displayHeap() const {\n        // Write your code here\n    }\n};\n\nint main() {\n    // TODO 4: Replace this sample VUID with your own VUID\n    string studentID = \"BC123456789\";\n    char lastDigitChar = studentID[studentID.length() - 1];\n    int lastDigit = lastDigitChar - '0';\n\n    MinHeap h;\n\n    cout << \"--------------------------------------------------\\n\";\n    cout << \"Print Job Scheduling System - (\" << studentID << \")\\n\";\n    cout << \"--------------------------------------------------\\n\";\n\n    // Step 1: Insert six print jobs in the given order\n    cout << \"Step 1: Six print jobs added to the min-heap:\\n\";\n    h.insertJob(28);\n    h.insertJob(16);\n    h.insertJob(35);\n    h.insertJob(10);\n    h.insertJob(23);\n    h.insertJob(18);\n\n    cout << \"Heap (array order): \";\n    h.displayHeap();\n    cout << endl;\n\n    // Step 2: Process exactly two smallest print jobs\n    cout << \"Step 2: Processing two smallest print jobs:\\n\";\n    cout << \"Processed: \" << h.deleteMin() << \" pages\\n\";\n    cout << \"Processed: \" << h.deleteMin() << \" pages\\n\";\n    cout << \"Updated heap (array order): \";\n    h.displayHeap();\n    cout << endl;\n\n    // Step 3: Add print jobs according to the last digit of the VUID\n    cout << \"Step 3: VUID last digit is \" << lastDigit << \".\\n\";\n\n    if (lastDigit > 5) {\n        h.insertJob(7);\n        h.insertJob(12);\n        cout << \"Added jobs of 7 and 12 pages.\\n\";\n    } else {\n        h.insertJob(7);\n        cout << \"Added a job of 7 pages only.\\n\";\n    }\n\n    // Step 4: Display the final heap\n    cout << \"Step 4: Final heap (array order): \";\n    h.displayHeap();\n\n    return 0;\n}\n",
+   "sampleCode": "// ============================================================\n// SAMPLE SOLUTION - CS301 Data Structures, Assignment No. 02\n// Print Job Scheduling System using a Min-Heap (array, 1-based)\n// ------------------------------------------------------------\n// This is a SAMPLE for learning only. Do NOT submit it as-is:\n// identical / copied LMS submissions can receive zero marks.\n// Study the logic, rewrite it in your own words/style, test it\n// yourself in Dev-C++, and replace the sample VUID below with\n// your own VUID before submitting your own single .cpp file.\n// ============================================================\n#include <iostream>\n#include <string>\nusing namespace std;\n\n// Min-Heap class implemented using an array (1-based indexing)\nclass MinHeap {\nprivate:\n    enum { CAPACITY = 20 };\n    int heap[CAPACITY + 1];  // Index 0 is not used\n    int heapSize;           // Number of stored print jobs\n\npublic:\n    MinHeap() { heapSize = 0; }\n\n    // TODO 1: Insert a print job and restore the min-heap property\n    void insertJob(int pages) {\n        // Capacity check: a full heap stays unchanged.\n        if (heapSize >= CAPACITY) {\n            cout << \"Heap is full.\" << endl;\n            return;\n        }\n\n        // Place the new job at the next free position (the last leaf).\n        heapSize++;\n        heap[heapSize] = pages;\n\n        // Sift-up: while the job is smaller than its parent, swap them.\n        // Parent of index i is i / 2. The root (index 1) has no parent.\n        int i = heapSize;\n        while (i > 1 && heap[i] < heap[i / 2]) {\n            int temp = heap[i];\n            heap[i] = heap[i / 2];\n            heap[i / 2] = temp;\n            i = i / 2;\n        }\n    }\n\n    // TODO 2: Remove the job with the minimum number of pages\n    int deleteMin() {\n        int removedJob = -1;  // Return -1 if the heap is empty\n        if (heapSize == 0) {\n            return removedJob;\n        }\n\n        // The minimum is always at the root (index 1).\n        removedJob = heap[1];\n\n        // Move the last job to the root and shrink the heap by one.\n        heap[1] = heap[heapSize];\n        heapSize--;\n\n        // Sift-down: swap with the smaller child until heap order holds.\n        // Children of index i are 2*i (left) and 2*i + 1 (right).\n        int i = 1;\n        while (true) {\n            int left = 2 * i;\n            int right = 2 * i + 1;\n            int smallest = i;\n\n            if (left <= heapSize && heap[left] < heap[smallest]) {\n                smallest = left;\n            }\n            if (right <= heapSize && heap[right] < heap[smallest]) {\n                smallest = right;\n            }\n            if (smallest == i) {\n                break;  // Already smaller than both children.\n            }\n            int temp = heap[i];\n            heap[i] = heap[smallest];\n            heap[smallest] = temp;\n            i = smallest;\n        }\n        return removedJob;\n    }\n\n    // TODO 3: Display the heap in array order (index 1 to heapSize)\n    void displayHeap() const {\n        if (heapSize == 0) {\n            cout << \"Heap is empty.\";\n            return;\n        }\n        // Array order only - the values are NOT sorted for display.\n        for (int i = 1; i <= heapSize; i++) {\n            cout << heap[i];\n            if (i < heapSize) {\n                cout << \" \";\n            }\n        }\n    }\n};\n\nint main() {\n    // TODO 4: Replace this sample VUID with your own VUID\n    // SAMPLE placeholder only: BC123456789 is NOT a real student ID here.\n    // The student must replace it with his/her own VUID before submission.\n    string studentID = \"BC123456789\";\n    char lastDigitChar = studentID[studentID.length() - 1];\n    int lastDigit = lastDigitChar - '0';\n\n    MinHeap h;\n\n    cout << \"--------------------------------------------------\\n\";\n    cout << \"Print Job Scheduling System - (\" << studentID << \")\\n\";\n    cout << \"--------------------------------------------------\\n\";\n\n    // Step 1: Insert six print jobs in the given order\n    cout << \"Step 1: Six print jobs added to the min-heap:\\n\";\n    h.insertJob(28);\n    h.insertJob(16);\n    h.insertJob(35);\n    h.insertJob(10);\n    h.insertJob(23);\n    h.insertJob(18);\n\n    cout << \"Heap (array order): \";\n    h.displayHeap();\n    cout << endl;\n\n    // Step 2: Process exactly two smallest print jobs\n    cout << \"Step 2: Processing two smallest print jobs:\\n\";\n    cout << \"Processed: \" << h.deleteMin() << \" pages\\n\";\n    cout << \"Processed: \" << h.deleteMin() << \" pages\\n\";\n    cout << \"Updated heap (array order): \";\n    h.displayHeap();\n    cout << endl;\n\n    // Step 3: Add print jobs according to the last digit of the VUID\n    cout << \"Step 3: VUID last digit is \" << lastDigit << \".\\n\";\n\n    if (lastDigit > 5) {\n        h.insertJob(7);\n        h.insertJob(12);\n        cout << \"Added jobs of 7 and 12 pages.\\n\";\n    } else {\n        h.insertJob(7);\n        cout << \"Added a job of 7 pages only.\\n\";\n    }\n\n    // Step 4: Display the final heap\n    cout << \"Step 4: Final heap (array order): \";\n    h.displayHeap();\n\n    return 0;\n}\n"
+  },
+  "insertSequence": [
+   28,
+   16,
+   35,
+   10,
+   23,
+   18
+  ],
+  "heapStates": [
+   {
+    "step": "insert",
+    "label": "Insert 28",
+    "heap": [
+     28
+    ],
+    "note": "First job, becomes root."
+   },
+   {
+    "step": "insert",
+    "label": "Insert 16",
+    "heap": [
+     16,
+     28
+    ],
+    "note": "16 < parent 28, swap."
+   },
+   {
+    "step": "insert",
+    "label": "Insert 35",
+    "heap": [
+     16,
+     28,
+     35
+    ],
+    "note": "35 > parent 16, stays."
+   },
+   {
+    "step": "insert",
+    "label": "Insert 10",
+    "heap": [
+     10,
+     16,
+     35,
+     28
+    ],
+    "note": "10 < 28 swap; then 10 < 16 swap."
+   },
+   {
+    "step": "insert",
+    "label": "Insert 23",
+    "heap": [
+     10,
+     16,
+     35,
+     28,
+     23
+    ],
+    "note": "23 > parent 16, stays."
+   },
+   {
+    "step": "insert",
+    "label": "Insert 18",
+    "heap": [
+     10,
+     16,
+     18,
+     28,
+     23,
+     35
+    ],
+    "note": "18 < parent 35 swap; 18 > parent 10, stop."
+   },
+   {
+    "step": "deleteMin",
+    "label": "Process smallest (deleteMin #1 returns 10)",
+    "heap": [
+     16,
+     23,
+     18,
+     28,
+     35
+    ],
+    "note": "Last job 35 moves to root, swaps with smaller child 16, then with 23."
+   },
+   {
+    "step": "deleteMin",
+    "label": "Process smallest (deleteMin #2 returns 16)",
+    "heap": [
+     18,
+     23,
+     35,
+     28
+    ],
+    "note": "Last job 35 moves to root, swaps with smaller child 18."
+   },
+   {
+    "step": "branch-greater-than-5",
+    "label": "Last digit > 5: insert 7",
+    "heap": [
+     7,
+     18,
+     35,
+     28,
+     23
+    ],
+    "note": "7 swaps above 23, then above 18."
+   },
+   {
+    "step": "branch-greater-than-5",
+    "label": "Last digit > 5: insert 12 (final)",
+    "heap": [
+     7,
+     18,
+     12,
+     28,
+     23,
+     35
+    ],
+    "note": "12 swaps above 35; 12 > 7, stop."
+   },
+   {
+    "step": "branch-less-or-equal-5",
+    "label": "Last digit <= 5: insert 7 only (final)",
+    "heap": [
+     7,
+     18,
+     35,
+     28,
+     23
+    ],
+    "note": "7 swaps above 23, then above 18."
+   }
+  ],
+  "processed": [
+   10,
+   16
+  ],
+  "branches": {
+   "greaterThan5": {
+    "condition": "VUID last digit > 5",
+    "inserts": [
+     7,
+     12
+    ],
+    "finalHeap": [
+     7,
+     18,
+     12,
+     28,
+     23,
+     35
+    ],
+    "verifiedOutput": "--------------------------------------------------\nPrint Job Scheduling System - (BC123456789)\n--------------------------------------------------\nStep 1: Six print jobs added to the min-heap:\nHeap (array order): 10 16 18 28 23 35\nStep 2: Processing two smallest print jobs:\nProcessed: 10 pages\nProcessed: 16 pages\nUpdated heap (array order): 18 23 35 28\nStep 3: VUID last digit is 9.\nAdded jobs of 7 and 12 pages.\nStep 4: Final heap (array order): 7 18 12 28 23 35"
+   },
+   "lessOrEqual5": {
+    "condition": "VUID last digit <= 5 (including exactly 5)",
+    "inserts": [
+     7
+    ],
+    "finalHeap": [
+     7,
+     18,
+     35,
+     28,
+     23
+    ],
+    "verifiedOutput": "--------------------------------------------------\nPrint Job Scheduling System - (BC123456783)\n--------------------------------------------------\nStep 1: Six print jobs added to the min-heap:\nHeap (array order): 10 16 18 28 23 35\nStep 2: Processing two smallest print jobs:\nProcessed: 10 pages\nProcessed: 16 pages\nUpdated heap (array order): 18 23 35 28\nStep 3: VUID last digit is 3.\nAdded a job of 7 pages only.\nStep 4: Final heap (array order): 7 18 35 28 23"
+   }
+  },
+  "variantStyles": [
+   {
+    "file": "variant-01-iterative-while.cpp",
+    "name": "variant-01-iterative-while",
+    "style": "Iterative while loops, temp-variable swaps, short names (`pos`)"
+   },
+   {
+    "file": "variant-02-helper-functions.cpp",
+    "name": "variant-02-helper-functions",
+    "style": "Private `siftUp()` / `siftDown()` / `swapJobs()` helpers (sift-down recursive)"
+   },
+   {
+    "file": "variant-03-for-loops.cpp",
+    "name": "variant-03-for-loops",
+    "style": "`for`-loop form for sift-up and sift-down; while-loop display"
+   },
+   {
+    "file": "variant-04-minimal-comments.cpp",
+    "name": "variant-04-minimal-comments",
+    "style": "Minimal comments, very short variable names, ternary spacing"
+   },
+   {
+    "file": "variant-05-verbose-comments.cpp",
+    "name": "variant-05-verbose-comments",
+    "style": "Detailed explanatory comments, descriptive names (`currentIndex`, `parentIndex`)"
+   },
+   {
+    "file": "variant-06-recursive-sift-up.cpp",
+    "name": "variant-06-recursive-sift-up",
+    "style": "Recursive `bubbleUp()`, iterative sift-down"
+   },
+   {
+    "file": "variant-07-recursive-both.cpp",
+    "name": "variant-07-recursive-both",
+    "style": "Recursive helpers both directions (`rise()` / `sink()`)"
+   },
+   {
+    "file": "variant-08-shift-insert.cpp",
+    "name": "variant-08-shift-insert",
+    "style": "Hole/shift method: parents shifted, value written once (no swaps)"
+   },
+   {
+    "file": "variant-09-flag-loop.cpp",
+    "name": "variant-09-flag-loop",
+    "style": "Boolean-flag-controlled loops, do-while display"
+   },
+   {
+    "file": "variant-10-step-comments.cpp",
+    "name": "variant-10-step-comments",
+    "style": "Numbered step comments inside each function"
+   },
+   {
+    "file": "variant-11-ternary-child.cpp",
+    "name": "variant-11-ternary-child",
+    "style": "Ternary smaller-child selection, `exchange()` helper"
+   },
+   {
+    "file": "variant-12-guard-style.cpp",
+    "name": "variant-12-guard-style",
+    "style": "Guard clauses, Allman brace style, explicit break conditions"
+   },
+   {
+    "file": "variant-13-child-aware.cpp",
+    "name": "variant-13-child-aware",
+    "style": "Explicit single-child (no right child) handling"
+   },
+   {
+    "file": "variant-14-percolate-names.cpp",
+    "name": "variant-14-percolate-names",
+    "style": "Textbook `percolateUp()` / `percolateDown()` naming, hole method"
+   },
+   {
+    "file": "variant-15-beginner-style.cpp",
+    "name": "variant-15-beginner-style",
+    "style": "Plain-language beginner comments"
+   }
+  ],
+  "edgeCases": [
+   {
+    "case": "deleteMin() on empty heap",
+    "result": "returns -1"
+   },
+   {
+    "case": "displayHeap() on empty heap",
+    "result": "prints 'Heap is empty.'"
+   },
+   {
+    "case": "21st insertJob() at capacity 20",
+    "result": "prints 'Heap is full.'; heap unchanged"
+   },
+   {
+    "case": "Drain 30, 10, 20",
+    "result": "returns 10, 20, 30 in order, then -1"
+   }
+  ]
+ },
+ "sourceFiles": [
+  "CS301/verification.md",
+  "CS301/README.md",
+  "CS301/CS301-Assignment2-SAMPLE-Solution.cpp",
+  "CS301/question/Assignment 2 Template.cpp",
+  "CS301/variants/README.md"
+ ],
+ "verification": "Sample and all 15 variants compiled with g++ -std=c++11 -Wall -Wextra (zero warnings) and run in both VUID branches; outputs byte-identical across variants; heap 10 16 18 28 23 35, processed 10/16, finals 7 18 12 28 23 35 (>5) and 7 18 35 28 23 (<=5); edge harness verified empty/full behaviour (verification.md).",
+ "gaps": [
+  "Dev-C++ itself was not run in the source environment (Windows IDE); code is plain standard C++ and the student must compile/run it in Dev-C++ before submitting.",
+  "Question document sample-output screenshots are images whose text was not extractable; output format follows the provided template main() exactly.",
+  "Student VUID unknown; placeholder BC123456789 retained and must be replaced.",
+  "Route slug /assignments/cs301/ inferred from hub plan; not stated in source files."
+ ]
+}

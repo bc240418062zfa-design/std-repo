@@ -1,0 +1,336 @@
+{
+ "code": "CS615",
+ "fullName": "Software Project Management",
+ "assignmentNo": 2,
+ "semester": "Fall 2026",
+ "marks": 20,
+ "dueDate": "2026-12-31",
+ "dueDateDisplay": "31-12-2026",
+ "route": "/assignments/cs615-assignment-2-fall-2026/",
+ "subtitle": "Selecting the most appropriate SDLC model for MediCare Solutions",
+ "sampleNotice": "Sample solution for learning only — not for exact copying. Identical or copied LMS submissions can receive zero marks. Replace every placeholder with your own details and rewrite explanations in your own words before submitting.",
+ "questionSections": [
+  {
+   "title": "Scenario",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "MediCare Solutions is a software development company that has traditionally developed large-scale healthcare information systems for hospitals. Due to the sensitive nature of medical records and strict regulatory requirements, the company has primarily used a documentation-heavy and sequential development approach (similar to the Waterfall Model) to ensure that every requirement is carefully documented and approved before development begins."
+    },
+    {
+     "type": "para",
+     "text": "Recently, the company secured a contract to develop a web-based Online Healthcare Management System for private clinics. The client wants to launch the system as soon as possible, initially offering essential features such as patient registration, appointment scheduling, and medical record management. In later releases, the company plans to introduce additional features, including online payments, laboratory integration, and automated patient notifications, based on feedback from doctors and patients."
+    },
+    {
+     "type": "para",
+     "text": "During the project planning meeting, developers and project managers expressed concerns that following the traditional sequential development approach would delay the product launch and make it difficult to accommodate changing customer needs. They proposed adopting a development approach that allows the team to deliver an initial working version and gradually enhance the system through multiple functional releases while maintaining proper planning and quality control."
+    }
+   ]
+  },
+  {
+   "title": "Question",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Identify the most appropriate SDLC life cycle model for this project. Justify your selection by explaining how its development approach addresses the organization's requirements for early product delivery, gradual feature enhancement, and incorporation of customer feedback."
+    },
+    {
+     "type": "para",
+     "text": "Assignment covers contents till Lecture 26. Submit only an MS Word document on the CS615 Assignments interface at VULMS; any other format is graded zero."
+    }
+   ]
+  }
+ ],
+ "solutionSections": [
+  {
+   "title": "1. Introduction and Selected Model",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "The most appropriate Software Development Life Cycle (SDLC) model for the Online Healthcare Management System is the Incremental Model."
+    },
+    {
+     "type": "para",
+     "text": "In the Incremental Model, the complete system is divided into a series of functional increments. The first increment delivers a working core product containing the essential features. Each later increment is planned, designed, built, tested and released as an addition to the working system, until the full product is complete. Every increment follows disciplined life-cycle activities - requirements, design, implementation, testing and deployment - but the scope of each increment is deliberately limited so that a usable release reaches the customer early and repeatedly."
+    },
+    {
+     "type": "para",
+     "text": "This model matches the MediCare Solutions situation directly. The client wants an early launch with essential features only: patient registration, appointment scheduling and medical record management. The remaining features - online payments, laboratory integration and automated patient notifications - are already identified as later releases whose exact form should be shaped by feedback from doctors and patients. At the same time, medical records are sensitive and regulated, so the company cannot abandon planning, documentation and quality control. The Incremental Model is designed for exactly this combination: early delivery of a core system, planned gradual enhancement, feedback after every release, and disciplined control within every increment."
+    }
+   ]
+  },
+  {
+   "title": "2. How the Incremental Model Works for This Project",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "The project begins with overall planning: the full requirement set is studied, the system architecture is designed so that future modules can be added without rebuilding the core, and the features are prioritised into increments. Release 1 contains the essential core. After its release, doctors and patients use the real system, and their feedback is collected before the next increment is finalised. Each subsequent increment then adds one coherent group of functionality, is regression-tested against the existing system, and is released as a new working version."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Overall planning & architecture",
+      "Increment 1 - Core release",
+      "Increment 2 - Enhancement",
+      "Increment 3 - Enhancement"
+     ],
+     "rows": [
+      [
+       "Full requirements, prioritisation, release plan",
+       "Registration + Scheduling + Medical records -> Launch + feedback",
+       "Online payments + Laboratory integration -> Release + feedback",
+       "Automated notifications + refinements -> Complete system"
+      ]
+     ]
+    },
+    {
+     "type": "para",
+     "text": "A suitable release plan is:"
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Release",
+      "Features delivered",
+      "Purpose / feedback used"
+     ],
+     "rows": [
+      [
+       "Release 1 - Core system",
+       "Patient registration, appointment scheduling, medical record management, user roles and access control",
+       "Earliest possible launch; clinics start working digitally; first real feedback from doctors and patients"
+      ],
+      [
+       "Release 2 - Transactions and integration",
+       "Online payments, laboratory integration (test requests and results)",
+       "Added after core workflows are stable; payment and lab workflows refined using Release 1 feedback"
+      ],
+      [
+       "Release 3 - Communication and refinement",
+       "Automated patient notifications (appointment reminders, result alerts), reporting and usability improvements",
+       "Notification rules and timing tuned from actual appointment behaviour observed in earlier releases"
+      ]
+     ]
+    },
+    {
+     "type": "para",
+     "text": "Within every increment the team still performs requirements confirmation, design, coding, unit and system testing, user acceptance and deployment. Planning and quality control are therefore maintained - they are applied repeatedly to smaller, well-defined scopes instead of once to the entire system. Because each increment is smaller, defects are found earlier, estimates become more accurate after the first release, and management can measure progress by working software rather than by documents alone."
+    }
+   ]
+  },
+  {
+   "title": "3. Justification Against the Three Requirements",
+   "blocks": [
+    {
+     "type": "table",
+     "headers": [
+      "Requirement in the scenario",
+      "How the Incremental Model addresses it"
+     ],
+     "rows": [
+      [
+       "Early product delivery - launch as soon as possible with essential features",
+       "Only the core features are built first, so a working system is released after the first increment instead of after the whole project. Clinics begin registering patients, scheduling appointments and managing records while later features are still under development."
+      ],
+      [
+       "Gradual feature enhancement - payments, lab integration and notifications in later releases",
+       "Enhancement is the defining mechanism of the model: each planned increment adds a functional group to the already-working system. The product grows release by release without a risky single big-bang launch."
+      ],
+      [
+       "Incorporation of customer feedback - later features based on doctor and patient feedback",
+       "Feedback is collected from real use after every release and is fed into the requirements and design of the next increment. If doctors find scheduling awkward or patients miss appointments, the notification increment can be shaped by that evidence rather than by guesswork."
+      ],
+      [
+       "Proper planning and quality control - sensitive records and strict regulation",
+       "Overall architecture, increment planning, documentation and testing are retained. Each increment is verified and validated before release, including access control and record-integrity checks, so regulatory discipline is preserved in smaller, controllable steps."
+      ]
+     ]
+    },
+    {
+     "type": "para",
+     "text": "Early delivery also reduces project risk. The highest-risk and most essential functions - registration, scheduling and records - are delivered and proven first. If a later feature proves difficult, for example laboratory integration with external systems, the core product is already in productive use and the delay affects only that increment, not the entire launch. The client sees value early, which protects the contract and builds confidence for the remaining releases."
+    }
+   ]
+  },
+  {
+   "title": "4. Why the Other Models Are Less Suitable",
+   "blocks": [
+    {
+     "type": "table",
+     "headers": [
+      "Model",
+      "Why it does not fit this project as well"
+     ],
+     "rows": [
+      [
+       "Waterfall Model",
+       "All requirements must be fixed and every phase completed before a working product appears. Launch would wait for payments, lab integration and notifications as well, and feedback-driven change after development begins is difficult and expensive. This is precisely the delay the team wants to avoid."
+      ],
+      [
+       "V-Model",
+       "A disciplined extension of Waterfall with testing planned against each development phase. It improves verification for regulated systems but remains sequential: no early working release and little room to reshape later features from user feedback."
+      ],
+      [
+       "Prototype Model",
+       "Useful when requirements are unclear and a mock-up is needed to discover them. Here the essential features are already known; a throwaway or evolutionary prototype alone does not provide the planned multi-release delivery and quality control a medical-record system needs."
+      ],
+      [
+       "Spiral Model",
+       "Risk-driven cycles suit very large, high-risk projects, but its heavy risk-analysis and documentation overhead is excessive for a clinic system whose requirements are largely understood and whose priority is early launch."
+      ],
+      [
+       "Rapid Application Development (RAD)",
+       "Fast component-based construction suits small, low-risk business systems with committed users. For sensitive medical records under strict regulation, RAD's speed-first approach weakens the planning, documentation and control this company must retain."
+      ],
+      [
+       "Agile / Scrum (pure form)",
+       "Agile delivers in short iterations and welcomes feedback, so it is the closest alternative. However, its light documentation, continuously changing backlog and limited upfront architecture fit less well with fixed-contract planning, regulatory audit needs and the company's documentation-heavy quality culture. The scenario asks for planned functional releases with proper planning and quality control, which the Incremental Model provides while still releasing early and often."
+      ]
+     ]
+    },
+    {
+     "type": "para",
+     "text": "The Incremental Model can still borrow sensible practices from Agile, such as short internal iterations and frequent demonstrations, but the governing life cycle remains incremental: planned releases of increasing functionality, each fully tested before delivery."
+    }
+   ]
+  },
+  {
+   "title": "5. Risks, Controls and Conclusion",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      "Architecture must be designed upfront for growth, so payments, laboratory integration and notifications attach to the core without redesign; interfaces between modules should be defined in Release 1 planning.",
+      "Every increment needs regression testing, because new features must not break registration, scheduling or record management already in clinical use.",
+      "Medical-record privacy, role-based access, audit trails and data backup must be present from Release 1, not postponed to a later increment, because real patient data enters the system at first launch.",
+      "Feedback must be managed through change control: doctor and patient suggestions are prioritised into planned increments instead of destabilising the current release.",
+      "Integration risk (laboratory systems, payment gateways) should be prototyped or technically spiked early, even though the features ship in later increments."
+     ]
+    },
+    {
+     "type": "para",
+     "text": "In conclusion, the Incremental Model is the most appropriate SDLC model for MediCare Solutions' Online Healthcare Management System. It delivers a working core system early, enhances it gradually through planned functional releases, incorporates doctor and patient feedback after every release, and preserves the planning, documentation and quality control that sensitive medical records demand. It removes the launch delay and change resistance of the traditional Waterfall approach without giving up the discipline that healthcare software requires."
+    }
+   ]
+  }
+ ],
+ "keyAnswers": {
+  "selectedModel": "Incremental Model",
+  "oneLineJustification": "Planned functional increments deliver the essential core early, add payments/lab/notifications in later releases shaped by doctor/patient feedback, and retain planning and quality control in every increment.",
+  "releasePlan": [
+   "Release 1: patient registration, appointment scheduling, medical record management",
+   "Release 2: online payments, laboratory integration",
+   "Release 3: automated patient notifications and refinements"
+  ]
+ },
+ "checklist": [
+  "Replace [Your Full Name] and [Your Student ID] placeholders with your own details.",
+  "Rewrite the justification in your own words; an identical copy receives zero marks.",
+  "Name the Incremental Model clearly and justify early delivery, gradual enhancement and feedback.",
+  "Include the release plan and why Waterfall/pure Agile are less suitable.",
+  "Submit only an MS Word (.doc/.docx) file before 31-12-2026."
+ ],
+ "variants": [
+  "01 Navy Academic",
+  "02 Teal Professional",
+  "03 Maroon Classic",
+  "04 Forest Formal",
+  "05 Slate Modern",
+  "06 Indigo Scholar",
+  "07 Plum Elegant",
+  "08 Crimson Bold",
+  "09 Ocean Blue",
+  "10 Olive Traditional",
+  "11 Charcoal Minimal",
+  "12 Royal Purple",
+  "13 Deep Cyan",
+  "14 Warm Brown",
+  "15 Steel Blue"
+ ],
+ "interactive": {
+  "type": "release-planner-model-quiz",
+  "releasePlanner": [
+   {
+    "release": 1,
+    "name": "Core system",
+    "features": [
+     "Patient registration",
+     "Appointment scheduling",
+     "Medical record management",
+     "User roles and access control"
+    ],
+    "feedbackGate": "Doctors and patients use the live core; collect workflow feedback"
+   },
+   {
+    "release": 2,
+    "name": "Transactions and integration",
+    "features": [
+     "Online payments",
+     "Laboratory integration"
+    ],
+    "feedbackGate": "Refine payment/lab workflows from Release 1 usage"
+   },
+   {
+    "release": 3,
+    "name": "Communication and refinement",
+    "features": [
+     "Automated patient notifications",
+     "Reporting and usability improvements"
+    ],
+    "feedbackGate": "Tune reminder timing from observed appointment behaviour"
+   }
+  ],
+  "modelComparisonQuiz": [
+   {
+    "cue": "Launch ASAP with essential features, more features in planned later releases, planning and quality control retained",
+    "answer": "Incremental Model"
+   },
+   {
+    "cue": "Every requirement documented and approved before development; one final delivery",
+    "answer": "Waterfall Model"
+   },
+   {
+    "cue": "Risk analysis drives repeated cycles on a very large, high-risk project",
+    "answer": "Spiral Model"
+   },
+   {
+    "cue": "Throwaway mock-up built mainly to discover unclear requirements",
+    "answer": "Prototype Model"
+   },
+   {
+    "cue": "Short sprints, continuously changing backlog, light documentation",
+    "answer": "Agile / Scrum"
+   }
+  ],
+  "requirementMapping": [
+   {
+    "requirement": "Early product delivery",
+    "mechanism": "Core increment released first"
+   },
+   {
+    "requirement": "Gradual feature enhancement",
+    "mechanism": "Each increment adds a functional group"
+   },
+   {
+    "requirement": "Customer feedback",
+    "mechanism": "Feedback after each release shapes the next increment"
+   },
+   {
+    "requirement": "Planning and quality control",
+    "mechanism": "Full life-cycle discipline inside every increment"
+   }
+  ]
+ },
+ "sourceFiles": [
+  "CS615/verification.md",
+  "CS615/build_cs615.py",
+  "CS615/CS615-Assignment2-SAMPLE-Solution.docx",
+  "CS615/variants/README.md"
+ ],
+ "verification": "Model-selection audit in CS615/verification.md; DOCX read-back and LibreOffice PDF render check recorded there.",
+ "gaps": [
+  "Student name/ID placeholders intentionally unfilled.",
+  "Visual check via LibreOffice rendering, not Microsoft Word itself; minor pagination differences possible."
+ ]
+}

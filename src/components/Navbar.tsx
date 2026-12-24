@@ -160,6 +160,8 @@ export const Navbar: React.FC<NavbarProps> = ({
     'datesheet-guide',
     'cs619-guide',
     'assignment-guide',
+    'assignments',
+    'assignment-studio',
     'student-offers',
     'past-papers'
   ].includes(currentPage);
@@ -186,6 +188,13 @@ export const Navbar: React.FC<NavbarProps> = ({
   ];
 
   const toolsItems = [
+    {
+      id: 'assignments',
+      href: '/assignments',
+      icon: <FileText className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />,
+      title: 'Assignment Studios',
+      desc: 'Fall 2026 Assignment 2 — build your own variant'
+    },
     {
       id: 'assignment-guide',
       href: '/vu-assignment-solution-2026',
@@ -783,6 +792,18 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <div className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500 px-2 pb-1">
                     Tools &amp; Guides
                   </div>
+
+                  <a
+                    href="/assignments"
+                    onClick={(e) => handleNavClick('assignments', e)}
+                    aria-current={(currentPage === 'assignments' || currentPage === 'assignment-studio') ? 'page' : undefined}
+                    className={`w-full min-h-[44px] px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-3 ${
+                      currentPage === 'assignments' || currentPage === 'assignment-studio' ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]' : 'text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    <FileText className="w-4 h-4 text-emerald-700 shrink-0" />
+                    <span>Assignment Studios</span>
+                  </a>
 
                   <a
                     href="/simulator"

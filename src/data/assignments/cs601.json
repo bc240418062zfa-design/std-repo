@@ -1,0 +1,387 @@
+{
+ "code": "CS601",
+ "fullName": "Data Communication",
+ "assignmentNo": 2,
+ "semester": "Fall 2026",
+ "marks": 15,
+ "dueDate": "28-Dec-2026",
+ "route": "/assignments/cs601-assignment-2-fall-2026/",
+ "subtitle": "Hamming distance, types of waves, radio waves, micro waves",
+ "sampleNotice": "SAMPLE NOTICE — PLEASE CUSTOMIZE BEFORE SUBMITTING: This is a sample solution prepared for learning and guidance. Rewrite it in your own words, add your own name and student ID, and change the presentation before submitting. Submitting this file exactly as it is, or copying another student's identical submission, can result in zero marks under the assignment instructions.",
+ "questionSections": [
+  {
+   "title": "Assignment Question (as given)",
+   "bodyMarkdown": "Objectives: The objectives of this assignment is to enhance the learning capabilities of students about: 1. Hamming distance  2. Types of waves  3. Radio waves  4. Micro waves",
+   "tables": []
+  },
+  {
+   "title": "Question No. 1 (10 Marks)",
+   "bodyMarkdown": "Different radio waves have different ranges to propagate. Following table has the characteristics mentioned in first 2 columns. You are required to select the correct corresponding wave type from given list.\n\nList  =  AM, PM, Bluetooth, FM, Wi-Fi",
+   "tables": [
+    {
+     "headers": [
+      "Wave",
+      "Range",
+      "Correct choice"
+     ],
+     "rows": [
+      [
+       "Ground wave (low frequency)",
+       "Large area",
+       ""
+      ],
+      [
+       "Line-of-sight (higher frequency)",
+       "Medium area (city and surroundings)",
+       ""
+      ],
+      [
+       "Phase-modulated carrier (\"changes in time\")",
+       "Very small area, short-range high-precision",
+       ""
+      ],
+      [
+       "Short-range wireless (microwave)",
+       "~30-100 meters",
+       ""
+      ],
+      [
+       "Short-range wireless (microwave)",
+       "~10 meters",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Question No. 2 (5 Marks)",
+   "bodyMarkdown": "A communication system uses the valid codeword 11110. The receiver receives the data word 00101, which may contain errors. Write down the XOR method and calculate the Hamming distance between the valid codeword and the received word.",
+   "tables": []
+  }
+ ],
+ "solutionSections": [
+  {
+   "title": "1. Introduction and Background Theory",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Radio waves and microwaves are both electromagnetic waves; what separates them in practice is frequency. Lower-frequency radio waves can follow the surface of the Earth as ground waves and therefore cover large areas. Higher-frequency waves travel mainly in straight lines (line-of-sight propagation), so their coverage is limited by the horizon and by obstacles. Microwaves, at still higher frequencies (gigahertz range), are used for short-range wireless links measured in metres rather than kilometres. Modulation describes how information is placed on a carrier wave: AM (Amplitude Modulation) varies the carrier amplitude, FM (Frequency Modulation) varies the carrier frequency, and PM (Phase Modulation) varies the carrier phase. For error detection, the Hamming distance between two codewords of equal length is the number of bit positions in which they differ; it is found by applying the XOR (exclusive OR) operation bit by bit and counting the 1s in the result."
+    }
+   ]
+  },
+  {
+   "title": "2. Question No. 1 — Matching Wave Types to Propagation and Range (10 Marks)",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Completed table (each choice from the list AM, PM, Bluetooth, FM, Wi-Fi is used exactly once):"
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Wave",
+      "Range",
+      "Correct choice"
+     ],
+     "rows": [
+      [
+       "Ground wave (low frequency)",
+       "Large area",
+       "AM"
+      ],
+      [
+       "Line-of-sight (higher frequency)",
+       "Medium area (city and surroundings)",
+       "FM"
+      ],
+      [
+       "Phase-modulated carrier (\"changes in time\")",
+       "Very small area, short-range high-precision",
+       "PM"
+      ],
+      [
+       "Short-range wireless (microwave)",
+       "~30-100 meters",
+       "Wi-Fi"
+      ],
+      [
+       "Short-range wireless (microwave)",
+       "~10 meters",
+       "Bluetooth"
+      ]
+     ]
+    },
+    {
+     "type": "para",
+     "text": "Justification"
+    },
+    {
+     "type": "para",
+     "text": "AM (Amplitude Modulation): AM radio works at comparatively low frequencies (medium-wave band, roughly 535-1605 kHz). At these frequencies the wave travels as a ground wave: it follows the curvature of the Earth instead of travelling only in a straight line, so one transmitter can cover a large area. This is why AM stations are received over long distances, especially compared with higher-frequency services."
+    },
+    {
+     "type": "para",
+     "text": "Why the others do not fit: FM and the two microwave services use much higher frequencies that do not follow the Earth's surface in this way, and PM is identified in this question by its phase/timing characteristic, not by large-area ground-wave coverage."
+    },
+    {
+     "type": "para",
+     "text": "FM (Frequency Modulation): FM radio works at much higher frequencies (about 88-108 MHz, in the VHF - Very High Frequency - range). Waves at these frequencies travel mainly in a straight line, i.e. line-of-sight propagation, and are blocked or weakened by the Earth's curvature and obstacles. The practical result is a medium coverage area - a city and its surroundings - which matches this row exactly."
+    },
+    {
+     "type": "para",
+     "text": "Why the others do not fit: AM covers a larger area by ground wave; Wi-Fi and Bluetooth are microwave services measured in tens of metres, not a whole city; PM is matched by the phase/timing cue."
+    },
+    {
+     "type": "para",
+     "text": "PM (Phase Modulation): PM carries information by shifting the phase of the carrier wave in step with the signal - in the words of the question, the carrier \"changes in time\". Because the information lies in the precise timing/phase position of the wave, phase measurement is naturally linked with short-range, high-precision use, where the receiver must detect small phase (timing) changes accurately over a very small area. Within the given list, PM is the only choice defined by this phase/timing characteristic."
+    },
+    {
+     "type": "para",
+     "text": "Why the others do not fit: AM is defined by large-area ground-wave coverage, FM by line-of-sight city coverage, and Wi-Fi/Bluetooth by their microwave ranges of about 30-100 m and about 10 m; none of those four is described by a phase/timing cue, so none of them fits this row."
+    },
+    {
+     "type": "para",
+     "text": "Wi-Fi: Wi-Fi is a short-range wireless technology using microwave frequencies (2.4 GHz and 5 GHz bands). Microwaves travel in straight lines and lose strength quickly, so Wi-Fi is designed for a local area - typically about 30-100 meters depending on walls, obstacles and whether it is indoors or outdoors. That range is exactly the one stated in this row."
+    },
+    {
+     "type": "para",
+     "text": "Why the others do not fit: Bluetooth is also microwave-based but is designed for a much smaller personal area (about 10 m); AM/FM are broadcast radio covering large/medium areas, not a local network range."
+    },
+    {
+     "type": "para",
+     "text": "Bluetooth: Bluetooth is also a short-range wireless microwave technology (2.4 GHz), but it is designed for a personal area network - connecting nearby devices such as a phone and a headset. Its typical range is about 10 meters, which is the smallest range in the table and matches this row."
+    },
+    {
+     "type": "para",
+     "text": "Why the others do not fit: Wi-Fi reaches further (about 30-100 m) because it serves a local area network; AM and FM broadcast over far larger areas; PM is matched by the phase/timing cue."
+    }
+   ]
+  },
+  {
+   "title": "3. Question No. 2 — XOR Method and Hamming Distance (5 Marks)",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "Method: Write the valid codeword and the received word one above the other, aligned bit by bit. Apply XOR to each pair of bits (XOR gives 1 when the two bits are different and 0 when they are the same: 0 XOR 0 = 0, 1 XOR 1 = 0, 0 XOR 1 = 1, 1 XOR 0 = 1). The Hamming distance is the number of 1s in the XOR result, because each 1 marks a position where the two words differ."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Bit position",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "rows": [
+      [
+       "Valid codeword",
+       "1",
+       "1",
+       "1",
+       "1",
+       "0"
+      ],
+      [
+       "Received word",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1"
+      ],
+      [
+       "XOR",
+       "1",
+       "1",
+       "0",
+       "1",
+       "1"
+      ]
+     ]
+    },
+    {
+     "type": "code",
+     "text": "Valid codeword: 11110\nReceived word:  00101\nXOR:            11011"
+    },
+    {
+     "type": "para",
+     "text": "Hamming distance = 4  (the XOR result 11011 contains four 1s)"
+    },
+    {
+     "type": "para",
+     "text": "Meaning: The received word differs from the valid codeword in 4 bit positions (positions 1, 2, 4 and 5; only position 3 is the same). A Hamming distance greater than zero means the received word is not the valid codeword, so an error is detected: the data was changed during transmission. The distance tells us how many bit positions differ; by itself it detects the error but does not say which original valid codeword was sent."
+    }
+   ]
+  },
+  {
+   "title": "4. Conclusion",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "In Question 1, propagation behaviour and range identify each wave type uniquely: AM for large-area ground-wave coverage, FM for medium-area line-of-sight coverage, PM for the phase/timing (\"changes in time\") short-range high-precision row, Wi-Fi for microwave coverage of about 30-100 meters, and Bluetooth for microwave coverage of about 10 meters. In Question 2, XOR of the valid codeword 11110 and the received word 00101 gives 11011, which contains four 1s, so the Hamming distance is 4 and an error in the received word is detected."
+    },
+    {
+     "type": "para",
+     "text": "Integrity note: This sample was prepared as a study aid. The submitted assignment should be written in the student's own words and presentation."
+    }
+   ]
+  }
+ ],
+ "keyAnswers": {
+  "q1Matching": [
+   {
+    "wave": "Ground wave (low frequency)",
+    "range": "Large area",
+    "correctChoice": "AM"
+   },
+   {
+    "wave": "Line-of-sight (higher frequency)",
+    "range": "Medium area (city and surroundings)",
+    "correctChoice": "FM"
+   },
+   {
+    "wave": "Phase-modulated carrier (\"changes in time\")",
+    "range": "Very small area, short-range high-precision",
+    "correctChoice": "PM"
+   },
+   {
+    "wave": "Short-range wireless (microwave)",
+    "range": "~30-100 meters",
+    "correctChoice": "Wi-Fi"
+   },
+   {
+    "wave": "Short-range wireless (microwave)",
+    "range": "~10 meters",
+    "correctChoice": "Bluetooth"
+   }
+  ],
+  "q1ChoicesInTableOrder": [
+   "AM",
+   "FM",
+   "PM",
+   "Wi-Fi",
+   "Bluetooth"
+  ],
+  "q2": {
+   "validCodeword": "11110",
+   "receivedWord": "00101",
+   "xor": "11011",
+   "hammingDistance": 4,
+   "differingPositions": [
+    1,
+    2,
+    4,
+    5
+   ]
+  }
+ },
+ "checklist": [
+  "Replace [Your Name] and [Your Student ID] placeholders",
+  "Rewrite the sample in your own words and change the presentation — identical submission can result in zero marks",
+  "Q1: each choice from AM, PM, Bluetooth, FM, Wi-Fi used exactly once",
+  "Q1 justifications given for all five rows, with full forms AM (Amplitude Modulation), FM (Frequency Modulation), PM (Phase Modulation)",
+  "Q2: XOR method written bit by bit, 11110 XOR 00101 = 11011",
+  "Hamming distance = 4 stated, with differing positions 1, 2, 4 and 5"
+ ],
+ "variants": [
+  "CS601-Assignment2-SAMPLE-Variant-01-Navy-Classic.docx",
+  "CS601-Assignment2-SAMPLE-Variant-02-Teal-Modern.docx",
+  "CS601-Assignment2-SAMPLE-Variant-03-Maroon-Academic.docx",
+  "CS601-Assignment2-SAMPLE-Variant-04-Slate-Minimal.docx",
+  "CS601-Assignment2-SAMPLE-Variant-05-Emerald-Fresh.docx",
+  "CS601-Assignment2-SAMPLE-Variant-06-Indigo-Formal.docx",
+  "CS601-Assignment2-SAMPLE-Variant-07-Amber-Warm.docx",
+  "CS601-Assignment2-SAMPLE-Variant-08-Charcoal-Serif.docx",
+  "CS601-Assignment2-SAMPLE-Variant-09-Blue-Compact.docx",
+  "CS601-Assignment2-SAMPLE-Variant-10-Purple-Elegant.docx",
+  "CS601-Assignment2-SAMPLE-Variant-11-Forest-Traditional.docx",
+  "CS601-Assignment2-SAMPLE-Variant-12-Rose-Soft.docx",
+  "CS601-Assignment2-SAMPLE-Variant-13-Ocean-Deep.docx",
+  "CS601-Assignment2-SAMPLE-Variant-14-Graphite-Clean.docx",
+  "CS601-Assignment2-SAMPLE-Variant-15-Crimson-Bold.docx"
+ ],
+ "interactive": {
+  "type": "wave-matching-and-xor",
+  "matching": [
+   {
+    "wave": "Ground wave (low frequency)",
+    "range": "Large area",
+    "correctChoice": "AM"
+   },
+   {
+    "wave": "Line-of-sight (higher frequency)",
+    "range": "Medium area (city and surroundings)",
+    "correctChoice": "FM"
+   },
+   {
+    "wave": "Phase-modulated carrier (\"changes in time\")",
+    "range": "Very small area, short-range high-precision",
+    "correctChoice": "PM"
+   },
+   {
+    "wave": "Short-range wireless (microwave)",
+    "range": "~30-100 meters",
+    "correctChoice": "Wi-Fi"
+   },
+   {
+    "wave": "Short-range wireless (microwave)",
+    "range": "~10 meters",
+    "correctChoice": "Bluetooth"
+   }
+  ],
+  "choices": [
+   "AM",
+   "PM",
+   "Bluetooth",
+   "FM",
+   "Wi-Fi"
+  ],
+  "xor": {
+   "validCodeword": "11110",
+   "receivedWord": "00101",
+   "result": "11011",
+   "bits": [
+    {
+     "position": 1,
+     "valid": "1",
+     "received": "0",
+     "xor": "1"
+    },
+    {
+     "position": 2,
+     "valid": "1",
+     "received": "0",
+     "xor": "1"
+    },
+    {
+     "position": 3,
+     "valid": "1",
+     "received": "1",
+     "xor": "0"
+    },
+    {
+     "position": 4,
+     "valid": "1",
+     "received": "0",
+     "xor": "1"
+    },
+    {
+     "position": 5,
+     "valid": "0",
+     "received": "1",
+     "xor": "1"
+    }
+   ],
+   "hammingDistance": 4,
+   "differingPositions": [
+    1,
+    2,
+    4,
+    5
+   ]
+  }
+ }
+}

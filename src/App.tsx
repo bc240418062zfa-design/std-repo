@@ -12,6 +12,7 @@ import { ContinueStrip } from './components/Retention';
 import { trackDownloadClick, trackYoutubeClick, trackSearchNoResults } from './utils/analytics';
 import { PwaInstallPill } from './components/PwaInstallPill';
 import { DEMO_EXAM_SUBJECT_CODES } from './components/demo-exam/subjectCodes';
+import { ASSIGNMENT_STUDIO_SLUGS, getAssignmentStudio } from './data/assignments/meta';
 import { recordRecentView } from './utils/recentlyViewed';
 import { BreadcrumbBar, BreadcrumbItem } from './components/BreadcrumbBar';
 import { Hero } from './components/Hero';
@@ -51,6 +52,8 @@ const VUGPACalculatorPage = lazy(() => import('./pages/VUGPACalculatorPage').the
 const VUDatesheetGuidePage = lazy(() => import('./pages/VUDatesheetGuidePage').then((m) => ({ default: m.VUDatesheetGuidePage })));
 const VUCS619GuidePage = lazy(() => import('./pages/VUCS619GuidePage').then((m) => ({ default: m.VUCS619GuidePage })));
 const VUAssignmentGuidePage = lazy(() => import('./pages/VUAssignmentGuidePage').then((m) => ({ default: m.VUAssignmentGuidePage })));
+const AssignmentsHubPage = lazy(() => import('./pages/AssignmentsHubPage').then((m) => ({ default: m.AssignmentsHubPage })));
+const AssignmentStudioPage = lazy(() => import('./pages/AssignmentStudioPage').then((m) => ({ default: m.AssignmentStudioPage })));
 const PastPapersPage = lazy(() => import('./pages/PastPapersPage').then((m) => ({ default: m.PastPapersPage })));
 const StudentOffersPage = lazy(() => import('./pages/StudentOffersPage').then((m) => ({ default: m.StudentOffersPage })));
 const MidtermReviewsPage = lazy(() => import('./pages/MidtermReviewsPage').then((m) => ({ default: m.MidtermReviewsPage })));
@@ -137,7 +140,9 @@ export type AppPage =
   | 'gpa-calculator' 
   | 'datesheet-guide' 
   | 'cs619-guide' 
-  | 'assignment-guide' 
+  | 'assignment-guide'
+  | 'assignments'
+  | 'assignment-studio'
   | 'past-papers'
   | 'student-offers'
   | 'midterm-reviews'
@@ -172,6 +177,9 @@ const pagePathMap: Record<AppPage, string> = {
   'datesheet-guide': '/datesheet-guide',
   'cs619-guide': '/cs619-guide',
   'assignment-guide': '/vu-assignment-solution-2026',
+  assignments: '/assignments',
+  // Fallback only — studio navigation always passes /assignments/<slug>.
+  'assignment-studio': '/assignments',
   'past-papers': '/past-papers',
   'student-offers': '/student-offers',
   'midterm-reviews': '/midterm-reviews',
@@ -217,11 +225,16 @@ function getPageFromPath(): AppPage {
   if (pathname === '/gpa-calculator' || pathname === '/cgpa-calculator' || pathname === '/gpa') return 'gpa-calculator';
   if (pathname === '/datesheet-guide' || pathname === '/datesheet' || pathname === '/datesheet-maker') return 'datesheet-guide';
   if (pathname === '/cs619-guide' || pathname === '/cs619' || pathname === '/fyp') return 'cs619-guide';
+  if (pathname === '/assignments') return 'assignments';
+  if (pathname.startsWith('/assignments/')) {
+    // Validated against the studio slug set, like /courses/<code>:
+    // an unknown slug is a genuine 404, never the hub under a wrong URL.
+    return getAssignmentSlugFromPath() ? 'assignment-studio' : 'not-found';
+  }
   if (
     pathname === '/vu-assignment-solution-2026' ||
     pathname === '/assignment-solutions-2026' ||
     pathname === '/assignment-guide' ||
-    pathname === '/assignments' ||
     pathname === '/gdb'
   ) return 'assignment-guide';
   if (
@@ -277,7 +290,8 @@ function getPageFromPath(): AppPage {
   if (hash === '#gpa' || hash === '#gpa-calculator') return 'gpa-calculator';
   if (hash === '#datesheet' || hash === '#datesheet-guide') return 'datesheet-guide';
   if (hash === '#cs619' || hash === '#cs619-guide') return 'cs619-guide';
-  if (hash === '#assignments' || hash === '#assignment-guide' || hash === '#assignment-2026') return 'assignment-guide';
+  if (hash === '#assignments') return 'assignments';
+  if (hash === '#assignment-guide' || hash === '#assignment-2026') return 'assignment-guide';
   if (hash === '#past-papers' || hash === '#pastpapers') return 'past-papers';
   if (hash === '#mcqs' || hash === '#mcq' || hash === '#quiz') return 'mcqs';
   if (hash === '#subjective' || hash === '#subjective-prep') return 'subjective';
@@ -361,6 +375,15 @@ function getStudyGuideCodeFromPath(): string | null {
   return parts[1].toUpperCase();
 }
 
+/** Valid studio slug from /assignments/<slug>, else null. */
+function getAssignmentSlugFromPath(): string | null {
+  if (typeof window === 'undefined') return null;
+  const pathname = window.location.pathname.toLowerCase().replace(/\/$/, '') || '/';
+  const parts = pathname.split('/').filter(Boolean);
+  if (parts.length !== 2 || parts[0] !== 'assignments') return null;
+  return ASSIGNMENT_STUDIO_SLUGS.has(parts[1]) ? parts[1] : null;
+}
+
 export default function App() {
   const { total: reviewsTotal } = useReviewsCount();
   useScrollReveal();
@@ -400,6 +423,9 @@ export default function App() {
   );
   const [selectedCourseCode, setSelectedCourseCode] = useState<string | null>(() =>
     typeof window !== 'undefined' ? getCourseCodeFromPath() : null
+  );
+  const [selectedAssignmentSlug, setSelectedAssignmentSlug] = useState<string | null>(() =>
+    typeof window !== 'undefined' ? getAssignmentSlugFromPath() : null
   );
   // Timestamp of the last client-side navigation — guide pages fire their
   // GA4 page_view only for SPA navigations (see studyGuideSeo.ts).
@@ -512,6 +538,7 @@ export default function App() {
       setSelectedDocSlug(extractDocSlugFromPath(nextPath));
       setSelectedMidtermSlug(extractMidtermSlugFromPath(nextPath));
       setSelectedStudyGuideCode(getStudyGuideCodeFromPath());
+      setSelectedAssignmentSlug(getAssignmentSlugFromPath());
       // Back/forward to /courses/<code> restores the dedicated course
       // page (never the filtered homepage). The prerendered canonical
       // is lowercase, so /courses/CS201/ is corrected in place.
@@ -641,6 +668,9 @@ export default function App() {
     }
     if (page !== 'course') {
       setSelectedCourseCode(null);
+    }
+    if (page !== 'assignment-studio') {
+      setSelectedAssignmentSlug(null);
     }
     if (page === 'home' && !customPath) {
       // Plain home navigation drops any course-library filter, so the
@@ -823,6 +853,26 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenAssignment = (slug: string) => {
+    const clean = slug.replace(/^\/?assignments\//i, '').replace(/\/+$/g, '').toLowerCase();
+    if (!ASSIGNMENT_STUDIO_SLUGS.has(clean)) return;
+    setSelectedAssignmentSlug(clean);
+    setCurrentPage('assignment-studio');
+    const targetPath = `/assignments/${clean}`;
+    setCurrentPathname(targetPath);
+    setLastSpaNavAt(Date.now());
+    if (`${window.location.pathname}${window.location.search}` !== targetPath) {
+      window.history.pushState(null, '', targetPath);
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    setTimeout(() => {
+      const heading = document.querySelector<HTMLElement>('main h1, h1');
+      if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
+    }, 60);
+  };
+
+  const handleNavigateAssignmentsHub = () => handleNavigate('assignments');
+
   // The doc entry lookup needs the catalog chunk (docSlug imports it
   // statically), so it loads lazily and only for /doc/ routes — the
   // viewer itself is a lazy page, so the chunk arrives with it.
@@ -895,6 +945,7 @@ export default function App() {
           selectedMidtermEntry: activeMidtermEntry,
           selectedCourseCode:
             currentPage === 'course' ? selectedCourseCode || '' : filters.course,
+          selectedAssignmentSlug,
           activeFilterType: filters.type,
           pathnameOverride: currentPathname,
           courses,
@@ -918,6 +969,7 @@ export default function App() {
     selectedSubjectiveSetId,
     selectedDocSlug,
     selectedCourseCode,
+    selectedAssignmentSlug,
     activeDocEntry,
     activeMidtermEntry,
     resources
@@ -1451,6 +1503,29 @@ export default function App() {
       };
     }
 
+    if (currentPage === 'assignments') {
+      return {
+        items: [homeCrumb, { label: 'Assignment Studios' }],
+        actionLabel: 'Back to Library',
+        actionHref: '/',
+        onAction: () => handleNavigate('home')
+      };
+    }
+
+    if (currentPage === 'assignment-studio' && selectedAssignmentSlug) {
+      const studio = getAssignmentStudio(selectedAssignmentSlug);
+      return {
+        items: [
+          homeCrumb,
+          { label: 'Assignment Studios', href: '/assignments', onClick: () => handleNavigate('assignments') },
+          { label: studio ? `${studio.code} Assignment 2` : 'Assignment Studio' }
+        ],
+        actionLabel: 'All Assignment Studios',
+        actionHref: '/assignments',
+        onAction: () => handleNavigate('assignments')
+      };
+    }
+
     if (currentPage === 'assignment-guide') {
       return {
         items: [
@@ -1614,6 +1689,7 @@ export default function App() {
     selectedSubjectiveSetId,
     selectedStudyGuideCode,
     selectedCourseCode,
+    selectedAssignmentSlug,
     activeDocEntry,
     activeMidtermEntry
   ]);
@@ -1669,7 +1745,7 @@ export default function App() {
         )}
 
         <motion.div
-          key={`${currentPage}-${selectedCourseCode || selectedDocSlug || selectedMidtermSlug || selectedMcqSetId || selectedSubjectiveSetId || 'hub'}`}
+          key={`${currentPage}-${selectedAssignmentSlug || selectedCourseCode || selectedDocSlug || selectedMidtermSlug || selectedMcqSetId || selectedSubjectiveSetId || 'hub'}`}
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
@@ -2772,6 +2848,20 @@ export default function App() {
           />
         )}
 
+        {/* Page: Assignment Studios hub (/assignments) */}
+        {currentPage === 'assignments' && (
+          <AssignmentsHubPage onOpenAssignment={handleOpenAssignment} />
+        )}
+
+        {/* Page: Assignment Studio (/assignments/<slug>) */}
+        {currentPage === 'assignment-studio' && selectedAssignmentSlug && (
+          <AssignmentStudioPage
+            slug={selectedAssignmentSlug}
+            onOpenAssignment={handleOpenAssignment}
+            onNavigateHub={handleNavigateAssignmentsHub}
+          />
+        )}
+
         {/* Page: Solved Past Papers (Moaaz & Waqar Siddhu Archives) */}
         {currentPage === 'past-papers' && (
           <PastPapersPage
@@ -3154,6 +3244,18 @@ export default function App() {
                       className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
                     >
                       VU Assignment Solution 2026
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/assignments"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavigate('assignments');
+                      }}
+                      className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
+                    >
+                      Assignment Studios — Fall 2026
                     </a>
                   </li>
                   <li>
