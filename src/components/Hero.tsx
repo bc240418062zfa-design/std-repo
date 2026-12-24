@@ -30,6 +30,7 @@ import {
 } from './MotionPrimitives';
 import { CelestialStarfield, CelestialOrbitalRings } from './CelestialBackdrop';
 import { BASE_REVIEWS_SUBJECTS, useReviewsCount } from '../utils/reviewsApi';
+import { ASSIGNMENT_STUDIOS } from '../data/assignments/meta';
 
 interface HeroProps {
   query: string;
@@ -54,6 +55,18 @@ const ROTATING_HINTS = [
   'Try "MTH101 handouts" or "ENG201"...',
   'Press "/" to jump to instant search...'
 ];
+
+/** Seasonal Assignment Studios strip: shown until the last studio's due
+ *  date plus VU's 24-hour grace day has passed, then it removes itself. */
+const ASSIGNMENT_SEASON_OPEN = (() => {
+  const lastDue = ASSIGNMENT_STUDIOS.reduce(
+    (max, s) => (s.dueDateIso > max ? s.dueDateIso : max),
+    '',
+  );
+  const [y, m, d] = lastDue.split('-').map(Number);
+  const graceEnd = new Date(y, m - 1, d + 1, 23, 59, 59);
+  return Date.now() <= graceEnd.getTime();
+})();
 
 export const Hero: React.FC<HeroProps> = ({
   query,
@@ -705,6 +718,30 @@ export const Hero: React.FC<HeroProps> = ({
           </motion.div>
         </motion.div>
       </section>
+
+      {/* Seasonal Assignment Studios strip (self-removes after the last
+          due date + 24h grace day). */}
+      {ASSIGNMENT_SEASON_OPEN && (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 w-full">
+          <a
+            href="/assignments/"
+            className="group flex min-h-[56px] flex-wrap items-center justify-between gap-2 rounded-2xl border border-blue-400/40 bg-blue-600 px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+          >
+            <span>
+              📝 <strong>Assignment Studios — Fall 2026 Assignment 2</strong> is live for{' '}
+              {ASSIGNMENT_STUDIOS.length} subjects (
+              {ASSIGNMENT_STUDIOS.map((s) => s.code).join(', ')}) — due{' '}
+              {ASSIGNMENT_STUDIOS[0].dueDateDisplay.replace(/\s+\d{4}$/, '')}–
+              {ASSIGNMENT_STUDIOS[ASSIGNMENT_STUDIOS.length - 1].dueDateDisplay}. Pick a style,
+              download your own file.
+            </span>
+            <span className="inline-flex items-center gap-1 whitespace-nowrap font-bold">
+              Open studios
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+            </span>
+          </a>
+        </div>
+      )}
 
       {/* Smooth Continuous Gliding Course Strip */}
       <CourseMarquee items={marqueeItems} onSelectCourse={onCourseClick} />

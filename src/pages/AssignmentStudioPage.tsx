@@ -57,6 +57,12 @@ interface AssignmentStudioPageProps {
 
 const NAME_KEY = 'mihora-assignment-name';
 const VUID_KEY = 'mihora-assignment-vuid';
+const COVER_SEMESTER_KEY = 'mihora-assignment-cover-semester';
+const COVER_SECTION_KEY = 'mihora-assignment-cover-section';
+const COVER_INSTRUCTOR_KEY = 'mihora-assignment-cover-instructor';
+/** Persistence content version: records without this version are stale
+ *  and ignored rather than half-applied. */
+const STUDIO_STATE_VERSION = 2;
 
 function isPlainLeftClick(event: React.MouseEvent): boolean {
   return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
@@ -141,6 +147,54 @@ function makeSubstituteIdentity(studentName: string, vuid: string): SubstituteId
 
 const IdentityContext = React.createContext<SubstituteIdentity>((text) => text);
 const useSubstituteIdentity = (): SubstituteIdentity => React.useContext(IdentityContext);
+/** SQL-safe identity: apostrophes in the student name are doubled ('') so
+ *  a name like O'Brien stays valid inside SQL string literals. */
+const SqlIdentityContext = React.createContext<SubstituteIdentity>((text) => text);
+const useSqlSubstituteIdentity = (): SubstituteIdentity => React.useContext(SqlIdentityContext);
+
+/** Deterministic shuffle (stable across renders, never the input order
+ *  when more than one item exists) — used so quiz options do not simply
+ *  repeat the answer order. */
+function deterministicShuffle<T>(items: T[], seed: string): T[] {
+  const keyed = items.map((item, index) => {
+    let hash = 2166136261;
+    const text = `${seed}:${index}:${String(item)}`;
+    for (let i = 0; i < text.length; i += 1) {
+      hash ^= text.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    return { item, hash: hash >>> 0 };
+  });
+  const shuffled = keyed.sort((a, b) => a.hash - b.hash).map((entry) => entry.item);
+  if (shuffled.length > 1 && shuffled.every((item, i) => item === items[i])) {
+    shuffled.push(shuffled.shift() as T);
+  }
+  return shuffled;
+}
+
+/** Persist practice-quiz answers per subject (practice only). */
+function usePersistedRecord<T>(key: string): [Record<string, T>, React.Dispatch<React.SetStateAction<Record<string, T>>>] {
+  const [value, setValue] = useState<Record<string, T>>(() => {
+    try {
+      if (typeof window === 'undefined') return {};
+      const raw = window.localStorage.getItem(key);
+      const parsed: unknown = raw ? JSON.parse(raw) : null;
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+        ? (parsed as Record<string, T>)
+        : {};
+    } catch {
+      return {};
+    }
+  });
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // Practice state is optional; ignore storage failures.
+    }
+  }, [key, value]);
+  return [value, setValue];
+}
 
 /* New document customisation options (builder contract). */
 type DocLineSpacing = 'single' | 'relaxed' | 'double';
@@ -149,17 +203,25 @@ type DocHeadingNumbering = 'numbered' | 'plain' | 'section';
 type DocPageBorder = 'none' | 'single' | 'double';
 
 /** Design choices that must visibly change the preview rendering. */
+type CodeTheme = 'light' | 'dark';
 interface PreviewStyle {
   headingStyle: VariantSelection['headingStyle'];
   tableStyle: VariantSelection['tableStyle'];
   listStyle: VariantSelection['listStyle'];
   paraSpacing: DocParaSpacing;
+  codeTheme: CodeTheme;
+  codeLineNumbers: boolean;
+  /** True on CS403P: code blocks are SQL, so identity uses '' escaping. */
+  sqlCode: boolean;
 }
 const PreviewStyleContext = React.createContext<PreviewStyle>({
   headingStyle: 'accent',
   tableStyle: 'accent',
   listStyle: 'bullet',
   paraSpacing: 'normal',
+  codeTheme: 'dark',
+  codeLineNumbers: false,
+  sqlCode: false,
 });
 const usePreviewStyle = (): PreviewStyle => React.useContext(PreviewStyleContext);
 const paraSpacingClass = (spacing: DocParaSpacing): string =>
@@ -266,6 +328,38 @@ const MarkdownText: React.FC<{ markdown: string }> = ({ markdown }) => {
   return <div className={paraSpacingClass(paraSpacing)}>{blocks}</div>;
 };
 
+const CodeBlock: React.FC<{ text: string; sql?: boolean }> = ({ text, sql }) => {
+  const substituteIdentity = useSubstituteIdentity();
+  const sqlSubstituteIdentity = useSqlSubstituteIdentity();
+  const { codeTheme, codeLineNumbers, sqlCode } = usePreviewStyle();
+  const rendered = (sql ?? sqlCode) ? sqlSubstituteIdentity(text) : substituteIdentity(text);
+  const dark = codeTheme === 'dark';
+  const lines = rendered.split('\n');
+  return (
+    <pre
+      className={`overflow-x-auto overscroll-x-contain rounded-xl border p-4 font-mono text-[13px] leading-relaxed ${
+        dark ? 'border-slate-800 bg-slate-900 text-slate-100' : 'border-slate-200 bg-slate-50 text-slate-900'
+      }`}
+    >
+      <code>
+        {codeLineNumbers
+          ? lines.map((line, index) => (
+              <span key={index} className="flex">
+                <span
+                  aria-hidden="true"
+                  className={`w-10 shrink-0 select-none pr-3 text-right ${dark ? 'text-slate-500' : 'text-slate-400'}`}
+                >
+                  {index + 1}
+                </span>
+                <span className="whitespace-pre">{line || ' '}</span>
+              </span>
+            ))
+          : rendered}
+      </code>
+    </pre>
+  );
+};
+
 const BlockView: React.FC<{ block: AssignmentBlock; accent?: string }> = ({ block, accent }) => {
   const substituteIdentity = useSubstituteIdentity();
   const { listStyle } = usePreviewStyle();
@@ -287,11 +381,7 @@ const BlockView: React.FC<{ block: AssignmentBlock; accent?: string }> = ({ bloc
     case 'table':
       return <DataTable headers={block.headers} rows={block.rows} accent={accent} />;
     case 'code':
-      return (
-        <pre className="overflow-x-auto overscroll-x-contain rounded-xl bg-slate-900 p-4 font-mono text-[13px] leading-relaxed text-slate-100">
-          <code>{substituteIdentity(block.text)}</code>
-        </pre>
-      );
+      return <CodeBlock text={block.text} />;
     default:
       return null;
   }
@@ -411,6 +501,7 @@ const HeapSimulator: React.FC<{ subject: AssignmentSubject; vuid?: string }> = (
   const [step, setStep] = useState(0);
   const [custom, setCustom] = useState('');
   const [message, setMessage] = useState('Insert the six print jobs one by one, then process the two smallest.');
+  const branchDigit = vuid && /^[A-Z]{2}[0-9]{9}$/.test(vuid) ? Number(vuid.slice(-1)) : null;
 
   const insert = (value: number, current: number[]): number[] | null => {
     if (current.length >= capacity) return null;
@@ -502,6 +593,25 @@ const HeapSimulator: React.FC<{ subject: AssignmentSubject; vuid?: string }> = (
     );
   };
 
+  const insertBranchJobs = () => {
+    if (branchDigit === null) return;
+    const jobs = branchDigit <= 5 ? [7] : [7, 12];
+    let current = heap;
+    for (const job of jobs) {
+      const next = insert(job, current);
+      if (!next) {
+        setMessage(`Heap is full (capacity ${capacity}); the ${job}-page job was not inserted.`);
+        setHeap(current);
+        return;
+      }
+      current = next;
+    }
+    setHeap(current);
+    setMessage(
+      `Inserted your last-digit job${jobs.length > 1 ? 's' : ''} (${jobs.join(' then ')} pages). Heap (array order): ${current.join(' ')}.`,
+    );
+  };
+
   const reset = () => {
     setHeap([]);
     setStep(0);
@@ -509,14 +619,15 @@ const HeapSimulator: React.FC<{ subject: AssignmentSubject; vuid?: string }> = (
     setMessage('Reset. Insert the six print jobs one by one, then process the two smallest.');
   };
 
-  const branchDigit = vuid && /^[A-Z]{2}[0-9]{9}$/.test(vuid) ? Number(vuid.slice(-1)) : null;
   return (
     <InteractiveShell
       title="Try it: min-heap print job simulator"
       intro={`Assignment sequence: ${sequence.join(', ')} pages. Capacity ${capacity} jobs; the smallest job is always processed first.${
         branchDigit === null
-          ? ''
-          : ` Your VU ID ends in ${branchDigit} — your code takes the ${branchDigit <= 5 ? '<=5' : '>5'} branch${branchDigit <= 5 ? ', which matches the sample branch (digit 3)' : '; sample numbers use digit 3, so your output order will differ accordingly'}.`
+          ? ' Enter your VU ID above and this simulator will show the extra job(s) your own last digit adds.'
+          : branchDigit <= 5
+            ? ` Your VU ID ends in ${branchDigit} (5 or less), so your program then adds one extra job of 7 pages only.`
+            : ` Your VU ID ends in ${branchDigit} (more than 5), so your program then adds extra jobs of 7 and then 12 pages.`
       }`}
     >
       <div className="flex flex-wrap items-center gap-2" aria-label="Heap array in array order">
@@ -572,6 +683,15 @@ const HeapSimulator: React.FC<{ subject: AssignmentSubject; vuid?: string }> = (
         >
           Process smallest (deleteMin)
         </button>
+        {branchDigit !== null && (
+          <button
+            type="button"
+            onClick={insertBranchJobs}
+            className="min-h-[44px] rounded-xl border border-[#1D4ED8] bg-[#1D4ED8]/5 px-4 py-2 text-sm font-semibold text-[#1D4ED8] hover:bg-[#1D4ED8]/10"
+          >
+            Insert my last-digit job{branchDigit <= 5 ? ' (7 pages)' : 's (7, then 12 pages)'}
+          </button>
+        )}
         <button
           type="button"
           onClick={reset}
@@ -580,6 +700,12 @@ const HeapSimulator: React.FC<{ subject: AssignmentSubject; vuid?: string }> = (
           <RotateCcw className="h-4 w-4" aria-hidden="true" /> Reset
         </button>
       </div>
+      {branchDigit !== null && (
+        <p className="mt-2 text-sm text-slate-500">
+          Tip: insert all six jobs and process the two smallest first, then use the last-digit button —
+          that is the exact order your program runs.
+        </p>
+      )}
 
       <form
         className="mt-4 flex flex-wrap items-end gap-2"
@@ -634,7 +760,8 @@ const KnapsackExplorer: React.FC<{ subject: AssignmentSubject }> = ({ subject })
   );
   const optimumValue = asNumber(interactive.totalValue, asNumber(subject.keyAnswers.maximumTotalValue));
   const optimumItems = asArray(interactive.selected).map((value) => asNumber(value));
-  const [chosen, setChosen] = useState<Record<number, boolean>>({});
+  const [chosen, setChosen] = usePersistedRecord<boolean>('mihora-practice:CS502:knapsack');
+  const [revealed, setRevealed] = useState(false);
 
   if (!items.length) return <KeyAnswersFallback subject={subject} />;
 
@@ -651,8 +778,8 @@ const KnapsackExplorer: React.FC<{ subject: AssignmentSubject }> = ({ subject })
 
   return (
     <InteractiveShell
-      title="Try it: 0/1 knapsack explorer"
-      intro={`Toggle items in and out of the ${capacity} KG bag. The dynamic-programming optimum is value ${optimumValue} with items ${optimumItems.join(', ') || '—'}.`}
+      title="Try it: knapsack (best-value bag) explorer"
+      intro={`Toggle items in and out of the ${capacity} KG bag and try to reach the best possible total value. The best answer stays hidden until you find it or choose to reveal it.`}
     >
       <div className="grid gap-2 sm:grid-cols-2">
         {items.map((entry) => {
@@ -696,10 +823,12 @@ const KnapsackExplorer: React.FC<{ subject: AssignmentSubject }> = ({ subject })
         {!overCapacity && (
           <p className="mt-1">
             {isOptimum
-              ? 'That is exactly the DP optimum. Well done.'
-              : totalValue >= optimumValue
-                ? 'Same value as the optimum, with a different item set — check the weights carefully.'
-                : `The optimum value is ${optimumValue}, so this selection is ${optimumValue - totalValue} below it.`}
+              ? `That is exactly the best possible selection (value ${optimumValue}). Well done.`
+              : revealed
+                ? totalValue >= optimumValue
+                  ? 'Same value as the best answer, with a different item set — check the weights carefully.'
+                  : `The best value is ${optimumValue} (items ${optimumItems.join(', ')}), so this selection is ${optimumValue - totalValue} below it.`
+                : 'Not the best selection yet — keep trying, or reveal the answer below.'}
           </p>
         )}
       </div>
@@ -707,14 +836,20 @@ const KnapsackExplorer: React.FC<{ subject: AssignmentSubject }> = ({ subject })
       <div className="mt-4 flex flex-wrap gap-2">
         <button
           type="button"
-          onClick={() => setChosen(Object.fromEntries(items.map((entry) => [entry.item, entry.selected])))}
+          onClick={() => {
+            setRevealed(true);
+            setChosen(Object.fromEntries(items.map((entry) => [String(entry.item), entry.selected])));
+          }}
           className="min-h-[44px] rounded-xl bg-[#1D4ED8] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1E40AF]"
         >
-          Show optimum selection
+          Reveal best selection
         </button>
         <button
           type="button"
-          onClick={() => setChosen({})}
+          onClick={() => {
+            setChosen({});
+            setRevealed(false);
+          }}
           className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
         >
           <RotateCcw className="h-4 w-4" aria-hidden="true" /> Clear
@@ -724,7 +859,7 @@ const KnapsackExplorer: React.FC<{ subject: AssignmentSubject }> = ({ subject })
       {dpValues.length > 0 && (
         <details className="mt-5">
           <summary className="flex min-h-[44px] cursor-pointer items-center text-sm font-semibold text-[#1D4ED8]">
-            Full DP table K[i][c] — {dpValues.length} rows × {dpValues[0]?.length ?? 0} capacities (scroll sideways)
+            Full answer table (dynamic programming) — {dpValues.length} rows × {dpValues[0]?.length ?? 0} capacities (scroll sideways)
           </summary>
           <div className="mt-3 overflow-x-auto overscroll-x-contain rounded-xl border border-slate-200">
             <table className="min-w-[560px] border-collapse text-center text-[13px]">
@@ -748,7 +883,7 @@ const KnapsackExplorer: React.FC<{ subject: AssignmentSubject }> = ({ subject })
                       <td
                         key={cellIndex}
                         className={`border-b border-slate-100 px-2 py-1.5 ${
-                          rowIndex === dpValues.length - 1 && cellIndex === capacity
+                          (revealed || isOptimum) && rowIndex === dpValues.length - 1 && cellIndex === capacity
                             ? 'bg-[#1D4ED8] font-bold text-white'
                             : 'text-slate-700'
                         }`}
@@ -795,7 +930,27 @@ const IndexBitmapExplorer: React.FC<{ subject: AssignmentSubject }> = ({ subject
       }),
     [interactive],
   );
+  const documents = useMemo(
+    () =>
+      asArray(interactive.documents).map((entry) => {
+        const record = asRecord(entry);
+        return { id: asString(record.id), text: asString(record.text) };
+      }),
+    [interactive],
+  );
+  const factTable = useMemo(
+    () =>
+      asArray(interactive.factTable).map((entry) => {
+        const record = asRecord(entry);
+        return { row: asNumber(record.row), student: asString(record.student) };
+      }),
+    [interactive],
+  );
+  const queryA = asRecord(interactive.queryA);
+  const queryATerms = asArray(queryA.terms).map((term) => asString(term));
   const [termQuery, setTermQuery] = useState('');
+  const [termA, setTermA] = useState(queryATerms[0] ?? 'computer');
+  const [termB, setTermB] = useState(queryATerms[1] ?? 'science');
   const [leftIndex, setLeftIndex] = useState(0);
   const [rightIndex, setRightIndex] = useState(() =>
     Math.max(0, bitmaps.findIndex((bitmap) => bitmap.value === 'Active')),
@@ -804,9 +959,34 @@ const IndexBitmapExplorer: React.FC<{ subject: AssignmentSubject }> = ({ subject
   if (!indexEntries.length && !bitmaps.length) return <KeyAnswersFallback subject={subject} />;
 
   const needle = termQuery.trim().toLowerCase();
+  /* Exact match only, like a real inverted index: a partial word such as
+     "comp" finds nothing until the full term "computer" is typed. */
   const matchedTerms = needle
-    ? indexEntries.filter((entry) => entry.term.toLowerCase().includes(needle))
+    ? indexEntries.filter((entry) => entry.term.toLowerCase() === needle)
     : indexEntries;
+  const postingsFor = (term: string): string[] =>
+    indexEntries.find((entry) => entry.term.toLowerCase() === term.trim().toLowerCase())?.postings ?? [];
+  const intersection = postingsFor(termA).filter((doc) => postingsFor(termB).includes(doc));
+  const documentText = (id: string): string =>
+    documents.find((doc) => doc.id === id)?.text ?? id;
+  const studentForRow = (row: number): string =>
+    factTable.find((entry) => entry.row === row)?.student ?? `Row ${row}`;
+  const rleOf = (bits: string): string => {
+    if (!bits) return '';
+    const runs: string[] = [];
+    let current = bits[0];
+    let count = 1;
+    for (let i = 1; i < bits.length; i += 1) {
+      if (bits[i] === current) count += 1;
+      else {
+        runs.push(`(${current},${count})`);
+        current = bits[i];
+        count = 1;
+      }
+    }
+    runs.push(`(${current},${count})`);
+    return runs.join(', ');
+  };
 
   const left = bitmaps[leftIndex];
   const right = bitmaps[rightIndex];
@@ -868,8 +1048,8 @@ const IndexBitmapExplorer: React.FC<{ subject: AssignmentSubject }> = ({ subject
 
   return (
     <InteractiveShell
-      title="Try it: inverted index search & bitmap AND"
-      intro="Search the inverted index by term, then AND any two bitmaps together — the result is computed live, bit by bit."
+      title="Try it: word index (inverted index) search & bitmap AND"
+      intro="Search the word index by exact term, intersect two terms, then AND any two bitmaps together — every result is computed live. Practice only; nothing here goes into your file."
     >
       <label className="relative block sm:max-w-sm">
         <span className="sr-only">Search inverted index terms</span>
@@ -881,7 +1061,7 @@ const IndexBitmapExplorer: React.FC<{ subject: AssignmentSubject }> = ({ subject
           type="search"
           value={termQuery}
           onChange={(event) => setTermQuery(event.target.value)}
-          placeholder="Search a term, e.g. computer"
+          placeholder="Exact term only, e.g. computer"
           className="min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-white py-2.5 pl-10 pr-3 text-base text-slate-900 shadow-xs outline-none placeholder:text-slate-400 focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/30 sm:text-sm"
         />
       </label>
@@ -898,10 +1078,48 @@ const IndexBitmapExplorer: React.FC<{ subject: AssignmentSubject }> = ({ subject
           />
         ) : (
           <p role="status" className="rounded-xl bg-slate-50 p-3 text-sm text-slate-700">
-            No term matches “{termQuery}”. Terms are lower-case with no stemming — try “science” or “campus”.
+            No exact term “{termQuery}” in the index. Partial words do not match — type the full lower-case term, e.g. “computer”, “science” or “campus”.
           </p>
         )}
       </div>
+
+      {indexEntries.length > 0 && (
+        <div className="mt-6 border-t border-slate-100 pt-5">
+          <h3 className="text-base font-bold text-slate-900">Two-term search (AND)</h3>
+          <p className="mt-1 text-sm text-slate-600">
+            Pick two terms; only documents containing <strong>both</strong> survive the intersection.
+          </p>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            {[
+              { label: 'First term', value: termA, set: setTermA },
+              { label: 'Second term (AND)', value: termB, set: setTermB },
+            ].map((field) => (
+              <label key={field.label} className="block">
+                <span className="mb-1 block text-sm font-semibold text-slate-700">{field.label}</span>
+                <select
+                  value={field.value}
+                  onChange={(event) => field.set(event.target.value)}
+                  className="min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-white px-3 py-2.5 text-base text-slate-900 shadow-xs outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/30 sm:text-sm"
+                >
+                  {indexEntries.map((entry) => (
+                    <option key={entry.term} value={entry.term}>
+                      {entry.term} — {'{' + entry.postings.join(', ') + '}'}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ))}
+          </div>
+          <p role="status" className="mt-3 rounded-xl bg-slate-50 p-3 text-sm leading-relaxed text-slate-700">
+            {termA} {'{' + postingsFor(termA).join(', ') + '}'} ∩ {termB}{' '}
+            {'{' + postingsFor(termB).join(', ') + '}'} ={' '}
+            <strong>{'{' + intersection.join(', ') + '}'}</strong>
+            {intersection.length
+              ? ` — matching record${intersection.length > 1 ? 's' : ''}: ${intersection.map(documentText).join(' · ')}.`
+              : ' — no document contains both terms.'}
+          </p>
+        </div>
+      )}
 
       {bitmaps.length > 0 && (
         <div className="mt-6 space-y-4">
@@ -925,8 +1143,14 @@ const IndexBitmapExplorer: React.FC<{ subject: AssignmentSubject }> = ({ subject
               <p className="text-sm text-slate-700">
                 {left.value} AND {right.value} = <strong className="font-mono">{andBits}</strong>
                 {andRows.length
-                  ? ` — matching fact-table row${andRows.length > 1 ? 's' : ''}: ${andRows.join(', ')}.`
+                  ? ` — matching row${andRows.length > 1 ? 's' : ''} ${andRows.join(', ')}: ${andRows.map(studentForRow).join(', ')}.`
                   : ' — no rows match both conditions.'}
+              </p>
+              <p className="text-sm text-slate-700">
+                Run-length encoding (value, run length) — {left.value}:{' '}
+                <strong className="font-mono">{rleOf(left.bits)}</strong> · {right.value}:{' '}
+                <strong className="font-mono">{rleOf(right.bits)}</strong> · AND result:{' '}
+                <strong className="font-mono">{rleOf(andBits)}</strong>
               </p>
             </div>
           )}
@@ -956,7 +1180,7 @@ const WaveXorExplorer: React.FC<{ subject: AssignmentSubject }> = ({ subject }) 
     [interactive],
   );
   const xorData = asRecord(interactive.xor);
-  const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [answers, setAnswers] = usePersistedRecord<string>('mihora-practice:CS601:wave-matching');
   const [checked, setChecked] = useState(false);
   const [wordA, setWordA] = useState(asString(xorData.validCodeword, '11110'));
   const [wordB, setWordB] = useState(asString(xorData.receivedWord, '00101'));
@@ -1017,11 +1241,17 @@ const WaveXorExplorer: React.FC<{ subject: AssignmentSubject }> = ({ subject }) 
                   className="min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-white px-3 py-2.5 text-base text-slate-900 shadow-xs outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/30 sm:w-44 sm:text-sm"
                 >
                   <option value="">Select…</option>
-                  {choices.map((choice) => (
-                    <option key={choice} value={choice}>
-                      {choice}
-                    </option>
-                  ))}
+                  {choices.map((choice) => {
+                    const usedElsewhere = Object.entries(answers).some(
+                      ([otherIndex, value]) => Number(otherIndex) !== index && value === choice,
+                    );
+                    return (
+                      <option key={choice} value={choice} disabled={usedElsewhere}>
+                        {choice}
+                        {usedElsewhere ? ' (already used)' : ''}
+                      </option>
+                    );
+                  })}
                 </select>
               </label>
             </div>
@@ -1051,6 +1281,14 @@ const WaveXorExplorer: React.FC<{ subject: AssignmentSubject }> = ({ subject }) 
           </p>
         )}
       </div>
+      {checked && (
+        <p className="mt-3 rounded-xl bg-slate-50 p-3 text-sm leading-relaxed text-slate-700">
+          Honest note on PM: Phase Modulation is a way of encoding a signal, not a propagation type
+          like ground wave. It sits in this matching table because the assignment asks for it there —
+          reproduce the table for marks, but do not describe PM itself as a short-range wave type in
+          your own words.
+        </p>
+      )}
 
       <div className="mt-6 border-t border-slate-100 pt-5">
         <h3 className="text-base font-bold text-slate-900">XOR & Hamming distance calculator</h3>
@@ -1160,11 +1398,7 @@ const SqlExplorer: React.FC<{ subject: AssignmentSubject }> = ({ subject }) => {
           {label}
           {query.marks ? <span className="ml-2 text-sm font-semibold text-slate-500">({asNumber(query.marks)} marks)</span> : null}
         </h3>
-        {sql ? (
-          <pre className="overflow-x-auto overscroll-x-contain rounded-xl bg-slate-900 p-4 font-mono text-[13px] leading-relaxed text-slate-100">
-            <code>{substituteIdentity(sql)}</code>
-          </pre>
-        ) : null}
+        {sql ? <CodeBlock text={sql} sql /> : null}
         {rows.length > 0 && <DataTable headers={headers} rows={rows} />}
       </div>
     );
@@ -1289,7 +1523,7 @@ const ClassificationQuiz: React.FC<{ items: QuizItem[]; options: string[]; idPre
   options,
   idPrefix,
 }) => {
-  const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [answers, setAnswers] = usePersistedRecord<string>(`mihora-practice:quiz:${idPrefix}`);
   const [checked, setChecked] = useState(false);
   const score = items.filter((item, index) => answers[index] === item.answer).length;
   return (
@@ -1380,6 +1614,22 @@ const EthicsQuiz: React.FC<{ subject: AssignmentSubject }> = ({ subject }) => {
   const question2 = asRecord(interactive.question2);
   const items1 = toItems(question1.scenarios);
   const items2 = toItems(question2.cases);
+  const definitions = asArray(interactive.definitions).map((entry) => {
+    const record = asRecord(entry);
+    return { term: asString(record.term), definition: asString(record.definition) };
+  }).filter((entry) => entry.term && entry.definition);
+  const decisionTests = asRecord(interactive.decisionTests);
+  const comparisons = asRecord(interactive.comparisons);
+  const comparisonTables = Object.values(comparisons)
+    .map((entry) => {
+      const record = asRecord(entry);
+      return {
+        headers: asArray(record.headers).map((header) => asString(header)),
+        rows: asArray(record.rows).map((row) => asArray(row).map((cell) => asString(cell))),
+      };
+    })
+    .filter((table) => table.headers.length && table.rows.length);
+  const borderlineNotes = asArray(interactive.borderlineNotes).map((note) => asString(note)).filter(Boolean);
 
   if (!items1.length && !items2.length) return <KeyAnswersFallback subject={subject} />;
 
@@ -1397,6 +1647,45 @@ const EthicsQuiz: React.FC<{ subject: AssignmentSubject }> = ({ subject }) => {
             <ClassificationQuiz items={items1} options={['Certification', 'Licensing']} idPrefix="cs625-q1" />
           </div>
         </div>
+      )}
+      {(definitions.length > 0 || comparisonTables.length > 0 || borderlineNotes.length > 0) && (
+        <details className="mt-6 rounded-xl border border-[#E5E0D5] px-3 py-2">
+          <summary className="flex min-h-[44px] cursor-pointer items-center text-sm font-semibold text-slate-700">
+            Study notes: definitions, comparison tables and tricky cases
+          </summary>
+          <div className="space-y-4 pb-3 pt-2">
+            {definitions.map((entry) => (
+              <p key={entry.term} className="text-sm leading-relaxed text-slate-700">
+                <strong className="text-slate-900">{entry.term}:</strong> {entry.definition}
+              </p>
+            ))}
+            {asString(decisionTests.question1) && (
+              <p className="text-sm leading-relaxed text-slate-700">
+                <strong className="text-slate-900">Quick test, Question 1:</strong>{' '}
+                {asString(decisionTests.question1)}
+              </p>
+            )}
+            {asString(decisionTests.question2) && (
+              <p className="text-sm leading-relaxed text-slate-700">
+                <strong className="text-slate-900">Quick test, Question 2:</strong>{' '}
+                {asString(decisionTests.question2)}
+              </p>
+            )}
+            {comparisonTables.map((table, index) => (
+              <DataTable key={index} headers={table.headers} rows={table.rows} />
+            ))}
+            {borderlineNotes.length > 0 && (
+              <div>
+                <h4 className="text-sm font-bold text-slate-900">Tricky cases, decided</h4>
+                <ul className="mt-2 list-disc space-y-1 pl-6 text-sm leading-relaxed text-slate-700">
+                  {borderlineNotes.map((note, index) => (
+                    <li key={index}>{note}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </details>
       )}
       {items2.length > 0 && (
         <div className="mt-8 border-t border-slate-100 pt-5">
@@ -1448,8 +1737,25 @@ const ReleasePlanner: React.FC<{ subject: AssignmentSubject }> = ({ subject }) =
     [interactive],
   );
   const modelOptions = useMemo(
-    () => [...new Set(quizItems.map((item) => item.answer).filter(Boolean))],
+    () =>
+      deterministicShuffle(
+        [...new Set(quizItems.map((item) => item.answer).filter(Boolean))],
+        'cs615-model-options',
+      ),
     [quizItems],
+  );
+  const requirementMapping = useMemo(
+    () =>
+      asArray(interactive.requirementMapping)
+        .map((entry) => {
+          const record = asRecord(entry);
+          return {
+            requirement: asString(record.requirement),
+            mechanism: asString(record.mechanism),
+          };
+        })
+        .filter((entry) => entry.requirement && entry.mechanism),
+    [interactive],
   );
   const [planned, setPlanned] = useState<Record<string, boolean>>({});
 
@@ -1508,9 +1814,21 @@ const ReleasePlanner: React.FC<{ subject: AssignmentSubject }> = ({ subject }) =
         </div>
       )}
 
+      {requirementMapping.length > 0 && (
+        <div className="mt-8 border-t border-slate-100 pt-5">
+          <h3 className="text-base font-bold text-slate-900">How the Incremental Model meets each requirement</h3>
+          <div className="mt-3">
+            <DataTable
+              headers={['Requirement', 'How the Incremental Model meets it']}
+              rows={requirementMapping.map((entry) => [entry.requirement, entry.mechanism])}
+            />
+          </div>
+        </div>
+      )}
+
       {quizItems.length > 0 && (
         <div className="mt-8 border-t border-slate-100 pt-5">
-          <h3 className="text-base font-bold text-slate-900">Which SDLC model fits each cue?</h3>
+          <h3 className="text-base font-bold text-slate-900">Which software model fits each cue?</h3>
           <div className="mt-3">
             <ClassificationQuiz items={quizItems} options={modelOptions} idPrefix="cs615-model" />
           </div>
@@ -1560,6 +1878,19 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
 
   const [studentName, setStudentName] = useState(() => readStored(NAME_KEY));
   const [vuid, setVuid] = useState(() => readStored(VUID_KEY));
+  const [coverSemester, setCoverSemester] = useState(() => readStored(COVER_SEMESTER_KEY));
+  const [coverSection, setCoverSection] = useState(() => readStored(COVER_SECTION_KEY));
+  const [coverInstructor, setCoverInstructor] = useState(() => readStored(COVER_INSTRUCTOR_KEY));
+  const [includeQuestion, setIncludeQuestion] = useState(true);
+  const [codeTheme, setCodeTheme] = useState<CodeTheme>('dark');
+  const [codeLineNumbers, setCodeLineNumbers] = useState(false);
+  const [saveWarning, setSaveWarning] = useState('');
+  const [moveAnnouncement, setMoveAnnouncement] = useState('');
+  const [lastReset, setLastReset] = useState<{
+    label: string;
+    blockEdits: Record<string, string>;
+    sectionOrder: number[];
+  } | null>(null);
   const [variant, setVariant] = useState('');
   const [themeId, setThemeId] = useState(DOC_THEMES[0].id);
   const [fontId, setFontId] = useState(DOC_FONTS[0].id);
@@ -1592,10 +1923,43 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     () => makeSubstituteIdentity(studentName, vuid),
     [studentName, vuid],
   );
+  const sqlSubstituteIdentity = useMemo(
+    () => makeSubstituteIdentity(studentName.replace(/'/g, "''"), vuid),
+    [studentName, vuid],
+  );
   // Checklist lines that say "Replace [Your Name] placeholders" become
   // misleading once identity substitution fills them in; show a check
   // instruction with the student's own details instead.
   const checklistItemText = (item: string): string => {
+    const code = subject?.code ?? '';
+    const digit = /^[A-Z]{2}[0-9]{9}$/.test(vuid.trim().toUpperCase())
+      ? Number(vuid.trim().slice(-1))
+      : null;
+    if (code === 'CS301') {
+      if (/replace the sample vuid|TODO 4/i.test(item)) {
+        return vuid.trim()
+          ? `Check the downloaded .cpp carries your own VU ID (${vuid.trim().toUpperCase()}) — TODO comments are already removed from it.`
+          : 'Add your VU ID above so the downloaded .cpp carries it (TODO comments are removed automatically).';
+      }
+      if (/nothing outside the TODO/i.test(item)) {
+        return 'Change nothing in the code except your own comments and variable names; TODO comments are already stripped from the downloaded .cpp.';
+      }
+      if (/confirm your branch final/i.test(item) && digit !== null) {
+        return digit <= 5
+          ? `Your last digit is ${digit} (5 or less): final heap must be 7 18 35 28 23.`
+          : `Your last digit is ${digit} (more than 5): final heap must be 7 18 12 28 23 35.`;
+      }
+    }
+    if (code === 'CS403P') {
+      if (/^replace\b/i.test(item) && /VU_ID_LAST4|STUDENT_NAME/i.test(item)) {
+        return studentName.trim() && vuid.trim()
+          ? `Check your name (${studentName.trim()}), full VU ID (${vuid.trim().toUpperCase()}) and EmployeeID (last four digits) are correct on the cover and in your SQL row.`
+          : 'Add your name and VU ID above — the cover and your SQL employee row fill in automatically.';
+      }
+      if (/script does not run until/i.test(item)) {
+        return 'Run the SQL yourself in Microsoft SQL Server (SSMS); use the downloaded .sql script, which already carries your name and EmployeeID.';
+      }
+    }
     if (
       studentName.trim() &&
       vuid.trim() &&
@@ -1618,6 +1982,9 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
 
   useEffect(() => storeValue(NAME_KEY, studentName), [studentName]);
   useEffect(() => storeValue(VUID_KEY, vuid), [vuid]);
+  useEffect(() => storeValue(COVER_SEMESTER_KEY, coverSemester), [coverSemester]);
+  useEffect(() => storeValue(COVER_SECTION_KEY, coverSection), [coverSection]);
+  useEffect(() => storeValue(COVER_INSTRUCTOR_KEY, coverInstructor), [coverInstructor]);
 
   const defaultSectionOrder = (target: AssignmentSubject): number[] =>
     target.solutionSections.map((_, index) => index);
@@ -1639,12 +2006,16 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     setParaSpacing('normal');
     setHeadingNumbering('numbered');
     setPageBorder('none');
+    setIncludeQuestion(true);
+    setCodeTheme('dark');
+    setCodeLineNumbers(false);
   };
 
   /* Per-subject persistence: selection, checklist, section order and
      answer edits survive refresh and subject switches. Identity is
      stored globally (above) and is not part of this record. */
-  const studioStorageKey = (code: string) => `mihora-assignment-studio:${code}`;
+  const studioStorageKey = (code: string) =>
+    `mihora-assignment-studio:v${STUDIO_STATE_VERSION}:${code}`;
 
   useEffect(() => {
     if (!subject) return;
@@ -1656,7 +2027,12 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     try {
       const raw = window.localStorage.getItem(studioStorageKey(subject.code));
       const parsed: unknown = raw ? JSON.parse(raw) : null;
-      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      if (
+        parsed &&
+        typeof parsed === 'object' &&
+        !Array.isArray(parsed) &&
+        (parsed as Record<string, unknown>).version === STUDIO_STATE_VERSION
+      ) {
         saved = parsed as Record<string, unknown>;
       }
     } catch {
@@ -1685,6 +2061,9 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
       setParaSpacing(pickEnum<DocParaSpacing>(saved.paraSpacing, ['compact', 'normal', 'spacious'], 'normal'));
       setHeadingNumbering(pickEnum<DocHeadingNumbering>(saved.headingNumbering, ['numbered', 'plain', 'section'], 'numbered'));
       setPageBorder(pickEnum<DocPageBorder>(saved.pageBorder, ['none', 'single', 'double'], 'none'));
+      setIncludeQuestion(saved.includeQuestion !== false);
+      setCodeTheme(pickEnum<CodeTheme>(saved.codeTheme, ['light', 'dark'], 'dark'));
+      setCodeLineNumbers(saved.codeLineNumbers === true);
       const savedChecklist = asRecord(saved.checklistDone);
       setChecklistDone(
         Object.fromEntries(
@@ -1724,24 +2103,33 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
 
   useEffect(() => {
     if (!subject || hydratedFor !== subject.code) return;
-    try {
-      window.localStorage.setItem(
-        studioStorageKey(subject.code),
-        JSON.stringify({
-          variant, themeId, fontId, fontSize, pageStyle, coverStyle,
-          headingStyle, tableStyle, marginStyle, headerFooterStyle,
-          listStyle, introStyle, lineSpacing, paraSpacing,
-          headingNumbering, pageBorder, checklistDone, sectionOrder, blockEdits,
-        }),
-      );
-    } catch {
-      // Storage can be unavailable (private mode); the studio still works.
-    }
+    const timer = window.setTimeout(() => {
+      try {
+        window.localStorage.setItem(
+          studioStorageKey(subject.code),
+          JSON.stringify({
+            version: STUDIO_STATE_VERSION,
+            variant, themeId, fontId, fontSize, pageStyle, coverStyle,
+            headingStyle, tableStyle, marginStyle, headerFooterStyle,
+            listStyle, introStyle, lineSpacing, paraSpacing,
+            headingNumbering, pageBorder, includeQuestion, codeTheme,
+            codeLineNumbers, checklistDone, sectionOrder, blockEdits,
+          }),
+        );
+        setSaveWarning('');
+      } catch {
+        setSaveWarning(
+          'Your latest changes could not be saved in this browser (storage is full or blocked). They still appear in your download now, but may be lost if you refresh — download before leaving, or shorten very long edits.',
+        );
+      }
+    }, 400);
+    return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     hydratedFor, variant, themeId, fontId, fontSize, pageStyle, coverStyle,
     headingStyle, tableStyle, marginStyle, headerFooterStyle, listStyle,
     introStyle, lineSpacing, paraSpacing, headingNumbering, pageBorder,
+    includeQuestion, codeTheme, codeLineNumbers,
     checklistDone, sectionOrder, blockEdits,
   ]);
 
@@ -1755,6 +2143,8 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     coverStyle, headingStyle, tableStyle, marginStyle, headerFooterStyle,
     listStyle, introStyle, lineSpacing, paraSpacing, headingNumbering,
     pageBorder, sectionOrder, blockEdits, subject?.code,
+    coverSemester, coverSection, coverInstructor, includeQuestion,
+    codeTheme, codeLineNumbers,
   ]);
 
   const applySelection = (sel: VariantSelection) => {
@@ -1817,6 +2207,20 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
   const lowerCode = subject.code.toLowerCase();
   const credentialsMissing = !identityValid;
   const nameHasNonLatin = /[^\u0000-\u024F]/.test(studentName);
+  const editsHaveNonLatin = Object.values(blockEdits).some((text) => /[^\u0000-\u024F]/.test(text));
+  const coverHasNonLatin = /[^\u0000-\u024F]/.test(
+    `${coverSemester} ${coverSection} ${coverInstructor}`,
+  );
+  const last4 = validVuid ? normalizedVuid.slice(-4) : '';
+  const last4Number = last4 ? Number(last4) : null;
+  const last4Collides = last4Number !== null && last4Number >= 101 && last4Number <= 124;
+  const hasCodeBlocks =
+    isCpp ||
+    subject.code === 'CS403P' ||
+    [...subject.questionSections, ...subject.solutionSections].some((section) =>
+      (section.blocks ?? []).some((block) => block.type === 'code'),
+    );
+
   const branchDigit = validVuid ? Number(normalizedVuid.slice(-1)) : null;
 
   /* Ordered + student-edited solution subject: preview, sample accordion
@@ -1826,6 +2230,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     [...sectionOrder].sort((a, b) => a - b).every((v, i) => v === i)
       ? sectionOrder
       : subject.solutionSections.map((_, index) => index);
+  const orderChanged = safeSectionOrder.some((value, index) => value !== index);
   const orderedSubject: AssignmentSubject = {
     ...subject,
     solutionSections: safeSectionOrder.map((i) => subject.solutionSections[i]),
@@ -1852,12 +2257,95 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
       };
     }),
   };
+  const originalBlockText = (originalIndex: number, blockIndex: number): string => {
+    const block = subject.solutionSections[originalIndex]?.blocks?.[blockIndex];
+    if (!block) return '';
+    return block.type === 'para' ? block.text : block.type === 'list' ? block.items.join('\n') : '';
+  };
+  const isBlockEdited = (originalIndex: number, blockIndex: number): boolean => {
+    const edit = blockEdits[`${originalIndex}:${blockIndex}`];
+    return edit !== undefined && edit !== originalBlockText(originalIndex, blockIndex);
+  };
+  const editedCount = Object.keys(blockEdits).filter((key) => {
+    const [sectionIndex, blockIndex] = key.split(':').map(Number);
+    return isBlockEdited(sectionIndex, blockIndex);
+  }).length;
+  /* Edited answer texts in display order, for the export builders. */
+  const editedTexts: string[] = safeSectionOrder.flatMap((originalIndex) =>
+    (subject.solutionSections[originalIndex].blocks ?? [])
+      .map((_, blockIndex) => blockIndex)
+      .filter((blockIndex) => isBlockEdited(originalIndex, blockIndex))
+      .map((blockIndex) => blockEdits[`${originalIndex}:${blockIndex}`]),
+  );
+
+  /* CS301: show ONE verified output — the student's own last-digit
+     branch, computed from their VU ID — never both sample outputs. */
+  const previewSubject: AssignmentSubject = (() => {
+    if (!isCpp) return editedSubject;
+    const branches = asRecord(subject.interactive.branches);
+    const branch =
+      branchDigit === null
+        ? null
+        : asRecord(branchDigit <= 5 ? branches.lessOrEqual5 : branches.greaterThan5);
+    const verifiedOutput = branch
+      ? asString(branch.verifiedOutput)
+          .replace(/BC12345678\d/g, displayVuid)
+          .replace(/last digit is \d/, `last digit is ${branchDigit}`)
+      : '';
+    return {
+      ...editedSubject,
+      solutionSections: editedSubject.solutionSections.map((section) => {
+        const blocks = section.blocks ?? [];
+        if (!blocks.some((block) => block.type === 'para' && /^verified output/i.test(block.text))) {
+          return section;
+        }
+        const kept: AssignmentBlock[] = [];
+        for (let i = 0; i < blocks.length; i += 1) {
+          const block = blocks[i];
+          if (block.type === 'para' && /^verified output/i.test(block.text)) {
+            if (blocks[i + 1]?.type === 'code') i += 1;
+            continue;
+          }
+          kept.push(block);
+        }
+        if (branchDigit === null || !verifiedOutput) {
+          kept.push({
+            type: 'para',
+            text: 'Enter your VU ID above to see the verified output for your own last digit here.',
+          } as AssignmentBlock);
+        } else {
+          kept.push({
+            type: 'para',
+            text:
+              branchDigit <= 5
+                ? `Your verified output (your last digit is ${branchDigit}, 5 or less — one extra job of 7 pages):`
+                : `Your verified output (your last digit is ${branchDigit}, more than 5 — extra jobs of 7 and 12 pages):`,
+          } as AssignmentBlock);
+          kept.push({ type: 'code', text: verifiedOutput } as AssignmentBlock);
+        }
+        return { ...section, blocks: kept };
+      }),
+    };
+  })();
+
   const moveSection = (position: number, direction: -1 | 1) => {
     const target = position + direction;
     if (target < 0 || target >= safeSectionOrder.length) return;
     const next = [...safeSectionOrder];
     [next[position], next[target]] = [next[target], next[position]];
     setSectionOrder(next);
+    setMoveAnnouncement(
+      `Moved "${subject.solutionSections[safeSectionOrder[position]].title}" to position ${target + 1} of ${safeSectionOrder.length}.`,
+    );
+  };
+  const snapshotBeforeReset = (label: string) =>
+    setLastReset({ label, blockEdits: { ...blockEdits }, sectionOrder: [...safeSectionOrder] });
+  const undoReset = () => {
+    if (!lastReset) return;
+    setBlockEdits(lastReset.blockEdits);
+    setSectionOrder(lastReset.sectionOrder);
+    setMoveAnnouncement(`Undid: ${lastReset.label}.`);
+    setLastReset(null);
   };
 
   /* Due banner from the ISO due date, when parseable. */
@@ -1949,6 +2437,13 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     paraSpacing,
     headingNumbering,
     pageBorder,
+    coverSemester: coverSemester.trim(),
+    coverSection: coverSection.trim(),
+    coverInstructor: coverInstructor.trim(),
+    includeQuestion,
+    codeTheme,
+    codeLineNumbers,
+    editedTexts,
   };
 
   // Download race guard: a student may type a VU ID and tap Download
@@ -1985,6 +2480,13 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
         paraSpacing: sel.paraSpacing,
         headingNumbering: sel.headingNumbering,
         pageBorder: sel.pageBorder,
+        coverSemester: coverSemester.trim(),
+        coverSection: coverSection.trim(),
+        coverInstructor: coverInstructor.trim(),
+        includeQuestion,
+        codeTheme,
+        codeLineNumbers,
+        editedTexts,
       },
       code: variantCodeFromSelection(sel),
     };
@@ -1997,7 +2499,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     const body = CS301_SAMPLE_CPP
       .split('BC123456789').join(normalizedVuid || 'BC123456789')
       .split('\n')
-      .filter((line) => !/sample|template|identical|zero marks|studio|mihora/i.test(line))
+      .filter((line) => !/TODO|sample|template|identical|zero marks|studio|mihora/i.test(line))
       .join('\n')
       .replace(/^\/\/ =+\n(?:\/\/.*\n)*?\/\/ =+\n/, '');
     return header + body.replace(/^\n+/, '');
@@ -2029,10 +2531,20 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
   };
 
   const beforeLmsLine = isCpp
-    ? 'Before LMS: submit the .cpp file.'
+    ? 'Before LMS: compile and run the .cpp yourself in Dev-C++, check the final heap for your last digit, then submit only the .cpp file.'
     : subject.code === 'CS403P'
-      ? 'Before LMS: attach your own SSMS screenshots and submit the Word (.docx) file.'
-      : 'Before LMS: submit the Word (.docx) file.';
+      ? 'Before LMS: run the .sql script yourself in SSMS, attach your own four screenshots, and submit the Word (.docx) file.'
+      : subject.code === 'CS502'
+        ? 'Before LMS: check the full answer table and all five results, then submit the Word (.docx) file.'
+        : subject.code === 'CS601'
+          ? 'Before LMS: check each wave choice is used once and the XOR working is shown, then submit the Word (.docx) file.'
+          : subject.code === 'CS614'
+            ? 'Before LMS: check the 16 terms, bitmaps and run-length encoding, then submit the Word (.docx) file.'
+            : subject.code === 'CS615'
+              ? 'Before LMS: submit only the Word (.docx) file — no PDF.'
+              : subject.code === 'CS625'
+                ? 'Before LMS: check both answer sequences and every justification, then submit the Word (.docx) file.'
+                : 'Before LMS: submit the Word (.docx) file.';
   const webviewLine =
     'If the file did not save, open this page in Chrome and download again.';
 
@@ -2051,14 +2563,14 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
         blob = new Blob([cleanCpp()], { type: 'text/plain;charset=utf-8' });
         filename = `${subject.code}-Assignment2-${fileId}.cpp`;
       } else {
-        blob = await buildAssignmentDocx(editedSubject, seeded.options);
+        blob = await buildAssignmentDocx(previewSubject, seeded.options);
         filename = `${subject.code}-Assignment2-${fileId}.docx`;
       }
       saveBlob(blob, filename);
       setDownloadDone(
         isCpp
-          ? `Downloaded ${filename}. ${beforeLmsLine} Open it, read it once, then submit your own edited file on the LMS. ${webviewLine}`
-          : `Downloaded ${filename} (variant ${seeded.code}). ${beforeLmsLine} Open it, read it once, then submit your own edited file on the LMS. ${webviewLine}`,
+          ? `Downloaded ${filename}. ${beforeLmsLine} ${webviewLine}`
+          : `Downloaded ${filename} (style ${seeded.code}). ${beforeLmsLine} ${webviewLine}`,
       );
     } catch {
       setDownloadError('The download could not be created in this browser. Please try again, or use a desktop browser.');
@@ -2077,19 +2589,82 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     try {
       const seeded = resolveSeededExport();
       const fileId = normalizedVuid;
-      const blob = await buildAssignmentPdf(editedSubject, {
+      const blob = await buildAssignmentPdf(previewSubject, {
         ...seeded.options,
         cppCode: isCpp ? cleanCpp() : undefined,
       });
       const filename = `${subject.code}-Assignment2-${fileId}.pdf`;
       saveBlob(blob, filename);
-      setDownloadDone(`Downloaded ${filename} for reading/printing. ${beforeLmsLine} PDF is not the instructor format. ${webviewLine}`);
+      setDownloadDone(`Downloaded ${filename} (reading only, not for LMS). ${beforeLmsLine} ${webviewLine}`);
     } catch {
       setDownloadError('The PDF could not be created in this browser. Please try again, or use a desktop browser.');
     } finally {
       downloadingRef.current = false;
       setDownloading(false);
     }
+  };
+
+  const buildSqlScript = (): string => {
+    const interactive = subject.interactive;
+    const queries = asRecord(interactive.queries);
+    const queryA = asString(asRecord(queries.a).sql);
+    const queryB = asString(asRecord(queries.b).sql);
+    let ddl = asString(interactive.ddlSql);
+    let inserts = asString(interactive.insertSql);
+    if (!ddl || !inserts) {
+      const codeBlocks = subject.solutionSections.flatMap((section) =>
+        (section.blocks ?? []).filter((block) => block.type === 'code').map((block) => block.text),
+      );
+      ddl = ddl || codeBlocks[0] || '';
+      inserts = inserts || codeBlocks[1] || '';
+    }
+    const dbName = asString(interactive.databaseNamePlaceholder, 'EmployeeManagementDB');
+    /* Idempotent guards: safe to run again on the assignment database. */
+    ddl = ddl.replace(
+      new RegExp(`CREATE DATABASE ${dbName};`, 'i'),
+      `IF DB_ID(N'${dbName}') IS NULL\n    CREATE DATABASE ${dbName};`,
+    );
+    ddl = ddl.replace(
+      new RegExp(`(USE ${dbName};\\s*GO)`, 'i'),
+      `$1\n\n-- Re-run guard: drop the assignment tables if they already exist.\n-- WARNING: this deletes data inside ${dbName} only; use a fresh\n-- assignment database, never a database with real data.\nDROP TABLE IF EXISTS Employees;\nDROP TABLE IF EXISTS Departments;\nGO`,
+    );
+    let script = `${ddl}\n\n${inserts}`;
+    if (last4Collides && last4Number !== null) {
+      /* The student's EmployeeID collides with a sample row: renumber the
+         sample row to 999 (department/salary unchanged, results same). */
+      script = script.replace(
+        new RegExp(`\\(\\s*${last4Number}\\s*,`),
+        '(999, -- renumbered sample row: your EmployeeID uses this number\n    ',
+      );
+    }
+    script = sqlSubstituteIdentity(script);
+    const tail: string[] = [];
+    if (!/SELECT \* FROM Employees/i.test(script)) {
+      tail.push('-- All 25 employee rows (Screenshot b)\nSELECT * FROM Employees ORDER BY EmployeeID;\nGO');
+    }
+    if (queryA && !/MAX\(Salary\)/i.test(script)) {
+      tail.push(`-- Question (a) (Screenshot c)\n${queryA}\nGO`);
+    }
+    if (queryB && !/GROUP BY DepartmentID/i.test(script)) {
+      tail.push(`-- Question (b) (Screenshot d)\n${queryB}\nGO`);
+    }
+    const header =
+      `-- ${subject.code} ${subject.fullName} — Assignment No. ${subject.assignmentNo} (${subject.semester})\n` +
+      `-- Student: ${studentName.trim()} | VU ID: ${normalizedVuid} | EmployeeID: ${last4 || '{{VU_ID_LAST4}}'}\n` +
+      `-- Database name: ${dbName}. Keep this name, or rename it in BOTH the\n` +
+      `-- CREATE DATABASE and USE lines so Screenshot (a) matches your script.\n` +
+      `-- Run the whole script in SSMS (F5), then take your own four screenshots.\n\n`;
+    return `${header}${script.trim()}\n${tail.length ? `\n${tail.join('\n\n')}\n` : ''}`;
+  };
+
+  const downloadSql = () => {
+    if (!requireIdentity()) return;
+    setDownloadError('');
+    const filename = `${subject.code}-Assignment2-${normalizedVuid}.sql`;
+    saveBlob(new Blob([buildSqlScript()], { type: 'text/plain;charset=utf-8' }), filename);
+    setDownloadDone(
+      `Downloaded ${filename}. Run it yourself in SSMS and take your own screenshots — the .sql file itself is not submitted; the Word file with screenshots is. ${webviewLine}`,
+    );
   };
 
   const flashPreview = () => {
@@ -2122,6 +2697,9 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
   const forgetDetails = () => {
     setStudentName('');
     setVuid('');
+    setCoverSemester('');
+    setCoverSection('');
+    setCoverInstructor('');
     setSeededFor('');
     setDownloadDone('');
     setDownloadError('');
@@ -2132,6 +2710,9 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     try {
       window.localStorage.removeItem(NAME_KEY);
       window.localStorage.removeItem(VUID_KEY);
+      window.localStorage.removeItem(COVER_SEMESTER_KEY);
+      window.localStorage.removeItem(COVER_SECTION_KEY);
+      window.localStorage.removeItem(COVER_INSTRUCTOR_KEY);
     } catch {
       // Storage can be unavailable (private mode); state is already cleared.
     }
@@ -2179,6 +2760,59 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     flashPreview();
   };
 
+  const applyPreset = (preset: 'simple' | 'formal' | 'colourful' | 'print-safe') => {
+    const combos = {
+      simple: {
+        themeId: 'slate', fontId: 'calibri', fontSize: 12, coverStyle: 'minimal' as DocCoverStyle,
+        headingStyle: 'plain' as const, tableStyle: 'plain' as const, marginStyle: 'normal' as const,
+        headerFooterStyle: 'minimal' as const, listStyle: 'bullet' as const,
+        lineSpacing: 'relaxed' as DocLineSpacing, paraSpacing: 'normal' as DocParaSpacing,
+        headingNumbering: 'numbered' as DocHeadingNumbering, pageBorder: 'none' as DocPageBorder,
+        codeTheme: 'light' as CodeTheme, codeLineNumbers: false,
+      },
+      formal: {
+        themeId: 'navy', fontId: 'times', fontSize: 12, coverStyle: 'classic' as DocCoverStyle,
+        headingStyle: 'underlined' as const, tableStyle: 'plain' as const, marginStyle: 'wide' as const,
+        headerFooterStyle: 'subject' as const, listStyle: 'numbered' as const,
+        lineSpacing: 'double' as DocLineSpacing, paraSpacing: 'normal' as DocParaSpacing,
+        headingNumbering: 'section' as DocHeadingNumbering, pageBorder: 'single' as DocPageBorder,
+        codeTheme: 'light' as CodeTheme, codeLineNumbers: true,
+      },
+      colourful: {
+        themeId: 'plum', fontId: 'georgia', fontSize: 12, coverStyle: 'banner' as DocCoverStyle,
+        headingStyle: 'accent' as const, tableStyle: 'accent' as const, marginStyle: 'normal' as const,
+        headerFooterStyle: 'subject' as const, listStyle: 'bullet' as const,
+        lineSpacing: 'relaxed' as DocLineSpacing, paraSpacing: 'spacious' as DocParaSpacing,
+        headingNumbering: 'numbered' as DocHeadingNumbering, pageBorder: 'double' as DocPageBorder,
+        codeTheme: 'dark' as CodeTheme, codeLineNumbers: true,
+      },
+      'print-safe': {
+        themeId: 'slate', fontId: 'arial', fontSize: 11, coverStyle: 'minimal' as DocCoverStyle,
+        headingStyle: 'plain' as const, tableStyle: 'plain' as const, marginStyle: 'narrow' as const,
+        headerFooterStyle: 'minimal' as const, listStyle: 'bullet' as const,
+        lineSpacing: 'single' as DocLineSpacing, paraSpacing: 'compact' as DocParaSpacing,
+        headingNumbering: 'plain' as DocHeadingNumbering, pageBorder: 'none' as DocPageBorder,
+        codeTheme: 'light' as CodeTheme, codeLineNumbers: false,
+      },
+    }[preset];
+    setThemeId(combos.themeId);
+    setFontId(combos.fontId);
+    setFontSize(combos.fontSize);
+    setCoverStyle(combos.coverStyle);
+    setHeadingStyle(combos.headingStyle);
+    setTableStyle(combos.tableStyle);
+    setMarginStyle(combos.marginStyle);
+    setHeaderFooterStyle(combos.headerFooterStyle);
+    setListStyle(combos.listStyle);
+    setLineSpacing(combos.lineSpacing);
+    setParaSpacing(combos.paraSpacing);
+    setHeadingNumbering(combos.headingNumbering);
+    setPageBorder(combos.pageBorder);
+    setCodeTheme(combos.codeTheme);
+    setCodeLineNumbers(combos.codeLineNumbers);
+    flashPreview();
+  };
+
   const selectClass =
     'min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-white px-3 py-2.5 text-base text-slate-900 shadow-xs outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/30 sm:text-sm';
   const inputClass = selectClass;
@@ -2186,7 +2820,13 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
 
   return (
     <IdentityContext.Provider value={substituteIdentity}>
-    <PreviewStyleContext.Provider value={{ headingStyle, tableStyle, listStyle, paraSpacing }}>
+    <SqlIdentityContext.Provider value={sqlSubstituteIdentity}>
+    <PreviewStyleContext.Provider
+      value={{
+        headingStyle, tableStyle, listStyle, paraSpacing,
+        codeTheme, codeLineNumbers, sqlCode: subject.code === 'CS403P',
+      }}
+    >
     <div className="mx-auto w-full max-w-7xl space-y-6 px-4 pb-28 pt-6 sm:px-6 sm:py-12 lg:px-8 lg:pb-12">
       {/* Header */}
       <header>
@@ -2235,10 +2875,10 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
         )}
         {isCpp && branchDigit !== null && (
           <p role="status" className="mt-3 rounded-xl bg-blue-50 p-3 text-sm leading-relaxed text-blue-900">
-            Your VU ID ends in {branchDigit} — your code takes the {branchDigit <= 5 ? '<=5' : '>5'} branch
+            Your VU ID ends in {branchDigit}.{' '}
             {branchDigit <= 5
-              ? ', which matches the sample branch (sample ID ends in digit 3).'
-              : '; sample numbers below use digit 3, so your output order will differ accordingly.'}
+              ? 'Because that digit is 5 or less, your program adds one extra job of 7 pages at the end.'
+              : 'Because that digit is more than 5, your program adds extra jobs of 7 and then 12 pages at the end.'}
           </p>
         )}
       </header>
@@ -2248,8 +2888,14 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
         <span><strong>Sample for learning only.</strong> Rewrite it in your own words — identical submissions can receive zero marks.</span>
       </p>
 
-      <ol className="grid grid-cols-2 gap-2 text-sm font-semibold text-slate-700 lg:grid-cols-4" aria-label="How to use this studio">
-        {['Write your name and VU ID', 'Choose a style', 'Check the preview', 'Download your file'].map((step, index) => (
+      {saveWarning && (
+        <p role="alert" className="rounded-xl bg-amber-50 p-3 text-sm leading-relaxed text-amber-900">
+          {saveWarning}
+        </p>
+      )}
+
+      <ol className="grid grid-cols-2 gap-2 text-sm font-semibold text-slate-700 lg:grid-cols-5" aria-label="How to use this studio">
+        {['Write your name and VU ID', 'Choose a style', 'Edit & reorder answers', 'Check the preview', 'Download your file'].map((step, index) => (
           <li key={step} className="flex min-h-[44px] items-center gap-2 rounded-xl bg-white px-3 py-2 shadow-xs">
             <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1D4ED8] text-xs font-bold text-white">{index + 1}</span>
             {step}
@@ -2315,6 +2961,50 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                   : 'Format: 2 letters followed by 9 digits, like BC123456789.'}
               </p>
             </div>
+            {subject.code === 'CS403P' && validVuid && (last4.startsWith('0') || last4Collides) && (
+              <p role="alert" className="rounded-xl bg-amber-50 p-3 text-sm leading-relaxed text-amber-900">
+                {last4.startsWith('0') && (
+                  <>
+                    Your EmployeeID (last four digits) is {last4}. SQL stores it as a number, so the
+                    leading zero drops and it will show as {last4Number} in your screenshots — that is
+                    correct, do not add quotes around it.{' '}
+                  </>
+                )}
+                {last4Collides && (
+                  <>
+                    Your EmployeeID {last4Number} is also used by a sample employee row. The downloaded
+                    .sql script renumbers that sample row to 999 (same department and salary, same
+                    results) so your script runs without a duplicate-key error.
+                  </>
+                )}
+              </p>
+            )}
+            <fieldset>
+              <legend className={labelClass}>Cover page extras (optional)</legend>
+              <div className="space-y-3">
+                {[
+                  { id: 'studio-cover-semester', label: 'Semester (e.g. Fall 2026)', value: coverSemester, set: setCoverSemester },
+                  { id: 'studio-cover-section', label: 'Section (e.g. Section A)', value: coverSection, set: setCoverSection },
+                  { id: 'studio-cover-instructor', label: 'Instructor name', value: coverInstructor, set: setCoverInstructor },
+                ].map((field) => (
+                  <div key={field.id}>
+                    <label htmlFor={field.id} className={labelClass}>{field.label}</label>
+                    <input
+                      id={field.id}
+                      type="text"
+                      maxLength={80}
+                      value={field.value}
+                      onChange={(event) => field.set(event.target.value)}
+                      placeholder="Leave blank to hide"
+                      className={inputClass}
+                    />
+                  </div>
+                ))}
+              </div>
+              <p className="mt-1 text-sm text-slate-500">
+                Shown on the cover only when filled in. Saved in this browser for every subject.
+              </p>
+            </fieldset>
             {identityError && (
               <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm leading-relaxed text-red-900">
                 {identityError}
@@ -2332,7 +3022,37 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
             </div>
 
             <div>
-              <label htmlFor="studio-variant" className={labelClass}>Step 2 — Choose a style ({subject.variants.length} options)</label>
+              <span className={labelClass}>One-tap looks</span>
+              <div className="grid grid-cols-2 gap-2" role="group" aria-label="One-tap design presets">
+                {(
+                  [
+                    { id: 'simple', name: 'Simple', hint: 'Clean and plain' },
+                    { id: 'formal', name: 'Formal', hint: 'Classic academic' },
+                    { id: 'colourful', name: 'Colourful', hint: 'Banner and colour' },
+                    { id: 'print-safe', name: 'Print-safe', hint: 'Black-and-white friendly' },
+                  ] as const
+                ).map((preset) => (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    onClick={() => applyPreset(preset.id)}
+                    className="min-h-[44px] rounded-xl border border-[#E5E0D5] bg-white px-3 py-2 text-left hover:border-[#1D4ED8]"
+                  >
+                    <span className="block text-sm font-bold text-slate-900">{preset.name}</span>
+                    <span className="block text-xs text-slate-500">{preset.hint}</span>
+                  </button>
+                ))}
+              </div>
+              <p className="mt-1 text-sm text-slate-500">
+                One tap sets colour, font, cover, spacing, border and code look together. You can still
+                fine-tune everything below.
+              </p>
+            </div>
+
+            <div>
+              <label htmlFor="studio-variant" className={labelClass}>
+                Step 2 — Choose a {isCpp ? 'PDF style' : 'style'} ({subject.variants.length} options)
+              </label>
               <select
                 id="studio-variant"
                 value={variant}
@@ -2346,15 +3066,17 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                 ))}
               </select>
               <p className="mt-1 text-sm text-slate-500">
-                Only the presentation changes — your style is picked from your VU ID, or press Shuffle.
+                Answers are the same in all 15 styles — edit the answers to make the file your own.
+                Your style is picked from your VU ID, or press Shuffle.
               </p>
               {isCpp && (
                 <p className="mt-1 text-sm font-semibold text-slate-600">
-                  Design choices apply to the PDF preview; the .cpp file is plain code.
+                  These 15 styles change only the PDF look. The C++ code is identical in every style,
+                  and the .cpp file you submit is plain code with no styling at all.
                 </p>
               )}
               <div className="mt-2 flex flex-wrap items-center gap-2">
-                <span aria-live="polite" className={`rounded-full px-3 py-1.5 text-sm font-bold transition-colors ${styleFlash ? 'bg-[#1D4ED8] text-white' : 'bg-slate-100 text-slate-700'}`}>Your variant: {variantCode}</span>
+                <span aria-live="polite" className={`rounded-full px-3 py-1.5 text-sm font-bold transition-colors ${styleFlash ? 'bg-[#1D4ED8] text-white' : 'bg-slate-100 text-slate-700'}`}>Your style: {variantCode}</span>
                 <button type="button" onClick={shuffleVariant} className="min-h-[44px] rounded-full border border-[#E5E0D5] bg-white px-4 py-2 text-sm font-semibold text-[#1D4ED8] hover:border-[#1D4ED8]">
                   Shuffle my style
                 </button>
@@ -2367,7 +3089,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
               </summary>
               <div className="space-y-4 pb-2 pt-2">
             <fieldset>
-              <legend className={labelClass}>Document theme</legend>
+              <legend className={labelClass}>Colour theme</legend>
               <div className="flex flex-wrap gap-2">
                 {DOC_THEMES.map((entry) => {
                   const active = entry.id === themeId;
@@ -2467,15 +3189,15 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
             </fieldset>
 
               {[
-                { id: 'studio-heading', label: 'Heading style', value: headingStyle, set: setHeadingStyle, options: DOC_HEADING_STYLES },
-                { id: 'studio-table', label: 'Table style', value: tableStyle, set: setTableStyle, options: DOC_TABLE_STYLES },
-                { id: 'studio-margin', label: 'Page margins', value: marginStyle, set: setMarginStyle, options: DOC_MARGIN_STYLES },
-                { id: 'studio-header-footer', label: 'Header & footer', value: headerFooterStyle, set: setHeaderFooterStyle, options: DOC_HEADER_FOOTER_STYLES },
-                { id: 'studio-list', label: 'List style', value: listStyle, set: setListStyle, options: DOC_LIST_STYLES },
-                { id: 'studio-line-spacing', label: 'Line spacing', value: lineSpacing, set: setLineSpacing, options: DOC_LINE_SPACINGS },
-                { id: 'studio-para-spacing', label: 'Paragraph spacing', value: paraSpacing, set: setParaSpacing, options: DOC_PARA_SPACINGS },
-                { id: 'studio-heading-numbering', label: 'Heading numbering', value: headingNumbering, set: setHeadingNumbering, options: DOC_HEADING_NUMBERINGS },
-                { id: 'studio-page-border', label: 'Page border', value: pageBorder, set: setPageBorder, options: DOC_PAGE_BORDERS },
+                { id: 'studio-heading', label: 'Heading look', value: headingStyle, set: setHeadingStyle, options: DOC_HEADING_STYLES },
+                { id: 'studio-table', label: 'Table look', value: tableStyle, set: setTableStyle, options: DOC_TABLE_STYLES },
+                { id: 'studio-margin', label: 'Blank space at page edges', value: marginStyle, set: setMarginStyle, options: DOC_MARGIN_STYLES },
+                { id: 'studio-header-footer', label: 'Top & bottom line of each page', value: headerFooterStyle, set: setHeaderFooterStyle, options: DOC_HEADER_FOOTER_STYLES },
+                { id: 'studio-list', label: 'List markers (bullets or numbers)', value: listStyle, set: setListStyle, options: DOC_LIST_STYLES },
+                { id: 'studio-line-spacing', label: 'Space between lines', value: lineSpacing, set: setLineSpacing, options: DOC_LINE_SPACINGS },
+                { id: 'studio-para-spacing', label: 'Space between paragraphs', value: paraSpacing, set: setParaSpacing, options: DOC_PARA_SPACINGS },
+                { id: 'studio-heading-numbering', label: 'Numbers on headings', value: headingNumbering, set: setHeadingNumbering, options: DOC_HEADING_NUMBERINGS },
+                { id: 'studio-page-border', label: 'Border around each page', value: pageBorder, set: setPageBorder, options: DOC_PAGE_BORDERS },
               ].map((field) => (
                 <div key={field.id}>
                   <label htmlFor={field.id} className={labelClass}>{field.label}</label>
@@ -2491,15 +3213,77 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                   </select>
                 </div>
               ))}
+
+              <label className="flex min-h-[44px] cursor-pointer items-start gap-3 rounded-xl border border-[#E5E0D5] bg-white px-3 py-2.5 text-sm text-slate-800">
+                <input
+                  type="checkbox"
+                  checked={includeQuestion}
+                  onChange={(event) => setIncludeQuestion(event.target.checked)}
+                  className="mt-0.5 h-5 w-5 shrink-0 accent-[#1D4ED8]"
+                />
+                <span>
+                  <strong>Include the assignment question</strong> in the preview and downloaded file.
+                  Untick to submit answers only.
+                </span>
+              </label>
+
+              {hasCodeBlocks && (
+                <fieldset>
+                  <legend className={labelClass}>Code blocks</legend>
+                  <div className="grid grid-cols-2 gap-2" role="group" aria-label="Code block colour">
+                    {(
+                      [
+                        { id: 'dark', name: 'Dark code' },
+                        { id: 'light', name: 'Light code' },
+                      ] as const
+                    ).map((option) => (
+                      <button
+                        key={option.id}
+                        type="button"
+                        aria-pressed={codeTheme === option.id}
+                        onClick={() => setCodeTheme(option.id)}
+                        className={`min-h-[44px] rounded-xl border px-3 py-2 text-sm font-semibold ${
+                          codeTheme === option.id
+                            ? 'border-[#1D4ED8] bg-[#1D4ED8]/5 text-slate-900'
+                            : 'border-[#E5E0D5] bg-white text-slate-600 hover:border-[#1D4ED8]'
+                        }`}
+                      >
+                        {option.name}
+                      </button>
+                    ))}
+                  </div>
+                  <label className="mt-2 flex min-h-[44px] cursor-pointer items-center gap-3 rounded-xl border border-[#E5E0D5] bg-white px-3 py-2.5 text-sm text-slate-800">
+                    <input
+                      type="checkbox"
+                      checked={codeLineNumbers}
+                      onChange={(event) => setCodeLineNumbers(event.target.checked)}
+                      className="h-5 w-5 shrink-0 accent-[#1D4ED8]"
+                    />
+                    <span>Show line numbers on code blocks</span>
+                  </label>
+                </fieldset>
+              )}
               </div>
             </details>
 
             {/* Section order — reorder solution sections */}
             <section aria-label="Section order" className="rounded-xl border border-[#E5E0D5] px-3 py-3">
-              <h3 className="text-sm font-bold text-slate-900">Section order</h3>
+              <h3 className="text-sm font-bold text-slate-900">Step 3a — Section order</h3>
               <p className="mt-1 text-sm text-slate-500">
                 Move solution sections up or down. The preview and your downloaded file follow this order.
               </p>
+              {isCpp && (
+                <p className="mt-1 text-sm font-semibold text-slate-600">
+                  Reordering applies to the PDF preview; the .cpp file is unchanged.
+                </p>
+              )}
+              {orderChanged && (
+                <p role="alert" className="mt-2 rounded-xl bg-amber-50 p-3 text-sm leading-relaxed text-amber-900">
+                  Section order changed — section references in the text (for example “see Section 2”)
+                  may not match the new order. Read through once before submitting.
+                </p>
+              )}
+              <p aria-live="polite" className="sr-only">{moveAnnouncement}</p>
               <ol className="mt-2 space-y-2">
                 {safeSectionOrder.map((originalIndex, position) => {
                   const title = subject.solutionSections[originalIndex].title;
@@ -2511,51 +3295,82 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                       <button
                         type="button"
                         aria-label={`Move ${title} up`}
+                        title="Move up"
                         disabled={position === 0}
                         onClick={() => moveSection(position, -1)}
-                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-xl border border-[#E5E0D5] bg-white px-2 py-2 text-sm font-semibold text-slate-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8] disabled:cursor-not-allowed disabled:text-slate-300"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E5E0D5] bg-white px-2 py-2 text-slate-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8] disabled:cursor-not-allowed disabled:text-slate-300"
                       >
-                        <ArrowUp className="h-4 w-4" aria-hidden="true" /> Move up
+                        <ArrowUp className="h-5 w-5" aria-hidden="true" />
                       </button>
                       <button
                         type="button"
                         aria-label={`Move ${title} down`}
+                        title="Move down"
                         disabled={position === safeSectionOrder.length - 1}
                         onClick={() => moveSection(position, 1)}
-                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-xl border border-[#E5E0D5] bg-white px-2 py-2 text-sm font-semibold text-slate-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8] disabled:cursor-not-allowed disabled:text-slate-300"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E5E0D5] bg-white px-2 py-2 text-slate-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8] disabled:cursor-not-allowed disabled:text-slate-300"
                       >
-                        <ArrowDown className="h-4 w-4" aria-hidden="true" /> Move down
+                        <ArrowDown className="h-5 w-5" aria-hidden="true" />
                       </button>
                     </li>
                   );
                 })}
               </ol>
-              <button
-                type="button"
-                onClick={() => setSectionOrder(subject.solutionSections.map((_, index) => index))}
-                className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
-              >
-                <RotateCcw className="h-4 w-4" aria-hidden="true" /> Reset order
-              </button>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  disabled={!orderChanged}
+                  onClick={() => {
+                    snapshotBeforeReset('reset section order');
+                    setSectionOrder(subject.solutionSections.map((_, index) => index));
+                    setMoveAnnouncement('Section order reset to the original order.');
+                  }}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8] disabled:cursor-not-allowed disabled:text-slate-300"
+                >
+                  <RotateCcw className="h-4 w-4" aria-hidden="true" /> Reset order
+                </button>
+                {lastReset && (
+                  <button
+                    type="button"
+                    onClick={undoReset}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#1D4ED8] bg-[#1D4ED8]/5 px-3 py-2 text-sm font-semibold text-[#1D4ED8] hover:bg-[#1D4ED8]/10"
+                  >
+                    Undo ({lastReset.label})
+                  </button>
+                )}
+              </div>
             </section>
 
             {/* Edit answers — student's own wording for para/list blocks */}
             <section aria-label="Edit answers" className="rounded-xl border border-[#E5E0D5] px-3 py-3">
-              <h3 className="text-sm font-bold text-slate-900">Edit answers</h3>
+              <h3 className="text-sm font-bold text-slate-900">Step 3b — Edit answers</h3>
               <p className="mt-1 text-sm text-slate-500">
                 Rewrite any answer in your own words. Your edits appear in the preview and downloaded file; the sample itself is unchanged.
               </p>
-              <p className="mt-1 text-sm text-slate-500">Tables, code and headings cannot be edited here.</p>
+              <p className="mt-1 text-sm text-slate-500">
+                Tables, code and headings cannot be edited here. Your name/VU ID placeholders fill
+                automatically — you do not need to type them into the answers.
+              </p>
+              {isCpp && (
+                <p className="mt-1 text-sm font-semibold text-slate-600">
+                  Editing applies to the PDF preview; the .cpp file is unchanged.
+                </p>
+              )}
               <div className="mt-2 space-y-2">
-                {subject.solutionSections.map((section, originalIndex) => {
-                  const edited = Object.keys(blockEdits).some((key) => key.startsWith(`${originalIndex}:`));
+                {safeSectionOrder.map((originalIndex, position) => {
+                  const section = subject.solutionSections[originalIndex];
                   const editableBlocks = (section.blocks ?? [])
                     .map((block, blockIndex) => ({ block, blockIndex }))
                     .filter(({ block }) => block.type === 'para' || block.type === 'list');
+                  const edited = editableBlocks.some(({ blockIndex }) =>
+                    isBlockEdited(originalIndex, blockIndex),
+                  );
                   return (
                     <details key={originalIndex} className="rounded-xl bg-slate-50 px-3 py-2">
                       <summary className="flex min-h-[44px] cursor-pointer items-center gap-2 text-sm font-semibold text-slate-800">
-                        <span className="min-w-0 flex-1">{substituteIdentity(section.title)}</span>
+                        <span className="min-w-0 flex-1">
+                          {position + 1}. {substituteIdentity(section.title)}
+                        </span>
                         {edited && (
                           <span className="shrink-0 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-900">
                             Edited
@@ -2568,8 +3383,8 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                         )}
                         {editableBlocks.map(({ block, blockIndex }, editableIndex) => {
                           const key = `${originalIndex}:${blockIndex}`;
-                          const originalText =
-                            block.type === 'para' ? block.text : block.type === 'list' ? block.items.join('\n') : '';
+                          const originalText = originalBlockText(originalIndex, blockIndex);
+                          const value = blockEdits[key] ?? originalText;
                           const fieldId = `edit-${originalIndex}-${blockIndex}`;
                           return (
                             <div key={key}>
@@ -2577,31 +3392,48 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                                 {block.type === 'list'
                                   ? `List ${editableIndex + 1} (one item per line)`
                                   : `Paragraph ${editableIndex + 1}`}
+                                {isBlockEdited(originalIndex, blockIndex) ? ' · edited' : ''}
                               </label>
                               <textarea
                                 id={fieldId}
-                                value={blockEdits[key] ?? originalText}
+                                value={value}
+                                maxLength={20000}
+                                placeholder="Write this answer in your own words. Your name/VU ID placeholders fill automatically."
                                 rows={Math.min(8, Math.max(3, Math.ceil(originalText.length / 70)))}
-                                onChange={(event) =>
-                                  setBlockEdits((prev) => ({ ...prev, [key]: event.target.value }))
-                                }
+                                onChange={(event) => {
+                                  const nextValue = event.target.value;
+                                  setBlockEdits((prev) => {
+                                    if (nextValue === originalText) {
+                                      const { [key]: _removed, ...rest } = prev;
+                                      return rest;
+                                    }
+                                    return { ...prev, [key]: nextValue };
+                                  });
+                                }}
                                 className="w-full rounded-xl border border-[#E5E0D5] bg-white px-3 py-2.5 text-base leading-relaxed text-slate-900 shadow-xs outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/30 sm:text-sm"
                               />
+                              {value.trim() === '' && (
+                                <p role="status" className="mt-1 text-sm font-semibold text-amber-800">
+                                  This {block.type === 'list' ? 'list' : 'paragraph'} is empty — it will be
+                                  blank in your downloaded file. Reset the section to bring the sample text back.
+                                </p>
+                              )}
                             </div>
                           );
                         })}
                         {edited && (
                           <button
                             type="button"
-                            onClick={() =>
+                            onClick={() => {
+                              snapshotBeforeReset(`reset edits in "${section.title}"`);
                               setBlockEdits((prev) =>
                                 Object.fromEntries(
                                   Object.entries(prev).filter(
                                     ([key]) => !key.startsWith(`${originalIndex}:`),
                                   ),
                                 ),
-                              )
-                            }
+                              );
+                            }}
                             className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
                           >
                             <RotateCcw className="h-4 w-4" aria-hidden="true" /> Reset section
@@ -2612,7 +3444,31 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                   );
                 })}
               </div>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  disabled={editedCount === 0}
+                  onClick={() => {
+                    snapshotBeforeReset('reset all edits');
+                    setBlockEdits({});
+                  }}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8] disabled:cursor-not-allowed disabled:text-slate-300"
+                >
+                  <RotateCcw className="h-4 w-4" aria-hidden="true" /> Reset all edits
+                  {editedCount > 0 ? ` (${editedCount})` : ''}
+                </button>
+                {lastReset && (
+                  <button
+                    type="button"
+                    onClick={undoReset}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#1D4ED8] bg-[#1D4ED8]/5 px-3 py-2 text-sm font-semibold text-[#1D4ED8] hover:bg-[#1D4ED8]/10"
+                  >
+                    Undo ({lastReset.label})
+                  </button>
+                )}
+              </div>
             </section>
+
 
             {credentialsMissing && (
               <p role="status" className="rounded-xl bg-amber-50 p-3 text-sm leading-relaxed text-amber-900">
@@ -2622,6 +3478,19 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
             {downloadError && (
               <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm leading-relaxed text-red-900">
                 {downloadError}
+              </p>
+            )}
+
+            {subject.checklist.length > 0 && (
+              <p role="status" className="rounded-xl bg-slate-50 p-3 text-sm leading-relaxed text-slate-700">
+                Checklist: <strong>{checklistCount}/{subject.checklist.length} done</strong>
+                {checklistCount < subject.checklist.length
+                  ? ' — finish it below before you submit.'
+                  : ' — all done.'}{' '}
+                The checklist is for you only; it is <strong>not</strong> included in your downloaded file.{' '}
+                <a href="#studio-checklist" className="font-semibold text-[#1D4ED8] hover:underline">
+                  Open checklist
+                </a>
               </p>
             )}
 
@@ -2637,19 +3506,28 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                 : !identityValid
                   ? 'Add your name & VU ID'
                   : isCpp
-                    ? 'Step 4 — Download my .cpp file'
-                    : 'Step 4 — Download my Word file'}
+                    ? 'Step 5 — Download my .cpp file'
+                    : 'Step 5 — Download my Word file'}
             </button>
             {downloadDone && (
               <p role="status" className="rounded-xl bg-emerald-50 p-3 text-sm leading-relaxed text-emerald-900">{downloadDone}</p>
             )}
             <p className="text-center text-sm text-slate-500">
               {subject.code}-Assignment2-{normalizedVuid || 'Student'}
-              {isCpp ? '.cpp · Plain code file' : `.docx · Variant ${variantCode}`}
+              {isCpp ? '.cpp · Plain code file' : `.docx · Style ${variantCode}`}
             </p>
-            {nameHasNonLatin && (
+            {(nameHasNonLatin || editsHaveNonLatin || coverHasNonLatin) && (
               <p role="alert" className="rounded-xl bg-amber-50 p-3 text-sm leading-relaxed text-amber-900">
-                Your name contains Urdu or other non-Latin script. The PDF font cannot show it, so your name may be missing in the PDF — the Word file keeps it correctly.
+                {[
+                  nameHasNonLatin ? 'your name' : '',
+                  coverHasNonLatin ? 'your cover extras' : '',
+                  editsHaveNonLatin ? 'your edited answers' : '',
+                ]
+                  .filter(Boolean)
+                  .join(', ')
+                  .replace(/^./, (letter) => letter.toUpperCase())}{' '}
+                contain Urdu or other non-Latin script. The PDF font cannot show it, so that text may
+                be missing in the PDF — the Word file keeps it correctly.
               </p>
             )}
             <button
@@ -2664,12 +3542,32 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
             <p className="text-center text-sm leading-relaxed text-slate-500">
               PDF is <strong>not</strong> the instructor format. Submit the {isCpp ? '.cpp' : 'Word (.docx)'} file on the LMS; use PDF only for reading or printing.
             </p>
+            {subject.code === 'CS403P' && (
+              <>
+                <button
+                  type="button"
+                  onClick={downloadSql}
+                  disabled={downloading}
+                  className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#1D4ED8] bg-[#1D4ED8]/5 px-4 py-3 text-base font-semibold text-[#1D4ED8] hover:bg-[#1D4ED8]/10 disabled:bg-slate-100"
+                >
+                  <Download className="h-5 w-5" aria-hidden="true" />
+                  {identityValid ? 'Download my .sql script (for SSMS)' : 'Add your name & VU ID'}
+                </button>
+                <p className="text-center text-sm leading-relaxed text-slate-500">
+                  The script already carries your name and EmployeeID and ends with the Question (a)
+                  and (b) queries. Keep the database name{' '}
+                  <strong>{asString(subject.interactive.databaseNamePlaceholder, 'EmployeeManagementDB')}</strong>{' '}
+                  in both the CREATE DATABASE and USE lines, or rename both together. Run it yourself
+                  in SSMS and take your own screenshots — do not submit the .sql file.
+                </p>
+              </>
+            )}
           </div>
         </section>
 
         {/* Word-like preview — document theme is scoped to this page only. */}
         <section aria-label="Document preview" className="min-w-0 scroll-mt-[190px] lg:scroll-mt-24" ref={previewRef}>
-          <h2 className="mb-3 text-xl font-bold text-slate-900">Step 3 — Check the preview</h2>
+          <h2 className="mb-3 text-xl font-bold text-slate-900">Step 4 — Check the preview</h2>
           <div className={`rounded-2xl border bg-slate-100 p-2 shadow-xs transition-shadow sm:p-6 ${styleFlash ? 'border-[#1D4ED8] ring-4 ring-[#1D4ED8]/30' : 'border-[#E5E0D5]'}`}>
             <article
               className="mx-auto shadow-md"
@@ -2757,26 +3655,48 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                     {subject.dueDateDisplay}
                   </dd>
                 </div>
+                {coverSemester.trim() && (
+                  <div>
+                    <dt className="inline font-bold">Semester: </dt>
+                    <dd className="inline">{coverSemester.trim()}</dd>
+                  </div>
+                )}
+                {coverSection.trim() && (
+                  <div>
+                    <dt className="inline font-bold">Section: </dt>
+                    <dd className="inline">{coverSection.trim()}</dd>
+                  </div>
+                )}
+                {coverInstructor.trim() && (
+                  <div>
+                    <dt className="inline font-bold">Instructor: </dt>
+                    <dd className="inline">{coverInstructor.trim()}</dd>
+                  </div>
+                )}
               </dl>
 
-              <h2 className="mt-8 text-[1.45em] font-bold" style={previewHeadingStyle}>
-                Assignment Question
-              </h2>
-              {subject.questionSections.map((section, index) => (
-                <div key={index} className="mt-5">
-                  <h3 className="text-[1.18em] font-bold" style={previewHeadingStyle}>
-                    {substituteIdentity(section.title)}
-                  </h3>
-                  <div className="mt-2">
-                    <SectionBody section={section} accent={theme.accent} />
-                  </div>
-                </div>
-              ))}
+              {includeQuestion && (
+                <>
+                  <h2 className="mt-8 text-[1.45em] font-bold" style={previewHeadingStyle}>
+                    Assignment Question
+                  </h2>
+                  {subject.questionSections.map((section, index) => (
+                    <div key={index} className="mt-5">
+                      <h3 className="text-[1.18em] font-bold" style={previewHeadingStyle}>
+                        {substituteIdentity(section.title)}
+                      </h3>
+                      <div className="mt-2">
+                        <SectionBody section={section} accent={theme.accent} />
+                      </div>
+                    </div>
+                  ))}
+                </>
+              )}
 
               <h2 className="mt-10 text-[1.45em] font-bold" style={previewHeadingStyle}>
                 Solution
               </h2>
-              {editedSubject.solutionSections.map((section, index) => (
+              {previewSubject.solutionSections.map((section, index) => (
                 <div key={index} className="mt-5">
                   <h3 className="text-[1.18em] font-bold" style={previewHeadingStyle}>
                     {substituteIdentity(applyHeadingNumbering(section.title, index, headingNumbering))}
@@ -2794,15 +3714,16 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                   </h3>
                   {branchDigit !== null && (
                     <p className="mt-2 text-[0.85em] italic text-slate-600">
-                      Your VU ID ends in {branchDigit} — your code takes the {branchDigit <= 5 ? '<=5' : '>5'} branch
+                      Your VU ID ends in {branchDigit},{' '}
                       {branchDigit <= 5
-                        ? ', which matches the sample branch (digit 3).'
-                        : '; sample numbers above use digit 3, so your output order will differ accordingly.'}
+                        ? 'so the program adds one extra job of 7 pages at the end.'
+                        : 'so the program adds extra jobs of 7 and then 12 pages at the end.'}{' '}
+                      The code below is exactly what the .cpp download contains (TODO comments removed).
                     </p>
                   )}
-                  <pre className="mt-2 overflow-x-auto overscroll-x-contain rounded-xl bg-slate-900 p-4 font-mono text-[13px] leading-relaxed text-slate-100">
-                    <code>{cleanCpp()}</code>
-                  </pre>
+                  <div className="mt-2">
+                    <CodeBlock text={cleanCpp()} />
+                  </div>
                 </div>
               )}
 
@@ -2816,8 +3737,13 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
           </div>
           <p className="mt-2 text-sm text-slate-500">
             Preview only — the downloaded {isCpp ? '.cpp' : 'Word'} file uses the same{' '}
-            {isCpp ? 'code' : 'variant, theme, font, size, page and cover choices'}. In the downloaded
-            file, sample and studio notes are cleaned out; your answers and numbers stay unchanged.
+            {isCpp ? 'code' : 'style, colour, font, size, page and cover choices'}.{' '}
+            {editedCount > 0
+              ? `Your ${editedCount} edited answer${editedCount > 1 ? 's are' : ' is'} kept in the download. `
+              : 'Any answers you edit are kept in the download. '}
+            {orderChanged ? 'Your section order is kept too. ' : ''}
+            {!includeQuestion ? 'The assignment question is left out, as you chose. ' : ''}
+            In the downloaded file, sample and studio notes are cleaned out.
           </p>
         </section>
       </div>
@@ -2825,7 +3751,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
       <SectionAccordion heading="Assignment question (exact)" sections={subject.questionSections} defaultOpenFirst />
       <SectionAccordion
         heading="Sample solution (explained)"
-        sections={editedSubject.solutionSections.map((section, index) => ({
+        sections={previewSubject.solutionSections.map((section, index) => ({
           ...section,
           title: applyHeadingNumbering(section.title, index, headingNumbering),
         }))}
@@ -2835,13 +3761,17 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
 
       {subject.checklist.length > 0 && (
         <section
+          id="studio-checklist"
           aria-label="Pre-submission checklist"
-          className="rounded-2xl border border-[#E5E0D5] bg-white p-5 shadow-xs sm:p-6"
+          className="scroll-mt-24 rounded-2xl border border-[#E5E0D5] bg-white p-5 shadow-xs sm:p-6"
         >
           <h2 className="flex items-center gap-2 text-xl font-bold text-slate-900">
             <CheckCircle2 className="h-5 w-5 text-[#1D4ED8]" aria-hidden="true" />
             Pre-submission checklist ({checklistCount}/{subject.checklist.length})
           </h2>
+          <p className="mt-1 text-sm text-slate-500">
+            For your eyes only — this checklist is not included in your downloaded file.
+          </p>
           <div className="mt-4 space-y-2">
             {subject.checklist.map((item, index) => (
               <label
@@ -2928,6 +3858,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
       </div>
     </div>
     </PreviewStyleContext.Provider>
+    </SqlIdentityContext.Provider>
     </IdentityContext.Provider>
   );
 };

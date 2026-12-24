@@ -66,6 +66,7 @@ export type DocLineSpacing = 'single' | 'relaxed' | 'double';
 export type DocParaSpacing = 'compact' | 'normal' | 'spacious';
 export type DocHeadingNumbering = 'numbered' | 'plain' | 'section';
 export type DocPageBorder = 'none' | 'single' | 'double';
+export type DocCodeTheme = 'light' | 'dark';
 
 export interface DocStyleOption<T extends string = string> {
   id: T;
@@ -244,6 +245,13 @@ export interface VariantSelection {
   paraSpacing?: DocParaSpacing;
   headingNumbering?: DocHeadingNumbering;
   pageBorder?: DocPageBorder;
+  coverSemester?: string;
+  coverSection?: string;
+  coverInstructor?: string;
+  includeQuestion?: boolean;
+  codeTheme?: DocCodeTheme;
+  codeLineNumbers?: boolean;
+  editedTexts?: string[];
 }
 
 /** FNV-1a 32-bit hash of a seed string (e.g. a VU ID). */
@@ -345,6 +353,54 @@ export interface AssignmentDocxOptions {
   headingNumbering?: DocHeadingNumbering;
   /** Default 'none'. */
   pageBorder?: DocPageBorder;
+  /** Extra cover line "Semester: ..." — only when non-empty. */
+  coverSemester?: string;
+  /** Extra cover line "Section: ..." — only when non-empty. */
+  coverSection?: string;
+  /** Extra cover line "Instructor: ..." — only when non-empty. */
+  coverInstructor?: string;
+  /** Default true; false omits the Assignment Question sections. */
+  includeQuestion?: boolean;
+  /** Code block shading/text colour. Default 'light'. */
+  codeTheme?: DocCodeTheme;
+  /** Prefix code lines with line numbers. Default false. */
+  codeLineNumbers?: boolean;
+  /**
+   * Exact raw block texts the student edited themselves. Those blocks are
+   * exempt from warning-wording removal (their wording is kept verbatim);
+   * identity-placeholder substitution still applies.
+   */
+  editedTexts?: string[];
+}
+
+/** Optional cover lines (Semester/Section/Instructor), non-empty only. */
+export function coverExtraLines(
+  options: Pick<AssignmentDocxOptions, 'coverSemester' | 'coverSection' | 'coverInstructor'>,
+): string[] {
+  const lines: string[] = [];
+  if (options.coverSemester?.trim()) lines.push(`Semester: ${options.coverSemester.trim()}`);
+  if (options.coverSection?.trim()) lines.push(`Section: ${options.coverSection.trim()}`);
+  if (options.coverInstructor?.trim()) lines.push(`Instructor: ${options.coverInstructor.trim()}`);
+  return lines;
+}
+
+/**
+ * Table body font size scaled by column count, so wide tables (e.g. the
+ * 27-column CS502 DP tables) stay inside the page. Shared DOCX + PDF.
+ */
+export function tableFontSizePt(baseSize: number, columns: number): number {
+  if (columns <= 4) return Math.max(8.5, baseSize - 1);
+  if (columns <= 6) return Math.max(8, baseSize - 2);
+  if (columns <= 9) return Math.min(9, Math.max(7, baseSize - 3));
+  if (columns <= 14) return Math.min(8, Math.max(6.5, baseSize - 4));
+  if (columns <= 20) return Math.min(7.5, Math.max(6, baseSize - 5));
+  return Math.min(6.5, Math.max(5, baseSize - 6));
+}
+
+/** Line-number prefix for a code line ('' when numbering is off). */
+export function codeLinePrefix(index: number, total: number, enabled?: boolean): string {
+  if (!enabled) return '';
+  return `${String(index + 1).padStart(String(Math.max(1, total)).length)} | `;
 }
 
 /** Map a variant selection onto builder options (UI integration helper). */
@@ -371,6 +427,13 @@ export function optionsFromSelection(
     paraSpacing: sel.paraSpacing,
     headingNumbering: sel.headingNumbering,
     pageBorder: sel.pageBorder,
+    coverSemester: sel.coverSemester,
+    coverSection: sel.coverSection,
+    coverInstructor: sel.coverInstructor,
+    includeQuestion: sel.includeQuestion,
+    codeTheme: sel.codeTheme,
+    codeLineNumbers: sel.codeLineNumbers,
+    editedTexts: sel.editedTexts,
   };
 }
 
@@ -471,8 +534,14 @@ function cleanLine(line: string): string {
  * is processed line-wise: warning comment lines are stripped, code lines
  * keep their indentation and content.
  */
-export function cleanExportText(text: string): string {
+export function cleanExportText(text: string, editedTexts?: Iterable<string>): string {
   if (!text) return '';
+  // Student-edited block, exact match: keep their wording verbatim (no
+  // warning removal / neutralising). Placeholder substitution happens in
+  // the builders after this, so it still applies.
+  if (editedTexts) {
+    for (const edited of editedTexts) if (edited === text) return text;
+  }
   const cleaned = String(text)
     .split('\n')
     .map(cleanLine)
@@ -486,33 +555,119 @@ export function isStandaloneConclusionTitle(title: string): boolean {
   return /^\s*(\d+\s*[.)]\s*)?conclusion\s*$/i.test(title || '');
 }
 
-/**
- * Solution sections that belong in an export: all of them, including a
- * standalone "Conclusion" section (preview = download; audit 24 Dec 2026).
- */
-export function exportableSolutionSections(subject: AssignmentSubject): AssignmentSection[] {
-  return [...subject.solutionSections];
+/** Study-only instruction section (CS403P screenshot steps): never exported. */
+export function isStudentStepsSection(section: AssignmentSection): boolean {
+  return /^\s*(section\s*\d+\s*[-\u2014\u2013:.]?\s*)?student steps\b/i.test(section.title || '');
 }
 
 /**
- * CS301 branch note for exports, or null when no note is needed. The
- * worked numbers in the sections use a VU ID last digit of 3 (the
- * insert-7-only branch); a student whose ID ends in a digit greater
- * than 5 takes the insert-7-then-12 branch, so their output order
- * differs. Digit <= 5 matches the worked numbers: no note, so matched
- * output is unchanged.
+ * Solution sections that belong in an export: all of them, including a
+ * standalone "Conclusion" section (preview = download; audit 24 Dec 2026),
+ * except study-only "Student Steps ..." instruction sections, which are
+ * replaced in exports by labelled screenshot placeholder boxes.
+ */
+export function exportableSolutionSections(subject: AssignmentSubject): AssignmentSection[] {
+  return subject.solutionSections.filter((section) => !isStudentStepsSection(section));
+}
+
+export interface ScreenshotPlaceholder {
+  label: string;
+  /** Marks from the subject data, when stated there; never invented. */
+  marks?: number;
+  description?: string;
+  /** Full labelled placeholder line for the export box. */
+  text: string;
+}
+
+function sectionTexts(section: AssignmentSection): string[] {
+  const texts: string[] = [section.title];
+  for (const block of section.blocks ?? []) {
+    if (block.type === 'para' || block.type === 'code') texts.push(block.text);
+    else if (block.type === 'list') texts.push(...block.items);
+    else if (block.type === 'table') {
+      texts.push(...block.headers, ...block.rows.flat().map(String));
+    }
+  }
+  if (section.bodyMarkdown) texts.push(section.bodyMarkdown);
+  return texts;
+}
+
+/**
+ * The four CS403P screenshot placeholder boxes (a-d) for exports, in
+ * place of the excluded student-steps instructions. Marks/descriptions
+ * are parsed from the subject data ("a - ... [Marks: 3]" question list,
+ * checklist "(a) ... [3]" fallback); when no marks are stated in the
+ * data the label carries none. Empty for subjects without a
+ * student-steps section.
+ */
+export function screenshotPlaceholders(subject: AssignmentSubject): ScreenshotPlaceholder[] {
+  if (!subject.solutionSections.some(isStudentStepsSection)) return [];
+  const found = new Map<string, { marks?: number; description?: string }>();
+  const questionTexts = subject.questionSections.flatMap(sectionTexts);
+  for (const text of questionTexts) {
+    const match = text.match(
+      /^\s*\(?([a-d])\)?\s*[-\u2014\u2013:.]\s*(.+?)\s*\[\s*marks?\s*:\s*(\d+(?:\.\d+)?)\s*\]\s*$/i,
+    );
+    if (match) {
+      found.set(match[1].toLowerCase(), {
+        description: match[2].trim(),
+        marks: Number(match[3]),
+      });
+    }
+  }
+  for (const text of subject.checklist ?? []) {
+    for (const match of text.matchAll(/\(([a-d])\)[^[\]]*\[(\d+(?:\.\d+)?)\]/gi)) {
+      const key = match[1].toLowerCase();
+      if (found.get(key)?.marks === undefined) {
+        found.set(key, { ...found.get(key), marks: Number(match[2]) });
+      }
+    }
+  }
+  return ['a', 'b', 'c', 'd'].map((label) => {
+    const info = found.get(label);
+    const parts = [`Screenshot (${label})`];
+    if (info?.description) parts.push(info.description);
+    if (info?.marks !== undefined) parts.push(`[${info.marks} Marks]`);
+    return {
+      label,
+      marks: info?.marks,
+      description: info?.description,
+      text: `${parts.join(' \u2014 ')} \u2014 paste your screenshot here`,
+    };
+  });
+}
+
+function heapFromKeyAnswers(subject: AssignmentSubject, key: string): string | null {
+  const value = subject.keyAnswers?.[key];
+  if (!Array.isArray(value) || !value.length) return null;
+  if (!value.every((n) => typeof n === 'number' && Number.isFinite(n))) return null;
+  return value.join(' ');
+}
+
+/**
+ * CS301 branch note for exports, or null when the ID has no digit. Both
+ * branches are stated positively with the student's own final heap
+ * (from keyAnswers when present): digit > 5 inserts 7 then 12, digit
+ * <= 5 inserts 7 only.
  */
 export function cs301BranchNote(subject: AssignmentSubject, vuid: string): string | null {
   if (subject.code !== 'CS301') return null;
   const digits = (vuid || '').replace(/\D/g, '');
   if (!digits) return null;
   const digit = Number(digits[digits.length - 1]);
-  if (digit <= 5) return null;
+  if (digit > 5) {
+    const heap = heapFromKeyAnswers(subject, 'finalHeapLastDigitGreaterThan5');
+    return (
+      `Note: Your student ID ends in ${digit}, so the code takes the branch ` +
+      'for a last digit greater than 5 (insert 7, then 12).' +
+      (heap ? ` Your final heap (array order) is ${heap}.` : '')
+    );
+  }
+  const heap = heapFromKeyAnswers(subject, 'finalHeapLastDigitLessOrEqual5');
   return (
     `Note: Your student ID ends in ${digit}, so the code takes the branch ` +
-    'for a last digit greater than 5 (insert 7, then 12). The worked ' +
-    'numbers in the sections below use a last digit of 3, so your output ' +
-    'order will differ from the order shown there.'
+    'for a last digit of 5 or less (insert 7 only).' +
+    (heap ? ` Your final heap (array order) is ${heap}.` : '')
   );
 }
 
@@ -584,6 +739,8 @@ interface ParaStyle extends RunStyle {
   shading?: string;
   keepNext?: boolean;
   borderBottom?: string;
+  /** Border colour on all four sides (screenshot placeholder boxes). */
+  borderAll?: string;
 }
 
 interface BuilderStyles {
@@ -594,6 +751,11 @@ interface BuilderStyles {
   paraSpacing: DocParaSpacing;
   pageBorder: DocPageBorder;
   tint: string;
+  codeTheme: DocCodeTheme;
+  codeLineNumbers: boolean;
+  editedTexts: ReadonlySet<string>;
+  /** Text width in twips (page width minus both margins), for table grids. */
+  contentWidthTwips: number;
 }
 
 class DocumentBuilder {
@@ -614,7 +776,12 @@ class DocumentBuilder {
 
   /** Single choke point for exported text: sanitise, then substitute identity placeholders. */
   private clean(text: string): string {
-    return substituteExportPlaceholders(cleanExportText(text), this.identity);
+    // Exact student-edited block text skips warning removal inside
+    // cleanExportText; placeholder substitution still applies here.
+    return substituteExportPlaceholders(
+      cleanExportText(text, this.styles.editedTexts),
+      this.identity,
+    );
   }
 
   private run(text: string, style: RunStyle): string {
@@ -628,22 +795,33 @@ class DocumentBuilder {
       style.color ? `<w:color w:val="${esc(style.color)}"/>` : '',
       `<w:sz w:val="${halfPoints}"/><w:szCs w:val="${halfPoints}"/>`,
     ].join('');
-    // Preserve line breaks inside a run as <w:br/> segments.
-    const segments = text.split('\n');
-    const body = segments
-      .map((segment, index) => `${index > 0 ? '<w:br/>' : ''}<w:t xml:space="preserve">${esc(segment)}</w:t>`)
+    // Preserve line breaks as <w:br/> and tabs as <w:tab/> (code
+    // indentation must survive Word's whitespace handling).
+    const body = text
+      .split('\n')
+      .map((segment, index) => {
+        const inner = segment
+          .split('\t')
+          .map((part) => `<w:t xml:space="preserve">${esc(part)}</w:t>`)
+          .join('<w:tab/>');
+        return `${index > 0 ? '<w:br/>' : ''}${inner}`;
+      })
       .join('');
     return `<w:r><w:rPr>${props}</w:rPr>${body}</w:r>`;
   }
 
-  para(rawText: string, style: ParaStyle = {}): void {
-    const text = rawText ? this.clean(rawText) : '';
+  para(rawText: string, style: ParaStyle = {}, alreadyCleaned = false): void {
+    const text = rawText ? (alreadyCleaned ? rawText : this.clean(rawText)) : '';
     if (rawText && !text) return; // pure warning wording: omit entirely
+    const borderEdge = (edge: string, color: string) =>
+      `<w:${edge} w:val="single" w:sz="6" w:space="8" w:color="${esc(color)}"/>`;
     const pPr = [
       style.keepNext ? '<w:keepNext/>' : '',
-      style.borderBottom
-        ? `<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="4" w:color="${esc(style.borderBottom)}"/></w:pBdr>`
-        : '',
+      style.borderAll
+        ? `<w:pBdr>${['top', 'left', 'bottom', 'right'].map((e) => borderEdge(e, style.borderAll as string)).join('')}</w:pBdr>`
+        : style.borderBottom
+          ? `<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="4" w:color="${esc(style.borderBottom)}"/></w:pBdr>`
+          : '',
       `<w:spacing w:before="${Math.round((style.spaceBeforePt ?? 0) * 20)}" w:after="${Math.round((style.spaceAfterPt ?? 6) * DOC_PARA_SPACING_SCALE[this.styles.paraSpacing] * 20)}" w:line="${DOC_LINE_SPACING_TWIPS[this.styles.lineSpacing]}" w:lineRule="auto"/>`,
       style.shading ? `<w:shd w:val="clear" w:color="auto" w:fill="${esc(style.shading)}"/>` : '',
       style.align ? `<w:jc w:val="${style.align}"/>` : '',
@@ -673,24 +851,55 @@ class DocumentBuilder {
       .map((item) => this.clean(item))
       .filter(Boolean)
       .forEach((item, index) => {
-        this.para(`${numbered ? `${index + 1}.` : '•'}  ${item}`, { spaceAfterPt: 3 });
+        this.para(`${numbered ? `${index + 1}.` : '•'}  ${item}`, { spaceAfterPt: 3 }, true);
       });
   }
 
   code(rawText: string): void {
     const text = this.clean(rawText);
     if (!text) return;
-    for (const line of text.split('\n')) {
+    const dark = this.styles.codeTheme === 'dark';
+    const lines = text.split('\n');
+    // Tab stops every 0.25 inch so <w:tab/> indentation (one tab per
+    // 4 leading spaces) lands at a code-like depth, not Word's 0.5".
+    const tabStops = Array.from(
+      { length: Math.max(1, Math.floor(this.styles.contentWidthTwips / 360)) },
+      (_, i) => `<w:tab w:val="left" w:pos="${(i + 1) * 360}"/>`,
+    ).join('');
+    lines.forEach((line, index) => {
       // Lines already sanitised; write directly so code spacing survives.
-      const pPr = `<w:spacing w:before="0" w:after="0" w:line="${DOC_LINE_SPACING_TWIPS[this.styles.lineSpacing]}" w:lineRule="auto"/>` +
-        '<w:shd w:val="clear" w:color="auto" w:fill="F1F5F9"/>';
-      const run = this.run(line || ' ', {
+      const pPr = `<w:tabs>${tabStops}</w:tabs>` +
+        `<w:spacing w:before="0" w:after="0" w:line="${DOC_LINE_SPACING_TWIPS[this.styles.lineSpacing]}" w:lineRule="auto"/>` +
+        `<w:shd w:val="clear" w:color="auto" w:fill="${dark ? '1F2937' : 'F1F5F9'}"/>`;
+      // Leading indentation -> tabs (4 spaces or one tab each), remainder kept.
+      const indentMatch = line.match(/^[\t ]*/)?.[0] ?? '';
+      const indentTabs = '\t'.repeat(
+        (indentMatch.match(/\t/g)?.length ?? 0) +
+          Math.floor((indentMatch.match(/ /g)?.length ?? 0) / 4),
+      );
+      const indentRemainder = ' '.repeat((indentMatch.match(/ /g)?.length ?? 0) % 4);
+      const body = indentTabs + indentRemainder + line.slice(indentMatch.length);
+      const prefix = codeLinePrefix(index, lines.length, this.styles.codeLineNumbers);
+      const run = this.run(prefix + (body || ' '), {
         font: 'Consolas',
+        color: dark ? 'F9FAFB' : '1F2937',
         sizePt: Math.max(8, this.baseSize - 1.5),
       });
       this.parts.push(`<w:p><w:pPr>${pPr}</w:pPr>${run}</w:p>`);
-    }
+    });
     this.para('', { spaceAfterPt: 6 });
+  }
+
+  /** Labelled screenshot placeholder box (CS403P a-d). */
+  screenshotBox(text: string): void {
+    this.para(`${text}\n\n`, {
+      bold: true,
+      color: this.accent,
+      shading: this.styles.tint,
+      borderAll: this.accent,
+      spaceBeforePt: 6,
+      spaceAfterPt: 12,
+    });
   }
 
   table(headers: string[], rows: Array<Array<string | number>>): void {
@@ -702,26 +911,52 @@ class DocumentBuilder {
     const headerFill = style === 'accent' ? this.accent : style === 'tint' ? this.styles.tint : '';
     const headerColor = style === 'accent' ? 'FFFFFF' : style === 'tint' ? this.accent : '1F2937';
     const columns = Math.max(headers.length, ...rows.map((row) => row.length), 1);
-    const colTwips = Math.floor(9000 / columns);
-    const cell = (value: string | number, header: boolean): string => {
+    const wide = columns >= 8;
+    // Grid from the real content width (page minus margins), columns
+    // weighted by their longest cell; widths sum exactly to content.
+    const contentTwips = this.styles.contentWidthTwips;
+    const weights = Array.from({ length: columns }, (_, i) => {
+      const longest = Math.max(
+        String(headers[i] ?? '').length,
+        ...rows.map((row) => String(row[i] ?? '').length),
+        2,
+      );
+      return Math.min(24, Math.max(2, longest));
+    });
+    const totalWeight = weights.reduce((sum, w) => sum + w, 0);
+    const colTwips = weights.map((w) => Math.max(60, Math.floor((contentTwips * w) / totalWeight)));
+    colTwips[columns - 1] += contentTwips - colTwips.reduce((sum, w) => sum + w, 0);
+    const fontSize = tableFontSizePt(this.baseSize, columns);
+    const cell = (value: string | number, header: boolean, column: number): string => {
       const shading = header && headerFill
         ? `<w:shd w:val="clear" w:color="auto" w:fill="${headerFill}"/>`
         : '';
-      const pPr = '<w:pPr><w:spacing w:before="40" w:after="40"/></w:pPr>';
+      const pad = wide ? 10 : 40;
+      const pPr = `<w:pPr><w:spacing w:before="${pad}" w:after="${pad}"/></w:pPr>`;
       const run = this.run(this.clean(String(value)), {
         bold: header,
         color: header ? headerColor : undefined,
-        sizePt: Math.max(8.5, this.baseSize - 1),
+        sizePt: fontSize,
       });
-      return `<w:tc><w:tcPr><w:tcW w:w="${colTwips}" w:type="dxa"/>${shading}<w:vAlign w:val="center"/></w:tcPr><w:p>${pPr}${run}</w:p></w:tc>`;
+      return `<w:tc><w:tcPr><w:tcW w:w="${colTwips[column]}" w:type="dxa"/>${shading}<w:vAlign w:val="center"/></w:tcPr><w:p>${pPr}${run}</w:p></w:tc>`;
     };
     const headerRow = headers.length
-      ? `<w:tr><w:trPr><w:tblHeader w:val="true"/></w:trPr>${headers.map((h) => cell(h, true)).join('')}</w:tr>`
+      ? `<w:tr><w:trPr><w:tblHeader w:val="true"/></w:trPr>${headers.map((h, i) => cell(h, true, i)).join('')}</w:tr>`
       : '';
-    const bodyRows = rows.map((row) => `<w:tr>${row.map((value) => cell(value, false)).join('')}</w:tr>`).join('');
-    const grid = `<w:tblGrid>${Array.from({ length: columns }, () => `<w:gridCol w:w="${colTwips}"/>`).join('')}</w:tblGrid>`;
+    const bodyRows = rows
+      .map((row) => `<w:tr>${Array.from({ length: columns }, (_, i) => cell(row[i] ?? '', false, i)).join('')}</w:tr>`)
+      .join('');
+    const grid = `<w:tblGrid>${colTwips.map((w) => `<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>`;
+    // Wide tables: zero cell margins so every twip goes to the numbers.
+    const cellMar = wide
+      ? '<w:tblCellMar>' +
+        ['top', 'left', 'bottom', 'right']
+          .map((edge) => `<w:${edge} w:w="0" w:type="dxa"/>`)
+          .join('') +
+        '</w:tblCellMar>'
+      : '';
     this.parts.push(
-      `<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblLayout w:type="fixed"/>${borders}</w:tblPr>${grid}${headerRow}${bodyRows}</w:tbl>`,
+      `<w:tbl><w:tblPr><w:tblW w:w="${contentTwips}" w:type="dxa"/><w:tblLayout w:type="fixed"/>${borders}${cellMar}</w:tblPr>${grid}${headerRow}${bodyRows}</w:tbl>`,
     );
     this.para('', { spaceAfterPt: 6 });
   }
@@ -787,11 +1022,15 @@ class DocumentBuilder {
       : '<w:pgSz w:w="11906" w:h="16838"/>';
     const margin = DOC_MARGIN_TWIPS[marginStyle] ?? DOC_MARGIN_TWIPS.normal;
     const border = this.styles.pageBorder;
+    // Border inset respects the chosen margins: offset from the text
+    // area by up to 18pt inside the margin (never a fixed page offset
+    // that ignores narrow/wide margins). w:space is in points, max 31.
+    const borderSpace = Math.max(6, Math.min(18, margin / 20 - 18));
     const pgBorders = border === 'none'
       ? ''
-      : '<w:pgBorders w:offsetFrom="page">' +
+      : '<w:pgBorders w:offsetFrom="text">' +
         ['top', 'left', 'bottom', 'right']
-          .map((edge) => `<w:${edge} w:val="${border}" w:sz="6" w:space="24" w:color="${esc(this.accent)}"/>`)
+          .map((edge) => `<w:${edge} w:val="${border}" w:sz="6" w:space="${Math.round(borderSpace)}" w:color="${esc(this.accent)}"/>`)
           .join('') +
         '</w:pgBorders>';
     const sectPr = `<w:sectPr>${size}<w:pgMar w:top="${margin}" w:right="${margin}" w:bottom="${margin}" w:left="${margin}" w:header="567" w:footer="567" w:gutter="0"/>${pgBorders}</w:sectPr>`;
@@ -853,6 +1092,7 @@ export async function buildAssignmentDocx(
   const vuid = options.vuid.trim() || '{{VU ID}}';
   const marginStyle = options.marginStyle ?? 'normal';
 
+  const pageWidthTwips = options.page === 'letter' ? 12240 : 11906;
   const doc = new DocumentBuilder(font.docx, size, theme.accent, {
     headingStyle: options.headingStyle ?? 'accent',
     tableStyle: options.tableStyle ?? 'accent',
@@ -861,6 +1101,10 @@ export async function buildAssignmentDocx(
     paraSpacing: options.paraSpacing ?? 'normal',
     pageBorder: options.pageBorder ?? 'none',
     tint: theme.tint,
+    codeTheme: options.codeTheme ?? 'light',
+    codeLineNumbers: options.codeLineNumbers ?? false,
+    editedTexts: new Set(options.editedTexts ?? []),
+    contentWidthTwips: pageWidthTwips - 2 * (DOC_MARGIN_TWIPS[marginStyle] ?? DOC_MARGIN_TWIPS.normal),
   }, { name: options.name, vuid: options.vuid });
 
   // ---- Header line (first paragraph) -------------------------------------
@@ -904,20 +1148,44 @@ export async function buildAssignmentDocx(
   doc.para(`Student Name: ${studentName}`, { bold: true, sizePt: size + 1, spaceAfterPt: 4 });
   doc.para(`VU ID: ${vuid}`, { bold: true, sizePt: size + 1, spaceAfterPt: 4 });
   doc.para(`Subject: ${subject.code} ${subject.fullName}`, { spaceAfterPt: 2 });
-  doc.para(`Assignment: No. ${subject.assignmentNo} (${subject.semester}) · ${subject.marks} Marks · Due ${subject.dueDateDisplay}`, { spaceAfterPt: 14 });
+  const extraCoverLines = coverExtraLines(options);
+  doc.para(`Assignment: No. ${subject.assignmentNo} (${subject.semester}) · ${subject.marks} Marks · Due ${subject.dueDateDisplay}`, {
+    spaceAfterPt: extraCoverLines.length ? 4 : 14,
+  });
+  extraCoverLines.forEach((line, index) => {
+    doc.para(line, { spaceAfterPt: index === extraCoverLines.length - 1 ? 14 : 2 });
+  });
 
   const branchNote = cs301BranchNote(subject, options.vuid);
   if (branchNote) doc.para(branchNote, { italic: true, spaceAfterPt: 12 });
 
   // ---- Body (straight after cover; no generic intro sentence) ------------
 
-  doc.heading('Assignment Question', 1);
-  for (const section of subject.questionSections) doc.section(section);
+  if (options.includeQuestion !== false) {
+    doc.heading('Assignment Question', 1);
+    for (const section of subject.questionSections) doc.section(section);
+  }
 
   doc.heading('Solution', 1);
-  exportableSolutionSections(subject).forEach((section, index) => {
-    doc.section(section, applyHeadingNumbering(section.title, index, options.headingNumbering ?? 'numbered'));
-  });
+  const numbering = options.headingNumbering ?? 'numbered';
+  const placeholders = screenshotPlaceholders(subject);
+  let displayIndex = 0;
+  let placeholdersDone = false;
+  const emitPlaceholders = () => {
+    if (!placeholders.length || placeholdersDone) return;
+    placeholdersDone = true;
+    doc.heading(applyHeadingNumbering('Screenshots', displayIndex, numbering), 2);
+    displayIndex += 1;
+    for (const box of placeholders) doc.screenshotBox(box.text);
+  };
+  for (const section of exportableSolutionSections(subject)) {
+    // Screenshot boxes take the excluded student-steps section's place,
+    // i.e. before a standalone Conclusion.
+    if (isStandaloneConclusionTitle(section.title)) emitPlaceholders();
+    doc.section(section, applyHeadingNumbering(section.title, displayIndex, numbering));
+    displayIndex += 1;
+  }
+  emitPlaceholders();
 
   // ---- Footer line (last paragraph) --------------------------------------
   doc.para(

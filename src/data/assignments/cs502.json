@@ -126,7 +126,7 @@
    "blocks": [
     {
      "type": "para",
-     "text": "The complete DP table K[i][c] is given below. Row i corresponds to considering Items 1 to i (row 0 = no items), and column c is the bag capacity in KG. Because the table has 51 capacity columns, it is printed in landscape and split into capacity ranges; the row labels repeat in each part so every value can be located exactly. Shaded cells mark the backtracking path explained in the next section."
+     "text": "The complete DP table K[i][c] is given below. Row i corresponds to considering Items 1 to i (row 0 = no items), and column c is the bag capacity in KG. Because the table has 51 capacity columns, it is split into capacity ranges; the row labels repeat in each part so every value can be located exactly. The backtracking path through the table is explained in the next section."
     },
     {
      "type": "para",
