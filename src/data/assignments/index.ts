@@ -164,19 +164,19 @@ export function getAssignmentBySlug(slug: string): AssignmentSubject | undefined
  * "01 Navy Academic"                              -> "01 Navy Academic"
  */
 export function variantDisplayName(variant: string, code?: string): string {
-  let name = (variant || '').trim().replace(/\.(docx|cpp|pdf)$/i, '');
+  let name = (variant || '').trim().replace(/\.(docx|cpp|pdf|html|zip|txt)$/i, '');
   if (code && name.toLowerCase().startsWith(code.toLowerCase())) {
     name = name.slice(code.length).replace(/^[-_\s]+/, '');
   }
   name = name
     .replace(/^assignment\s*2[-_\s]*/i, '')
-    .replace(/^sample[-_\s]*/i, '')
-    .replace(/^variant[-_\s]*\d+[-_\s]*/i, '')
+    .replace(/sample[-_\s]*/gi, '')
+    .replace(/variant[-_\s]*\d+[-_\s]*/gi, '')
     .replace(/^\d+[-_\s]*/, '')
     .replace(/[-_]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  if (!name) return variant;
+  if (!name) return 'Classic';
   return name
     .split(' ')
     .map((word) => (/^\d+$/.test(word) ? word : word.charAt(0).toUpperCase() + word.slice(1)))

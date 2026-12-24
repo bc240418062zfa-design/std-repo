@@ -331,7 +331,7 @@ const fullHtml = `<!doctype html>
             <a href="/subjective" style="color: #475569; text-decoration: none; white-space: nowrap;">Subjective</a>
             <a href="/past-papers" style="color: #475569; text-decoration: none; white-space: nowrap;">Past Papers</a>
             <a href="/courses" style="color: #475569; text-decoration: none; white-space: nowrap;">Courses</a>
-            <a href="/vu-assignment-solution-2026" style="color: #475569; text-decoration: none; white-space: nowrap;">Assignments</a>
+            <a href="/assignments/" style="color: #475569; text-decoration: none; white-space: nowrap;">Assignments</a>
             <a href="/handbook" style="color: #475569; text-decoration: none; white-space: nowrap;">Handbook</a>
           </span>
           <a href="/courses" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; min-height: 44px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff; color: #1e293b; font-size: 12px; font-weight: 600; text-decoration: none;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>Menu</a>
@@ -363,7 +363,7 @@ const fullHtml = `<!doctype html>
 
         <!-- Hero quick collections (prerendered from Hero.tsx — real links for crawlers) -->
         <div style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.65rem;">
-          <a href="/vu-assignment-solution-2026" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Assignments 2026</a>
+          <a href="/assignments/" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Assignments</a>
           <a href="/past-papers" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Moaaz Papers</a>
           <a href="/past-papers" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Waqar Siddhu</a>
           <a href="/prep-hub" style="padding: 0.6rem 1rem; background: #ffffff; border: 1px solid #93c5fd; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-weight: 700; font-size: 0.95rem;">Midterms</a>

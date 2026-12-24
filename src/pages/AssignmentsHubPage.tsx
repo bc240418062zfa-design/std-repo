@@ -153,7 +153,7 @@ export const AssignmentsHubPage: React.FC<AssignmentsHubPageProps> = ({ onOpenAs
     <div className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6 sm:py-16">
       <header className="space-y-3 text-center">
         <p className="text-sm font-semibold uppercase tracking-wide text-[#1D4ED8] dark:text-blue-300">
-          <a href="/" className="hover:underline">← MIHORA home</a> · Virtual University
+          <a href="/" className="hover:underline">← MIHORA home</a> · Assignments · Virtual University
         </p>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <h1 className="font-serif text-4xl font-black leading-tight text-slate-900 dark:text-white sm:text-6xl">
