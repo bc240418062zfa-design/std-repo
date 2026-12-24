@@ -173,6 +173,13 @@ export function assignmentPdfTextLines(
       case 'code':
         pushCode(block.text);
         break;
+      case 'image':
+        push('[Class diagram image — paste your own UML-tool export here]');
+        break;
+      case 'image-placeholder':
+        push(block.label);
+        if (block.text) push(block.text);
+        break;
       default:
         break;
     }

@@ -14,12 +14,17 @@ import cs625 from './cs625.json';
 import cs605 from './cs605.json';
 import cs636 from './cs636.json';
 import zoo513p from './zoo513p.json';
+import cs202 from './cs202.json';
+import cs403 from './cs403.json';
+import cs504 from './cs504.json';
 
 export type AssignmentBlock =
   | { type: 'para'; text: string }
   | { type: 'list'; items: string[]; ordered?: boolean }
   | { type: 'table'; headers: string[]; rows: Array<Array<string | number>> }
-  | { type: 'code'; language?: string; text: string };
+  | { type: 'code'; language?: string; text: string }
+  | { type: 'image'; src: string; alt?: string }
+  | { type: 'image-placeholder'; label: string; text?: string };
 
 export interface AssignmentTable {
   headers: string[];
@@ -51,7 +56,7 @@ export interface AssignmentSubject {
   questionSections: AssignmentSection[];
   solutionSections: AssignmentSection[];
   checklist: string[];
-  /** 15 variant names / filenames, exactly as stored in the JSON. */
+  /** Variant names / filenames, exactly as stored in the JSON. */
   variants: string[];
   /** Subject-specific interactive payload; shape depends on `type`. */
   interactive: { type?: string } & Record<string, unknown>;
@@ -130,7 +135,7 @@ function normalise(raw: RawAssignment): AssignmentSubject {
 }
 
 const RAW: RawAssignment[] = [
-  cs614, cs502, cs601, cs403p, cs301, cs625, cs615, cs605, cs636, zoo513p,
+  cs614, cs502, cs601, cs403p, cs301, cs625, cs615, cs605, cs636, zoo513p, cs202, cs403, cs504,
 ] as unknown as RawAssignment[];
 
 /** All studio subjects, sorted by due date, then subject code. */

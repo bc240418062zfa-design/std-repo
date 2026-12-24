@@ -497,6 +497,10 @@ const BlockView: React.FC<{ block: AssignmentBlock; accent?: string; editKey?: s
       return <DataTable headers={block.headers} rows={block.rows} accent={accent} editKeyPrefix={editKey ? `t:${editKey}` : undefined} />;
     case 'code':
       return <CodeBlock text={block.text} editKey={editKey ? `c:${editKey}` : undefined} />;
+    case 'image':
+      return <img src={block.src} alt={block.alt ?? ''} className="w-full rounded-lg border border-slate-200" loading="lazy" />;
+    case 'image-placeholder':
+      return <div className="rounded-lg border-2 border-dashed border-slate-300 p-6 text-center"><p className="font-bold">{block.label}</p>{block.text ? <p className="mt-2 text-sm">{block.text}</p> : null}</div>;
     default:
       return null;
   }
@@ -2392,6 +2396,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
   const displayName = studentName.trim() || '{{Student Name}}';
   const displayVuid = normalizedVuid || '{{VU ID}}';
   const isCpp = subject.code === 'CS301';
+  const isHtml = subject.code === 'CS202';
   const lowerCode = subject.code.toLowerCase();
   const credentialsMissing = !identityValid;
   const nameHasNonLatin = /[^\u0000-\u024F]/.test(studentName);
@@ -2754,7 +2759,9 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     return false;
   };
 
-  const beforeLmsLine = isCpp
+  const beforeLmsLine = isHtml
+    ? 'Before LMS: open index.html in your browser, test the bill and form yourself, then submit only index.html (zip it only if LMS rejects .html).'
+    : isCpp
     ? 'Before LMS: compile and run the .cpp yourself in Dev-C++, check the final heap for your last digit, then submit only the .cpp file.'
     : subject.code === 'CS403P'
       ? 'Before LMS: run the .sql script yourself in SSMS, attach your own four screenshots, and submit the Word (.docx) file.'
@@ -2790,6 +2797,13 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
       if (isCpp) {
         blob = new Blob([cleanCpp()], { type: 'text/plain;charset=utf-8' });
         filename = `${subject.code}-Assignment2-${fileId}.cpp`;
+      } else if (isHtml) {
+        const codeBlock = subject.solutionSections.flatMap((s) => s.blocks ?? []).find((b) => b.type === 'code');
+        const html = (codeBlock && codeBlock.type === 'code' ? codeBlock.text : '')
+          .split('{{STUDENT_NAME}}').join(displayName).split('{{VU_ID}}').join(displayVuid)
+          .split('BC123456789').join(normalizedVuid || 'BC123456789');
+        blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        filename = 'index.html';
       } else {
         blob = await buildAssignmentDocx(previewSubject, seeded.options);
         filename = `${subject.code}-Assignment2-${fileId}.docx`;
@@ -2887,7 +2901,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
 
   const copyInlineText = async () => {
     if (!requireIdentity()) return;
-    const text = subject.solutionSections.map((sec) => [sec.title, ...(sec.blocks ?? []).map((b) => substituteIdentity(b.type === 'table' ? (b.rows ?? []).map((r) => r.join(' — ')).join('\n') : b.type === 'list' ? (b.items ?? []).join('\n') : b.text ?? ''))].join('\n\n')).join('\n\n');
+    const text = subject.solutionSections.map((sec) => [sec.title, ...(sec.blocks ?? []).map((b) => substituteIdentity(b.type === 'table' ? (b.rows ?? []).map((r) => r.join(' — ')).join('\n') : b.type === 'list' ? (b.items ?? []).join('\n') : 'text' in b ? b.text ?? '' : ''))].join('\n\n')).join('\n\n');
     try { await navigator.clipboard.writeText(text); setDownloadDone('Copied. Paste it into the VULMS inline editor, read it once, then submit.'); }
     catch { setDownloadError('Copy failed in this browser — select the preview text and copy it manually.'); }
   };
@@ -3184,7 +3198,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
               <Sparkles className="h-4 w-4" aria-hidden="true" /> <span className="hidden md:inline">Shuffle design</span><span className="md:hidden">Shuffle</span>
             </button>
             <button type="button" onClick={subject.code === 'ZOO513P' ? copyInlineText : download} disabled={downloading} className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#FFC107] px-3 text-sm font-black text-[#102A43] shadow-sm hover:bg-[#FFD54F] disabled:bg-slate-300 sm:px-4 sm:text-base">
-              <Download className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" /> {downloading ? 'Preparing…' : subject.code === 'ZOO513P' ? 'Copy inline text' : isCpp ? 'Download .cpp' : 'Download Word'}
+              <Download className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" /> {downloading ? 'Preparing…' : subject.code === 'ZOO513P' ? 'Copy inline text' : isCpp ? 'Download .cpp' : isHtml ? 'Download index.html' : 'Download Word'}
             </button>
             <button type="button" aria-label="Download extra PDF, not instructor format" onClick={downloadPdf} disabled={downloading} className="inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-lg bg-white/15 px-2.5 text-sm font-bold text-white ring-1 ring-white/50 hover:bg-white/25 disabled:bg-slate-100">
               PDF
@@ -3195,7 +3209,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
               </button>
             )}
           </div>
-          {subject.code === 'ZOO513P' ? <p className="mt-1.5 hidden text-center text-xs text-blue-100 sm:block">Inline text only in VULMS — Word/PDF here are study copies, not accepted for submission. Rewrite in your own words.</p> : subject.code === 'CS605' || subject.code === 'CS636' ? <p className="mt-1.5 hidden text-center text-xs text-blue-100 sm:block">Format not stated in the question file — check LMS. Sample for learning: rewrite in your own words.</p> : <p className="mt-1.5 hidden text-center text-xs text-blue-100 sm:block">PDF is <strong>not</strong> the instructor format — submit the {isCpp ? '.cpp' : 'Word (.docx)'} file. Rewrite in your own words, identical submissions can receive zero marks.</p>}
+          {subject.code === 'ZOO513P' ? <p className="mt-1.5 hidden text-center text-xs text-blue-100 sm:block">Inline text only in VULMS — Word/PDF here are study copies, not accepted for submission. Rewrite in your own words.</p> : subject.code === 'CS605' || subject.code === 'CS636' ? <p className="mt-1.5 hidden text-center text-xs text-blue-100 sm:block">Format not stated in the question file — check LMS. Sample for learning: rewrite in your own words.</p> : <p className="mt-1.5 hidden text-center text-xs text-blue-100 sm:block">PDF is <strong>not</strong> the instructor format — submit the {isCpp ? '.cpp' : isHtml ? 'index.html' : 'Word (.docx)'} file. Rewrite in your own words, identical submissions can receive zero marks.</p>}
           {downloadError && <p role="alert" className="mt-2 rounded-xl bg-red-50 p-3 text-sm text-red-900">{downloadError}</p>}
           {downloadDone && <p role="status" className="mt-2 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">{downloadDone}</p>}
           {identityError && <p role="alert" className="mt-2 rounded-xl bg-red-50 p-3 text-sm text-red-900">{identityError}</p>}
@@ -3348,13 +3362,13 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
               </p>
               <button type="button" onClick={download} disabled={downloading} className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-4 py-3 text-base font-bold text-white hover:bg-[#1E40AF] disabled:cursor-wait disabled:bg-slate-300">
                 <Download className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />
-                {downloading ? 'Preparing your file…' : !identityValid ? 'Add your name & VU ID' : isCpp ? 'Download my .cpp file' : 'Download my Word file'}
+                {downloading ? 'Preparing your file…' : !identityValid ? 'Add your name & VU ID' : isCpp ? 'Download my .cpp file' : isHtml ? 'Download my index.html file' : 'Download my Word file'}
               </button>
               <button type="button" onClick={downloadPdf} disabled={downloading} className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#E5E0D5] bg-white px-4 py-3 text-base font-semibold text-slate-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8] disabled:bg-slate-100">
                 <Download className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" /> Also download PDF (reading only)
               </button>
               <p className="text-center text-sm leading-relaxed text-slate-500">
-                PDF is <strong>not</strong> the instructor format. Submit the {isCpp ? '.cpp' : 'Word (.docx)'} file on the LMS.
+                PDF is <strong>not</strong> the instructor format. Submit the {isCpp ? '.cpp' : isHtml ? 'index.html' : 'Word (.docx)'} file on the LMS.
               </p>
               {subject.code === 'CS403P' && (
                 <button type="button" onClick={downloadSql} disabled={downloading} className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#1D4ED8] bg-[#1D4ED8]/5 px-4 py-3 text-base font-semibold text-[#1D4ED8] hover:bg-[#1D4ED8]/10 disabled:bg-slate-100">
@@ -3460,12 +3474,12 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                 ))}
               </select>
               <p className="mt-1 text-sm text-slate-500">
-                Answers are the same in all 15 styles — edit the answers to make the file your own.
+                Answers are the same in all styles — edit the answers to make the file your own.
                 Your style is picked from your VU ID, or tap Shuffle design above.
               </p>
               {isCpp && (
                 <p className="mt-1 text-sm font-semibold text-slate-600">
-                  These 15 styles change only the PDF look. The C++ code is identical in every style,
+                  These styles change only the PDF look. The C++ code is identical in every style,
                   and the .cpp file you submit is plain code with no styling at all.
                 </p>
               )}
@@ -4224,7 +4238,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
           className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-4 py-3 text-base font-semibold text-white hover:bg-[#1E40AF] disabled:bg-slate-300"
         >
           <Download className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />
-          {downloading ? 'Preparing your file…' : !identityValid ? 'Add your name & VU ID' : isCpp ? 'Download my .cpp file' : 'Download my Word file'}
+          {downloading ? 'Preparing your file…' : !identityValid ? 'Add your name & VU ID' : isCpp ? 'Download my .cpp file' : isHtml ? 'Download my index.html file' : 'Download my Word file'}
         </button>
       </div>
     </div>

@@ -1,0 +1,809 @@
+{
+  "code": "CS403",
+  "fullName": "Database Management System",
+  "assignmentNo": 2,
+  "semester": "Fall 2026",
+  "marks": 20,
+  "dueDate": "29-Dec-2026",
+  "route": "/assignments/cs403-assignment-2-fall-2026/",
+  "subtitle": "Employee Management System in MS SQL Server: Departments and Employees tables, COUNT, MAX, GROUP BY and AVG",
+  "sampleNotice": "Many variants are available — use one, but edit a little in your own words and add your own name and student ID before submitting.",
+  "questionSections": [
+    {
+      "title": "Assignment Question (as given)",
+      "bodyMarkdown": "Assignment No. 02 (Graded), Fall 2026. Total Marks: 20. Due Date: 29/12/2026. Lectures Covered: Lecture 22 - Lecture 32. Contact: cs403@vu.edu.pk. Submission must be in .doc or .docx format; late, corrupt or copied submissions receive zero marks.\n\nScenario: A software company wants to develop an Employee Management System. The company has multiple departments, and each department can have several employees. However, every employee must belong to exactly one department. You are required to create two related tables, Departments and Employees, using CREATE TABLE queries to store and manage the company's departmental and employee information in Microsoft SQL Server where Name is the name of the database (Any available and supported version of MS-SQL Server).\n\nBusiness Rules: Each department must have a unique DepartmentID and DepartmentName. Every employee must have a unique EmployeeID. Each employee must be associated with an existing department through DepartmentID. Employee salaries must be greater than zero. If no location is specified for a department, its location should automatically be set to 'Head Office'. If no employment status is specified for an employee, it should automatically be set to 'Active'.\n\nNotes: Create Table 1 and Table 2 in MS-SQL Server. The column data types are exactly those defined in Table 1 and Table 2. Assume that departments 10, 20, 30, and 40 already exist in the Departments table. 25 entries are required in the Employee Table including your Emp ID as your VU ID (only the last four numerical parts of your VU ID) and your name. Sample entries are provided in the Employee Table (the eight rows below).\n\nNote on the course code in the source file: the header of the question file reads 'CS403P- Database Management System', but the contact given in the same file is cs403@vu.edu.pk and the coverage is 'Lecture 22 - Lecture 32', so this is treated as the CS403 Database Management System assignment (Questions (a) and (b) below are the CS403 questions). Do not confuse it with the separate CS403P (Practical) assignment, which has different Questions (a) and (b).",
+      "tables": [
+        {
+          "headers": [
+            "Table 1: Departments - Column Name",
+            "Data Type",
+            "Constraints"
+          ],
+          "rows": [
+            [
+              "DepartmentID",
+              "INT",
+              "PRIMARY KEY"
+            ],
+            [
+              "DepartmentName",
+              "VARCHAR(50)",
+              "NOT NULL, UNIQUE"
+            ],
+            [
+              "Location",
+              "VARCHAR(40)",
+              "NOT NULL, DEFAULT 'Head Office'"
+            ]
+          ]
+        },
+        {
+          "headers": [
+            "Table 2: Employees - Column Name",
+            "Data Type",
+            "Constraints"
+          ],
+          "rows": [
+            [
+              "EmployeeID",
+              "INT",
+              "PRIMARY KEY"
+            ],
+            [
+              "EmployeeName",
+              "VARCHAR(60)",
+              "NOT NULL"
+            ],
+            [
+              "DepartmentID",
+              "INT",
+              "NOT NULL, FOREIGN KEY"
+            ],
+            [
+              "Salary",
+              "DECIMAL(10,2)",
+              "NOT NULL, CHECK (Salary > 0)"
+            ],
+            [
+              "EmploymentStatus",
+              "VARCHAR(10)",
+              "NOT NULL, DEFAULT 'Active'"
+            ]
+          ]
+        },
+        {
+          "headers": [
+            "EmployeeID",
+            "EmployeeName",
+            "DepartmentID",
+            "Salary",
+            "EmploymentStatus"
+          ],
+          "rows": [
+            [
+              "101",
+              "Ayesha Khan",
+              "10",
+              "72000.00",
+              "Active"
+            ],
+            [
+              "102",
+              "Bilal Ahmed",
+              "20",
+              "55000.00",
+              "Active"
+            ],
+            [
+              "103",
+              "Sara Ali",
+              "10",
+              "68000.00",
+              "Active"
+            ],
+            [
+              "104",
+              "Hamza Raza",
+              "30",
+              "82000.00",
+              "Active"
+            ],
+            [
+              "105",
+              "Fatima Noor",
+              "20",
+              "62000.00",
+              "Active"
+            ],
+            [
+              "106",
+              "Usman Tariq",
+              "30",
+              "75000.00",
+              "Active"
+            ],
+            [
+              "107",
+              "Mariam Iqbal",
+              "10",
+              "80000.00",
+              "Active"
+            ],
+            [
+              "108",
+              "Danish Malik",
+              "30",
+              "48000.00",
+              "Inactive"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Question (a)",
+      "bodyMarkdown": "Write an SQL query to display the total number of employees and the highest salary recorded in the Employees table. Use the column aliases TotalEmployees and HighestSalary.",
+      "tables": []
+    },
+    {
+      "title": "Question (b)",
+      "bodyMarkdown": "Write an SQL query to display each DepartmentID, the number of employees in that department, and their average salary. Use the column aliases TotalEmployees and AverageSalary.",
+      "tables": []
+    },
+    {
+      "title": "What to Submit (marks)",
+      "bodyMarkdown": "1. Assignment must be submitted in MS-Word supported format i.e. doc/docx.\n2. Screenshot of: (a) Database and tables name implemented in MS-SQL Server [Marks: 3]; (b) Employee Table having 25 entries including your VU ID and name [Marks: 3]; (c) Question (a) query written in SQL Server and result of query [Marks: 7]; (d) Question (b) query written in SQL Server and result of query [Marks: 7].",
+      "tables": []
+    }
+  ],
+  "solutionSections": [
+    {
+      "title": "Student Details and Introduction",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    EmployeeID used in this assignment (last four numerical digits of the VU ID): {{VU_ID_LAST4}}    |    Course: CS403 Database Management System    |    Assignment No. 02, Fall 2026"
+        },
+        {
+          "type": "para",
+          "text": "This assignment builds a small Employee Management System in Microsoft SQL Server. Two related tables are created: Departments, which stores one row for each department, and Employees, which stores one row for each employee. The relationship is one-to-many: one department can have several employees, while every employee belongs to exactly one department. That rule is enforced in the database itself, not left to the person typing the data: Employees.DepartmentID is a NOT NULL foreign key referencing Departments.DepartmentID, so an employee cannot be inserted without a department and cannot point to a department that does not exist. Primary keys give every department and every employee a unique identity, a UNIQUE constraint keeps department names distinct, a CHECK constraint rejects any salary that is not greater than zero, and DEFAULT values supply 'Head Office' for a missing department location and 'Active' for a missing employment status. Two reporting queries are then written for the HR department: one summarises the whole Employees table, and one summarises it department by department."
+        },
+        {
+          "type": "para",
+          "text": "Before running any code, replace every identity placeholder inside this solution: {{STUDENT_NAME}} with your own name, {{VU_ID}} with your full VU ID, and {{VU_ID_LAST4}} with only the last four numerical digits of your VU ID (digits only, because EmployeeID is INT; if those digits begin with 0, SQL Server stores the INT value without the leading zero). If your last four digits happen to equal one of the EmployeeIDs 101-124 used below, change that other entry's EmployeeID to an unused number first, because EmployeeID is the PRIMARY KEY and must be unique. Note: the question file's header reads 'CS403P- Database Management System' while its contact is cs403@vu.edu.pk and its coverage is Lecture 22 - Lecture 32; this solution therefore answers the CS403 questions (a) and (b) exactly as given in that file."
+        }
+      ]
+    },
+    {
+      "title": "1. Creating the Database and Tables (Screenshot a - 3 Marks)",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "Run the following script in SQL Server Management Studio (SSMS). Database name: the question states that the tables are to be created 'in Microsoft SQL Server where Name is the name of the database', so the database is named after the student: replace {{STUDENT_NAME}} with your own name, giving CREATE DATABASE [Your Name]. Square brackets are used so that a name containing a space is still accepted by SQL Server. The table names, column names, data types and constraints must remain exactly as specified in the question."
+        },
+        {
+          "type": "code",
+          "text": "CREATE DATABASE [{{STUDENT_NAME}}];\nGO\nUSE [{{STUDENT_NAME}}];\nGO\n\nCREATE TABLE Departments (\n    DepartmentID   INT PRIMARY KEY,\n    DepartmentName VARCHAR(50) NOT NULL UNIQUE,\n    Location       VARCHAR(40) NOT NULL DEFAULT 'Head Office'\n);\n\nCREATE TABLE Employees (\n    EmployeeID       INT PRIMARY KEY,\n    EmployeeName     VARCHAR(60) NOT NULL,\n    DepartmentID     INT NOT NULL,\n    Salary           DECIMAL(10,2) NOT NULL CHECK (Salary > 0),\n    EmploymentStatus VARCHAR(10) NOT NULL DEFAULT 'Active',\n    CONSTRAINT FK_Employees_Departments\n        FOREIGN KEY (DepartmentID) REFERENCES Departments (DepartmentID)\n);"
+        },
+        {
+          "type": "para",
+          "text": "Why each constraint is present: PRIMARY KEY on DepartmentID and EmployeeID guarantees uniqueness and disallows NULL in those columns. UNIQUE on DepartmentName prevents two departments sharing one name. NOT NULL on EmployeeName, DepartmentID and Salary makes those facts compulsory for every employee. CHECK (Salary > 0) rejects zero or negative salaries at insert and update time. The two DEFAULT clauses implement the business rules for omitted Location and EmploymentStatus values. The named foreign key FK_Employees_Departments links each employee to an existing department; SQL Server will reject an employee row whose DepartmentID is not present in Departments, and will also prevent deleting a department that still has employees."
+        },
+        {
+          "type": "para",
+          "text": "Departments 10, 20, 30 and 40 are stated to already exist. On a fresh database they must be inserted before any employee rows, for example:"
+        },
+        {
+          "type": "code",
+          "text": "INSERT INTO Departments (DepartmentID, DepartmentName, Location) VALUES\n    (10, 'Information Technology', 'Head Office'),\n    (20, 'Human Resources',        'Head Office'),\n    (30, 'Finance',                'Head Office'),\n    (40, 'Operations',             'Head Office');"
+        },
+        {
+          "type": "para",
+          "text": "Department names are not fixed by the question, so meaningful names of your own choice may be used, provided each name is unique. Screenshot (a) — 3 marks: in the SSMS Object Explorer, expand Databases, then expand your database [{{STUDENT_NAME}}], then expand Tables, so that the database name (your own name) and both table names (dbo.Departments and dbo.Employees) are visible together; refresh Object Explorer if the new tables do not appear immediately."
+        }
+      ]
+    },
+    {
+      "title": "2. Inserting 25 Employee Entries (Screenshot b - 3 Marks)",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "Exactly 25 entries are inserted in one statement: the 8 entries given in the question (EmployeeID 101-108, copied exactly), 16 additional concrete entries (EmployeeID 109-124, every name and EmployeeID unique, every DepartmentID one of 10, 20, 30 or 40, every Salary greater than 0), and my own entry, EmployeeName {{STUDENT_NAME}} with EmployeeID {{VU_ID_LAST4}} (the last four numerical digits of {{VU_ID}}), placed in DepartmentID 10 with Salary 65000.00. 8 + 16 + 1 = 25 entries. Department-wise the table then holds DepartmentID 10: 6 employees (including {{STUDENT_NAME}}), 20: 6 employees, 30: 6 employees and 40: 7 employees; 6 + 6 + 6 + 7 = 25. Because my own entry's department and salary are fixed here, substituting my real name and ID digits does not change the numerical results in Questions (a) and (b); if you change any salary or DepartmentID while customizing, re-run the queries and report your own new results."
+        },
+        {
+          "type": "code",
+          "text": "INSERT INTO Employees (EmployeeID, EmployeeName, DepartmentID, Salary, EmploymentStatus) VALUES\n    -- 8 entries given in the question (EmployeeID 101-108)\n    (101, 'Ayesha Khan', 10, 72000.00, 'Active'),\n    (102, 'Bilal Ahmed', 20, 55000.00, 'Active'),\n    (103, 'Sara Ali', 10, 68000.00, 'Active'),\n    (104, 'Hamza Raza', 30, 82000.00, 'Active'),\n    (105, 'Fatima Noor', 20, 62000.00, 'Active'),\n    (106, 'Usman Tariq', 30, 75000.00, 'Active'),\n    (107, 'Mariam Iqbal', 10, 80000.00, 'Active'),\n    (108, 'Danish Malik', 30, 48000.00, 'Inactive'),\n    -- 16 additional entries (EmployeeID 109-124)\n    (109, 'Zainab Tariq', 10, 65000.00, 'Active'),\n    (110, 'Omar Farooq', 10, 70000.00, 'Active'),\n    (111, 'Hira Shahid', 20, 58000.00, 'Active'),\n    (112, 'Ali Imran', 20, 60000.00, 'Active'),\n    (113, 'Iqra Aslam', 20, 63000.00, 'Active'),\n    (114, 'Shahzaib Nawaz', 20, 62000.00, 'Active'),\n    (115, 'Mahnoor Khalid', 30, 75000.00, 'Active'),\n    (116, 'Abdul Rehman', 30, 72000.00, 'Active'),\n    (117, 'Rabia Anwar', 30, 68000.00, 'Active'),\n    (118, 'Khalid Mehmood', 40, 60000.00, 'Active'),\n    (119, 'Sana Javed', 40, 62000.00, 'Inactive'),\n    (120, 'Imran Nazir', 40, 64000.00, 'Active'),\n    (121, 'Areeba Saleem', 40, 65000.00, 'Active'),\n    (122, 'Faisal Nawaz', 40, 66000.00, 'Active'),\n    (123, 'Amna Zahid', 40, 68000.00, 'Active'),\n    (124, 'Waqas Akram', 40, 70000.00, 'Active'),\n    -- Own entry: EmployeeID = last four numerical digits of {{VU_ID}}, name = {{STUDENT_NAME}}\n    ({{VU_ID_LAST4}}, '{{STUDENT_NAME}}', 10, 65000.00, 'Active');\n\nSELECT * FROM Employees ORDER BY EmployeeID;\n\nSELECT COUNT(*) AS TotalEmployees FROM Employees;   -- must show 25"
+        },
+        {
+          "type": "para",
+          "text": "The 25 entries inserted above are listed here for checking (the own entry is shown last; in the screenshot, ORDER BY EmployeeID places it according to the actual last four digits of {{VU_ID}}):"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "EmployeeID",
+            "EmployeeName",
+            "DepartmentID",
+            "Salary",
+            "EmploymentStatus"
+          ],
+          "rows": [
+            [
+              "101",
+              "Ayesha Khan",
+              "10",
+              "72000.00",
+              "Active"
+            ],
+            [
+              "102",
+              "Bilal Ahmed",
+              "20",
+              "55000.00",
+              "Active"
+            ],
+            [
+              "103",
+              "Sara Ali",
+              "10",
+              "68000.00",
+              "Active"
+            ],
+            [
+              "104",
+              "Hamza Raza",
+              "30",
+              "82000.00",
+              "Active"
+            ],
+            [
+              "105",
+              "Fatima Noor",
+              "20",
+              "62000.00",
+              "Active"
+            ],
+            [
+              "106",
+              "Usman Tariq",
+              "30",
+              "75000.00",
+              "Active"
+            ],
+            [
+              "107",
+              "Mariam Iqbal",
+              "10",
+              "80000.00",
+              "Active"
+            ],
+            [
+              "108",
+              "Danish Malik",
+              "30",
+              "48000.00",
+              "Inactive"
+            ],
+            [
+              "109",
+              "Zainab Tariq",
+              "10",
+              "65000.00",
+              "Active"
+            ],
+            [
+              "110",
+              "Omar Farooq",
+              "10",
+              "70000.00",
+              "Active"
+            ],
+            [
+              "111",
+              "Hira Shahid",
+              "20",
+              "58000.00",
+              "Active"
+            ],
+            [
+              "112",
+              "Ali Imran",
+              "20",
+              "60000.00",
+              "Active"
+            ],
+            [
+              "113",
+              "Iqra Aslam",
+              "20",
+              "63000.00",
+              "Active"
+            ],
+            [
+              "114",
+              "Shahzaib Nawaz",
+              "20",
+              "62000.00",
+              "Active"
+            ],
+            [
+              "115",
+              "Mahnoor Khalid",
+              "30",
+              "75000.00",
+              "Active"
+            ],
+            [
+              "116",
+              "Abdul Rehman",
+              "30",
+              "72000.00",
+              "Active"
+            ],
+            [
+              "117",
+              "Rabia Anwar",
+              "30",
+              "68000.00",
+              "Active"
+            ],
+            [
+              "118",
+              "Khalid Mehmood",
+              "40",
+              "60000.00",
+              "Active"
+            ],
+            [
+              "119",
+              "Sana Javed",
+              "40",
+              "62000.00",
+              "Inactive"
+            ],
+            [
+              "120",
+              "Imran Nazir",
+              "40",
+              "64000.00",
+              "Active"
+            ],
+            [
+              "121",
+              "Areeba Saleem",
+              "40",
+              "65000.00",
+              "Active"
+            ],
+            [
+              "122",
+              "Faisal Nawaz",
+              "40",
+              "66000.00",
+              "Active"
+            ],
+            [
+              "123",
+              "Amna Zahid",
+              "40",
+              "68000.00",
+              "Active"
+            ],
+            [
+              "124",
+              "Waqas Akram",
+              "40",
+              "70000.00",
+              "Active"
+            ],
+            [
+              "{{VU_ID_LAST4}}",
+              "{{STUDENT_NAME}}",
+              "10",
+              "65000.00",
+              "Active"
+            ]
+          ]
+        },
+        {
+          "type": "para",
+          "text": "Screenshot (b) — 3 marks: run SELECT * FROM Employees ORDER BY EmployeeID; in SSMS and screenshot the query together with the full result grid showing all 25 entries, making sure the own row (EmployeeID {{VU_ID_LAST4}}, {{STUDENT_NAME}}) is visible; the COUNT(*) check must show 25. If the grid is too tall for one screenshot, reduce the SSMS zoom or take two clearly labelled screenshots that together show all 25 rows without gaps."
+        }
+      ]
+    },
+    {
+      "title": "3. Question (a) - Total Employees and Highest Salary (7 Marks)",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "Requirement: display the total number of employees and the highest salary recorded in the Employees table, using the column aliases TotalEmployees and HighestSalary."
+        },
+        {
+          "type": "code",
+          "text": "SELECT COUNT(*) AS TotalEmployees,\n       MAX(Salary) AS HighestSalary\nFROM Employees;"
+        },
+        {
+          "type": "para",
+          "text": "Explanation: COUNT(*) counts every row in Employees, so it returns the total number of employees, including employees whose EmploymentStatus is 'Inactive', because the question asks for the total recorded in the table and applies no filter. MAX(Salary) scans the Salary column and returns its largest value. Both are aggregate functions, so without a GROUP BY clause the query collapses the whole table into a single summary row. The AS keyword renames the two output columns to the exact aliases required, TotalEmployees and HighestSalary."
+        },
+        {
+          "type": "para",
+          "text": "Result on the full 25-row Employees table inserted in Section 2: there are 25 employees and the highest salary is 82000.00, earned by Hamza Raza (EmployeeID 104, DepartmentID 30); the next highest salary is 80000.00 (Mariam Iqbal), so the maximum is unique."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "TotalEmployees",
+            "HighestSalary"
+          ],
+          "rows": [
+            [
+              "25",
+              "82000.00"
+            ]
+          ]
+        },
+        {
+          "type": "para",
+          "text": "Screenshot (c) — 7 marks: show this query typed in SQL Server together with its result grid on the 25-row table: TotalEmployees = 25 and HighestSalary = 82000.00."
+        }
+      ]
+    },
+    {
+      "title": "4. Question (b) - Employees and Average Salary per Department (7 Marks)",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "Requirement: display each DepartmentID, the number of employees in that department, and their average salary, using the column aliases TotalEmployees and AverageSalary."
+        },
+        {
+          "type": "code",
+          "text": "SELECT DepartmentID,\n       COUNT(*) AS TotalEmployees,\n       AVG(Salary) AS AverageSalary\nFROM Employees\nGROUP BY DepartmentID\nORDER BY DepartmentID;"
+        },
+        {
+          "type": "para",
+          "text": "Explanation: GROUP BY DepartmentID first partitions the 25 employee rows into one group per department. COUNT(*) is then evaluated separately inside each group, giving the number of employees in that department, and AVG(Salary) averages the salaries inside the same group. DepartmentID itself may appear in the SELECT list because it is the grouping column. ORDER BY DepartmentID is not compulsory, but it presents the departments in ascending order (10, 20, 30, 40), which makes the screenshot easier to read and check."
+        },
+        {
+          "type": "para",
+          "text": "Working on the full 25-row table from Section 2 (salaries in rupees): Department 10 has 6 employees — Ayesha Khan (72000.00), Sara Ali (68000.00), Mariam Iqbal (80000.00), Zainab Tariq (65000.00), Omar Farooq (70000.00) and {{STUDENT_NAME}} (65000.00) — salary sum 420000.00, average 420000.00 / 6 = 70000.00. Department 20 has 6 employees — Bilal Ahmed (55000.00), Fatima Noor (62000.00), Hira Shahid (58000.00), Ali Imran (60000.00), Iqra Aslam (63000.00) and Shahzaib Nawaz (62000.00) — salary sum 360000.00, average 360000.00 / 6 = 60000.00. Department 30 has 6 employees — Hamza Raza (82000.00), Usman Tariq (75000.00), Danish Malik (48000.00), Mahnoor Khalid (75000.00), Abdul Rehman (72000.00) and Rabia Anwar (68000.00) — salary sum 420000.00, average 420000.00 / 6 = 70000.00. Department 40 has 7 employees — Khalid Mehmood (60000.00), Sana Javed (62000.00), Imran Nazir (64000.00), Areeba Saleem (65000.00), Faisal Nawaz (66000.00), Amna Zahid (68000.00) and Waqas Akram (70000.00) — salary sum 455000.00, average 455000.00 / 7 = 65000.00. The department counts add up to the whole table: 6 + 6 + 6 + 7 = 25. Danish Malik (DepartmentID 30) and Sana Javed (DepartmentID 40) are counted even though their EmploymentStatus is 'Inactive', because the question applies no status filter."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "DepartmentID",
+            "TotalEmployees",
+            "AverageSalary"
+          ],
+          "rows": [
+            [
+              "10",
+              "6",
+              "70000.000000"
+            ],
+            [
+              "20",
+              "6",
+              "60000.000000"
+            ],
+            [
+              "30",
+              "6",
+              "70000.000000"
+            ],
+            [
+              "40",
+              "7",
+              "65000.000000"
+            ]
+          ]
+        },
+        {
+          "type": "para",
+          "text": "SQL Server returns AVG over a DECIMAL(10,2) column with extra decimal places, as shown above; rounded to two decimal places the averages are 70000.00, 60000.00, 70000.00 and 65000.00. All four departments appear because every DepartmentID (10, 20, 30 and 40) has employees in the 25-row table: GROUP BY over Employees forms one group for each DepartmentID value that actually occurs in Employees. Screenshot (d) — 7 marks: show this query in SQL Server together with its 4-row result grid on the 25-row table."
+        }
+      ]
+    },
+    {
+      "title": "5. Conclusion",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "The Departments and Employees tables implement the scenario faithfully in the database [{{STUDENT_NAME}}] (named after the student, as the question requires): primary keys identify each department and employee, the NOT NULL foreign key guarantees that every employee belongs to exactly one existing department while a department may hold many employees, UNIQUE, CHECK and DEFAULT constraints encode the remaining business rules inside the database, and the Employees table holds exactly 25 entries including {{STUDENT_NAME}} (EmployeeID {{VU_ID_LAST4}}). The two aggregate queries answer the HR reporting needs on that 25-row table: COUNT(*) with MAX(Salary) gives TotalEmployees = 25 and HighestSalary = 82000.00, and GROUP BY DepartmentID with COUNT(*) and AVG(Salary) gives 6 employees averaging 70000.00 in DepartmentID 10, 6 averaging 60000.00 in DepartmentID 20, 6 averaging 70000.00 in DepartmentID 30 and 7 averaging 65000.00 in DepartmentID 40. Prepared by {{STUDENT_NAME}} ({{VU_ID}})."
+        }
+      ]
+    }
+  ],
+  "keyAnswers": {
+    "databaseName": "[{{STUDENT_NAME}}] — the student's own name, per the exact question wording 'where Name is the name of the database'",
+    "employeeRows": {
+      "totalEntries": 25,
+      "givenEntries": "8 entries, EmployeeID 101-108, exactly as given in the question",
+      "additionalEntries": "16 concrete entries, EmployeeID 109-124 (109 Zainab Tariq dept 10 65000.00; 110 Omar Farooq dept 10 70000.00; 111 Hira Shahid dept 20 58000.00; 112 Ali Imran dept 20 60000.00; 113 Iqra Aslam dept 20 63000.00; 114 Shahzaib Nawaz dept 20 62000.00; 115 Mahnoor Khalid dept 30 75000.00; 116 Abdul Rehman dept 30 72000.00; 117 Rabia Anwar dept 30 68000.00; 118 Khalid Mehmood dept 40 60000.00; 119 Sana Javed dept 40 62000.00 Inactive; 120 Imran Nazir dept 40 64000.00; 121 Areeba Saleem dept 40 65000.00; 122 Faisal Nawaz dept 40 66000.00; 123 Amna Zahid dept 40 68000.00; 124 Waqas Akram dept 40 70000.00)",
+      "ownEntry": {
+        "EmployeeID": "{{VU_ID_LAST4}}",
+        "EmployeeName": "{{STUDENT_NAME}}",
+        "DepartmentID": 10,
+        "Salary": 65000.0,
+        "EmploymentStatus": "Active"
+      },
+      "departmentCounts": {
+        "10": 6,
+        "20": 6,
+        "30": 6,
+        "40": 7
+      }
+    },
+    "questionA": {
+      "query": "SELECT COUNT(*) AS TotalEmployees, MAX(Salary) AS HighestSalary FROM Employees;",
+      "resultOn25Rows": {
+        "TotalEmployees": 25,
+        "HighestSalary": 82000.0,
+        "highestEarner": "Hamza Raza (EmployeeID 104, DepartmentID 30)"
+      }
+    },
+    "questionB": {
+      "query": "SELECT DepartmentID, COUNT(*) AS TotalEmployees, AVG(Salary) AS AverageSalary FROM Employees GROUP BY DepartmentID ORDER BY DepartmentID;",
+      "resultOn25Rows": [
+        {
+          "DepartmentID": 10,
+          "TotalEmployees": 6,
+          "salarySum": 420000,
+          "AverageSalary": 70000.0
+        },
+        {
+          "DepartmentID": 20,
+          "TotalEmployees": 6,
+          "salarySum": 360000,
+          "AverageSalary": 60000.0
+        },
+        {
+          "DepartmentID": 30,
+          "TotalEmployees": 6,
+          "salarySum": 420000,
+          "AverageSalary": 70000.0
+        },
+        {
+          "DepartmentID": 40,
+          "TotalEmployees": 7,
+          "salarySum": 455000,
+          "AverageSalary": 65000.0
+        }
+      ]
+    }
+  },
+  "checklist": [
+    "Replace every identity placeholder inside the solution: {{STUDENT_NAME}} (your name — also the database name [{{STUDENT_NAME}}] and your EmployeeName), {{VU_ID}} (full VU ID) and {{VU_ID_LAST4}} (last four numerical digits = your EmployeeID); if those digits collide with EmployeeID 101-124, renumber that other entry",
+    "Rewrite in your own words and change presentation - identical submission can result in zero marks; if you change any salary or DepartmentID, re-run the queries and use your own results/screenshots",
+    "Submit .doc/.docx only, on or before 29 December 2026",
+    "Screenshot (a) 3 marks: database [{{STUDENT_NAME}}] and both table names (Departments, Employees) in MS SQL Server",
+    "Screenshot (b) 3 marks: Employees table with exactly 25 entries (8 given 101-108 + 16 additional 109-124 + your own row) including your name and VU ID digits; COUNT(*) check shows 25",
+    "Screenshot (c) 7 marks: Question (a) query with aliases TotalEmployees and HighestSalary plus its result on the 25-row table: 25 and 82000.00",
+    "Screenshot (d) 7 marks: Question (b) GROUP BY query with aliases TotalEmployees and AverageSalary plus its 4-row result: dept 10 = 6 / 70000.00, dept 20 = 6 / 60000.00, dept 30 = 6 / 70000.00, dept 40 = 7 / 65000.00",
+    "Exact data types used: INT, VARCHAR(50), VARCHAR(40), VARCHAR(60), DECIMAL(10,2), VARCHAR(10); defaults 'Head Office' and 'Active'; CHECK (Salary > 0)",
+    "Source-file note: header reads CS403P but contact is cs403@vu.edu.pk and coverage is Lecture 22 - Lecture 32 — answer the CS403 Questions (a)/(b), not the CS403P practical questions"
+  ],
+  "variants": [
+    "CS403-Assignment2-SAMPLE-Variant-01-Navy-Classic.docx",
+    "CS403-Assignment2-SAMPLE-Variant-02-Teal-Modern.docx",
+    "CS403-Assignment2-SAMPLE-Variant-03-Maroon-Academic.docx",
+    "CS403-Assignment2-SAMPLE-Variant-04-Slate-Minimal.docx",
+    "CS403-Assignment2-SAMPLE-Variant-05-Emerald-Fresh.docx",
+    "CS403-Assignment2-SAMPLE-Variant-06-Indigo-Formal.docx",
+    "CS403-Assignment2-SAMPLE-Variant-07-Amber-Warm.docx",
+    "CS403-Assignment2-SAMPLE-Variant-08-Charcoal-Serif.docx",
+    "CS403-Assignment2-SAMPLE-Variant-09-Blue-Compact.docx",
+    "CS403-Assignment2-SAMPLE-Variant-10-Purple-Elegant.docx",
+    "CS403-Assignment2-SAMPLE-Variant-11-Forest-Traditional.docx",
+    "CS403-Assignment2-SAMPLE-Variant-12-Rose-Soft.docx",
+    "CS403-Assignment2-SAMPLE-Variant-13-Ocean-Deep.docx",
+    "CS403-Assignment2-SAMPLE-Variant-14-Graphite-Clean.docx",
+    "CS403-Assignment2-SAMPLE-Variant-15-Crimson-Bold.docx"
+  ],
+  "interactive": {
+    "type": "sql-aggregate-explorer",
+    "employees": [
+      {
+        "id": 101,
+        "name": "Ayesha Khan",
+        "dept": 10,
+        "salary": 72000,
+        "status": "Active"
+      },
+      {
+        "id": 102,
+        "name": "Bilal Ahmed",
+        "dept": 20,
+        "salary": 55000,
+        "status": "Active"
+      },
+      {
+        "id": 103,
+        "name": "Sara Ali",
+        "dept": 10,
+        "salary": 68000,
+        "status": "Active"
+      },
+      {
+        "id": 104,
+        "name": "Hamza Raza",
+        "dept": 30,
+        "salary": 82000,
+        "status": "Active"
+      },
+      {
+        "id": 105,
+        "name": "Fatima Noor",
+        "dept": 20,
+        "salary": 62000,
+        "status": "Active"
+      },
+      {
+        "id": 106,
+        "name": "Usman Tariq",
+        "dept": 30,
+        "salary": 75000,
+        "status": "Active"
+      },
+      {
+        "id": 107,
+        "name": "Mariam Iqbal",
+        "dept": 10,
+        "salary": 80000,
+        "status": "Active"
+      },
+      {
+        "id": 108,
+        "name": "Danish Malik",
+        "dept": 30,
+        "salary": 48000,
+        "status": "Inactive"
+      },
+      {
+        "id": 109,
+        "name": "Zainab Tariq",
+        "dept": 10,
+        "salary": 65000,
+        "status": "Active"
+      },
+      {
+        "id": 110,
+        "name": "Omar Farooq",
+        "dept": 10,
+        "salary": 70000,
+        "status": "Active"
+      },
+      {
+        "id": 111,
+        "name": "Hira Shahid",
+        "dept": 20,
+        "salary": 58000,
+        "status": "Active"
+      },
+      {
+        "id": 112,
+        "name": "Ali Imran",
+        "dept": 20,
+        "salary": 60000,
+        "status": "Active"
+      },
+      {
+        "id": 113,
+        "name": "Iqra Aslam",
+        "dept": 20,
+        "salary": 63000,
+        "status": "Active"
+      },
+      {
+        "id": 114,
+        "name": "Shahzaib Nawaz",
+        "dept": 20,
+        "salary": 62000,
+        "status": "Active"
+      },
+      {
+        "id": 115,
+        "name": "Mahnoor Khalid",
+        "dept": 30,
+        "salary": 75000,
+        "status": "Active"
+      },
+      {
+        "id": 116,
+        "name": "Abdul Rehman",
+        "dept": 30,
+        "salary": 72000,
+        "status": "Active"
+      },
+      {
+        "id": 117,
+        "name": "Rabia Anwar",
+        "dept": 30,
+        "salary": 68000,
+        "status": "Active"
+      },
+      {
+        "id": 118,
+        "name": "Khalid Mehmood",
+        "dept": 40,
+        "salary": 60000,
+        "status": "Active"
+      },
+      {
+        "id": 119,
+        "name": "Sana Javed",
+        "dept": 40,
+        "salary": 62000,
+        "status": "Inactive"
+      },
+      {
+        "id": 120,
+        "name": "Imran Nazir",
+        "dept": 40,
+        "salary": 64000,
+        "status": "Active"
+      },
+      {
+        "id": 121,
+        "name": "Areeba Saleem",
+        "dept": 40,
+        "salary": 65000,
+        "status": "Active"
+      },
+      {
+        "id": 122,
+        "name": "Faisal Nawaz",
+        "dept": 40,
+        "salary": 66000,
+        "status": "Active"
+      },
+      {
+        "id": 123,
+        "name": "Amna Zahid",
+        "dept": 40,
+        "salary": 68000,
+        "status": "Active"
+      },
+      {
+        "id": 124,
+        "name": "Waqas Akram",
+        "dept": 40,
+        "salary": 70000,
+        "status": "Active"
+      },
+      {
+        "id": "{{VU_ID_LAST4}}",
+        "name": "{{STUDENT_NAME}}",
+        "dept": 10,
+        "salary": 65000,
+        "status": "Active"
+      }
+    ],
+    "questionA": {
+      "totalEmployees": 25,
+      "highestSalary": 82000
+    },
+    "questionB": [
+      {
+        "departmentID": 10,
+        "totalEmployees": 6,
+        "averageSalary": 70000
+      },
+      {
+        "departmentID": 20,
+        "totalEmployees": 6,
+        "averageSalary": 60000
+      },
+      {
+        "departmentID": 30,
+        "totalEmployees": 6,
+        "averageSalary": 70000
+      },
+      {
+        "departmentID": 40,
+        "totalEmployees": 7,
+        "averageSalary": 65000
+      }
+    ]
+  }
+}

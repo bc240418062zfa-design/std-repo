@@ -1,0 +1,483 @@
+{
+  "code": "CS504",
+  "fullName": "Software Engineering-I",
+  "assignmentNo": 2,
+  "semester": "Fall 2026",
+  "marks": 20,
+  "dueDate": "31-12-2026",
+  "route": "/assignments/cs504-assignment-2-fall-2026/",
+  "subtitle": "UML class diagram — Municipal Complaint Management System",
+  "sampleNotice": "Many variants are available — use one, but edit a little in your own words and add your own name and student ID before submitting.",
+  "questionSections": [
+    {
+      "title": "Assignment Question (as given)",
+      "bodyMarkdown": "Assignment No. 02, Semester: Fall 2026, Software Engineering-1 (CS504), Total Marks: 20, Due Date: 31/12/2026. Assignment No. 2 covers lecture 10 to lecture 19. Objectives: to understand the concept of UML Object Model Notations; to have hands-on experience in Class Diagram. The solution must be submitted through VULMS in Microsoft Word document format, in the student's own work and own words.",
+      "tables": []
+    },
+    {
+      "title": "Case Study: Municipal Complaint Management System",
+      "bodyMarkdown": "A Municipal Complaint Management System is a web-based application developed for a municipal corporation to facilitate the reporting and resolution of public service issues. Citizens can use the application to report problems such as damaged roads, faulty streetlights, water supply interruptions, garbage collection issues, and sanitation concerns. Each complaint is recorded with the necessary details and its status, ensuring that all reported issues are properly monitored until they are resolved.\n\nAfter a complaint is submitted by a citizen, it is assigned to the concerned municipal officer for review and necessary action. The officer investigates the reported issue, updates the complaint status, and records the resolution once the issue has been addressed. The Administrator is responsible for maintaining the complaint records and complaint history to ensure that all resolved and pending complaints are properly documented for future reference, reporting, and monitoring. The application provides a secure and user-friendly interface that improves transparency, reduces manual paperwork, and ensures efficient complaint management.",
+      "tables": []
+    },
+    {
+      "title": "Question Statement",
+      "bodyMarkdown": "Read the case study given above carefully. Based on the information provided, create a Class Diagram for a Municipal Complaint Management System. Your class diagram must include: proper class name; relevant attributes and operations (methods); correct use of access modifiers (+ for public, - for private, # for protected); appropriate relationships between classes: association, aggregation, composition.\n\nImportant notes: use any drawing tool in which standard UML notations for class diagram (as used in lectures) are available; after completing the diagram, take a screenshot or export it as an image file; paste the final diagram image into an MS Word document and submit that document. Suggested tools include diagrams.net, StarUML, SmartDraw, Visual Paradigm Online and Creately. Any diagram created without using a UML diagramming tool will be awarded zero marks.",
+      "tables": []
+    }
+  ],
+  "solutionSections": [
+    {
+      "title": "1. Introduction — From Case Study to Classes",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "Student Name: {{STUDENT_NAME}}    |    VU Student ID: {{VU_ID}}    |    CS504 Software Engineering-I — Assignment No. 2 (Fall 2026)"
+        },
+        {
+          "type": "para",
+          "text": "A UML (Unified Modeling Language) class diagram shows the static structure of a system: its classes, the attributes (data) and operations (methods) of each class, and the relationships between classes. The classes taken directly from the case study are Citizen, MunicipalOfficer, Administrator and Complaint: a citizen submits a complaint, the complaint is assigned to the concerned municipal officer, the officer investigates, updates the status and records the resolution, and the administrator maintains the complaint records and complaint history."
+        },
+        {
+          "type": "para",
+          "text": "Four further classes are honest design choices made to model the case study, and they are labelled as such rather than presented as words from the case study. (i) User is an abstract parent class: the case study requires a secure interface, so the login data shared by Citizen, MunicipalOfficer and Administrator is written once in User and inherited. (ii) Department models the 'concerned' part of the municipal corporation to which a complaint is assigned and in which officers work. (iii) ComplaintCategory models the kinds of problem named in the case study — damaged roads, faulty streetlights, water supply interruptions, garbage collection and sanitation. (iv) StatusUpdate models one entry of the complaint history that the case study requires to be maintained for future reference, reporting and monitoring. No other classes are used: in particular there is no Attachment/evidence class, because the case study never mentions attaching photographs or documents, and no attribute is duplicated where a relationship already carries the information (for example Complaint has no category text attribute, because the ComplaintCategory relationship states its category)."
+        },
+        {
+          "type": "para",
+          "text": "Access modifiers follow standard UML notation throughout: + means public (usable from outside the class, e.g. operations other classes call), - means private (internal data of the class, e.g. a complaint's status value, changed only through its operations), and # means protected (available to the class and its subclasses, used in User so Citizen, MunicipalOfficer and Administrator inherit the login data without exposing it publicly)."
+        }
+      ]
+    },
+    {
+      "title": "2. Class Specification — Attributes and Operations",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "Each class is drawn as a rectangle of three compartments: class name at the top, attributes in the middle, operations at the bottom. The complete specification of every class is:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Class",
+            "Attributes (middle compartment)",
+            "Operations / Methods (bottom compartment)"
+          ],
+          "rows": [
+            [
+              "User (abstract)",
+              "# userId : String\n# fullName : String\n# email : String\n# password : String",
+              "+ login(email, password) : Boolean\n+ logout() : void"
+            ],
+            [
+              "Citizen",
+              "- address : String",
+              "+ register() : void\n+ submitComplaint(details) : Complaint\n+ viewMyComplaints() : List\n+ trackComplaint(id) : String"
+            ],
+            [
+              "MunicipalOfficer",
+              "- designation : String",
+              "+ viewAssignedComplaints() : List\n+ investigateComplaint(id) : void\n+ updateStatus(id, status) : void\n+ recordResolution(id, remarks) : void"
+            ],
+            [
+              "Administrator",
+              "- role : String",
+              "+ assignComplaint(id, officerId) : void\n+ maintainComplaintRecords() : void\n+ viewComplaintHistory() : List\n+ generateReport() : Report"
+            ],
+            [
+              "Complaint",
+              "- complaintId : String\n- title : String\n- description : String\n- location : String\n- status : String\n- submissionDate : Date\n- resolutionRemarks : String",
+              "+ assignToOfficer(officerId) : void\n+ updateStatus(newStatus) : void\n+ addStatusUpdate(remarks) : void\n+ closeComplaint() : void"
+            ],
+            [
+              "Department",
+              "- departmentId : String\n- departmentName : String",
+              "+ addOfficer(officer) : void\n+ removeOfficer(officerId) : void\n+ viewDepartmentComplaints() : List"
+            ],
+            [
+              "ComplaintCategory",
+              "- categoryId : String\n- categoryName : String\n- description : String",
+              "+ viewComplaintsByCategory() : List"
+            ],
+            [
+              "StatusUpdate",
+              "- updateId : String\n- previousStatus : String\n- newStatus : String\n- remarks : String\n- updateDateTime : DateTime",
+              "+ recordUpdate() : void\n+ viewUpdateDetails() : String"
+            ]
+          ]
+        },
+        {
+          "type": "para",
+          "text": "Design notes: (i) Complaint.status takes values such as Submitted, Assigned, Under Investigation, Resolved and Closed, which is how every issue is 'monitored until it is resolved' as the case study requires; each change of status also creates one StatusUpdate history entry. (ii) ComplaintCategory.categoryName takes the values named in the case study — damaged road, faulty streetlight, water supply interruption, garbage collection, sanitation. (iii) Password is protected data in User and is never a public attribute; login is a public operation. (iv) Citizen, MunicipalOfficer and Administrator carry no separate identifier attribute because they inherit userId from User; likewise MunicipalOfficer has no departmentId attribute and Complaint has no category attribute, because those facts are stated once by their relationships to Department and ComplaintCategory."
+        }
+      ]
+    },
+    {
+      "title": "3. Relationships and Multiplicities",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "Multiplicity states how many objects of one class can be linked to one object of the other class: 1 means exactly one, 0..* means zero or many, 1..* means one or many, and 0..1 means zero or one. Note the 0..1 multiplicities: a newly submitted complaint has no officer and no department until it is assigned/routed, so those ends are 0..1, not 1. The diagram uses all three relationship types demanded in the question — association, aggregation and composition — plus generalization for the shared User parent:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Relationship type",
+            "Classes and multiplicities",
+            "Role / label on line",
+            "Justification from the case study"
+          ],
+          "rows": [
+            [
+              "Generalization (inheritance)",
+              "Citizen, MunicipalOfficer, Administrator → User",
+              "—",
+              "Design choice (see Section 1): each actor is a kind of User and inherits the login attributes and operations. Drawn as a solid line with a hollow triangular arrowhead pointing to User."
+            ],
+            [
+              "Association — submits",
+              "Citizen 1 — 0..* Complaint",
+              "submits",
+              "One citizen may submit zero or many complaints; each complaint is submitted by exactly one citizen."
+            ],
+            [
+              "Association — assigned to / handles",
+              "MunicipalOfficer 0..1 — 0..* Complaint",
+              "handles",
+              "One officer may be assigned zero or many complaints. A complaint has zero or one officer: 0 before it is assigned (the case study says it is assigned after submission) and exactly 1 officer at a time afterwards — so the multiplicity at the MunicipalOfficer end is 0..1, not 1."
+            ],
+            [
+              "Association — maintains / monitors",
+              "Administrator 1 — 0..* Complaint",
+              "maintains",
+              "The Administrator maintains/monitors zero or many complaint records and their history."
+            ],
+            [
+              "Association — responsible for",
+              "Department 0..1 — 0..* Complaint",
+              "responsible for",
+              "One department is responsible for zero or many complaints. A complaint belongs to zero or one department: 0 before it is routed to the concerned department and 1 afterwards."
+            ],
+            [
+              "Aggregation (hollow diamond at Department)",
+              "Department 1 ◇— 1..* MunicipalOfficer",
+              "has",
+              "A department has one or many officers, and each officer belongs to exactly one department at a time; but an officer is a person who can exist independently of, and be transferred between, departments (weak whole–part)."
+            ],
+            [
+              "Association — classifies",
+              "ComplaintCategory 1 — 0..* Complaint",
+              "classifies",
+              "Each complaint is classified under exactly one category (damaged road, faulty streetlight, water supply interruption, garbage collection, sanitation), and one category classifies zero or many complaints. This is a plain association, not aggregation: a complaint is not a part of a category, the category only labels it — so no diamond is drawn."
+            ],
+            [
+              "Composition (filled diamond at Complaint)",
+              "Complaint 1 ◆— 1..* StatusUpdate",
+              "has history",
+              "The status history belongs exclusively to its complaint: at least the initial 'Submitted' update exists, and deleting the complaint deletes its history (strong whole–part)."
+            ]
+          ]
+        },
+        {
+          "type": "para",
+          "text": "The distinction between aggregation and composition is deliberate. Aggregation (hollow diamond) is the weak whole–part relationship: the part can exist without the whole, as an officer exists independently of a department. Composition (filled diamond) is the strong whole–part relationship: the part cannot exist without the whole, as a status-history entry has no meaning once its complaint is deleted. Association (plain line, no diamond) is used where classes simply work with or label each other — a citizen submitting complaints, an officer handling them, an administrator maintaining records, a department being responsible for complaints, and a category classifying a complaint. Classifying is association only: a complaint is not a part of its category, so drawing an aggregation diamond there would be wrong."
+        }
+      ]
+    },
+    {
+      "title": "4. Class Diagram — Reference Image and Your Own UML-Tool Export",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "Use the class specification and layout below to draw the diagram in a UML tool, export your own image, and paste it into the placeholder box."
+        },
+        {
+          "type": "image-placeholder",
+          "label": "PLACEHOLDER — PASTE YOUR OWN UML-TOOL DIAGRAM IMAGE HERE",
+          "text": "Draw the class diagram yourself in a UML diagramming tool (diagrams.net, StarUML, Visual Paradigm Online, SmartDraw or Creately, as suggested in the question), export it or take a screenshot of it as an image file, and paste that image into this box in your Microsoft Word document, replacing this placeholder text. Check before submitting that every class box shows its name, attributes and operations with + / - / # modifiers, and that association (plain lines), aggregation (hollow diamond at Department), composition (filled diamond at Complaint) and all multiplicities — including MunicipalOfficer 0..1 — are visible and readable at full page width."
+        }
+      ]
+    },
+    {
+      "title": "5. How to Draw the Diagram (Precise Layout)",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "Draw the diagram in a UML tool (for example diagrams.net, StarUML or Visual Paradigm Online, as suggested in the question), export it as an image, and paste your exported image into the placeholder box in Section 4 of the Word document. The reference image in Section 4 shows the finished layout; the following sketch and steps are precise enough to reproduce it exactly:"
+        },
+        {
+          "type": "code",
+          "text": "                         +----------------------+\n                         |   User (abstract)    |\n                         +----------------------+\n                            ^       ^       ^        generalization\n                            |       |       |        (hollow triangle to User)\n              +-------------+  +----+----+  +--------------+\n              |   Citizen   |  |Municipal|  |Administrator |\n              +-------------+  | Officer |  +--------------+\n                    | 1        +---------+         | 1\n              submits|    handles| 0..1     maintains|\n                    | 0..*         | 0..*         | 0..*\n   +------------+   |        +-----+------+        |   +------------------+\n   | Department |---+--------|  Complaint |--------+---|ComplaintCategory |\n   +------------+ 0..1 0..*  +------------+  0..* 1   +------------------+\n        | 1                        | 1  (filled diamond at Complaint)\n        | has (hollow diamond      | composition\n        |  at Department)          | 1..*\n        | 1..*               +-------------+\n   (to MunicipalOfficer)    | StatusUpdate|\n                            +-------------+\n   ComplaintCategory 1 ---- 0..* Complaint  (plain association 'classifies', NO diamond)"
+        },
+        {
+          "type": "para",
+          "text": "Step by step: (1) Place User at the top centre and Citizen, MunicipalOfficer and Administrator in a row beneath it; connect each of the three to User with a solid line ending in a hollow triangular arrowhead at User. (2) Place Complaint in the centre, Department on its left and ComplaintCategory on its right. (3) Connect Citizen to Complaint labelled 'submits' with 1 at the Citizen end and 0..* at the Complaint end; connect MunicipalOfficer to Complaint labelled 'handles' with 0..1 at the MunicipalOfficer end (a complaint has no officer before assignment) and 0..* at the Complaint end; connect Administrator to Complaint labelled 'maintains' (1 to 0..*); connect Department to Complaint labelled 'responsible for' with 0..1 at the Department end and 0..* at the Complaint end. (4) Connect Department to MunicipalOfficer with a hollow diamond touching Department, 1 at Department and 1..* at MunicipalOfficer, labelled 'has' — this is the aggregation. (5) Connect ComplaintCategory to Complaint with a plain line (association, no diamond), 1 at ComplaintCategory and 0..* at Complaint, labelled 'classifies'. (6) Place StatusUpdate below Complaint and connect it to Complaint with a filled diamond touching Complaint, 1 at Complaint and 1..* at StatusUpdate, labelled 'has history' — this is the composition. (7) In every class box write the attributes and operations from Section 2 with their +, - and # modifiers, keeping the three compartments separated by horizontal lines. (8) Export/screenshot your finished diagram from the UML tool and paste that image into the placeholder box in Section 4; never paste the code-drawn reference image as your own diagram."
+        }
+      ]
+    },
+    {
+      "title": "6. Conclusion",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "The class diagram models the Municipal Complaint Management System as described: citizens submit categorized complaints, the concerned department's officer investigates and resolves them while updating their status, and the administrator maintains the records and history for reporting and monitoring. Correct access modifiers protect internal data, multiplicities state how many objects may be linked (including 0..1 for a complaint not yet assigned to an officer or department), and association, aggregation and composition are each used only where their meaning fits — plain working/labelling links, the weak whole–part grouping of officers in a department, and strong whole–part ownership of the status history respectively. The submitted Word document must contain the student's own diagram exported from a UML tool, pasted into the placeholder box in Section 4."
+        }
+      ]
+    }
+  ],
+  "keyAnswers": {
+    "classes": [
+      "User (abstract)",
+      "Citizen",
+      "MunicipalOfficer",
+      "Administrator",
+      "Complaint",
+      "Department",
+      "ComplaintCategory",
+      "StatusUpdate"
+    ],
+    "relationships": [
+      {
+        "type": "Generalization (inheritance)",
+        "between": "Citizen, MunicipalOfficer, Administrator → User",
+        "label": "—"
+      },
+      {
+        "type": "Association — submits",
+        "between": "Citizen 1 — 0..* Complaint",
+        "label": "submits"
+      },
+      {
+        "type": "Association — assigned to / handles",
+        "between": "MunicipalOfficer 0..1 — 0..* Complaint",
+        "label": "handles"
+      },
+      {
+        "type": "Association — maintains / monitors",
+        "between": "Administrator 1 — 0..* Complaint",
+        "label": "maintains"
+      },
+      {
+        "type": "Association — responsible for",
+        "between": "Department 0..1 — 0..* Complaint",
+        "label": "responsible for"
+      },
+      {
+        "type": "Aggregation (hollow diamond at Department)",
+        "between": "Department 1 ◇— 1..* MunicipalOfficer",
+        "label": "has"
+      },
+      {
+        "type": "Association — classifies",
+        "between": "ComplaintCategory 1 — 0..* Complaint",
+        "label": "classifies"
+      },
+      {
+        "type": "Composition (filled diamond at Complaint)",
+        "between": "Complaint 1 ◆— 1..* StatusUpdate",
+        "label": "has history"
+      }
+    ],
+    "accessModifiers": {
+      "public": "+",
+      "private": "-",
+      "protected": "#"
+    },
+    "requiredRelationshipTypes": [
+      "Association",
+      "Aggregation",
+      "Composition"
+    ],
+    "diagramImage": {
+      "referenceImage": "solutions/cs504-class-diagram.png",
+      "referenceImageNote": "Code-drawn specification aid only; NOT a UML-tool export and not submittable as the student's diagram.",
+      "studentExportPlaceholder": "Section 4 image-placeholder block: student pastes own UML-tool exported/screenshot image there in the Word document."
+    }
+  },
+  "checklist": [
+    "Replace {{STUDENT_NAME}} and {{VU_ID}} with your own name and student ID, and rewrite the explanation in your own words — an identical copy can receive zero marks.",
+    "Draw the diagram yourself in a UML tool (diagrams.net, StarUML, Visual Paradigm Online, SmartDraw or Creately): the question awards zero marks to any diagram created without a UML diagramming tool. The reference image in Section 4 is a code-drawn aid only — never submit it as your diagram.",
+    "Export/screenshot your finished diagram as an image and paste it into the placeholder box in Section 4 of a Microsoft Word document (replacing the placeholder text); submit the Word document through VULMS before 31/12/2026.",
+    "Check every class box has three compartments (name, attributes, operations) with + public, - private and # protected modifiers, and no duplicated data (no category text on Complaint, no departmentId on MunicipalOfficer, no separate IDs under User).",
+    "Check all three required relationships appear with multiplicities at both ends: association (plain lines, including ComplaintCategory classifies Complaint with NO diamond), aggregation (hollow diamond at Department only) and composition (filled diamond at Complaint to StatusUpdate); MunicipalOfficer end of 'handles' must read 0..1, not 1."
+  ],
+  "variants": [
+    "CS504-Assignment2-SAMPLE-Variant-01-Navy-Classic.docx",
+    "CS504-Assignment2-SAMPLE-Variant-02-Teal-Modern.docx",
+    "CS504-Assignment2-SAMPLE-Variant-03-Maroon-Academic.docx",
+    "CS504-Assignment2-SAMPLE-Variant-04-Slate-Minimal.docx",
+    "CS504-Assignment2-SAMPLE-Variant-05-Emerald-Fresh.docx",
+    "CS504-Assignment2-SAMPLE-Variant-06-Indigo-Formal.docx",
+    "CS504-Assignment2-SAMPLE-Variant-07-Amber-Warm.docx",
+    "CS504-Assignment2-SAMPLE-Variant-08-Charcoal-Serif.docx",
+    "CS504-Assignment2-SAMPLE-Variant-09-Blue-Compact.docx",
+    "CS504-Assignment2-SAMPLE-Variant-10-Purple-Elegant.docx",
+    "CS504-Assignment2-SAMPLE-Variant-11-Forest-Traditional.docx",
+    "CS504-Assignment2-SAMPLE-Variant-12-Rose-Soft.docx",
+    "CS504-Assignment2-SAMPLE-Variant-13-Ocean-Deep.docx",
+    "CS504-Assignment2-SAMPLE-Variant-14-Graphite-Clean.docx",
+    "CS504-Assignment2-SAMPLE-Variant-15-Crimson-Bold.docx"
+  ],
+  "interactive": {
+    "type": "class-diagram-explorer",
+    "classes": [
+      {
+        "name": "User (abstract)",
+        "attributes": [
+          "# userId : String",
+          "# fullName : String",
+          "# email : String",
+          "# password : String"
+        ],
+        "operations": [
+          "+ login(email, password) : Boolean",
+          "+ logout() : void"
+        ]
+      },
+      {
+        "name": "Citizen",
+        "attributes": [
+          "- address : String"
+        ],
+        "operations": [
+          "+ register() : void",
+          "+ submitComplaint(details) : Complaint",
+          "+ viewMyComplaints() : List",
+          "+ trackComplaint(id) : String"
+        ]
+      },
+      {
+        "name": "MunicipalOfficer",
+        "attributes": [
+          "- designation : String"
+        ],
+        "operations": [
+          "+ viewAssignedComplaints() : List",
+          "+ investigateComplaint(id) : void",
+          "+ updateStatus(id, status) : void",
+          "+ recordResolution(id, remarks) : void"
+        ]
+      },
+      {
+        "name": "Administrator",
+        "attributes": [
+          "- role : String"
+        ],
+        "operations": [
+          "+ assignComplaint(id, officerId) : void",
+          "+ maintainComplaintRecords() : void",
+          "+ viewComplaintHistory() : List",
+          "+ generateReport() : Report"
+        ]
+      },
+      {
+        "name": "Complaint",
+        "attributes": [
+          "- complaintId : String",
+          "- title : String",
+          "- description : String",
+          "- location : String",
+          "- status : String",
+          "- submissionDate : Date",
+          "- resolutionRemarks : String"
+        ],
+        "operations": [
+          "+ assignToOfficer(officerId) : void",
+          "+ updateStatus(newStatus) : void",
+          "+ addStatusUpdate(remarks) : void",
+          "+ closeComplaint() : void"
+        ]
+      },
+      {
+        "name": "Department",
+        "attributes": [
+          "- departmentId : String",
+          "- departmentName : String"
+        ],
+        "operations": [
+          "+ addOfficer(officer) : void",
+          "+ removeOfficer(officerId) : void",
+          "+ viewDepartmentComplaints() : List"
+        ]
+      },
+      {
+        "name": "ComplaintCategory",
+        "attributes": [
+          "- categoryId : String",
+          "- categoryName : String",
+          "- description : String"
+        ],
+        "operations": [
+          "+ viewComplaintsByCategory() : List"
+        ]
+      },
+      {
+        "name": "StatusUpdate",
+        "attributes": [
+          "- updateId : String",
+          "- previousStatus : String",
+          "- newStatus : String",
+          "- remarks : String",
+          "- updateDateTime : DateTime"
+        ],
+        "operations": [
+          "+ recordUpdate() : void",
+          "+ viewUpdateDetails() : String"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "Generalization (inheritance)",
+        "between": "Citizen, MunicipalOfficer, Administrator → User",
+        "label": "—",
+        "justification": "Design choice (see Section 1): each actor is a kind of User and inherits the login attributes and operations. Drawn as a solid line with a hollow triangular arrowhead pointing to User."
+      },
+      {
+        "type": "Association — submits",
+        "between": "Citizen 1 — 0..* Complaint",
+        "label": "submits",
+        "justification": "One citizen may submit zero or many complaints; each complaint is submitted by exactly one citizen."
+      },
+      {
+        "type": "Association — assigned to / handles",
+        "between": "MunicipalOfficer 0..1 — 0..* Complaint",
+        "label": "handles",
+        "justification": "One officer may be assigned zero or many complaints. A complaint has zero or one officer: 0 before it is assigned (the case study says it is assigned after submission) and exactly 1 officer at a time afterwards — so the multiplicity at the MunicipalOfficer end is 0..1, not 1."
+      },
+      {
+        "type": "Association — maintains / monitors",
+        "between": "Administrator 1 — 0..* Complaint",
+        "label": "maintains",
+        "justification": "The Administrator maintains/monitors zero or many complaint records and their history."
+      },
+      {
+        "type": "Association — responsible for",
+        "between": "Department 0..1 — 0..* Complaint",
+        "label": "responsible for",
+        "justification": "One department is responsible for zero or many complaints. A complaint belongs to zero or one department: 0 before it is routed to the concerned department and 1 afterwards."
+      },
+      {
+        "type": "Aggregation (hollow diamond at Department)",
+        "between": "Department 1 ◇— 1..* MunicipalOfficer",
+        "label": "has",
+        "justification": "A department has one or many officers, and each officer belongs to exactly one department at a time; but an officer is a person who can exist independently of, and be transferred between, departments (weak whole–part)."
+      },
+      {
+        "type": "Association — classifies",
+        "between": "ComplaintCategory 1 — 0..* Complaint",
+        "label": "classifies",
+        "justification": "Each complaint is classified under exactly one category (damaged road, faulty streetlight, water supply interruption, garbage collection, sanitation), and one category classifies zero or many complaints. This is a plain association, not aggregation: a complaint is not a part of a category, the category only labels it — so no diamond is drawn."
+      },
+      {
+        "type": "Composition (filled diamond at Complaint)",
+        "between": "Complaint 1 ◆— 1..* StatusUpdate",
+        "label": "has history",
+        "justification": "The status history belongs exclusively to its complaint: at least the initial 'Submitted' update exists, and deleting the complaint deletes its history (strong whole–part)."
+      }
+    ],
+    "diagramImage": {
+      "referenceImage": "solutions/cs504-class-diagram.png",
+      "referenceImageNote": "Code-drawn specification aid only; NOT a UML-tool export and not submittable as the student's diagram.",
+      "studentExportPlaceholder": "Section 4 image-placeholder block: student pastes own UML-tool exported/screenshot image there in the Word document."
+    }
+  }
+}
