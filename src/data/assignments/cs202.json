@@ -1,0 +1,509 @@
+{
+  "code": "CS202",
+  "fullName": "Fundamentals of Front-End Development",
+  "assignmentNo": 2,
+  "semester": "Fall 2026",
+  "marks": 20,
+  "dueDate": "30-Dec-2026",
+  "route": "/assignments/cs202-assignment-2-fall-2026/",
+  "subtitle": "CampusBite cafeteria pre-order webpage: cart, bill calculation and form validation",
+  "sampleNotice": "Many variants are available — use one, but edit a little in your own words and add your own name and student ID before submitting.",
+  "questionSections": [
+    {
+      "title": "Assignment Question (as given)",
+      "bodyMarkdown": "Assignment No. 02, Total Marks: 20, Semester: Fall 2026, CS202: Fundamentals of Front-End Development, Due Date: Dec 30, 2026. Header states Lectures 15 to 26 (Topics 57 to 108); a later note states Lectures 15-27 (Topics 57 to 108). Upload only a .html file; any other format will not be accepted. If the system does not accept a .html file, zip the .html file and upload the zip on LMS. Objectives: develop a cafeteria pre-order webpage using HTML, CSS and JavaScript; calculate bills and apply discounts using JavaScript; validate student details using JavaScript; handle invalid inputs and display error messages.",
+      "tables": []
+    },
+    {
+      "title": "File Instructions (as given)",
+      "bodyMarkdown": "Develop a single-page web application in a single file named index.html, with CSS and JavaScript embedded internally using <style> and <script> tags. Write the menu directly in index.html using HTML, organised into three categories: Rice, Fast Food, and Beverages. Each category must have a heading, and every dish must have a quantity input field. Do not create a separate JavaScript file or use external libraries such as jQuery. Marks will be awarded solely for the completion of the specified JavaScript tasks. A sample output is provided at the end of the question file (images were not present in the extracted text, so exact layout could not be matched).",
+      "tables": []
+    },
+    {
+      "title": "Question 1: Cart and Bill Calculation",
+      "bodyMarkdown": "Create an array of objects to store the cafeteria menu; each object must contain dish name, price and stock availability. Include Chicken Biryani (250, in stock), Veg Sandwich (120, in stock), Zinger Burger (320, out of stock) and Chai (60, in stock), and add at least two additional dishes of your choice. Assign a quantity input of type number to each dish; disable the quantity input for any dish that is out of stock. Add a Calculate Bill button. 1) Implement calculateBill() called through the button onclick event; calculate the subtotal of all selected dishes. 2) Skip out-of-stock dishes; if a student enters a negative quantity, terminate the calculation and display a warning message. 3) Apply a 10% discount when the subtotal exceeds Rs. 1000; display subtotal, discount amount and final payable total on the webpage.",
+      "tables": [
+        {
+          "headers": [
+            "Dish",
+            "Price (Rs.)",
+            "In stock"
+          ],
+          "rows": [
+            [
+              "Chicken Biryani",
+              "250",
+              "true"
+            ],
+            [
+              "Veg Sandwich",
+              "120",
+              "true"
+            ],
+            [
+              "Zinger Burger",
+              "320",
+              "false"
+            ],
+            [
+              "Chai",
+              "60",
+              "true"
+            ],
+            [
+              "Plus at least two dishes of your choice",
+              "",
+              ""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Question 2: Student Details Form Validation",
+      "bodyMarkdown": "Create an order form with Full Name, Student ID, Mobile Number and Email fields. 1) Implement validateForm() called through the form onsubmit event; display an appropriate error message next to the relevant field. 2) Use regular expressions: Student ID = two uppercase letters followed by nine digits (e.g. BC123456789); Mobile Number = 03XX-XXXXXXX. Before checking email, apply a string method such as trim() or toLowerCase(); verify the email contains both an @ symbol and a dot. 3) Use try...catch with throw to generate a custom error message for the first invalid field, and display the caught error message on the webpage.",
+      "tables": []
+    }
+  ],
+  "solutionSections": [
+    {
+      "title": "1. Page Design and Menu Structure",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "The page is a single index.html file: CSS inside one <style> tag in the head, HTML menu and form in the body, and all JavaScript inside one <script> tag at the end of the body. No external file and no library is used, as required. The menu is written directly in HTML under three headings — Rice, Fast Food and Beverages — and every dish has a quantity input of type number. The two added dishes are Veg Fried Rice (Rs. 180, Rice) and Cold Drink (Rs. 80, Beverages), which satisfies the 'at least two additional dishes' requirement while keeping each category populated."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Category",
+            "Dish",
+            "Price (Rs.)",
+            "In stock",
+            "Quantity input"
+          ],
+          "rows": [
+            [
+              "Rice",
+              "Chicken Biryani",
+              "250",
+              "true",
+              "qty-0"
+            ],
+            [
+              "Rice",
+              "Veg Fried Rice",
+              "180",
+              "true",
+              "qty-1"
+            ],
+            [
+              "Fast Food",
+              "Veg Sandwich",
+              "120",
+              "true",
+              "qty-2"
+            ],
+            [
+              "Fast Food",
+              "Zinger Burger",
+              "320",
+              "false",
+              "qty-3 (disabled)"
+            ],
+            [
+              "Beverages",
+              "Chai",
+              "60",
+              "true",
+              "qty-4"
+            ],
+            [
+              "Beverages",
+              "Cold Drink",
+              "80",
+              "true",
+              "qty-5"
+            ]
+          ]
+        },
+        {
+          "type": "para",
+          "text": "The order of dishes in the HTML matches the order of objects in the JavaScript menu array, and each quantity input id is qty-0, qty-1, and so on. This index matching is what lets calculateBill() pair every input with the correct price and stock flag without any extra lookup code. Zinger Burger is out of stock, so its input carries the disabled attribute and the dish is labelled Out of Stock; a student cannot type a quantity for it at all."
+        },
+        {
+          "type": "para",
+          "text": "Replace the placeholders in the file before submitting: {{STUDENT_NAME}} in the comment and Full Name placeholder, and {{VU_ID}} in the comment and Student ID placeholder, become the submitting student's own name and ID."
+        }
+      ]
+    },
+    {
+      "title": "2. Question 1 — calculateBill(): Cart, Discount and Warning",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "calculateBill() loops over the menu array. Out-of-stock dishes are skipped with continue, so even a forced value in a disabled field can never enter the bill. Each quantity is read as text from its input, trimmed and converted with Number(), which is the type-conversion step the question targets; an empty field counts as 0. Quantities must be whole numbers of 0 or more (the inputs also carry min=\"0\" step=\"1\"). If any quantity is negative, the function writes a warning naming that dish and returns immediately — the calculation is terminated, exactly as instructed, and no totals are shown for an invalid order. A fractional quantity such as 1.5, or a non-numeric value, is rejected the same way: Number.isInteger() fails, a warning naming the dish is displayed, and the calculation terminates with no totals, because half a dish cannot be ordered."
+        },
+        {
+          "type": "para",
+          "text": "The discount rule is applied strictly as worded: 10% only when the subtotal exceeds Rs. 1000. A subtotal of exactly Rs. 1000 therefore receives no discount, while Rs. 1250 receives Rs. 125 discount and a final payable total of Rs. 1125. Subtotal, discount and final total are all displayed on the webpage in the billResult area, formatted to two decimal places with toFixed(2)."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Test order",
+            "Subtotal (Rs.)",
+            "Discount (Rs.)",
+            "Final payable (Rs.)"
+          ],
+          "rows": [
+            [
+              "2 x Chicken Biryani + 1 x Chai",
+              "560.00",
+              "0.00",
+              "560.00"
+            ],
+            [
+              "4 x Chicken Biryani (exactly 1000, no discount)",
+              "1000.00",
+              "0.00",
+              "1000.00"
+            ],
+            [
+              "5 x Chicken Biryani (exceeds 1000, 10% off)",
+              "1250.00",
+              "125.00",
+              "1125.00"
+            ],
+            [
+              "Zinger Burger quantity forced to 9 (out of stock, skipped)",
+              "0.00",
+              "0.00",
+              "0.00"
+            ],
+            [
+              "Chicken Biryani quantity -1",
+              "Warning displayed, calculation terminated",
+              "",
+              ""
+            ],
+            [
+              "Chicken Biryani quantity 1.5 (fractional)",
+              "Warning displayed, calculation terminated",
+              "",
+              ""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "3. Question 2 — validateForm(): Regex, String Methods and try...catch",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "validateForm() is called from the form onsubmit event as return validateForm(), so its return value controls submission. It first clears every error span, then runs all checks inside one try block. The first invalid field writes its message into the error span next to that field and then throws a custom Error; the catch block displays the caught message in the formMessage area. Because throw exits the try block at once, only the first invalid field is reported, which is precisely the behaviour asked for."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Field",
+            "Check applied",
+            "Valid example",
+            "Invalid example"
+          ],
+          "rows": [
+            [
+              "Full Name",
+              "trim() then non-empty",
+              "{{STUDENT_NAME}}",
+              "(blank)"
+            ],
+            [
+              "Student ID",
+              "Regex /^[A-Z]{2}[0-9]{9}$/",
+              "BC123456789",
+              "bc123456789 (lowercase)"
+            ],
+            [
+              "Mobile Number",
+              "Regex /^03[0-9]{2}-[0-9]{7}$/",
+              "0300-1234567",
+              "03001234567 (no dash)"
+            ],
+            [
+              "Email",
+              "trim().toLowerCase(), then one @ with text before it and a dot in the domain after it (regex checked)",
+              "first.last@example.com",
+              "a@.com or @. (no domain name before the dot)"
+            ]
+          ]
+        },
+        {
+          "type": "para",
+          "text": "In the Student ID pattern, [A-Z]{2} means exactly two uppercase letters and [0-9]{9} exactly nine digits; the ^ and $ anchors force the whole value to match, so extra characters at either end fail. In the mobile pattern, 03 is literal, [0-9]{2} completes the 03XX part, the dash is literal, and [0-9]{7} requires exactly seven digits after it. For email, trim() removes surrounding spaces and toLowerCase() normalises the address before the @ and dot checks, satisfying the string-method requirement. The check uses indexOf('@') and lastIndexOf('.'): there must be exactly one @ with text before it, and the last dot must sit inside the domain — after the @, not immediately after it, and not as the final character — confirmed by the pattern /^[a-z0-9]+([._%+-][a-z0-9]+)*@[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)+$/. Using the last dot (not the first) is essential: a valid dotted address such as first.last@example.com has a dot before the @ as well as in the domain and must be accepted, while @., a@. and a@.com have no domain name before the dot and are rejected, as are a.b@ccom (no dot in the domain), a@example. (trailing dot) and a@@example.com (two @ symbols)."
+        },
+        {
+          "type": "para",
+          "text": "When every field passes, a success message naming the student and ID is displayed and the function returns false so the single page does not reload and lose the calculated bill. The same return false in the catch block stops an invalid submission."
+        }
+      ]
+    },
+    {
+      "title": "4. Complete index.html Code",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "Save the following as index.html and upload that single file (zip it only if LMS refuses the .html upload, as the instructions allow)."
+        },
+        {
+          "type": "code",
+          "text": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>CampusBite Cafeteria Pre-Order</title>\n<style>\n  body { font-family: Arial, sans-serif; margin: 24px; background: #fff8ef; color: #222; }\n  h1 { color: #8a3b12; }\n  h2 { color: #8a3b12; margin-top: 28px; }\n  .dish { display: flex; justify-content: space-between; max-width: 520px; padding: 8px 0; border-bottom: 1px solid #e5d5c3; }\n  .dish input { width: 70px; }\n  .out { color: #b00020; font-weight: bold; }\n  button { background: #8a3b12; color: #fff; border: 0; padding: 10px 18px; margin-top: 16px; cursor: pointer; }\n  label { display: block; margin-top: 14px; font-weight: bold; }\n  .field input { width: 320px; max-width: 90%; padding: 8px; margin-top: 4px; }\n  .error { color: #b00020; margin-left: 8px; }\n  #billResult, #formMessage { margin-top: 16px; font-weight: bold; }\n</style>\n</head>\n<body>\n<!-- Student: {{STUDENT_NAME}} | VU ID: {{VU_ID}} -->\n<h1>CampusBite Cafeteria Pre-Order</h1>\n<p>Select quantities, calculate your bill, then enter your details to place the pre-order.</p>\n\n<h2>Rice</h2>\n<div class=\"dish\"><span>Chicken Biryani — Rs. 250</span><input type=\"number\" id=\"qty-0\" min=\"0\" step=\"1\" value=\"0\"></div>\n<div class=\"dish\"><span>Veg Fried Rice — Rs. 180</span><input type=\"number\" id=\"qty-1\" min=\"0\" step=\"1\" value=\"0\"></div>\n\n<h2>Fast Food</h2>\n<div class=\"dish\"><span>Veg Sandwich — Rs. 120</span><input type=\"number\" id=\"qty-2\" min=\"0\" step=\"1\" value=\"0\"></div>\n<div class=\"dish\"><span>Zinger Burger — Rs. 320 <span class=\"out\">(Out of Stock)</span></span><input type=\"number\" id=\"qty-3\" min=\"0\" step=\"1\" value=\"0\" disabled></div>\n\n<h2>Beverages</h2>\n<div class=\"dish\"><span>Chai — Rs. 60</span><input type=\"number\" id=\"qty-4\" min=\"0\" step=\"1\" value=\"0\"></div>\n<div class=\"dish\"><span>Cold Drink — Rs. 80</span><input type=\"number\" id=\"qty-5\" min=\"0\" step=\"1\" value=\"0\"></div>\n\n<button type=\"button\" onclick=\"calculateBill()\">Calculate Bill</button>\n<div id=\"billResult\"></div>\n\n<h2>Student Details</h2>\n<form onsubmit=\"return validateForm()\">\n  <div class=\"field\">\n    <label for=\"fullName\">Full Name</label>\n    <input type=\"text\" id=\"fullName\" placeholder=\"{{STUDENT_NAME}}\">\n    <span class=\"error\" id=\"fullNameError\"></span>\n  </div>\n  <div class=\"field\">\n    <label for=\"studentId\">Student ID</label>\n    <input type=\"text\" id=\"studentId\" placeholder=\"{{VU_ID}}\">\n    <span class=\"error\" id=\"studentIdError\"></span>\n  </div>\n  <div class=\"field\">\n    <label for=\"mobile\">Mobile Number</label>\n    <input type=\"text\" id=\"mobile\" placeholder=\"03XX-XXXXXXX\">\n    <span class=\"error\" id=\"mobileError\"></span>\n  </div>\n  <div class=\"field\">\n    <label for=\"email\">Email</label>\n    <input type=\"text\" id=\"email\" placeholder=\"name@example.com\">\n    <span class=\"error\" id=\"emailError\"></span>\n  </div>\n  <button type=\"submit\">Submit Order</button>\n  <div id=\"formMessage\"></div>\n</form>\n\n<script>\n  var menu = [\n    { name: \"Chicken Biryani\", price: 250, inStock: true },\n    { name: \"Veg Fried Rice\", price: 180, inStock: true },\n    { name: \"Veg Sandwich\", price: 120, inStock: true },\n    { name: \"Zinger Burger\", price: 320, inStock: false },\n    { name: \"Chai\", price: 60, inStock: true },\n    { name: \"Cold Drink\", price: 80, inStock: true }\n  ];\n\n  function calculateBill() {\n    var subtotal = 0;\n    var result = document.getElementById(\"billResult\");\n\n    for (var i = 0; i < menu.length; i++) {\n      if (!menu[i].inStock) {\n        continue;\n      }\n      var quantityText = document.getElementById(\"qty-\" + i).value.trim();\n      var quantity = quantityText === \"\" ? 0 : Number(quantityText);\n      if (quantity < 0) {\n        result.innerHTML = \"Warning: Quantity for \" + menu[i].name +\n          \" cannot be negative. Please correct it and calculate again.\";\n        return;\n      }\n      if (isNaN(quantity) || !Number.isInteger(quantity)) {\n        result.innerHTML = \"Warning: Quantity for \" + menu[i].name +\n          \" must be a whole number (0 or more). Please correct it and calculate again.\";\n        return;\n      }\n      subtotal += menu[i].price * quantity;\n    }\n\n    var discount = 0;\n    if (subtotal > 1000) {\n      discount = subtotal * 0.10;\n    }\n    var finalTotal = subtotal - discount;\n\n    result.innerHTML =\n      \"Subtotal: Rs. \" + subtotal.toFixed(2) + \"<br>\" +\n      \"Discount: Rs. \" + discount.toFixed(2) + \"<br>\" +\n      \"Final Payable Total: Rs. \" + finalTotal.toFixed(2);\n  }\n\n  function validateForm() {\n    var errorIds = [\"fullNameError\", \"studentIdError\", \"mobileError\", \"emailError\"];\n    for (var i = 0; i < errorIds.length; i++) {\n      document.getElementById(errorIds[i]).textContent = \"\";\n    }\n    document.getElementById(\"formMessage\").textContent = \"\";\n\n    try {\n      var fullName = document.getElementById(\"fullName\").value.trim();\n      if (fullName === \"\") {\n        document.getElementById(\"fullNameError\").textContent = \"Full Name is required.\";\n        throw new Error(\"Full Name is required.\");\n      }\n\n      var studentId = document.getElementById(\"studentId\").value.trim();\n      var studentIdPattern = /^[A-Z]{2}[0-9]{9}$/;\n      if (!studentIdPattern.test(studentId)) {\n        document.getElementById(\"studentIdError\").textContent =\n          \"Student ID must be two uppercase letters followed by nine digits (e.g. BC123456789).\";\n        throw new Error(\"Invalid Student ID format.\");\n      }\n\n      var mobile = document.getElementById(\"mobile\").value.trim();\n      var mobilePattern = /^03[0-9]{2}-[0-9]{7}$/;\n      if (!mobilePattern.test(mobile)) {\n        document.getElementById(\"mobileError\").textContent =\n          \"Mobile Number must be in the format 03XX-XXXXXXX.\";\n        throw new Error(\"Invalid Mobile Number format.\");\n      }\n\n      var email = document.getElementById(\"email\").value.trim().toLowerCase();\n      var atIndex = email.indexOf(\"@\");\n      var lastDotIndex = email.lastIndexOf(\".\");\n      var emailPattern =\n        /^[a-z0-9]+([._%+-][a-z0-9]+)*@[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)+$/;\n      if (atIndex <= 0 || atIndex !== email.lastIndexOf(\"@\") ||\n          lastDotIndex <= atIndex + 1 || lastDotIndex === email.length - 1 ||\n          !emailPattern.test(email)) {\n        document.getElementById(\"emailError\").textContent =\n          \"Email must be valid, e.g. first.last@example.com (an @ symbol and a dot in the domain after it).\";\n        throw new Error(\"Invalid Email format.\");\n      }\n\n      document.getElementById(\"formMessage\").textContent =\n        \"Order submitted successfully for \" + fullName + \" (\" + studentId + \").\";\n      return false;\n    } catch (error) {\n      document.getElementById(\"formMessage\").textContent = \"Error: \" + error.message;\n      return false;\n    }\n  }\n</script>\n</body>\n</html>"
+        }
+      ]
+    },
+    {
+      "title": "5. How the Requirements Map to the Code",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Requirement",
+            "Where it is satisfied"
+          ],
+          "rows": [
+            [
+              "Single index.html, internal CSS/JS, no libraries",
+              "One <style> tag, one <script> tag, no external references"
+            ],
+            [
+              "Three categories with headings, quantity input per dish",
+              "Rice, Fast Food, Beverages headings; six type=number inputs qty-0 to qty-5"
+            ],
+            [
+              "Menu array of objects with name, price, inStock",
+              "menu array with the four given dishes plus Veg Fried Rice and Cold Drink"
+            ],
+            [
+              "Out-of-stock input disabled and skipped",
+              "Zinger Burger input disabled; continue in the loop"
+            ],
+            [
+              "calculateBill() via onclick, negative/fractional quantity warning",
+              "Button onclick; min=0 step=1 inputs; warning message and immediate return for quantity < 0 or not a whole number (Number.isInteger)"
+            ],
+            [
+              "10% discount when subtotal exceeds Rs. 1000",
+              "if (subtotal > 1000) discount = subtotal * 0.10"
+            ],
+            [
+              "validateForm() via onsubmit, error next to field",
+              "Form onsubmit; per-field error spans"
+            ],
+            [
+              "Regex for Student ID and Mobile Number",
+              "/^[A-Z]{2}[0-9]{9}$/ and /^03[0-9]{2}-[0-9]{7}$/"
+            ],
+            [
+              "String method before email check",
+              "trim().toLowerCase(), then exactly one @ and a dot inside the domain after it (lastIndexOf + email regex); first.last@example.com valid, @. / a@.com invalid"
+            ],
+            [
+              "try...catch with throw for first invalid field",
+              "throw new Error(...) per field; catch displays error.message"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "keyAnswers": {
+    "menu": [
+      {
+        "name": "Chicken Biryani",
+        "price": 250,
+        "inStock": true,
+        "category": "Rice"
+      },
+      {
+        "name": "Veg Fried Rice",
+        "price": 180,
+        "inStock": true,
+        "category": "Rice"
+      },
+      {
+        "name": "Veg Sandwich",
+        "price": 120,
+        "inStock": true,
+        "category": "Fast Food"
+      },
+      {
+        "name": "Zinger Burger",
+        "price": 320,
+        "inStock": false,
+        "category": "Fast Food"
+      },
+      {
+        "name": "Chai",
+        "price": 60,
+        "inStock": true,
+        "category": "Beverages"
+      },
+      {
+        "name": "Cold Drink",
+        "price": 80,
+        "inStock": true,
+        "category": "Beverages"
+      }
+    ],
+    "addedDishes": [
+      "Veg Fried Rice (Rs. 180)",
+      "Cold Drink (Rs. 80)"
+    ],
+    "discountRule": "10% when subtotal > Rs. 1000 (exactly 1000 gets no discount)",
+    "workedExamples": [
+      {
+        "order": "2x Chicken Biryani + 1x Chai",
+        "subtotal": 560,
+        "discount": 0,
+        "finalTotal": 560
+      },
+      {
+        "order": "4x Chicken Biryani",
+        "subtotal": 1000,
+        "discount": 0,
+        "finalTotal": 1000
+      },
+      {
+        "order": "5x Chicken Biryani",
+        "subtotal": 1250,
+        "discount": 125,
+        "finalTotal": 1125
+      }
+    ],
+    "studentIdRegex": "^[A-Z]{2}[0-9]{9}$",
+    "mobileRegex": "^03[0-9]{2}-[0-9]{7}$",
+    "emailCheck": "trim().toLowerCase(), exactly one @ with text before it and a dot inside the domain after it (lastIndexOf('.') > indexOf('@') + 1, not trailing) plus regex ^[a-z0-9]+([._%+-][a-z0-9]+)*@[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)+$ — first.last@example.com valid; @., a@.com, a@example. invalid",
+    "studentNamePlaceholder": "{{STUDENT_NAME}}",
+    "vuIdPlaceholder": "{{VU_ID}}",
+    "quantityRule": "Whole numbers only, 0 or more: negative or fractional (e.g. 1.5) quantity shows a warning naming the dish and terminates calculateBill() with no totals; out-of-stock dishes are disabled and skipped"
+  },
+  "checklist": [
+    "Replace {{STUDENT_NAME}} and {{VU_ID}} placeholders with your own name and student ID, and change the two added dishes/colours/wording so the file is your own work",
+    "File saved as index.html only; CSS in <style>, JavaScript in <script>, no external files or libraries",
+    "Menu under Rice, Fast Food and Beverages headings; every dish has a type=number quantity input",
+    "Menu array contains the four given dishes plus at least two added dishes, each with name, price and inStock",
+    "Zinger Burger (out of stock) quantity input is disabled and skipped in calculateBill()",
+    "Calculate Bill button uses onclick; negative or fractional (e.g. 1.5) quantity shows a warning and terminates the calculation — quantities are whole numbers, 0 or more",
+    "10% discount applied only when subtotal exceeds Rs. 1000; subtotal, discount and final total displayed",
+    "Form has Full Name, Student ID, Mobile Number and Email; validateForm() runs on onsubmit with error messages next to fields",
+    "Student ID regex /^[A-Z]{2}[0-9]{9}$/ and Mobile regex /^03[0-9]{2}-[0-9]{7}$/ applied",
+    "Email checked after trim()/toLowerCase(): exactly one @ and a dot inside the domain after it, so first.last@example.com passes and @. / a@.com fail; try...catch with throw reports the first invalid field",
+    "Upload the .html file on LMS before 30 December 2026 (zip only if LMS rejects the .html file)"
+  ],
+  "variants": [
+    "CS202-Assignment2-SAMPLE-Variant-01-Navy-Classic.html",
+    "CS202-Assignment2-SAMPLE-Variant-02-Teal-Modern.html",
+    "CS202-Assignment2-SAMPLE-Variant-03-Maroon-Academic.html",
+    "CS202-Assignment2-SAMPLE-Variant-04-Slate-Minimal.html",
+    "CS202-Assignment2-SAMPLE-Variant-05-Emerald-Fresh.html",
+    "CS202-Assignment2-SAMPLE-Variant-06-Indigo-Formal.html",
+    "CS202-Assignment2-SAMPLE-Variant-07-Amber-Warm.html",
+    "CS202-Assignment2-SAMPLE-Variant-08-Charcoal-Serif.html",
+    "CS202-Assignment2-SAMPLE-Variant-09-Blue-Compact.html",
+    "CS202-Assignment2-SAMPLE-Variant-10-Purple-Elegant.html",
+    "CS202-Assignment2-SAMPLE-Variant-11-Forest-Traditional.html",
+    "CS202-Assignment2-SAMPLE-Variant-12-Rose-Soft.html",
+    "CS202-Assignment2-SAMPLE-Variant-13-Ocean-Deep.html",
+    "CS202-Assignment2-SAMPLE-Variant-14-Graphite-Clean.html",
+    "CS202-Assignment2-SAMPLE-Variant-15-Crimson-Bold.html"
+  ],
+  "interactive": {
+    "type": "cafeteria-bill-and-validation",
+    "menu": [
+      {
+        "name": "Chicken Biryani",
+        "price": 250,
+        "inStock": true,
+        "category": "Rice"
+      },
+      {
+        "name": "Veg Fried Rice",
+        "price": 180,
+        "inStock": true,
+        "category": "Rice"
+      },
+      {
+        "name": "Veg Sandwich",
+        "price": 120,
+        "inStock": true,
+        "category": "Fast Food"
+      },
+      {
+        "name": "Zinger Burger",
+        "price": 320,
+        "inStock": false,
+        "category": "Fast Food"
+      },
+      {
+        "name": "Chai",
+        "price": 60,
+        "inStock": true,
+        "category": "Beverages"
+      },
+      {
+        "name": "Cold Drink",
+        "price": 80,
+        "inStock": true,
+        "category": "Beverages"
+      }
+    ],
+    "discountThreshold": 1000,
+    "discountRate": 0.1,
+    "studentIdPattern": "^[A-Z]{2}[0-9]{9}$",
+    "mobilePattern": "^03[0-9]{2}-[0-9]{7}$",
+    "examples": [
+      {
+        "quantities": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "subtotal": 560,
+        "discount": 0,
+        "finalTotal": 560
+      },
+      {
+        "quantities": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "subtotal": 1250,
+        "discount": 125,
+        "finalTotal": 1125
+      },
+      {
+        "quantities": [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "subtotal": 1000,
+        "discount": 0,
+        "finalTotal": 1000
+      }
+    ],
+    "emailPattern": "^[a-z0-9]+([._%+-][a-z0-9]+)*@[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)+$",
+    "quantityIntegerOnly": true
+  }
+}

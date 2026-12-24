@@ -19,7 +19,6 @@ export interface AssignmentMeta {
   subtitle: string;
   route: string;
   slug: string;
-  variantCount: number;
 }
 
 /** All studio subjects, sorted by due date, then subject code. */
@@ -36,7 +35,6 @@ export const ASSIGNMENT_STUDIOS: AssignmentMeta[] = [
     subtitle: '0/1 Knapsack Problem Using Dynamic Programming',
     route: '/assignments/cs502-assignment-2-fall-2026/',
     slug: 'cs502-assignment-2-fall-2026',
-    variantCount: 15,
   },
   {
     code: 'CS601',
@@ -50,7 +48,6 @@ export const ASSIGNMENT_STUDIOS: AssignmentMeta[] = [
     subtitle: 'Hamming distance, types of waves, radio waves, microwaves',
     route: '/assignments/cs601-assignment-2-fall-2026/',
     slug: 'cs601-assignment-2-fall-2026',
-    variantCount: 15,
   },
   {
     code: 'CS614',
@@ -64,7 +61,6 @@ export const ASSIGNMENT_STUDIOS: AssignmentMeta[] = [
     subtitle: 'Inverted Index Construction • Bitmap Indexing & Run-Length Encoding',
     route: '/assignments/cs614-assignment-2-fall-2026/',
     slug: 'cs614-assignment-2-fall-2026',
-    variantCount: 15,
   },
   {
     code: 'CS301',
@@ -78,7 +74,6 @@ export const ASSIGNMENT_STUDIOS: AssignmentMeta[] = [
     subtitle: 'Print Job Scheduling System using a Min-Heap',
     route: '/assignments/cs301-assignment-2-fall-2026/',
     slug: 'cs301-assignment-2-fall-2026',
-    variantCount: 15,
   },
   {
     code: 'CS403P',
@@ -92,7 +87,6 @@ export const ASSIGNMENT_STUDIOS: AssignmentMeta[] = [
     subtitle: 'SQL Server: Departments and Employees tables, SELECT with WHERE, UPDATE own salary +10%',
     route: '/assignments/cs403p-assignment-2-fall-2026/',
     slug: 'cs403p-assignment-2-fall-2026',
-    variantCount: 15,
   },
   {
     code: 'CS615',
@@ -106,7 +100,6 @@ export const ASSIGNMENT_STUDIOS: AssignmentMeta[] = [
     subtitle: 'Selecting the most appropriate SDLC model for MediCare Solutions',
     route: '/assignments/cs615-assignment-2-fall-2026/',
     slug: 'cs615-assignment-2-fall-2026',
-    variantCount: 15,
   },
   {
     code: 'CS625',
@@ -120,7 +113,6 @@ export const ASSIGNMENT_STUDIOS: AssignmentMeta[] = [
     subtitle: 'Certification vs Licensing; Computer Hacking vs Eavesdropping',
     route: '/assignments/cs625-assignment-2-fall-2026/',
     slug: 'cs625-assignment-2-fall-2026',
-    variantCount: 15,
   },
   {
     code: 'CS605',
@@ -134,7 +126,6 @@ export const ASSIGNMENT_STUDIOS: AssignmentMeta[] = [
     subtitle: 'Is Software Quality Assurance necessary for the Copy Pencil website? Two reasons and five advantages',
     route: '/assignments/cs605-assignment-2-fall-2026/',
     slug: 'cs605-assignment-2-fall-2026',
-    variantCount: 15,
   },
   {
     code: 'CS636',
@@ -148,7 +139,6 @@ export const ASSIGNMENT_STUDIOS: AssignmentMeta[] = [
     subtitle: 'VDM-SL set comprehension, union, intersection and difference, membership and subset relations',
     route: '/assignments/cs636-assignment-2-fall-2026/',
     slug: 'cs636-assignment-2-fall-2026',
-    variantCount: 15,
   },
   {
     code: 'ZOO513P',
@@ -162,7 +152,33 @@ export const ASSIGNMENT_STUDIOS: AssignmentMeta[] = [
     subtitle: 'Bird adaptations: beak shape, feet structure and feather types for identification, feeding habits and habitats',
     route: '/assignments/zoo513p-assignment-2-fall-2026/',
     slug: 'zoo513p-assignment-2-fall-2026',
-    variantCount: 15,
+  },
+  {
+    code: 'CS403',
+    fullName: 'Database Management System',
+    title: 'CS403 Database Management System',
+    assignmentNo: 2, semester: 'Fall 2026', marks: 20,
+    dueDateDisplay: '29 Dec 2026', dueDateIso: '2026-12-29',
+    subtitle: 'Employee Management System in MS SQL Server: COUNT, MAX, GROUP BY and AVG',
+    route: '/assignments/cs403-assignment-2-fall-2026/', slug: 'cs403-assignment-2-fall-2026',
+  },
+  {
+    code: 'CS202',
+    fullName: 'Fundamentals of Front End Development',
+    title: 'CS202 Fundamentals of Front End Development',
+    assignmentNo: 2, semester: 'Fall 2026', marks: 20,
+    dueDateDisplay: '30 Dec 2026', dueDateIso: '2026-12-30',
+    subtitle: 'CampusBite cafeteria pre-order webpage: cart, bill calculation and form validation',
+    route: '/assignments/cs202-assignment-2-fall-2026/', slug: 'cs202-assignment-2-fall-2026',
+  },
+  {
+    code: 'CS504',
+    fullName: 'Software Engineering-I',
+    title: 'CS504 Software Engineering-I',
+    assignmentNo: 2, semester: 'Fall 2026', marks: 20,
+    dueDateDisplay: '31 Dec 2026', dueDateIso: '2026-12-31',
+    subtitle: 'UML class diagram — Municipal Complaint Management System',
+    route: '/assignments/cs504-assignment-2-fall-2026/', slug: 'cs504-assignment-2-fall-2026',
   },
 ];
 
@@ -211,8 +227,8 @@ export function assignmentStudioSeo(
     `(${subject.semester}, ${subject.marks} marks, due ${subject.dueDateDisplay}): `;
   // Longer tail where it fits, shorter for long subject names — either way
   // the description stays within ~150–160 characters and names the styles.
-  const longTail = 'explained sample, practice, 15 presentation styles & customised Word download.';
-  const shortTail = 'sample, practice, 15 presentation styles & customised download.';
+  const longTail = 'many variants you can use — edit a little, then download.';
+  const shortTail = 'many variants you can use — edit a little.';
   return {
     title: `${subject.code} ${subject.fullName} Assignment ${subject.assignmentNo} — Sample | MIHORA`,
     description: head + (head.length + longTail.length <= 160 ? longTail : shortTail),

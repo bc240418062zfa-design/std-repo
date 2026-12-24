@@ -157,7 +157,7 @@ async function pdfExtractedText(blob: Blob): Promise<string | null> {
 async function main(): Promise<void> {
   console.log('Variant dimension math:');
   console.log(
-    `  15 variants x ${DOC_THEMES.length} themes x ${DOC_FONTS.length} fonts x ` +
+    `  variants x ${DOC_THEMES.length} themes x ${DOC_FONTS.length} fonts x ` +
     `${DOC_FONT_SIZES.length} sizes x ${DOC_PAGE_STYLES.length} pages x ${DOC_COVER_STYLES.length} covers x ` +
     `${DOC_HEADING_STYLES.length} heading x ${DOC_TABLE_STYLES.length} table x ${DOC_MARGIN_STYLES.length} margin x ` +
     `${DOC_HEADER_FOOTER_STYLES.length} header/footer x ${DOC_LIST_STYLES.length} list x ` +

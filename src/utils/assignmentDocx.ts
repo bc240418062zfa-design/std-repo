@@ -211,7 +211,7 @@ export const DOC_VARIANT_NAME_COUNT = 15;
 
 /**
  * Total presentation combinations:
- * 15 variants x 7 themes x 5 fonts x 9 sizes x 2 pages x 3 covers
+ * variants x 7 themes x 5 fonts x 9 sizes x 2 pages x 3 covers
  * x 3 heading x 3 table x 3 margin x 3 header/footer x 2 list.
  */
 export const VARIANT_COMBINATION_COUNT: number =
@@ -1020,6 +1020,13 @@ class DocumentBuilder {
         break;
       case 'code':
         this.code(block.text);
+        break;
+      case 'image':
+        this.para('[Class diagram image — paste your own UML-tool export here]', { align: 'center' });
+        break;
+      case 'image-placeholder':
+        this.para(block.label, { align: 'center' });
+        if (block.text) this.para(block.text, { align: 'left' });
         break;
       default:
         break;

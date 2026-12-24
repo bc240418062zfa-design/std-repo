@@ -591,7 +591,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
           <span>
             📝 <strong>Assignment Studios — Fall 2026 Assignment 2</strong> is live for{' '}
             {ASSIGNMENT_STUDIOS.length} subjects (
-            {ASSIGNMENT_STUDIOS.map((s) => s.code).join(', ')}) — explained sample, thousands of presentation variants
+            {ASSIGNMENT_STUDIOS.map((s) => s.code).join(', ')}) — explained sample, many variants you can use — edit a little
             and your own customised download, due{' '}
             {ASSIGNMENT_STUDIOS[0].dueDateDisplay.replace(/\s+\d{4}$/, '')}–
             {ASSIGNMENT_STUDIOS[ASSIGNMENT_STUDIOS.length - 1].dueDateDisplay}.

@@ -658,7 +658,7 @@
   "CS301/question/Assignment 2 Template.cpp",
   "CS301/variants/README.md"
  ],
- "verification": "Sample and all 15 variants compiled with g++ -std=c++11 -Wall -Wextra (zero warnings) and run in both VUID branches; outputs byte-identical across variants; heap 10 16 18 28 23 35, processed 10/16, finals 7 18 12 28 23 35 (>5) and 7 18 35 28 23 (<=5); edge harness verified empty/full behaviour (verification.md).",
+ "verification": "Sample and all variants compiled with g++ -std=c++11 -Wall -Wextra (zero warnings) and run in both VUID branches; outputs byte-identical across variants; heap 10 16 18 28 23 35, processed 10/16, finals 7 18 12 28 23 35 (>5) and 7 18 35 28 23 (<=5); edge harness verified empty/full behaviour (verification.md).",
  "gaps": [
   "Dev-C++ itself was not run in the source environment (Windows IDE); code is plain standard C++ and the student must compile/run it in Dev-C++ before submitting.",
   "Question document sample-output screenshots are images whose text was not extractable; output format follows the provided template main() exactly.",
