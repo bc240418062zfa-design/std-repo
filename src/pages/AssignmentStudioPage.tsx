@@ -278,6 +278,9 @@ const EditableText: React.FC<{
   multiline?: boolean;
 }> = ({ editKey, text, className, style, multiline }) => {
   const onEdit = React.useContext(PreviewEditContext);
+  const [focused, setFocused] = React.useState(false);
+  const [displayText, setDisplayText] = React.useState(text);
+  React.useEffect(() => { if (!focused) setDisplayText(text); }, [text, focused]);
   if (!onEdit || !editKey) {
     return <span className={className} style={style}>{text}</span>;
   }
@@ -293,8 +296,8 @@ const EditableText: React.FC<{
       spellCheck
       className={`${className ?? ''} cursor-text rounded-sm outline-none transition-shadow hover:shadow-[0_0_0_2px_rgba(29,78,216,0.35)] focus:shadow-[0_0_0_2px_rgba(29,78,216,0.7)] focus:bg-blue-50/60`}
       style={style}
-      onFocus={(e) => { e.currentTarget.dataset.original = e.currentTarget.innerText; }}
-      onBlur={(e) => { const v = e.currentTarget.innerText.replace(/\u00a0/g, ' '); if (v.trim() !== text.trim()) onEdit(editKey, v); }}
+      onFocus={(e) => { setFocused(true); e.currentTarget.dataset.original = e.currentTarget.innerText; }}
+      onBlur={(e) => { setFocused(false); const v = e.currentTarget.innerText.replace(/\u00a0/g, ' '); if (v.trim() !== text.trim()) onEdit(editKey, v); }}
       onInput={(e) => { const v = e.currentTarget.innerText.replace(/\u00a0/g, ' '); if (v.trim() !== text.trim()) onEdit(editKey, v); }}
       onKeyDown={(e) => {
         if (e.key === 'Enter' && (!multiline || e.ctrlKey || e.metaKey)) {
@@ -314,7 +317,7 @@ const EditableText: React.FC<{
         document.execCommand('insertText', false, plain);
       }}
     >
-      {text}
+      {displayText}
     </span>
   );
 };
@@ -433,19 +436,23 @@ const CodeBlock: React.FC<{ text: string; sql?: boolean; editKey?: string }> = (
   const dark = codeTheme === 'dark';
   const lines = rendered.split('\n');
   const onEdit = React.useContext(PreviewEditContext);
-  const frameLabel = (sql ?? sqlCode) ? 'SQL query' : 'Code';
+  const isOutput = /^\s*-{10,}/.test(rendered) || /Print Job Scheduling System/.test(rendered);
+  const frameLabel = (sql ?? sqlCode) ? 'SQLQuery.sql' : isOutput ? 'Console output' : 'main.cpp';
   const frame = (inner: React.ReactNode) => (
-    <div className={`overflow-hidden rounded-xl border shadow-[0_10px_30px_rgba(15,23,42,0.18)] ${dark ? 'border-slate-700' : 'border-slate-300'}`}>
-      <div className={`flex items-center gap-2 px-3.5 py-2 ${dark ? 'bg-gradient-to-b from-slate-700 to-slate-800' : 'bg-gradient-to-b from-slate-100 to-slate-200'}`} aria-hidden="true">
-        <span className="h-3 w-3 shrink-0 rounded-full bg-[#FF5F57] shadow-inner" />
-        <span className="h-3 w-3 shrink-0 rounded-full bg-[#FEBC2E] shadow-inner" />
-        <span className="h-3 w-3 shrink-0 rounded-full bg-[#28C840] shadow-inner" />
-        <span className={`ml-1.5 truncate text-xs font-semibold tracking-wide ${dark ? 'text-slate-300' : 'text-slate-600'}`}>{frameLabel}</span>
+    <div className="rounded-lg bg-gradient-to-br from-slate-200 via-slate-100 to-blue-100 p-2 sm:p-3">
+      <div className="overflow-hidden rounded-md border border-slate-400 bg-white shadow-[0_8px_24px_rgba(15,23,42,0.25)]">
+        <div className="flex items-center gap-2 bg-[#E9E9E9] px-3 py-1.5" aria-hidden="true">
+          <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-[3px] bg-slate-600 text-[9px] font-bold text-white">{isOutput ? '>_' : '</>'}</span>
+          <span className="min-w-0 flex-1 truncate text-xs font-medium text-slate-700">{frameLabel}</span>
+          <span className="flex shrink-0 items-center gap-3 text-[11px] leading-none text-slate-500">
+            <span>—</span><span>□</span><span>✕</span>
+          </span>
+        </div>
+        {inner}
       </div>
-      {inner}
     </div>
   );
-  const preClass = `whitespace-pre-wrap [overflow-wrap:anywhere] p-4 font-mono text-[13px] leading-relaxed ${dark ? 'bg-[#0B1220] text-slate-100' : 'bg-slate-50 text-slate-900'}`;
+  const preClass = `whitespace-pre-wrap [overflow-wrap:anywhere] p-4 font-mono text-[13px] leading-relaxed ${isOutput ? 'bg-[#0C0C0C] text-[#E6E6E6]' : dark ? 'bg-[#1E1E1E] text-slate-100' : 'bg-white text-slate-900'}`;
   if (editKey && onEdit) {
     return frame(
       <pre className={preClass}>
@@ -2072,6 +2079,15 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     }
     return out;
   };
+  /* First picker open: the checked design must be the applied design. */
+  const openDesignPicker = () => {
+    if (!designOptions.length) {
+      const next = makeDesignOptions(10, subject?.variants.length ?? 1);
+      setDesignOptions(next);
+      setChosenDesign(0);
+      if (next[0]) applySelection(next[0]);
+    }
+  };
   const [lastReset, setLastReset] = useState<{
     label: string;
     blockEdits: Record<string, string>;
@@ -2561,7 +2577,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     if (displayName && !displayName.startsWith('{{')) text = text.split(displayName).join('{{Student Name}}');
     if (displayVuid && !displayVuid.startsWith('{{')) text = text.split(displayVuid).join('{{VU ID}}');
     if (key.startsWith('h:')) {
-      text = text.replace(/^\d+[.)]\s+/, '').replace(/^Section\s+\d+[:.]?\s+/i, '');
+      text = text.replace(/^(?:\d+[.)]\s+)+/, '').replace(/^(?:Section\s+\d+\s*[-—:.]?\s*)+/i, '');
     }
     setBlockEdits((prev) => {
       if (prev[key] === text) return prev;
@@ -3136,7 +3152,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
         codeTheme, codeLineNumbers, sqlCode: subject.code === 'CS403P',
       }}
     >
-    <div className={`mx-auto w-full space-y-6 px-4 pb-28 pt-6 sm:px-6 sm:py-12 lg:px-8 lg:pb-12 ${flowStep === 3 ? 'max-w-7xl' : 'max-w-3xl'}`}>
+    <div className={`mx-auto w-full space-y-6 bg-[#F7F9FC] px-4 pb-28 pt-6 shadow-[0_0_0_100vmax_#F7F9FC] [clip-path:inset(0_-100vmax)] sm:px-6 sm:py-12 lg:px-8 lg:pb-12 ${flowStep === 3 ? 'max-w-7xl' : 'max-w-3xl'}`}>
       {flowStep === 1 && (
         <div className="pt-4 text-center sm:pt-10">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#1D4ED8]">{subject.code} {subject.fullName} · Assignment {subject.assignmentNo}</p>
@@ -3236,9 +3252,9 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
       </ol>
 
       {flowStep === 3 && (
-        <div className="sticky top-0 z-20 -mx-4 xl:top-[75px] border-b border-[#124a96] bg-[#185ABD] px-3 py-2 shadow-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+        <div className="sticky top-0 z-20 mx-auto w-full max-w-4xl rounded-b-2xl border border-t-0 border-[#124a96] bg-[#185ABD] px-3 py-2 shadow-lg xl:top-[75px] sm:px-4">
           <div className="flex flex-nowrap items-center gap-1.5 sm:gap-2">
-            <button type="button" aria-label="Back to designs" onClick={() => { if (!designOptions.length) { const next = makeDesignOptions(10, subject.variants.length); setDesignOptions(next); setChosenDesign(0); if (next[0]) applySelection(next[0]); } setFlowStep(2); }} className="inline-flex h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-white px-2.5 text-sm font-bold text-slate-700 hover:text-[#1D4ED8] sm:px-3">
+            <button type="button" aria-label="Back to designs" onClick={() => { openDesignPicker(); setFlowStep(2); }} className="inline-flex h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-white px-2.5 text-sm font-bold text-slate-700 hover:text-[#1D4ED8] sm:px-3">
               <ArrowLeft className="h-4 w-4" aria-hidden="true" /> <span className="hidden sm:inline">Designs</span>
             </button>
             <div className="hidden min-w-0 flex-1 px-0.5 sm:block">
@@ -3261,9 +3277,13 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
             )}
           </div>
           {isInline ? <p className="mt-1.5 hidden text-center text-xs tracking-normal [word-spacing:0.08em] text-blue-100 sm:block">Inline text only in VULMS — Word/PDF here are study copies, not accepted for submission. Rewrite in your own words.</p> : subject.code === 'CS605' || subject.code === 'CS636' ? <p className="mt-1.5 hidden text-center text-xs tracking-normal [word-spacing:0.08em] text-blue-100 sm:block">Format not stated in the question file — check LMS. Sample for learning: rewrite in your own words.</p> : <p className="mt-1.5 hidden text-center text-xs tracking-normal [word-spacing:0.08em] text-blue-100 sm:block">PDF is <strong>not</strong> the instructor format — submit the {isCpp ? '.cpp' : isHtml ? 'index.html' : isZip ? '.zip' : 'Word (.docx)'} file. Rewrite in your own words, identical submissions can receive zero marks.</p>}
-          {downloadError && <p role="alert" className="mt-2 rounded-xl bg-red-50 p-3 text-sm text-red-900">{downloadError}</p>}
-          {downloadDone && <p role="status" className="mt-2 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">{downloadDone}</p>}
-          {identityError && <p role="alert" className="mt-2 rounded-xl bg-red-50 p-3 text-sm text-red-900">{identityError}</p>}
+        </div>
+      )}
+      {flowStep === 3 && (downloadError || downloadDone || identityError) && (
+        <div className="space-y-2">
+          {downloadError && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-900">{downloadError}</p>}
+          {downloadDone && <p role="status" className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">{downloadDone}</p>}
+          {identityError && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-900">{identityError}</p>}
         </div>
       )}
       {/* Controls + preview */}
@@ -3291,7 +3311,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                 maxLength={80}
                 value={studentName}
                 onChange={(event) => { setStudentName(event.target.value); setIdentityError(''); }}
-                onKeyDown={(event) => { if (event.key === 'Enter' && flowStep === 1) { if (!identityValid) { requireIdentity(); return; } applySeededVariant(vuid); if (!designOptions.length) { setDesignOptions(makeDesignOptions(10, subject.variants.length)); setChosenDesign(0); } setFlowStep(2); window.scrollTo({ top: 0, behavior: 'smooth' }); } }}
+                onKeyDown={(event) => { if (event.key === 'Enter' && flowStep === 1) { if (!identityValid) { requireIdentity(); return; } applySeededVariant(vuid); openDesignPicker(); setFlowStep(2); window.scrollTo({ top: 0, behavior: 'smooth' }); } }}
                 placeholder="e.g. Ali Ahmed"
                 className={inputClass}
               />
@@ -3311,7 +3331,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                 maxLength={20}
                 value={vuid}
                 onChange={(event) => { setVuid(event.target.value.replace(/\s+/g, '').toUpperCase()); setIdentityError(''); }}
-                onKeyDown={(event) => { if (event.key === 'Enter' && flowStep === 1) { if (!identityValid) { requireIdentity(); return; } applySeededVariant(vuid); if (!designOptions.length) { setDesignOptions(makeDesignOptions(10, subject.variants.length)); setChosenDesign(0); } setFlowStep(2); window.scrollTo({ top: 0, behavior: 'smooth' }); } }}
+                onKeyDown={(event) => { if (event.key === 'Enter' && flowStep === 1) { if (!identityValid) { requireIdentity(); return; } applySeededVariant(vuid); openDesignPicker(); setFlowStep(2); window.scrollTo({ top: 0, behavior: 'smooth' }); } }}
                 onBlur={(event) => {
                   const normalized = event.target.value.trim().toUpperCase();
                   setVuid(normalized);
@@ -3349,7 +3369,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
               <button type="button" onClick={() => {
                 if (!identityValid) { requireIdentity(); return; }
                 applySeededVariant(vuid);
-                if (!designOptions.length) { setDesignOptions(makeDesignOptions(10, subject.variants.length)); setChosenDesign(0); }
+                openDesignPicker();
                 setFlowStep(2);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }} className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1D4ED8] px-4 py-3 text-lg font-bold text-white hover:bg-[#1E40AF]">
@@ -3991,6 +4011,14 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
               </button>
             )}
           </div>
+          {isGuidanceScreenshot && (
+            <p role="note" className="mb-2 rounded-xl bg-amber-50 p-3 text-sm leading-relaxed text-amber-900">
+              The sections below are your study guide. Your Word download contains only the cover and
+              the “Your Screenshot” box, because the instructor asked for a Word file containing only
+              your own CyberChef screenshot. Edits to the screenshot heading are kept in the Word file;
+              guide edits are kept in the extra PDF.
+            </p>
+          )}
           <p className="hidden">
             Your edits save automatically in this browser and appear in your download exactly as shown.
             The sample answers are checked — if you change an answer, that change is yours, so read it once before submitting.
@@ -4129,9 +4157,12 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
               {previewSubject.solutionSections.map((section, index) => (
                 <div key={index} className="mt-5">
                   <h3 className="text-[1.18em] font-bold" style={previewHeadingStyle}>
+                    {headingNumbering !== 'plain' && (
+                      <span aria-hidden="true">{headingNumbering === 'section' ? `Section ${index + 1} — ` : `${index + 1}. `}</span>
+                    )}
                     <EditableText
                       editKey={`h:${safeSectionOrder[index]}`}
-                      text={substituteIdentity(applyHeadingNumbering(section.title, index, headingNumbering))}
+                      text={substituteIdentity(section.title.replace(/^\s*(?:section\s+)?\d+\s*[.)\-—:]\s*/i, ''))}
                     />
                   </h3>
                   <div className="mt-2">
