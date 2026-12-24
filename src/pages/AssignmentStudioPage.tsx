@@ -2128,7 +2128,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     const seen = new Set<string>();
     for (let i = 0; out.length < count && i < 300; i += 1) {
       const sel = selectionFromSeed(`flow:${Date.now()}:${Math.random()}:${i}`, variantCount);
-      const key = `${sel.themeId}|${sel.cover}|${sel.fontId}|${sel.headingStyle}|${sel.tableStyle}|${sel.marginStyle}`;
+      const key = `${sel.themeId}|${sel.cover}|${sel.fontId}`;
       if (seen.has(key)) continue;
       seen.add(key);
       out.push(sel);
@@ -2148,8 +2148,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     } as VariantSelection;
     const same = (a: VariantSelection) =>
       a.themeId === current.themeId && a.cover === current.cover &&
-      a.fontId === current.fontId && a.headingStyle === current.headingStyle &&
-      a.tableStyle === current.tableStyle && a.marginStyle === current.marginStyle;
+      a.fontId === current.fontId;
     if (!designOptions.length) {
       const rest = makeDesignOptions(9, subject?.variants.length ?? 1).filter((sel) => !same(sel));
       setDesignOptions([current, ...rest]);
@@ -2688,8 +2687,8 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
        minute, so Undo reverts the latest edit session — never silently
        every edit since the first one. */
     if (
-      !lastReset || lastReset.label !== 'your edits' ||
-      lastReset.editKey !== key || Date.now() - (lastReset.at ?? 0) > 60000
+      !lastReset || lastReset.label !== 'your latest edit' ||
+      lastReset.editKey !== key
     ) {
       setLastReset({ label: 'your latest edit', blockEdits: { ...blockEdits }, sectionOrder: [...safeSectionOrder], at: Date.now(), editKey: key });
     }
@@ -4046,7 +4045,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                                 placeholder="Write this answer in your own words. Your name/VU ID placeholders fill automatically."
                                 rows={Math.min(8, Math.max(3, Math.ceil(originalText.length / 70)))}
                                 onFocus={() => {
-                                  if (!lastReset || lastReset.editKey !== key || Date.now() - (lastReset.at ?? 0) > 60000) {
+                                  if (!lastReset || lastReset.label !== 'your latest edit' || lastReset.editKey !== key) {
                                     setLastReset({ label: 'your latest edit', blockEdits: { ...blockEdits }, sectionOrder: [...safeSectionOrder], at: Date.now(), editKey: key });
                                   }
                                 }}
