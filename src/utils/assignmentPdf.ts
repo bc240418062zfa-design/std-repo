@@ -135,8 +135,7 @@ export function assignmentPdfTextLines(
   push(subject.subtitle);
   push(`Student Name: ${studentName}`);
   push(`VU ID: ${vuid}`);
-  push(`Subject: ${subject.code} ${subject.fullName}`);
-  push(`Assignment: No. ${subject.assignmentNo} (${subject.semester}) · ${subject.marks} Marks · Due ${subject.dueDateDisplay}`);
+  push(`${subject.marks} Marks · Due ${subject.dueDateDisplay}`);
   for (const line of coverExtraLines(options)) push(line);
   const branchNote = cs301BranchNote(subject, options.vuid);
   if (branchNote) push(branchNote);
@@ -211,7 +210,7 @@ export function assignmentPdfTextLines(
     push('C++ Source Code');
     pushCode(options.cppCode); // line-wise: warning comment lines stripped
   }
-  push(headerFooterLine(options.headerFooterStyle ?? 'student', subject, studentName, vuid));
+  if (options.headerFooterStyle !== 'minimal') push(headerFooterLine(options.headerFooterStyle ?? 'subject', subject, studentName, vuid));
   return lines;
 }
 
@@ -252,10 +251,12 @@ export async function buildAssignmentPdf(
   const contentWidth = pageWidth - margin * 2;
   let y = margin;
 
-  const footerText = pdfExportText(
-    headerFooterLine(options.headerFooterStyle ?? 'student', subject, studentName, vuid),
-    identity, edited,
-  );
+  const footerText = options.headerFooterStyle === 'minimal'
+    ? ''
+    : pdfExportText(
+        headerFooterLine(options.headerFooterStyle ?? 'subject', subject, studentName, vuid),
+        identity, edited,
+      );
   const headerText = options.headerFooterStyle && options.headerFooterStyle !== 'minimal'
     ? pdfExportText(
         headerFooterLine(options.headerFooterStyle, subject, studentName, vuid),
@@ -314,7 +315,7 @@ export async function buildAssignmentPdf(
       });
     }
     const { lines, fontSize } = fitHeaderFooter(
-      `${footerText} - Page ${page}`,
+      footerText ? `${footerText} - Page ${page}` : `Page ${page}`,
     );
     doc.setFont(family, 'italic');
     doc.setFontSize(fontSize);
@@ -675,10 +676,9 @@ export async function buildAssignmentPdf(
   });
   text(`Student Name: ${studentName}`, { bold: true, sizePt: size + 1, spaceAfter: 4 });
   text(`VU ID: ${vuid}`, { bold: true, sizePt: size + 1, spaceAfter: 4 });
-  text(`Subject: ${subject.code} ${subject.fullName}`, { spaceAfter: 2 });
   const extraCoverLines = coverExtraLines(options);
   text(
-    `Assignment: No. ${subject.assignmentNo} (${subject.semester}) · ${subject.marks} Marks · Due ${subject.dueDateDisplay}`,
+    `${subject.marks} Marks · Due ${subject.dueDateDisplay}`,
     { spaceAfter: extraCoverLines.length ? 4 : 14 },
   );
   extraCoverLines.forEach((line, index) => {

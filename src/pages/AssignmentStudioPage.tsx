@@ -41,6 +41,7 @@ import {
   DOC_THEMES,
   applyHeadingNumbering,
   buildAssignmentDocx,
+  exportableSolutionSections,
   headerFooterLine,
   resolveFont,
   resolveTheme,
@@ -2022,7 +2023,7 @@ const ReleasePlanner: React.FC<{ subject: AssignmentSubject }> = ({ subject }) =
 const GenericInteractive: React.FC<{ subject: AssignmentSubject }> = ({ subject }) => {
   const it = subject.interactive as Record<string, unknown>;
   const rows: string[][] = [];
-  const push = (a: string, b: unknown) => rows.push([a, Array.isArray(b) ? b.join(', ') : String(b ?? '')]);
+  const push = (a: string, b: unknown) => rows.push([a, humanizeValue(b ?? '')]);
   if (Array.isArray(it.employees)) {
     push('Employees', `${it.employees.length} rows`);
     const qa = asRecord(it.questionA); const qb = asRecord(it.questionB);
@@ -2102,7 +2103,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     const seen = new Set<string>();
     for (let i = 0; out.length < count && i < 300; i += 1) {
       const sel = selectionFromSeed(`flow:${Date.now()}:${Math.random()}:${i}`, variantCount);
-      const key = `${sel.themeId}|${sel.cover}|${sel.fontId}|${sel.variantIndex}`;
+      const key = `${sel.themeId}|${sel.cover}|${sel.fontId}|${sel.headingStyle}|${sel.tableStyle}|${sel.marginStyle}`;
       if (seen.has(key)) continue;
       seen.add(key);
       out.push(sel);
@@ -2116,12 +2117,31 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
       setDesignOptions(next);
       setChosenDesign(0);
       if (next[0]) applySelection(next[0]);
+      return;
     }
+    /* Returning (e.g. after Shuffle): the checked card must be the design
+       actually applied. Match current state to an option; if none matches,
+       prepend the current design as the checked first option. */
+    const current: VariantSelection = {
+      variantIndex: Math.max(0, subject?.variants.indexOf(variant) ?? 0),
+      themeId, fontId, fontSize, page: pageStyle, cover: coverStyle,
+      headingStyle, tableStyle, marginStyle, headerFooterStyle, listStyle,
+      introStyle, lineSpacing, paraSpacing, headingNumbering, pageBorder,
+    } as VariantSelection;
+    const same = (a: VariantSelection) =>
+      a.themeId === current.themeId && a.cover === current.cover &&
+      a.fontId === current.fontId && a.headingStyle === current.headingStyle &&
+      a.tableStyle === current.tableStyle && a.marginStyle === current.marginStyle;
+    const idx = designOptions.findIndex(same);
+    if (idx >= 0) setChosenDesign(idx);
+    else { setDesignOptions([current, ...designOptions]); setChosenDesign(0); }
   };
   const [lastReset, setLastReset] = useState<{
     label: string;
     blockEdits: Record<string, string>;
     sectionOrder: number[];
+    at?: number;
+    editKey?: string;
   } | null>(null);
   const [variant, setVariant] = useState('');
   const [themeId, setThemeId] = useState(DOC_THEMES[0].id);
@@ -2327,12 +2347,14 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
       const savedUndo = asRecord(saved.lastReset);
       const savedUndoEdits = asRecord(savedUndo.blockEdits);
       const savedUndoOrder = asArray(savedUndo.sectionOrder).map((v) => asNumber(v, -1));
-      if (typeof savedUndo.label === 'string' && savedUndo.label) {
+      const savedUndoAt = typeof savedUndo.at === 'number' ? savedUndo.at : 0;
+      if (typeof savedUndo.label === 'string' && savedUndo.label && Date.now() - savedUndoAt < 24 * 60 * 60 * 1000) {
         setLastReset({
           label: savedUndo.label.slice(0, 80),
+          at: savedUndoAt,
           blockEdits: Object.fromEntries(
             Object.entries(savedUndoEdits).filter(
-              ([key, v]) => typeof v === 'string' && /^(\d+:\d+(:\d+)?|h:\d+|c:\d+:\d+|t:\d+:\d+:-?\d+:\d+|x:\d+:\d+:-?\d+:\d+|cpp)$/.test(key),
+              ([key, v]) => typeof v === 'string' && v.length <= 20000 && /^(\d+:\d+(:\d+)?|h:\d+|c:\d+:\d+|t:\d+:\d+:-?\d+:\d+|x:\d+:\d+:-?\d+:\d+|cpp)$/.test(key),
             ),
           ) as Record<string, string>,
           sectionOrder:
@@ -2346,7 +2368,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
       setBlockEdits(
         Object.fromEntries(
           Object.entries(savedEdits).filter(
-            ([key, v]) => typeof v === 'string' && /^(\d+:\d+(:\d+)?|h:\d+|c:\d+:\d+|t:\d+:\d+:-?\d+:\d+|x:\d+:\d+:-?\d+:\d+|cpp)$/.test(key),
+            ([key, v]) => typeof v === 'string' && v.length <= 20000 && /^(\d+:\d+(:\d+)?|h:\d+|c:\d+:\d+|t:\d+:\d+:-?\d+:\d+|x:\d+:\d+:-?\d+:\d+|cpp)$/.test(key),
           ),
         ) as Record<string, string>,
       );
@@ -2373,27 +2395,42 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
 
   useEffect(() => {
     if (!subject || hydratedFor !== subject.code) return;
-    const timer = window.setTimeout(() => {
+    const saveNow = () => {
+      const record = {
+        version: STUDIO_STATE_VERSION,
+        variant, themeId, fontId, fontSize, pageStyle, coverStyle,
+        headingStyle, tableStyle, marginStyle, headerFooterStyle,
+        listStyle, introStyle, lineSpacing, paraSpacing,
+        headingNumbering, pageBorder, includeQuestion, codeTheme,
+        codeLineNumbers, checklistDone, sectionOrder, blockEdits, lastReset,
+      };
       try {
-        window.localStorage.setItem(
-          studioStorageKey(subject.code),
-          JSON.stringify({
-            version: STUDIO_STATE_VERSION,
-            variant, themeId, fontId, fontSize, pageStyle, coverStyle,
-            headingStyle, tableStyle, marginStyle, headerFooterStyle,
-            listStyle, introStyle, lineSpacing, paraSpacing,
-            headingNumbering, pageBorder, includeQuestion, codeTheme,
-            codeLineNumbers, checklistDone, sectionOrder, blockEdits, lastReset,
-          }),
-        );
+        window.localStorage.setItem(studioStorageKey(subject.code), JSON.stringify(record));
         setSaveWarning('');
       } catch {
-        setSaveWarning(
-          'Your latest changes could not be saved in this browser (storage is full or blocked). They still appear in your download now, but may be lost if you refresh — download before leaving, or shorten very long edits.',
-        );
+        try {
+          /* Quota: current edits matter more than the undo snapshot. */
+          window.localStorage.setItem(
+            studioStorageKey(subject.code),
+            JSON.stringify({ ...record, lastReset: null }),
+          );
+          setSaveWarning('');
+        } catch {
+          setSaveWarning(
+            'Your latest changes could not be saved in this browser (storage is full or blocked). They still appear in your download now, but may be lost if you refresh — download before leaving, or shorten very long edits.',
+          );
+        }
       }
-    }, 400);
-    return () => window.clearTimeout(timer);
+    };
+    const timer = window.setTimeout(saveNow, 400);
+    const onHide = () => { if (document.visibilityState === 'hidden') saveNow(); };
+    window.addEventListener('pagehide', saveNow);
+    document.addEventListener('visibilitychange', onHide);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('pagehide', saveNow);
+      document.removeEventListener('visibilitychange', onHide);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     hydratedFor, variant, themeId, fontId, fontSize, pageStyle, coverStyle,
@@ -2480,6 +2517,9 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
   const isHtml = ['CS202', 'CS406'].includes(subject.code);
   const isZip = subject.code === 'CS521';
   const isInline = ['ZOO513P', 'PAK522'].includes(subject.code);
+  /* Document designs (cover/font/theme) only exist in Word/PDF files.
+     For .cpp/.html/.zip/inline subjects the picker must not pretend. */
+  const isDocDesign = !(isCpp || isHtml || isZip || isInline);
   const isGuidanceScreenshot = subject.code === 'CS205';
   const isCs301 = subject.code === 'CS301';
   const lowerCode = subject.code.toLowerCase();
@@ -2620,8 +2660,14 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
   })();
 
   const handlePreviewEdit = (key: string, rawText: string) => {
-    if (!lastReset || lastReset.label !== 'your edits') {
-      setLastReset({ label: 'your edits', blockEdits: { ...blockEdits }, sectionOrder: [...safeSectionOrder] });
+    /* Undo snapshot refreshes when editing a different block or after a
+       minute, so Undo reverts the latest edit session — never silently
+       every edit since the first one. */
+    if (
+      !lastReset || lastReset.label !== 'your edits' ||
+      lastReset.editKey !== key || Date.now() - (lastReset.at ?? 0) > 60000
+    ) {
+      setLastReset({ label: 'your latest edit', blockEdits: { ...blockEdits }, sectionOrder: [...safeSectionOrder], at: Date.now(), editKey: key });
     }
     const isCode = key.startsWith('c:') || key === 'cpp';
     let text = isCode ? rawText.replace(/\n+$/, '') : rawText.replace(/\n{3,}/g, '\n\n').trim();
@@ -2642,6 +2688,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
   const moveSection = (position: number, direction: -1 | 1) => {
     const target = position + direction;
     if (target < 0 || target >= safeSectionOrder.length) return;
+    snapshotBeforeReset('move section');
     const next = [...safeSectionOrder];
     [next[position], next[target]] = [next[target], next[position]];
     setSectionOrder(next);
@@ -2650,9 +2697,10 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     );
   };
   const snapshotBeforeReset = (label: string) =>
-    setLastReset({ label, blockEdits: { ...blockEdits }, sectionOrder: [...safeSectionOrder] });
+    setLastReset({ label, blockEdits: { ...blockEdits }, sectionOrder: [...safeSectionOrder], at: Date.now() });
   const undoReset = () => {
     if (!lastReset) return;
+    if (Date.now() - (lastReset.at ?? 0) > 24 * 60 * 60 * 1000) { setLastReset(null); return; }
     setBlockEdits(lastReset.blockEdits);
     setSectionOrder(lastReset.sectionOrder);
     setMoveAnnouncement(`Undid: ${lastReset.label}.`);
@@ -2856,7 +2904,9 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     return false;
   };
 
-  const beforeLmsLine = isHtml
+  const beforeLmsLine = subject.code === 'CS406'
+    ? 'Before LMS: open index.html in your browser and test it yourself, then submit only the single index.html file — do not zip it.'
+    : subject.code === 'CS202'
     ? 'Before LMS: open index.html in your browser, test the bill and form yourself, then submit only index.html (zip it only if LMS rejects .html).'
     : isCpp
     ? 'Before LMS: compile and run the .cpp yourself in Dev-C++, check the final heap for your last digit, then submit only the .cpp file.'
@@ -3019,7 +3069,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
 
   const copyInlineText = async () => {
     if (!requireIdentity()) return;
-    const text = previewSubject.solutionSections.map((sec) => [sec.title, ...(sec.blocks ?? []).map((b) => substituteIdentity(b.type === 'table' ? (b.rows ?? []).map((r) => r.join(' — ')).join('\n') : b.type === 'list' ? (b.items ?? []).join('\n') : 'text' in b ? b.text ?? '' : ''))].join('\n\n')).join('\n\n');
+    const text = exportableSolutionSections(previewSubject).map((sec) => [sec.title, ...(sec.blocks ?? []).map((b) => substituteIdentity(b.type === 'table' ? (b.rows ?? []).map((r) => r.join(' — ')).join('\n') : b.type === 'list' ? (b.items ?? []).join('\n') : 'text' in b ? b.text ?? '' : ''))].join('\n\n')).join('\n\n');
     try { await navigator.clipboard.writeText(text); setDownloadDone('Copied. Paste it into the VULMS inline editor, read it once, then submit.'); }
     catch { setDownloadError('Copy failed in this browser — select the preview text and copy it manually.'); }
   };
@@ -3218,8 +3268,8 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
       {flowStep === 2 && (
         <div className="pt-4 text-center sm:pt-8">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#1D4ED8]">Step 2 of 3</p>
-          <h1 className="mt-3 font-serif text-4xl font-black leading-tight text-slate-900 sm:text-5xl">Choose your design</h1>
-          <p className="mx-auto mt-3 max-w-xl text-base text-slate-600">Every design is different. Tap the one you like, then continue.</p>
+          <h1 className="mt-3 font-serif text-4xl font-black leading-tight text-slate-900 sm:text-5xl">{isDocDesign ? 'Choose your design' : 'Your file format'}</h1>
+          <p className="mx-auto mt-3 max-w-xl text-base text-slate-600">{['CS301','CS304','CS304P','CS202','CS406','CS521','ZOO513P','PAK522'].includes(subject.code) ? 'Your file format is fixed by your instructor, so there is no document design to pick. Continue to edit and download.' : 'Tap a design to preview it on your assignment, then continue.'}</p>
         </div>
       )}
       {/* Header */}
@@ -3294,7 +3344,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
         </button>
       )}
       <ol className={`${flowStep === 3 ? 'hidden' : 'grid'} grid-cols-3 gap-1.5 text-xs font-semibold text-slate-700 sm:gap-2 sm:text-sm`} aria-label="How to use this studio">
-        {['Your name & student ID', 'Choose a design', 'Edit & download'].map((step, index) => (
+        {['Your name & student ID', isDocDesign ? 'Choose a design' : 'Your file format', 'Edit & download'].map((step, index) => (
           <li key={step} className="flex min-h-[44px] items-center gap-1.5 rounded-xl bg-white px-2 py-2 shadow-xs sm:gap-2 sm:px-3">
             <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white ${flowStep === index + 1 ? 'bg-[#1D4ED8]' : 'bg-slate-300'}`}>{index + 1}</span>
             {step}
@@ -3327,7 +3377,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
               </button>
             )}
           </div>
-          {isInline ? <p className="mt-1.5 hidden text-center text-xs tracking-normal [word-spacing:0.08em] text-blue-100 sm:block">Inline text only in VULMS — Word/PDF here are study copies, not accepted for submission. Rewrite in your own words.</p> : subject.code === 'CS605' || subject.code === 'CS636' ? <p className="mt-1.5 hidden text-center text-xs tracking-normal [word-spacing:0.08em] text-blue-100 sm:block">Format not stated in the question file — check LMS. Sample for learning: rewrite in your own words.</p> : <p className="mt-1.5 hidden text-center text-xs tracking-normal [word-spacing:0.08em] text-blue-100 sm:block">PDF is <strong>not</strong> the instructor format — submit the {isCpp ? '.cpp' : isHtml ? 'index.html' : isZip ? '.zip' : 'Word (.docx)'} file. Rewrite in your own words, identical submissions can receive zero marks.</p>}
+          {isInline ? <p className="mt-1.5 text-center text-xs tracking-normal [word-spacing:0.08em] text-blue-100">Inline text only in VULMS — Word/PDF here are study copies, not accepted for submission. Rewrite in your own words.</p> : subject.code === 'CS605' || subject.code === 'CS636' ? <p className="mt-1.5 text-center text-xs tracking-normal [word-spacing:0.08em] text-blue-100">Format not stated in the question file — check LMS. Sample for learning: rewrite in your own words.</p> : <p className="mt-1.5 text-center text-xs tracking-normal [word-spacing:0.08em] text-blue-100">PDF is <strong>not</strong> the instructor format — submit the {isCpp ? '.cpp' : isHtml ? 'index.html' : isZip ? '.zip' : 'Word (.docx)'} file. Rewrite in your own words, identical submissions can receive zero marks.</p>}
         </div>
       )}
       {flowStep === 3 && (downloadError || downloadDone || identityError) && createPortal(
@@ -3344,7 +3394,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
           aria-label="Customise your file"
           className={`rounded-2xl border border-[#E5E0D5] bg-white p-5 shadow-xs sm:p-6 ${flowStep === 3 ? 'order-2 mx-auto w-full max-w-3xl' : ''}`}
         >
-          <h2 className="text-xl font-bold text-slate-900">{flowStep === 1 ? 'Your name and student ID' : flowStep === 2 ? 'Pick one design' : 'Your details & more choices (optional)'}</h2>
+          <h2 className="text-xl font-bold text-slate-900">{flowStep === 1 ? 'Your name and student ID' : flowStep === 2 ? (isDocDesign ? 'Pick one design' : 'Your file format') : 'Your details & more choices (optional)'}</h2>
           <p className="mt-1 flex items-start gap-1.5 text-sm leading-relaxed text-slate-600">
             <Lock className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
             <span>
@@ -3432,11 +3482,24 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
               <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm leading-relaxed text-red-900">{identityError}</p>
             )}
             {flowStep === 3 && (
-              <button type="button" onClick={() => setFlowStep(2)} className="min-h-[44px] text-sm font-bold text-[#1D4ED8] hover:underline">← Change design</button>
+              <button type="button" onClick={() => { openDesignPicker(); setFlowStep(2); }} className="min-h-[44px] text-sm font-bold text-[#1D4ED8] hover:underline">← Change design</button>
             )}
           </div>
           {flowStep === 2 && (
             <div className="mt-5">
+              {!isDocDesign && (
+                <div className="rounded-2xl border border-[#E5E0D5] bg-white p-5 text-center">
+                  <p className="text-base font-bold text-slate-900">
+                    {isCpp ? 'You will download one .cpp file.' : isHtml ? 'You will download one index.html file.' : isZip ? 'You will download one .zip file.' : 'You will copy plain text into the VULMS inline editor.'}
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    {isInline
+                      ? 'There is no file design for inline text. Your name and VU ID are already filled in — continue, edit the answer in your own words, then copy it.'
+                      : 'This file has no cover, font or colour design, so there is nothing to pick here. Your name and VU ID are already filled in — continue to edit and download.'}
+                  </p>
+                </div>
+              )}
+              {isDocDesign && (<>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3" role="radiogroup" aria-label="Choose a design">
                 {designOptions.map((sel, i) => {
                   const t = resolveTheme(sel.themeId);
@@ -3446,17 +3509,32 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                     <button key={i} type="button" role="radio" aria-checked={active}
                       onClick={() => { setChosenDesign(i); applySelection(sel); }}
                       className={`min-h-[150px] rounded-2xl border-2 bg-white p-3 text-left transition-all ${active ? 'border-[#1D4ED8] ring-4 ring-[#1D4ED8]/20' : 'border-[#E5E0D5] hover:border-[#1D4ED8]/50'}`}>
-                      <span className="block rounded-lg px-3 py-4 text-center text-white" style={{ backgroundColor: `#${t.accent}`, fontFamily: f.css }}>
-                        <span className="block text-sm font-black leading-tight">{subject.code}</span>
-                        <span className="block text-[11px] font-semibold">Assignment {subject.assignmentNo}</span>
-                      </span>
-                      <span className="mt-3 block space-y-1.5" aria-hidden="true">
-                        <span className="block h-2 rounded" style={{ backgroundColor: `#${t.tint}` }} />
-                        <span className="block h-2 w-4/5 rounded bg-slate-100" />
-                        <span className="block h-2 w-3/5 rounded bg-slate-100" />
+                      {sel.cover === 'banner' ? (
+                        <span className="block rounded-lg px-3 py-4 text-center text-white" style={{ backgroundColor: `#${t.accent}`, fontFamily: f.css }}>
+                          <span className="block text-sm font-black leading-tight">{subject.code}</span>
+                          <span className="block text-[11px] font-semibold">Assignment {subject.assignmentNo}</span>
+                        </span>
+                      ) : sel.cover === 'minimal' ? (
+                        <span className="block px-1 py-2 text-left" style={{ fontFamily: f.css }}>
+                          <span className="block text-sm font-black leading-tight" style={{ color: `#${t.accent}` }}>{subject.code}</span>
+                          <span className="block text-[11px] font-semibold text-slate-500">Assignment {subject.assignmentNo}</span>
+                        </span>
+                      ) : (
+                        <span className="block px-3 py-4 text-center" style={{ fontFamily: f.css }}>
+                          <span className="block text-sm font-black leading-tight" style={{ color: `#${t.accent}` }}>{subject.code}</span>
+                          <span className="block text-[11px] font-bold text-slate-700">Assignment {subject.assignmentNo}</span>
+                        </span>
+                      )}
+                      <span className="mt-3 block space-y-1.5" aria-hidden="true" style={{ paddingLeft: sel.marginStyle === 'wide' ? 14 : sel.marginStyle === 'narrow' ? 0 : 7, paddingRight: sel.marginStyle === 'wide' ? 14 : sel.marginStyle === 'narrow' ? 0 : 7 }}>
+                        <span className="block h-2.5 w-1/2 rounded" style={sel.headingStyle === 'plain' ? { backgroundColor: '#334155' } : sel.headingStyle === 'underlined' ? { backgroundColor: 'transparent', borderBottom: `2px solid #${t.accent}` } : { backgroundColor: `#${t.accent}` }} />
+                        <span className="block h-2 rounded bg-slate-100" />
+                        <span className="block overflow-hidden rounded border border-slate-200">
+                          <span className="block h-2" style={{ backgroundColor: sel.tableStyle === 'plain' ? '#E2E8F0' : sel.tableStyle === 'tint' ? `#${t.tint}` : `#${t.accent}` }} />
+                          <span className="block h-2 bg-white" />
+                        </span>
                       </span>
                       <span className="mt-3 block text-sm font-bold text-slate-900">{active ? 'Selected ✓' : 'Tap to use'}</span>
-                      <span className="block text-xs text-slate-500">{t.name} · {f.name}</span>
+                      <span className="block text-xs text-slate-500">{t.name} · {f.name.split(' (')[0]} · {sel.cover === 'banner' ? 'Colour banner' : sel.cover === 'minimal' ? 'Minimal left' : 'Classic centred'}</span>
                     </button>
                   );
                 })}
@@ -3465,9 +3543,10 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                 className="mt-4 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border-2 border-[#1D4ED8] bg-white px-4 py-3 text-base font-bold text-[#1D4ED8] hover:bg-[#1D4ED8]/5">
                 <Sparkles className="h-5 w-5" aria-hidden="true" /> Show different designs
               </button>
-              <div className="sticky bottom-2 z-20 mt-3 rounded-2xl bg-white/95 p-2 shadow-lg backdrop-blur">
-              <p className="pb-1 text-center text-sm font-semibold text-slate-600">Design selected — Continue, or pick another.</p>
-              <button type="button" onClick={() => { const sel = designOptions[chosenDesign]; if (sel) applySelection(sel); if (normalizedVuid.length >= 5) setSeededFor(normalizedVuid); setFlowStep(3); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              </>)}
+              <div className="mt-3 rounded-2xl bg-white/95 p-2 shadow-lg backdrop-blur sm:sticky sm:bottom-2 sm:z-20">
+              <p className="pb-1 text-center text-sm font-semibold text-slate-600">{isDocDesign ? 'Design selected — Continue, or pick another.' : 'Continue to edit your assignment.'}</p>
+              <button type="button" onClick={() => { const sel = designOptions[chosenDesign]; if (sel && isDocDesign) applySelection(sel); if (normalizedVuid.length >= 5) setSeededFor(normalizedVuid); setFlowStep(3); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                 className="mt-3 flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1D4ED8] px-4 py-3 text-lg font-bold text-white hover:bg-[#1E40AF]">
                 Continue <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -3590,11 +3669,16 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                 onChange={(event) => chooseVariant(event.target.value)}
                 className={selectClass}
               >
-                {subject.variants.map((entry, index) => (
-                  <option key={`${entry}-${index}`} value={entry}>
-                    {variantDisplayName(entry, subject.code)}
-                  </option>
-                ))}
+                {subject.variants.map((entry, index) => {
+                  const sel = selectionFromSeed(`${subject.code}:style:${index}`, subject.variants.length);
+                  const t = resolveTheme(sel.themeId);
+                  const label = variantDisplayName(entry, subject.code);
+                  return (
+                    <option key={`${entry}-${index}`} value={entry}>
+                      {label === 'Classic' ? `${t.name} · ${sel.cover === 'banner' ? 'Colour banner' : sel.cover === 'minimal' ? 'Minimal left' : 'Classic centred'}` : label}
+                    </option>
+                  );
+                })}
               </select>
               <p className="mt-1 text-sm text-slate-500">
                 Answers are the same in all styles — edit the answers to make the file your own.
@@ -3937,6 +4021,11 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                                 maxLength={20000}
                                 placeholder="Write this answer in your own words. Your name/VU ID placeholders fill automatically."
                                 rows={Math.min(8, Math.max(3, Math.ceil(originalText.length / 70)))}
+                                onFocus={() => {
+                                  if (!lastReset || lastReset.editKey !== key || Date.now() - (lastReset.at ?? 0) > 60000) {
+                                    setLastReset({ label: 'your latest edit', blockEdits: { ...blockEdits }, sectionOrder: [...safeSectionOrder], at: Date.now(), editKey: key });
+                                  }
+                                }}
                                 onChange={(event) => {
                                   const nextValue = event.target.value;
                                   setBlockEdits((prev) => {
@@ -4053,7 +4142,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                   Saved in this browser{editSavedAt ? ` · ${editSavedAt}` : ''} · {editedCount} edit{editedCount > 1 ? 's' : ''}
                 </span>
                 <button type="button" onClick={() => { snapshotBeforeReset('reset all edits'); setBlockEdits({}); setEditSavedAt(''); }} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#E5E0D5] bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-[#1D4ED8] hover:text-[#1D4ED8]">
-                  <RotateCcw className="h-4 w-4" aria-hidden="true" /> Reset to original
+                  <RotateCcw className="h-4 w-4" aria-hidden="true" /> Reset my edits
                 </button>
               </>
             )}
@@ -4150,17 +4239,7 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                   <dd className="inline">{displayVuid}</dd>
                 </div>
                 <div>
-                  <dt className="inline font-bold">Subject: </dt>
-                  <dd className="inline">
-                    {subject.code} {subject.fullName}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="inline font-bold">Assignment: </dt>
-                  <dd className="inline">
-                    No. {subject.assignmentNo} ({subject.semester}) · {subject.marks} Marks · Due{' '}
-                    {subject.dueDateDisplay}
-                  </dd>
+                  <dd className="inline">{subject.marks} Marks · Due {subject.dueDateDisplay}</dd>
                 </div>
                 {coverSemester.trim() && (
                   <div>
@@ -4246,17 +4325,24 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                 </div>
               )}
 
-              <div
-                className="mt-10 border-t pt-2 text-center text-[0.78em] italic text-slate-500"
-                style={{ borderColor: tint }}
-              >
-                {headerFooterLine(headerFooterStyle, subject, displayName, displayVuid)}
-              </div>
+              {headerFooterStyle !== 'minimal' && (
+                <div
+                  className="mt-10 border-t pt-2 text-center text-[0.78em] italic text-slate-500"
+                  style={{ borderColor: tint }}
+                >
+                  {headerFooterLine(headerFooterStyle, subject, displayName, displayVuid)}
+                </div>
+              )}
             </article>
           </div>
           <p className="mt-2 text-sm text-slate-500">
-            Preview only — the downloaded {isCpp ? '.cpp' : isHtml ? 'index.html' : isZip ? '.zip' : isInline ? 'inline text' : 'Word'} file uses the same{' '}
-            {isCpp ? 'code' : 'style, colour, font, size, page and cover choices'}.{' '}
+            Preview only — {isDocDesign
+              ? 'the downloaded Word file uses the same style, colour, font, size, page and cover choices.'
+              : isCpp
+                ? 'the downloaded .cpp file contains the code shown, with no document styling.'
+                : isInline
+                  ? 'the copied inline text is plain text with no document styling.'
+                  : `the downloaded ${isZip ? '.zip' : 'index.html'} file contains the code shown, with no document styling.`}{' '}
             {editedCount > 0
               ? `Your ${editedCount} edited answer${editedCount > 1 ? 's are' : ' is'} kept in the download. `
               : 'Any answers you edit are kept in the download. '}
