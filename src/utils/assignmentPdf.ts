@@ -187,7 +187,7 @@ export function assignmentPdfTextLines(
 
   if (options.includeQuestion !== false) {
     push('Assignment Question');
-    for (const section of subject.questionSections) sectionLines(section);
+    for (const section of subject.questionSections) sectionLines(section, /^assignment question/i.test(section.title.trim()) ? '' : undefined);
   }
   push('Solution');
   const numbering = options.headingNumbering ?? 'numbered';
@@ -617,7 +617,7 @@ export async function buildAssignmentPdf(
   };
 
   const section = (s: AssignmentSection, titleOverride?: string) => {
-    heading(titleOverride ?? s.title, 2);
+    if (titleOverride !== '') heading(titleOverride ?? s.title, 2);
     for (const b of s.blocks ?? []) block(b);
     if (s.bodyMarkdown) markdown(s.bodyMarkdown);
     for (const t of s.tables ?? []) table(t.headers, t.rows);
@@ -690,7 +690,7 @@ export async function buildAssignmentPdf(
 
   if (options.includeQuestion !== false) {
     heading('Assignment Question', 1);
-    for (const s of subject.questionSections) section(s);
+    for (const s of subject.questionSections) section(s, /^assignment question/i.test(s.title.trim()) ? '' : undefined);
   }
 
   heading('Solution', 1);
