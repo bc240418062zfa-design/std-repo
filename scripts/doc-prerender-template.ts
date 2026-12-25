@@ -201,6 +201,11 @@ export function buildSlimDocPage(entry: DocSlugEntry, ctx: SlimDocPageContext): 
   // file has no extractable text there is simply no section — never a
   // placeholder or warning note.
   const docText = ctx.getDocText ? ctx.getDocText(slug) : null;
+  // Thin-page rule (audit 25 Dec 2026, mihora approval): inside-file
+  // text under 100 words = boilerplate-only page. It stays live for
+  // download/preview but is noindex,follow and out of sitemap-docs.
+  const insideWords = docText ? docText.trim().split(/\s+/).filter(Boolean).length : 0;
+  const robots = insideWords < 100 ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large';
   const textHtml =
     docText && docText.trim().length > 0
       ? `<section class="doc-text"><h2>Inside this file</h2><pre>${esc(docText)}</pre></section>`
@@ -251,7 +256,7 @@ gtag('js', new Date());
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="robots" content="${robots}">
 <meta name="tdm-reservation" content="1">
 <meta name="tdm-policy" content="https://study.mihora.tech/humans.txt">
 <meta name="referrer" content="strict-origin-when-cross-origin">
