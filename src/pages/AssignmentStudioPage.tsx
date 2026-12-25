@@ -2699,6 +2699,36 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     if (key.startsWith('h:')) {
       text = text.replace(/^(?:\d+[.)]\s+)+/, '').replace(/^(?:Section\s+\d+\s*[-—:.]?\s*)+/i, '');
     }
+    /* Reverting to the original text (Escape) is not an edit: drop the
+       entry so the Saved count never claims a stale edit. */
+    const originalForKey = ((): string | null => {
+      const sec = (i: number) => subject.solutionSections[i];
+      let m: RegExpExecArray | null;
+      if ((m = /^h:(\d+)$/.exec(key))) return sec(Number(m[1]))?.title.replace(/^\s*(?:section\s+)?\d+\s*[.)\-\u2014:]\s*/i, '') ?? null;
+      if ((m = /^(\d+):(\d+)$/.exec(key))) {
+        const b = sec(Number(m[1]))?.blocks?.[Number(m[2])];
+        return b && 'text' in b ? b.text ?? null : null;
+      }
+      if ((m = /^(\d+):(\d+):(\d+)$/.exec(key))) {
+        const b = sec(Number(m[1]))?.blocks?.[Number(m[2])];
+        return b?.type === 'list' ? b.items[Number(m[3])] ?? null : null;
+      }
+      if ((m = /^c:(\d+):(\d+)$/.exec(key))) {
+        const b = sec(Number(m[1]))?.blocks?.[Number(m[2])];
+        return b?.type === 'code' ? b.text : null;
+      }
+      return null;
+    })();
+    const norm = (v: string) => v.replace(/\n{3,}/g, '\n\n').trim();
+    if (originalForKey !== null && norm(text) === norm(originalForKey)) {
+      setBlockEdits((prev) => {
+        if (!(key in prev)) return prev;
+        const next = { ...prev };
+        delete next[key];
+        return next;
+      });
+      return;
+    }
     setBlockEdits((prev) => {
       if (prev[key] === text) return prev;
       const next = { ...prev, [key]: text.slice(0, 20000) };
@@ -3562,7 +3592,19 @@ Stored only in this browser, never sent anywhere. They appear in your preview an
                   );
                 })}
               </div>
-              <button type="button" onClick={() => { const next = makeDesignOptions(10, subject.variants.length); setDesignOptions(next); setChosenDesign(-1); }}
+              <button type="button" onClick={() => {
+                  const current: VariantSelection = {
+                    variantIndex: Math.max(0, subject.variants.indexOf(variant)),
+                    themeId, fontId, fontSize, page: pageStyle, cover: coverStyle,
+                    headingStyle, tableStyle, marginStyle, headerFooterStyle, listStyle,
+                    introStyle, lineSpacing, paraSpacing, headingNumbering, pageBorder,
+                  } as VariantSelection;
+                  const rest = makeDesignOptions(9, subject.variants.length).filter(
+                    (sel) => !(sel.themeId === current.themeId && sel.cover === current.cover && sel.fontId === current.fontId),
+                  );
+                  setDesignOptions([current, ...rest]);
+                  setChosenDesign(0);
+                }}
                 className="mt-4 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border-2 border-[#1D4ED8] bg-white px-4 py-3 text-base font-bold text-[#1D4ED8] hover:bg-[#1D4ED8]/5">
                 <Sparkles className="h-5 w-5" aria-hidden="true" /> Show different designs
               </button>
