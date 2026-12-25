@@ -1112,16 +1112,16 @@ const ROUTES: RouteSEO[] = [
     `
   },
 
-  // 9. About MIHORA TECH
+  // 9. About MIHORA VU Study
   {
     path: 'about',
-    title: 'About MIHORA TECH – Free VU Study Resources',
-    description: 'Learn about MIHORA TECH\'s non-commercial educational CSR mission to provide free, fast, and structured academic study archives for VU students.',
+    title: 'About MIHORA VU Study – Free VU Study Resources',
+    description: 'Learn about MIHORA VU Study\'s non-commercial educational CSR mission to provide free, fast, and structured academic study archives for VU students.',
     canonical: 'https://study.mihora.tech/about',
     keywords: 'mihora vu, about mihora tech, mihora educational csr, virtual university free study library',
     preRenderedHtml: `
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">About MIHORA TECH &amp; Academic CSR Initiative</h1>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">About MIHORA VU Study &amp; Academic CSR Initiative</h1>
         <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
           MIHORA TECH is an enterprise software engineering and cloud systems organization. The MIHORA STUDY LIBRARY is a non-commercial corporate social responsibility (CSR) project dedicated to empowering higher education.
         </p>
@@ -1167,7 +1167,7 @@ const ROUTES: RouteSEO[] = [
           </p>
           <h2 style="font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-top: 1.5rem;">About &amp; Legal</h2>
           <p style="color: #475569; line-height: 2; margin-top: 0.5rem;">
-            <a href="/about" style="color: #1d4ed8; font-weight: 700;">About MIHORA TECH</a> ·
+            <a href="/about" style="color: #1d4ed8; font-weight: 700;">About MIHORA VU Study</a> ·
             <a href="/privacy-policy" style="color: #1d4ed8; font-weight: 700;">Privacy Policy</a> ·
             <a href="/terms" style="color: #1d4ed8; font-weight: 700;">Terms of Use</a> ·
             <a href="/contact" style="color: #1d4ed8; font-weight: 700;">Contact Us</a> ·
@@ -2340,7 +2340,7 @@ export function prerenderAllRoutes() {
       </main>
       <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
         <p style="font-size: 0.9rem; color: #cbd5e1;">
-          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> &middot;
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA VU Study</a> &middot;
           <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
           <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
           <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
@@ -2351,7 +2351,7 @@ export function prerenderAllRoutes() {
           <a href="https://mihora.tech" style="color: #cbd5e1; text-decoration: none;">MIHORA Tech</a>
         </p>
         <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
-          &copy; ${new Date().getFullYear()} MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+          &copy; ${new Date().getFullYear()} MIHORA VU Study. Educational Welfare &amp; CSR Initiative.
         </p>
       </footer>
     `;
