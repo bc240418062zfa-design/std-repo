@@ -445,13 +445,16 @@ const CodeBlock: React.FC<{ text: string; sql?: boolean; editKey?: string }> = (
   // Fare System" inside cout), so banner text must never turn source code
   // into a pretend .exe console window.
   const isCppSource = /#include|using namespace std|int main\s*\(|\/\/ (TODO|CS\d)/.test(rendered);
+  const isPySource = /^raw_log = |^print\("=" \* 74\)/m.test(rendered);
   const isOutput =
     !isCppSource &&
     (/^\s*-{5,}/.test(rendered) ||
-      /Print Job Scheduling System|University Transport Fare System|Housing Sensor Details/.test(rendered) ||
+      /Print Job Scheduling System|University Transport Fare System|Housing Sensor Details|SWIFTMART ORDER LOG/.test(rendered) ||
       /^[^\n]{3,60}\n-{10,}\n/.test(trimmed));
   const isSql = !isCppSource && (Boolean(sql ?? sqlCode) || /^(CREATE|INSERT|SELECT|UPDATE|DELETE|USE|GO)\b/im.test(trimmed));
-  const frameLabel = isCppSource
+  const frameLabel = isPySource
+    ? 'main.py'
+    : isCppSource
     ? 'main.cpp'
     : isSql
       ? 'SQLQuery1.sql'
@@ -2538,7 +2541,8 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
   const displayVuid = normalizedVuid || '{{VU ID}}';
   const isCpp = ['CS301', 'CS304', 'CS304P'].includes(subject.code);
   const isHtml = ['CS202', 'CS406'].includes(subject.code);
-  const isZip = subject.code === 'CS521';
+  const isZip = subject.code === 'CS521' || subject.code === 'CS306';
+  const isPyZip = subject.code === 'CS306';
   const isInline = ['ZOO513P', 'PAK522'].includes(subject.code);
   /* Document designs (cover/font/theme) only exist in Word/PDF files.
      For .cpp/.html/.zip/inline subjects the picker must not pretend. */
@@ -2957,7 +2961,9 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     return false;
   };
 
-  const beforeLmsLine = subject.code === 'CS406'
+  const beforeLmsLine = subject.code === 'CS306'
+    ? 'Before LMS: run the .py file yourself in VS Code, match the expected output, then submit the .zip file containing your .py file.'
+    : subject.code === 'CS406'
     ? 'Before LMS: open index.html in your browser and test it yourself, then submit only the single index.html file — do not zip it.'
     : subject.code === 'CS202'
     ? 'Before LMS: open index.html in your browser, test the bill and form yourself, then submit only index.html (zip it only if LMS rejects .html).'
@@ -3008,6 +3014,14 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
         const html = substituteIdentity(codeBlock && codeBlock.type === 'code' ? codeBlock.text : '');
         blob = new Blob([html], { type: 'text/html;charset=utf-8' });
         filename = 'index.html';
+      } else if (isPyZip) {
+        const { default: JSZip } = await import('jszip');
+        const zip = new JSZip();
+        const codeBlock = previewSubject.solutionSections.flatMap((sec) => sec.blocks ?? []).find((b) => b.type === 'code');
+        const header = `# ${subject.code} ${subject.fullName} — Assignment No. ${subject.assignmentNo} (${subject.semester})\n# Student: ${displayName} | VU ID: ${displayVuid}\n\n`;
+        zip.file(`${subject.code}-Assignment2-${fileId}.py`, header + substituteIdentity(codeBlock && codeBlock.type === 'code' ? codeBlock.text : ''));
+        blob = await zip.generateAsync({ type: 'blob', mimeType: 'application/zip' });
+        filename = `${subject.code}-Assignment2-${fileId}.zip`;
       } else if (isZip) {
         const { default: JSZip } = await import('jszip');
         const zip = new JSZip();
@@ -3322,7 +3336,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
         <div className="pt-4 text-center sm:pt-8">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#1D4ED8]">Step 2 of 3</p>
           <h1 className="mt-3 font-serif text-4xl font-black leading-tight text-slate-900 sm:text-5xl">{isDocDesign ? 'Choose your design' : 'Your file format'}</h1>
-          <p className="mx-auto mt-3 max-w-xl text-base text-slate-600">{['CS301','CS304','CS304P','CS202','CS406','CS521','ZOO513P','PAK522'].includes(subject.code) ? 'Your file format is fixed by your instructor, so there is no document design to pick. Continue to edit and download.' : 'Tap a design to preview it on your assignment, then continue.'}</p>
+          <p className="mx-auto mt-3 max-w-xl text-base text-slate-600">{['CS301','CS304','CS304P','CS202','CS406','CS521','CS306','ZOO513P','PAK522'].includes(subject.code) ? 'Your file format is fixed by your instructor, so there is no document design to pick. Continue to edit and download.' : 'Tap a design to preview it on your assignment, then continue.'}</p>
         </div>
       )}
       {/* Header */}

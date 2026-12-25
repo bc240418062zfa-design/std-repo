@@ -1,0 +1,126 @@
+{
+  "code": "CS306",
+  "fullName": "Programming Using Python",
+  "assignmentNo": 2,
+  "semester": "Fall 2026",
+  "marks": 20,
+  "dueDate": "30 Dec 2026",
+  "route": "/assignments/cs306-assignment-2-fall-2026/",
+  "subtitle": "SwiftMart order log and warehouse auditor: strings, lists, tuples and sets — complete .py solution in ZIP",
+  "sampleNotice": "Complete sample solution for learning. Many variants you can use — edit a little in your own words and code style, then submit the .zip file containing your .py file on the LMS. Identical submissions can receive zero marks.",
+  "questionSections": [
+    {
+      "title": "Question Statement",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "SwiftMart E-Commerce Order Log & Warehouse Fulfillment Auditor (20 marks). Develop a four-module Python program: clean and validate the raw multi-line order log (strings), process revenue adjustments (lists), lock finalized orders into immutable tuples, and reconcile ordered SKUs against Lahore and Islamabad warehouse stock (sets). Submit a .py file inside a ZIP or RAR archive. Deadline: 30 Dec 2026."
+        }
+      ]
+    }
+  ],
+  "solutionSections": [
+    {
+      "title": "How Each Module Works",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Module",
+            "What it does"
+          ],
+          "rows": [
+            [
+              "1. Strings",
+              "splitlines, count, strip/lstrip/rstrip, replace Rs. with PKR, skip CANCELLED, parse 7 fields, case conversion, find + slicing, partition, isalpha/isdigit/isalnum validation, aligned table"
+            ],
+            [
+              "2. Lists",
+              "copy backup, loyalty deduction, insert/extend/remove/pop/del walk-ins, comprehensions, sort descending, top two, revenue totals"
+            ],
+            [
+              "3. Tuples",
+              "pack 6-element records, indexing/slicing, unpacking, status update via list conversion, tuple addition and multiplication, count/index, sequence consistency"
+            ],
+            [
+              "4. Sets",
+              "empty set, add/update/remove/discard/pop, union/intersection/difference/symmetric difference, subset/superset/disjoint, backorder detection"
+            ]
+          ]
+        },
+        {
+          "type": "para",
+          "text": "Run the program yourself in VS Code and compare your output with the expected output below before submitting."
+        }
+      ]
+    },
+    {
+      "title": "2. Complete Python Code (.py file)",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "python",
+          "text": "raw_log = \"***ord-101 |  ali raza  | SKU201 | 2 | Rs.2500 | ali@swift.pk | EXPRESS***\\n\" \\\n          \"ord-102 | sara ahmed | SKU205 | 1 | Rs.8000 | sara@swift.pk | STANDARD\\n\" \\\n          \"ord-103 | usman tariq | SKU201 | 3 | Rs.2500 | usman@swift.pk | EXPRESS\\n\" \\\n          \"ord-104 | HINA MALIK | SKU209 | 1 | Rs.6200 | hina@swift.pk | CANCELLED\\n\" \\\n          \"ord-105 | bilal khan | SKU210 | 2 | Rs.3500 | bilal@swift.pk | STANDARD\"\n\nprint(\"=\" * 74)\nprint(\"SWIFTMART ORDER LOG & WAREHOUSE AUDITOR\".center(74))\nprint(\"\\tLog Source: \\\"C:\\\\SwiftMart\\\\Logs\\\\daily_batch.txt\\\"\")\nprint(\"=\" * 74)\nlines = raw_log.splitlines()\nprint(\"Total Raw Log Lines     :\", len(lines))\nprint(\"Express Priority Orders :\", raw_log.count(\"EXPRESS\"))\nprint()\nprint(\"Order ID\".ljust(10) + \"Customer\".ljust(15) + \"SKU\".ljust(9) + \"Domain\".ljust(12) + \"Priority\".ljust(13) + \"Total (PKR)\".rjust(11))\nprint(\"-\" * 70)\n\nactive_order_ids = []\nline_totals = []\norder_tuples = []\nordered_skus = []\n\nfor line in lines:\n    cleaned = line.strip().lstrip(\"*\").rstrip(\"*\").strip()\n    cleaned = cleaned.replace(\"Rs.\", \"PKR \")\n    if \"CANCELLED\" in cleaned or \"@\" not in cleaned:\n        continue\n    fields = [f.strip() for f in cleaned.split(\"|\")]\n    order_id = fields[0].upper()\n    customer_name = fields[1].title()\n    sku = fields[2].upper()\n    qty_text = fields[3]\n    price_field = fields[4]\n    email = fields[5].lower()\n    priority = fields[6].lower().capitalize()\n    pos = price_field.find(\"PKR \")\n    price_text = price_field[pos + 4:]\n    user, at, domain = email.partition(\"@\")\n    prefix = order_id[0:3]\n    suffix = order_id[4:7]\n    valid = (prefix.isalpha() and suffix.isdigit() and sku.isalnum()\n             and qty_text.isdigit() and price_text.isdigit()\n             and len(order_id) == 7 and ord(order_id[0]) == 79 and max(prefix) == 'R')\n    if not valid:\n        continue\n    qty = int(qty_text)\n    unit_price = float(price_text)\n    total = qty * unit_price\n    print(order_id.ljust(10) + customer_name.ljust(15) + sku.ljust(9) + domain.ljust(12)\n          + priority.ljust(13) + f\"{total:,.2f}\".rjust(11))\n    active_order_ids.append(order_id)\n    line_totals.append(total)\n    ordered_skus.append(sku)\n    order_tuples.append((order_id, customer_name, sku, qty, total, fields[6].upper()))\n\nprint()\nprint(\"Processed Active Order IDs (sep.join): \" + \", \".join(active_order_ids))\nprint(\"Audit Tag\", \"VALIDATED\", f\"Count={len(active_order_ids)}\", sep=\" | \")\n\nprint()\nprint(\"=\" * 74)\nprint(\"MODULE 2: ORDER QUEUE PROCESSING & LIST ANALYTICS\".center(74))\nprint(\"=\" * 74)\nbackup_totals = line_totals.copy()\nprint(f\"First Order Total (Index 0) Before Adjustment : PKR {line_totals[0]:,.2f}\")\nprint(f\"Last Order Total (Index -1)                   : PKR {line_totals[-1]:,.2f}\")\nline_totals[0] = line_totals[0] - 500.0\nline_totals.insert(1, 4500.0)\nline_totals.extend([1200.0, 999.0])\nline_totals.remove(999.0)\npopped_order = line_totals.pop()\ndel line_totals[1]\nprint(f\"Popped Counter Order Amount                   : PKR {popped_order:,.2f}\")\nhigh_value_orders = [amount for amount in line_totals if amount >= 6000.0]\nwith_platform_fee = [round(amount * 1.05, 2) for amount in line_totals]\nsorted_totals = line_totals.copy()\nsorted_totals.sort(reverse=True)\ntop_two = sorted_totals[:2]\nprint(\"Original Backup Totals (Unchanged via .copy()):\", backup_totals)\nprint(\"Adjusted Active Totals List                   :\", line_totals)\nprint(\"High-Value Orders (>= 6,000 PKR)              :\", high_value_orders)\nprint(\"Top 2 Highest Orders (Sorted & Sliced)        :\", top_two)\nprint(f\"Total Adjusted Revenue (Active Orders)        : PKR {sum(line_totals):,.2f}\")\nprint(f\"Total Revenue (With 5% Platform Fee)          : PKR {sum(with_platform_fee):,.2f}\")\n\nprint()\nprint(\"=\" * 74)\nprint(\"MODULE 3: IMMUTABLE TUPLE RECORDS & SEQUENCE CONSISTENCY\".center(74))\nprint(\"=\" * 74)\nfirst_record = order_tuples[0]\nprint(\"First Tuple Record          :\", first_record)\nprint(f\"Tuple Indexing [0] & [-1]   : ID={first_record[0]}, Status={first_record[-1]}\")\nprint(\"Tuple Slicing [0:3]         :\", first_record[0:3])\noid, cname, csku, cqty, camt, cstat = first_record\nprint(f\"Unpacked Record             : {cname} bought {cqty}x {csku} (PKR {camt:,.2f})\")\ntemp = list(order_tuples[0])\ntemp[5] = \"DISPATCHED\"\norder_tuples[0] = tuple(temp)\nprint(\"Updated First Tuple Status  :\", order_tuples[0])\nstatuses_batch_a = tuple(record[5] for record in order_tuples)\ndefault_pending = (\"PENDING\",) * 2\nall_statuses = statuses_batch_a + default_pending\nprint(\"Combined Status Tuple       :\", all_statuses)\nprint(\"Count of 'STANDARD'         :\", all_statuses.count(\"STANDARD\"))\nprint(\"First Index of 'EXPRESS'    :\", all_statuses.index(\"EXPRESS\"))\nprint()\nprint(\"Python Consistency Check (len, [-1], [:2]):\")\ns = active_order_ids[0]\nprint(f\"  String -> len={len(s)}, last='{s[-1]}', slice[:2]='{s[:2]}'\")\nprint(f\"  List   -> len={len(active_order_ids)}, last='{active_order_ids[-1]}', slice[:2]={active_order_ids[:2]}\")\nprint(f\"  Tuple  -> len={len(first_record)}, last='{first_record[-1]}', slice[:2]={first_record[:2]}\")\n\nprint()\nprint(\"=\" * 74)\nprint(\"MODULE 4: MULTI-WAREHOUSE RECONCILIATION & POWER OF SETS\".center(74))\nprint(\"=\" * 74)\ndiscontinued_skus = set()\nlahore_hub = {\"SKU201\", \"SKU202\", \"SKU203\", \"SKU201\"}\nislamabad_hub = {\"SKU202\", \"SKU204\", \"SKU205\"}\nlahore_hub.add(\"SKU206\")\nislamabad_hub.update([\"SKU207\", \"SKU208\"])\ndiscontinued_skus.add(\"SKU208\")\nlahore_hub.remove(\"SKU203\")\nislamabad_hub.discard(\"SKU999\")\nislamabad_hub.discard(\"SKU208\")\npromo = {\"PROMO10\"}\nprint(\"Popped Promo Code           :\", promo.pop())\nunique_ordered_skus = set(ordered_skus)\nunion_stock = lahore_hub | islamabad_hub\nprint(\"Lahore Hub Stock            :\", sorted(lahore_hub))\nprint(\"Islamabad Hub Stock         :\", sorted(islamabad_hub))\nprint(\"Unique Ordered SKUs (Set)   :\", sorted(unique_ordered_skus))\nprint(\"Network Union (All Stock)   :\", sorted(union_stock))\nprint(\"Dual-Hub Intersection       :\", sorted(lahore_hub & islamabad_hub))\nprint(\"Lahore-Only Difference      :\", sorted(lahore_hub - islamabad_hub))\nprint(\"Single-Hub Exclusive (^)    :\", sorted(lahore_hub ^ islamabad_hub))\nlahore_copy = lahore_hub.copy()\nfulfillable = unique_ordered_skus.issubset(union_stock)\nprint(f\"All Orders Fulfillable?     : {fulfillable} (Superset: {union_stock.issuperset(unique_ordered_skus)})\")\nprint(\"Free of Discontinued SKUs?  :\", unique_ordered_skus.isdisjoint(discontinued_skus))\nbackorder_needed = unique_ordered_skus - (lahore_hub | islamabad_hub)\nprint(\"Missing SKUs (Backorder)    :\", backorder_needed)\nprint()\nprint(\"Iterating Over Unique Ordered SKUs for Dispatch Check:\")\nfor item in sorted(unique_ordered_skus):\n    status = \"IN STOCK\" if item in union_stock else \"BACKORDER REQUIRED\"\n    print(f\"  * {item} -> {status}\")\nprint()\nprint(\"=\" * 74)\nprint(\"AUDIT COMPLETE - THANK YOU FOR USING SWIFTMART AUDITOR\".center(74))\nprint(\"=\" * 74)\n"
+        }
+      ]
+    },
+    {
+      "title": "3. Expected Output",
+      "blocks": [
+        {
+          "type": "code",
+          "text": "==========================================================================\n                 SWIFTMART ORDER LOG & WAREHOUSE AUDITOR                  \n\tLog Source: \"C:\\SwiftMart\\Logs\\daily_batch.txt\"\n==========================================================================\nTotal Raw Log Lines     : 5\nExpress Priority Orders : 2\n\nOrder ID  Customer       SKU      Domain      Priority     Total (PKR)\n----------------------------------------------------------------------\nORD-101   Ali Raza       SKU201   swift.pk    Express         5,000.00\nORD-102   Sara Ahmed     SKU205   swift.pk    Standard        8,000.00\nORD-103   Usman Tariq    SKU201   swift.pk    Express         7,500.00\nORD-105   Bilal Khan     SKU210   swift.pk    Standard        7,000.00\n\nProcessed Active Order IDs (sep.join): ORD-101, ORD-102, ORD-103, ORD-105\nAudit Tag | VALIDATED | Count=4\n\n==========================================================================\n            MODULE 2: ORDER QUEUE PROCESSING & LIST ANALYTICS             \n==========================================================================\nFirst Order Total (Index 0) Before Adjustment : PKR 5,000.00\nLast Order Total (Index -1)                   : PKR 7,000.00\nPopped Counter Order Amount                   : PKR 1,200.00\nOriginal Backup Totals (Unchanged via .copy()): [5000.0, 8000.0, 7500.0, 7000.0]\nAdjusted Active Totals List                   : [4500.0, 8000.0, 7500.0, 7000.0]\nHigh-Value Orders (>= 6,000 PKR)              : [8000.0, 7500.0, 7000.0]\nTop 2 Highest Orders (Sorted & Sliced)        : [8000.0, 7500.0]\nTotal Adjusted Revenue (Active Orders)        : PKR 27,000.00\nTotal Revenue (With 5% Platform Fee)          : PKR 28,350.00\n\n==========================================================================\n         MODULE 3: IMMUTABLE TUPLE RECORDS & SEQUENCE CONSISTENCY         \n==========================================================================\nFirst Tuple Record          : ('ORD-101', 'Ali Raza', 'SKU201', 2, 5000.0, 'EXPRESS')\nTuple Indexing [0] & [-1]   : ID=ORD-101, Status=EXPRESS\nTuple Slicing [0:3]         : ('ORD-101', 'Ali Raza', 'SKU201')\nUnpacked Record             : Ali Raza bought 2x SKU201 (PKR 5,000.00)\nUpdated First Tuple Status  : ('ORD-101', 'Ali Raza', 'SKU201', 2, 5000.0, 'DISPATCHED')\nCombined Status Tuple       : ('DISPATCHED', 'STANDARD', 'EXPRESS', 'STANDARD', 'PENDING', 'PENDING')\nCount of 'STANDARD'         : 2\nFirst Index of 'EXPRESS'    : 2\n\nPython Consistency Check (len, [-1], [:2]):\n  String -> len=7, last='1', slice[:2]='OR'\n  List   -> len=4, last='ORD-105', slice[:2]=['ORD-101', 'ORD-102']\n  Tuple  -> len=6, last='EXPRESS', slice[:2]=('ORD-101', 'Ali Raza')\n\n==========================================================================\n         MODULE 4: MULTI-WAREHOUSE RECONCILIATION & POWER OF SETS         \n==========================================================================\nPopped Promo Code           : PROMO10\nLahore Hub Stock            : ['SKU201', 'SKU202', 'SKU206']\nIslamabad Hub Stock         : ['SKU202', 'SKU204', 'SKU205', 'SKU207']\nUnique Ordered SKUs (Set)   : ['SKU201', 'SKU205', 'SKU210']\nNetwork Union (All Stock)   : ['SKU201', 'SKU202', 'SKU204', 'SKU205', 'SKU206', 'SKU207']\nDual-Hub Intersection       : ['SKU202']\nLahore-Only Difference      : ['SKU201', 'SKU206']\nSingle-Hub Exclusive (^)    : ['SKU201', 'SKU204', 'SKU205', 'SKU206', 'SKU207']\nAll Orders Fulfillable?     : False (Superset: False)\nFree of Discontinued SKUs?  : True\nMissing SKUs (Backorder)    : {'SKU210'}\n\nIterating Over Unique Ordered SKUs for Dispatch Check:\n  * SKU201 -> IN STOCK\n  * SKU205 -> IN STOCK\n  * SKU210 -> BACKORDER REQUIRED\n\n==========================================================================\n          AUDIT COMPLETE - THANK YOU FOR USING SWIFTMART AUDITOR          \n=========================================================================="
+        },
+        {
+          "type": "para",
+          "text": "SKU210 is not in either warehouse hub, so it correctly shows as BACKORDER REQUIRED."
+        }
+      ]
+    }
+  ],
+  "keyAnswers": {
+    "activeOrders": [
+      "ORD-101",
+      "ORD-102",
+      "ORD-103",
+      "ORD-105"
+    ],
+    "adjustedRevenue": 27000.0,
+    "revenueWithFee": 28350.0,
+    "backorder": [
+      "SKU210"
+    ]
+  },
+  "checklist": [
+    "Run the .py file yourself and match the expected output",
+    "Submit the .zip containing only your .py file",
+    "Do not submit doc, pdf or images — zero marks",
+    "Submit at least one day before 30 Dec 2026"
+  ],
+  "variants": [
+    "Navy Classic",
+    "Slate Formal",
+    "Teal Modern",
+    "Maroon Academic",
+    "Forest Clean",
+    "Indigo Banner",
+    "Charcoal Minimal",
+    "Burgundy Serif",
+    "Ocean Light",
+    "Plum Elegant",
+    "Graphite Plain",
+    "Royal Blue",
+    "Emerald Fresh",
+    "Crimson Formal",
+    "Midnight Calm"
+  ],
+  "interactive": {
+    "type": "guidance-checklist",
+    "items": [
+      "Output matches sample line by line",
+      "Cancelled order ORD-104 skipped",
+      "Revenue PKR 27,000 and fee total PKR 28,350",
+      "Backorder SKU210 shown"
+    ]
+  }
+}
