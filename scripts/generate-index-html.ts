@@ -92,8 +92,8 @@ const fullHtml = `<!doctype html>
     <title>MIHORA VU – VU Assignment Solution 2026 &amp; Past Papers</title>
     <meta name="description" content="MIHORA VU Study Library: VU Assignment Solution 2026, ${UNIQUE_RESOURCES.toLocaleString()} unique solved past papers, handouts &amp; quizzes for all ${courses.length}+ Virtual University courses." />
     <meta name="keywords" content="mihora vu, mihora tech vu, mihora study library, study mihora tech, mihora vu portal, vu assignment solution 2026, vu assignment solution latest, vu assignment 1 solution 2026, vu assignment 2 solution 2026, vu gdb solution 2026, vu quiz solution 2026, vu solved assignments 2026, vu assignment spring 2026, vu assignment fall 2026, vu past papers 2026, vu solved past papers, moaaz past papers, waqar siddhu past papers, vu midterm solved papers 2026, vu final term solved papers 2026, vu handouts, cs101 assignment solution 2026, cs201 assignment solution 2026, mth101 assignment solution 2026, cs301 assignment solution 2026, cs504, mgt101, eng101, pak301, isl202, cs619 fyp, virtual university, vulms, vu datesheet, vu 20 percent rule" />
-    <meta name="author" content="MIHORA TECH" />
-    <meta name="publisher" content="MIHORA TECH" />
+    <meta name="author" content="MIHORA VU Study" />
+    <meta name="publisher" content="MIHORA" />
     
     <meta name="target" content="all" />
     <meta name="audience" content="all" />
@@ -107,7 +107,7 @@ const fullHtml = `<!doctype html>
 
     <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="MIHORA VU STUDY LIBRARY" />
+    <meta property="og:site_name" content="MIHORA VU Study" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="MIHORA VU – VU Assignment Solution 2026 &amp; Past Papers" />
     <meta property="og:description" content="${UNIQUE_RESOURCES.toLocaleString()} unique VU solved past papers, midterms, finals, handouts, MCQs &amp; 2026 assignment solution guides for all ${courses.length} courses." />
@@ -185,22 +185,29 @@ const fullHtml = `<!doctype html>
       "@graph": [
         {
           "@type": "Organization",
-          "@id": "https://www.mihora.tech/#organization",
-          "name": "MIHORA TECH",
-          "url": "https://www.mihora.tech",
+          "@id": "https://study.mihora.tech/#organization",
+          "name": "MIHORA VU Study",
+          "alternateName": [
+            "MIHORA VU",
+            "MIHORA VU Study Library"
+          ],
+          "url": "https://study.mihora.tech/",
           "logo": "https://study.mihora.tech/logo.svg",
-          "description": "Enterprise software engineering, cloud systems, and educational technology initiatives.",
+          "description": "MIHORA VU Study is the Virtual University study platform by MIHORA, offering VU past papers, handouts, MCQs and assignment solution guides.",
           "address": { "@type": "PostalAddress", "addressCountry": "US" },
-          "sameAs": [
-            "https://study.mihora.tech"
-          ]
+          "parentOrganization": {
+            "@type": "Organization",
+            "name": "MIHORA",
+            "url": "https://mihora.tech/"
+          }
         },
         {
           "@type": "WebSite",
           "@id": "https://study.mihora.tech/#website",
           "url": "https://study.mihora.tech/",
-          "name": "MIHORA VU STUDY LIBRARY",
+          "name": "MIHORA VU Study",
           "alternateName": [
+            "MIHORA VU Study Library",
             "MIHORA VU",
             "VU Study Library",
             "Virtual University Past Papers Library",
@@ -208,7 +215,7 @@ const fullHtml = `<!doctype html>
           ],
           "description": "Comprehensive academic library for Virtual University containing ${UNIQUE_RESOURCES.toLocaleString()} unique past papers, lecture handouts, and 2026 assignment solutions for all ${courses.length}+ courses (${TOTAL_RESOURCES.toLocaleString()} catalog records).",
           "publisher": {
-            "@id": "https://www.mihora.tech/#organization"
+            "@id": "https://study.mihora.tech/#organization"
           },
           "inLanguage": "en-US",
           "potentialAction": {
@@ -355,7 +362,7 @@ const fullHtml = `<!doctype html>
           Solved Past Papers, Handouts &amp; Interactive Exam Practice
         </h1>
         <p style="font-size: 1.15rem; color: #475569; max-width: 850px; line-height: 1.6;">
-          Official MIHORA TECH academic repository offering ${UNIQUE_RESOURCES.toLocaleString()} unique study files for all ${courses.length}+ Virtual University courses. Access <strong>VU Assignment Solution 2026 (Latest Session)</strong>, Moaaz &amp; Waqar Siddhu solved midterm &amp; final papers, lecture handouts, and quizzes with 100% direct high-speed links.
+          MIHORA VU Study — the Virtual University study platform by MIHORA (mihora.tech), offering ${UNIQUE_RESOURCES.toLocaleString()} unique study files for all ${courses.length}+ Virtual University courses. Access <strong>VU Assignment Solution 2026 (Latest Session)</strong>, Moaaz &amp; Waqar Siddhu solved midterm &amp; final papers, lecture handouts, and quizzes with 100% direct high-speed links.
         </p>
         <p style="font-size: 1rem; color: #475569; max-width: 850px; line-height: 1.6; margin-top: 0.75rem;">
           Instant downloads for Virtual University solved papers (Moaaz &amp; Waqar Siddhu), official handouts, 2026 assignment guides, and interactive subject MCQ quizzes.
