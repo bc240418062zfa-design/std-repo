@@ -218,6 +218,11 @@
     <priority>0.90</priority>
   </url>
   <url>
+    <loc>https://study.mihora.tech/assignments/cs306-assignment-2-fall-2026/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
     <loc>https://study.mihora.tech/assignments/pak522-assignment-2-fall-2026/</loc>
     <changefreq>daily</changefreq>
     <priority>0.90</priority>

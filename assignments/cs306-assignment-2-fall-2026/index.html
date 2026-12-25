@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <!-- Canonical FIRST: the gtag config below reads it, so the initial
+         page_view is recorded at the canonical path (see note there). -->
+    <link rel="canonical" href="https://study.mihora.tech/assignments/cs306-assignment-2-fall-2026/" />
+    <!-- Google tag (gtag.js) — GA4, Measurement ID G-87JTN1PLDL -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-87JTN1PLDL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Record the first page_view at this page's prerendered canonical
+      // path, not at the raw served URL. GitHub Pages serves directory
+      // pages at the slashed URL (/prep-hub/) while the SPA's manual
+      // page_view (seoManager) uses the canonical (/prep-hub) — the
+      // same content was splitting across two Analytics rows (same for
+      // ?_rsc= and case variants, which the canonical also strips). The
+      // 404 shell's canonical is '/' while its real URL is the missing
+      // page, so the override is skipped there — bad URLs must stay
+      // visible in Analytics.
+      (function () {
+        var canon = document.querySelector('link[rel="canonical"]');
+        var canonPath = null;
+        try { canonPath = canon ? new URL(canon.href).pathname : null; } catch (e) { canonPath = null; }
+        var locPath = window.location.pathname;
+        var cfg = {};
+        if (canonPath && !(canonPath === '/' && locPath !== '/')) cfg.page_path = canonPath;
+        gtag('config', 'G-87JTN1PLDL', cfg);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
+    <title>CS306 Programming Using Python Assignment 2 — Sample | MIHORA</title>
+    <meta name="description" content="CS306 Programming Using Python Assignment 2 (Fall 2026, 20 marks, due 30 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta name="author" content="MIHORA VU Study" />
+    <meta name="publisher" content="MIHORA" />
+    
+    <meta name="target" content="all" />
+    <meta name="audience" content="all" />
+    <meta name="geo.region" content="US" />
+    <meta name="geo.placename" content="United States" />
+    <meta name="coverage" content="United States, Worldwide" />
+    <meta name="distribution" content="Global" />
+    <meta name="rating" content="General" />
+    <link rel="alternate" href="https://study.mihora.tech/assignments/cs306-assignment-2-fall-2026/" hreflang="en-US" />
+    <link rel="alternate" href="https://study.mihora.tech/assignments/cs306-assignment-2-fall-2026/" hreflang="x-default" />
+
+    <!-- OpenGraph Social Sharing Card (Facebook, WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIHORA VU Study" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="CS306 Programming Using Python Assignment 2 — Sample | MIHORA" />
+    <meta property="og:description" content="CS306 Programming Using Python Assignment 2 (Fall 2026, 20 marks, due 30 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta property="og:url" content="https://study.mihora.tech/assignments/cs306-assignment-2-fall-2026/" />
+    <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MIHORA VU Study Library — Virtual University past papers and midterm prep" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CS306 Programming Using Python Assignment 2 — Sample | MIHORA" />
+    <meta name="twitter:description" content="CS306 Programming Using Python Assignment 2 (Fall 2026, 20 marks, due 30 Dec 2026): many variants you can use — edit a little, then download." />
+    <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
+
+    <!-- Technical Webmaster & Indexing Directives -->
+    <meta name="theme-color" content="#001738" />
+    <!-- Theme init (dark mode): applies the saved/system theme before first
+         paint so there is no flash of the wrong theme. -->
+    <script>(function(){try{var k='mihora-theme';var s=null;try{s=localStorage.getItem(k)}catch(e){}var d=s==='dark';var el=document.documentElement;if(d){el.classList.add('dark')}else{el.classList.remove('dark')}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',d?'#070D1A':'#001738')}}catch(e){}})();</script>
+    <style>@media (width<=760px){.shell-nav-links{display:none!important}}html.dark #root>header.shell-header{background:#0a1328!important;border-color:#1e293b!important}html.dark .shell-header .shell-nav-links a{color:#9aa8bf!important}html.dark .shell-header .shell-nav-links a:first-child{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:first-child{color:#f1f5f9!important}html.dark .shell-header nav>a>span>span:first-child>span{color:#7aa7f0!important}html.dark .shell-header nav>a>span>span:last-child{color:#8b9ab2!important}html.dark .shell-header nav>span:last-child{color:#d5deeb!important;background:#0f1b2e!important;border-color:#24344d!important}html.dark .shell-header nav>span:last-child svg *{stroke:#d5deeb!important}html.dark #root>main>p:first-of-type{color:#7aa7f0!important}html.dark #root>main>h1{color:#f1f5f9!important}html.dark #root>main p[style*="color: #475569"]{color:#9aa8bf!important}html.dark #root>main a{color:#7aa7f0!important}html.dark #root>main h2 a{color:#f1f5f9!important}html.dark #root>main h3{color:#60a5fa!important}html.dark #root>main p strong{color:#e8eef7!important}html.dark #root>main [style*="background: #ffffff"]{background:#0f1b2e!important;border-color:#1e293b!important}html.dark #root>main section[style*="background: #f0fdf4"]{background:#0f1b2e!important;border-color:#10b98159!important}html.dark #root>main section[style*="background: #f0fdf4"] h2{color:#6ee7b7!important}html.dark #root>main section[style*="background: #f0fdf4"] p{color:#b9c5d8!important}html.dark #root>main section[style*="background: #f0fdf4"] div[style*="background: #dcfce7"]{color:#6ee7b7!important;background:#10b98129!important}html.dark #root>main section[style*="background: #f0fdf4"] a[style*="background: #16a34a"]{color:#fff!important}html.dark #root>main section[style*="background: #eff6ff"]{background:#0f1b2e!important;border-color:#3b82f659!important}html.dark #root>main section[style*="background: #eff6ff"] h2{color:#93c5fd!important}html.dark #root>main section[style*="background: #eff6ff"] ul{color:#b9c5d8!important}html.dark #root>main section h2{color:#f1f5f9!important}html.dark #root>footer p:last-child{color:#8b9ab2!important}</style>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="tdm-reservation" content="1" />
+    <meta name="tdm-policy" content="https://study.mihora.tech/humans.txt" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="google-site-verification" content="googlefb6d7fd888a3a4a2" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts, loaded non-blocking: the shell renders in system fonts
+         first, then swaps in the brand families (display=swap). The preload
+         keeps the request early without blocking first paint. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+    <!-- Comprehensive Schema.org Structured Data (JSON-LD) with FAQPage & Sitelinks Searchbox -->
+    
+    <script type="application/ld+json" id="mihora-route-jsonld">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://study.mihora.tech/#organization",
+      "name": "MIHORA VU Study",
+      "alternateName": [
+        "MIHORA VU",
+        "MIHORA VU Study Library"
+      ],
+      "url": "https://study.mihora.tech/",
+      "logo": "https://study.mihora.tech/logo.svg",
+      "description": "MIHORA VU Study is the Virtual University study platform by MIHORA, offering VU past papers, handouts, MCQs and assignment solution guides.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "US"
+      },
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "MIHORA",
+        "url": "https://mihora.tech/"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://study.mihora.tech/#website",
+      "url": "https://study.mihora.tech/",
+      "name": "MIHORA VU Study",
+      "alternateName": [
+        "MIHORA VU Study Library",
+        "MIHORA VU",
+        "VU Study Library",
+        "Virtual University Past Papers Library",
+        "VU Assignment Solution 2026 Portal"
+      ],
+      "description": "Comprehensive academic library for Virtual University containing 20,680 unique past papers, lecture handouts, and 2026 assignment solutions for all 455+ courses (28,328 catalog records).",
+      "publisher": {
+        "@id": "https://study.mihora.tech/#organization"
+      },
+      "inLanguage": "en-US",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://study.mihora.tech/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://study.mihora.tech/assignments/cs306-assignment-2-fall-2026/#webpage",
+      "url": "https://study.mihora.tech/assignments/cs306-assignment-2-fall-2026/",
+      "name": "CS306 Programming Using Python Assignment 2 — Sample | MIHORA",
+      "description": "CS306 Programming Using Python Assignment 2 (Fall 2026, 20 marks, due 30 Dec 2026): many variants you can use — edit a little, then download.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://study.mihora.tech/#website"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "[data-speakable=\"true\"]",
+          "h1"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://study.mihora.tech/assignments/cs306-assignment-2-fall-2026/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Library",
+          "item": "https://study.mihora.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Assignment Studios",
+          "item": "https://study.mihora.tech/assignments/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CS306 Assignment 2",
+          "item": "https://study.mihora.tech/assignments/cs306-assignment-2-fall-2026/"
+        }
+      ]
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://study.mihora.tech/assignments/cs306-assignment-2-fall-2026/#resource",
+      "name": "CS306 Programming Using Python Assignment 2 — Sample | MIHORA",
+      "description": "CS306 Programming Using Python Assignment 2 (Fall 2026, 20 marks, due 30 Dec 2026): many variants you can use — edit a little, then download.",
+      "learningResourceType": "Assignment Studio",
+      "teaches": "CS306 – Programming Using Python",
+      "isAccessibleForFree": true,
+      "inLanguage": "en-US",
+      "url": "https://study.mihora.tech/assignments/cs306-assignment-2-fall-2026/"
+    }
+  ]
+}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BuCnsFjS.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BCiCTKAo.js">
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BjLx7v8f.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-DfdKfK8T.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-B-U9hF-o.css">
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white min-h-screen">
+    <noscript>
+    <div style="max-width: 620px; margin: 48px auto; padding: 32px 24px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a;">
+      <p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: #d97706;">MIHORA VU &middot; STUDY LIBRARY</p>
+      <p style="margin: 16px 0 8px; font-size: 24px; font-weight: 800; color: #0b1526;">JavaScript is turned off</p>
+      <p style="margin: 0 auto 20px; font-size: 14px; line-height: 1.6; color: #475569; max-width: 480px;">This page needs JavaScript to load the MIHORA VU study library, and JavaScript is turned off in your browser. Turn it on and reload, or use one of the links below.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 2;">
+        <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/mcqs/" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/courses/" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+      </p>
+    </div>
+    </noscript>
+    <!-- Static pre-rendered semantic fallback for search engines (hydrated by React) -->
+    <div id="root"><main>
+      <div style="max-width:900px;margin:2rem auto;padding:0 1rem;font-family:sans-serif;">
+        <h1 style="font-size:2.1rem;font-weight:900;color:#0f172a;">CS306 Programming Using Python — Assignment 2 Studio (Fall 2026)</h1>
+        <p style="color:#475569;font-size:1.05rem;line-height:1.6;">SwiftMart order log and warehouse auditor: strings, lists, tuples and sets — complete .py solution in ZIP · 20 marks · Due 30 Dec 2026. Write your name and VU ID, tap any text in the preview to edit it in your own words, change the design with one tap, then download your file.</p>
+        <p style="background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:1rem;color:#9a3412;line-height:1.6;"><strong>Sample notice:</strong> Complete sample solution for learning. Many variants you can use — edit a little in your own words and code style, then submit the .zip file containing your .py file on the LMS. Identical submissions can receive zero marks.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Question Statement</h2>
+        
+        <p style="color:#334155;line-height:1.65;">SwiftMart E-Commerce Order Log &amp; Warehouse Fulfillment Auditor (20 marks). Develop a four-module Python program: clean and validate the raw multi-line order log (strings), process revenue adjustments (lists), lock finalized orders into immutable tuples, and reconcile ordered SKUs against Lahore and Islamabad warehouse stock (sets). Submit a .py file inside a ZIP or RAR archive. Deadline: 30 Dec 2026.</p>
+        
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">How Each Module Works</h2>
+        
+        <div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;margin:0.75rem 0;"><thead><tr><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">Module</th><th style="text-align:left;padding:0.5rem;border:1px solid #e2e8f0;background:#f8fafc;">What it does</th></tr></thead><tbody><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">1. Strings</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">splitlines, count, strip/lstrip/rstrip, replace Rs. with PKR, skip CANCELLED, parse 7 fields, case conversion, find + slicing, partition, isalpha/isdigit/isalnum validation, aligned table</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">2. Lists</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">copy backup, loyalty deduction, insert/extend/remove/pop/del walk-ins, comprehensions, sort descending, top two, revenue totals</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">3. Tuples</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">pack 6-element records, indexing/slicing, unpacking, status update via list conversion, tuple addition and multiplication, count/index, sequence consistency</td></tr><tr><td style="padding:0.5rem;border:1px solid #e2e8f0;">4. Sets</td><td style="padding:0.5rem;border:1px solid #e2e8f0;">empty set, add/update/remove/discard/pop, union/intersection/difference/symmetric difference, subset/superset/disjoint, backorder detection</td></tr></tbody></table></div><p style="color:#334155;line-height:1.65;">Run the program yourself in VS Code and compare your output with the expected output below before submitting.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">2. Complete Python Code (.py file)</h2>
+        
+        <pre style="overflow-x:auto;background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:12px;font-size:0.85rem;line-height:1.55;">raw_log = &quot;***ord-101 |  ali raza  | SKU201 | 2 | Rs.2500 | ali@swift.pk | EXPRESS***\n&quot; \
+          &quot;ord-102 | sara ahmed | SKU205 | 1 | Rs.8000 | sara@swift.pk | STANDARD\n&quot; \
+          &quot;ord-103 | usman tariq | SKU201 | 3 | Rs.2500 | usman@swift.pk | EXPRESS\n&quot; \
+          &quot;ord-104 | HINA MALIK | SKU209 | 1 | Rs.6200 | hina@swift.pk | CANCELLED\n&quot; \
+          &quot;ord-105 | bilal khan | SKU210 | 2 | Rs.3500 | bilal@swift.pk | STANDARD&quot;
+
+print(&quot;=&quot; * 74)
+print(&quot;SWIFTMART ORDER LOG &amp; WAREHOUSE AUDITOR&quot;.center(74))
+print(&quot;\tLog Source: \&quot;C:\\SwiftMart\\Logs\\daily_batch.txt\&quot;&quot;)
+print(&quot;=&quot; * 74)
+lines = raw_log.splitlines()
+print(&quot;Total Raw Log Lines     :&quot;, len(lines))
+print(&quot;Express Priority Orders :&quot;, raw_log.count(&quot;EXPRESS&quot;))
+print()
+print(&quot;Order ID&quot;.ljust(10) + &quot;Customer&quot;.ljust(15) + &quot;SKU&quot;.ljust(9) + &quot;Domain&quot;.ljust(12) + &quot;Priority&quot;.ljust(13) + &quot;Total (PKR)&quot;.rjust(11))
+print(&quot;-&quot; * 70)
+
+active_order_ids = []
+line_totals = []
+order_tuples = []
+ordered_skus = []
+
+for line in lines:
+    cleaned = line.strip().lstrip(&quot;*&quot;).rstrip(&quot;*&quot;).strip()
+    cleaned = cleaned.replace(&quot;Rs.&quot;, &quot;PKR &quot;)
+    if &quot;CANCELLED&quot; in cleaned or &quot;@&quot; not in cleaned:
+        continue
+    fields = [f.strip() for f in cleaned.split(&quot;|&quot;)]
+    order_id = fields[0].upper()
+    customer_name = fields[1].title()
+    sku = fields[2].upper()
+    qty_text = fields[3]
+    price_field = fields[4]
+    email = fields[5].lower()
+    priority = fields[6].lower().capitalize()
+    pos = price_field.find(&quot;PKR &quot;)
+    price_text = price_field[pos + 4:]
+    user, at, domain = email.partition(&quot;@&quot;)
+    prefix = order_id[0:3]
+    suffix = order_id[4:7]
+    valid = (prefix.isalpha() and suffix.isdigit() and sku.isalnum()
+             and qty_text.isdigit() and price_text.isdigit()
+             and len(order_id) == 7 and ord(order_id[0]) == 79 and max(prefix) == &#39;R&#39;)
+    if not valid:
+        continue
+    qty = int(qty_text)
+    unit_price = float(price_text)
+    total = qty * unit_price
+    print(order_id.ljust(10) + customer_name.ljust(15) + sku.ljust(9) + domain.ljust(12)
+          + priority.ljust(13) + f&quot;{total:,.2f}&quot;.rjust(11))
+    active_order_ids.append(order_id)
+    line_totals.append(total)
+    ordered_skus.append(sku)
+    order_tuples.append((order_id, customer_name, sku, qty, total, fields[6].upper()))
+
+print()
+print(&quot;Processed Active Order IDs (sep.join): &quot; + &quot;, &quot;.join(active_order_ids))
+print(&quot;Audit Tag&quot;, &quot;VALIDATED&quot;, f&quot;Count={len(active_order_ids)}&quot;, sep=&quot; | &quot;)
+
+print()
+print(&quot;=&quot; * 74)
+print(&quot;MODULE 2: ORDER QUEUE PROCESSING &amp; LIST ANALYTICS&quot;.center(74))
+print(&quot;=&quot; * 74)
+backup_totals = line_totals.copy()
+print(f&quot;First Order Total (Index 0) Before Adjustment : PKR {line_totals[0]:,.2f}&quot;)
+print(f&quot;Last Order Total (Index -1)                   : PKR {line_totals[-1]:,.2f}&quot;)
+line_totals[0] = line_totals[0] - 500.0
+line_totals.insert(1, 4500.0)
+line_totals.extend([1200.0, 999.0])
+line_totals.remove(999.0)
+popped_order = line_totals.pop()
+del line_totals[1]
+print(f&quot;Popped Counter Order Amount                   : PKR {popped_order:,.2f}&quot;)
+high_value_orders = [amount for amount in line_totals if amount &gt;= 6000.0]
+with_platform_fee = [round(amount * 1.05, 2) for amount in line_totals]
+sorted_totals = line_totals.copy()
+sorted_totals.sort(reverse=True)
+top_two = sorted_totals[:2]
+print(&quot;Original Backup Totals (Unchanged via .copy()):&quot;, backup_totals)
+print(&quot;Adjusted Active Totals List                   :&quot;, line_totals)
+print(&quot;High-Value Orders (&gt;= 6,000 PKR)              :&quot;, high_value_orders)
+print(&quot;Top 2 Highest Orders (Sorted &amp; Sliced)        :&quot;, top_two)
+print(f&quot;Total Adjusted Revenue (Active Orders)        : PKR {sum(line_totals):,.2f}&quot;)
+print(f&quot;Total Revenue (With 5% Platform Fee)          : PKR {sum(with_platform_fee):,.2f}&quot;)
+
+print()
+print(&quot;=&quot; * 74)
+print(&quot;MODULE 3: IMMUTABLE TUPLE RECORDS &amp; SEQUENCE CONSISTENCY&quot;.center(74))
+print(&quot;=&quot; * 74)
+first_record = order_tuples[0]
+print(&quot;First Tuple Record          :&quot;, first_record)
+print(f&quot;Tuple Indexing [0] &amp; [-1]   : ID={first_record[0]}, Status={first_record[-1]}&quot;)
+print(&quot;Tuple Slicing [0:3]         :&quot;, first_record[0:3])
+oid, cname, csku, cqty, camt, cstat = first_record
+print(f&quot;Unpacked Record             : {cname} bought {cqty}x {csku} (PKR {camt:,.2f})&quot;)
+temp = list(order_tuples[0])
+temp[5] = &quot;DISPATCHED&quot;
+order_tuples[0] = tuple(temp)
+print(&quot;Updated First Tuple Status  :&quot;, order_tuples[0])
+statuses_batch_a = tuple(record[5] for record in order_tuples)
+default_pending = (&quot;PENDING&quot;,) * 2
+all_statuses = statuses_batch_a + default_pending
+print(&quot;Combined Status Tuple       :&quot;, all_statuses)
+print(&quot;Count of &#39;STANDARD&#39;         :&quot;, all_statuses.count(&quot;STANDARD&quot;))
+print(&quot;First Index of &#39;EXPRESS&#39;    :&quot;, all_statuses.index(&quot;EXPRESS&quot;))
+print()
+print(&quot;Python Consistency Check (len, [-1], [:2]):&quot;)
+s = active_order_ids[0]
+print(f&quot;  String -&gt; len={len(s)}, last=&#39;{s[-1]}&#39;, slice[:2]=&#39;{s[:2]}&#39;&quot;)
+print(f&quot;  List   -&gt; len={len(active_order_ids)}, last=&#39;{active_order_ids[-1]}&#39;, slice[:2]={active_order_ids[:2]}&quot;)
+print(f&quot;  Tuple  -&gt; len={len(first_record)}, last=&#39;{first_record[-1]}&#39;, slice[:2]={first_record[:2]}&quot;)
+
+print()
+print(&quot;=&quot; * 74)
+print(&quot;MODULE 4: MULTI-WAREHOUSE RECONCILIATION &amp; POWER OF SETS&quot;.center(74))
+print(&quot;=&quot; * 74)
+discontinued_skus = set()
+lahore_hub = {&quot;SKU201&quot;, &quot;SKU202&quot;, &quot;SKU203&quot;, &quot;SKU201&quot;}
+islamabad_hub = {&quot;SKU202&quot;, &quot;SKU204&quot;, &quot;SKU205&quot;}
+lahore_hub.add(&quot;SKU206&quot;)
+islamabad_hub.update([&quot;SKU207&quot;, &quot;SKU208&quot;])
+discontinued_skus.add(&quot;SKU208&quot;)
+lahore_hub.remove(&quot;SKU203&quot;)
+islamabad_hub.discard(&quot;SKU999&quot;)
+islamabad_hub.discard(&quot;SKU208&quot;)
+promo = {&quot;PROMO10&quot;}
+print(&quot;Popped Promo Code           :&quot;, promo.pop())
+unique_ordered_skus = set(ordered_skus)
+union_stock = lahore_hub | islamabad_hub
+print(&quot;Lahore Hub Stock            :&quot;, sorted(lahore_hub))
+print(&quot;Islamabad Hub Stock         :&quot;, sorted(islamabad_hub))
+print(&quot;Unique Ordered SKUs (Set)   :&quot;, sorted(unique_ordered_skus))
+print(&quot;Network Union (All Stock)   :&quot;, sorted(union_stock))
+print(&quot;Dual-Hub Intersection       :&quot;, sorted(lahore_hub &amp; islamabad_hub))
+print(&quot;Lahore-Only Difference      :&quot;, sorted(lahore_hub - islamabad_hub))
+print(&quot;Single-Hub Exclusive (^)    :&quot;, sorted(lahore_hub ^ islamabad_hub))
+lahore_copy = lahore_hub.copy()
+fulfillable = unique_ordered_skus.issubset(union_stock)
+print(f&quot;All Orders Fulfillable?     : {fulfillable} (Superset: {union_stock.issuperset(unique_ordered_skus)})&quot;)
+print(&quot;Free of Discontinued SKUs?  :&quot;, unique_ordered_skus.isdisjoint(discontinued_skus))
+backorder_needed = unique_ordered_skus - (lahore_hub | islamabad_hub)
+print(&quot;Missing SKUs (Backorder)    :&quot;, backorder_needed)
+print()
+print(&quot;Iterating Over Unique Ordered SKUs for Dispatch Check:&quot;)
+for item in sorted(unique_ordered_skus):
+    status = &quot;IN STOCK&quot; if item in union_stock else &quot;BACKORDER REQUIRED&quot;
+    print(f&quot;  * {item} -&gt; {status}&quot;)
+print()
+print(&quot;=&quot; * 74)
+print(&quot;AUDIT COMPLETE - THANK YOU FOR USING SWIFTMART AUDITOR&quot;.center(74))
+print(&quot;=&quot; * 74)
+</pre>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">3. Expected Output</h2>
+        
+        <pre style="overflow-x:auto;background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:12px;font-size:0.85rem;line-height:1.55;">==========================================================================
+                 SWIFTMART ORDER LOG &amp; WAREHOUSE AUDITOR                  
+	Log Source: &quot;C:\SwiftMart\Logs\daily_batch.txt&quot;
+==========================================================================
+Total Raw Log Lines     : 5
+Express Priority Orders : 2
+
+Order ID  Customer       SKU      Domain      Priority     Total (PKR)
+----------------------------------------------------------------------
+ORD-101   Ali Raza       SKU201   swift.pk    Express         5,000.00
+ORD-102   Sara Ahmed     SKU205   swift.pk    Standard        8,000.00
+ORD-103   Usman Tariq    SKU201   swift.pk    Express         7,500.00
+ORD-105   Bilal Khan     SKU210   swift.pk    Standard        7,000.00
+
+Processed Active Order IDs (sep.join): ORD-101, ORD-102, ORD-103, ORD-105
+Audit Tag | VALIDATED | Count=4
+
+==========================================================================
+            MODULE 2: ORDER QUEUE PROCESSING &amp; LIST ANALYTICS             
+==========================================================================
+First Order Total (Index 0) Before Adjustment : PKR 5,000.00
+Last Order Total (Index -1)                   : PKR 7,000.00
+Popped Counter Order Amount                   : PKR 1,200.00
+Original Backup Totals (Unchanged via .copy()): [5000.0, 8000.0, 7500.0, 7000.0]
+Adjusted Active Totals List                   : [4500.0, 8000.0, 7500.0, 7000.0]
+High-Value Orders (&gt;= 6,000 PKR)              : [8000.0, 7500.0, 7000.0]
+Top 2 Highest Orders (Sorted &amp; Sliced)        : [8000.0, 7500.0]
+Total Adjusted Revenue (Active Orders)        : PKR 27,000.00
+Total Revenue (With 5% Platform Fee)          : PKR 28,350.00
+
+==========================================================================
+         MODULE 3: IMMUTABLE TUPLE RECORDS &amp; SEQUENCE CONSISTENCY         
+==========================================================================
+First Tuple Record          : (&#39;ORD-101&#39;, &#39;Ali Raza&#39;, &#39;SKU201&#39;, 2, 5000.0, &#39;EXPRESS&#39;)
+Tuple Indexing [0] &amp; [-1]   : ID=ORD-101, Status=EXPRESS
+Tuple Slicing [0:3]         : (&#39;ORD-101&#39;, &#39;Ali Raza&#39;, &#39;SKU201&#39;)
+Unpacked Record             : Ali Raza bought 2x SKU201 (PKR 5,000.00)
+Updated First Tuple Status  : (&#39;ORD-101&#39;, &#39;Ali Raza&#39;, &#39;SKU201&#39;, 2, 5000.0, &#39;DISPATCHED&#39;)
+Combined Status Tuple       : (&#39;DISPATCHED&#39;, &#39;STANDARD&#39;, &#39;EXPRESS&#39;, &#39;STANDARD&#39;, &#39;PENDING&#39;, &#39;PENDING&#39;)
+Count of &#39;STANDARD&#39;         : 2
+First Index of &#39;EXPRESS&#39;    : 2
+
+Python Consistency Check (len, [-1], [:2]):
+  String -&gt; len=7, last=&#39;1&#39;, slice[:2]=&#39;OR&#39;
+  List   -&gt; len=4, last=&#39;ORD-105&#39;, slice[:2]=[&#39;ORD-101&#39;, &#39;ORD-102&#39;]
+  Tuple  -&gt; len=6, last=&#39;EXPRESS&#39;, slice[:2]=(&#39;ORD-101&#39;, &#39;Ali Raza&#39;)
+
+==========================================================================
+         MODULE 4: MULTI-WAREHOUSE RECONCILIATION &amp; POWER OF SETS         
+==========================================================================
+Popped Promo Code           : PROMO10
+Lahore Hub Stock            : [&#39;SKU201&#39;, &#39;SKU202&#39;, &#39;SKU206&#39;]
+Islamabad Hub Stock         : [&#39;SKU202&#39;, &#39;SKU204&#39;, &#39;SKU205&#39;, &#39;SKU207&#39;]
+Unique Ordered SKUs (Set)   : [&#39;SKU201&#39;, &#39;SKU205&#39;, &#39;SKU210&#39;]
+Network Union (All Stock)   : [&#39;SKU201&#39;, &#39;SKU202&#39;, &#39;SKU204&#39;, &#39;SKU205&#39;, &#39;SKU206&#39;, &#39;SKU207&#39;]
+Dual-Hub Intersection       : [&#39;SKU202&#39;]
+Lahore-Only Difference      : [&#39;SKU201&#39;, &#39;SKU206&#39;]
+Single-Hub Exclusive (^)    : [&#39;SKU201&#39;, &#39;SKU204&#39;, &#39;SKU205&#39;, &#39;SKU206&#39;, &#39;SKU207&#39;]
+All Orders Fulfillable?     : False (Superset: False)
+Free of Discontinued SKUs?  : True
+Missing SKUs (Backorder)    : {&#39;SKU210&#39;}
+
+Iterating Over Unique Ordered SKUs for Dispatch Check:
+  * SKU201 -&gt; IN STOCK
+  * SKU205 -&gt; IN STOCK
+  * SKU210 -&gt; BACKORDER REQUIRED
+
+==========================================================================
+          AUDIT COMPLETE - THANK YOU FOR USING SWIFTMART AUDITOR          
+==========================================================================</pre><p style="color:#334155;line-height:1.65;">SKU210 is not in either warehouse hub, so it correctly shows as BACKORDER REQUIRED.</p>
+        
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;margin-top:2rem;">Before you submit</h2>
+        <ul style="color:#334155;line-height:1.65;"><li>Run the .py file yourself and match the expected output</li><li>Submit the .zip containing only your .py file</li><li>Do not submit doc, pdf or images — zero marks</li><li>Submit at least one day before 30 Dec 2026</li></ul>
+        <p style="line-height:2;"><a href="/assignments/" style="color:#1d4ed8;font-weight:700;">All Assignment Studios</a> · <a href="/courses/cs306/" style="color:#1d4ed8;font-weight:700;">CS306 Course Page</a> · <a href="/mcqs/cs306-midterm" style="color:#1d4ed8;font-weight:700;">CS306 Demo Exam</a> · <a href="/midterm-reviews/cs306/" style="color:#1d4ed8;font-weight:700;">CS306 Midterm Reviews</a> · <a href="/study-guide/CS306/" style="color:#1d4ed8;font-weight:700;">CS306 Study Guide</a></p>
+      </div></main></div>
+
+    <!-- Client-side SPA Application Mount -->
+  </body>
+</html>

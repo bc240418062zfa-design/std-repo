@@ -10,7 +10,7 @@
 - [VU Demo Exam](https://study.mihora.tech/mcqs/): Timed 28-question demo exam in the real VUTES screens, sampled from Midterm and Finalterm subject MCQ packs, with results review and dashboard.
 - [Subjective Fast-Learning Studio](https://study.mihora.tech/subjective/): Structured 2, 3, and 5-mark subjective preparation with 10-second memory hooks, examiner rubrics, cram sheets, and all 455 subject hubs.
 - [Solved Past Papers Hub](https://study.mihora.tech/past-papers/): Curated Moaaz, Waqar Siddhu, and student exam memory archives.
-- [Assignment Studios — Fall 2026 Assignment 2](https://study.mihora.tech/assignments/): Guided studios for 22 subjects (CS304, CS407, CS502, CS508, CS601, CS614, CS627, CS205, CS301, CS304P, CS403, CS403P, CS406, CS202, PAK522, CS504, CS521, CS605, CS615, CS625, CS636, ZOO513P) — understand the question, customize your own variant, export your document.
+- [Assignment Studios — Fall 2026 Assignment 2](https://study.mihora.tech/assignments/): Guided studios for 23 subjects (CS304, CS407, CS502, CS508, CS601, CS614, CS627, CS205, CS301, CS304P, CS403, CS403P, CS406, CS202, CS306, PAK522, CS504, CS521, CS605, CS615, CS625, CS636, ZOO513P) — understand the question, customize your own variant, export your document.
 
 ## Midterm & Finalterm Prep 2026 — 975 Solved Question Banks (173,966 Questions)
 - [Prep Hub](https://study.mihora.tech/prep-hub/): 975 verified packs across 382 courses — 107,918 solved Midterm MCQs and 53,172 solved Finalterm MCQs with verified answer keys and 12,876 solved Subjective Q&As with model answers, readable in full directly on-page, free, no login.
@@ -55,13 +55,13 @@
 
 ## Optional Deep Context
 - [Full Catalog Dossier (llms-full.txt)](https://study.mihora.tech/llms-full.txt): Complete list of demo-exam subjects, Subjective Fast-Learning sets, all 975 Midterm & Finalterm Prep packs, and top accredited VU courses.
-- [XML Sitemap](https://study.mihora.tech/sitemap.xml): Full index of 31,965 canonical routes.
+- [XML Sitemap](https://study.mihora.tech/sitemap.xml): Full index of 31,966 canonical routes.
 - [Midterm Prep 2026 Sitemap](https://study.mihora.tech/sitemap-midterm.xml): Complete index of 975 full-text Objective MCQs and Solved Subjective Midterm Prep pages.
 - [Documents XML Sitemap](https://study.mihora.tech/sitemap-docs.xml): Complete index of 28,328 dedicated /doc/<slug> document reader & download pages.
 
 ---
 
-## Assignment Studios — Fall 2026 Assignment 2 (22 Studios)
+## Assignment Studios — Fall 2026 Assignment 2 (23 Studios)
 - [CS304 – Object Oriented Programming Assignment 2 Studio](https://study.mihora.tech/assignments/cs304-assignment-2-fall-2026/)
 - [CS407 – Routing and Switching Assignment 2 Studio](https://study.mihora.tech/assignments/cs407-assignment-2-fall-2026/)
 - [CS502 – Design and Analysis of Algorithms Assignment 2 Studio](https://study.mihora.tech/assignments/cs502-assignment-2-fall-2026/)
@@ -76,6 +76,7 @@
 - [CS403P – Database Management System (Practical) Assignment 2 Studio](https://study.mihora.tech/assignments/cs403p-assignment-2-fall-2026/)
 - [CS406 – Web Based Database Applications Assignment 2 Studio](https://study.mihora.tech/assignments/cs406-assignment-2-fall-2026/)
 - [CS202 – Fundamentals of Front End Development Assignment 2 Studio](https://study.mihora.tech/assignments/cs202-assignment-2-fall-2026/)
+- [CS306 – Programming Using Python Assignment 2 Studio](https://study.mihora.tech/assignments/cs306-assignment-2-fall-2026/)
 - [PAK522 – Ideology and Constitution of Pakistan Assignment 2 Studio](https://study.mihora.tech/assignments/pak522-assignment-2-fall-2026/)
 - [CS504 – Software Engineering-I Assignment 2 Studio](https://study.mihora.tech/assignments/cs504-assignment-2-fall-2026/)
 - [CS521 – Web Systems and Technologies Assignment 2 Studio](https://study.mihora.tech/assignments/cs521-assignment-2-fall-2026/)
