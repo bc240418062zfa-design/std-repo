@@ -493,9 +493,9 @@ export const VUGPACalculatorPage: React.FC<VUGPACalculatorPageProps> = ({ onSele
       {/* Next steps */}
       <nav aria-label="Next steps" className="flex flex-wrap items-center gap-2">
         <span className="text-xs font-bold text-slate-500 uppercase tracking-wider mr-1">Next steps:</span>
-        <a href="/handbook" className="inline-flex items-center px-4 min-h-[44px] rounded-xl bg-white border border-[#DDD6C8] hover:border-blue-700 text-slate-800 text-xs font-bold transition-colors">VU Student Handbook</a>
-        <a href="/simulator" className="inline-flex items-center px-4 min-h-[44px] rounded-xl bg-white border border-[#DDD6C8] hover:border-blue-700 text-slate-800 text-xs font-bold transition-colors">Passing Simulator</a>
-        <a href="/courses" className="inline-flex items-center px-4 min-h-[44px] rounded-xl bg-white border border-[#DDD6C8] hover:border-blue-700 text-slate-800 text-xs font-bold transition-colors">All Courses</a>
+        <a href="/handbook/" className="inline-flex items-center px-4 min-h-[44px] rounded-xl bg-white border border-[#DDD6C8] hover:border-blue-700 text-slate-800 text-xs font-bold transition-colors">VU Student Handbook</a>
+        <a href="/simulator/" className="inline-flex items-center px-4 min-h-[44px] rounded-xl bg-white border border-[#DDD6C8] hover:border-blue-700 text-slate-800 text-xs font-bold transition-colors">Passing Simulator</a>
+        <a href="/courses/" className="inline-flex items-center px-4 min-h-[44px] rounded-xl bg-white border border-[#DDD6C8] hover:border-blue-700 text-slate-800 text-xs font-bold transition-colors">All Courses</a>
       </nav>
     </div>
   );

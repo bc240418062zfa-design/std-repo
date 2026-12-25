@@ -531,7 +531,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
         <div className="relative z-10 space-y-4 sm:space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <a
-              href="/prep-hub"
+              href="/prep-hub/"
               onClick={(e) => {
                 e.preventDefault();
                 onOpenMidtermHub();
@@ -615,7 +615,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
             </button>
 
             <a
-              href={`/courses/${entry.courseCode.toLowerCase()}`}
+              href={`/courses/${entry.courseCode.toLowerCase()}/`}
               onClick={(e) => {
                 e.preventDefault();
                 onSelectCourse(entry.courseCode);
@@ -664,7 +664,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
               ) : (
                 <a
                   key={pack.filename}
-                  href={`/midterm-prep/${pack.filename}`}
+                  href={`/midterm-prep/${pack.filename}/`}
                   onClick={(e) => {
                     e.preventDefault();
                     onOpenMidtermDoc(pack.filename);
@@ -1334,7 +1334,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                 {neighborEntries.map((n) => (
                   <a
                     key={n.filename}
-                    href={`/midterm-prep/${n.filename}`}
+                    href={`/midterm-prep/${n.filename}/`}
                     onClick={(e) => {
                       e.preventDefault();
                       onOpenMidtermDoc(n.filename);
@@ -1370,7 +1370,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
                 {pastPaperLinks.map((doc) => (
                   <a
                     key={doc.slug}
-                    href={`/doc/${doc.slug}`}
+                    href={`/doc/${doc.slug}/`}
                     className="group p-4 rounded-xl bg-white border border-slate-200 hover:border-blue-400 transition-colors flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0">
@@ -1387,7 +1387,7 @@ export const MidtermDocPage: React.FC<MidtermDocPageProps> = ({
               </div>
               <div className="pt-1">
                 <a
-                  href={`/courses/${entry.courseCode.toLowerCase()}`}
+                  href={`/courses/${entry.courseCode.toLowerCase()}/`}
                   onClick={(e) => {
                     e.preventDefault();
                     onSelectCourse(entry.courseCode);

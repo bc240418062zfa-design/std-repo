@@ -138,7 +138,7 @@ export const CoursesBrowser: React.FC<CoursesBrowserProps> = ({
                 filteredCourses.map((c) => (
                   <motion.a
                     key={c.code}
-                    href={`/courses/${c.code.toLowerCase()}`}
+                    href={`/courses/${c.code.toLowerCase()}/`}
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.98 }}
                     transition={{ duration: 0.16, ease: EASE_OUT_EXPO }}

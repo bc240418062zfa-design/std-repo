@@ -505,6 +505,10 @@ export function syncRouteSeo({
       { name: 'About MIHORA', item: `${BASE_URL}/about` },
       { name: 'Disclaimer', item: `${BASE_URL}/disclaimer` }
     );
+  } else if (page === 'api-dashboard') {
+    title = 'MIHORA MCQ API Dashboard — Sign In | MIHORA VU Study';
+    desc = 'Sign in to your MIHORA MCQ API account to view usage, regenerate or revoke your free API key.';
+    canonicalPath = '/api/dashboard';
   } else if (page === 'not-found') {
     title = 'Page Not Found | MIHORA VU';
     desc = `This page does not exist on MIHORA VU. Search ${UNIQUE_RESOURCES_FALLBACK.toLocaleString()} unique Virtual University past papers, midterm MCQs and solved subjective questions, or go back to the study library homepage.`;
@@ -513,7 +517,7 @@ export function syncRouteSeo({
   }
 
   // 404 pages must never be indexed; every other page stays indexable.
-  const robots = page === 'not-found' ? 'noindex, nofollow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
+  const robots = page === 'not-found' ? 'noindex, nofollow' : page === 'api-dashboard' ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
 
   // Served URLs redirect to the trailing-slash form (GitHub Pages
   // directory index), so the canonical must match that final form.

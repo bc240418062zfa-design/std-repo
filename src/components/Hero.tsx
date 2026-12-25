@@ -283,7 +283,7 @@ export const Hero: React.FC<HeroProps> = ({
             className="flex flex-wrap justify-center gap-2"
           >
             <a
-              href="/mcqs"
+              href="/mcqs/"
               className="group inline-flex min-h-[44px] flex-wrap items-center justify-center gap-x-2 gap-y-0.5 rounded-2xl border border-white/15 bg-white/5 px-4 py-2.5 text-center text-xs text-slate-200 backdrop-blur-sm transition-colors hover:bg-amber-400/10 sm:rounded-full sm:text-sm"
             >
               <span className="h-2 w-2 shrink-0 rounded-full bg-amber-400" aria-hidden="true" />
@@ -590,7 +590,7 @@ export const Hero: React.FC<HeroProps> = ({
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
               {onOpenMcqs && (
                 <SpotlightCard
-                  href="/mcqs"
+                  href="/mcqs/"
                   onClick={onOpenMcqs}
                   spotlightColor="rgba(56, 189, 248, 0.16)"
                   className="group glass-panel-dark rounded-3xl p-4 sm:p-7 text-left transition-colors hover:border-sky-400/60 cursor-pointer flex flex-col justify-between min-h-[140px] sm:min-h-[200px]"
@@ -625,7 +625,7 @@ export const Hero: React.FC<HeroProps> = ({
 
               {onOpenSubjective && (
                 <SpotlightCard
-                  href="/subjective"
+                  href="/subjective/"
                   onClick={onOpenSubjective}
                   spotlightColor="rgba(217, 119, 6, 0.18)"
                   className="group glass-panel-dark rounded-3xl p-4 sm:p-7 text-left transition-colors hover:border-amber-400/60 cursor-pointer flex flex-col justify-between min-h-[140px] sm:min-h-[200px]"
@@ -663,7 +663,7 @@ export const Hero: React.FC<HeroProps> = ({
             <div className="lg:col-span-5 flex flex-col justify-between gap-4">
               {onOpenCurrentReviews && (
                 <SpotlightCard
-                  href="/midterm-reviews"
+                  href="/midterm-reviews/"
                   onClick={onOpenCurrentReviews}
                   spotlightColor="rgba(56, 189, 248, 0.14)"
                   className="group glass-panel-dark rounded-3xl p-4 sm:p-6 text-left transition-colors hover:border-sky-400/55 cursor-pointer flex items-center justify-between gap-4 flex-1 min-h-[96px] lg:min-h-0"
@@ -690,7 +690,7 @@ export const Hero: React.FC<HeroProps> = ({
 
               {onOpenSimulator && (
                 <SpotlightCard
-                  href="/simulator"
+                  href="/simulator/"
                   onClick={onOpenSimulator}
                   spotlightColor="rgba(56, 189, 248, 0.14)"
                   className="group glass-panel-dark rounded-3xl p-4 sm:p-6 text-left transition-colors hover:border-sky-400/55 cursor-pointer flex items-center justify-between gap-4 flex-1 min-h-[96px] lg:min-h-0"

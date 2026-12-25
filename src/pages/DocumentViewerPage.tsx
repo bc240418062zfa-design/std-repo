@@ -467,7 +467,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-300">
               {renderFormatIcon(format)}
               <a
-                href={`/courses/${resource.course.toLowerCase()}`}
+                href={`/courses/${resource.course.toLowerCase()}/`}
                 onClick={(e) => {
                   e.preventDefault();
                   onSelectCourse(resource.course);
@@ -790,7 +790,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
             </h2>
             <div className="space-y-2">
               <a
-                href={`/courses/${resource.course.toLowerCase()}`}
+                href={`/courses/${resource.course.toLowerCase()}/`}
                 onClick={(e) => {
                   e.preventDefault();
                   onSelectCourse(resource.course);
@@ -860,7 +860,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
               </a>
 
               <a
-                href="/simulator"
+                href="/simulator/"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('simulator');
@@ -1100,7 +1100,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
               </p>
             </div>
             <a
-              href={`/courses/${resource.course.toLowerCase()}`}
+              href={`/courses/${resource.course.toLowerCase()}/`}
               onClick={(e) => {
                 e.preventDefault();
                 onSelectCourse(resource.course);
@@ -1116,7 +1116,7 @@ export const DocumentViewerPage: React.FC<DocumentViewerPageProps> = ({
             {relatedEntries.map((entry) => (
               <a
                 key={entry.resource.rlh}
-                href={`/doc/${entry.slug}`}
+                href={`/doc/${entry.slug}/`}
                 onClick={(e) => {
                   if (!e.metaKey && !e.ctrlKey && !e.shiftKey) {
                     e.preventDefault();

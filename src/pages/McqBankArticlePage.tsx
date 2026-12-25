@@ -28,14 +28,14 @@ export function McqBankArticlePage() {
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         <a
-          href="/mcqs"
+          href="/mcqs/"
           className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-700 to-indigo-600 px-6 py-3.5 text-base font-extrabold text-white shadow-lg shadow-blue-600/20 transition hover:brightness-110"
         >
           <ListChecks className="h-5 w-5" /> Start the Demo Exam
           <ArrowRight className="h-5 w-5" />
         </a>
         <a
-          href="/prep-hub"
+          href="/prep-hub/"
           className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-base font-extrabold text-slate-800 transition hover:border-blue-400 hover:text-blue-700"
         >
           <BookOpen className="h-5 w-5" /> Solved Packs — Prep Hub
@@ -105,12 +105,12 @@ export function McqBankArticlePage() {
         <h2 className="text-xl font-black text-slate-950">Keep going — the rest of your preparation</h2>
         <div className="mt-4 flex flex-wrap gap-2">
           {[
-            { href: '/mcqs', label: 'Demo Exam — all 435 subjects' },
-            { href: '/prep-hub', label: 'Prep Hub — 975 solved packs' },
-            { href: '/midterm-reviews', label: 'Current Midterm Reviews' },
-            { href: '/handbook', label: 'VU Student Handbook' },
-            { href: '/student-offers', label: 'Student Offers & Discounts' },
-            { href: '/subjective', label: 'Subjective Fast-Learning' },
+            { href: '/mcqs/', label: 'Demo Exam — all 435 subjects' },
+            { href: '/prep-hub/', label: 'Prep Hub — 975 solved packs' },
+            { href: '/midterm-reviews/', label: 'Current Midterm Reviews' },
+            { href: '/handbook/', label: 'VU Student Handbook' },
+            { href: '/student-offers/', label: 'Student Offers & Discounts' },
+            { href: '/subjective/', label: 'Subjective Fast-Learning' },
           ].map((l) => (
             <a
               key={l.href}
@@ -139,7 +139,7 @@ export function McqBankArticlePage() {
 
       <div className="mt-12 text-center">
         <a
-          href="/mcqs"
+          href="/mcqs/"
           className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-700 to-indigo-600 px-8 py-4 text-lg font-extrabold text-white shadow-lg shadow-blue-600/20 transition hover:brightness-110"
         >
           Practice MCQs Now — Free <ArrowRight className="h-5 w-5" />

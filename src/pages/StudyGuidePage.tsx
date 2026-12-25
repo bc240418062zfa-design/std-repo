@@ -269,7 +269,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
         </span>
         {mcqsPack && (
           <a
-            href={`/midterm-prep/${mcqsPack.filename}`}
+            href={`/midterm-prep/${mcqsPack.filename}/`}
             title={mcqsPack.filename}
             onClick={(e) => { e.preventDefault(); onOpenMidtermDoc(mcqsPack.filename); }}
             className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full border border-blue-300 bg-blue-50 max-w-full text-blue-800 text-xs font-bold hover:bg-blue-100 transition-colors"
@@ -280,7 +280,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
         )}
         {subjPack && (
           <a
-            href={`/midterm-prep/${subjPack.filename}`}
+            href={`/midterm-prep/${subjPack.filename}/`}
             title={subjPack.filename}
             onClick={(e) => { e.preventDefault(); onOpenMidtermDoc(subjPack.filename); }}
             className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full border border-amber-300 bg-amber-50 max-w-full text-amber-900 text-xs font-bold hover:bg-amber-100 transition-colors"
@@ -291,7 +291,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
         )}
         {finaltermPack && (
           <a
-            href={`/midterm-prep/${finaltermPack.filename}`}
+            href={`/midterm-prep/${finaltermPack.filename}/`}
             title={finaltermPack.filename}
             onClick={(e) => { e.preventDefault(); onOpenMidtermDoc(finaltermPack.filename); }}
             className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full border border-emerald-300 bg-emerald-50 max-w-full text-emerald-800 text-xs font-bold hover:bg-emerald-100 transition-colors"
@@ -301,7 +301,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
           </a>
         )}
         <a
-          href="/mcqs"
+          href="/mcqs/"
           className="inline-flex max-w-full items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full border border-slate-300 bg-white text-slate-800 text-xs font-bold hover:bg-slate-50 transition-colors"
         >
           <ListChecks className="w-3.5 h-3.5 text-emerald-700" />
@@ -420,7 +420,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
           <div className="flex flex-wrap gap-3 mt-4">
             {mcqsPack && (
               <a
-                href={`/midterm-prep/${mcqsPack.filename}`}
+                href={`/midterm-prep/${mcqsPack.filename}/`}
                 title={mcqsPack.filename}
                 onClick={(e) => { e.preventDefault(); onOpenMidtermDoc(mcqsPack.filename); }}
                 className="inline-flex items-center min-h-[44px] px-4 py-2.5 bg-blue-700 text-white font-bold rounded-lg text-sm break-words max-w-full"
@@ -430,7 +430,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
             )}
             {subjPack && (
               <a
-                href={`/midterm-prep/${subjPack.filename}`}
+                href={`/midterm-prep/${subjPack.filename}/`}
                 title={subjPack.filename}
                 onClick={(e) => { e.preventDefault(); onOpenMidtermDoc(subjPack.filename); }}
                 className="inline-flex items-center min-h-[44px] px-4 py-2.5 bg-amber-700 text-white font-bold rounded-lg text-sm break-words max-w-full"
@@ -440,7 +440,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
             )}
             {finaltermPack && (
               <a
-                href={`/midterm-prep/${finaltermPack.filename}`}
+                href={`/midterm-prep/${finaltermPack.filename}/`}
                 title={finaltermPack.filename}
                 onClick={(e) => { e.preventDefault(); onOpenMidtermDoc(finaltermPack.filename); }}
                 className="inline-flex items-center min-h-[44px] px-4 py-2.5 bg-emerald-700 text-white font-bold rounded-lg text-sm break-words max-w-full"
@@ -454,7 +454,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
           {hasCoursePage && (
             <>
               <a
-                href={`/courses/${guide.code.toLowerCase()}`}
+                href={`/courses/${guide.code.toLowerCase()}/`}
                 onClick={(e) => { e.preventDefault(); onSelectCourse(guide.code); }}
                 className="inline-flex items-center min-h-[44px] px-2 text-blue-700 font-semibold hover:underline"
               >
@@ -471,7 +471,7 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
           </a>
           {' · '}
           <a
-            href="/study-guides"
+            href="/study-guides/"
             onClick={(e) => { e.preventDefault(); onOpenStudyGuidesHub(); }}
             className="inline-flex items-center min-h-[44px] px-2 text-blue-700 font-semibold hover:underline"
           >
@@ -484,10 +484,10 @@ export const StudyGuidePage: React.FC<StudyGuidePageProps> = ({
         <ShareButtons title={`${guide.code} Study Guide`} pageType="guide" />
         <NextSteps
           links={[
-            { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs', highlight: true, practiceSource: 'guide-next-steps' },
+            { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs/', highlight: true, practiceSource: 'guide-next-steps' },
             { label: `${guide.code} Midterm Reviews`, desc: 'Paper mein asal mein kya aaya — students ke reviews', href: `/midterm-reviews/${guide.code.toLowerCase()}` },
             { label: `${guide.code} Solved Packs`, desc: 'Prep Hub — midterm MCQ + subjective packs', href: `/prep-hub?q=${encodeURIComponent(guide.code)}` },
-            { label: 'All Study Guides', desc: 'Har subject ka guide ek jagah', href: '/study-guides' },
+            { label: 'All Study Guides', desc: 'Har subject ka guide ek jagah', href: '/study-guides/' },
           ]}
         />
       </div>

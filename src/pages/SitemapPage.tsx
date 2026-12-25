@@ -27,7 +27,6 @@ import { getAllMidtermPrepEntries, getMidtermCoursesGrouped } from '../utils/mid
 import { TOTAL_RESOURCES_FALLBACK, UNIQUE_RESOURCES_FALLBACK, UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK, uniqueFilesForCourse } from '../utils/libraryStats';
 import { DEMO_EXAM_QUESTION_COUNT_TOTAL, DEMO_EXAM_SUBJECT_COUNT } from '../components/demo-exam/stats';
 import { subjectiveSets } from '../data/subjective';
-import studyGuidesIndex from '../../public/study-guides/_index.json';
 
 interface SitemapPageProps {
   courses: Course[];
@@ -58,13 +57,6 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
   const midtermPackCount = getAllMidtermPrepEntries().length;
   const midtermCourseCount = getMidtermCoursesGrouped().length;
 
-  // Sitemap URL counts, computed live (never hardcoded):
-  // sitemap-main.xml = courses.length + 48 non-course pages (home, hub,
-  // static pages, 12 MCQ + 6 subjective studios, study-guides hub,
-  // assignments hub + 7 assignment studios).
-  const mainSitemapCount = courses.length + 48;
-  const totalSitemapCount =
-    mainSitemapCount + midtermPackCount + TOTAL_RESOURCES_FALLBACK + studyGuidesIndex.length;
 
   const portalSections = [
     {
@@ -294,7 +286,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#E5E0D5] hover:border-blue-700 hover:text-blue-700 text-slate-700 font-mono transition-colors"
           >
-            <span>Master Sitemap Index ({totalSitemapCount.toLocaleString()} URLs)</span>
+            <span>Master Sitemap Index</span>
             <ExternalLink className="w-3 h-3 text-slate-400" />
           </motion.a>
           <motion.a
@@ -305,7 +297,7 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#E5E0D5] hover:border-blue-700 hover:text-blue-700 text-slate-700 font-mono transition-colors"
           >
-            <span>Core &amp; Courses ({mainSitemapCount.toLocaleString()} URLs)</span>
+            <span>Core, Courses, Reviews &amp; Studios</span>
             <ExternalLink className="w-3 h-3 text-slate-400" />
           </motion.a>
           <motion.a

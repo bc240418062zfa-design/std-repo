@@ -301,7 +301,7 @@ export const MidtermReviewsPage: React.FC = () => {
             )}
             <NextSteps
               links={[
-                { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs', highlight: true, practiceSource: 'review-next-steps' },
+                { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs/', highlight: true, practiceSource: 'review-next-steps' },
                 { label: `${code} Solved Packs`, desc: 'Prep Hub — midterm MCQ + subjective packs', href: `/prep-hub?q=${encodeURIComponent(code)}` },
                 { label: `${code} Study Guide`, desc: 'Topics, plan aur important areas ek jagah', href: `/study-guide/${code.toUpperCase()}/` },
                 ...(index?.items ?? [])
@@ -316,8 +316,8 @@ export const MidtermReviewsPage: React.FC = () => {
             />
             <p className="text-sm leading-6 text-slate-500">
               Reviews are student-shared paper experiences — papers differ by slot, so use them to spot important topics, then prepare from the{' '}
-              <a href="/prep-hub" className="font-bold text-blue-700 hover:underline">Prep Hub packs</a> and{' '}
-              <a href="/mcqs" className="font-bold text-blue-700 hover:underline">Demo Exam</a>.
+              <a href="/prep-hub/" className="font-bold text-blue-700 hover:underline">Prep Hub packs</a> and{' '}
+              <a href="/mcqs/" className="font-bold text-blue-700 hover:underline">Demo Exam</a>.
             </p>
           </>
         )}
@@ -405,15 +405,15 @@ export const MidtermReviewsPage: React.FC = () => {
         <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-slate-600">
           <li>Reviews are <strong>student-shared {meta.label.toLowerCase()} paper experiences</strong> — use the Midterm / Finalterm tabs above to switch term.</li>
           <li>Papers differ by date and slot, so treat repeated topics across reviews as the strongest signal.</li>
-          <li>Then prepare those topics from the <a href="/prep-hub" className="font-bold text-blue-700 hover:underline">Prep Hub solved packs</a>, practise in the <a href="/mcqs" className="font-bold text-blue-700 hover:underline">Demo Exam</a>, and check <a href="/past-papers" className="font-bold text-blue-700 hover:underline">solved past papers</a>.</li>
+          <li>Then prepare those topics from the <a href="/prep-hub/" className="font-bold text-blue-700 hover:underline">Prep Hub solved packs</a>, practise in the <a href="/mcqs/" className="font-bold text-blue-700 hover:underline">Demo Exam</a>, and check <a href="/past-papers/" className="font-bold text-blue-700 hover:underline">solved past papers</a>.</li>
         </ul>
       </section>
       <NextSteps
             className="mt-2"
             links={[
-              { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs', highlight: true, practiceSource: 'reviews-hub-next-steps' },
-              { label: '📚 Prep Hub', desc: '975 solved MCQ + subjective packs', href: '/prep-hub' },
-              { label: '🗂️ Solved Past Papers', desc: 'Moaaz & Waqar midterm + finalterm archives', href: '/past-papers' },
+              { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs/', highlight: true, practiceSource: 'reviews-hub-next-steps' },
+              { label: '📚 Prep Hub', desc: '975 solved MCQ + subjective packs', href: '/prep-hub/' },
+              { label: '🗂️ Solved Past Papers', desc: 'Moaaz & Waqar midterm + finalterm archives', href: '/past-papers/' },
               youtubeNextStep('reviews-hub-next-steps'),
             ]}
           />

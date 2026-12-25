@@ -1,0 +1,88 @@
+// Sitemap audit gate (25 Dec 2026). Runs in `npm run build` after the
+// sitemaps are generated. Fails the build if the sitemap index or any
+// child sitemap regresses: duplicate URLs, non-canonical (no trailing
+// slash) URLs, invented build-date <lastmod>, or noindex/redirect
+// routes leaking in. Per-page modification dates are not tracked, so
+// <lastmod> must stay absent rather than stamped with the build date.
+import fs from 'fs';
+import path from 'path';
+
+const DIST = path.resolve('dist');
+const BASE = 'https://study.mihora.tech';
+const CHILDREN = [
+  'sitemap-main.xml',
+  'sitemap-midterm.xml',
+  'sitemap-docs.xml',
+  'sitemap-study-guides.xml'
+];
+// Routes that must never appear: noindex sign-in page, canonical-
+// elsewhere alias, and redirect-only hub.
+const FORBIDDEN = [
+  `${BASE}/api/dashboard/`,
+  `${BASE}/assignment-guide/`,
+  `${BASE}/midterm-prep/`
+];
+// Hubs that must always be discoverable from sitemap-main.xml.
+const REQUIRED_MAIN = [
+  `${BASE}/`,
+  `${BASE}/prep-hub/`,
+  `${BASE}/courses/`,
+  `${BASE}/assignments/`,
+  `${BASE}/study-guides/`,
+  `${BASE}/mcqs/`,
+  `${BASE}/subjective/`,
+  `${BASE}/past-papers/`,
+  `${BASE}/midterm-reviews/`,
+  `${BASE}/finalterm-reviews/`,
+  `${BASE}/handbook/`,
+  `${BASE}/api/`
+];
+
+const errors: string[] = [];
+const locsOf = (file: string): string[] => {
+  const xml = fs.readFileSync(path.join(DIST, file), 'utf-8');
+  if (xml.includes('<lastmod>')) {
+    errors.push(`${file}: contains <lastmod> (untracked dates must be omitted, not build-stamped)`);
+  }
+  return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+};
+
+const indexLocs = locsOf('sitemap.xml');
+const expectedIndex = CHILDREN.map((c) => `${BASE}/${c}`);
+if (JSON.stringify(indexLocs) !== JSON.stringify(expectedIndex)) {
+  errors.push(`sitemap.xml: index must list exactly ${expectedIndex.join(', ')}; got ${indexLocs.join(', ')}`);
+}
+
+const seen = new Map<string, string>();
+const counts: Record<string, number> = {};
+for (const child of CHILDREN) {
+  const locs = locsOf(child);
+  counts[child] = locs.length;
+  if (locs.length === 0) errors.push(`${child}: no URLs`);
+  if (locs.length > 50000) errors.push(`${child}: ${locs.length} URLs exceeds the 50,000 sitemap limit`);
+  for (const loc of locs) {
+    if (!loc.startsWith(`${BASE}/`)) errors.push(`${child}: non-canonical host in ${loc}`);
+    if (!loc.endsWith('/')) errors.push(`${child}: URL without trailing slash (redirect, not canonical): ${loc}`);
+    const prev = seen.get(loc);
+    if (prev) errors.push(`duplicate URL in ${prev} and ${child}: ${loc}`);
+    seen.set(loc, child);
+  }
+  if (child === 'sitemap-main.xml') {
+    for (const req of REQUIRED_MAIN) {
+      if (!locs.includes(req)) errors.push(`sitemap-main.xml: required hub missing: ${req}`);
+    }
+  }
+}
+for (const bad of FORBIDDEN) {
+  if (seen.has(bad)) errors.push(`forbidden noindex/redirect route in ${seen.get(bad)}: ${bad}`);
+}
+
+const total = Object.values(counts).reduce((a, b) => a + b, 0);
+console.log(
+  `🗺️ Sitemap audit: ${CHILDREN.map((c) => `${c}=${counts[c].toLocaleString()}`).join(' ')} total=${total.toLocaleString()} unique=${seen.size.toLocaleString()}`
+);
+if (errors.length > 0) {
+  console.error(`❌ Sitemap audit failed (${errors.length}):\n- ${errors.slice(0, 20).join('\n- ')}`);
+  process.exit(1);
+}
+console.log('✅ Sitemap audit passed: index complete, zero duplicates, all canonical trailing-slash, no invented lastmod.');

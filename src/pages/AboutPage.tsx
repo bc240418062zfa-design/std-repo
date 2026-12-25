@@ -59,9 +59,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome, onNavigate
       {/* Student next steps */}
       <nav aria-label="Student next steps" className="flex flex-wrap items-center gap-2">
         <span className="text-xs font-bold text-slate-500 uppercase tracking-wider mr-1">Start here:</span>
-        <a href="/prep-hub" className="inline-flex items-center px-4 min-h-[44px] rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs font-bold transition-colors">Prep Hub</a>
-        <a href="/mcqs" className="inline-flex items-center px-4 min-h-[44px] rounded-xl bg-white border border-[#DDD6C8] hover:border-blue-700 text-slate-800 text-xs font-bold transition-colors">Demo Exam</a>
-        <a href="/courses" className="inline-flex items-center px-4 min-h-[44px] rounded-xl bg-white border border-[#DDD6C8] hover:border-blue-700 text-slate-800 text-xs font-bold transition-colors">All Courses</a>
+        <a href="/prep-hub/" className="inline-flex items-center px-4 min-h-[44px] rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white text-xs font-bold transition-colors">Prep Hub</a>
+        <a href="/mcqs/" className="inline-flex items-center px-4 min-h-[44px] rounded-xl bg-white border border-[#DDD6C8] hover:border-blue-700 text-slate-800 text-xs font-bold transition-colors">Demo Exam</a>
+        <a href="/courses/" className="inline-flex items-center px-4 min-h-[44px] rounded-xl bg-white border border-[#DDD6C8] hover:border-blue-700 text-slate-800 text-xs font-bold transition-colors">All Courses</a>
       </nav>
 
       {/* Corporate Overview Card */}

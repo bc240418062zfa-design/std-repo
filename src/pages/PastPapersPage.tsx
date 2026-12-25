@@ -314,7 +314,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
         </p>
         <div className="flex flex-wrap gap-2 sm:ml-auto shrink-0">
           <a
-            href={`/courses/${selectedCourseCode.toLowerCase()}`}
+            href={`/courses/${selectedCourseCode.toLowerCase()}/`}
             onClick={(e) => {
               if (onSelectCourseInLibrary && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                 e.preventDefault();
@@ -327,7 +327,7 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
             <span>Open {selectedCourseCode} Course Files</span>
           </a>
           <a
-            href="/prep-hub"
+            href="/prep-hub/"
             className="inline-flex items-center gap-1.5 px-4 min-h-[44px] rounded-xl bg-white hover:bg-[#F3EFE6] border border-[#DDD6C8] text-slate-800 text-xs font-bold transition-colors"
           >
             <GraduationCap className="w-3.5 h-3.5 text-blue-700" />
@@ -781,9 +781,9 @@ export const PastPapersPage: React.FC<PastPapersPageProps> = ({
         <NextSteps
             className="mt-8"
             links={[
-              { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs', highlight: true, practiceSource: 'past-papers-next-steps' },
-              { label: '🗣️ Current Reviews', desc: 'Fall 2026 midterm reviews — paper kaisa aaya tha', href: '/midterm-reviews' },
-              { label: '📚 Prep Hub', desc: '975 solved MCQ + subjective packs', href: '/prep-hub' },
+              { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs/', highlight: true, practiceSource: 'past-papers-next-steps' },
+              { label: '🗣️ Current Reviews', desc: 'Fall 2026 midterm reviews — paper kaisa aaya tha', href: '/midterm-reviews/' },
+              { label: '📚 Prep Hub', desc: '975 solved MCQ + subjective packs', href: '/prep-hub/' },
               youtubeNextStep('past-papers-next-steps'),
             ]}
           />

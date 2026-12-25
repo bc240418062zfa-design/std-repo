@@ -118,7 +118,7 @@ export const VUCS619GuidePage: React.FC<VUCS619GuidePageProps> = ({ onSelectCour
       {/* Quick links */}
       <div className="flex flex-wrap gap-2">
         <a
-          href="/courses/cs619"
+          href="/courses/cs619/"
           onClick={(e) => {
             if (onSelectCourse && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
               e.preventDefault();
@@ -131,7 +131,7 @@ export const VUCS619GuidePage: React.FC<VUCS619GuidePageProps> = ({ onSelectCour
           <span>All CS619 Files</span>
         </a>
         <a
-          href="/handbook"
+          href="/handbook/"
           className="inline-flex items-center gap-1.5 px-4 min-h-[44px] rounded-xl bg-white hover:bg-[#F3EFE6] border border-[#DDD6C8] text-slate-800 text-xs font-bold transition-colors"
         >
           <HelpCircle className="w-3.5 h-3.5 text-blue-700" />

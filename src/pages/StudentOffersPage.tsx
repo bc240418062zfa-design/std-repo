@@ -153,11 +153,11 @@ export const StudentOffersPage: React.FC = () => {
       <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
         <h2 className="font-bold text-slate-900">Also free on MIHORA VU</h2>
         <p className="mt-1 text-sm leading-6 text-slate-600">
-          <a href="/mcqs" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">Demo Exam — 269,224 MCQs</a> ·{' '}
-          <a href="/prep-hub" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">Prep Hub solved packs</a> ·{' '}
-          <a href="/past-papers" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">Solved Past Papers</a> ·{' '}
-          <a href="/handbook" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">VU Handbook &amp; FAQs</a> ·{' '}
-          <a href="/courses" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">All 455 Courses</a>
+          <a href="/mcqs/" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">Demo Exam — 269,224 MCQs</a> ·{' '}
+          <a href="/prep-hub/" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">Prep Hub solved packs</a> ·{' '}
+          <a href="/past-papers/" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">Solved Past Papers</a> ·{' '}
+          <a href="/handbook/" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">VU Handbook &amp; FAQs</a> ·{' '}
+          <a href="/courses/" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">All 455 Courses</a>
         </p>
       </section>
 
@@ -180,9 +180,9 @@ export const StudentOffersPage: React.FC = () => {
       <NextSteps
             className="mt-2"
             links={[
-              { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs', highlight: true, practiceSource: 'offers-next-steps' },
-              { label: '🎓 VU Handbook & FAQs', desc: 'Rules, grading aur policies — official jawab', href: '/handbook' },
-              { label: '🧭 Study Guides', desc: 'Har subject ki midterm tayyari guide', href: '/study-guides' },
+              { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs/', highlight: true, practiceSource: 'offers-next-steps' },
+              { label: '🎓 VU Handbook & FAQs', desc: 'Rules, grading aur policies — official jawab', href: '/handbook/' },
+              { label: '🧭 Study Guides', desc: 'Har subject ki midterm tayyari guide', href: '/study-guides/' },
               youtubeNextStep('offers-next-steps'),
             ]}
           />

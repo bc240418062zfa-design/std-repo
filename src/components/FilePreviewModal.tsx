@@ -261,7 +261,7 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
               <div className="relative z-10 flex items-center gap-2 shrink-0">
                 {docSlug && (
                   <a
-                    href={`/doc/${docSlug}`}
+                    href={`/doc/${docSlug}/`}
                     onClick={(e) => {
                       if (!e.metaKey && !e.ctrlKey && !e.shiftKey && onOpenDedicatedPage) {
                         e.preventDefault();

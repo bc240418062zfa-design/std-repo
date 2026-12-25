@@ -2795,10 +2795,10 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
     subject.code === 'CS403P'
       ? [
           { label: 'CS403P in the course library', href: '/?course=CS403P' },
-          { label: 'CS403P Demo Exam (midterm MCQs)', href: '/mcqs/cs403p-midterm' },
-          { label: 'CS403P finalterm reviews', href: '/finalterm-reviews/cs403p' },
+          { label: 'CS403P Demo Exam (midterm MCQs)', href: '/mcqs/cs403p-midterm/' },
+          { label: 'CS403P finalterm reviews', href: '/finalterm-reviews/cs403p/' },
           { label: 'All assignments', href: '/assignments/' },
-          { label: 'VU Assignment Solution 2026 guide', href: '/vu-assignment-solution-2026' },
+          { label: 'VU Assignment Solution 2026 guide', href: '/vu-assignment-solution-2026/' },
         ]
       : [
           { label: `${subject.code} ${subject.fullName} course page`, href: `/courses/${lowerCode}` },
@@ -2807,7 +2807,7 @@ export const AssignmentStudioPage: React.FC<AssignmentStudioPageProps> = ({
           { label: `${subject.code} finalterm reviews`, href: `/finalterm-reviews/${lowerCode}` },
           { label: `${subject.code} study guide`, href: `/study-guide/${subject.code}/` },
           { label: 'All assignments', href: '/assignments/' },
-          { label: 'VU Assignment Solution 2026 guide', href: '/vu-assignment-solution-2026' },
+          { label: 'VU Assignment Solution 2026 guide', href: '/vu-assignment-solution-2026/' },
         ];
 
   const variantIndex = Math.max(0, subject.variants.indexOf(variant));

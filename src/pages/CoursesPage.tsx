@@ -196,7 +196,7 @@ const CoursesDirectory: React.FC<CoursesPageProps> = ({ courses, onSelectCourse 
             {filteredCourses.map((c, idx) => (
               <div key={c.code}>
                 <a
-                  href={`/courses/${c.code.toLowerCase()}`}
+                  href={`/courses/${c.code.toLowerCase()}/`}
                   onClick={(e) => {
                     // Plain left-click stays in the SPA; modified clicks
                     // (new tab/window) follow the real href.
@@ -334,7 +334,7 @@ const CourseDetailPage: React.FC<CoursesPageProps> = ({
           This course code is not in the Virtual University catalog.
         </p>
         <a
-          href="/courses"
+          href="/courses/"
           onClick={(e) => spaClick(e, onOpenAllCourses)}
           className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-bold"
         >
@@ -481,7 +481,7 @@ const CourseDetailPage: React.FC<CoursesPageProps> = ({
 
           {subjectiveSet && (
             <a
-              href={`/subjective/${subjectiveSet.id}`}
+              href={`/subjective/${subjectiveSet.id}/`}
               onClick={(e) => spaClick(e, () => onOpenSubjectiveSet?.(subjectiveSet.id))}
               className={actionCardClass}
             >
@@ -519,7 +519,7 @@ const CourseDetailPage: React.FC<CoursesPageProps> = ({
             {sortedPacks.map((pack) => (
               <a
                 key={pack.filename}
-                href={`/midterm-prep/${pack.filename}`}
+                href={`/midterm-prep/${pack.filename}/`}
                 onClick={(e) => spaClick(e, () => onOpenMidtermDoc?.(pack.filename))}
                 className={actionCardClass}
               >
@@ -548,7 +548,7 @@ const CourseDetailPage: React.FC<CoursesPageProps> = ({
             {pastPaperDocs.map((doc) => (
               <li key={doc.slug}>
                 <a
-                  href={`/doc/${doc.slug}`}
+                  href={`/doc/${doc.slug}/`}
                   onClick={(e) => spaClick(e, () => onOpenDocSlug?.(doc.slug))}
                   className="flex items-center justify-between gap-3 min-h-[44px] px-4 py-3 text-sm font-medium text-slate-800 hover:text-blue-700 hover:bg-[#FAF8F4] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-700"
                 >
@@ -562,7 +562,7 @@ const CourseDetailPage: React.FC<CoursesPageProps> = ({
       )}
 
       <a
-        href="/courses"
+        href="/courses/"
         onClick={(e) => spaClick(e, onOpenAllCourses)}
         className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-white border border-[#E5E0D5] hover:border-blue-700 text-sm font-bold text-slate-800 hover:text-blue-700"
       >
@@ -572,9 +572,9 @@ const CourseDetailPage: React.FC<CoursesPageProps> = ({
       <NextSteps
             className="mt-2"
             links={[
-              { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs', highlight: true, practiceSource: 'course-next-steps' },
-              { label: '🗣️ Current Reviews', desc: 'Fall 2026 midterm reviews — paper kaisa aaya tha', href: '/midterm-reviews' },
-              { label: '🗂️ Solved Past Papers', desc: 'Moaaz & Waqar midterm + finalterm archives', href: '/past-papers' },
+              { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs/', highlight: true, practiceSource: 'course-next-steps' },
+              { label: '🗣️ Current Reviews', desc: 'Fall 2026 midterm reviews — paper kaisa aaya tha', href: '/midterm-reviews/' },
+              { label: '🗂️ Solved Past Papers', desc: 'Moaaz & Waqar midterm + finalterm archives', href: '/past-papers/' },
               youtubeNextStep('course-next-steps'),
             ]}
           />
