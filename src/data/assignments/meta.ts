@@ -243,6 +243,13 @@ export const ASSIGNMENT_STUDIOS: AssignmentMeta[] = [
     subtitle: 'Warehouse Stock Check — PHP form, session classification and responsive tables',
     route: '/assignments/cs521-assignment-2-fall-2026/', slug: 'cs521-assignment-2-fall-2026',
   },
+  {
+    code: 'CS306', fullName: 'Programming Using Python', title: 'CS306 Programming Using Python',
+    assignmentNo: 2, semester: 'Fall 2026', marks: 20,
+    dueDateDisplay: '30 Dec 2026', dueDateIso: '2026-12-30',
+    subtitle: 'SwiftMart order log and warehouse auditor: strings, lists, tuples and sets — complete .py solution in ZIP',
+    route: '/assignments/cs306-assignment-2-fall-2026/', slug: 'cs306-assignment-2-fall-2026',
+  },
 ].sort((a, b) => a.dueDateIso.localeCompare(b.dueDateIso) || a.code.localeCompare(b.code));
 
 export const ASSIGNMENT_STUDIO_SLUGS: ReadonlySet<string> = new Set(
