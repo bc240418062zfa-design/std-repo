@@ -1954,6 +1954,10 @@ function buildSiteRedirectRoutes(distPath: string, includedSlugs: Set<string>): 
 // Fails loudly (throws) if the manifest is missing/unparseable or an env
 // override names an unknown wave — a silent zero-page build must never
 // look like success.
+// Thin doc slugs (inside-file text <100 words, audit 25 Dec 2026):
+// populated by buildDocRoutes, excluded from sitemap-docs.xml.
+const thinDocSlugs = new Set<string>();
+
 function buildDocRoutes(
   baseHtml: string,
   siteWideJsonLdNodes: Array<Record<string, unknown>>,
@@ -2047,6 +2051,9 @@ function buildDocRoutes(
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
     written++;
+    const _t = textStore.getDocText(entry.slug);
+    const _w = _t ? _t.trim().split(/\s+/).filter(Boolean).length : 0;
+    if (_w < 100) thinDocSlugs.add(entry.slug);
     if (textStore.slugsWithText.has(entry.slug)) {
       withText++;
     } else {
@@ -2459,9 +2466,10 @@ ${sitemapItems.join('\n')}
     fs.writeFileSync(path.join(publicPath, 'sitemap-main.xml'), mainSitemapXml, 'utf-8');
   }
 
-  // 2. Generate Dedicated Documents XML Sitemap covering ALL 28,328 /doc/<slug> Preview & SEO pages
-  // NOTE (user order 2026-11-25): /doc/* pages and sitemap-docs.xml are NOT to be touched. They stay as-is.
-  const docUrlEntries = docSlugIndex.entries.map((entry) => {
+  // 2. Documents sitemap: indexable doc pages only. Thin pages
+  // (inside-file text <100 words, audit 25 Dec 2026, mihora approval)
+  // are noindex,follow and excluded here; pages stay live for download.
+  const docUrlEntries = docSlugIndex.entries.filter((entry) => !thinDocSlugs.has(entry.slug)).map((entry) => {
     const safeLoc = escapeHtmlAttr(`https://study.mihora.tech/doc/${entry.slug}/`);
     return `  <url><loc>${safeLoc}</loc><changefreq>monthly</changefreq><priority>0.80</priority></url>`;
   });
@@ -2641,7 +2649,7 @@ ${allCoursesList
   }
 
   console.log(`🤖 Generated llms.txt and llms-full.txt (GEO context) in dist/ and public/`);
-  console.log(`🗺️ Generated master sitemap.xml (${totalCanonicalRoutes.toLocaleString()} routes) + sitemap-docs.xml (${docSlugIndex.entries.length.toLocaleString()} document pages) in dist/ and public/ (no lastmod — untracked, omitted)`);
+  console.log(`🗺️ Generated master sitemap.xml (${totalCanonicalRoutes.toLocaleString()} routes) + sitemap-docs.xml (${docUrlEntries.length.toLocaleString()} indexable document pages, ${thinDocSlugs.size.toLocaleString()} thin noindex excluded) in dist/ and public/ (no lastmod — untracked, omitted)`);
   console.log(`✅ Successfully pre-rendered ${ROUTES.length} static routes + ${docPageCount} slim doc pages in dist/ (Zero 404s guaranteed).`);
 }
 

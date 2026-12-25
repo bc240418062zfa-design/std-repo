@@ -517,7 +517,10 @@ export function syncRouteSeo({
   }
 
   // 404 pages must never be indexed; every other page stays indexable.
-  const robots = page === 'not-found' ? 'noindex, nofollow' : page === 'api-dashboard' ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
+  // Thin doc pages are prerendered noindex,follow (audit 25 Dec 2026);
+  // hydration must never flip them back to index.
+  const prerenderedRobots = document.querySelector('meta[name="robots"]')?.getAttribute('content') || '';
+  const robots = page === 'not-found' ? 'noindex, nofollow' : page === 'api-dashboard' ? 'noindex, follow' : page === 'doc' && prerenderedRobots.includes('noindex') ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
 
   // Served URLs redirect to the trailing-slash form (GitHub Pages
   // directory index), so the canonical must match that final form.
