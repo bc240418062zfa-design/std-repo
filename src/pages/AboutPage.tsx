@@ -39,7 +39,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome, onNavigate
       {/* Celestial Hero Header */}
       <CelestialPageHeader
         kickerIcon={<Building2 className="w-4 h-4" />}
-        kickerText="About MIHORA TECH & VU Initiative"
+        kickerText="About MIHORA VU Study"
         badgeText="Official Corporate CSR Program"
         title={
           <>
@@ -93,7 +93,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome, onNavigate
           <div className="space-y-3">
             <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
               <Globe className="w-4 h-4 text-blue-600" />
-              <span>About MIHORA TECH</span>
+              <span>About MIHORA VU Study</span>
             </h2>
             <p>
               MIHORA TECH is a modern software engineering and cloud systems lab committed to building reliable, high-performance web applications and digital infrastructure. Our core operations span web platforms, cryptographic data protocols, and educational tools designed to streamline access to information.

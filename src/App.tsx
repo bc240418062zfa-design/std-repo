@@ -1623,7 +1623,7 @@ export default function App() {
 
     if (currentPage === 'about') {
       return {
-        items: [homeCrumb, { label: 'About MIHORA TECH' }],
+        items: [homeCrumb, { label: 'About MIHORA VU Study' }],
         actionLabel: 'Explore Courses',
         actionHref: '/courses',
         onAction: () => handleNavigate('courses')
@@ -3371,7 +3371,7 @@ export default function App() {
                       }}
                       className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
                     >
-                      About MIHORA TECH Initiative
+                      About MIHORA VU Study
                     </a>
                   </li>
                   <li>

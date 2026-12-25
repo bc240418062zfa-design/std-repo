@@ -474,7 +474,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   >
                     <Building2 className="w-4 h-4 text-slate-700 shrink-0 mt-0.5" />
                     <div>
-                      <div className="text-xs font-semibold text-slate-900">About MIHORA TECH</div>
+                      <div className="text-xs font-semibold text-slate-900">About MIHORA VU Study</div>
                       <div className="text-xs text-slate-500 mt-0.5">Independent CSR study initiative</div>
                     </div>
                   </motion.a>
@@ -952,7 +952,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     }`}
                   >
                     <Building2 className="w-4 h-4 text-slate-500 shrink-0" />
-                    <span>About MIHORA TECH</span>
+                    <span>About MIHORA VU Study</span>
                   </a>
 
                   <a

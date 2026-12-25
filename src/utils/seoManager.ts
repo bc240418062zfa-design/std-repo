@@ -488,7 +488,7 @@ export function syncRouteSeo({
       { name: 'Privacy & Safety', item: `${BASE_URL}/security` }
     );
   } else if (page === 'about') {
-    title = 'About MIHORA TECH – Free VU Study Resources';
+    title = 'About MIHORA VU Study – Free VU Study Resources';
     desc = 'Learn about MIHORA TECH’s independent, non-commercial CSR initiative organizing Virtual University academic resources for VU students.';
     canonicalPath = '/about';
     breadcrumbs.push({ name: 'About', item: `${BASE_URL}/about` });
