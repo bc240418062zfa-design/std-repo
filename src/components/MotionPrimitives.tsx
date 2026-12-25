@@ -10,7 +10,6 @@ import {
   HTMLMotionProps
 } from 'motion/react';
 import { ArrowUp } from 'lucide-react';
-import Lenis from 'lenis';
 
 export const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -559,11 +558,22 @@ export const SmoothScroll: React.FC<{ enabled?: boolean }> = ({ enabled = true }
   useEffect(() => {
     if (!enabled || typeof window === 'undefined') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1, anchors: { offset: -92 } });
+    // Lenis loads as its own chunk after mount — smooth scroll must not
+    // weigh down the first paint (audit 25 Dec 2026).
     let raf = 0;
-    const loop = (time: number) => { lenis.raf(time); raf = requestAnimationFrame(loop); };
-    raf = requestAnimationFrame(loop);
-    return () => { cancelAnimationFrame(raf); lenis.destroy(); };
+    let lenis: { raf: (time: number) => void; destroy: () => void } | null = null;
+    let cancelled = false;
+    import('lenis')
+      .then(({ default: Lenis }) => {
+        if (cancelled) return;
+        lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1, anchors: { offset: -92 } });
+        const loop = (time: number) => { lenis?.raf(time); raf = requestAnimationFrame(loop); };
+        raf = requestAnimationFrame(loop);
+      })
+      .catch(() => {
+        // Native scroll stays — never break the page for an enhancement.
+      });
+    return () => { cancelled = true; cancelAnimationFrame(raf); lenis?.destroy(); };
   }, [enabled]);
   return null;
 };

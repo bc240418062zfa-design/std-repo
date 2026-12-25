@@ -526,7 +526,10 @@ export function syncRouteSeo({
 
   document.title = title;
   upsertMeta('meta[name="description"]', 'name', 'description', desc);
-  upsertMeta('meta[name="keywords"]', 'name', 'keywords', keywords);
+  // Meta keywords removed site-wide (audit 25 Dec 2026) — Google ignores
+  // the tag. The keywords values above stay as an internal keyword map.
+  document.querySelector('meta[name="keywords"]')?.remove();
+  void keywords;
   upsertMeta('meta[name="robots"]', 'name', 'robots', robots);
   upsertMeta('meta[property="og:type"]', 'property', 'og:type', 'website');
   upsertMeta('meta[property="og:locale"]', 'property', 'og:locale', 'en_US');

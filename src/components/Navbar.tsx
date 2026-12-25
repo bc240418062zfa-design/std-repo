@@ -29,15 +29,13 @@ import {
   MessageSquareQuote
 } from 'lucide-react';
 import { EASE_OUT_EXPO } from './MotionPrimitives';
-import { subjectiveSets } from '../data/subjective';
 import coursesData from '../data/courses.json';
-import { getAllMidtermPrepEntries } from '../utils/midtermPrep';
-import { UNIQUE_RESOURCES_FALLBACK } from '../utils/libraryStats';
+import { UNIQUE_RESOURCES_FALLBACK, MIDTERM_PREP_PACK_COUNT, STARTER_SUBJECTIVE_QUESTION_TOTAL } from '../utils/libraryStats';
 import { DEMO_EXAM_QUESTION_COUNT_TOTAL } from './demo-exam/stats';
 import { useReviewsCount } from '../utils/reviewsApi';
 import { trackPracticeMcqsClick } from '../utils/analytics';
 
-const TOTAL_SUB_QS = subjectiveSets.reduce((sum, s) => sum + s.questions.length, 0);
+const TOTAL_SUB_QS = STARTER_SUBJECTIVE_QUESTION_TOTAL;
 
 interface NavbarProps {
   currentPage: string;
@@ -742,7 +740,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <GraduationCap className="w-4 h-4 text-blue-700" />
                       <span>Prep Hub</span>
                     </span>
-                    <span className="text-xs font-mono text-blue-700 tabular-nums">{getAllMidtermPrepEntries().length.toLocaleString()} Packs</span>
+                    <span className="text-xs font-mono text-blue-700 tabular-nums">{MIDTERM_PREP_PACK_COUNT.toLocaleString()} Packs</span>
                   </a>
 
                   <a

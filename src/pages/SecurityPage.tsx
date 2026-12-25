@@ -141,6 +141,22 @@ export const SecurityPage: React.FC<{ onNavigateHome: () => void }> = ({ onNavig
         </div>
       </ScrollReveal>
 
+      {/* Plain-language detail behind the pillars */}
+      <ScrollReveal className="bg-white rounded-2xl border border-[#E5E0D5] p-6 sm:p-8 space-y-4 shadow-xs text-sm leading-7 text-slate-600">
+        <h2 className="text-lg font-bold text-slate-900">Analytics, Cookies and Your Browser</h2>
+        <p>
+          The site uses Google Analytics 4 to count visits in aggregate — which pages students open, which subjects are searched for, and whether pages are fast enough on student phones and connections. That measurement is how broken pages and slow sections get found and fixed. Analytics cookies are set by Google for that counting; the site itself stores only small preferences in your browser, such as your light or dark theme choice and recently viewed subjects, so the library can reopen where you left off. Those preferences stay on your device, and you can block or clear cookies in your browser settings at any time — the library, downloads and demo exam keep working without them. The formal version of these commitments is the <a href="/privacy-policy" className="text-blue-700 font-semibold hover:underline">Privacy Policy</a>.
+        </p>
+        <h2 className="text-lg font-bold text-slate-900">Reviews and Requests You Choose to Submit</h2>
+        <p>
+          Two features accept information from you, and only when you choose to use them. A submitted paper review stores the subject, your review text, an optional name and a hashed form of your IP address for spam prevention on Cloudflare, and is published only after approval; you can ask for it to be removed. A request or complaint stores what you write — and a screenshot or document if you attach one, up to 2 MB — so it can be handled, and you receive a tracking ID. Neither feature needs an account, and submitted information is not sold or used for advertising.
+        </p>
+        <h2 className="text-lg font-bold text-slate-900">Downloads and Third-Party Links</h2>
+        <p>
+          Study files are ordinary documents — PDFs, Word documents and slides — and the catalogue is checked for spam, broken links and executable files, which do not belong in a study library. Some files open through Google Drive or a file-hosting mirror, because that is where the original collections live; on those services, the provider's own terms and privacy policy apply. A preview here never asks you to install software, enable macros or sign in to view a file. If a download ever behaves differently, stop, do not open it, and report the page link so the entry can be checked. Likewise, your VU LMS password should only ever be typed on the university's own login pages — anyone asking for it in this site's name is running a scam.
+        </p>
+      </ScrollReveal>
+
       {/* Return to Library CTA */}
       <ScrollReveal
         direction="up"

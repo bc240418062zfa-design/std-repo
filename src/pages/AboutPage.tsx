@@ -220,6 +220,22 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome, onNavigate
         </StaggerGrid>
       </ScrollReveal>
 
+      {/* What students actually use, and how it is checked */}
+      <ScrollReveal className="bg-white rounded-2xl border border-[#E5E0D5] p-6 sm:p-8 space-y-4 shadow-xs text-sm leading-7 text-slate-600">
+        <h2 className="text-lg font-bold text-slate-900">What You Will Find Here</h2>
+        <p>
+          The library is organised around the course code, because that is how VU students actually search. Every course page brings together that subject's lecture handouts, solved midterm and finalterm past papers, quiz and MCQ files, assignment files and short notes. Beyond the files, the Prep Hub holds solved midterm and finalterm packs you can read directly on the page with verified answer keys and model answers, the Demo Exam recreates the real VU exam screens for timed practice in midterm and finalterm form, and the Assignment Studios walk you through guided sample solutions you personalise with your own name and student ID, preview, and download in the format your instructor asked for.
+        </p>
+        <h2 className="text-lg font-bold text-slate-900">How Material Is Checked</h2>
+        <p>
+          Past-paper collections prepared by well-known student contributors such as Moaaz and Waqar Siddhu are credited to them, and the Disclaimer page explains attribution and how a rights holder can ask for material to be removed. Solved packs are checked against their answer keys before publication, assignment samples are built so that personalising them cannot change a correct answer into a wrong one, and student paper reviews are published only after approval. Peer-prepared solutions can still contain mistakes, so cross-check with your official handouts and lectures — and report anything that looks wrong through the request page, with the page link and course code.
+        </p>
+        <h2 className="text-lg font-bold text-slate-900">Independence and Contact</h2>
+        <p>
+          MIHORA VU Study is an independent, non-commercial student-welfare initiative. It is not operated by, sponsored by or affiliated with the Virtual University, and it does not speak for the university; for admissions, fees, LMS access, datesheets and results, always rely on official university channels. Corrections and broken-link reports go to <a href={`mailto:${CONTACT_EMAILS.support}`} className="text-blue-700 font-semibold hover:underline">{CONTACT_EMAILS.support}</a>, general enquiries to <a href={`mailto:${CONTACT_EMAILS.general}`} className="text-blue-700 font-semibold hover:underline">{CONTACT_EMAILS.general}</a>, and legal or copyright notices to <a href={`mailto:${CONTACT_EMAILS.legal}`} className="text-blue-700 font-semibold hover:underline">{CONTACT_EMAILS.legal}</a>.
+        </p>
+      </ScrollReveal>
+
       {/* Official Academic Disclaimer */}
       <div className="p-6 rounded-2xl bg-amber-50/80 border border-amber-200 text-amber-950 space-y-2 text-xs">
         <div className="font-bold flex items-center gap-2 text-amber-900 text-sm">

@@ -70,9 +70,22 @@ export const DisclaimerPage: React.FC<DisclaimerPageProps> = ({ onNavigateHome, 
             ]
           },
           {
-            title: '4. Takedown & Copyright Notice Procedure',
+            title: '4. Attribution — Moaaz, Waqar Siddhu and Other Contributors',
             paragraphs: [
-              'If you are an educator, author, or copyright holder and believe any specific document should be removed or updated, please email hr@mihora.tech with the page link. We honor valid academic takedown requests expeditiously.'
+              'The best-known collections in this library are those of Moaaz, whose solved midterm papers generations of VU students have revised from, and Waqar Siddhu, whose finalterm objective compilations are similarly widely used. Other senior students and alumni have contributed notes, short-question compilations and MCQ files over the years. Their work is credited to them wherever it is listed and is never sold. If you are one of these contributors and want your name shown differently, your material updated, or your material removed, contact hr@mihora.tech and it will be done.'
+            ]
+          },
+          {
+            title: '5. Academic Integrity',
+            paragraphs: [
+              'Assignment Studios and solved samples are learning aids: they show structure, formatting and one correct approach so you can produce your own work. Submitting an identical copy of any sample — from here or anywhere — can receive zero marks and may be treated as academic dishonesty by the university. Personalise every solution, understand it, and submit work that is genuinely yours. Automated mass downloading and reverse-engineering of the catalogue are also not permitted; developers who need programmatic access should use the free VU MCQ API instead.'
+            ]
+          },
+          {
+            title: '6. Takedown & Copyright Notice Procedure',
+            paragraphs: [
+              'If you are an educator, author, contributor, or other rights holder and believe any specific document should be removed, corrected, or credited differently, email hr@mihora.tech with the page link, the document name, and a short statement of your rights in the material. Valid requests are honored promptly: the entry is removed or corrected, and the catalogue is updated so the same listing does not quietly return.',
+              'Students reporting a wrong answer or a broken link should use support@mihora.tech or the request page instead, including the page link and course code so the entry can be fixed for the next student.'
             ]
           }
         ].map((sec, idx) => (

@@ -80,16 +80,7 @@ export function getMidtermCoursesGrouped(): Array<{
   return result;
 }
 
-export function extractMidtermSlugFromPath(pathname: string): string | null {
-  const clean = (pathname || '').split('?')[0].split('#')[0];
-  const match = clean.match(/^\/midterm-prep\/(.+?)\/?$/i);
-  if (!match || !match[1]) return null;
-  try {
-    return decodeURIComponent(match[1]);
-  } catch {
-    return match[1];
-  }
-}
+export { extractMidtermSlugFromPath } from './midtermPrepLight';
 
 export function findMidtermEntryBySlug(rawSlugOrPath: string): MidtermPrepIndexEntry | null {
   if (!rawSlugOrPath) return null;

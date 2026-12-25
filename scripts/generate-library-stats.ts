@@ -45,6 +45,44 @@ for (const r of resources) {
   }
 }
 
+// Starter MCQ/subjective sets + midterm prep packs: the app shell only
+// needs counts and set metadata (id/code/title/term/question count) for
+// home cards, breadcrumbs and slug routing. Importing the full question
+// data statically put ~450 KB of starter questions and ~820 KB of prep
+// index JSON into the homepage bundle (audit 25 Dec 2026), so the shell
+// reads these generated constants and the full data loads with the lazy
+// pages that actually render questions.
+import { mcqSets } from '../src/data/mcqs/index';
+import { subjectiveSets } from '../src/data/subjective/index';
+
+const midtermIndex: Array<{ courseCode: string }> = JSON.parse(
+  fs.readFileSync(path.resolve('src/data/midterm-prep-index.json'), 'utf-8')
+);
+const midtermPrepCourseCount = new Set(
+  midtermIndex.map((e) => e.courseCode.toUpperCase())
+).size;
+
+const starterSetIndex = (
+  sets: Array<{
+    id: string;
+    courseCode: string;
+    courseTitle: string;
+    term: string;
+    termLabel: string;
+    description: string;
+    questions: unknown[];
+  }>
+) =>
+  sets.map((s) => ({
+    id: s.id,
+    courseCode: s.courseCode,
+    courseTitle: s.courseTitle,
+    term: s.term,
+    termLabel: s.termLabel,
+    description: s.description,
+    questionCount: s.questions.length
+  }));
+
 const guidesIndex: unknown[] = JSON.parse(
   fs.readFileSync(path.resolve('public/study-guides/_index.json'), 'utf-8')
 );
@@ -81,6 +119,28 @@ export const UNIQUE_FILES_BY_COURSE: Record<string, number> = ${JSON.stringify(
 export function uniqueFilesForCourse(courseCode: string): number {
   return UNIQUE_FILES_BY_COURSE[courseCode.toUpperCase()] || 0;
 }
+
+// Midterm Prep packs (src/data/midterm-prep-index.json). The full index
+// loads only with prep/course/midterm routes; counts are shell-safe.
+export const MIDTERM_PREP_PACK_COUNT = ${midtermIndex.length};
+export const MIDTERM_PREP_COURSE_COUNT = ${midtermPrepCourseCount};
+
+// Starter MCQ/subjective set metadata for shell routing, breadcrumbs and
+// home cards. Full questions stay in src/data/mcqs + src/data/subjective
+// and load with the lazy pages that render them.
+export interface StarterSetMeta {
+  id: string;
+  courseCode: string;
+  courseTitle: string;
+  term: string;
+  termLabel: string;
+  description: string;
+  questionCount: number;
+}
+export const STARTER_MCQ_SETS: StarterSetMeta[] = ${JSON.stringify(starterSetIndex(mcqSets), null, 2)};
+export const STARTER_SUBJECTIVE_SETS: StarterSetMeta[] = ${JSON.stringify(starterSetIndex(subjectiveSets), null, 2)};
+export const STARTER_MCQ_QUESTION_TOTAL = ${mcqSets.reduce((sum, x) => sum + x.questions.length, 0)};
+export const STARTER_SUBJECTIVE_QUESTION_TOTAL = ${subjectiveSets.reduce((sum, x) => sum + x.questions.length, 0)};
 `;
 
 fs.writeFileSync(path.resolve('src/utils/libraryStats.ts'), out, 'utf-8');
