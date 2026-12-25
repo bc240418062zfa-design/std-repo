@@ -516,7 +516,7 @@ const fullHtml = `<!doctype html>
 
       <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
         <p style="font-size: 0.9rem; color: #cbd5e1;">
-          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA TECH</a> ·
+          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA VU Study</a> ·
           <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> ·
           <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">Demo Exam</a> ·
           <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> ·
@@ -527,7 +527,7 @@ const fullHtml = `<!doctype html>
           <a href="/api/" style="color: #cbd5e1; text-decoration: none;">VU MCQ API — Free Key</a>
         </p>
         <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.75rem;">
-          &copy; ${new Date().getFullYear()} MIHORA TECH. Educational Welfare &amp; CSR Initiative.
+          &copy; ${new Date().getFullYear()} MIHORA VU Study. Educational Welfare &amp; CSR Initiative.
         </p>
         <p style="font-size: 0.8rem; color: #64748b; margin-top: 0.5rem;">
           MIHORA VU STUDY LIBRARY – Comprehensive academic index for Virtual University.

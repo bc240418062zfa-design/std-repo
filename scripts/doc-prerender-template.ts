@@ -313,7 +313,7 @@ ${prevNextHtml}
 ${relatedHtml}
 <p><a href="/courses/${esc(courseLower)}">All ${esc(code)} files</a> · <a href="/prep-hub">Prep Hub</a> · <a href="/vu-mcqs-bank">MCQs Bank</a></p>
 </main>
-<footer class="prerender-shell"><p>© MIHORA TECH · <a href="/about">About</a> · <a href="/disclaimer">Disclaimer</a> · <a href="/security">Privacy</a></p><a href="/api/export-all.json" rel="nofollow" aria-hidden="true" tabindex="-1" style="display:none">Archive</a></footer>
+<footer class="prerender-shell"><p>© MIHORA VU Study · <a href="/about">About</a> · <a href="/disclaimer">Disclaimer</a> · <a href="/security">Privacy</a></p><a href="/api/export-all.json" rel="nofollow" aria-hidden="true" tabindex="-1" style="display:none">Archive</a></footer>
 </div>
 <script type="module" crossorigin src="${esc(ctx.spaAssets.js)}"></script>
 </body>
