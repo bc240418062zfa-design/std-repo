@@ -462,3 +462,189 @@ export const UNIQUE_FILES_BY_COURSE: Record<string, number> = {
 export function uniqueFilesForCourse(courseCode: string): number {
   return UNIQUE_FILES_BY_COURSE[courseCode.toUpperCase()] || 0;
 }
+
+// Midterm Prep packs (src/data/midterm-prep-index.json). The full index
+// loads only with prep/course/midterm routes; counts are shell-safe.
+export const MIDTERM_PREP_PACK_COUNT = 975;
+export const MIDTERM_PREP_COURSE_COUNT = 382;
+
+// Starter MCQ/subjective set metadata for shell routing, breadcrumbs and
+// home cards. Full questions stay in src/data/mcqs + src/data/subjective
+// and load with the lazy pages that render them.
+export interface StarterSetMeta {
+  id: string;
+  courseCode: string;
+  courseTitle: string;
+  term: string;
+  termLabel: string;
+  description: string;
+  questionCount: number;
+}
+export const STARTER_MCQ_SETS: StarterSetMeta[] = [
+  {
+    "id": "cs201-midterm",
+    "courseCode": "CS201",
+    "courseTitle": "Introduction to Programming",
+    "term": "midterm",
+    "termLabel": "Midterm",
+    "description": "C/C++ programming fundamentals, control structures, loops, functions, arrays, pointers, structures, and unions.",
+    "questionCount": 69
+  },
+  {
+    "id": "cs301-midterm",
+    "courseCode": "CS301",
+    "courseTitle": "Data Structures",
+    "term": "midterm",
+    "termLabel": "Midterm",
+    "description": "Linked lists, stacks, queues, priority queues, infix/postfix expressions, recursion, binary search trees, and AVL trees.",
+    "questionCount": 50
+  },
+  {
+    "id": "cs304-midterm",
+    "courseCode": "CS304",
+    "courseTitle": "Object Oriented Programming",
+    "term": "midterm",
+    "termLabel": "Midterm",
+    "description": "Classes, objects, encapsulation, abstraction, inheritance, composition, aggregation, polymorphism, and operator overloading.",
+    "questionCount": 69
+  },
+  {
+    "id": "cs403-midterm",
+    "courseCode": "CS403",
+    "courseTitle": "Database Management Systems",
+    "term": "midterm",
+    "termLabel": "Midterm",
+    "description": "Data models, three-level schema architecture, DFDs, ER modeling, cardinality, relational algebra, keys, integrity constraints, and normalization (1NF–5NF).",
+    "questionCount": 330
+  },
+  {
+    "id": "cs504-midterm",
+    "courseCode": "CS504",
+    "courseTitle": "Software Engineering - I",
+    "term": "midterm",
+    "termLabel": "Midterm",
+    "description": "Software requirements, functional & non-functional criteria, UML diagrams, domain modeling, architecture, cohesion & coupling.",
+    "questionCount": 75
+  },
+  {
+    "id": "cs601-midterm",
+    "courseCode": "CS601",
+    "courseTitle": "Data Communication",
+    "term": "midterm",
+    "termLabel": "Midterm",
+    "description": "TCP/IP model, signals, line coding, ASK/FSK/QAM, PCM sampling, multiplexing, switching, Ethernet MAC, ALOHA/CSMA, and wireless links.",
+    "questionCount": 79
+  },
+  {
+    "id": "cs201-finalterm",
+    "courseCode": "CS201",
+    "courseTitle": "Introduction to Programming",
+    "term": "finalterm",
+    "termLabel": "Finalterm",
+    "description": "Dynamic memory, streams & manipulators, operator overloading, templates, classes, constructors/destructors, and friend functions.",
+    "questionCount": 63
+  },
+  {
+    "id": "eng101-midterm",
+    "courseCode": "ENG101",
+    "courseTitle": "English Comprehension",
+    "term": "midterm",
+    "termLabel": "Midterm",
+    "description": "Verified onscreen MCQs for ENG101 Midterm examinations covering vocabulary, antonyms, roots, prefixes, suffixes, connectors, cause-and-effect, and reading comprehension.",
+    "questionCount": 64
+  },
+  {
+    "id": "eng201-midterm",
+    "courseCode": "ENG201",
+    "courseTitle": "Business and Technical English",
+    "term": "midterm",
+    "termLabel": "Midterm",
+    "description": "High-yield verified onscreen MCQs for ENG201 Midterm examinations covering 7 Cs, business letters, reports, memos, audience analysis, and oral presentations.",
+    "questionCount": 94
+  },
+  {
+    "id": "mgt301-midterm",
+    "courseCode": "MGT301",
+    "courseTitle": "Principles of Marketing",
+    "term": "midterm",
+    "termLabel": "Midterm",
+    "description": "Comprehensive onscreen practice MCQs for MGT301 Midterm examinations covering Core Concepts, 4Ps/4Cs, BCG Matrix, Segmentation, Consumer Behavior, and PLC.",
+    "questionCount": 80
+  },
+  {
+    "id": "mgt501-midterm",
+    "courseCode": "MGT501",
+    "courseTitle": "Human Resource Management",
+    "term": "midterm",
+    "termLabel": "Midterm",
+    "description": "Exam-focused onscreen solved MCQs for MGT501 Human Resource Management covering OB, HRIS, Job Analysis, Recruitment, Selection, and Employee Attitudes.",
+    "questionCount": 60
+  },
+  {
+    "id": "pak301-midterm",
+    "courseCode": "PAK301",
+    "courseTitle": "Pakistan Studies",
+    "term": "midterm",
+    "termLabel": "Midterm",
+    "description": "High-probability onscreen MCQs for PAK301 Midterm exam review covering Ideology of Pakistan, Sir Syed, Muslim League, Quaid-e-Azam, Iqbal, Lahore Resolution, and Partition history.",
+    "questionCount": 79
+  }
+];
+export const STARTER_SUBJECTIVE_SETS: StarterSetMeta[] = [
+  {
+    "id": "cs201-subjective",
+    "courseCode": "CS201",
+    "courseTitle": "Introduction to Programming",
+    "term": "midterm",
+    "termLabel": "Core & Exam Prep",
+    "description": "High-yield C++ subjective fast-prep covering pointers, dynamic memory allocation, file pointers (seekg/tellg), constructors, destructors, operator overloading, and templates.",
+    "questionCount": 8
+  },
+  {
+    "id": "cs301-subjective",
+    "courseCode": "CS301",
+    "courseTitle": "Data Structures",
+    "term": "midterm",
+    "termLabel": "Core & Exam Prep",
+    "description": "Rapid exam-prep deck for CS301 covering Binary Tree node/link formulas, AVL tree rotations, Min/Max Heap array rules, Hashing linear probing, Dynamic Equivalence, and Huffman decoding.",
+    "questionCount": 6
+  },
+  {
+    "id": "cs403-subjective",
+    "courseCode": "CS403",
+    "courseTitle": "Database Management Systems",
+    "term": "midterm",
+    "termLabel": "Core & Exam Prep",
+    "description": "Focused DBMS fast-prep deck covering Horizontal/Vertical Partitioning, Clustered vs Non-Clustered Indexes, 1NF–3NF Normalization, SQL DDL/DML/Views, Concurrency & ACID properties.",
+    "questionCount": 5
+  },
+  {
+    "id": "eng201-subjective",
+    "courseCode": "ENG201",
+    "courseTitle": "Business and Technical English Writing",
+    "term": "midterm",
+    "termLabel": "Core & Exam Prep",
+    "description": "Rapid revision deck for ENG201 covering Report Superstructures, Letter vs Memo Formats, Persuasive Messages (AIDA), Comma Splice Fixes, Biased Language, and Visual Aids.",
+    "questionCount": 6
+  },
+  {
+    "id": "mgt301-subjective",
+    "courseCode": "MGT301",
+    "courseTitle": "Principles of Marketing",
+    "term": "midterm",
+    "termLabel": "Core & Exam Prep",
+    "description": "High-speed marketing exam prep covering Product Mix Dimensions (Width/Length/Depth), Brand Development Strategies, Pricing Methods, Derived Demand, and STP Strategy.",
+    "questionCount": 5
+  },
+  {
+    "id": "pak301-subjective",
+    "courseCode": "PAK301",
+    "courseTitle": "Pakistan Studies",
+    "term": "midterm",
+    "termLabel": "Core & Exam Prep",
+    "description": "Fast-memorization deck for PAK301 covering the Objectives Resolution (1949), BPC Reports & Bogra Formula, 1956/1962/1973 Constitutions, Industrialization (PIDC), Resources & Foreign Policy.",
+    "questionCount": 6
+  }
+];
+export const STARTER_MCQ_QUESTION_TOTAL = 1112;
+export const STARTER_SUBJECTIVE_QUESTION_TOTAL = 36;

@@ -1,4 +1,11 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "./**/*.tsx";
+@source "./**/*.ts";
+@source not "./data";
+@source "../scripts/doc-prerender-template.ts";
+@source "../scripts/generate-index-html.ts";
+@source "../scripts/study-guides-routes.ts";
 
 /* Dark theme — class-based variant (Tailwind v4). The `dark` class on
    <html> (set by the <head> init script before first paint, toggled by

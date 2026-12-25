@@ -251,7 +251,7 @@ gtag('js', new Date());
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, noai, noimageai">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="tdm-reservation" content="1">
 <meta name="tdm-policy" content="https://study.mihora.tech/humans.txt">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -340,7 +340,7 @@ export function buildDocRedirectPage(fromSlug: string, targetPath: string): stri
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Redirecting… | MIHORA VU</title>
-<meta name="robots" content="noindex, follow, noai, noimageai">
+<meta name="robots" content="noindex, follow">
 <meta name="tdm-reservation" content="1">
 <meta name="tdm-policy" content="https://study.mihora.tech/humans.txt">
 <meta name="referrer" content="strict-origin-when-cross-origin">

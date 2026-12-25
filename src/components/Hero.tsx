@@ -13,10 +13,9 @@ import {
   MessageSquareQuote
 } from 'lucide-react';
 import { Course } from '../types';
-import { uniqueFilesForCourse } from '../utils/libraryStats';
+import { uniqueFilesForCourse, STARTER_SUBJECTIVE_QUESTION_TOTAL } from '../utils/libraryStats';
 import { trackFormSubmit, trackSearch, trackYoutubeClick } from '../utils/analytics';
 import { YOUTUBE_CHANNEL_URL } from './Retention';
-import { subjectiveSets } from '../data/subjective';
 import {
   DEMO_EXAM_QUESTION_COUNT_TOTAL,
   DEMO_EXAM_SUBJECT_COUNT,
@@ -85,10 +84,7 @@ export const Hero: React.FC<HeroProps> = ({
 }) => {
   const { total: reviewsTotal } = useReviewsCount();
   const totalMcqQuestions = DEMO_EXAM_QUESTION_COUNT_TOTAL;
-  const totalSubjectiveQuestions = useMemo(
-    () => subjectiveSets.reduce((sum, s) => sum + s.questions.length, 0),
-    []
-  );
+  const totalSubjectiveQuestions = STARTER_SUBJECTIVE_QUESTION_TOTAL;
   const sectionRef = useRef<HTMLElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -342,7 +338,7 @@ export const Hero: React.FC<HeroProps> = ({
               className="text-[38px] leading-[1.02] sm:text-6xl lg:text-[68px] 2xl:text-[72px] font-extrabold tracking-tight text-white max-w-4xl 2xl:max-w-5xl mx-auto drop-shadow-[0_4px_24px_rgba(2,6,23,0.65)]"
               style={{ textWrap: 'balance' }}
             >
-              Solved Past Papers, Handouts &amp;{' '}
+              VU Solved Past Papers, Handouts &amp;{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-sky-200 to-amber-200 animate-gradient-text">
                 Interactive Exam Practice
               </span>

@@ -405,18 +405,11 @@ const ROUTES: RouteSEO[] = [
       "@id": "https://study.mihora.tech/courses#catalog",
       "name": "Virtual University Courses Directory",
       "description": `Comprehensive index of all ${allCoursesList.length}+ academic courses taught at Virtual University with 2026 assignment solution guides and solved past papers.`,
-      "numberOfItems": allCoursesList.length,
-      "itemListElement": allCoursesList.map((c, i) => ({
-        "@type": "Course",
-        "position": i + 1,
-        "name": `${c.code} - ${c.title}`,
-        "courseCode": c.code,
-        "provider": {
-          "@type": "Organization",
-          "name": "Virtual University"
-        },
-        "url": `https://study.mihora.tech/courses/${c.code.toLowerCase()}`
-      }))
+      // numberOfItems only: embedding all 455 Course objects cost
+      // ~180 KB of HTML (audit 25 Dec 2026). Every course keeps its own
+      // Course schema on its own page, and the directory below still
+      // links all of them for crawlers.
+      "numberOfItems": allCoursesList.length
     },
     preRenderedHtml: `
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
@@ -425,24 +418,11 @@ const ROUTES: RouteSEO[] = [
           Browse all ${allCoursesList.length} accredited undergraduate, graduate, and associate degree courses of Virtual University. Select any course to access verified midterm past papers, final term solved files, Moaaz &amp; Waqar Siddhu MCQs, updated handouts, and <strong>VU Assignment Solution 2026 (Latest)</strong>.
         </p>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Course directory — all ${allCoursesList.length} courses</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 2rem;">
-          ${allCoursesList.map(c => `
-            <div style="padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-              <a href="/courses/${c.code.toLowerCase()}/" style="text-decoration: none; font-weight: 800; color: #0066ff; font-size: 1.15rem; display: block;">
-                ${c.code} – ${c.title}
-              </a>
-              <div style="color: #64748b; font-size: 0.85rem; margin-top: 0.35rem;">
-                Faculty: <strong>${c.faculty}</strong> • ${c.fileCount > 0 ? `${uniqueFilesByCourse[c.code.toUpperCase()] || 0} Unique File${(uniqueFilesByCourse[c.code.toUpperCase()] || 0) === 1 ? '' : 's'}` : 'Midterm Prep 2026 Question Banks'}
-              </div>
-              <div style="margin-top: 0.75rem; font-size: 0.8rem; color: #0284c7;">
-                <a href="/courses/${c.code.toLowerCase()}/" style="text-decoration: underline; color: #0284c7; margin-right: 0.75rem;">Study Archive</a>
-                ${ASSIGNMENT_STUDIOS.find((st) => st.code === c.code)
-                  ? `<a href="/assignments/${ASSIGNMENT_STUDIOS.find((st) => st.code === c.code)!.slug}/" style="text-decoration: underline; color: #059669;">${c.code} Assignment 2 Studio</a>`
-                  : `<a href="/prep-hub/" style="text-decoration: underline; color: #b45309;">Prep Hub 2026</a>`}
-              </div>
-            </div>
-          `).join('')}
-        </div>
+        <p style="color: #475569; line-height: 1.6;">Use the search above once the page loads, or pick your course code from the full directory below. Every course page carries its past papers, handouts, Prep Hub packs and assignment guidance.</p>
+        <style>.cdir{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.5rem;margin-top:1rem}.cdir a{display:block;padding:.65rem .8rem;border:1px solid #e2e8f0;border-radius:10px;background:#fff;color:#0066ff;font-weight:700;text-decoration:none;font-size:.92rem}.cdir span{display:block;color:#64748b;font-weight:500;font-size:.78rem;margin-top:.15rem}</style>
+        <nav class="cdir" aria-label="All Virtual University courses">
+          ${allCoursesList.map(c => `<a href="/courses/${c.code.toLowerCase()}/">${c.code} – ${c.title}<span>${c.faculty} · ${c.fileCount > 0 ? `${uniqueFilesByCourse[c.code.toUpperCase()] || 0} unique files` : 'Prep Hub packs & guides'}</span></a>`).join('')}
+        </nav>
       </div>
     `
   },
@@ -997,15 +977,30 @@ const ROUTES: RouteSEO[] = [
   {
     path: 'security',
     title: 'Privacy, Security & Resource Safety | MIHORA VU',
-    description: 'Our student safety commitment: no accounts, verified clean academic files, and instant direct downloads without login on MIHORA VU. See our Privacy Policy for analytics and review-submission details.',
+    description: 'How MIHORA VU Study protects students: no accounts, no passwords, no payments and no ads; what Google Analytics counts, how reviews and requests are stored, and how downloads and third-party links work.',
     canonical: 'https://study.mihora.tech/security',
     keywords: 'mihora vu, mihora tech privacy, virtual university safe past papers, safe study portal',
-    preRenderedHtml: `
-      <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">Privacy, Safety &amp; Trust Guarantee</h1>
-        <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
-          MIHORA STUDY LIBRARY is a non-commercial educational public service for VU students: no accounts, no payments, verified clean files. Read our <a href="/privacy-policy/">Privacy Policy</a> for how analytics and review submissions work.
-        </p>
+        preRenderedHtml: `
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">Privacy, Security &amp; Resource Safety</h1>
+        <p style="color: #475569; line-height: 1.7; margin-top: 0.75rem;">MIHORA VU Study is a free study library with a deliberately small data footprint: no student accounts, no payments, and no advertising. This page explains, in plain language, what the site does and does not collect, how downloads work, what third-party services are involved, and how to protect yourself while using any study site — including this one. The formal version of the same commitments is the <a href="/privacy-policy/">Privacy Policy</a>.</p>
+        <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">No accounts, no passwords, no payments</h2>
+        <p style="color: #475569; line-height: 1.7; margin-top: 0.75rem;">You never register to read or download study material here, so the site holds no student passwords, no LMS credentials and no roll numbers. Nothing on the site is sold, so there are no card details, no checkout and no payment processor. This matters for your safety beyond this site: your VU LMS password should only ever be typed on the university's own login pages. If a page, message or person claiming to be MIHORA VU Study asks for your LMS password, your roll number for "verification", or money for notes or past papers, treat it as a scam, do not reply, and report it through the <a href="/request/">request page</a> or to <a href="mailto:support@mihora.tech">support@mihora.tech</a>.</p>
+        <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Analytics and cookies</h2>
+        <p style="color: #475569; line-height: 1.7; margin-top: 0.75rem;">The site uses Google Analytics 4 to count visits in aggregate — which pages students open, which subjects are searched for, and whether the site is fast enough on student phones and connections. That measurement is how broken pages and slow sections get found and fixed. Analytics cookies are set by Google for that counting; the site itself stores only small preferences in your browser, such as your light or dark theme choice and recently viewed subjects, so the library can reopen where you left off. Those preferences stay on your device. You can block or clear cookies in your browser settings at any time; the library, downloads and demo exam keep working without them.</p>
+        <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Reviews and requests you choose to submit</h2>
+        <p style="color: #475569; line-height: 1.7; margin-top: 0.75rem;">Two features accept information from you, and only when you choose to use them. When you submit a midterm or finalterm paper review, the subject, your review text, an optional name, and a hashed form of your IP address used for spam prevention are stored on Cloudflare; the review is published only after approval, and you can ask for it to be removed. When you send a request or complaint, the details you write — and a screenshot or document if you attach one, up to 2 MB — are stored so the request can be handled, and you receive a tracking ID. Neither feature needs an account, and submitted information is not sold or used for advertising.</p>
+        <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Downloads and third-party links</h2>
+        <p style="color: #475569; line-height: 1.7; margin-top: 0.75rem;">Study files are ordinary documents — PDFs, Word documents and slides — and the catalogue is checked for spam, broken links and executable files, which do not belong in a study library. Some files open through Google Drive or a file-hosting mirror, because that is where the original collections live; when you follow such a link you are on that provider's service and its terms and privacy policy apply there. A document preview inside this site never asks you to install software, enable macros or sign in to view a file. If a download ever behaves differently — an installer, a macro prompt, a login wall — stop, do not open it, and report the page link so the entry can be checked and removed if needed.</p>
+        <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Keeping your own device safe</h2>
+        <ul>
+          <li style="color: #475569; line-height: 1.7;">Download study files only from pages you reached through this site's own course pages and search, not from look-alike domains shared in messages.</li>
+          <li style="color: #475569; line-height: 1.7;">Keep your browser updated, and let your device's built-in protection scan downloaded documents as it normally would.</li>
+          <li style="color: #475569; line-height: 1.7;">Never reuse your LMS password on any other site, and never share it with anyone offering to "check" your assignments or results.</li>
+          <li style="color: #475569; line-height: 1.7;">Assignment samples are for learning and personalisation; submitting an identical copy can earn zero marks, so always make the work your own.</li>
+        </ul>
+        <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Questions and removal requests</h2>
+        <p style="color: #475569; line-height: 1.7; margin-top: 0.75rem;">Privacy questions, review-removal requests and safety reports go to <a href="mailto:support@mihora.tech">support@mihora.tech</a> or through the <a href="/request/">request page</a>; legal and copyright notices go to <a href="mailto:hr@mihora.tech">hr@mihora.tech</a>. Including the exact page link helps us act quickly. See also <a href="/about/">About MIHORA VU Study</a> and the <a href="/disclaimer/">Academic Disclaimer</a>.</p>
       </div>
     `
   },
@@ -1120,15 +1115,24 @@ const ROUTES: RouteSEO[] = [
   {
     path: 'about',
     title: 'About MIHORA VU Study – Free VU Study Resources',
-    description: 'Learn about MIHORA VU Study\'s non-commercial educational CSR mission to provide free, fast, and structured academic study archives for VU students.',
+    description: 'MIHORA VU Study is a free, independent study library for Virtual University students: course-wise past papers, handouts, solved Prep Hub packs, a VUTES-style demo exam and assignment studios, with no account and no payment.',
     canonical: 'https://study.mihora.tech/about',
     keywords: 'mihora vu, about mihora tech, mihora educational csr, virtual university free study library',
-    preRenderedHtml: `
-      <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">About MIHORA VU Study &amp; Academic CSR Initiative</h1>
-        <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
-          MIHORA TECH is an enterprise software engineering and cloud systems organization. The MIHORA STUDY LIBRARY is a non-commercial corporate social responsibility (CSR) project dedicated to empowering higher education.
-        </p>
+        preRenderedHtml: `
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">About MIHORA VU Study</h1>
+        <p style="color: #475569; line-height: 1.7; margin-top: 0.75rem;">MIHORA VU Study (study.mihora.tech) is a free, independent study library built for students of the Virtual University. It exists for one practical reason: VU students study at a distance, often alongside jobs and family responsibilities, and the material they need before a midterm or finalterm paper is usually scattered across informal groups, expired download links and ad-heavy blogs. This site gathers that material in one place, organises it by course code, and keeps it open to read and download without an account, a subscription or a payment of any kind.</p>
+        <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">What you will find here</h2>
+        <p style="color: #475569; line-height: 1.7; margin-top: 0.75rem;">The library is organised around the course code, because that is how VU students actually search. The <a href="/courses/">course directory</a> covers all ${allCoursesList.length} catalogued courses across Computer Science, Business Administration, Mathematics, Education, Humanities and the other faculties, and every course page brings together the files that belong to that subject: lecture handouts, solved midterm and finalterm past papers, quiz and MCQ files, assignment files and short notes. In total the catalogue holds ${uniqueResourceCount.toLocaleString()} unique study files across ${totalResourceCount.toLocaleString()} catalog records, with repeat listings of the same file collapsed so the numbers you see describe real files, not duplicates.</p>
+        <p style="color: #475569; line-height: 1.7; margin-top: 0.75rem;">Beyond the file library, three study tools do most of the daily work. The <a href="/prep-hub/">Prep Hub</a> holds ${allMidtermEntries.length} solved midterm and finalterm packs across ${groupedMidtermCourses.length} courses that you can read directly on the page, with verified answer keys for the MCQs and model answers for the subjective questions. The <a href="/mcqs/">Demo Exam</a> recreates the look and rules of the real VU exam screens so you can practise timed papers before the actual day, in midterm and finalterm form. The <a href="/assignments/">Assignment Studios</a> walk you through guided sample solutions that you personalise with your own name and student ID, preview, and download in the format your instructor asked for. Around those sit student paper reviews, a handbook guide, marks and GPA calculators, and a free MCQ API for developers.</p>
+        <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">How the material is organised and checked</h2>
+        <p style="color: #475569; line-height: 1.7; margin-top: 0.75rem;">Every file in the catalogue is indexed under its course code with its type — handout, midterm, finalterm, quiz, MCQ file or assignment — so a search for a subject returns that subject's material rather than a mixed pile. Past-paper collections prepared by well-known student contributors such as Moaaz and Waqar Siddhu are credited to them, and the <a href="/disclaimer/">Disclaimer</a> explains attribution and how a rights holder can ask for material to be removed. Solved packs are checked against their answer keys before they are published, assignment samples are written so that customising them cannot change a correct answer into a wrong one, and student reviews are published only after approval. None of this makes the library perfect: peer-prepared solutions can contain mistakes, which is why every student is encouraged to cross-check with the official handouts and lectures, and to report anything that looks wrong.</p>
+        <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Who this is for, and what it costs</h2>
+        <p style="color: #475569; line-height: 1.7; margin-top: 0.75rem;">The library is for current VU students preparing for assignments, quizzes, GDBs, midterms and finalterms, and for anyone revising a subject before the next semester. It is free, and the intention is that it stays free: there are no paywalls, no premium tiers, no download countdowns and no advertising. You do not create an account to read or download study material, and the site never asks for your LMS password, roll number or payment details. If any page or message ever asks you for those things in this site's name, it is not us.</p>
+        <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Independence</h2>
+        <p style="color: #475569; line-height: 1.7; margin-top: 0.75rem;">MIHORA VU Study is an independent student-welfare initiative. It is not operated by, sponsored by or affiliated with the Virtual University, and it does not speak for the university. Course outlines, handouts and exam formats remain the property of their respective educators and the university. For admissions, fees, LMS access, datesheets and results, always rely on the university's official channels; this library is a study aid, not an official source.</p>
+        <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Corrections, requests and contact</h2>
+        <p style="color: #475569; line-height: 1.7; margin-top: 0.75rem;">If a link is broken, a solution looks wrong, or your subject is missing material, tell us through the <a href="/request/">request page</a> — no sign-in is needed, and you receive a tracking ID so you can follow the outcome. General enquiries go to <a href="mailto:contact@mihora.tech">contact@mihora.tech</a>, corrections and broken-link reports to <a href="mailto:support@mihora.tech">support@mihora.tech</a>, and legal or copyright notices to <a href="mailto:hr@mihora.tech">hr@mihora.tech</a>. Including the page link and the course code in your message is the fastest way to get a useful answer. Read next: <a href="/security/">Privacy, Security &amp; Resource Safety</a> and the <a href="/disclaimer/">Academic Disclaimer</a>.</p>
       </div>
     `
   },
@@ -1186,15 +1190,25 @@ const ROUTES: RouteSEO[] = [
   {
     path: 'disclaimer',
     title: 'Academic Disclaimer & Fair Use Notice | MIHORA VU',
-    description: 'Fair educational use disclosures, copyright policies, student ethics, and independent non-affiliation notice with Virtual University.',
+    description: 'Academic disclaimer for MIHORA VU Study: independence from the Virtual University, ownership of course material, Moaaz and Waqar Siddhu attribution, fair educational use, accuracy limits and the takedown procedure.',
     canonical: 'https://study.mihora.tech/disclaimer',
     keywords: 'mihora vu, academic disclaimer, fair use educational resource, virtual university terms',
-    preRenderedHtml: `
-      <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        preRenderedHtml: `
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
         <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">Academic Disclaimer &amp; Fair Educational Use Notice</h1>
-        <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
-          MIHORA STUDY LIBRARY is an independent educational indexing utility created for student revision purposes under international fair use doctrines.
-        </p>
+        <p style="color: #475569; line-height: 1.7; margin-top: 0.75rem;">MIHORA VU Study is an independent, non-commercial study library for Virtual University students. It is not operated by, sponsored by, endorsed by or affiliated with the Virtual University, and nothing on this site should be read as an official university announcement. This notice explains who owns the material in the library, the basis on which it is shared, the limits of its accuracy, and how a rights holder can have material corrected or removed.</p>
+        <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Ownership of course material</h2>
+        <p style="color: #475569; line-height: 1.7; margin-top: 0.75rem;">Course outlines, syllabus documents, video-lecture references, official handouts and institutional exam formats are and remain the intellectual property of their respective educators, course directors and the Virtual University. Indexing a handout under its course code, or linking to a document preview, does not transfer any ownership to this site, and no such claim is made. Students should treat the official handouts and lectures as the authoritative source for every subject.</p>
+        <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Student-contributed collections and attribution</h2>
+        <p style="color: #475569; line-height: 1.7; margin-top: 0.75rem;">Much of the past-paper and solved-question material in the library was prepared by student contributors and shared publicly within the VU student community for peer assistance. The best-known of these collections are those of Moaaz, whose solved midterm papers generations of students have revised from, and Waqar Siddhu, whose finalterm objective compilations are similarly widely used; other senior students and alumni have contributed notes, short-question compilations and MCQ files over the years. Their work is credited to them wherever it is listed, it is not sold, and it is presented here so that students who cannot find these collections elsewhere can still revise from them. If you are one of these contributors and want your name shown differently, your material updated, or your material removed, contact <a href="mailto:hr@mihora.tech">hr@mihora.tech</a> and it will be done.</p>
+        <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Fair educational use</h2>
+        <p style="color: #475569; line-height: 1.7; margin-top: 0.75rem;">The library is provided strictly for non-commercial, personal study: revision before quizzes, assignments, midterms and finalterms, at no charge, with no advertising and no paywall. Material is indexed and linked for that educational purpose under fair-use principles. That basis does not extend to republishing the collections commercially, mirroring the catalogue as a competing download site, or bulk-extracting files; automated mass downloading and reverse-engineering of the catalogue are not permitted, and developers who need programmatic access should use the free <a href="/api/">VU MCQ API</a> instead.</p>
+        <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Accuracy — read this before your paper</h2>
+        <p style="color: #475569; line-height: 1.7; margin-top: 0.75rem;">Solved papers, answer keys and model answers prepared by fellow students can contain typographical mistakes, outdated syllabus coverage and the occasional wrong answer, even after checking. Solved packs on this site are checked against their answer keys before publication and assignment samples are built so that personalising them cannot turn a correct answer wrong, but no peer-prepared material is a substitute for the official handout. Cross-check anything that matters against your lectures and handouts, and if you spot an error, report it through the <a href="/request/">request page</a> with the page link and course code so it can be corrected for the next student. Exam dates, rules and results must always be confirmed through official university channels.</p>
+        <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Academic integrity</h2>
+        <p style="color: #475569; line-height: 1.7; margin-top: 0.75rem;">Assignment Studios and solved samples are learning aids: they show structure, formatting and one correct approach so you can produce your own work. Submitting an identical copy of any sample — from here or anywhere — can receive zero marks and may be treated as academic dishonesty by the university. Personalise every solution, understand it, and submit work that is genuinely yours.</p>
+        <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Takedown and correction procedure</h2>
+        <p style="color: #475569; line-height: 1.7; margin-top: 0.75rem;">If you are an educator, author, contributor or other rights holder and believe a specific document should be removed, corrected or credited differently, email <a href="mailto:hr@mihora.tech">hr@mihora.tech</a> with the page link, the document name and a short statement of your rights in the material. Valid requests are honoured promptly: the entry is removed or corrected, and the catalogue is updated so the same listing does not quietly return. Students reporting a wrong answer or a broken link should use <a href="mailto:support@mihora.tech">support@mihora.tech</a> or the <a href="/request/">request page</a> instead. See also <a href="/about/">About MIHORA VU Study</a> and <a href="/security/">Privacy, Security &amp; Resource Safety</a>.</p>
       </div>
     `
   },
@@ -1454,11 +1468,12 @@ for (const course of allCoursesList) {
           <h2 style="font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-bottom: 0.75rem;">
             All ${course.code} Verified Document Preview Pages (${courseDocs.length} Document Pages)
           </h2>
-          <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.65rem;">
+          <style>.cdocs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.5rem}.cdocs a{display:block;padding:.55rem .7rem;border:1px solid #e2e8f0;border-radius:8px;color:#1d4ed8;text-decoration:none;font-size:.88rem;font-weight:600}.cdocs span{color:#64748b;font-size:.75rem}</style>
+          <ul class="cdocs">
             ${courseDocs
               .map(
                 (entry) =>
-                  `<li><a href="/doc/${escapeHtmlAttr(entry.slug)}/" style="display: block; padding: 0.6rem 0.75rem; border: 1px solid #e2e8f0; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-size: 0.88rem; font-weight: 600;">${escapeHtmlAttr(cleanDocumentDisplayTitle(entry.resource.name))} <span style="color: #64748b; font-size: 0.75rem;">(${escapeHtmlAttr(entry.resource.format)} · ${escapeHtmlAttr(entry.resource.type)})</span></a></li>`
+                  `<li><a href="/doc/${escapeHtmlAttr(entry.slug)}/">${escapeHtmlAttr(cleanDocumentDisplayTitle(entry.resource.name))} <span>(${escapeHtmlAttr(entry.resource.format)} · ${escapeHtmlAttr(entry.resource.type)})</span></a></li>`
               )
               .join('')}
           </ul>
@@ -2149,13 +2164,10 @@ export function prerenderAllRoutes() {
       `<meta name="description" content="${route.description.replace(/"/g, '&quot;')}" />`
     );
 
-    // 2B. Replace Meta Keywords if present
-    if (route.keywords) {
-      pageHtml = pageHtml.replace(
-        /<meta\s+name="keywords"\s+content=".*?"\s*\/?>/i,
-        `<meta name="keywords" content="${route.keywords.replace(/"/g, '&quot;')}" />`
-      );
-    }
+    // 2B. Meta keywords removed site-wide (audit 25 Dec 2026): Google
+    // ignores the tag; route.keywords values stay in source as an
+    // internal keyword map but are never emitted.
+    pageHtml = pageHtml.replace(/<meta\s+name="keywords"[^>]*>/i, '');
 
     // 3. Replace Canonical
     pageHtml = pageHtml.replace(

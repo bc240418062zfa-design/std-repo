@@ -5,8 +5,6 @@ import { CONTACT_EMAILS } from './config/contact';
 import { searchResources, countDedupedResources } from './search/searchEngine';
 import { resolveResourceLocally } from './security/shardResolver';
 import { checkDownloadAllowed } from './security/downloadGuard';
-import { mcqSets } from './data/mcqs';
-import { subjectiveSets } from './data/subjective';
 import { Navbar } from './components/Navbar';
 import { ContinueStrip } from './components/Retention';
 import { trackDownloadClick, trackYoutubeClick, trackSearchNoResults } from './utils/analytics';
@@ -17,9 +15,10 @@ import { recordRecentView } from './utils/recentlyViewed';
 import { BreadcrumbBar, BreadcrumbItem } from './components/BreadcrumbBar';
 import { Hero } from './components/Hero';
 import { FilterBar } from './components/FilterBar';
-import { MultiDownloadBar } from './components/MultiDownloadBar';
-import { DownloadModal } from './components/DownloadModal';
-import { FilePreviewModal } from './components/FilePreviewModal';
+// Modals/bar load on first use only (audit 25 Dec 2026 code-splitting).
+const MultiDownloadBar = lazy(() => import('./components/MultiDownloadBar').then((m) => ({ default: m.MultiDownloadBar })));
+const DownloadModal = lazy(() => import('./components/DownloadModal').then((m) => ({ default: m.DownloadModal })));
+const FilePreviewModal = lazy(() => import('./components/FilePreviewModal').then((m) => ({ default: m.FilePreviewModal })));
 import { MihoraLogo } from './components/MihoraLogo';
 import {
   ScrollReveal,
@@ -81,15 +80,29 @@ import {
   extractDocSlugFromPath
 } from './utils/docSlugBase';
 import type { DocSlugEntry } from './utils/docSlugBase';
+// Shell-safe only: the full midterm index (~820 KB JSON) and starter
+// question data (~450 KB) load with lazy routes, never in the homepage
+// bundle (audit 25 Dec 2026). Counts/metadata come from generated
+// libraryStats; midtermPrep itself is dynamic-imported on demand below.
+import { extractMidtermSlugFromPath } from './utils/midtermPrepLight';
 import {
-  extractMidtermSlugFromPath,
-  findMidtermEntryBySlug,
-  getAllMidtermPrepEntries,
-  getMidtermCoursesGrouped,
-  getMidtermDocsForCourse,
-  getPastPaperDocLinks
-} from './utils/midtermPrep';
-import { TOTAL_RESOURCES_FALLBACK, UNIQUE_RESOURCES_FALLBACK, UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK, STUDY_GUIDE_COUNT } from './utils/libraryStats';
+  TOTAL_RESOURCES_FALLBACK,
+  UNIQUE_RESOURCES_FALLBACK,
+  UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK,
+  STUDY_GUIDE_COUNT,
+  MIDTERM_PREP_PACK_COUNT,
+  MIDTERM_PREP_COURSE_COUNT,
+  STARTER_MCQ_SETS,
+  STARTER_SUBJECTIVE_SETS,
+  STARTER_MCQ_QUESTION_TOTAL,
+  STARTER_SUBJECTIVE_QUESTION_TOTAL
+} from './utils/libraryStats';
+
+// Starter set metadata (no questions) for slug routing, breadcrumbs and
+// home cards. Full question data loads with SubjectivePage / the SEO
+// sync on subjective routes only.
+const mcqSets = STARTER_MCQ_SETS;
+const subjectiveSets = STARTER_SUBJECTIVE_SETS;
 import { DEMO_EXAM_QUESTION_COUNT_TOTAL, DEMO_EXAM_SUBJECT_COUNT } from './components/demo-exam/stats';
 import { BASE_REVIEWS_SUBJECTS, useReviewsCount } from './utils/reviewsApi';
 import {
@@ -515,8 +528,8 @@ export default function App() {
       mcqfile: counts['MCQFILE'] || 0,
       handout: counts['HANDOUT'] || 0,
       assignment: counts['ASSIGNMENT'] || 0,
-      interactiveMcqs: mcqSets.reduce((sum, s) => sum + s.questions.length, 0),
-      interactiveSubjective: subjectiveSets.reduce((sum, s) => sum + s.questions.length, 0)
+      interactiveMcqs: STARTER_MCQ_QUESTION_TOTAL,
+      interactiveSubjective: STARTER_SUBJECTIVE_QUESTION_TOTAL
     };
   }, [resources]);
 
@@ -812,10 +825,19 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleOpenMidtermDoc = (filename: string) => {
+  const handleOpenMidtermDoc = async (filename: string) => {
     const cleanSlug = filename.replace(/^\/?midterm-prep\//i, '').replace(/\/+$/g, '');
-    const matched = findMidtermEntryBySlug(cleanSlug);
-    const canonicalName = matched ? matched.filename : cleanSlug;
+    // Canonical filename needs the full index — lazy chunk, loaded here
+    // on first midterm navigation. Failure keeps the old fallback: the
+    // cleaned slug itself.
+    let canonicalName = cleanSlug;
+    try {
+      const m = await import('./utils/midtermPrep');
+      const matched = m.findMidtermEntryBySlug(cleanSlug);
+      if (matched) canonicalName = matched.filename;
+    } catch {
+      // keep cleanSlug
+    }
     setSelectedMidtermSlug(canonicalName);
     setCurrentPage('midterm-doc');
     const targetPath = `/midterm-prep/${canonicalName}`;
@@ -896,14 +918,42 @@ export default function App() {
     };
   }, [selectedDocSlug]);
 
+  // Full midterm index loads only when a route needs it (course page,
+  // course-filtered library, midterm doc) — same pattern as docSlug.
+  const [midtermPrep, setMidtermPrep] = useState<
+    typeof import('./utils/midtermPrep') | null
+  >(null);
+  useEffect(() => {
+    if (midtermPrep) return;
+    if (!selectedCourseCode && !filters.course && !selectedMidtermSlug) return;
+    let active = true;
+    import('./utils/midtermPrep')
+      .then((m) => {
+        if (active) setMidtermPrep(m);
+      })
+      .catch(() => {
+        // Packs section simply stays empty; prerendered HTML already
+        // carries the links for crawlers/no-JS.
+      });
+    return () => {
+      active = false;
+    };
+  }, [selectedCourseCode, filters.course, selectedMidtermSlug, midtermPrep]);
+
   const activeMidtermEntry = useMemo(
-    () => (selectedMidtermSlug ? findMidtermEntryBySlug(selectedMidtermSlug) : null),
-    [selectedMidtermSlug]
+    () =>
+      selectedMidtermSlug && midtermPrep
+        ? midtermPrep.findMidtermEntryBySlug(selectedMidtermSlug)
+        : null,
+    [selectedMidtermSlug, midtermPrep]
   );
 
   const activeCourseMidtermDocs = useMemo(
-    () => (filters.course ? getMidtermDocsForCourse(filters.course) : []),
-    [filters.course]
+    () =>
+      filters.course && midtermPrep
+        ? midtermPrep.getMidtermDocsForCourse(filters.course)
+        : [],
+    [filters.course, midtermPrep]
   );
 
   // Dynamically synchronize document title, OpenGraph, canonical URL, and JSON-LD (SEO + AEO Speakable)
@@ -920,16 +970,27 @@ export default function App() {
     const activeMcqSet = selectedMcqSetId
       ? mcqSets.find((s) => s.id === selectedMcqSetId) || null
       : null;
-    const activeSubjectiveSet = selectedSubjectiveSetId
-      ? subjectiveSets.find((s) => s.id === selectedSubjectiveSetId) || null
-      : null;
-    const totalMcqQuestions = mcqSets.reduce((sum, s) => sum + s.questions.length, 0);
-    const totalSubjectiveQuestions = subjectiveSets.reduce((sum, s) => sum + s.questions.length, 0);
+    // seoManager's subjective FAQ schema needs real questions, so the
+    // full subjective data loads with this sync on subjective routes
+    // only (see Promise.all below); shell metadata is not enough there.
+    const totalMcqQuestions = STARTER_MCQ_QUESTION_TOTAL;
+    const totalSubjectiveQuestions = STARTER_SUBJECTIVE_QUESTION_TOTAL;
 
     let active = true;
-    import('./utils/seoManager')
-      .then(({ syncRouteSeo }) => {
+    Promise.all([
+      import('./utils/seoManager'),
+      selectedSubjectiveSetId
+        ? import('./data/subjective')
+        : Promise.resolve(null)
+    ])
+      .then(([{ syncRouteSeo }, subjectiveData]) => {
         if (!active) return;
+        const activeSubjectiveSet =
+          subjectiveData && selectedSubjectiveSetId
+            ? subjectiveData.subjectiveSets.find(
+                (x) => x.id === selectedSubjectiveSetId
+              ) || null
+            : null;
         syncRouteSeo({
           // seoManager's course branch is keyed on
           // page==='home' + selectedCourseCode (the old filtered-
@@ -938,7 +999,9 @@ export default function App() {
           // 'course' onto it instead of falling through to the
           // homepage defaults (canonical '/').
           page: currentPage === 'course' ? 'home' : currentPage,
-          selectedMcqSet: activeMcqSet,
+          // Metadata carries every field seoManager reads for MCQ sets
+          // (id/courseCode/courseTitle/termLabel); questions unused.
+          selectedMcqSet: activeMcqSet as never,
           selectedSubjectiveSet: activeSubjectiveSet,
           selectedDocSlug: activeDocEntry?.slug || selectedDocSlug,
           selectedDoc: activeDocEntry?.resource || null,
@@ -1322,7 +1385,7 @@ export default function App() {
 
     if (currentPage === 'prep-hub') {
       return {
-        items: [homeCrumb, { label: `Prep Hub (${getAllMidtermPrepEntries().length.toLocaleString()} Packs)` }],
+        items: [homeCrumb, { label: `Prep Hub (${MIDTERM_PREP_PACK_COUNT.toLocaleString()} Packs)` }],
         actionLabel: 'Study Guides',
         actionHref: '/study-guides',
         onAction: () => handleNavigate('study-guides')
@@ -1346,7 +1409,7 @@ export default function App() {
             },
             { label: `${activeMidtermEntry.courseCode} ${activeMidtermEntry.term === 'finalterm' ? 'Finalterm' : 'Midterm'} ${activeMidtermEntry.kind === 'subjective' ? 'Subjective' : 'MCQs'}` }
           ],
-          actionLabel: `All ${getAllMidtermPrepEntries().length.toLocaleString()} Prep Packs`,
+          actionLabel: `All ${MIDTERM_PREP_PACK_COUNT.toLocaleString()} Prep Packs`,
           actionHref: '/prep-hub',
           onAction: () => handleNavigate('prep-hub')
         };
@@ -1448,7 +1511,7 @@ export default function App() {
               href: '/mcqs/',
               onClick: () => handleSelectMcqSet(null)
             },
-            { label: `${activeSet.courseCode} ${activeSet.termLabel} (${activeSet.questions.length} Qs)` }
+            { label: `${activeSet.courseCode} ${activeSet.termLabel} (${activeSet.questionCount} Qs)` }
           ],
           actionLabel: 'Demo Exam',
           actionHref: '/mcqs',
@@ -1903,7 +1966,7 @@ export default function App() {
                             onClick={() => setExamStudioTab('subjective')}
                             className="w-full min-h-[44px] py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-amber-300 text-xs font-semibold flex items-center justify-between gap-2 transition-colors cursor-pointer"
                           >
-                            <span>Switch to Subjective ({subjectiveSets.reduce((acc, s) => acc + s.questions.length, 0)} Q&amp;As)</span>
+                            <span>Switch to Subjective ({STARTER_SUBJECTIVE_QUESTION_TOTAL} Q&amp;As)</span>
                             <Flame className="w-3.5 h-3.5" />
                           </button>
                         </div>
@@ -1964,7 +2027,7 @@ export default function App() {
                                     <span className={set.term === 'finalterm' ? 'text-amber-700 font-semibold' : ''}>
                                       {set.termLabel}
                                     </span>{' '}
-                                    · {set.questions.length} Qs
+                                    · {set.questionCount} Qs
                                   </div>
                                   <h3 className="text-xs sm:text-sm font-bold text-slate-950 group-hover:text-blue-700 transition-colors leading-snug">
                                     {set.courseTitle}
@@ -1986,7 +2049,7 @@ export default function App() {
                         <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-amber-400/70 to-transparent" />
                         <div className="space-y-3 relative z-10">
                           <div className="text-xs font-mono uppercase tracking-wider text-amber-300 font-semibold tabular-nums">
-                            {subjectiveSets.length} Starter Studios · {subjectiveSets.reduce((acc, s) => acc + s.questions.length, 0)} High-Yield Prompts
+                            {subjectiveSets.length} Starter Studios · {STARTER_SUBJECTIVE_QUESTION_TOTAL} High-Yield Prompts
                           </div>
                           <h3 className="text-xl font-extrabold tracking-tight leading-snug">
                             10-Second Memory Hooks, Marking Keys &amp; Write-Compare Drills
@@ -2057,7 +2120,7 @@ export default function App() {
                                   </div>
                                   <div className="min-w-0">
                                     <div className="text-xs font-mono text-amber-700 font-semibold tabular-nums">
-                                      2 / 3 / 5 Marks · {sub.questions.length} Q&amp;As
+                                      2 / 3 / 5 Marks · {sub.questionCount} Q&amp;As
                                     </div>
                                     <h3 className="text-sm font-bold text-slate-950 group-hover:text-blue-700 transition-colors leading-snug">
                                       {sub.courseTitle}
@@ -2474,10 +2537,10 @@ export default function App() {
                   <div data-reveal-stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {[
                       {
-                        kicker: `PREP HUB 2026 · ${getAllMidtermPrepEntries().length.toLocaleString()} PACKS`,
+                        kicker: `PREP HUB 2026 · ${MIDTERM_PREP_PACK_COUNT.toLocaleString()} PACKS`,
                         title: 'Prep Hub — Midterm & Finalterm Complete',
-                        stat: `${getMidtermCoursesGrouped().length} Courses · Complete MCQs & Solved Subjective`,
-                        desc: `Read complete extracted Objective Important MCQs (verified answer keys) and Solved Subjective Q&As directly online across ${getMidtermCoursesGrouped().length} VU subjects — midterm and finalterm packs listed separately.`,
+                        stat: `${MIDTERM_PREP_COURSE_COUNT} Courses · Complete MCQs & Solved Subjective`,
+                        desc: `Read complete extracted Objective Important MCQs (verified answer keys) and Solved Subjective Q&As directly online across ${MIDTERM_PREP_COURSE_COUNT} VU subjects — midterm and finalterm packs listed separately.`,
                         cta: 'Open Prep Hub',
                         href: '/prep-hub/',
                         icon: <GraduationCap className="w-5 h-5 text-blue-700" />,
@@ -2703,8 +2766,8 @@ export default function App() {
             onOpenSubjectiveSet={handleSelectSubjectiveSet}
             onOpenDocSlug={handleOpenDocSlug}
             onOpenAllCourses={() => handleNavigate('courses')}
-            packs={getMidtermDocsForCourse(selectedCourseCode)}
-            pastPaperDocs={getPastPaperDocLinks(selectedCourseCode)}
+            packs={midtermPrep ? midtermPrep.getMidtermDocsForCourse(selectedCourseCode) : []}
+            pastPaperDocs={midtermPrep ? midtermPrep.getPastPaperDocLinks(selectedCourseCode) : []}
             demoPreselectSetId={
               DEMO_EXAM_SUBJECT_CODES.has(selectedCourseCode)
                 ? `${selectedCourseCode.toLowerCase()}-midterm`
@@ -2714,7 +2777,7 @@ export default function App() {
               const set = subjectiveSets.find(
                 (item) => item.courseCode === selectedCourseCode
               );
-              return set ? { id: set.id, questionCount: set.questions.length } : null;
+              return set ? { id: set.id, questionCount: set.questionCount } : null;
             })()}
           />
         )}
@@ -2969,7 +3032,8 @@ export default function App() {
         </motion.div>
 
         {/* Floating Multi-Download Action Bar — never over the exam room */}
-        {!hideSiteChrome && (
+        {!hideSiteChrome && selectedRLHs.size > 0 && (
+        <Suspense fallback={null}>
         <MultiDownloadBar
           selectedCount={selectedRLHs.size}
           totalVisible={filteredResources.length}
@@ -2981,10 +3045,12 @@ export default function App() {
           onRetryZip={handleDownloadZip}
           onDismissZipError={() => setZipError(null)}
         />
+        </Suspense>
         )}
 
         {/* Two-Stage Download Status Dialog — never over the exam room */}
-        {!hideSiteChrome && (
+        {!hideSiteChrome && downloadSession && (
+        <Suspense fallback={null}>
         <DownloadModal
           session={downloadSession}
           onClose={() => setDownloadSession(null)}
@@ -3009,16 +3075,19 @@ export default function App() {
             }
           }}
         />
+        </Suspense>
         )}
 
         {/* Online File Reading & Preview Modal — never over the exam room */}
-        {!hideSiteChrome && (
+        {!hideSiteChrome && previewResource && (
+        <Suspense fallback={null}>
         <FilePreviewModal
           resource={previewResource}
           onClose={() => setPreviewResource(null)}
           onOpenDedicatedPage={handleOpenDocSlug}
           onDownloadResource={handleDownload}
         />
+        </Suspense>
         )}
 
         {/* Clean Institutional Celestial Footer — hidden in exam room */}
@@ -3183,7 +3252,7 @@ export default function App() {
                       }}
                       className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors font-semibold text-amber-300"
                     >
-                      Prep Hub ({getAllMidtermPrepEntries().length.toLocaleString()} Packs)
+                      Prep Hub ({MIDTERM_PREP_PACK_COUNT.toLocaleString()} Packs)
                     </a>
                   </li>
                   <li>

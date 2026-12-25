@@ -54,6 +54,11 @@ interface CoursesPageProps {
 const CoursesDirectory: React.FC<CoursesPageProps> = ({ courses, onSelectCourse }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFaculty, setSelectedFaculty] = useState<string>('ALL');
+  // Render in batches (audit 25 Dec 2026): 455 cards at once is heavy on
+  // student phones. Search/faculty still filter the full catalog; only
+  // the rendered slice is capped, with an explicit Load more.
+  const PAGE_SIZE = 60;
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const faculties = useMemo(() => {
     const set = new Set<string>();
@@ -74,6 +79,8 @@ const CoursesDirectory: React.FC<CoursesPageProps> = ({ courses, onSelectCourse 
       return matchesFaculty && matchesQuery;
     });
   }, [courses, selectedFaculty, searchQuery]);
+
+  const visibleCourses = filteredCourses.slice(0, visibleCount);
 
   // Unique study files across all courses (repeat catalog listings
   // collapsed); courses.json fileCount counts catalog records.
@@ -127,7 +134,7 @@ const CoursesDirectory: React.FC<CoursesPageProps> = ({ courses, onSelectCourse 
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => { setSearchQuery(e.target.value); setVisibleCount(PAGE_SIZE); }}
               placeholder="Search CS101, MTH101, MGT101 or title..."
               className="w-full pl-11 pr-4 py-3 rounded-xl bg-[#FAF8F4] border border-[#DDD6C8] focus:border-blue-700 focus:outline-none text-base sm:text-sm text-slate-900 font-medium"
             />
@@ -147,7 +154,7 @@ const CoursesDirectory: React.FC<CoursesPageProps> = ({ courses, onSelectCourse 
                   whileHover={{ y: -1 }}
                   whileTap={{ scale: 0.96 }}
                   type="button"
-                  onClick={() => setSelectedFaculty(fac)}
+                  onClick={() => { setSelectedFaculty(fac); setVisibleCount(PAGE_SIZE); }}
                   className={`px-3 py-2 min-h-[44px] inline-flex shrink-0 items-center rounded-lg text-xs font-semibold transition-colors duration-150 cursor-pointer whitespace-nowrap border ${
                     isSelected
                       ? 'bg-[#0D1B2A] border-[#0D1B2A] text-white'
@@ -165,13 +172,13 @@ const CoursesDirectory: React.FC<CoursesPageProps> = ({ courses, onSelectCourse 
       <div className="space-y-4">
         <div className="flex items-center justify-between text-xs text-slate-600 px-1">
           <span>
-            Showing <strong className="text-slate-900 font-mono tabular-nums">{filteredCourses.length}</strong> of <strong className="text-slate-900 font-mono tabular-nums">{courses.length}</strong> courses
+            Showing <strong className="text-slate-900 font-mono tabular-nums">{visibleCourses.length}</strong> of <strong className="text-slate-900 font-mono tabular-nums">{filteredCourses.length}</strong> matching · <strong className="text-slate-900 font-mono tabular-nums">{courses.length}</strong> courses
           </span>
           {searchQuery && (
             <motion.button
               whileTap={{ scale: 0.95 }}
               type="button"
-              onClick={() => setSearchQuery('')}
+              onClick={() => { setSearchQuery(''); setVisibleCount(PAGE_SIZE); }}
               className="text-blue-700 hover:text-blue-800 font-semibold cursor-pointer min-h-[44px] px-2 inline-flex items-center"
             >
               Clear search filter
@@ -193,7 +200,7 @@ const CoursesDirectory: React.FC<CoursesPageProps> = ({ courses, onSelectCourse 
           </motion.div>
         ) : (
           <div className="grid grid-cols-1 min-[560px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
-            {filteredCourses.map((c, idx) => (
+            {visibleCourses.map((c, idx) => (
               <div key={c.code}>
                 <a
                   href={`/courses/${c.code.toLowerCase()}/`}
@@ -243,6 +250,21 @@ const CoursesDirectory: React.FC<CoursesPageProps> = ({ courses, onSelectCourse 
                 </a>
               </div>
             ))}
+          </div>
+        )}
+
+        {visibleCount < filteredCourses.length && (
+          <div className="flex flex-col items-center gap-2 pt-2">
+            <button
+              type="button"
+              onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
+              className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white text-sm font-bold transition-colors cursor-pointer"
+            >
+              Load more courses ({filteredCourses.length - visibleCount} remaining)
+            </button>
+            <p className="text-xs text-slate-500">
+              Or search by course code or title above to jump straight to your subject.
+            </p>
           </div>
         )}
       </div>
