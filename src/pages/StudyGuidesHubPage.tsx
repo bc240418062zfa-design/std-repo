@@ -279,9 +279,9 @@ export const StudyGuidesHubPage: React.FC<StudyGuidesHubPageProps> = ({
       <NextSteps
             className="mt-8"
             links={[
-              { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs', highlight: true, practiceSource: 'guides-hub-next-steps' },
-              { label: '📚 Prep Hub', desc: '975 solved MCQ + subjective packs', href: '/prep-hub' },
-              { label: '🗣️ Current Reviews', desc: 'Fall 2026 midterm reviews — paper kaisa aaya tha', href: '/midterm-reviews' },
+              { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs/', highlight: true, practiceSource: 'guides-hub-next-steps' },
+              { label: '📚 Prep Hub', desc: '975 solved MCQ + subjective packs', href: '/prep-hub/' },
+              { label: '🗣️ Current Reviews', desc: 'Fall 2026 midterm reviews — paper kaisa aaya tha', href: '/midterm-reviews/' },
               youtubeNextStep('guides-hub-next-steps'),
             ]}
           />

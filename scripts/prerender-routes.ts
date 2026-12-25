@@ -48,6 +48,7 @@ interface RouteSEO {
   description: string;
   canonical: string;
   keywords?: string;
+  robots?: string;
   extraJsonLd?: object | object[];
   preRenderedHtml: string;
 }
@@ -121,7 +122,9 @@ if (fs.existsSync(resourcesJsonPath)) {
   }
 }
 
-const BUILD_DATE = new Date().toISOString().split('T')[0];
+// No sitemap <lastmod>: per-page modification dates are not tracked,
+// and stamping every URL with the build date is a false freshness
+// signal Google learns to ignore. Omit rather than invent (25 Dec 2026).
 
 // Live study-guide count from the guides index (never hardcoded).
 const studyGuidesIndexPath = path.resolve('public/study-guides/_index.json');
@@ -249,7 +252,7 @@ const mcqBankArticleHtml = `
       <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
         <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">VU MCQs Bank — 269,224 Solved MCQs, Demo Exam &amp; 7-Day Plan</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">Every Virtual University subject, one bank: 269,224 MCQs across 435 subjects, a timed VUTES-style Demo Exam, Full Practice for complete coverage and Instant Feedback for fast correction. Free, no sign-up, built for phone and laptop.</p>
-        <p><a href="/mcqs" style="display: inline-block; padding: 0.8rem 1.4rem; background: #1d4ed8; color: #ffffff; font-weight: 800; text-decoration: none; border-radius: 12px;">Start the Demo Exam</a> <a href="/prep-hub" style="display: inline-block; padding: 0.8rem 1.4rem; background: #eff6ff; color: #1d4ed8; font-weight: 800; text-decoration: none; border-radius: 12px; border: 1px solid #bfdbfe;">Solved Packs — Prep Hub</a></p>
+        <p><a href="/mcqs/" style="display: inline-block; padding: 0.8rem 1.4rem; background: #1d4ed8; color: #ffffff; font-weight: 800; text-decoration: none; border-radius: 12px;">Start the Demo Exam</a> <a href="/prep-hub/" style="display: inline-block; padding: 0.8rem 1.4rem; background: #eff6ff; color: #1d4ed8; font-weight: 800; text-decoration: none; border-radius: 12px; border: 1px solid #bfdbfe;">Solved Packs — Prep Hub</a></p>
         ${MCQ_BANK_SECTIONS.map((sec) => `
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2.5rem;">${escapeHtmlAttr(sec.heading)}</h2>
         ${sec.paragraphs.map((para) => `<p style="color: #334155; line-height: 1.65;">${escapeHtmlAttr(para)}</p>`).join('')}
@@ -259,7 +262,7 @@ const mcqBankArticleHtml = `
           ${MCQ_BANK_POPULAR_SUBJECTS.map((sub) => `<div style="padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;"><a href="/mcqs/${sub.code}-midterm" style="text-decoration: none; font-weight: 700; color: #1d4ed8; font-size: 1.05rem; display: block;">${escapeHtmlAttr(sub.label)}</a><div style="color: #64748b; font-size: 0.85rem; margin-top: 0.35rem;">Midterm Demo Exam · Full Practice · Instant Feedback</div></div>`).join('')}
         </div>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2.5rem;">Keep going — the rest of your preparation</h2>
-        <p style="line-height: 2;"><a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam — all 435 subjects</a> · <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub — 975 solved packs</a> · <a href="/midterm-reviews" style="color: #1d4ed8; font-weight: 700;">Current Midterm Reviews</a> · <a href="/handbook" style="color: #1d4ed8; font-weight: 700;">VU Student Handbook</a> · <a href="/student-offers" style="color: #1d4ed8; font-weight: 700;">Student Offers &amp; Discounts</a> · <a href="/subjective" style="color: #1d4ed8; font-weight: 700;">Subjective Fast-Learning</a></p>
+        <p style="line-height: 2;"><a href="/mcqs/" style="color: #1d4ed8; font-weight: 700;">Demo Exam — all 435 subjects</a> · <a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">Prep Hub — 975 solved packs</a> · <a href="/midterm-reviews/" style="color: #1d4ed8; font-weight: 700;">Current Midterm Reviews</a> · <a href="/handbook/" style="color: #1d4ed8; font-weight: 700;">VU Student Handbook</a> · <a href="/student-offers/" style="color: #1d4ed8; font-weight: 700;">Student Offers &amp; Discounts</a> · <a href="/subjective/" style="color: #1d4ed8; font-weight: 700;">Subjective Fast-Learning</a></p>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2.5rem;">VU MCQs Bank — frequently asked questions</h2>
         ${MCQ_BANK_FAQS.map((f) => `<h3 style="font-size: 1.1rem; font-weight: 800; color: #0f172a; margin-top: 1.5rem;">${escapeHtmlAttr(f.question)}</h3><p style="color: #334155; line-height: 1.65;">${escapeHtmlAttr(f.answer)}</p>`).join('')}
       </div>
@@ -300,8 +303,8 @@ function assignmentStudioBodyHtml(studio: (typeof ASSIGNMENT_STUDIOS)[number]): 
   const data = JSON.parse(fs.readFileSync(file, 'utf-8'));
   const lower = studio.code.toLowerCase();
   const links = studio.code === 'CS403P'
-    ? `<a href="/mcqs/${lower}-midterm" style="color:#1d4ed8;font-weight:700;">${studio.code} Demo Exam</a> · <a href="/finalterm-reviews/${lower}" style="color:#1d4ed8;font-weight:700;">${studio.code} Finalterm Reviews</a> · <a href="/?course=${studio.code}" style="color:#1d4ed8;font-weight:700;">${studio.code} Library Files</a>`
-    : `<a href="/courses/${lower}" style="color:#1d4ed8;font-weight:700;">${studio.code} Course Page</a> · <a href="/mcqs/${lower}-midterm" style="color:#1d4ed8;font-weight:700;">${studio.code} Demo Exam</a> · <a href="/midterm-reviews/${lower}" style="color:#1d4ed8;font-weight:700;">${studio.code} Midterm Reviews</a> · <a href="/study-guide/${studio.code}/" style="color:#1d4ed8;font-weight:700;">${studio.code} Study Guide</a>`;
+    ? `<a href="/mcqs/${lower}-midterm" style="color:#1d4ed8;font-weight:700;">${studio.code} Demo Exam</a> · <a href="/finalterm-reviews/${lower}/" style="color:#1d4ed8;font-weight:700;">${studio.code} Finalterm Reviews</a> · <a href="/?course=${studio.code}" style="color:#1d4ed8;font-weight:700;">${studio.code} Library Files</a>`
+    : `<a href="/courses/${lower}/" style="color:#1d4ed8;font-weight:700;">${studio.code} Course Page</a> · <a href="/mcqs/${lower}-midterm" style="color:#1d4ed8;font-weight:700;">${studio.code} Demo Exam</a> · <a href="/midterm-reviews/${lower}/" style="color:#1d4ed8;font-weight:700;">${studio.code} Midterm Reviews</a> · <a href="/study-guide/${studio.code}/" style="color:#1d4ed8;font-weight:700;">${studio.code} Study Guide</a>`;
   return `
       <div style="max-width:900px;margin:2rem auto;padding:0 1rem;font-family:sans-serif;">
         <h1 style="font-size:2.1rem;font-weight:900;color:#0f172a;">${escapeHtmlAttr(studio.code)} ${escapeHtmlAttr(studio.fullName)} — Assignment 2 Studio (Fall 2026)</h1>
@@ -322,7 +325,7 @@ const assignmentsHubBodyHtml = `
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem;margin-top:1.5rem;">
           ${ASSIGNMENT_STUDIOS.map((s) => `<div style="padding:1.25rem;border:1px solid #e2e8f0;border-radius:12px;background:#ffffff;"><a href="/assignments/${s.slug}/" style="text-decoration:none;font-weight:800;color:#1d4ed8;font-size:1.05rem;display:block;">${escapeHtmlAttr(s.code)} ${escapeHtmlAttr(s.fullName)}</a><div style="color:#475569;font-size:0.92rem;margin-top:0.4rem;line-height:1.5;">${escapeHtmlAttr(s.subtitle)}</div><div style="color:#64748b;font-size:0.85rem;margin-top:0.5rem;">Assignment 2 · ${s.marks} marks · Due ${escapeHtmlAttr(s.dueDateDisplay)} · many variants you can use — edit a little</div></div>`).join('')}
         </div>
-        <p style="margin-top:1.5rem;line-height:2;"><a href="/vu-assignment-solution-2026" style="color:#1d4ed8;font-weight:700;">Assignments 2026 &amp; Turnitin Guide</a> · <a href="/prep-hub" style="color:#1d4ed8;font-weight:700;">Prep Hub</a> · <a href="/mcqs" style="color:#1d4ed8;font-weight:700;">Demo Exam</a></p>
+        <p style="margin-top:1.5rem;line-height:2;"><a href="/vu-assignment-solution-2026/" style="color:#1d4ed8;font-weight:700;">Assignments 2026 &amp; Turnitin Guide</a> · <a href="/prep-hub/" style="color:#1d4ed8;font-weight:700;">Prep Hub</a> · <a href="/mcqs/" style="color:#1d4ed8;font-weight:700;">Demo Exam</a></p>
       </div>`;
 
 
@@ -350,7 +353,7 @@ const ROUTES: RouteSEO[] = [
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
           Read complete solved Midterm &amp; Finalterm Important MCQs (verified answer keys) and Midterm Important Subjective Q&amp;As directly on-page across ${groupedMidtermCourses.length} Virtual University courses — midterm and finalterm packs listed separately below.
         </p>
-        <p style="color: #475569; line-height: 1.6;">Also free for students: <a href="/student-offers" style="color: #1d4ed8; font-weight: 700;">Student Offers &amp; Discounts — ${STUDENT_OFFERS.length} free tools and student discounts</a>.</p>
+        <p style="color: #475569; line-height: 1.6;">Also free for students: <a href="/student-offers/" style="color: #1d4ed8; font-weight: 700;">Student Offers &amp; Discounts — ${STUDENT_OFFERS.length} free tools and student discounts</a>.</p>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Midterm Packs — ${midtermHubPacks} packs · ${midtermHubCourses.length} courses · ${midtermHubQuestions.toLocaleString()} questions</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; margin-top: 1.25rem;">
           ${midtermHubCourses.map((c) => {
@@ -362,9 +365,9 @@ const ROUTES: RouteSEO[] = [
               <div style="font-family: monospace; font-weight: 800; color: #0f172a; font-size: 1rem;">${escapeHtmlAttr(c.courseCode)} – ${escapeHtmlAttr(c.courseTitle)}</div>
               <div style="color: #64748b; font-size: 0.8rem; margin: 0.25rem 0 0.75rem;">${escapeHtmlAttr(c.faculty)}</div>
               <div style="display: flex; flex-direction: column; gap: 0.4rem;">
-                ${c.mcqsEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(c.mcqsEntry.filename)}" style="color: #1d4ed8; font-weight: 700; text-decoration: none; font-size: 0.88rem;">${escapeHtmlAttr(c.mcqsEntry.filename)} (${c.mcqsEntry.itemCount} MCQs)</a>` : ''}
-                ${c.subjectiveEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(c.subjectiveEntry.filename)}" style="color: #b45309; font-weight: 700; text-decoration: none; font-size: 0.88rem;">${escapeHtmlAttr(c.subjectiveEntry.filename)} (${c.subjectiveEntry.itemCount} Q&amp;As)</a>` : ''}
-                ${topPastPaper ? `<a href="/doc/${escapeHtmlAttr(topPastPaper.slug)}" style="color: #047857; font-weight: 700; text-decoration: none; font-size: 0.88rem;">Past papers for ${escapeHtmlAttr(c.courseCode)} &rarr;</a>` : ''}
+                ${c.mcqsEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(c.mcqsEntry.filename)}/" style="color: #1d4ed8; font-weight: 700; text-decoration: none; font-size: 0.88rem;">${escapeHtmlAttr(c.mcqsEntry.filename)} (${c.mcqsEntry.itemCount} MCQs)</a>` : ''}
+                ${c.subjectiveEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(c.subjectiveEntry.filename)}/" style="color: #b45309; font-weight: 700; text-decoration: none; font-size: 0.88rem;">${escapeHtmlAttr(c.subjectiveEntry.filename)} (${c.subjectiveEntry.itemCount} Q&amp;As)</a>` : ''}
+                ${topPastPaper ? `<a href="/doc/${escapeHtmlAttr(topPastPaper.slug)}/" style="color: #047857; font-weight: 700; text-decoration: none; font-size: 0.88rem;">Past papers for ${escapeHtmlAttr(c.courseCode)} &rarr;</a>` : ''}
               </div>
             </div>
           `;
@@ -379,8 +382,8 @@ const ROUTES: RouteSEO[] = [
               <div style="font-family: monospace; font-weight: 800; color: #0f172a; font-size: 1rem;">${escapeHtmlAttr(c.courseCode)} – ${escapeHtmlAttr(c.courseTitle)}</div>
               <div style="color: #64748b; font-size: 0.8rem; margin: 0.25rem 0 0.75rem;">${escapeHtmlAttr(c.faculty)}</div>
               <div style="display: flex; flex-direction: column; gap: 0.4rem;">
-                ${c.finaltermEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(c.finaltermEntry.filename)}" style="color: #047857; font-weight: 700; text-decoration: none; font-size: 0.88rem;">${escapeHtmlAttr(c.finaltermEntry.filename)} (${c.finaltermEntry.itemCount} MCQs)</a>` : ''}
-                ${topPastPaper ? `<a href="/doc/${escapeHtmlAttr(topPastPaper.slug)}" style="color: #047857; font-weight: 700; text-decoration: none; font-size: 0.88rem;">Past papers for ${escapeHtmlAttr(c.courseCode)} &rarr;</a>` : ''}
+                ${c.finaltermEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(c.finaltermEntry.filename)}/" style="color: #047857; font-weight: 700; text-decoration: none; font-size: 0.88rem;">${escapeHtmlAttr(c.finaltermEntry.filename)} (${c.finaltermEntry.itemCount} MCQs)</a>` : ''}
+                ${topPastPaper ? `<a href="/doc/${escapeHtmlAttr(topPastPaper.slug)}/" style="color: #047857; font-weight: 700; text-decoration: none; font-size: 0.88rem;">Past papers for ${escapeHtmlAttr(c.courseCode)} &rarr;</a>` : ''}
               </div>
             </div>
           `;
@@ -425,17 +428,17 @@ const ROUTES: RouteSEO[] = [
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 2rem;">
           ${allCoursesList.map(c => `
             <div style="padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-              <a href="/courses/${c.code.toLowerCase()}" style="text-decoration: none; font-weight: 800; color: #0066ff; font-size: 1.15rem; display: block;">
+              <a href="/courses/${c.code.toLowerCase()}/" style="text-decoration: none; font-weight: 800; color: #0066ff; font-size: 1.15rem; display: block;">
                 ${c.code} – ${c.title}
               </a>
               <div style="color: #64748b; font-size: 0.85rem; margin-top: 0.35rem;">
                 Faculty: <strong>${c.faculty}</strong> • ${c.fileCount > 0 ? `${uniqueFilesByCourse[c.code.toUpperCase()] || 0} Unique File${(uniqueFilesByCourse[c.code.toUpperCase()] || 0) === 1 ? '' : 's'}` : 'Midterm Prep 2026 Question Banks'}
               </div>
               <div style="margin-top: 0.75rem; font-size: 0.8rem; color: #0284c7;">
-                <a href="/courses/${c.code.toLowerCase()}" style="text-decoration: underline; color: #0284c7; margin-right: 0.75rem;">Study Archive</a>
+                <a href="/courses/${c.code.toLowerCase()}/" style="text-decoration: underline; color: #0284c7; margin-right: 0.75rem;">Study Archive</a>
                 ${ASSIGNMENT_STUDIOS.find((st) => st.code === c.code)
                   ? `<a href="/assignments/${ASSIGNMENT_STUDIOS.find((st) => st.code === c.code)!.slug}/" style="text-decoration: underline; color: #059669;">${c.code} Assignment 2 Studio</a>`
-                  : `<a href="/prep-hub" style="text-decoration: underline; color: #b45309;">Prep Hub 2026</a>`}
+                  : `<a href="/prep-hub/" style="text-decoration: underline; color: #b45309;">Prep Hub 2026</a>`}
               </div>
             </div>
           `).join('')}
@@ -503,7 +506,7 @@ const ROUTES: RouteSEO[] = [
           </p>
         </div>
         <p style="margin-top: 0.75rem; color: #475569; font-size: 0.95rem;">
-          Formatting help: <a href="/vu-assignment-solution-2026" style="color: #0066ff; font-weight: 700;">VU Assignment &amp; GDB Formatting Guide – Turnitin &lt;19%, MathType, Dev-C++ commenting</a>
+          Formatting help: <a href="/vu-assignment-solution-2026/" style="color: #0066ff; font-weight: 700;">VU Assignment &amp; GDB Formatting Guide – Turnitin &lt;19%, MathType, Dev-C++ commenting</a>
         </p>
 
         <section style="margin-top: 2rem; padding: 1.5rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 16px;">
@@ -553,7 +556,7 @@ const ROUTES: RouteSEO[] = [
         <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
           Master guide on achieving 100% marks in Virtual University assignments. Explains Turnitin 19% similarity limits, 24-hour grace periods, MathType equation formatting, and Dev-C++ code commenting.
         </p>
-        <p style="margin-top: 1rem;"><a href="/assignments/" style="color: #0066ff; font-weight: 700;">Open Assignment Studios &rarr;</a> · <a href="/vu-assignment-solution-2026" style="color: #0066ff; font-weight: 700;">VU Assignment Solution 2026</a></p>
+        <p style="margin-top: 1rem;"><a href="/assignments/" style="color: #0066ff; font-weight: 700;">Open Assignment Studios &rarr;</a> · <a href="/vu-assignment-solution-2026/" style="color: #0066ff; font-weight: 700;">VU Assignment Solution 2026</a></p>
       </div>
     `
   },
@@ -596,17 +599,17 @@ const ROUTES: RouteSEO[] = [
         </p>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Moaaz midterm solved papers</h2>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
-          Verified Moaaz midterm solved papers with repeat MCQs and subjective solutions — start from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>, or pick a course below.
+          Verified Moaaz midterm solved papers with repeat MCQs and subjective solutions — start from the <a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>, or pick a course below.
         </p>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Waqar Siddhu final term papers</h2>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
-          Waqar Siddhu final term objective MCQs, subjective solutions, and grand quiz files — browse by course below, or practise the <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">interactive MCQs</a>.
+          Waqar Siddhu final term objective MCQs, subjective solutions, and grand quiz files — browse by course below, or practise the <a href="/mcqs/" style="color: #1d4ed8; font-weight: 700;">interactive MCQs</a>.
         </p>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Browse past papers by course</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 2rem;">
           ${allCoursesList.filter((c) => c.fileCount > 0).slice(0, 50).map(c => `
             <div style="padding: 1rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
-              <a href="/courses/${c.code.toLowerCase()}" style="text-decoration: none; font-weight: 700; color: #0066ff;">
+              <a href="/courses/${c.code.toLowerCase()}/" style="text-decoration: none; font-weight: 700; color: #0066ff;">
                 ${c.code} Past Papers &amp; Solved Files
               </a>
               <div style="color: #64748b; font-size: 0.85rem; margin-top: 0.25rem;">
@@ -635,13 +638,13 @@ const ROUTES: RouteSEO[] = [
           Sit a timed 28-question paper in the same screens as the real VU exam software — login, conduct instructions, summary palette, Save and Flag — sampled fresh from ${demoExamSubjectCount} subjects (${demoExamQuestionCount.toLocaleString()} MCQs). Free, no sign-up.
         </p>
         <p style="margin-top: 0.75rem; color: #475569; font-size: 0.95rem;">
-          Also: <a href="/live-mids-mcqs" style="color: #1d4ed8; font-weight: 700;">VU Live Mids MCQs – Demo Exam</a> · <a href="/vu-mcqs-bank" style="color: #1d4ed8; font-weight: 700;">VU MCQs Bank – Demo Exam</a> · <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub – ${allMidtermEntries.length} solved packs</a>
+          Also: <a href="/live-mids-mcqs/" style="color: #1d4ed8; font-weight: 700;">VU Live Mids MCQs – Demo Exam</a> · <a href="/vu-mcqs-bank/" style="color: #1d4ed8; font-weight: 700;">VU MCQs Bank – Demo Exam</a> · <a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">Prep Hub – ${allMidtermEntries.length} solved packs</a>
         </p>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Start a demo exam by subject</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
           ${mcqSets.map(s => `
             <div style="padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
-              <a href="/mcqs/${s.id}" style="text-decoration: none; font-weight: 700; color: #1d4ed8; font-size: 1.1rem; display: block;">
+              <a href="/mcqs/${s.id}/" style="text-decoration: none; font-weight: 700; color: #1d4ed8; font-size: 1.1rem; display: block;">
                 ${s.courseCode} – ${s.courseTitle} (${s.termLabel} Demo Exam)
               </a>
               <div style="color: #64748b; font-size: 0.85rem; margin-top: 0.35rem;">
@@ -668,13 +671,13 @@ const ROUTES: RouteSEO[] = [
           Active-recall flash decks, 10-second memory hooks, examiner key points, and rapid cram sheets for 2, 3, and 5-mark Virtual University subjective exams.
         </p>
         <p style="margin-top: 0.75rem; color: #475569; font-size: 0.95rem;">
-          Also: <a href="/vu-subjective-solved" style="color: #1d4ed8; font-weight: 700;">Solved VU Subjective Questions (2, 3 &amp; 5 Marks) – complete solved subjective archive</a> · <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub – ${allMidtermEntries.length} solved packs</a>
+          Also: <a href="/vu-subjective-solved/" style="color: #1d4ed8; font-weight: 700;">Solved VU Subjective Questions (2, 3 &amp; 5 Marks) – complete solved subjective archive</a> · <a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">Prep Hub – ${allMidtermEntries.length} solved packs</a>
         </p>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Subjective studios by course</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
           ${subjectiveSets.map(s => `
             <div style="padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
-              <a href="/subjective/${s.id}" style="text-decoration: none; font-weight: 700; color: #1d4ed8; font-size: 1.1rem; display: block;">
+              <a href="/subjective/${s.id}/" style="text-decoration: none; font-weight: 700; color: #1d4ed8; font-size: 1.1rem; display: block;">
                 ${s.courseCode} – ${s.courseTitle} Subjective
               </a>
               <div style="color: #64748b; font-size: 0.85rem; margin-top: 0.35rem;">
@@ -754,6 +757,7 @@ const ROUTES: RouteSEO[] = [
     title: 'MIHORA MCQ API Dashboard — Sign In | MIHORA VU Study',
     description: 'Sign in to your MIHORA MCQ API account to view today\'s usage, regenerate or revoke your free API key (5,000 requests/day).',
     canonical: 'https://study.mihora.tech/api/dashboard/',
+    robots: 'noindex, follow',
     keywords: 'mihora api dashboard, vu mcq api sign in, manage api key',
     preRenderedHtml: `
       <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
@@ -811,7 +815,7 @@ const ROUTES: RouteSEO[] = [
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
           ${mcqSets.map(s => `
             <div style="padding: 1.25rem; border: 1px solid #bae6fd; border-radius: 12px; background: #ffffff;">
-              <a href="/mcqs/${s.id}" style="text-decoration: none; font-weight: 700; color: #0369a1; font-size: 1.1rem; display: block;">
+              <a href="/mcqs/${s.id}/" style="text-decoration: none; font-weight: 700; color: #0369a1; font-size: 1.1rem; display: block;">
                 ${s.courseCode} ${s.termLabel} Demo Exam
               </a>
               <div style="color: #64748b; font-size: 0.85rem; margin-top: 0.35rem;">
@@ -847,7 +851,7 @@ const ROUTES: RouteSEO[] = [
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
           ${TOP_COURSES.map(c => `
             <div style="padding: 1rem; border: 1px solid #d1fae5; border-radius: 12px; background: #ffffff;">
-              <a href="/courses/${c.code.toLowerCase()}" style="text-decoration: none; font-weight: 700; color: #047857;">
+              <a href="/courses/${c.code.toLowerCase()}/" style="text-decoration: none; font-weight: 700; color: #047857;">
                 ${c.code} – ${c.title} Handouts PDF
               </a>
               <div style="color: #64748b; font-size: 0.85rem; margin-top: 0.25rem;">
@@ -883,7 +887,7 @@ const ROUTES: RouteSEO[] = [
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
           ${subjectiveSets.map(s => `
             <div style="padding: 1.25rem; border: 1px solid #fde68a; border-radius: 12px; background: #ffffff;">
-              <a href="/subjective/${s.id}" style="text-decoration: none; font-weight: 700; color: #b45309; font-size: 1.1rem; display: block;">
+              <a href="/subjective/${s.id}/" style="text-decoration: none; font-weight: 700; color: #b45309; font-size: 1.1rem; display: block;">
                 ${s.courseCode} – ${s.courseTitle} Solved Subjective
               </a>
               <div style="color: #64748b; font-size: 0.85rem; margin-top: 0.35rem;">
@@ -911,7 +915,7 @@ const ROUTES: RouteSEO[] = [
           This VU student handbook covers the authoritative academic policies of Virtual University: The 20% Two-Half evaluation rule, paper rechecking (PKR 500), merit &amp; need-based scholarships, official A+ to F grading scheme, Zero Semester &amp; credit transfer rules, 24-hour assignment grace period, fee installments, and missed paper rescheduling (PKR 2,000).
         </p>
         <p style="margin-top: 0.75rem; color: #475569; font-size: 0.95rem;">
-          Related guides: <a href="/datesheet-guide" style="color: #1d4ed8; font-weight: 700;">VU Datesheet Maker &amp; Seat Booking Guide 2026</a> · <a href="/cs619-guide" style="color: #1d4ed8; font-weight: 700;">CS619 Final Year Project (FYP) Guide</a> · <a href="/vu-assignment-solution-2026" style="color: #1d4ed8; font-weight: 700;">VU Assignment Solution 2026</a>
+          Related guides: <a href="/datesheet-guide/" style="color: #1d4ed8; font-weight: 700;">VU Datesheet Maker &amp; Seat Booking Guide 2026</a> · <a href="/cs619-guide/" style="color: #1d4ed8; font-weight: 700;">CS619 Final Year Project (FYP) Guide</a> · <a href="/vu-assignment-solution-2026/" style="color: #1d4ed8; font-weight: 700;">VU Assignment Solution 2026</a>
         </p>
               ${handbookFaqsHtml}
       </div>
@@ -932,7 +936,7 @@ const ROUTES: RouteSEO[] = [
           Real-time academic calculator calculating your Midterm standing and exact Final-Term examination score required to pass any VU course or achieve target grades (A, B, C, D) under the official 20% Two-Half Passing Rule.
         </p>
         <p style="margin-top: 0.75rem; color: #475569; font-size: 0.95rem;">
-          Also try: <a href="/gpa-calculator" style="color: #1d4ed8; font-weight: 700;">VU GPA &amp; CGPA Calculator (Official 4.0 Scale)</a> · <a href="/handbook" style="color: #1d4ed8; font-weight: 700;">VU Student Handbook 2026 – FAQs, Rules &amp; Grading</a>
+          Also try: <a href="/gpa-calculator/" style="color: #1d4ed8; font-weight: 700;">VU GPA &amp; CGPA Calculator (Official 4.0 Scale)</a> · <a href="/handbook/" style="color: #1d4ed8; font-weight: 700;">VU Student Handbook 2026 – FAQs, Rules &amp; Grading</a>
         </p>
       </div>
     `
@@ -1000,7 +1004,7 @@ const ROUTES: RouteSEO[] = [
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
         <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">Privacy, Safety &amp; Trust Guarantee</h1>
         <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
-          MIHORA STUDY LIBRARY is a non-commercial educational public service for VU students: no accounts, no payments, verified clean files. Read our <a href="/privacy-policy">Privacy Policy</a> for how analytics and review submissions work.
+          MIHORA STUDY LIBRARY is a non-commercial educational public service for VU students: no accounts, no payments, verified clean files. Read our <a href="/privacy-policy/">Privacy Policy</a> for how analytics and review submissions work.
         </p>
       </div>
     `
@@ -1051,7 +1055,7 @@ const ROUTES: RouteSEO[] = [
           ${STUDENT_OFFERS.length} student offers in one place for Virtual University and all students: free software, AI tools, GitHub Student Developer Pack offers, design apps, cloud hosting, learning platforms, shopping and travel discounts. Claim each offer on the official provider website with your student email or ID. Offer data last updated ${STUDENT_OFFERS_SYNCED} using the independent third-party directory studentoffers.co, which is not operated by MIHORA VU — offers change, so always verify on the official site.
         </p>
         <p style="margin-top: 1rem; color: #475569;">
-          Also free on MIHORA VU: <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam — 269,224 MCQs</a> · <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a> · <a href="/handbook" style="color: #1d4ed8; font-weight: 700;">VU Handbook</a> · <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All 455 Courses</a>
+          Also free on MIHORA VU: <a href="/mcqs/" style="color: #1d4ed8; font-weight: 700;">Demo Exam — 269,224 MCQs</a> · <a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a> · <a href="/handbook/" style="color: #1d4ed8; font-weight: 700;">VU Handbook</a> · <a href="/courses/" style="color: #1d4ed8; font-weight: 700;">All 455 Courses</a>
         </p>
         ${studentOffersHtml}
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Student Offers — FAQs</h2>
@@ -1080,10 +1084,10 @@ const ROUTES: RouteSEO[] = [
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
         <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">VU Midterm Paper Reviews — What Actually Came in the Paper</h1>
         <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
-          ${midtermReviewsTotal.toLocaleString()} midterm reviews across ${midtermReviewsSubjects} subjects, shared by Virtual University students after their papers. Pick your subject to see which topics, MCQs, short and long questions actually came — before your own paper. Papers differ by slot, so repeated topics across reviews are the strongest signal. Looking for finalterm? See <a href="/finalterm-reviews" style="color: #1d4ed8; font-weight: 700;">Finalterm Reviews</a>.
+          ${midtermReviewsTotal.toLocaleString()} midterm reviews across ${midtermReviewsSubjects} subjects, shared by Virtual University students after their papers. Pick your subject to see which topics, MCQs, short and long questions actually came — before your own paper. Papers differ by slot, so repeated topics across reviews are the strongest signal. Looking for finalterm? See <a href="/finalterm-reviews/" style="color: #1d4ed8; font-weight: 700;">Finalterm Reviews</a>.
         </p>
         <p style="margin-top: 1rem; color: #475569;">
-          Also free on MIHORA VU: <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub Solved Packs</a> · <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam — 269,224 MCQs</a> · <a href="/past-papers" style="color: #1d4ed8; font-weight: 700;">Solved Past Papers</a> · <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All 455 Courses</a>
+          Also free on MIHORA VU: <a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">Prep Hub Solved Packs</a> · <a href="/mcqs/" style="color: #1d4ed8; font-weight: 700;">Demo Exam — 269,224 MCQs</a> · <a href="/past-papers/" style="color: #1d4ed8; font-weight: 700;">Solved Past Papers</a> · <a href="/courses/" style="color: #1d4ed8; font-weight: 700;">All 455 Courses</a>
         </p>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Midterm Reviews by Subject (${midtermReviewsSubjects} subjects)</h2>
         <ul style="color: #475569; line-height: 1.9; columns: 2; padding-left: 1.25rem;">${midtermReviewsHubHtml}</ul>
@@ -1104,7 +1108,7 @@ const ROUTES: RouteSEO[] = [
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
         <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">VU Finalterm Paper Reviews — What Actually Came in the Paper</h1>
         <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
-          ${finaltermReviewsTotal.toLocaleString()} finalterm reviews across ${finaltermReviewsSubjects} subjects, shared by Virtual University students after their papers. Pick your subject to see which topics, MCQs, short and long questions actually came — before your own paper. Papers differ by slot, so repeated topics across reviews are the strongest signal. Looking for midterm? See <a href="/midterm-reviews" style="color: #1d4ed8; font-weight: 700;">Midterm Reviews</a>.
+          ${finaltermReviewsTotal.toLocaleString()} finalterm reviews across ${finaltermReviewsSubjects} subjects, shared by Virtual University students after their papers. Pick your subject to see which topics, MCQs, short and long questions actually came — before your own paper. Papers differ by slot, so repeated topics across reviews are the strongest signal. Looking for midterm? See <a href="/midterm-reviews/" style="color: #1d4ed8; font-weight: 700;">Midterm Reviews</a>.
         </p>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Finalterm Reviews by Subject (${finaltermReviewsSubjects} subjects)</h2>
         <ul style="color: #475569; line-height: 1.9; columns: 2; padding-left: 1.25rem;">${finaltermReviewsHubHtml}</ul>
@@ -1145,33 +1149,33 @@ const ROUTES: RouteSEO[] = [
         <section style="margin-top: 1.5rem; padding: 1.5rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">
           <h2 style="font-size: 1.25rem; font-weight: 800; color: #0f172a;">Study Hubs</h2>
           <p style="color: #475569; line-height: 2; margin-top: 0.5rem;">
-            <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All ${allCoursesList.length} VU Courses</a> ·
-            <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub – ${allMidtermEntries.length} Solved Packs</a> ·
-            <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Interactive MCQs</a> ·
-            <a href="/subjective" style="color: #1d4ed8; font-weight: 700;">Subjective Fast-Learning Studio</a> ·
-            <a href="/past-papers" style="color: #1d4ed8; font-weight: 700;">Solved Past Papers</a> ·
-            <a href="/vu-assignment-solution-2026" style="color: #1d4ed8; font-weight: 700;">VU Assignment Solution 2026</a> ·
-            <a href="/vu-mcqs-bank" style="color: #1d4ed8; font-weight: 700;">VU MCQs Bank</a> ·
-            <a href="/live-mids-mcqs" style="color: #1d4ed8; font-weight: 700;">VU Live Mids MCQs</a> ·
-            <a href="/vu-handouts-pdf" style="color: #1d4ed8; font-weight: 700;">VU Lecture Handouts PDF</a> ·
-            <a href="/vu-subjective-solved" style="color: #1d4ed8; font-weight: 700;">Solved VU Subjective Questions</a>
+            <a href="/courses/" style="color: #1d4ed8; font-weight: 700;">All ${allCoursesList.length} VU Courses</a> ·
+            <a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">Prep Hub – ${allMidtermEntries.length} Solved Packs</a> ·
+            <a href="/mcqs/" style="color: #1d4ed8; font-weight: 700;">Interactive MCQs</a> ·
+            <a href="/subjective/" style="color: #1d4ed8; font-weight: 700;">Subjective Fast-Learning Studio</a> ·
+            <a href="/past-papers/" style="color: #1d4ed8; font-weight: 700;">Solved Past Papers</a> ·
+            <a href="/vu-assignment-solution-2026/" style="color: #1d4ed8; font-weight: 700;">VU Assignment Solution 2026</a> ·
+            <a href="/vu-mcqs-bank/" style="color: #1d4ed8; font-weight: 700;">VU MCQs Bank</a> ·
+            <a href="/live-mids-mcqs/" style="color: #1d4ed8; font-weight: 700;">VU Live Mids MCQs</a> ·
+            <a href="/vu-handouts-pdf/" style="color: #1d4ed8; font-weight: 700;">VU Lecture Handouts PDF</a> ·
+            <a href="/vu-subjective-solved/" style="color: #1d4ed8; font-weight: 700;">Solved VU Subjective Questions</a>
           </p>
           <h2 style="font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-top: 1.5rem;">Guides &amp; Calculators</h2>
           <p style="color: #475569; line-height: 2; margin-top: 0.5rem;">
-            <a href="/handbook" style="color: #1d4ed8; font-weight: 700;">VU Student Handbook 2026</a> ·
-            <a href="/vu-assignment-solution-2026" style="color: #1d4ed8; font-weight: 700;">VU Assignment &amp; GDB Formatting Guide</a> ·
-            <a href="/datesheet-guide" style="color: #1d4ed8; font-weight: 700;">VU Datesheet Maker &amp; Seat Booking Guide</a> ·
-            <a href="/cs619-guide" style="color: #1d4ed8; font-weight: 700;">CS619 Final Year Project Guide</a> ·
-            <a href="/simulator" style="color: #1d4ed8; font-weight: 700;">VU Mid Calculator &amp; Passing Marks Simulator</a> ·
-            <a href="/gpa-calculator" style="color: #1d4ed8; font-weight: 700;">VU GPA &amp; CGPA Calculator</a>
+            <a href="/handbook/" style="color: #1d4ed8; font-weight: 700;">VU Student Handbook 2026</a> ·
+            <a href="/vu-assignment-solution-2026/" style="color: #1d4ed8; font-weight: 700;">VU Assignment &amp; GDB Formatting Guide</a> ·
+            <a href="/datesheet-guide/" style="color: #1d4ed8; font-weight: 700;">VU Datesheet Maker &amp; Seat Booking Guide</a> ·
+            <a href="/cs619-guide/" style="color: #1d4ed8; font-weight: 700;">CS619 Final Year Project Guide</a> ·
+            <a href="/simulator/" style="color: #1d4ed8; font-weight: 700;">VU Mid Calculator &amp; Passing Marks Simulator</a> ·
+            <a href="/gpa-calculator/" style="color: #1d4ed8; font-weight: 700;">VU GPA &amp; CGPA Calculator</a>
           </p>
           <h2 style="font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-top: 1.5rem;">About &amp; Legal</h2>
           <p style="color: #475569; line-height: 2; margin-top: 0.5rem;">
-            <a href="/about" style="color: #1d4ed8; font-weight: 700;">About MIHORA VU Study</a> ·
-            <a href="/privacy-policy" style="color: #1d4ed8; font-weight: 700;">Privacy Policy</a> ·
-            <a href="/terms" style="color: #1d4ed8; font-weight: 700;">Terms of Use</a> ·
-            <a href="/contact" style="color: #1d4ed8; font-weight: 700;">Contact Us</a> ·
-            <a href="/disclaimer" style="color: #1d4ed8; font-weight: 700;">Academic Disclaimer &amp; Fair Use Notice</a>
+            <a href="/about/" style="color: #1d4ed8; font-weight: 700;">About MIHORA VU Study</a> ·
+            <a href="/privacy-policy/" style="color: #1d4ed8; font-weight: 700;">Privacy Policy</a> ·
+            <a href="/terms/" style="color: #1d4ed8; font-weight: 700;">Terms of Use</a> ·
+            <a href="/contact/" style="color: #1d4ed8; font-weight: 700;">Contact Us</a> ·
+            <a href="/disclaimer/" style="color: #1d4ed8; font-weight: 700;">Academic Disclaimer &amp; Fair Use Notice</a>
           </p>
         </section>
       </div>
@@ -1317,10 +1321,10 @@ for (const item of termCfg.items) {
     },
     preRenderedHtml: `
       <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <p><a href="/${termCfg.base}" style="color: #1d4ed8; font-weight: 700;">← All ${termCfg.label} Reviews</a></p>
+        <p><a href="/${termCfg.base}/" style="color: #1d4ed8; font-weight: 700;">← All ${termCfg.label} Reviews</a></p>
         <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">${escOffer(name)} ${termCfg.label} Reviews</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
-          ${data.count} ${termCfg.label.toLowerCase()} paper ${data.count === 1 ? 'review' : 'reviews'} for ${escOffer(data.code)}, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+          ${data.count} ${termCfg.label.toLowerCase()} paper ${data.count === 1 ? 'review' : 'reviews'} for ${escOffer(data.code)}, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs/" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
         </p>
         ${overviewHtml}
         ${reviewsHtml}
@@ -1400,25 +1404,25 @@ for (const course of allCoursesList) {
             <li><strong>${course.code} Mega MCQs &amp; Subjective Prep (${mcqCnt} MCQ Files):</strong> Practice repeat objective MCQs and 10-second subjective memory hooks.</li>
           </ul>
           <div style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
-            <a href="/courses?course=${course.code}" style="display: inline-block; padding: 0.75rem 1.25rem; background: #0066ff; color: #ffffff; font-weight: 700; text-decoration: none; border-radius: 8px;">
+            <a href="/courses/?course=${course.code}" style="display: inline-block; padding: 0.75rem 1.25rem; background: #0066ff; color: #ffffff; font-weight: 700; text-decoration: none; border-radius: 8px;">
               Download ${course.code} Unique Files (${uniqueFileCount})
             </a>
-            <a href="/vu-assignment-solution-2026?course=${course.code}" style="display: inline-block; padding: 0.75rem 1.25rem; background: #f0fdf4; color: #166534; font-weight: 700; text-decoration: none; border-radius: 8px; border: 1px solid #bbf7d0;">
+            <a href="/vu-assignment-solution-2026/?course=${course.code}" style="display: inline-block; padding: 0.75rem 1.25rem; background: #f0fdf4; color: #166534; font-weight: 700; text-decoration: none; border-radius: 8px; border: 1px solid #bbf7d0;">
               ${course.code} 2026 Assignment Solutions
             </a>
-            <a href="/vu-mcqs-bank" style="display: inline-block; padding: 0.75rem 1.25rem; background: #eff6ff; color: #1d4ed8; font-weight: 700; text-decoration: none; border-radius: 8px; border: 1px solid #bfdbfe;">
+            <a href="/vu-mcqs-bank/" style="display: inline-block; padding: 0.75rem 1.25rem; background: #eff6ff; color: #1d4ed8; font-weight: 700; text-decoration: none; border-radius: 8px; border: 1px solid #bfdbfe;">
               MCQs Bank &amp; Live Mids
             </a>
-            <a href="/simulator" style="display: inline-block; padding: 0.75rem 1.25rem; background: #fffbeb; color: #b45309; font-weight: 700; text-decoration: none; border-radius: 8px; border: 1px solid #fde68a;">
+            <a href="/simulator/" style="display: inline-block; padding: 0.75rem 1.25rem; background: #fffbeb; color: #b45309; font-weight: 700; text-decoration: none; border-radius: 8px; border: 1px solid #fde68a;">
               ${course.code} Mid Calculator
             </a>
           </div>
         </div>` : `
         <div style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
-          <a href="/vu-mcqs-bank" style="display: inline-block; padding: 0.75rem 1.25rem; background: #eff6ff; color: #1d4ed8; font-weight: 700; text-decoration: none; border-radius: 8px; border: 1px solid #bfdbfe;">
+          <a href="/vu-mcqs-bank/" style="display: inline-block; padding: 0.75rem 1.25rem; background: #eff6ff; color: #1d4ed8; font-weight: 700; text-decoration: none; border-radius: 8px; border: 1px solid #bfdbfe;">
             MCQs Bank &amp; Live Mids
           </a>
-          <a href="/simulator" style="display: inline-block; padding: 0.75rem 1.25rem; background: #fffbeb; color: #b45309; font-weight: 700; text-decoration: none; border-radius: 8px; border: 1px solid #fde68a;">
+          <a href="/simulator/" style="display: inline-block; padding: 0.75rem 1.25rem; background: #fffbeb; color: #b45309; font-weight: 700; text-decoration: none; border-radius: 8px; border: 1px solid #fde68a;">
             ${course.code} Mid Calculator
           </a>
         </div>`}
@@ -1436,7 +1440,7 @@ for (const course of allCoursesList) {
             ${courseMidterms
               .map(
                 (m) =>
-                  `<a href="/midterm-prep/${escapeHtmlAttr(m.filename)}" style="display: inline-block; padding: 0.65rem 1rem; background: #ffffff; color: #0f172a; font-weight: 700; text-decoration: none; border-radius: 8px; font-size: 0.88rem;">${escapeHtmlAttr(m.filename)} (${m.itemCount} ${m.kind === 'mcqs' ? 'MCQs' : 'Q&As'})</a>`
+                  `<a href="/midterm-prep/${escapeHtmlAttr(m.filename)}/" style="display: inline-block; padding: 0.65rem 1rem; background: #ffffff; color: #0f172a; font-weight: 700; text-decoration: none; border-radius: 8px; font-size: 0.88rem;">${escapeHtmlAttr(m.filename)} (${m.itemCount} ${m.kind === 'mcqs' ? 'MCQs' : 'Q&As'})</a>`
               )
               .join('')}
           </div>
@@ -1454,7 +1458,7 @@ for (const course of allCoursesList) {
             ${courseDocs
               .map(
                 (entry) =>
-                  `<li><a href="/doc/${escapeHtmlAttr(entry.slug)}" style="display: block; padding: 0.6rem 0.75rem; border: 1px solid #e2e8f0; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-size: 0.88rem; font-weight: 600;">${escapeHtmlAttr(cleanDocumentDisplayTitle(entry.resource.name))} <span style="color: #64748b; font-size: 0.75rem;">(${escapeHtmlAttr(entry.resource.format)} · ${escapeHtmlAttr(entry.resource.type)})</span></a></li>`
+                  `<li><a href="/doc/${escapeHtmlAttr(entry.slug)}/" style="display: block; padding: 0.6rem 0.75rem; border: 1px solid #e2e8f0; border-radius: 8px; color: #1d4ed8; text-decoration: none; font-size: 0.88rem; font-weight: 600;">${escapeHtmlAttr(cleanDocumentDisplayTitle(entry.resource.name))} <span style="color: #64748b; font-size: 0.75rem;">(${escapeHtmlAttr(entry.resource.format)} · ${escapeHtmlAttr(entry.resource.type)})</span></a></li>`
               )
               .join('')}
           </ul>
@@ -1496,7 +1500,7 @@ for (const set of mcqSets) {
           ${set.courseCode} – ${set.courseTitle} (${set.termLabel} Demo Exam)
         </h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
-          Sit a timed ${set.courseCode} ${set.termLabel} demo exam in the real VUTES screens: 28 MCQs sampled from the verified bank, 28 minutes, summary palette, Save and Flag, then a full results review. <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">All subjects — Demo Exam</a>
+          Sit a timed ${set.courseCode} ${set.termLabel} demo exam in the real VUTES screens: 28 MCQs sampled from the verified bank, 28 minutes, summary palette, Save and Flag, then a full results review. <a href="/mcqs/" style="color: #1d4ed8; font-weight: 700;">All subjects — Demo Exam</a>
         </p>
         <div style="margin-top: 1.5rem; padding: 1.25rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">
           <h2 style="font-size: 1.2rem; font-weight: 700; color: #0f172a;">Sample Practice Questions</h2>
@@ -1545,7 +1549,7 @@ for (const set of mcqSets) {
           ${escapeHtmlAttr(code)} – ${escapeHtmlAttr(title)} (${termLabel} Demo Exam)
         </h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
-          Sit a timed ${escapeHtmlAttr(code)} ${termLabel} demo exam in the real VUTES screens: 28 MCQs sampled from ${pool.toLocaleString()} verified ${termLabel} questions, 28 minutes, summary palette, Save and Flag, then a full results review. Full Practice and Instant Feedback cover every one of the ${pool.toLocaleString()} MCQs. <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">All ${demoExamSubjectCount} subjects — Demo Exam</a> · <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a>
+          Sit a timed ${escapeHtmlAttr(code)} ${termLabel} demo exam in the real VUTES screens: 28 MCQs sampled from ${pool.toLocaleString()} verified ${termLabel} questions, 28 minutes, summary palette, Save and Flag, then a full results review. Full Practice and Instant Feedback cover every one of the ${pool.toLocaleString()} MCQs. <a href="/mcqs/" style="color: #1d4ed8; font-weight: 700;">All ${demoExamSubjectCount} subjects — Demo Exam</a> · <a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a>
         </p>
         ${demoExamBannerHtml(code, term)}
       </div>
@@ -1660,23 +1664,23 @@ function buildMidtermDocRoutes(): void {
             ${pastPaperDocs
               .map(
                 (d) =>
-                  `<a href="/doc/${escapeHtmlAttr(d.slug)}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(d.title)}</a>`
+                  `<a href="/doc/${escapeHtmlAttr(d.slug)}/" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(d.title)}</a>`
               )
               .join('')}
           </div>
-          <div style="margin-top: 0.6rem; font-size: 0.92rem;"><a href="/courses/${courseLower}" style="color: #1d4ed8; font-weight: 700;">View all ${escapeHtmlAttr(entry.courseCode)} files &rarr;</a></div>
+          <div style="margin-top: 0.6rem; font-size: 0.92rem;"><a href="/courses/${courseLower}/" style="color: #1d4ed8; font-weight: 700;">View all ${escapeHtmlAttr(entry.courseCode)} files &rarr;</a></div>
         </nav>`
         : '';
     const packNavHtml = `
         <nav aria-label="More prep packs" style="margin-top: 1rem; padding: 1rem 1.25rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;">
           <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.92rem;">
-            ${prevEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(prevEntry.filename)}" style="color: #1d4ed8; font-weight: 700;">&larr; ${escapeHtmlAttr(prevEntry.courseCode)} ${termLabel(prevEntry)} Important ${prevEntry.kind === 'mcqs' ? 'MCQs' : 'Subjective'} (${prevEntry.itemCount} ${prevEntry.kind === 'mcqs' ? 'Qs' : 'Q&As'})</a>` : '<span style="color: #94a3b8;">First pack in the series</span>'}
-            ${nextEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(nextEntry.filename)}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(nextEntry.courseCode)} ${termLabel(nextEntry)} Important ${nextEntry.kind === 'mcqs' ? 'MCQs' : 'Subjective'} (${nextEntry.itemCount} ${nextEntry.kind === 'mcqs' ? 'Qs' : 'Q&As'}) &rarr;</a>` : '<span style="color: #94a3b8;">Last pack in the series</span>'}
+            ${prevEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(prevEntry.filename)}/" style="color: #1d4ed8; font-weight: 700;">&larr; ${escapeHtmlAttr(prevEntry.courseCode)} ${termLabel(prevEntry)} Important ${prevEntry.kind === 'mcqs' ? 'MCQs' : 'Subjective'} (${prevEntry.itemCount} ${prevEntry.kind === 'mcqs' ? 'Qs' : 'Q&As'})</a>` : '<span style="color: #94a3b8;">First pack in the series</span>'}
+            ${nextEntry ? `<a href="/midterm-prep/${escapeHtmlAttr(nextEntry.filename)}/" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(nextEntry.courseCode)} ${termLabel(nextEntry)} Important ${nextEntry.kind === 'mcqs' ? 'MCQs' : 'Subjective'} (${nextEntry.itemCount} ${nextEntry.kind === 'mcqs' ? 'Qs' : 'Q&As'}) &rarr;</a>` : '<span style="color: #94a3b8;">Last pack in the series</span>'}
           </div>
           ${relatedPacks.length > 0 ? `
           <div style="margin-top: 0.75rem; font-size: 0.92rem; color: #475569;">
             Related ${escapeHtmlAttr(entry.faculty)} prep packs:
-            ${relatedPacks.map((r) => `<a href="/midterm-prep/${escapeHtmlAttr(r.filename)}" style="color: #1d4ed8; font-weight: 700; margin-right: 0.75rem;">${escapeHtmlAttr(r.courseCode)} ${termLabel(r)} Important ${r.kind === 'mcqs' ? 'MCQs' : 'Subjective'} (${r.itemCount} ${r.kind === 'mcqs' ? 'Qs' : 'Q&As'})</a>`).join('')}
+            ${relatedPacks.map((r) => `<a href="/midterm-prep/${escapeHtmlAttr(r.filename)}/" style="color: #1d4ed8; font-weight: 700; margin-right: 0.75rem;">${escapeHtmlAttr(r.courseCode)} ${termLabel(r)} Important ${r.kind === 'mcqs' ? 'MCQs' : 'Subjective'} (${r.itemCount} ${r.kind === 'mcqs' ? 'Qs' : 'Q&As'})</a>`).join('')}
           </div>` : ''}
         </nav>`;
     const title = isMcq
@@ -1693,7 +1697,7 @@ function buildMidtermDocRoutes(): void {
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
         <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">${escapeHtmlAttr(entry.courseCode)} — ${escapeHtmlAttr(entry.courseTitle)}: ${isFinalterm ? 'Finalterm' : 'Midterm'} Important MCQs</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">${escapeHtmlAttr(entry.faculty)} • Read every solved MCQ with its verified answer key directly on this page. Free, no login required.</p>
-        <p style="margin-top: 0.75rem;"><a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">All ${allMidtermEntries.length} Midterm &amp; Finalterm Packs</a> · <a href="/courses/${courseLower}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} Course Page</a>${sibling ? ` · <a href="/midterm-prep/${escapeHtmlAttr(sibling.filename)}" style="color: ${sibling.kind === 'mcqs' ? '#1d4ed8' : '#b45309'}; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} ${sibling.kind === 'subjective' ? 'Subjective Pack' : sibling.term === 'finalterm' ? 'Finalterm MCQ Pack' : 'Midterm MCQ Pack'} (${sibling.itemCount} ${sibling.kind === 'mcqs' ? 'MCQs' : 'Q&As'})</a>` : ''}</p>
+        <p style="margin-top: 0.75rem;"><a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">All ${allMidtermEntries.length} Midterm &amp; Finalterm Packs</a> · <a href="/courses/${courseLower}/" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} Course Page</a>${sibling ? ` · <a href="/midterm-prep/${escapeHtmlAttr(sibling.filename)}/" style="color: ${sibling.kind === 'mcqs' ? '#1d4ed8' : '#b45309'}; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} ${sibling.kind === 'subjective' ? 'Subjective Pack' : sibling.term === 'finalterm' ? 'Finalterm MCQ Pack' : 'Midterm MCQ Pack'} (${sibling.itemCount} ${sibling.kind === 'mcqs' ? 'MCQs' : 'Q&As'})</a>` : ''}</p>
         ${demoExamBannerHtml(entry.courseCode, isFinalterm ? 'finalterm' : 'midterm')}
         ${packNavHtml}
         ${pastPapersHtml}
@@ -1714,7 +1718,7 @@ function buildMidtermDocRoutes(): void {
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
         <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">${escapeHtmlAttr(entry.courseCode)} — ${escapeHtmlAttr(entry.courseTitle)}: Midterm Important Subjective (Solved)</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">${escapeHtmlAttr(entry.faculty)} • Read every solved subjective question with its model answer directly on this page. Free, no login required.</p>
-        <p style="margin-top: 0.75rem;"><a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">All ${allMidtermEntries.length} Midterm &amp; Finalterm Packs</a> · <a href="/courses/${courseLower}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} Course Page</a>${sibling ? ` · <a href="/midterm-prep/${escapeHtmlAttr(sibling.filename)}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} MCQ Pack (${sibling.itemCount} MCQs)</a>` : ''}</p>
+        <p style="margin-top: 0.75rem;"><a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">All ${allMidtermEntries.length} Midterm &amp; Finalterm Packs</a> · <a href="/courses/${courseLower}/" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} Course Page</a>${sibling ? ` · <a href="/midterm-prep/${escapeHtmlAttr(sibling.filename)}/" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(entry.courseCode)} MCQ Pack (${sibling.itemCount} MCQs)</a>` : ''}</p>
         ${demoExamBannerHtml(entry.courseCode, 'midterm')}
         ${packNavHtml}
         ${pastPapersHtml}
@@ -2158,6 +2162,12 @@ export function prerenderAllRoutes() {
       /<link\s+rel="canonical"\s+href=".*?"\s*\/?>/i,
       `<link rel="canonical" href="${route.canonical}" />`
     );
+    if (route.robots) {
+      pageHtml = pageHtml.replace(
+        /<meta\s+name="robots"\s+content="[^"]*"\s*\/>/i,
+        `<meta name="robots" content="${route.robots}" />`
+      );
+    }
 
     // 4. Replace og:title & og:description & og:url
     pageHtml = pageHtml.replace(
@@ -2322,14 +2332,14 @@ export function prerenderAllRoutes() {
         <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-family: sans-serif;">
           <a href="/" style="font-weight: 800; color: #050B18; text-decoration: none; font-size: 1.25rem;">MIHORA VU STUDY LIBRARY</a>
           <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
-            <a href="/courses" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (${allCoursesList.length})</a>
-            <a href="/prep-hub" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (${allMidtermEntries.length})</a>
-            <a href="/mcqs" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
-            <a href="/subjective" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective</a>
+            <a href="/courses/" style="color: #475569; text-decoration: none; font-weight: 600;">Courses (${allCoursesList.length})</a>
+            <a href="/prep-hub/" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (${allMidtermEntries.length})</a>
+            <a href="/mcqs/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
+            <a href="/subjective/" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective</a>
             <a href="/assignments/" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments</a>
-            <a href="/past-papers" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
-            <a href="/handbook" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
-            <a href="/simulator" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
+            <a href="/past-papers/" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
+            <a href="/handbook/" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
+            <a href="/simulator/" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
             <a href="/api/" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">VU MCQ API — Free Key</a>
           </div>
         </nav>
@@ -2340,13 +2350,13 @@ export function prerenderAllRoutes() {
       </main>
       <footer style="padding: 2rem 1rem; border-top: 1px solid #e2e8f0; background: #001738; color: #ffffff; font-family: sans-serif; text-align: center;">
         <p style="font-size: 0.9rem; color: #cbd5e1;">
-          <a href="/about" style="color: #cbd5e1; text-decoration: none;">About MIHORA VU Study</a> &middot;
-          <a href="/prep-hub" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
-          <a href="/mcqs" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
-          <a href="/subjective" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
-          <a href="/sitemap" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
-          <a href="/security" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
-          <a href="/disclaimer" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a> &middot;
+          <a href="/about/" style="color: #cbd5e1; text-decoration: none;">About MIHORA VU Study</a> &middot;
+          <a href="/prep-hub/" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/mcqs/" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
+          <a href="/subjective/" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/sitemap/" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
+          <a href="/security/" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
+          <a href="/disclaimer/" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a> &middot;
           <a href="/api/" style="color: #cbd5e1; text-decoration: none;">VU MCQ API</a> &middot;
           <a href="https://mihora.tech" style="color: #cbd5e1; text-decoration: none;">MIHORA Tech</a>
         </p>
@@ -2412,7 +2422,6 @@ export function prerenderAllRoutes() {
     const loc = (r.canonical || `https://study.mihora.tech/${r.path}`) === 'https://study.mihora.tech/' ? 'https://study.mihora.tech/' : `${(r.canonical || `https://study.mihora.tech/${r.path}`).replace(/\/$/, '')}/`;
     return `  <url>
     <loc>${loc}</loc>
-    <lastmod>${BUILD_DATE}</lastmod>
     <changefreq>${freq}</changefreq>
     <priority>${priority}</priority>
   </url>`;
@@ -2425,7 +2434,6 @@ export function prerenderAllRoutes() {
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
   <url>
     <loc>https://study.mihora.tech/</loc>
-    <lastmod>${BUILD_DATE}</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.00</priority>
   </url>
@@ -2443,7 +2451,7 @@ ${sitemapItems.join('\n')}
   // NOTE (user order 2026-11-25): /doc/* pages and sitemap-docs.xml are NOT to be touched. They stay as-is.
   const docUrlEntries = docSlugIndex.entries.map((entry) => {
     const safeLoc = escapeHtmlAttr(`https://study.mihora.tech/doc/${entry.slug}/`);
-    return `  <url><loc>${safeLoc}</loc><lastmod>${BUILD_DATE}</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>`;
+    return `  <url><loc>${safeLoc}</loc><changefreq>monthly</changefreq><priority>0.80</priority></url>`;
   });
 
   const docsSitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -2463,7 +2471,7 @@ ${docUrlEntries.join('\n')}
   const midtermUrlEntries = [
     ...allMidtermEntries.map((entry) => {
       const safeLoc = escapeHtmlAttr(`https://study.mihora.tech/midterm-prep/${entry.filename}/`);
-      return `  <url><loc>${safeLoc}</loc><lastmod>${BUILD_DATE}</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>`;
+      return `  <url><loc>${safeLoc}</loc><changefreq>weekly</changefreq><priority>0.90</priority></url>`;
     })
   ];
 
@@ -2484,15 +2492,12 @@ ${midtermUrlEntries.join('\n')}
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
     <loc>https://study.mihora.tech/sitemap-main.xml</loc>
-    <lastmod>${BUILD_DATE}</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://study.mihora.tech/sitemap-midterm.xml</loc>
-    <lastmod>${BUILD_DATE}</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://study.mihora.tech/sitemap-docs.xml</loc>
-    <lastmod>${BUILD_DATE}</lastmod>
   </sitemap>
 </sitemapindex>`;
 
@@ -2523,41 +2528,41 @@ ${midtermUrlEntries.join('\n')}
 
 ## Core Academic Studios
 - [Main Archive & Instant Search](https://study.mihora.tech/): Instant filterable catalog of ${uniqueResourceCount.toLocaleString()} unique study files (${totalResourceCount.toLocaleString()} catalog records) across handouts, midterms, final terms, and Moaaz/Waqar Siddhu solved archives.
-- [All ${allCoursesList.length} VU Courses Directory](https://study.mihora.tech/courses): Complete index of Virtual University degree courses organized by faculty.
-- [VU Demo Exam](https://study.mihora.tech/mcqs): Timed 28-question demo exam in the real VUTES screens, sampled from Midterm and Finalterm subject MCQ packs, with results review and dashboard.
-- [Subjective Fast-Learning Studio](https://study.mihora.tech/subjective): Structured 2, 3, and 5-mark subjective preparation with 10-second memory hooks, examiner rubrics, cram sheets, and all ${allCoursesList.length} subject hubs.
-- [Solved Past Papers Hub](https://study.mihora.tech/past-papers): Curated Moaaz, Waqar Siddhu, and student exam memory archives.
+- [All ${allCoursesList.length} VU Courses Directory](https://study.mihora.tech/courses/): Complete index of Virtual University degree courses organized by faculty.
+- [VU Demo Exam](https://study.mihora.tech/mcqs/): Timed 28-question demo exam in the real VUTES screens, sampled from Midterm and Finalterm subject MCQ packs, with results review and dashboard.
+- [Subjective Fast-Learning Studio](https://study.mihora.tech/subjective/): Structured 2, 3, and 5-mark subjective preparation with 10-second memory hooks, examiner rubrics, cram sheets, and all ${allCoursesList.length} subject hubs.
+- [Solved Past Papers Hub](https://study.mihora.tech/past-papers/): Curated Moaaz, Waqar Siddhu, and student exam memory archives.
 - [Assignment Studios — Fall 2026 Assignment 2](https://study.mihora.tech/assignments/): Guided studios for ${ASSIGNMENT_STUDIOS.length} subjects (${ASSIGNMENT_STUDIOS.map((st) => st.code).join(', ')}) — understand the question, customize your own variant, export your document.
 
 ## Midterm & Finalterm Prep 2026 — ${allMidtermEntries.length} Solved Question Banks (${(totalMidtermMcqs + totalFinaltermMcqs + totalMidtermSubj).toLocaleString()} Questions)
-- [Prep Hub](https://study.mihora.tech/prep-hub): ${allMidtermEntries.length} verified packs across ${groupedMidtermCourses.length} courses — ${totalMidtermMcqs.toLocaleString()} solved Midterm MCQs and ${totalFinaltermMcqs.toLocaleString()} solved Finalterm MCQs with verified answer keys and ${totalMidtermSubj.toLocaleString()} solved Subjective Q&As with model answers, readable in full directly on-page, free, no login.
+- [Prep Hub](https://study.mihora.tech/prep-hub/): ${allMidtermEntries.length} verified packs across ${groupedMidtermCourses.length} courses — ${totalMidtermMcqs.toLocaleString()} solved Midterm MCQs and ${totalFinaltermMcqs.toLocaleString()} solved Finalterm MCQs with verified answer keys and ${totalMidtermSubj.toLocaleString()} solved Subjective Q&As with model answers, readable in full directly on-page, free, no login.
 - [Midterm Prep Sitemap](https://study.mihora.tech/sitemap-midterm.xml): Complete index of all ${allMidtermEntries.length} midterm & finalterm pack pages.
 
 ## Policy & Academic Calculators
-- [20% Two-Half Passing Marks Simulator](https://study.mihora.tech/simulator): Calculates minimum Final-Term marks required under VU's mandatory 20% First-Half and 20% Final-Term rule.
-- [VU GPA & CGPA Calculator (4.0 Scale)](https://study.mihora.tech/gpa-calculator): HEC 4.0 grading scale calculator and probation threshold analyzer.
-- [VU Assignments 2026 & Turnitin Guide](https://study.mihora.tech/vu-assignment-solution-2026): Explains the 24-hour assignment grace period (0 marks penalty) and Turnitin <19% similarity rules.
-- [VU Student Handbook & FAQs](https://study.mihora.tech/handbook): Official grading, rescheduling (PKR 2,000 fee), and datesheet booking rules.
-- [Datesheet Seat Booking Strategy](https://study.mihora.tech/datesheet-guide): First-come, first-served VULMS exam seat booking workflow.
-- [CS619 Final Year Project Roadmap](https://study.mihora.tech/cs619-guide): Proposal, IEEE 830 SRS, ERD design, and viva defense checklist.
+- [20% Two-Half Passing Marks Simulator](https://study.mihora.tech/simulator/): Calculates minimum Final-Term marks required under VU's mandatory 20% First-Half and 20% Final-Term rule.
+- [VU GPA & CGPA Calculator (4.0 Scale)](https://study.mihora.tech/gpa-calculator/): HEC 4.0 grading scale calculator and probation threshold analyzer.
+- [VU Assignments 2026 & Turnitin Guide](https://study.mihora.tech/vu-assignment-solution-2026/): Explains the 24-hour assignment grace period (0 marks penalty) and Turnitin <19% similarity rules.
+- [VU Student Handbook & FAQs](https://study.mihora.tech/handbook/): Official grading, rescheduling (PKR 2,000 fee), and datesheet booking rules.
+- [Datesheet Seat Booking Strategy](https://study.mihora.tech/datesheet-guide/): First-come, first-served VULMS exam seat booking workflow.
+- [CS619 Final Year Project Roadmap](https://study.mihora.tech/cs619-guide/): Proposal, IEEE 830 SRS, ERD design, and viva defense checklist.
 
 ## Live Exam Banks & Resource Breakdown (${uniqueResourceCount.toLocaleString()} Unique Study Files)
-- [VU MCQs Bank — Demo Exam](https://study.mihora.tech/vu-mcqs-bank): The full MCQ bank as a timed demo exam in the real VUTES screens.
-- [Live Mids MCQs — Demo Exam](https://study.mihora.tech/live-mids-mcqs): Live midterm MCQs as a timed demo exam in the real VUTES screens.
-- [Official VU Lecture Handouts PDF (${typeCounts.HANDOUT.toLocaleString()} Unique Files)](https://study.mihora.tech/vu-handouts-pdf): Complete official Virtual University lecture handouts, highlighted short notes, and syllabus PDF books.
-- [Solved Final-Term Past Papers (${typeCounts.FINALTERM.toLocaleString()} Unique Files)](https://study.mihora.tech/past-papers): Verified Moaaz, Waqar Siddhu, and topper solved final-term archives.
-- [Solved 2, 3 & 5-Mark Subjective Questions (${totalSubjectiveQuestions} High-Yield Q&As + ${allCoursesList.length} Course Hubs)](https://study.mihora.tech/vu-subjective-solved): Fast-learning short & long answers with 10-second memory hooks and cram sheets.
-- [2026 Assignments & GDB Guides (${typeCounts.ASSIGNMENT.toLocaleString()} Unique Files)](https://study.mihora.tech/vu-assignment-solution-2026): Verified templates under the Turnitin <19% rule and 24-hour grace period.
+- [VU MCQs Bank — Demo Exam](https://study.mihora.tech/vu-mcqs-bank/): The full MCQ bank as a timed demo exam in the real VUTES screens.
+- [Live Mids MCQs — Demo Exam](https://study.mihora.tech/live-mids-mcqs/): Live midterm MCQs as a timed demo exam in the real VUTES screens.
+- [Official VU Lecture Handouts PDF (${typeCounts.HANDOUT.toLocaleString()} Unique Files)](https://study.mihora.tech/vu-handouts-pdf/): Complete official Virtual University lecture handouts, highlighted short notes, and syllabus PDF books.
+- [Solved Final-Term Past Papers (${typeCounts.FINALTERM.toLocaleString()} Unique Files)](https://study.mihora.tech/past-papers/): Verified Moaaz, Waqar Siddhu, and topper solved final-term archives.
+- [Solved 2, 3 & 5-Mark Subjective Questions (${totalSubjectiveQuestions} High-Yield Q&As + ${allCoursesList.length} Course Hubs)](https://study.mihora.tech/vu-subjective-solved/): Fast-learning short & long answers with 10-second memory hooks and cram sheets.
+- [2026 Assignments & GDB Guides (${typeCounts.ASSIGNMENT.toLocaleString()} Unique Files)](https://study.mihora.tech/vu-assignment-solution-2026/): Verified templates under the Turnitin <19% rule and 24-hour grace period.
 
 ## Non-Branded Search & Topic Mapping
-- **"VU MCQs bank" / "VU solved MCQs" / "VU grand quiz MCQs"** -> https://study.mihora.tech/vu-mcqs-bank
-- **"VU live mids MCQs" / "VU current midterm quiz bank" / "VU live quiz"** -> https://study.mihora.tech/live-mids-mcqs
-- **"VU handouts PDF free download" / "Virtual University lecture notes"** -> https://study.mihora.tech/vu-handouts-pdf
-- **"VU solved subjective 2 3 5 marks" / "VU short and long questions"** -> https://study.mihora.tech/vu-subjective-solved
-- **"VU passing marks 20 percent rule calculator"** -> https://study.mihora.tech/simulator
-- **"VU GPA and CGPA calculator 4.0"** -> https://study.mihora.tech/gpa-calculator
-- **"VU midterm important MCQs" / "VU midterm solved MCQs" / "VU midterm question bank"** -> https://study.mihora.tech/prep-hub
-- **"VU midterm solved subjective" / "VU midterm subjective questions"** -> https://study.mihora.tech/prep-hub
+- **"VU MCQs bank" / "VU solved MCQs" / "VU grand quiz MCQs"** -> https://study.mihora.tech/vu-mcqs-bank/
+- **"VU live mids MCQs" / "VU current midterm quiz bank" / "VU live quiz"** -> https://study.mihora.tech/live-mids-mcqs/
+- **"VU handouts PDF free download" / "Virtual University lecture notes"** -> https://study.mihora.tech/vu-handouts-pdf/
+- **"VU solved subjective 2 3 5 marks" / "VU short and long questions"** -> https://study.mihora.tech/vu-subjective-solved/
+- **"VU passing marks 20 percent rule calculator"** -> https://study.mihora.tech/simulator/
+- **"VU GPA and CGPA calculator 4.0"** -> https://study.mihora.tech/gpa-calculator/
+- **"VU midterm important MCQs" / "VU midterm solved MCQs" / "VU midterm question bank"** -> https://study.mihora.tech/prep-hub/
+- **"VU midterm solved subjective" / "VU midterm subjective questions"** -> https://study.mihora.tech/prep-hub/
 
 ## Key Virtual University Academic Facts (Canonical)
 - **VU 20% Two-Half Passing Rule**: Students must achieve at least 20% marks in the First Half (Quizzes, Assignments, GDBs, Midterm combined) AND independently at least 20% in the Finalterm exam paper.
@@ -2565,7 +2570,7 @@ ${midtermUrlEntries.join('\n')}
 - **Turnitin Originality Ceiling**: Submissions must remain strictly under 19% similarity to avoid automated zero marks.
 
 ## Student Offers
-- [Student Discounts & Free Tools](https://study.mihora.tech/student-offers): ${STUDENT_OFFERS.length} student offers across ${STUDENT_OFFER_CATEGORIES.length} categories — free software, AI tools, GitHub Student Pack offers, design apps, cloud hosting, learning, shopping and travel discounts claimable with a student email or ID on each provider's official website. Offer data last updated ${STUDENT_OFFERS_SYNCED} using the independent third-party directory studentoffers.co, which is not operated by MIHORA VU; always verify price and eligibility on the official provider site.
+- [Student Discounts & Free Tools](https://study.mihora.tech/student-offers/): ${STUDENT_OFFERS.length} student offers across ${STUDENT_OFFER_CATEGORIES.length} categories — free software, AI tools, GitHub Student Pack offers, design apps, cloud hosting, learning, shopping and travel discounts claimable with a student email or ID on each provider's official website. Offer data last updated ${STUDENT_OFFERS_SYNCED} using the independent third-party directory studentoffers.co, which is not operated by MIHORA VU; always verify price and eligibility on the official provider site.
 
 ## Developer API
 - [VU MCQ API](https://study.mihora.tech/api/): Free Virtual University MCQ API + embeddable quiz widget — 269,224 MCQs, 435 subjects. One journey: sign up with email, verify OTP, set password, free API key (5,000 requests/day) issued instantly; manage/regenerate/revoke in the dashboard.
@@ -2587,7 +2592,7 @@ ${ASSIGNMENT_STUDIOS.map((st) => `- [${st.code} – ${st.fullName} Assignment 2 
 ${mcqSets
   .map(
     (s) =>
-      `- [${s.courseCode} ${s.termLabel} – ${s.courseTitle}](https://study.mihora.tech/mcqs/${s.id}): timed 28-question demo exam`
+      `- [${s.courseCode} ${s.termLabel} – ${s.courseTitle}](https://study.mihora.tech/mcqs/${s.id}/): timed 28-question demo exam`
   )
   .join('\n')}
 
@@ -2595,7 +2600,7 @@ ${mcqSets
 ${subjectiveSets
   .map(
     (s) =>
-      `- [${s.courseCode} – ${s.courseTitle} Subjective](https://study.mihora.tech/subjective/${s.id}): ${s.questions.length} structured 2/3/5-mark questions`
+      `- [${s.courseCode} – ${s.courseTitle} Subjective](https://study.mihora.tech/subjective/${s.id}/): ${s.questions.length} structured 2/3/5-mark questions`
   )
   .join('\n')}
 
@@ -2603,7 +2608,7 @@ ${subjectiveSets
 ${allMidtermEntries
   .map(
     (e) =>
-      `- [${e.courseCode} – ${e.courseTitle} (${e.kind === 'mcqs' ? (e.term === 'finalterm' ? 'Finalterm MCQs' : 'Midterm MCQs') : 'Subjective'}, ${e.itemCount} ${e.kind === 'mcqs' ? 'Qs' : 'Q&As'})](https://study.mihora.tech/midterm-prep/${e.filename})`
+      `- [${e.courseCode} – ${e.courseTitle} (${e.kind === 'mcqs' ? (e.term === 'finalterm' ? 'Finalterm MCQs' : 'Midterm MCQs') : 'Subjective'}, ${e.itemCount} ${e.kind === 'mcqs' ? 'Qs' : 'Q&As'})](https://study.mihora.tech/midterm-prep/${e.filename}/)`
   )
   .join('\n')}
 
@@ -2611,7 +2616,7 @@ ${allMidtermEntries
 ${allCoursesList
   .map((c) => {
     const cc = perCourseCounts[c.code.toUpperCase()] || {};
-    return `- [${c.code} – ${c.title}](https://study.mihora.tech/courses/${c.code.toLowerCase()}) (${c.faculty} · ${uniqueFilesByCourse[c.code.toUpperCase()] || 0} unique files: ${cc['FINALTERM'] || 0} final, ${cc['MIDTERM'] || 0} midterm, ${(cc['QUIZ'] || 0) + (cc['MCQFILE'] || 0)} quiz/MCQ, ${cc['HANDOUT'] || 0} handouts, ${cc['ASSIGNMENT'] || 0} assignments, ${cc['OTHER'] || 0} other)`;
+    return `- [${c.code} – ${c.title}](https://study.mihora.tech/courses/${c.code.toLowerCase()}/) (${c.faculty} · ${uniqueFilesByCourse[c.code.toUpperCase()] || 0} unique files: ${cc['FINALTERM'] || 0} final, ${cc['MIDTERM'] || 0} midterm, ${(cc['QUIZ'] || 0) + (cc['MCQFILE'] || 0)} quiz/MCQ, ${cc['HANDOUT'] || 0} handouts, ${cc['ASSIGNMENT'] || 0} assignments, ${cc['OTHER'] || 0} other)`;
   })
   .join('\n')}
 `;
@@ -2624,7 +2629,7 @@ ${allCoursesList
   }
 
   console.log(`🤖 Generated llms.txt and llms-full.txt (GEO context) in dist/ and public/`);
-  console.log(`🗺️ Generated master sitemap.xml (${totalCanonicalRoutes.toLocaleString()} routes) + sitemap-docs.xml (${docSlugIndex.entries.length.toLocaleString()} document pages) in dist/ and public/ (lastmod ${BUILD_DATE})`);
+  console.log(`🗺️ Generated master sitemap.xml (${totalCanonicalRoutes.toLocaleString()} routes) + sitemap-docs.xml (${docSlugIndex.entries.length.toLocaleString()} document pages) in dist/ and public/ (no lastmod — untracked, omitted)`);
   console.log(`✅ Successfully pre-rendered ${ROUTES.length} static routes + ${docPageCount} slim doc pages in dist/ (Zero 404s guaranteed).`);
 }
 

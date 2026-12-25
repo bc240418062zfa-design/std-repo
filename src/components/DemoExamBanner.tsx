@@ -41,7 +41,7 @@ export const DemoExamBanner: React.FC<{ courseCode?: string; source: string }> =
           </div>
         </div>
         <a
-          href="/mcqs"
+          href="/mcqs/"
           onClick={() => trackPracticeMcqsClick(source)}
           className="inline-flex min-h-[44px] sm:min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-300 px-5 font-extrabold text-sm text-[#0D1B2A] transition hover:bg-amber-200"
         >

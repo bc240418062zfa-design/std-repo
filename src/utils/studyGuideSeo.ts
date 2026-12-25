@@ -110,8 +110,7 @@ export function buildGuideH1(guide: Pick<StudyGuide, 'guideTitle'>): string {
 // video titles and self-test exercises with no answers in the source,
 // and structured data must never be invented.
 export function buildGuideJsonLd(
-  guide: StudyGuide,
-  buildDate: string
+  guide: StudyGuide
 ): Record<string, unknown> {
   const canonical = buildGuideCanonical(guide.slug);
   const title = buildGuideTitle(guide);
@@ -141,7 +140,7 @@ export function buildGuideJsonLd(
             '@type': 'ListItem',
             position: 2,
             name: 'Study Guides',
-            item: `${BASE_URL}/study-guides`
+            item: `${BASE_URL}/study-guides/`
           },
           { '@type': 'ListItem', position: 3, name: guide.code, item: canonical }
         ]
@@ -160,7 +159,6 @@ export function buildGuideJsonLd(
           url: BASE_URL
         },
         mainEntityOfPage: canonical,
-        datePublished: buildDate,
         about: {
           '@type': 'Course',
           courseCode: guide.code,
@@ -173,10 +171,9 @@ export function buildGuideJsonLd(
 }
 
 export function buildHubJsonLd(
-  index: StudyGuideIndexEntry[],
-  buildDate: string
+  index: StudyGuideIndexEntry[]
 ): Record<string, unknown> {
-  const canonical = `${BASE_URL}/study-guides`;
+  const canonical = `${BASE_URL}/study-guides/`;
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -557,7 +554,7 @@ export function syncStudyGuideSeo(guide: StudyGuide, spaNavAt: number): void {
     buildGuideDescription(guide),
     buildGuideCanonical(guide.slug),
     'mihora-guide-jsonld',
-    buildGuideJsonLd(guide, new Date().toISOString().split('T')[0]),
+    buildGuideJsonLd(guide),
     spaNavAt
   );
 }
@@ -571,7 +568,7 @@ export function syncStudyGuidesHubSeo(
     getHubDescription(index.length),
     `${BASE_URL}/study-guides`,
     'mihora-guides-hub-jsonld',
-    buildHubJsonLd(index, new Date().toISOString().split('T')[0]),
+    buildHubJsonLd(index),
     spaNavAt
   );
 }

@@ -176,7 +176,7 @@ export function buildSlimDocPage(entry: DocSlugEntry, ctx: SlimDocPageContext): 
   const typeLabel = docTypeLabel(enriched.type);
 
   const metaRows: string[] = [
-    `<dt>Course</dt><dd><a href="/courses/${esc(courseLower)}">${esc(code)} – ${esc(enriched.courseTitle)}</a></dd>`,
+    `<dt>Course</dt><dd><a href="/courses/${esc(courseLower)}/">${esc(code)} – ${esc(enriched.courseTitle)}</a></dd>`,
     `<dt>Faculty</dt><dd>${esc(enriched.faculty)}</dd>`,
     `<dt>Format</dt><dd>${esc(enriched.format)}</dd>`,
     `<dt>Type</dt><dd>${esc(typeLabel)}</dd>`,
@@ -206,14 +206,14 @@ export function buildSlimDocPage(entry: DocSlugEntry, ctx: SlimDocPageContext): 
       ? `<section class="doc-text"><h2>Inside this file</h2><pre>${esc(docText)}</pre></section>`
       : '';
 
-  const prevNextHtml = `<nav>${prevEntry ? `<a href="/doc/${esc(prevEntry.slug)}">&larr; ${esc(truncateLinkText(cleanDocumentDisplayTitle(prevEntry.resource.name)))}</a>` : ''}${prevEntry && nextEntry ? ' · ' : ''}${nextEntry ? `<a href="/doc/${esc(nextEntry.slug)}">${esc(truncateLinkText(cleanDocumentDisplayTitle(nextEntry.resource.name)))} &rarr;</a>` : ''}</nav>`;
+  const prevNextHtml = `<nav>${prevEntry ? `<a href="/doc/${esc(prevEntry.slug)}/">&larr; ${esc(truncateLinkText(cleanDocumentDisplayTitle(prevEntry.resource.name)))}</a>` : ''}${prevEntry && nextEntry ? ' · ' : ''}${nextEntry ? `<a href="/doc/${esc(nextEntry.slug)}/">${esc(truncateLinkText(cleanDocumentDisplayTitle(nextEntry.resource.name)))} &rarr;</a>` : ''}</nav>`;
 
   const relatedHtml =
     relatedEntries.length > 0
       ? `<section><h2>More ${esc(code)} files</h2><ul>${relatedEntries
           .map(
             (e) =>
-              `<li><a href="/doc/${esc(e.slug)}">${esc(truncateLinkText(cleanDocumentDisplayTitle(e.resource.name)))}</a> (${esc(e.resource.format)} · ${esc(docTypeLabel(e.resource.type))})</li>`
+              `<li><a href="/doc/${esc(e.slug)}/">${esc(truncateLinkText(cleanDocumentDisplayTitle(e.resource.name)))}</a> (${esc(e.resource.format)} · ${esc(docTypeLabel(e.resource.type))})</li>`
           )
           .join('')}</ul>`
       : '';
@@ -290,17 +290,17 @@ gtag('js', new Date());
   <p style="margin: 0; font-size: 14px; line-height: 2;">
     <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
     &nbsp;&middot;&nbsp;
-    <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+    <a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
     &nbsp;&middot;&nbsp;
-    <a href="/mcqs" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
+    <a href="/mcqs/" style="color: #1d4ed8; font-weight: 700;">MCQ Bank</a>
     &nbsp;&middot;&nbsp;
-    <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+    <a href="/courses/" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
   </p>
 </div>
 </noscript>
 <div id="root">
-<header class="prerender-shell"><nav><a href="/" class="brand"><svg width="32" height="32" viewBox="0 0 1024 1024" aria-hidden="true"><rect x="32" y="32" width="960" height="960" rx="224" fill="#0A357F"/><ellipse cx="512" cy="512" rx="448" ry="178" fill="none" stroke="#3FB6F7" stroke-width="26" transform="rotate(-16 512 512)"/><path fill="#FFFFFF" d="M260 716 L260 308 L368 308 L512 468 L656 308 L764 308 L764 716 L656 716 L656 472 L512 612 L368 472 L368 716 Z"/><path fill="#3FB6F7" opacity="0.25" d="M368 308 L512 468 L512 612 L368 472 Z"/><circle cx="512" cy="512" r="34" fill="#0A5FE0"/><circle cx="512" cy="512" r="15" fill="#FFFFFF"/></svg><span class="wm"><b>MIHORA <em>VU</em></b><small>STUDY LIBRARY</small></span></a><span class="nav-links"><a href="/prep-hub">Prep Hub</a><a href="/mcqs">MCQs</a><a href="/subjective">Subjective</a><a href="/past-papers">Past Papers</a><a href="/courses">Courses</a></span><span class="menu-btn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>Menu</span></nav><div class="pbar"></div></header>
-<nav class="breadcrumb prerender-shell" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/courses">Courses</a> › <a href="/courses/${esc(courseLower)}">${esc(code)}</a> › ${esc(enriched.displayName)}</nav>
+<header class="prerender-shell"><nav><a href="/" class="brand"><svg width="32" height="32" viewBox="0 0 1024 1024" aria-hidden="true"><rect x="32" y="32" width="960" height="960" rx="224" fill="#0A357F"/><ellipse cx="512" cy="512" rx="448" ry="178" fill="none" stroke="#3FB6F7" stroke-width="26" transform="rotate(-16 512 512)"/><path fill="#FFFFFF" d="M260 716 L260 308 L368 308 L512 468 L656 308 L764 308 L764 716 L656 716 L656 472 L512 612 L368 472 L368 716 Z"/><path fill="#3FB6F7" opacity="0.25" d="M368 308 L512 468 L512 612 L368 472 Z"/><circle cx="512" cy="512" r="34" fill="#0A5FE0"/><circle cx="512" cy="512" r="15" fill="#FFFFFF"/></svg><span class="wm"><b>MIHORA <em>VU</em></b><small>STUDY LIBRARY</small></span></a><span class="nav-links"><a href="/prep-hub/">Prep Hub</a><a href="/mcqs/">MCQs</a><a href="/subjective/">Subjective</a><a href="/past-papers/">Past Papers</a><a href="/courses/">Courses</a></span><span class="menu-btn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>Menu</span></nav><div class="pbar"></div></header>
+<nav class="breadcrumb prerender-shell" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/courses/">Courses</a> › <a href="/courses/${esc(courseLower)}/">${esc(code)}</a> › ${esc(enriched.displayName)}</nav>
 <main class="prerender-shell">
 <h1>${esc(enriched.displayName)}</h1>
 <p>${esc(enriched.overviewSummary)}</p>
@@ -311,9 +311,9 @@ gtag('js', new Date());
 ${textHtml}
 ${prevNextHtml}
 ${relatedHtml}
-<p><a href="/courses/${esc(courseLower)}">All ${esc(code)} files</a> · <a href="/prep-hub">Prep Hub</a> · <a href="/vu-mcqs-bank">MCQs Bank</a></p>
+<p><a href="/courses/${esc(courseLower)}/">All ${esc(code)} files</a> · <a href="/prep-hub/">Prep Hub</a> · <a href="/vu-mcqs-bank/">MCQs Bank</a></p>
 </main>
-<footer class="prerender-shell"><p>© MIHORA VU Study · <a href="/about">About</a> · <a href="/disclaimer">Disclaimer</a> · <a href="/security">Privacy</a></p><a href="/api/export-all.json" rel="nofollow" aria-hidden="true" tabindex="-1" style="display:none">Archive</a></footer>
+<footer class="prerender-shell"><p>© MIHORA VU Study · <a href="/about/">About</a> · <a href="/disclaimer/">Disclaimer</a> · <a href="/security/">Privacy</a></p><a href="/api/export-all.json" rel="nofollow" aria-hidden="true" tabindex="-1" style="display:none">Archive</a></footer>
 </div>
 <script type="module" crossorigin src="${esc(ctx.spaAssets.js)}"></script>
 </body>
@@ -353,7 +353,7 @@ export function buildDocRedirectPage(fromSlug: string, targetPath: string): stri
 <h1>This page has moved</h1>
 <p>The document you were looking for has moved to a new address.</p>
 <p><a href="${esc(targetUrl)}">Continue to the file &rarr;</a></p>
-<p><a href="/">MIHORA VU Study Library</a> · <a href="/past-papers">Past Papers</a></p>
+<p><a href="/">MIHORA VU Study Library</a> · <a href="/past-papers/">Past Papers</a></p>
 </main>
 </body>
 </html>

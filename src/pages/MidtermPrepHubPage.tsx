@@ -347,7 +347,7 @@ export const MidtermPrepHubPage: React.FC<MidtermPrepHubPageProps> = ({
               <div className="space-y-2 pt-3 border-t border-slate-100">
                 {course.mcqsEntry && (trackFilter === 'all' || trackFilter === 'mcqs') && (
                   <a
-                    href={`/midterm-prep/${course.mcqsEntry.filename}`}
+                    href={`/midterm-prep/${course.mcqsEntry.filename}/`}
                     onClick={(e) => {
                       e.preventDefault();
                       onOpenMidtermDoc(course.mcqsEntry!.filename);
@@ -369,7 +369,7 @@ export const MidtermPrepHubPage: React.FC<MidtermPrepHubPageProps> = ({
 
                 {course.finaltermEntry && (trackFilter === 'all' || trackFilter === 'mcqs') && (
                   <a
-                    href={`/midterm-prep/${course.finaltermEntry.filename}`}
+                    href={`/midterm-prep/${course.finaltermEntry.filename}/`}
                     onClick={(e) => {
                       e.preventDefault();
                       onOpenMidtermDoc(course.finaltermEntry!.filename);
@@ -391,7 +391,7 @@ export const MidtermPrepHubPage: React.FC<MidtermPrepHubPageProps> = ({
 
                 {course.subjectiveEntry && (trackFilter === 'all' || trackFilter === 'subjective') && (
                   <a
-                    href={`/midterm-prep/${course.subjectiveEntry.filename}`}
+                    href={`/midterm-prep/${course.subjectiveEntry.filename}/`}
                     onClick={(e) => {
                       e.preventDefault();
                       onOpenMidtermDoc(course.subjectiveEntry!.filename);
@@ -414,7 +414,7 @@ export const MidtermPrepHubPage: React.FC<MidtermPrepHubPageProps> = ({
                 <div className="pt-1 flex items-center justify-between gap-2">
                   {topPastPaper ? (
                     <a
-                      href={`/doc/${topPastPaper.slug}`}
+                      href={`/doc/${topPastPaper.slug}/`}
                       className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-900 transition-colors"
                     >
                       <FileText className="w-3 h-3" />
@@ -424,7 +424,7 @@ export const MidtermPrepHubPage: React.FC<MidtermPrepHubPageProps> = ({
                     <span />
                   )}
                   <a
-                    href={`/courses/${course.courseCode.toLowerCase()}`}
+                    href={`/courses/${course.courseCode.toLowerCase()}/`}
                     onClick={(e) => {
                       e.preventDefault();
                       onSelectCourse(course.courseCode);

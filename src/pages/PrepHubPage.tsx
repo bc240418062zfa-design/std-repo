@@ -295,7 +295,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
         <div className="space-y-2 pt-3 border-t border-slate-100">
           {section === 'midterm' && course.mcqsEntry && (trackFilter === 'all' || trackFilter === 'mcqs') && (
             <a
-              href={`/midterm-prep/${course.mcqsEntry.filename}`}
+              href={`/midterm-prep/${course.mcqsEntry.filename}/`}
               onClick={(e) => {
                 e.preventDefault();
                 onOpenMidtermDoc(course.mcqsEntry!.filename);
@@ -317,7 +317,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
 
           {section === 'midterm' && course.subjectiveEntry && (trackFilter === 'all' || trackFilter === 'subjective') && (
             <a
-              href={`/midterm-prep/${course.subjectiveEntry.filename}`}
+              href={`/midterm-prep/${course.subjectiveEntry.filename}/`}
               onClick={(e) => {
                 e.preventDefault();
                 onOpenMidtermDoc(course.subjectiveEntry!.filename);
@@ -339,7 +339,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
 
           {section === 'finalterm' && course.finaltermEntry && (
             <a
-              href={`/midterm-prep/${course.finaltermEntry.filename}`}
+              href={`/midterm-prep/${course.finaltermEntry.filename}/`}
               onClick={(e) => {
                 e.preventDefault();
                 onOpenMidtermDoc(course.finaltermEntry!.filename);
@@ -362,7 +362,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
           <div className="pt-1 flex items-center justify-between gap-2">
             {topPastPaper ? (
               <a
-                href={`/doc/${topPastPaper.slug}`}
+                href={`/doc/${topPastPaper.slug}/`}
                 className="inline-flex items-center gap-1 min-h-[44px] px-2 -ml-2 text-xs font-semibold text-blue-700 hover:text-blue-900 transition-colors"
               >
                 <FileText className="w-3 h-3" />
@@ -372,7 +372,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
               <span />
             )}
             <a
-              href={`/courses/${course.courseCode.toLowerCase()}`}
+              href={`/courses/${course.courseCode.toLowerCase()}/`}
               onClick={(e) => {
                 e.preventDefault();
                 onSelectCourse(course.courseCode);
@@ -568,7 +568,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
       </CelestialPageHeader>
 
       <a
-        href="/midterm-reviews"
+        href="/midterm-reviews/"
         className="group flex min-h-[56px] flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-300/60 bg-amber-50 px-5 py-3.5 text-sm font-semibold text-amber-900 shadow-sm transition hover:border-amber-400 hover:bg-amber-100"
       >
         <span>🗞️ <strong>{reviewsTotal.toLocaleString()} midterm + finalterm reviews</strong> — see what actually came in the papers, subject by subject ({BASE_REVIEWS_SUBJECTS} subjects).</span>
@@ -576,7 +576,7 @@ export const PrepHubPage: React.FC<PrepHubPageProps> = ({
       </a>
 
       <a
-        href="/student-offers"
+        href="/student-offers/"
         className="group flex min-h-[56px] flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-300/60 bg-emerald-50 px-5 py-3.5 text-sm font-semibold text-emerald-900 shadow-sm transition hover:border-emerald-400 hover:bg-emerald-100"
       >
         <span>🎓 <strong>589 student offers</strong> — free software, AI tools and student discounts you can claim with your student email.</span>

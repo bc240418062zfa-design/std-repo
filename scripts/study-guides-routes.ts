@@ -47,7 +47,8 @@ import {
 } from '../src/utils/studyGuideSeo';
 
 const EXPECTED_COUNT = 391;
-const BUILD_DATE = new Date().toISOString().split('T')[0];
+// No sitemap <lastmod> / JSON-LD datePublished from the build date:
+// per-guide modification dates are untracked; omit, never invent.
 const GUIDES_DIR = path.resolve('public/study-guides');
 const DIST = path.resolve('dist');
 const PUBLIC = path.resolve('public');
@@ -185,18 +186,18 @@ const NOSCRIPT = `<noscript>
   <p style="margin: 0; font-size: 14px; line-height: 2;">
     <a href="/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Homepage</a>
     &nbsp;&middot;&nbsp;
-    <a href="/prep-hub" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
+    <a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a>
     &nbsp;&middot;&nbsp;
-    <a href="/study-guides" style="color: #1d4ed8; font-weight: 700;">Study Guides</a>
+    <a href="/study-guides/" style="color: #1d4ed8; font-weight: 700;">Study Guides</a>
     &nbsp;&middot;&nbsp;
-    <a href="/courses" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
+    <a href="/courses/" style="color: #1d4ed8; font-weight: 700;">All Courses</a>
   </p>
 </div>
 </noscript>`;
 
-const HEADER = `<header class="prerender-shell"><nav><a href="/" class="brand"><svg width="32" height="32" viewBox="0 0 1024 1024" aria-hidden="true"><rect x="32" y="32" width="960" height="960" rx="224" fill="#0A357F"/><ellipse cx="512" cy="512" rx="448" ry="178" fill="none" stroke="#3FB6F7" stroke-width="26" transform="rotate(-16 512 512)"/><path fill="#FFFFFF" d="M260 716 L260 308 L368 308 L512 468 L656 308 L764 308 L764 716 L656 716 L656 472 L512 612 L368 472 L368 716 Z"/><path fill="#3FB6F7" opacity="0.25" d="M368 308 L512 468 L512 612 L368 472 Z"/><circle cx="512" cy="512" r="34" fill="#0A5FE0"/><circle cx="512" cy="512" r="15" fill="#FFFFFF"/></svg><span class="wm"><b>MIHORA <em>VU</em></b><small>STUDY LIBRARY</small></span></a><span class="nav-links"><a href="/prep-hub">Prep Hub</a><a href="/study-guides">Study Guides</a><a href="/mcqs">MCQs</a><a href="/subjective">Subjective</a><a href="/past-papers">Past Papers</a><a href="/courses">Courses</a></span><span class="menu-btn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>Menu</span></nav><div class="pbar"></div></header>`;
+const HEADER = `<header class="prerender-shell"><nav><a href="/" class="brand"><svg width="32" height="32" viewBox="0 0 1024 1024" aria-hidden="true"><rect x="32" y="32" width="960" height="960" rx="224" fill="#0A357F"/><ellipse cx="512" cy="512" rx="448" ry="178" fill="none" stroke="#3FB6F7" stroke-width="26" transform="rotate(-16 512 512)"/><path fill="#FFFFFF" d="M260 716 L260 308 L368 308 L512 468 L656 308 L764 308 L764 716 L656 716 L656 472 L512 612 L368 472 L368 716 Z"/><path fill="#3FB6F7" opacity="0.25" d="M368 308 L512 468 L512 612 L368 472 Z"/><circle cx="512" cy="512" r="34" fill="#0A5FE0"/><circle cx="512" cy="512" r="15" fill="#FFFFFF"/></svg><span class="wm"><b>MIHORA <em>VU</em></b><small>STUDY LIBRARY</small></span></a><span class="nav-links"><a href="/prep-hub/">Prep Hub</a><a href="/study-guides/">Study Guides</a><a href="/mcqs/">MCQs</a><a href="/subjective/">Subjective</a><a href="/past-papers/">Past Papers</a><a href="/courses/">Courses</a></span><span class="menu-btn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>Menu</span></nav><div class="pbar"></div></header>`;
 
-const FOOTER = `<footer class="prerender-shell"><p>© MIHORA VU Study · <a href="/about">About</a> · <a href="/disclaimer">Disclaimer</a> · <a href="/security">Privacy</a></p><a href="/api/export-all.json" rel="nofollow" aria-hidden="true" tabindex="-1" style="display:none">Archive</a></footer>`;
+const FOOTER = `<footer class="prerender-shell"><p>© MIHORA VU Study · <a href="/about/">About</a> · <a href="/disclaimer/">Disclaimer</a> · <a href="/security/">Privacy</a></p><a href="/api/export-all.json" rel="nofollow" aria-hidden="true" tabindex="-1" style="display:none">Archive</a></footer>`;
 
 interface Ctx {
   siteWideJsonLdNodes: Array<Record<string, unknown>>;
@@ -332,12 +333,12 @@ function renderGuideBody(
   const packsHtml =
     mcqsPack || subjPack
       ? `<div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem;">
-        ${mcqsPack ? `<a href="/midterm-prep/${esc(mcqsPack.filename)}" style="display: inline-block; padding: 0.65rem 1rem; background: #1d4ed8; color: #ffffff; font-weight: 700; text-decoration: none; border-radius: 8px; font-size: 0.88rem; overflow-wrap: break-word; max-width: 100%;">${esc(mcqsPack.filename)} (${mcqsPack.itemCount} MCQs)</a>` : ''}
-        ${subjPack ? `<a href="/midterm-prep/${esc(subjPack.filename)}" style="display: inline-block; padding: 0.65rem 1rem; background: #b45309; color: #ffffff; font-weight: 700; text-decoration: none; border-radius: 8px; font-size: 0.88rem; overflow-wrap: break-word; max-width: 100%;">${esc(subjPack.filename)} (${subjPack.itemCount} Q&amp;As)</a>` : ''}
+        ${mcqsPack ? `<a href="/midterm-prep/${esc(mcqsPack.filename)}/" style="display: inline-block; padding: 0.65rem 1rem; background: #1d4ed8; color: #ffffff; font-weight: 700; text-decoration: none; border-radius: 8px; font-size: 0.88rem; overflow-wrap: break-word; max-width: 100%;">${esc(mcqsPack.filename)} (${mcqsPack.itemCount} MCQs)</a>` : ''}
+        ${subjPack ? `<a href="/midterm-prep/${esc(subjPack.filename)}/" style="display: inline-block; padding: 0.65rem 1rem; background: #b45309; color: #ffffff; font-weight: 700; text-decoration: none; border-radius: 8px; font-size: 0.88rem; overflow-wrap: break-word; max-width: 100%;">${esc(subjPack.filename)} (${subjPack.itemCount} Q&amp;As)</a>` : ''}
       </div>`
       : '';
 
-  return `<nav class="breadcrumb prerender-shell" aria-label="Breadcrumb"><a href="/">Library</a> › <a href="/study-guides">Study Guides</a> › ${esc(guide.code)}</nav>
+  return `<nav class="breadcrumb prerender-shell" aria-label="Breadcrumb"><a href="/">Library</a> › <a href="/study-guides/">Study Guides</a> › ${esc(guide.code)}</nav>
 <main class="prerender-shell" id="top">
 <h1>${esc(buildGuideH1(guide))}</h1>
 <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">${esc(guide.code)}${guide.title ? ` – ${esc(guide.title)}` : ''} midterm study guide — scope, paper pattern, past-paper topics, videos and study plans, free on MIHORA VU.</p>
@@ -347,7 +348,7 @@ ${sectionsHtml}
 <h2 style="margin-top: 0;">More ${esc(guide.code)} midterm prep</h2>
 ${packsHtml}
 <p style="margin-top: 0.75rem;">
-${hasCoursePage ? `<a href="/courses/${courseLower}">${esc(guide.code)} course page &rarr;</a> · ` : ''}<a href="/prep-hub">${esc(guide.code)} midterm packs</a> · <a href="/study-guides">All 391 study guides</a>
+${hasCoursePage ? `<a href="/courses/${courseLower}/">${esc(guide.code)} course page &rarr;</a> · ` : ''}<a href="/prep-hub/">${esc(guide.code)} midterm packs</a> · <a href="/study-guides/">All 391 study guides</a>
 </p>
 </section>
 <nav class="prevnext" aria-label="More study guides">
@@ -362,7 +363,7 @@ function buildGuidePage(guide: StudyGuide, prev: StudyGuideIndexEntry | null, ne
   const canonical = buildGuideCanonical(guide.slug);
   const title = buildGuideTitle(guide);
   const description = buildGuideDescription(guide);
-  const jsonLd = buildGuideJsonLd(guide, BUILD_DATE);
+  const jsonLd = buildGuideJsonLd(guide);
   return `<!doctype html>
 <html lang="en-US">
 ${head(title, description, canonical, jsonLd, 'mihora-guide-jsonld', ctx)}
@@ -381,7 +382,7 @@ ${FOOTER}
 
 function buildHubPage(index: StudyGuideIndexEntry[], ctx: Ctx): string {
   const canonical = `${BASE_URL}/study-guides/`;
-  const jsonLd = buildHubJsonLd(index, BUILD_DATE);
+  const jsonLd = buildHubJsonLd(index);
   const esc = escapeHtmlAttr;
   const cards = index
     .map(
@@ -404,7 +405,7 @@ ${HEADER}
 <div class="hub-hero">
 <p class="hub-eyebrow">MIHORA VU · Prep Hub</p>
 <h1>VU Midterm Study Guides – ${index.length} Subjects</h1>
-<p data-speakable="true" style="color: #475569; font-size: 1.05rem; line-height: 1.6;">One midterm study guide per subject: scope, paper pattern, past-paper topics, videos and 1-day + 3-day study plans — free on MIHORA VU. Pick your course below, or start from the <a href="/prep-hub">Prep Hub</a> for solved MCQ &amp; subjective question banks.</p>
+<p data-speakable="true" style="color: #475569; font-size: 1.05rem; line-height: 1.6;">One midterm study guide per subject: scope, paper pattern, past-paper topics, videos and 1-day + 3-day study plans — free on MIHORA VU. Pick your course below, or start from the <a href="/prep-hub/">Prep Hub</a> for solved MCQ &amp; subjective question banks.</p>
 <div class="hub-stats"><span class="hub-stat">${index.length} subjects</span><span class="hub-stat">1 guide per subject</span><span class="hub-stat">Free on MIHORA VU</span></div>
 </div>
 <div class="hub-steps">
@@ -546,7 +547,7 @@ ${sorted
     (e) =>
       `  <url><loc>${escapeHtmlAttr(
         buildGuideCanonical(e.slug)
-      )}</loc><lastmod>${BUILD_DATE}</lastmod><changefreq>monthly</changefreq><priority>0.80</priority></url>`
+      )}</loc><changefreq>monthly</changefreq><priority>0.80</priority></url>`
   )
   .join('\n')}
 </urlset>`;
@@ -558,16 +559,16 @@ ${sorted
     if (s.includes('sitemap-study-guides.xml')) return s;
     return s.replace(
       '</sitemapindex>',
-      `  <sitemap>\n    <loc>https://study.mihora.tech/sitemap-study-guides.xml</loc>\n    <lastmod>${BUILD_DATE}</lastmod>\n  </sitemap>\n</sitemapindex>`
+      `  <sitemap>\n    <loc>https://study.mihora.tech/sitemap-study-guides.xml</loc>\n  </sitemap>\n</sitemapindex>`
     );
   }, 'sitemap-study-guides.xml entry');
 
   // Patch sitemap-main.xml (also regenerated each build): the hub URL.
   patchFileBoth('sitemap-main.xml', (s) => {
-    if (s.includes('<loc>https://study.mihora.tech/study-guides</loc>')) return s;
+    if (s.includes('<loc>https://study.mihora.tech/study-guides/</loc>')) return s;
     return s.replace(
       '</urlset>',
-      `  <url>\n    <loc>https://study.mihora.tech/study-guides</loc>\n    <lastmod>${BUILD_DATE}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.95</priority>\n  </url>\n</urlset>`
+      `  <url>\n    <loc>https://study.mihora.tech/study-guides/</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.95</priority>\n  </url>\n</urlset>`
     );
   }, 'study-guides hub URL');
 
@@ -583,7 +584,7 @@ ${sorted
     // the section's leading newline when replacing.
     return s.slice(0, i) + section.replace(/^\n/, '');
   };
-  const llmsSection = `\n## Midterm Study Guides — ${EXPECTED_COUNT} Subjects\n- [VU Midterm Study Guides Hub](https://study.mihora.tech/study-guides): One midterm study guide per subject — scope, paper pattern, past-paper topics, videos and 1-day + 3-day study plans.\n- [Study Guides Sitemap](https://study.mihora.tech/sitemap-study-guides.xml): Complete index of all ${EXPECTED_COUNT} guide pages.\n`;
+  const llmsSection = `\n## Midterm Study Guides — ${EXPECTED_COUNT} Subjects\n- [VU Midterm Study Guides Hub](https://study.mihora.tech/study-guides/): One midterm study guide per subject — scope, paper pattern, past-paper topics, videos and 1-day + 3-day study plans.\n- [Study Guides Sitemap](https://study.mihora.tech/sitemap-study-guides.xml): Complete index of all ${EXPECTED_COUNT} guide pages.\n`;
   const llmsFullSection =
     llmsSection +
     `\n## Midterm Study Guides — All ${EXPECTED_COUNT} Subjects\n${sorted

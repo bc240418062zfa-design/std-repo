@@ -213,8 +213,8 @@ export const LegalPage: React.FC<{ variant: LegalVariant; onNavigateHome: () => 
               {label}
             </a>
           ))}
-        <a href="/about" className="inline-flex items-center min-h-[44px] px-4 py-2.5 rounded-xl bg-white border border-[#DDD6C8] text-slate-800 font-semibold text-xs hover:bg-[#F3EFE6] transition-colors">About Us</a>
-        <a href="/disclaimer" className="inline-flex items-center min-h-[44px] px-4 py-2.5 rounded-xl bg-white border border-[#DDD6C8] text-slate-800 font-semibold text-xs hover:bg-[#F3EFE6] transition-colors">Disclaimer</a>
+        <a href="/about/" className="inline-flex items-center min-h-[44px] px-4 py-2.5 rounded-xl bg-white border border-[#DDD6C8] text-slate-800 font-semibold text-xs hover:bg-[#F3EFE6] transition-colors">About Us</a>
+        <a href="/disclaimer/" className="inline-flex items-center min-h-[44px] px-4 py-2.5 rounded-xl bg-white border border-[#DDD6C8] text-slate-800 font-semibold text-xs hover:bg-[#F3EFE6] transition-colors">Disclaimer</a>
         <AnimatedButton magnetic shimmer={false} type="button" onClick={onNavigateHome}
           className="group inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0D1B2A] hover:bg-blue-700 text-white font-semibold text-xs transition-colors cursor-pointer">
           <span>Return to Library</span>

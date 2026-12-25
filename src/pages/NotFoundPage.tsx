@@ -143,10 +143,10 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
           {(
             [
               { href: '/', label: 'Go to Homepage', Icon: Home, action: onNavigateHome, cls: 'bg-[#0B1526] hover:bg-blue-700 text-white' },
-              { href: '/prep-hub', label: 'Prep Hub', Icon: BookOpen, action: onOpenMidtermPrep, cls: 'bg-blue-600 hover:bg-blue-500 text-white' },
-              { href: '/mcqs', label: 'Demo Exam', Icon: ListChecks, action: () => onNavigate('mcqs'), cls: 'border border-slate-300 hover:border-slate-400 bg-white text-slate-800' },
-              { href: '/courses', label: 'All Courses', Icon: GraduationCap, action: () => onNavigate('courses'), cls: 'border border-slate-300 hover:border-slate-400 bg-white text-slate-800' },
-              { href: '/gpa-calculator', label: 'GPA Calculator', Icon: Calculator, action: () => onNavigate('gpa-calculator'), cls: 'border border-slate-300 hover:border-slate-400 bg-white text-slate-800' }
+              { href: '/prep-hub/', label: 'Prep Hub', Icon: BookOpen, action: onOpenMidtermPrep, cls: 'bg-blue-600 hover:bg-blue-500 text-white' },
+              { href: '/mcqs/', label: 'Demo Exam', Icon: ListChecks, action: () => onNavigate('mcqs'), cls: 'border border-slate-300 hover:border-slate-400 bg-white text-slate-800' },
+              { href: '/courses/', label: 'All Courses', Icon: GraduationCap, action: () => onNavigate('courses'), cls: 'border border-slate-300 hover:border-slate-400 bg-white text-slate-800' },
+              { href: '/gpa-calculator/', label: 'GPA Calculator', Icon: Calculator, action: () => onNavigate('gpa-calculator'), cls: 'border border-slate-300 hover:border-slate-400 bg-white text-slate-800' }
             ] as const
           ).map(({ href, label, Icon, action, cls }) => (
             <a
@@ -174,7 +174,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
           {POPULAR_COURSES.map((code) => (
             <a
               key={code}
-              href={`/courses/${code.toLowerCase()}`}
+              href={`/courses/${code.toLowerCase()}/`}
               onClick={(e) => {
                 if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                   e.preventDefault();
@@ -188,7 +188,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
           ))}
         </div>
         <a
-          href="/prep-hub"
+          href="/prep-hub/"
           onClick={(e) => {
             if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
               e.preventDefault();

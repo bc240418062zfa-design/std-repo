@@ -67,7 +67,7 @@ const DemoExamBanner: React.FC<{ courseCode: string }> = ({ courseCode }) => {
             <p className="text-xs sm:text-sm text-blue-100 leading-snug mt-0.5">Real VUTES-style paper attend karna hai? {courseCode} samait har subject ka timed Demo Exam, Full Practice aur Instant Feedback — bilkul free.</p>
           </div>
         </div>
-        <a href="/mcqs" onClick={() => trackPracticeMcqsClick('mcq-banner')} className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-300 px-5 font-extrabold text-sm text-[#0D1B2A] transition hover:bg-amber-200">
+        <a href="/mcqs/" onClick={() => trackPracticeMcqsClick('mcq-banner')} className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-300 px-5 font-extrabold text-sm text-[#0D1B2A] transition hover:bg-amber-200">
           Demo Exam Attend Karein <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>
       </div>
@@ -800,7 +800,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                               · {set.questions.length} MCQs
                             </div>
                             <a
-                              href={`/mcqs/${set.id}`}
+                              href={`/mcqs/${set.id}/`}
                               onClick={(e) => {
                                 e.preventDefault();
                                 onSelectSetId(set.id);
@@ -858,7 +858,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
 
                       {/* Primary Card Launch Action */}
                       <a
-                        href={`/mcqs/${set.id}`}
+                        href={`/mcqs/${set.id}/`}
                         onClick={(e) => {
                           e.preventDefault();
                           onSelectSetId(set.id);
@@ -904,7 +904,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-500">
               <a
-                href="/mcqs"
+                href="/mcqs/"
                 onClick={(e) => {
                   e.preventDefault();
                   onSelectSetId(null);
@@ -924,7 +924,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
               {siblingTermSets.map((sib) => (
                 <a
                   key={sib.id}
-                  href={`/mcqs/${sib.id}`}
+                  href={`/mcqs/${sib.id}/`}
                   onClick={(e) => {
                     e.preventDefault();
                     onSelectSetId(sib.id);
@@ -1854,7 +1854,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
 
         <NextSteps
           links={[
-            { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs', highlight: true, practiceSource: 'mcq-next-steps' },
+            { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs/', highlight: true, practiceSource: 'mcq-next-steps' },
             { label: `${activeSet.courseCode} Midterm Reviews`, desc: 'Paper mein asal mein kya aaya — students ke reviews', href: `/midterm-reviews/${activeSet.courseCode.toLowerCase()}` },
             { label: `${activeSet.courseCode} Solved Packs`, desc: 'Prep Hub — midterm MCQ + subjective packs', href: `/prep-hub?q=${encodeURIComponent(activeSet.courseCode)}` },
             { label: `${activeSet.courseCode} Study Guide`, desc: 'Topics, plan aur important areas ek jagah', href: `/study-guide/${activeSet.courseCode.toUpperCase()}/` },
@@ -1873,7 +1873,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
               </p>
             </div>
             <a
-              href="/mcqs"
+              href="/mcqs/"
               onClick={(e) => {
                 e.preventDefault();
                 onSelectSetId(null);
@@ -1893,7 +1893,7 @@ export const MCQsPage: React.FC<MCQsPageProps> = ({
                   className="group bg-white rounded-xl border border-[#E5E0D5] hover:border-[#0D1B2A]/40 p-4 flex items-center justify-between gap-3 transition-all"
                 >
                   <a
-                    href={`/mcqs/${set.id}`}
+                    href={`/mcqs/${set.id}/`}
                     onClick={(e) => {
                       e.preventDefault();
                       onSelectSetId(set.id);

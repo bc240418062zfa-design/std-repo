@@ -657,7 +657,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                                   {set.questions.length} Subjective Qs · {set.topics.length} Topics
                                 </div>
                                 <a
-                                  href={`/subjective/${set.id}`}
+                                  href={`/subjective/${set.id}/`}
                                   onClick={(e) => {
                                     e.preventDefault();
                                     onSelectSetId(set.id);
@@ -710,7 +710,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                           />
 
                           <a
-                            href={`/subjective/${set.id}`}
+                            href={`/subjective/${set.id}/`}
                             onClick={(e) => {
                               e.preventDefault();
                               onSelectSetId(set.id);
@@ -843,9 +843,9 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
             <NextSteps
               className="mt-8"
               links={[
-                { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs', highlight: true, practiceSource: 'subjective-hub-next-steps' },
-                { label: '📚 Prep Hub', desc: '975 solved MCQ + subjective packs', href: '/prep-hub' },
-                { label: '🗣️ Current Reviews', desc: 'Fall 2026 midterm reviews — paper kaisa aaya tha', href: '/midterm-reviews' },
+                { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs/', highlight: true, practiceSource: 'subjective-hub-next-steps' },
+                { label: '📚 Prep Hub', desc: '975 solved MCQ + subjective packs', href: '/prep-hub/' },
+                { label: '🗣️ Current Reviews', desc: 'Fall 2026 midterm reviews — paper kaisa aaya tha', href: '/midterm-reviews/' },
                 youtubeNextStep('subjective-hub-next-steps'),
               ]}
             />
@@ -881,7 +881,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-400">
               <a
-                href="/subjective"
+                href="/subjective/"
                 onClick={(e) => {
                   e.preventDefault();
                   onSelectSetId(null);
@@ -1722,7 +1722,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
               </p>
             </div>
             <a
-              href="/subjective"
+              href="/subjective/"
               onClick={(e) => {
                 e.preventDefault();
                 onSelectSetId(null);
@@ -1742,7 +1742,7 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
                   className="group bg-white rounded-xl border border-[#E5E0D5] hover:border-amber-700/50 p-4 flex items-center justify-between gap-3 transition-all"
                 >
                   <a
-                    href={`/subjective/${set.id}`}
+                    href={`/subjective/${set.id}/`}
                     onClick={(e) => {
                       e.preventDefault();
                       onSelectSetId(set.id);
@@ -1783,9 +1783,9 @@ export const SubjectivePage: React.FC<SubjectivePageProps> = ({
           <NextSteps
             className="mt-8"
             links={[
-              { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs', highlight: true, practiceSource: 'subjective-next-steps' },
-              { label: '📚 Prep Hub', desc: '975 solved MCQ + subjective packs', href: '/prep-hub' },
-              { label: '🗣️ Current Reviews', desc: 'Fall 2026 midterm reviews — paper kaisa aaya tha', href: '/midterm-reviews' },
+              { label: '🎯 Practice All Subject MCQs', desc: 'Demo Exam · 269,224 questions · 435 subjects', href: '/mcqs/', highlight: true, practiceSource: 'subjective-next-steps' },
+              { label: '📚 Prep Hub', desc: '975 solved MCQ + subjective packs', href: '/prep-hub/' },
+              { label: '🗣️ Current Reviews', desc: 'Fall 2026 midterm reviews — paper kaisa aaya tha', href: '/midterm-reviews/' },
               youtubeNextStep('subjective-next-steps'),
             ]}
           />

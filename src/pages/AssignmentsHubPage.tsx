@@ -358,7 +358,7 @@ export const AssignmentsHubPage: React.FC<AssignmentsHubPageProps> = ({ onOpenAs
               the complete VU assignment guide.
             </p>
             <a
-              href="/vu-assignment-solution-2026"
+              href="/vu-assignment-solution-2026/"
               className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#E5E0D5] bg-white px-4 py-2 text-sm font-semibold text-[#1D4ED8] hover:border-[#1D4ED8] dark:border-white/15 dark:bg-white/5 dark:text-blue-300 dark:hover:border-blue-300"
             >
               VU Assignment Solution 2026 guide

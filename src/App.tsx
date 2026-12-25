@@ -1230,7 +1230,7 @@ export default function App() {
             homeCrumb,
             {
               label: `Courses (${courses.length})`,
-              href: '/courses',
+              href: '/courses/',
               onClick: () => handleNavigate('courses')
             },
             {
@@ -1305,7 +1305,7 @@ export default function App() {
           homeCrumb,
           {
             label: `Courses (${courses.length})`,
-            href: '/courses',
+            href: '/courses/',
             onClick: () => handleNavigate('courses')
           },
           {
@@ -1336,7 +1336,7 @@ export default function App() {
             homeCrumb,
             {
               label: 'Prep Hub',
-              href: '/prep-hub',
+              href: '/prep-hub/',
               onClick: () => handleNavigate('prep-hub')
             },
             {
@@ -1356,7 +1356,7 @@ export default function App() {
           homeCrumb,
           {
             label: 'Prep Hub',
-            href: '/prep-hub',
+            href: '/prep-hub/',
             onClick: () => handleNavigate('prep-hub')
           },
           { label: 'Document Preview' }
@@ -1375,7 +1375,7 @@ export default function App() {
             homeCrumb,
             {
               label: `Courses (${courses.length})`,
-              href: '/courses',
+              href: '/courses/',
               onClick: () => handleNavigate('courses')
             },
             {
@@ -1445,7 +1445,7 @@ export default function App() {
             homeCrumb,
             {
               label: 'Demo Exam',
-              href: '/mcqs',
+              href: '/mcqs/',
               onClick: () => handleSelectMcqSet(null)
             },
             { label: `${activeSet.courseCode} ${activeSet.termLabel} (${activeSet.questions.length} Qs)` }
@@ -1477,7 +1477,7 @@ export default function App() {
             homeCrumb,
             {
               label: 'Subjective',
-              href: '/subjective',
+              href: '/subjective/',
               onClick: () => handleSelectSubjectiveSet(null)
             },
             { label: `${activeSub.courseCode} – ${activeSub.courseTitle}` }
@@ -1532,7 +1532,7 @@ export default function App() {
           homeCrumb,
           {
             label: 'VU Handbook',
-            href: '/handbook',
+            href: '/handbook/',
             onClick: () => handleNavigate('handbook')
           },
           { label: 'Assignments 2026 & Turnitin Guide' }
@@ -1576,7 +1576,7 @@ export default function App() {
           homeCrumb,
           {
             label: 'VU Handbook',
-            href: '/handbook',
+            href: '/handbook/',
             onClick: () => handleNavigate('handbook')
           },
           { label: 'Datesheet Seat Strategy Guide' }
@@ -1593,7 +1593,7 @@ export default function App() {
           homeCrumb,
           {
             label: `Courses (${courses.length})`,
-            href: '/courses',
+            href: '/courses/',
             onClick: () => handleNavigate('courses')
           },
           { label: 'CS619 FYP Capstone Roadmap' }
@@ -1610,7 +1610,7 @@ export default function App() {
           homeCrumb,
           {
             label: 'About MIHORA',
-            href: '/about',
+            href: '/about/',
             onClick: () => handleNavigate('about')
           },
           { label: 'Privacy & Trust Guarantee' }
@@ -1645,7 +1645,7 @@ export default function App() {
           homeCrumb,
           {
             label: 'About MIHORA',
-            href: '/about',
+            href: '/about/',
             onClick: () => handleNavigate('about')
           },
           { label: 'Academic Disclaimer' }
@@ -1669,7 +1669,7 @@ export default function App() {
       return {
         items: [
           homeCrumb,
-          { label: 'Study Guides', href: '/study-guides', onClick: () => handleNavigate('study-guides') },
+          { label: 'Study Guides', href: '/study-guides/', onClick: () => handleNavigate('study-guides') },
           { label: selectedStudyGuideCode || 'Study Guide' }
         ],
         actionLabel: 'Back to Study Guides',
@@ -1913,7 +1913,7 @@ export default function App() {
                       <div className="lg:col-span-8">
                         <div className="flex items-center justify-between gap-3 pb-3">
                           <h3 className="text-sm font-bold text-slate-900">Popular subjects</h3>
-                          <a href="/mcqs" onClick={(e) => { e.preventDefault(); handleSelectMcqSet(null); }} className="inline-flex items-center gap-1 min-h-[44px] text-xs font-semibold text-blue-700 hover:text-blue-900">
+                          <a href="/mcqs/" onClick={(e) => { e.preventDefault(); handleSelectMcqSet(null); }} className="inline-flex items-center gap-1 min-h-[44px] text-xs font-semibold text-blue-700 hover:text-blue-900">
                             All {demoExamStats.subjects.toLocaleString()} subjects <ArrowRight className="w-3.5 h-3.5" />
                           </a>
                         </div>
@@ -1937,7 +1937,7 @@ export default function App() {
                           return (
                             <motion.a
                               key={set.id}
-                              href={`/mcqs/${set.id}`}
+                              href={`/mcqs/${set.id}/`}
                               onClick={(e) => {
                                 e.preventDefault();
                                 handleSelectMcqSet(set.id);
@@ -2032,7 +2032,7 @@ export default function App() {
                           return (
                             <motion.a
                               key={sub.id}
-                              href={`/subjective/${sub.id}`}
+                              href={`/subjective/${sub.id}/`}
                               onClick={(e) => {
                                 e.preventDefault();
                                 handleSelectSubjectiveSet(sub.id);
@@ -2139,7 +2139,7 @@ export default function App() {
                       {activeCourseMidtermDocs.map((m) => (
                         <a
                           key={m.filename}
-                          href={`/midterm-prep/${m.filename}`}
+                          href={`/midterm-prep/${m.filename}/`}
                           onClick={(e) => {
                             e.preventDefault();
                             handleOpenMidtermDoc(m.filename);
@@ -2479,7 +2479,7 @@ export default function App() {
                         stat: `${getMidtermCoursesGrouped().length} Courses · Complete MCQs & Solved Subjective`,
                         desc: `Read complete extracted Objective Important MCQs (verified answer keys) and Solved Subjective Q&As directly online across ${getMidtermCoursesGrouped().length} VU subjects — midterm and finalterm packs listed separately.`,
                         cta: 'Open Prep Hub',
-                        href: '/prep-hub',
+                        href: '/prep-hub/',
                         icon: <GraduationCap className="w-5 h-5 text-blue-700" />,
                         iconBg: 'bg-blue-50 border-blue-200/70',
                         onClick: () => handleNavigate('prep-hub')
@@ -2490,7 +2490,7 @@ export default function App() {
                         stat: `${demoExamStats.questions.toLocaleString()} MCQs · ${demoExamStats.subjects.toLocaleString()} Subjects`,
                         desc: 'Sit a timed 28-question VUTES-style paper, practise every MCQ of your subject, or tap for instant right/wrong feedback.',
                         cta: 'Open Demo Exam',
-                        href: '/mcqs',
+                        href: '/mcqs/',
                         icon: <ListChecks className="w-5 h-5 text-blue-700" />,
                         iconBg: 'bg-blue-50 border-blue-200/70',
                         onClick: () => handleNavigate('mcqs')
@@ -2516,7 +2516,7 @@ export default function App() {
                         cta: 'Read Current Reviews',
                         secondaryCta: '✍️ Review Submit Karein',
                         onSecondaryClick: () => handleNavigate('midterm-reviews', '/midterm-reviews#submit-review'),
-                        href: '/midterm-reviews',
+                        href: '/midterm-reviews/',
                         icon: <MessageSquareQuote className="w-5 h-5 text-sky-700" />,
                         iconBg: 'bg-sky-50 border-sky-200/70',
                         onClick: () => handleNavigate('midterm-reviews')
@@ -2527,7 +2527,7 @@ export default function App() {
                         stat: `${resourceTypeCounts.handout.toLocaleString()} Official Handouts & Highlighted PDFs`,
                         desc: 'Download complete Virtual University lecture handouts, updated highlighted short notes, and syllabus PDF books with zero wait.',
                         cta: 'Browse Handouts PDF',
-                        href: '/vu-handouts-pdf',
+                        href: '/vu-handouts-pdf/',
                         icon: <BookOpen className="w-5 h-5 text-emerald-700" />,
                         iconBg: 'bg-emerald-50 border-emerald-200/70',
                         onClick: () => handleOpenCatalogFilter('HANDOUT', '/vu-handouts-pdf')
@@ -2538,7 +2538,7 @@ export default function App() {
                         stat: `${resourceTypeCounts.interactiveSubjective} High-Yield Q&As · ${subjectiveSets.length} Subject Studios`,
                         desc: 'Memorize long and short subjective answers using 10-second hooks, rapid cram sheets, and VU examiner marking rubrics.',
                         cta: 'Open Subjective',
-                        href: '/subjective',
+                        href: '/subjective/',
                         icon: <Flame className="w-5 h-5 text-amber-700" />,
                         iconBg: 'bg-amber-50 border-amber-200/70',
                         onClick: () => handleNavigate('subjective')
@@ -2549,7 +2549,7 @@ export default function App() {
                         stat: `${resourceTypeCounts.assignment.toLocaleString()} Assignment/GDB Files · <19% Safe`,
                         desc: 'Clean Dev-C++ code structure, MathType equation steps, 24-hour grace period calendar, and Turnitin originality defense.',
                         cta: 'Open 2026 Assignments Hub',
-                        href: '/vu-assignment-solution-2026',
+                        href: '/vu-assignment-solution-2026/',
                         icon: <FileText className="w-5 h-5 text-emerald-700" />,
                         iconBg: 'bg-emerald-50 border-emerald-200/70',
                         onClick: () => handleNavigate('assignment-guide')
@@ -2560,7 +2560,7 @@ export default function App() {
                         stat: '589 Offers · 15 Categories',
                         desc: 'Free software, AI tools, design apps, cloud hosting, shopping and travel discounts students can claim with a student email or ID.',
                         cta: 'Browse Student Offers',
-                        href: '/student-offers',
+                        href: '/student-offers/',
                         icon: <GraduationCap className="w-5 h-5 text-emerald-700" />,
                         iconBg: 'bg-emerald-50 border-emerald-200/70',
                         onClick: () => handleNavigate('student-offers')
@@ -2724,7 +2724,7 @@ export default function App() {
           <>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
               <a
-                href="/study-guides"
+                href="/study-guides/"
                 onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; e.preventDefault(); handleOpenStudyGuidesHub(); }}
                 className="inline-flex items-center gap-2 px-4 py-2.5 bg-blue-700 text-white font-bold rounded-xl text-sm shadow-sm hover:bg-blue-800"
               >
@@ -3088,7 +3088,7 @@ export default function App() {
                   </li>
                   <li>
                     <a
-                      href="/courses"
+                      href="/courses/"
                       onClick={(e) => {
                         e.preventDefault();
                         handleNavigate('courses');
@@ -3100,7 +3100,7 @@ export default function App() {
                   </li>
                   <li>
                     <a
-                      href="/handbook"
+                      href="/handbook/"
                       onClick={(e) => {
                         e.preventDefault();
                         handleNavigate('handbook');
@@ -3112,7 +3112,7 @@ export default function App() {
                   </li>
                   <li>
                     <a
-                      href="/simulator"
+                      href="/simulator/"
                       onClick={(e) => {
                         e.preventDefault();
                         handleNavigate('simulator');
@@ -3124,7 +3124,7 @@ export default function App() {
                   </li>
                   <li>
                     <a
-                      href="/sitemap"
+                      href="/sitemap/"
                       onClick={(e) => {
                         e.preventDefault();
                         handleNavigate('sitemap');
@@ -3176,7 +3176,7 @@ export default function App() {
                 <ul className="space-y-0.5 text-slate-300">
                   <li>
                     <a
-                      href="/prep-hub"
+                      href="/prep-hub/"
                       onClick={(e) => {
                         e.preventDefault();
                         handleNavigate('prep-hub');
@@ -3188,7 +3188,7 @@ export default function App() {
                   </li>
                   <li>
                     <a
-                      href="/study-guides"
+                      href="/study-guides/"
                       onClick={(e) => {
                         e.preventDefault();
                         handleOpenStudyGuidesHub();
@@ -3200,7 +3200,7 @@ export default function App() {
                   </li>
                   <li>
                     <a
-                      href="/mcqs"
+                      href="/mcqs/"
                       onClick={(e) => {
                         e.preventDefault();
                         handleSelectMcqSet(null);
@@ -3212,7 +3212,7 @@ export default function App() {
                   </li>
                   <li>
                     <a
-                      href="/vu-mcqs-bank"
+                      href="/vu-mcqs-bank/"
                       onClick={(e) => {
                         e.preventDefault();
                         handleNavigate('mcq-bank');
@@ -3224,7 +3224,7 @@ export default function App() {
                   </li>
                   <li>
                     <a
-                      href="/subjective"
+                      href="/subjective/"
                       onClick={(e) => {
                         e.preventDefault();
                         handleSelectSubjectiveSet(null);
@@ -3236,7 +3236,7 @@ export default function App() {
                   </li>
                   <li>
                     <a
-                      href="/vu-assignment-solution-2026"
+                      href="/vu-assignment-solution-2026/"
                       onClick={(e) => {
                         e.preventDefault();
                         handleNavigate('assignment-guide');
@@ -3260,7 +3260,7 @@ export default function App() {
                   </li>
                   <li>
                     <a
-                      href="/past-papers"
+                      href="/past-papers/"
                       onClick={(e) => {
                         e.preventDefault();
                         handleNavigate('past-papers');
@@ -3272,7 +3272,7 @@ export default function App() {
                   </li>
                   <li>
                     <a
-                      href="/midterm-reviews"
+                      href="/midterm-reviews/"
                       onClick={(e) => {
                         e.preventDefault();
                         handleNavigate('midterm-reviews');
@@ -3284,7 +3284,7 @@ export default function App() {
                   </li>
                   <li>
                     <a
-                      href="/student-offers"
+                      href="/student-offers/"
                       onClick={(e) => {
                         e.preventDefault();
                         handleNavigate('student-offers');
@@ -3296,7 +3296,7 @@ export default function App() {
                   </li>
                   <li>
                     <a
-                      href="/gpa-calculator"
+                      href="/gpa-calculator/"
                       onClick={(e) => {
                         e.preventDefault();
                         handleNavigate('gpa-calculator');
@@ -3308,7 +3308,7 @@ export default function App() {
                   </li>
                   <li>
                     <a
-                      href="/datesheet-guide"
+                      href="/datesheet-guide/"
                       onClick={(e) => {
                         e.preventDefault();
                         handleNavigate('datesheet-guide');
@@ -3320,7 +3320,7 @@ export default function App() {
                   </li>
                   <li>
                     <a
-                      href="/cs619-guide"
+                      href="/cs619-guide/"
                       onClick={(e) => {
                         e.preventDefault();
                         handleNavigate('cs619-guide');
@@ -3332,7 +3332,7 @@ export default function App() {
                   </li>
                   <li>
                     <a
-                      href="/vu-handouts-pdf"
+                      href="/vu-handouts-pdf/"
                       onClick={(e) => {
                         e.preventDefault();
                         handleOpenCatalogFilter('HANDOUT', '/vu-handouts-pdf');
@@ -3352,7 +3352,7 @@ export default function App() {
                 <ul className="space-y-0.5 text-slate-300">
                   <li>
                     <a
-                      href="/security"
+                      href="/security/"
                       onClick={(e) => {
                         e.preventDefault();
                         handleNavigate('security');
@@ -3364,7 +3364,7 @@ export default function App() {
                   </li>
                   <li>
                     <a
-                      href="/about"
+                      href="/about/"
                       onClick={(e) => {
                         e.preventDefault();
                         handleNavigate('about');
@@ -3376,7 +3376,7 @@ export default function App() {
                   </li>
                   <li>
                     <a
-                      href="/disclaimer"
+                      href="/disclaimer/"
                       onClick={(e) => {
                         e.preventDefault();
                         handleNavigate('disclaimer');
@@ -3477,7 +3477,7 @@ export default function App() {
                           <motion.a
                             key={c.code}
                             whileHover={{ y: -2 }}
-                            href={`/courses/${c.code.toLowerCase()}`}
+                            href={`/courses/${c.code.toLowerCase()}/`}
                             onClick={(e) => {
                               e.preventDefault();
                               handleSelectCourse(c.code);
