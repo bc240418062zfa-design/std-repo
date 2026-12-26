@@ -13,6 +13,8 @@
 # All crawlers (Google, Bing, DuckDuckGo, Apple, Yahoo, ...)
 User-agent: *
 Allow: /
+Allow: /.well-known/tdmrep.json
+Allow: /openapi.json
 Disallow: /midterm-data/
 Disallow: /demo-exam-data/
 Disallow: /midterm-reviews-data/
@@ -22,7 +24,6 @@ Disallow: /drive-links.txt
 Disallow: /all-resources.json
 Disallow: /relay/
 Disallow: /scripts/
-Disallow: /.secrets/
 Disallow: /*.json$
 Disallow: /*.map$
 
@@ -42,6 +43,8 @@ User-agent: Applebot-Extended
 User-agent: Cohere-ai
 User-agent: meta-externalagent
 Allow: /
+Allow: /.well-known/tdmrep.json
+Allow: /openapi.json
 Disallow: /midterm-data/
 Disallow: /demo-exam-data/
 Disallow: /midterm-reviews-data/
@@ -51,7 +54,6 @@ Disallow: /drive-links.txt
 Disallow: /all-resources.json
 Disallow: /relay/
 Disallow: /scripts/
-Disallow: /.secrets/
 Disallow: /*.json$
 Disallow: /*.map$
 

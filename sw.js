@@ -1,5 +1,5 @@
 /* MIHORA VU service worker — safe caching, never a stale site.
- * ce556210fc67 is replaced at build time (scripts/generate-pwa-assets.ts)
+ * ca6f998feffc is replaced at build time (scripts/generate-pwa-assets.ts)
  * with a hash of the built shell, so every deploy gets fresh caches and
  * old caches are purged on activate.
  *  - HTML/navigation: network-first (fresh deploys always win; cache is
@@ -9,7 +9,7 @@
  *    stale-while-revalidate in the versioned cache.
  *  - Reviews Worker API + anything cross-origin: network-only, untouched.
  */
-const VERSION = 'ce556210fc67';
+const VERSION = 'ca6f998feffc';
 const SHELL_CACHE = `mihora-shell-${VERSION}`;
 const ASSET_CACHE = `mihora-assets-${VERSION}`;
 const DATA_CACHE = `mihora-data-${VERSION}`;
@@ -17,7 +17,9 @@ const KEEP = [SHELL_CACHE, ASSET_CACHE, DATA_CACHE];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(SHELL_CACHE).then((cache) => cache.add('/')).then(() => self.skipWaiting())
+    caches.open(SHELL_CACHE)
+      .then((cache) => cache.addAll(['/', '/offline.html']))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -50,13 +52,17 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(SHELL_CACHE).then((cache) => cache.put(request, copy));
+          // Never cache error responses (P1-16): a cached 404/500
+          // would keep serving the error after the site recovers.
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(SHELL_CACHE).then((cache) => cache.put(request, copy));
+          }
           return res;
         })
         .catch(async () => {
           const cached = await caches.match(request);
-          return cached || caches.match('/');
+          return cached || (await caches.match('/offline.html')) || caches.match('/');
         })
     );
     return;
