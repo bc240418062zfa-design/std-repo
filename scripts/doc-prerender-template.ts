@@ -61,6 +61,8 @@ export interface SlimDocPageContext {
   // file has none. When null the template renders NO text section at all
   // (never a placeholder / "not available" note).
   getDocText?: (slug: string) => string | null;
+  // Duplicate containment: same file (rlh) -> keeper slug canonical.
+  canonicalSlugByRlh?: Map<string, string>;
 }
 
 const BASE_URL = 'https://study.mihora.tech';
@@ -127,7 +129,9 @@ export function buildSlimDocPage(entry: DocSlugEntry, ctx: SlimDocPageContext): 
   const { resource } = entry;
   const enriched = enrichDocumentMetadata(resource);
   const slug = entry.slug;
-  const canonical = `${BASE_URL}/doc/${slug}/`;
+  const dupKey = `${(resource.course||'').toUpperCase()}|${(resource.name||'').trim().toLowerCase()}|${(resource.format||'').toUpperCase()}|${(resource.type||'').toUpperCase()}`;
+  const keeperSlug = ctx.canonicalSlugByRlh?.get(dupKey) || slug;
+  const canonical = `${BASE_URL}/doc/${keeperSlug}/`;
   const title = buildDocPageTitle(enriched);
   const description = buildDocMetaDescription(enriched);
   const code = enriched.courseCode;
@@ -205,9 +209,10 @@ export function buildSlimDocPage(entry: DocSlugEntry, ctx: SlimDocPageContext): 
   // text under 100 words = boilerplate-only page. It stays live for
   // download/preview but is noindex,follow and out of sitemap-docs.
   const insideWords = docText ? docText.trim().split(/\s+/).filter(Boolean).length : 0;
-  const robots = insideWords < 100 ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large';
+  const quarantined = slug === 'cs301-1-pdf';
+  const robots = insideWords < 100 || quarantined ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large';
   const textHtml =
-    docText && docText.trim().length > 0
+    !quarantined && docText && docText.trim().length > 0
       ? `<section class="doc-text"><h2>Inside this file</h2><pre>${esc(docText)}</pre></section>`
       : '';
 

@@ -373,7 +373,7 @@ export function syncRouteSeo({
     }
   } else if (page === 'past-papers') {
     title = 'VU Solved Past Papers – Midterm & Finalterm';
-    desc = 'VU solved past papers 2026: Moaaz & Waqar Siddhu midterm and final term papers, repeat MCQs and subjective solutions for all 455 courses, free to download.';
+    desc = 'VU solved past papers 2026: Moaaz & Waqar Siddhu midterm and final term papers, repeat MCQs and subjective solutions for VU courses with available files, free to download.';
     canonicalPath = '/past-papers';
     breadcrumbs.push({ name: 'Past Papers', item: `${BASE_URL}/past-papers` });
   } else if (page === 'student-offers') {

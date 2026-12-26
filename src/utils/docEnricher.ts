@@ -75,7 +75,10 @@ export function enrichDocumentMetadata(resource: Resource): EnrichedDocMetadata 
   const courseMatch = COURSES_BY_CODE.get(code);
   const courseTitle = courseMatch ? courseMatch.title : `${code} Academic Course`;
   const faculty = courseMatch ? courseMatch.faculty : 'Virtual University Academic Division';
-  const displayName = cleanDocumentDisplayTitle(resource.name);
+  const rawDisplayName = cleanDocumentDisplayTitle(resource.name);
+  const stem = rawDisplayName.replace(/\.[a-z0-9]+$/i, '').trim();
+  const weakName = stem.length < 8 || !/[a-z]/i.test(stem) || new RegExp(`^${code}[-_ ]?\\d*$`, 'i').test(stem);
+  const displayName = weakName ? `${code} Study Resource – ${courseTitle}` : rawDisplayName;
   const format = (resource.format || 'PDF').toUpperCase();
   const type = (resource.type || 'OTHER').toUpperCase();
   const slug = getDocSlug(resource.rlh);

@@ -12,19 +12,21 @@ import { CelestialPageHeader } from '../components/CelestialBackdrop';
 export type LegalVariant = 'privacy-policy' | 'terms' | 'contact';
 
 const CONTACT_EMAIL = CONTACT_EMAILS.legal;
-const EFFECTIVE = '14 December 2026';
+const EFFECTIVE = '26 December 2026';
 
 interface Section { title: string; paragraphs: string[]; bullets?: string[]; table?: { head: string[]; rows: string[][] }; }
 const slugify = (t: string) => t.toLowerCase().replace(/^\d+\.\s*/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const PRIVACY: Section[] = [
   { title: '1. What this website is', paragraphs: [
-    'MIHORA VU Study (study.mihora.tech) is a free study-resource website for Virtual University students. It provides past papers, handouts and study files, an interactive MCQ demo exam, current midterm paper reviews submitted by students, and a student-offers directory. There are no user accounts, no passwords, and no payments on this website.',
+    'MIHORA VU Study (study.mihora.tech) is a free study-resource website for Virtual University students. It provides past papers, handouts and study files, an interactive MCQ demo exam, current midterm paper reviews submitted by students, and a student-offers directory. Study resources need no account and there are no payments. A separate optional developer MCQ API uses email sign-in codes, passwords and API keys for developers who choose it.',
   ]},
   { title: '2. Information we collect', paragraphs: [
     'Analytics: we use Google Analytics 4 (measurement ID G-87JTN1PLDL) to understand how many students visit, which pages and subjects are useful, and how visitors arrive (for example from Google, YouTube, or a shared link). Google Analytics uses cookies and collects usage data such as pages viewed, approximate location, device and browser type, and time spent. This data is aggregated; we do not use it to identify you personally.',
     'Review submissions: when you submit a midterm paper review through our form, we store the subject code, your review text, the optional name you choose to provide, and a one-way hashed form of your IP address used only for spam prevention. Submissions are stored on Cloudflare (our backend provider) and are reviewed by our admin before anything is published. Approved reviews, including the optional name if you gave one, are shown publicly on the website.',
-    'Local storage: your browser may store small preferences on your own device, such as your theme choice and unfinished demo-exam progress. This stays on your device and is not sent to us.',
+    'Local storage: your browser may store preferences and study progress on your own device (theme, demo-exam and MCQ progress, recently viewed items, and assignment-studio name/ID details you enter). The optional API session token is kept only in session storage for your browser session. Local data stays on your device unless you submit a form.',
+    'Optional developer API: if you register for the MCQ API we store your email, optional name/website, a hashed password, sign-in codes, API keys and usage counts so the API can authenticate and rate-limit requests.',
+    'Requests and complaints: if you use the request form we store your message and any attachment you choose to send so we can respond.',
     'We do not ask for your university roll number, LMS credentials, CNIC, phone number, or payment details, and you should never enter such information in a review.',
   ]},
   { title: '3. How we use information', paragraphs: [
@@ -38,7 +40,7 @@ const PRIVACY: Section[] = [
   ], table: { head: ['Cookie', 'Set by', 'Purpose', 'Typical life'], rows: [
     ['_ga', 'Google Analytics', 'Distinguishes visitors for usage statistics', 'Up to 2 years'],
     ['_ga_<id>', 'Google Analytics', 'Persists session state for the measurement ID', 'Up to 2 years'],
-    ['Theme / exam progress', 'This website (local storage)', 'Remembers your theme and unfinished demo-exam progress on your device', 'Until you clear browser data'],
+    ['Theme / study progress', 'This website (local storage)', 'Remembers theme, exam/MCQ progress, recent items and studio details on your device', 'Until you clear browser data'],
   ] } },
   { title: '6. Your choices and removal requests', paragraphs: [
     `If you submitted a review and want it removed, or you have any privacy question, email us at ${CONTACT_EMAIL} with the subject code and enough detail to identify the review. We will remove approved reviews on a verified request.`,

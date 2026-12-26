@@ -323,7 +323,7 @@ const assignmentsHubBodyHtml = `
         <h1 style="font-size:2.25rem;font-weight:900;color:#0f172a;">Assignment Studios — Fall 2026 Assignment 2</h1>
         <p style="color:#475569;font-size:1.05rem;line-height:1.6;">${ASSIGNMENT_STUDIOS.length} guided studios: read the exact question, study the verified sample solution, write your name and VU ID, tap any text in the preview to edit it, change the design with one tap, and download your file. Samples are for learning — identical submissions can receive zero marks.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem;margin-top:1.5rem;">
-          ${ASSIGNMENT_STUDIOS.map((s) => `<div style="padding:1.25rem;border:1px solid #e2e8f0;border-radius:12px;background:#ffffff;"><a href="/assignments/${s.slug}/" style="text-decoration:none;font-weight:800;color:#1d4ed8;font-size:1.05rem;display:block;">${escapeHtmlAttr(s.code)} ${escapeHtmlAttr(s.fullName)}</a><div style="color:#475569;font-size:0.92rem;margin-top:0.4rem;line-height:1.5;">${escapeHtmlAttr(s.subtitle)}</div><div style="color:#64748b;font-size:0.85rem;margin-top:0.5rem;">Assignment 2 · ${s.marks} marks · Due ${escapeHtmlAttr(s.dueDateDisplay)} · many variants you can use — edit a little</div></div>`).join('')}
+          ${ASSIGNMENT_STUDIOS.map((s) => `<div style="padding:1.25rem;border:1px solid #e2e8f0;border-radius:12px;background:#ffffff;"><a href="/assignments/${s.slug}/" style="text-decoration:none;font-weight:800;color:#1d4ed8;font-size:1.05rem;display:block;">${escapeHtmlAttr(s.code)} ${escapeHtmlAttr(s.fullName)}</a><div style="color:#475569;font-size:0.92rem;margin-top:0.4rem;line-height:1.5;">${escapeHtmlAttr(s.subtitle)}</div><div style="color:#64748b;font-size:0.85rem;margin-top:0.5rem;">Assignment 2 · ${s.marks} marks · Due ${escapeHtmlAttr(s.dueDateDisplay)} · many variants to learn from — write your final answer in your own words</div></div>`).join('')}
         </div>
         <p style="margin-top:1.5rem;line-height:2;"><a href="/vu-assignment-solution-2026/" style="color:#1d4ed8;font-weight:700;">Assignments 2026 &amp; Turnitin Guide</a> · <a href="/prep-hub/" style="color:#1d4ed8;font-weight:700;">Prep Hub</a> · <a href="/mcqs/" style="color:#1d4ed8;font-weight:700;">Demo Exam</a></p>
       </div>`;
@@ -651,7 +651,7 @@ const ROUTES: RouteSEO[] = [
           Active-recall flash decks, 10-second memory hooks, examiner key points, and rapid cram sheets for 2, 3, and 5-mark Virtual University subjective exams.
         </p>
         <p style="margin-top: 0.75rem; color: #475569; font-size: 0.95rem;">
-          Also: <a href="/vu-subjective-solved/" style="color: #1d4ed8; font-weight: 700;">Solved VU Subjective Questions (2, 3 &amp; 5 Marks) – complete solved subjective archive</a> · <a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">Prep Hub – ${allMidtermEntries.length} solved packs</a>
+          Also: <a href="/vu-subjective-solved/" style="color: #1d4ed8; font-weight: 700;">Solved VU Subjective Questions (2, 3 &amp; 5 Marks) – growing solved subjective collection (selected courses)</a> · <a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">Prep Hub – ${allMidtermEntries.length} solved packs</a>
         </p>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Subjective studios by course</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
@@ -1373,7 +1373,7 @@ for (const course of allCoursesList) {
     path: `courses/${course.code.toLowerCase()}`,
     title: coursePageTitle,
     description: hasLibraryFiles
-      ? `Download verified ${course.code} (${course.title}) VU Assignment 1 & 2 Solution 2026, GDB solution, ${midCnt} midterm & ${finalCnt} final-term past papers (Moaaz, Waqar Siddhu), ${quizCnt + mcqCnt} quiz/MCQ files, and ${handoutCnt} lecture handouts PDF free on MIHORA VU.`
+      ? `Download ${course.code} (${course.title}) VU study files on MIHORA VU: ${uniqueFileCount} unique files across the categories available for this course, free.`
       : `Read all ${courseMidtermTotal} solved ${course.code} (${course.title}) Midterm Prep 2026 questions — Midterm Important MCQs with verified answer keys and Subjective Q&As with model answers — directly on-page, free, no login.`,
     canonical: `https://study.mihora.tech/courses/${course.code.toLowerCase()}`,
     keywords: `mihora vu, ${course.code} assignment 1 solution 2026, ${course.code} assignment 2 solution 2026, ${course.code} assignment solution 2026, ${course.code} assignment solution latest, ${course.code} gdb solution 2026, ${course.code} past papers, ${course.code} solved midterm, ${course.code} final term papers, ${course.code} handouts pdf, ${course.code} mcqs bank, ${course.code} live mids mcqs, ${course.code} subjective, ${course.code} vu, virtual university ${course.code}`,
@@ -1383,7 +1383,7 @@ for (const course of allCoursesList) {
       "name": `${course.code} - ${course.title}`,
       "courseCode": course.code,
       "description": hasLibraryFiles
-        ? `Complete study archive for ${course.code} (${course.title}) featuring ${uniqueFileCount} unique study files: ${finalCnt} Final-Term, ${midCnt} Midterm, ${quizCnt + mcqCnt} Quiz/MCQ files, ${handoutCnt} Handouts PDF, ${assignCnt} Assignments, ${otherCnt} other files, and 2026 Assignment 1 & 2 solutions.`
+        ? `Study archive for ${course.code} (${course.title}) with ${uniqueFileCount} unique study files in the categories available for this course.`
         : `${course.code} (${course.title}) Midterm Prep 2026: ${courseMidterms.length} solved question banks (${courseMidtermTotal} questions) with verified answer keys and model answers, readable in full on-page.`,
       "provider": {
         "@type": "Organization",
@@ -1400,7 +1400,7 @@ for (const course of allCoursesList) {
     preRenderedHtml: `
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
         <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a; margin-bottom: 0.5rem;">
-          ${course.code} – ${course.title}: ${hasLibraryFiles ? 'Assignment 1 &amp; 2 Solution 2026, Past Papers &amp; Handouts PDF' : 'Midterm Prep 2026 Solved Question Banks'}
+          ${course.code} – ${course.title}: ${hasLibraryFiles ? 'Past Papers, Handouts &amp; Study Files PDF' : 'Midterm Prep 2026 Solved Question Banks'}
         </h1>
         <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
           ${hasLibraryFiles
@@ -1411,11 +1411,11 @@ for (const course of allCoursesList) {
         <div style="margin-top: 1.5rem; padding: 1.5rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
           <h2 style="font-size: 1.3rem; font-weight: 700; color: #0066ff;">Verified Study Resources for ${course.code} (${course.title}):</h2>
           <ul style="color: #475569; line-height: 1.8; margin-top: 0.5rem;">
-            <li><strong>${course.code} Assignment 1 &amp; 2 Solution 2026 + GDB:</strong> Formatting templates, Turnitin &lt;19% originality defense, and 24-hour grace period calendar (${assignCnt} archived assignment files).</li>
-            <li><strong>${course.code} Midterm &amp; Live Mids MCQs (${midCnt + quizCnt} Files):</strong> Solved midterm past papers (Moaaz &amp; Waqar Siddhu) and current quiz/MCQ banks.</li>
-            <li><strong>${course.code} Final-Term Solved Papers (${finalCnt} Files):</strong> Complete subjective 2/3/5-mark answers and objective mega files.</li>
-            <li><strong>${course.code} Lecture Handouts PDF (${handoutCnt} Files):</strong> Official Virtual University handouts, highlighted short notes, and syllabus guides.</li>
-            <li><strong>${course.code} Mega MCQs &amp; Subjective Prep (${mcqCnt} MCQ Files):</strong> Practice repeat objective MCQs and 10-second subjective memory hooks.</li>
+            ${assignCnt>0?`<li><strong>${course.code} Assignment 1 &amp; 2 Solution 2026 + GDB:</strong> Formatting templates, originality guidance, and 24-hour grace period calendar (${assignCnt} archived assignment files).</li>`:``}
+            ${midCnt+quizCnt>0?`<li><strong>${course.code} Midterm &amp; Live Mids MCQs (${midCnt + quizCnt} Files):</strong> Solved midterm past papers (Moaaz &amp; Waqar Siddhu) and current quiz/MCQ banks.</li>`:``}
+            ${finalCnt>0?`<li><strong>${course.code} Final-Term Solved Papers (${finalCnt} Files):</strong> Complete subjective 2/3/5-mark answers and objective mega files.</li>`:``}
+            ${handoutCnt>0?`<li><strong>${course.code} Lecture Handouts PDF (${handoutCnt} Files):</strong> Official Virtual University handouts, highlighted short notes, and syllabus guides.</li>`:``}
+            ${mcqCnt>0?`<li><strong>${course.code} Mega MCQs &amp; Subjective Prep (${mcqCnt} MCQ Files):</strong> Practice repeat objective MCQs and 10-second subjective memory hooks.</li>`:``}
           </ul>
           <div style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
             <a href="/courses/?course=${course.code}" style="display: inline-block; padding: 0.75rem 1.25rem; background: #0066ff; color: #ffffff; font-weight: 700; text-decoration: none; border-radius: 8px;">
@@ -1957,6 +1957,7 @@ function buildSiteRedirectRoutes(distPath: string, includedSlugs: Set<string>): 
 // Thin doc slugs (inside-file text <100 words, audit 25 Dec 2026):
 // populated by buildDocRoutes, excluded from sitemap-docs.xml.
 const thinDocSlugs = new Set<string>();
+const duplicateDocSlugs = new Set<string>();
 
 function buildDocRoutes(
   baseHtml: string,
@@ -2036,6 +2037,16 @@ function buildDocRoutes(
     }
   }
 
+  const canonicalSlugByRlh = new Map<string, string>();
+  const dupKey = (e: DocSlugEntry) => `${(e.resource.course||'').toUpperCase()}|${(e.resource.name||'').trim().toLowerCase()}|${(e.resource.format||'').toUpperCase()}|${(e.resource.type||'').toUpperCase()}`;
+  for (const e of includedEntries) {
+    const k = dupKey(e);
+    if (!canonicalSlugByRlh.has(k)) canonicalSlugByRlh.set(k, e.slug);
+  }
+  for (const e of includedEntries) {
+    const keeper = canonicalSlugByRlh.get(dupKey(e));
+    if (keeper && keeper !== e.slug) duplicateDocSlugs.add(e.slug);
+  }
   let written = 0;
   let withText = 0;
   const withoutText: string[] = [];
@@ -2045,7 +2056,8 @@ function buildDocRoutes(
       spaAssets,
       docsByCourse,
       includedSlugs,
-      getDocText: (slug: string) => textStore.getDocText(slug)
+      getDocText: (slug: string) => textStore.getDocText(slug),
+      canonicalSlugByRlh
     });
     const outDir = path.join(distPath, 'doc', entry.slug);
     fs.mkdirSync(outDir, { recursive: true });
@@ -2469,7 +2481,7 @@ ${sitemapItems.join('\n')}
   // 2. Documents sitemap: indexable doc pages only. Thin pages
   // (inside-file text <100 words, audit 25 Dec 2026, mihora approval)
   // are noindex,follow and excluded here; pages stay live for download.
-  const docUrlEntries = docSlugIndex.entries.filter((entry) => !thinDocSlugs.has(entry.slug)).map((entry) => {
+  const docUrlEntries = docSlugIndex.entries.filter((entry) => !thinDocSlugs.has(entry.slug) && !duplicateDocSlugs.has(entry.slug) && entry.slug !== 'cs301-1-pdf').map((entry) => {
     const safeLoc = escapeHtmlAttr(`https://study.mihora.tech/doc/${entry.slug}/`);
     return `  <url><loc>${safeLoc}</loc><changefreq>monthly</changefreq><priority>0.80</priority></url>`;
   });

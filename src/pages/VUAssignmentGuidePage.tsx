@@ -56,7 +56,7 @@ export const VUAssignmentGuidePage: React.FC<VUAssignmentGuidePageProps> = ({
  * Course Code  : ${activeCourseObj.code} - ${activeCourseObj.title}
  * Student ID   : ${studentIdInput.trim() || 'BCXXXXXXXXX'}
  * Semester     : Spring 2026 / Fall 2026 (Latest Session)
- * Guidelines   : Turnitin Plagiarism Compliant (< 19% Similarity Ceiling)
+ * Guidelines   : Turnitin similarity guidance (check your course instructions)
  * Environment  : Dev-C++ 5.11 / MinGW GCC / Visual Studio
  * ==============================================================================
  */

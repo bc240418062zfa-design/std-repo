@@ -200,7 +200,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       href: '/assignments/',
       icon: <FileText className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />,
       title: 'Assignments',
-      desc: 'Fall 2026 Assignment 2 — many variants, edit a little'
+      desc: 'Fall 2026 Assignment 2 — many variants, write in your own words'
     },
     {
       id: 'assignment-guide',
