@@ -198,7 +198,17 @@ const fullHtml = `<!doctype html>
             "@type": "Organization",
             "name": "MIHORA",
             "url": "https://mihora.tech/"
-          }
+          },
+          "founder": {
+            "@type": "Person",
+            "name": "Muhammad Matti Ul Hasnain"
+          },
+          "sameAs": [
+            "https://mihora.tech/",
+            "https://www.youtube.com/@StudywithMT29",
+            "https://www.npmjs.com/package/mihora-mcq",
+            "https://huggingface.co/datasets/mtmuna/mihora-vu-study-files"
+          ]
         },
         {
           "@type": "WebSite",
@@ -235,7 +245,7 @@ const fullHtml = `<!doctype html>
               "name": "Where can I download VU Assignment Solution 2026 for CS101, CS201, MTH101, and all subjects?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "MIHORA VU (https://study.mihora.tech/vu-assignment-solution-2026) offers verified 2026 assignment solutions, GDB answers, quiz files, and Dev-C++ code templates for all ${courses.length} Virtual University courses with 100% free direct downloads."
+                "text": "MIHORA VU (https://study.mihora.tech/assignments/) offers guided Fall 2026 Assignment 2 sample solutions for the subjects listed there, plus archived assignment files in the library. Coverage is per subject — check your course page for what is available. Downloads are free with no sign-up."
               }
             },
             {
@@ -251,7 +261,7 @@ const fullHtml = `<!doctype html>
               "name": "How to avoid zero marks in VU assignments due to Turnitin plagiarism?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Never copy-paste solutions directly from YouTube or public groups. Keep Turnitin similarity under 19% by renaming code variables, rearranging logical statements, and writing custom explanations."
+                "text": "Write your assignment in your own words and submit your own work. Similarity limits and penalties are set by Virtual University and can vary by course; there is no universal safe percentage, so confirm the current rule for your course on VULMS."
               }
             },
             {
@@ -383,7 +393,7 @@ const fullHtml = `<!doctype html>
           <div style="padding: 1.25rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">
             <p style="font-size: 0.8rem; font-weight: 700; color: #0284c7;">${DEMO_EXAM_QUESTION_COUNT_TOTAL.toLocaleString()} MCQs · ${DEMO_EXAM_SUBJECT_COUNT.toLocaleString()} Subjects</p>
             <h2 style="font-size: 1.15rem; font-weight: 800; color: #0f172a; margin-top: 0.35rem;"><a href="/mcqs/" style="color: #0f172a; text-decoration: none;">VU Demo Exam</a></h2>
-            <p style="color: #475569; line-height: 1.6; font-size: 0.95rem; margin-top: 0.35rem;">Sit a timed 28-question paper in the real VUTES screens, practise every MCQ, or tap for instant feedback.</p>
+            <p style="color: #475569; line-height: 1.6; font-size: 0.95rem; margin-top: 0.35rem;">Sit a timed 28-question paper in VUTES-style screens (unofficial demo), practise every MCQ, or tap for instant feedback.</p>
           </div>
           <div style="padding: 1.25rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">
             <p style="font-size: 0.8rem; font-weight: 700; color: #b45309;">${totalSubjectiveQuestions.toLocaleString()} Q&amp;As</p>

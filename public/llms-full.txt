@@ -25,8 +25,8 @@
 - [CS619 Final Year Project Roadmap](https://study.mihora.tech/cs619-guide/): Proposal, IEEE 830 SRS, ERD design, and viva defense checklist.
 
 ## Live Exam Banks & Resource Breakdown (20,680 Unique Study Files)
-- [VU MCQs Bank — Demo Exam](https://study.mihora.tech/vu-mcqs-bank/): The full MCQ bank as a timed demo exam in the real VUTES screens.
-- [Live Mids MCQs — Demo Exam](https://study.mihora.tech/live-mids-mcqs/): Live midterm MCQs as a timed demo exam in the real VUTES screens.
+- [VU MCQs Bank — Demo Exam](https://study.mihora.tech/vu-mcqs-bank/): The full MCQ bank as a timed demo exam in VUTES-style screens (unofficial demo).
+- [Live Mids MCQs — Demo Exam](https://study.mihora.tech/live-mids-mcqs/): Live midterm MCQs as a timed demo exam in VUTES-style screens (unofficial demo).
 - [VU Lecture Handouts PDF (2,169 Unique Files)](https://study.mihora.tech/vu-handouts-pdf/): Lecture handouts, highlighted short notes, and syllabus PDF books collected for VU courses.
 - [Solved Final-Term Past Papers (5,244 Unique Files)](https://study.mihora.tech/past-papers/): Moaaz, Waqar Siddhu, and student-shared solved final-term archives.
 - [Solved 2, 3 & 5-Mark Subjective Questions (36 Q&As in 6 Subject Studios)](https://study.mihora.tech/vu-subjective-solved/): Fast-learning short & long answers with 10-second memory hooks and cram sheets.
@@ -55,7 +55,7 @@
 
 ## Optional Deep Context
 - [Full Catalog Dossier (llms-full.txt)](https://study.mihora.tech/llms-full.txt): Complete list of demo-exam subjects, Subjective Fast-Learning sets, all 975 Midterm & Finalterm Prep packs, and top accredited VU courses.
-- [XML Sitemap](https://study.mihora.tech/sitemap.xml): Full index of 16,880 canonical routes.
+- [XML Sitemap](https://study.mihora.tech/sitemap.xml): Full index of 16,881 canonical routes.
 - [Midterm Prep 2026 Sitemap](https://study.mihora.tech/sitemap-midterm.xml): Complete index of 975 full-text Objective MCQs and Solved Subjective Midterm Prep pages.
 - [Documents XML Sitemap](https://study.mihora.tech/sitemap-docs.xml): Index of 13,242 indexable /doc/<slug> document reader & download pages (thin/duplicate doc pages stay live for download but are noindex and excluded).
 

@@ -2512,3 +2512,12 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .max-w-7xl, .max-w-6xl, .max-w-5xl, .max-w-4xl { width: 100%; }
   img, table, video, iframe { max-width: 100% !important; }
 }
+
+/* Accessibility contrast (P1-11, mega audit 26 Dec 2026): small accent
+   text must meet WCAG AA 4.5:1 on the white default theme. amber-600
+   (#d97706, 3.19:1) and emerald-600 (#059669, 3.77:1) fail; the 700
+   steps pass. Dark theme keeps the brighter accents (they pass on
+   dark surfaces). */
+html:not(.dark) .text-amber-600 { color: #b45309; }
+html:not(.dark) .text-emerald-600 { color: #047857; }
+html:not(.dark) .text-sky-600 { color: #0369a1; }

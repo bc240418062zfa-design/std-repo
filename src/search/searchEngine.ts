@@ -277,6 +277,7 @@ export function searchResources(
     };
   }
 
+  const knownCourseCodes = new Set(resources.map((r) => normalizeCourseCode(r.course)));
   const scoredList: SearchMatch[] = [];
 
   for (let i = 0; i < resources.length; i++) {
@@ -317,8 +318,14 @@ export function searchResources(
         score += 100;
       } else if (courseNorm.startsWith(parsed.course) || parsed.course.startsWith(courseNorm)) {
         score += 60;
+      } else if (knownCourseCodes.has(parsed.course)) {
+        // A real course code was typed (e.g. "CS301 midterm"): other
+        // courses are excluded, not merely penalised — a -50 penalty
+        // still let type/tag bonuses float wrong-course files in
+        // (P1-10). Unknown codes keep the soft penalty so typo
+        // suggestions still have something to rank.
+        continue;
       } else {
-        // If a specific course was typed in the query (e.g. "CS302"), penalize non-matching courses
         score -= 50;
       }
     }

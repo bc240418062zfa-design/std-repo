@@ -103,14 +103,12 @@ export function buildDocJsonLdGraph(
     fileFormat: enriched.format,
     educationalUse: enriched.typeLabel,
     description: enriched.overviewSummary,
+    // No provider claim: this is an independent study archive about a
+    // VU course, not a course offered by Virtual University (P1-6).
     about: {
       '@type': 'Course',
       name: `${enriched.courseCode} – ${enriched.courseTitle}`,
-      courseCode: enriched.courseCode,
-      provider: {
-        '@type': 'CollegeOrUniversity',
-        name: 'Virtual University'
-      }
+      courseCode: enriched.courseCode
     },
     provider: {
       '@type': 'Organization',

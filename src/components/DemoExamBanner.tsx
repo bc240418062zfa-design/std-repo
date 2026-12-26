@@ -34,7 +34,7 @@ export const DemoExamBanner: React.FC<{ courseCode?: string; source: string }> =
               🎯 Demo Exam added — 269,224 MCQs, 435 subjects!
             </p>
             <p className="text-xs sm:text-sm text-blue-100 leading-snug mt-0.5">
-              Real VUTES-style paper attend karna hai?{' '}
+              VUTES-style paper attend karna hai?{' '}
               {courseCode ? `${courseCode} samait har subject` : 'Har subject'} ka timed Demo
               Exam, Full Practice aur Instant Feedback — bilkul free.
             </p>

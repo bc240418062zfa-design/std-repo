@@ -309,11 +309,13 @@ gtag('js', new Date());
 </div>
 </noscript>
 <div id="root">
+<a href="#main-content" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" onfocus="this.style.left='8px';this.style.top='8px';this.style.width='auto';this.style.height='auto';this.style.padding='0.5rem 1rem';this.style.background='#1d4ed8';this.style.color='#fff';this.style.zIndex='100';this.style.borderRadius='8px';">Skip to main content</a>
 <header class="prerender-shell"><nav><a href="/" class="brand"><svg width="32" height="32" viewBox="0 0 1024 1024" aria-hidden="true"><rect x="32" y="32" width="960" height="960" rx="224" fill="#0A357F"/><ellipse cx="512" cy="512" rx="448" ry="178" fill="none" stroke="#3FB6F7" stroke-width="26" transform="rotate(-16 512 512)"/><path fill="#FFFFFF" d="M260 716 L260 308 L368 308 L512 468 L656 308 L764 308 L764 716 L656 716 L656 472 L512 612 L368 472 L368 716 Z"/><path fill="#3FB6F7" opacity="0.25" d="M368 308 L512 468 L512 612 L368 472 Z"/><circle cx="512" cy="512" r="34" fill="#0A5FE0"/><circle cx="512" cy="512" r="15" fill="#FFFFFF"/></svg><span class="wm"><b>MIHORA <em>VU</em></b><small>STUDY LIBRARY</small></span></a><span class="nav-links"><a href="/prep-hub/">Prep Hub</a><a href="/mcqs/">MCQs</a><a href="/subjective/">Subjective</a><a href="/past-papers/">Past Papers</a><a href="/courses/">Courses</a></span><span class="menu-btn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>Menu</span></nav><div class="pbar"></div></header>
 <nav class="breadcrumb prerender-shell" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/courses/">Courses</a> › <a href="/courses/${esc(courseLower)}/">${esc(code)}</a> › ${esc(enriched.displayName)}</nav>
-<main class="prerender-shell">
+<main class="prerender-shell" id="main-content">
 <h1>${esc(enriched.displayName)}</h1>
 <p>${esc(enriched.overviewSummary)}</p>
+<p><a href="/doc/${esc(slug)}/?download=1" style="display:inline-block;padding:0.8rem 1.4rem;background:#1d4ed8;color:#ffffff;font-weight:800;text-decoration:none;border-radius:12px;">Download ${esc(enriched.format)} file</a> <span style="color:#475569;">Free, no sign-up. This page is the online reader page for the file; the download starts after a quick check.</span></p>
 <dl>${metaRows.join('')}</dl>
 <p><em>${esc(enriched.examTips)}</em></p>
 <section><h2>About this file</h2><ul>${factsHtml}</ul></section>
@@ -323,7 +325,7 @@ ${prevNextHtml}
 ${relatedHtml}
 <p><a href="/courses/${esc(courseLower)}/">All ${esc(code)} files</a> · <a href="/prep-hub/">Prep Hub</a> · <a href="/vu-mcqs-bank/">MCQs Bank</a></p>
 </main>
-<footer class="prerender-shell"><p>© MIHORA VU Study · <a href="/about/">About</a> · <a href="/disclaimer/">Disclaimer</a> · <a href="/security/">Privacy</a></p><a href="/api/export-all.json" rel="nofollow" aria-hidden="true" tabindex="-1" style="display:none">Archive</a></footer>
+<footer class="prerender-shell"><p>© MIHORA VU Study — independent, not affiliated with Virtual University · <a href="/about/">About</a> · <a href="/disclaimer/">Disclaimer</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/dmca/">Copyright / DMCA</a> · <a href="/contact/">Contact</a></p><a href="/api/export-all.json" rel="nofollow" aria-hidden="true" tabindex="-1" style="display:none">Archive</a></footer>
 </div>
 <script type="module" crossorigin src="${esc(ctx.spaAssets.js)}"></script>
 </body>

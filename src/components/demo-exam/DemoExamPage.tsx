@@ -223,7 +223,7 @@ export function DemoExamPage({
     window.scrollTo(0, 0);
   }, [screen]);
   const [username, setUsername] = useState('GUEST');
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState('demo'); // prefilled demo value — never a real VU password (P1-9)
   const [loggingIn, setLoggingIn] = useState(false);
   const [loginTime, setLoginTime] = useState('');
   const [term, setTerm] = useState<DemoExamTerm>(preselect?.term || 'midterm');
@@ -851,7 +851,7 @@ export function DemoExamPage({
     <div className={inExamRoom ? 'mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-2 py-3 sm:px-4 sm:py-4' : 'mx-auto w-full max-w-7xl px-3 py-6 sm:px-4'}>
       {/* MIHORA shell header — hidden inside the exam room; sr-only h1 keeps one heading in the document */}
       {inExamRoom && (
-        <h1 className="sr-only">VU Demo Exam — Practice MCQs Like the Real VUTES Paper</h1>
+        <h1 className="sr-only">VU Demo Exam — Practice MCQs Like a VUTES Paper (Unofficial Demo)</h1>
       )}
       {!inExamRoom && (
       <header className="demo-shell-head mb-5 flex flex-wrap items-start justify-between gap-3">
@@ -860,7 +860,7 @@ export function DemoExamPage({
             MIHORA VU · Demo Exam
           </p>
           <h1 className="demo-shell-title mt-1 break-words text-[26px] font-black leading-tight text-slate-950 dark:text-white sm:text-4xl">
-            VU Demo Exam — Practice MCQs Like the Real VUTES Paper
+            VU Demo Exam — Practice MCQs Like a VUTES Paper (Unofficial Demo)
           </h1>
           <p className="demo-shell-intro mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">
             Sit a timed 28-question paper in the same screens as the real VU exam
@@ -925,7 +925,7 @@ export function DemoExamPage({
               <input id="demo-exam-username" className="vu-input" type="text"
                 value={username} onChange={(e) => setUsername(e.target.value)}
                 placeholder="GUEST" autoComplete="username" style={{ marginBottom: 16 }} />
-              <label htmlFor="demo-exam-password" className="vu-field-label">Password</label>
+              <label htmlFor="demo-exam-password" className="vu-field-label">Demo password (prefilled)</label>
               <input id="demo-exam-password" className="vu-input" type="password"
                 value={password} onChange={(e) => setPassword(e.target.value)}
                 placeholder="anything" autoComplete="off" style={{ marginBottom: 14 }} />
@@ -934,7 +934,7 @@ export function DemoExamPage({
                 background: 'var(--vu-panel)', border: '1px solid var(--vu-border)',
                 fontSize: '0.88rem', fontWeight: 700, lineHeight: 1.5, textAlign: 'center',
               }}>
-                Demo only — do not enter your real VU password. Nothing is sent anywhere.
+                Unofficial demo — this is not VUTES and not Virtual University. The password is prefilled with a demo value; never enter your real VU password here. Nothing is sent anywhere.
               </p>
               <button type="submit" className="vu-btn vu-btn-purple" disabled={loggingIn}
                 style={{ width: '100%', padding: 15, fontSize: '1rem' }}>

@@ -170,6 +170,7 @@ export type AppPage =
   | 'disclaimer'
   | 'privacy-policy'
   | 'terms'
+  | 'dmca'
   | 'contact'
   | 'request'
   | 'not-found';
@@ -207,6 +208,7 @@ const pagePathMap: Record<AppPage, string> = {
   disclaimer: '/disclaimer',
   'privacy-policy': '/privacy-policy',
   terms: '/terms',
+  dmca: '/dmca',
   contact: '/contact',
   request: '/request',
   // No canonical path of its own; only reached for unmatched URLs.
@@ -290,6 +292,8 @@ function getPageFromPath(): AppPage {
   if (pathname === '/disclaimer') return 'disclaimer';
   if (pathname === '/privacy-policy') return 'privacy-policy';
   if (pathname === '/terms' || pathname === '/terms-of-use') return 'terms';
+  if (pathname === '/dmca' || pathname === '/copyright') return 'dmca';
+  if (pathname === '/search') return 'home';
   if (pathname === '/contact' || pathname === '/contact-us') return 'contact';
   if (pathname === '/api/dashboard') return 'api-dashboard';
   if (pathname === '/api' || pathname === '/api-docs' || pathname === '/developers') return 'api-docs';
@@ -645,6 +649,28 @@ export default function App() {
       // Ignore URL parsing errors
     }
   }, []);
+
+  // Shareable search (P1-10): keep ?q= in the address bar in sync with
+  // the library search so a copied URL reproduces the same results.
+  // replaceState (no history spam), debounced, home page only; the
+  // ?course= filter param is preserved.
+  useEffect(() => {
+    if (currentPage !== 'home') return;
+    const t = window.setTimeout(() => {
+      try {
+        const url = new URL(window.location.href);
+        if (url.pathname !== '/' && url.pathname !== '/search' && url.pathname !== '/search/') return;
+        const q = query.trim();
+        if (q) url.searchParams.set('q', q);
+        else url.searchParams.delete('q');
+        const next = `${url.pathname}${url.search}${url.hash}`;
+        if (next !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
+          window.history.replaceState(null, '', next);
+        }
+      } catch { /* URL sync is best-effort */ }
+    }, 400);
+    return () => window.clearTimeout(t);
+  }, [query, currentPage]);
 
   // Load the 28,328-record library catalog as its own chunk — but only
   // on the home/library page, which is the only place that searches or
@@ -1762,6 +1788,13 @@ export default function App() {
       <SmoothScroll enabled={!hideSiteChrome} />
       {!hideSiteChrome && <ScrollProgress />}
       <div className="relative min-h-screen flex flex-col bg-celestial-canvas bg-star-dust text-slate-900 font-sans">
+        {/* Skip link (P1-11): first focusable element, visible on focus. */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-blue-700 focus:text-white focus:font-bold focus:outline-none focus:ring-2 focus:ring-amber-300"
+        >
+          Skip to main content
+        </a>
         {/* Subtle fixed ambient ivory-sky and warm brass washes across light sections */}
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden z-0">
           <div className="absolute -top-40 left-1/4 w-[520px] h-[360px] rounded-full bg-sky-400/[0.055] blur-[110px]" />
@@ -1813,6 +1846,8 @@ export default function App() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
           className="relative z-10 flex-1 flex flex-col"
+          id="main-content"
+          tabIndex={-1}
         >
           {/* 1. Page: Home / Search Catalog */}
           {currentPage === 'home' && (
@@ -1945,7 +1980,7 @@ export default function App() {
                             {demoExamStats.questions.toLocaleString()} MCQs · {demoExamStats.subjects.toLocaleString()} Subjects
                           </div>
                           <h3 className="text-xl font-extrabold tracking-tight leading-snug">
-                            Real VUTES Screens, Timed 28-Question Papers
+                            VUTES-Style Screens, Timed 28-Question Papers
                           </h3>
                           <p className="text-xs text-slate-300 leading-relaxed">
                             The same login, conduct instructions, summary palette and Save/Flag footer as the real VU exam software — 1 mark and 1 minute per question, results review and streak tracking, zero sign-up.
@@ -3010,6 +3045,9 @@ export default function App() {
         {currentPage === 'terms' && (
           <LegalPage variant="terms" onNavigateHome={() => handleNavigate('home')} />
         )}
+        {currentPage === 'dmca' && (
+          <LegalPage variant="dmca" onNavigateHome={() => handleNavigate('home')} />
+        )}
         {currentPage === 'contact' && (
           <LegalPage variant="contact" onNavigateHome={() => handleNavigate('home')} />
         )}
@@ -3107,7 +3145,7 @@ export default function App() {
               <div className="space-y-3">
                 <MihoraLogo variant="white" size="md" />
                 <p className="text-sm text-slate-300 max-w-sm leading-relaxed">
-                  MIHORA STUDY LIBRARY is an independent, non-commercial educational CSR initiative engineered by <strong>MIHORA TECH</strong> for students of the Virtual University (VU).
+                  MIHORA STUDY LIBRARY is an independent, non-commercial educational CSR initiative engineered by <strong>MIHORA TECH</strong> for students of the Virtual University (VU). It is not affiliated with, endorsed by, or an official product of Virtual University.
                 </p>
                 <p className="text-sm text-slate-300 leading-relaxed">
                   General: <a href={`mailto:${CONTACT_EMAILS.general}`} className="font-semibold text-white hover:underline">{CONTACT_EMAILS.general}</a>
@@ -3458,6 +3496,7 @@ export default function App() {
                   {([
                     ['/privacy-policy', 'privacy-policy', 'Privacy Policy'],
                     ['/terms', 'terms', 'Terms of Use'],
+                    ['/dmca', 'dmca', 'Copyright / DMCA'],
                     ['/contact', 'contact', 'Contact Us'],
                   ] as const).map(([href, page, label]) => (
                     <li key={href}>
