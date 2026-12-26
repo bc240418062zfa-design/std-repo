@@ -6,6 +6,7 @@ import { STUDENT_OFFERS, STUDENT_OFFER_CATEGORIES, STUDENT_OFFERS_SYNCED } from 
 import { MCQ_BANK_DESCRIPTION, MCQ_BANK_FAQS, MCQ_BANK_POPULAR_SUBJECTS, MCQ_BANK_SECTIONS, MCQ_BANK_TITLE, buildMcqBankArticleJsonLd, buildMcqBankFaqJsonLd } from '../src/data/mcqBankArticle';
 import { subjectiveSets } from '../src/data/subjective/index';
 import { ASSIGNMENT_STUDIOS, ASSIGNMENTS_HUB_SEO, assignmentStudioSeo } from '../src/data/assignments/meta';
+import { ASSIGNMENT_2_GUIDE, buildAssignment2GuideArticleJsonLd, buildAssignment2GuideFaqJsonLd } from '../src/data/assignment2Guide';
 import {
   buildSlimDocPage,
   buildDocRedirectPage,
@@ -360,9 +361,46 @@ const assignmentsHubBodyHtml = `
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem;margin-top:1.5rem;">
           ${ASSIGNMENT_STUDIOS.map((s) => `<div style="padding:1.25rem;border:1px solid #e2e8f0;border-radius:12px;background:#ffffff;"><a href="/assignments/${s.slug}/" style="text-decoration:none;font-weight:800;color:#1d4ed8;font-size:1.05rem;display:block;">${escapeHtmlAttr(s.code)} ${escapeHtmlAttr(s.fullName)}</a><div style="color:#475569;font-size:0.92rem;margin-top:0.4rem;line-height:1.5;">${escapeHtmlAttr(s.subtitle)}</div><div style="color:#64748b;font-size:0.85rem;margin-top:0.5rem;">Assignment 2 · ${s.marks} marks · Due ${escapeHtmlAttr(s.dueDateDisplay)} · many variants to learn from — write your final answer in your own words</div></div>`).join('')}
         </div>
-        <p style="margin-top:1.5rem;line-height:2;"><a href="/vu-assignment-solution-2026/" style="color:#1d4ed8;font-weight:700;">Assignments 2026 &amp; Turnitin Guide</a> · <a href="/prep-hub/" style="color:#1d4ed8;font-weight:700;">Prep Hub</a> · <a href="/mcqs/" style="color:#1d4ed8;font-weight:700;">Demo Exam</a></p>
+        <p style="margin-top:1.5rem;line-height:2;"><a href="/assignments/assignment-2-fall-2026-guide/" style="color:#1d4ed8;font-weight:700;">VU Assignment 2 Fall 2026 Current Solution Guide — all 23 subjects by deadline</a> · <a href="/vu-assignment-solution-2026/" style="color:#1d4ed8;font-weight:700;">Assignments 2026 &amp; Turnitin Guide</a> · <a href="/prep-hub/" style="color:#1d4ed8;font-weight:700;">Prep Hub</a> · <a href="/mcqs/" style="color:#1d4ed8;font-weight:700;">Demo Exam</a></p>
       </div>`;
 
+
+// Assignment 2 Fall 2026 guide article: prerendered body from the same
+// data module the React page renders, so crawlers/no-JS see the full
+// article with all 23 studio links.
+const assignment2GuideBodyHtml = (() => {
+  const g = ASSIGNMENT_2_GUIDE;
+  const para = (text: string) =>
+    `<p style="color:#334155;line-height:1.8;font-size:1.05rem;margin-top:1rem;">${escapeHtmlAttr(text)}</p>`;
+  const groupsHtml = g.groups.map((group) => `
+        <h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;margin-top:2.5rem;line-height:1.3;">${escapeHtmlAttr(group.heading)}</h2>
+        ${group.intro ? para(group.intro) : ''}
+        <ul style="list-style:none;padding:0;margin-top:1rem;display:grid;gap:0.75rem;">
+          ${group.subjects.map((s) => `<li style="padding:1.1rem 1.25rem;border:1px solid #e2e8f0;border-radius:14px;background:#ffffff;"><a href="/assignments/${s.slug}/" style="text-decoration:none;font-weight:800;color:#1d4ed8;font-size:1.05rem;">${escapeHtmlAttr(s.code)} ${escapeHtmlAttr(s.fullName)} — Assignment 2 Solution</a><div style="color:#475569;margin-top:0.35rem;line-height:1.65;">${escapeHtmlAttr(s.description)}${s.marks ? ` ${s.marks} marks.` : ''}</div></li>`).join('')}
+        </ul>`).join('');
+  const faqsHtml = g.faqs.map((faq) => `
+        <h3 style="font-size:1.15rem;font-weight:800;color:#0f172a;margin-top:1.75rem;line-height:1.4;">${escapeHtmlAttr(faq.question)}</h3>
+        ${para(faq.answer)}`).join('');
+  return `
+      <article style="max-width:820px;margin:2rem auto;padding:0 1rem 3rem;font-family:sans-serif;">
+        <h1 style="font-size:2.2rem;font-weight:900;color:#0f172a;line-height:1.25;">${escapeHtmlAttr(g.h1)}</h1>
+        <p style="color:#64748b;font-weight:600;margin-top:0.75rem;">Deadlines: 28–31 December 2026 · 23 subjects · MIHORA VU Study</p>
+        ${g.intro.map(para).join('')}
+        <p style="margin-top:1.25rem;"><a href="/assignments/" style="display:inline-block;padding:0.8rem 1.4rem;background:#1d4ed8;color:#ffffff;font-weight:800;text-decoration:none;border-radius:12px;">Tamam studios ek hi jagah: Assignments Hub</a></p>
+        <h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;margin-top:2.5rem;line-height:1.3;">${escapeHtmlAttr(g.how.heading)}</h2>
+        ${para(g.how.lead)}
+        <ol style="color:#334155;line-height:1.8;font-size:1.05rem;padding-left:1.5rem;margin-top:0.75rem;">
+          ${g.how.steps.map((step) => `<li style="margin-top:0.4rem;">${escapeHtmlAttr(step)}</li>`).join('')}
+        </ol>
+        <p style="background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:1rem 1.25rem;color:#9a3412;line-height:1.7;margin-top:1.25rem;">${escapeHtmlAttr(g.how.warning)}</p>
+        ${groupsHtml}
+        <h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;margin-top:2.5rem;line-height:1.3;">${escapeHtmlAttr(g.marks.heading)}</h2>
+        ${g.marks.paras.map(para).join('')}
+        <h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;margin-top:2.5rem;line-height:1.3;">${escapeHtmlAttr(g.faqHeading)}</h2>
+        ${faqsHtml}
+        <p style="margin-top:2rem;line-height:2;color:#475569;">${escapeHtmlAttr(g.footer)} <a href="/assignments/" style="color:#1d4ed8;font-weight:700;">Tamam studios: Assignments Hub</a> · <a href="/vu-assignment-solution-2026/" style="color:#1d4ed8;font-weight:700;">Assignments 2026 &amp; Turnitin Guide</a> · <a href="/prep-hub/" style="color:#1d4ed8;font-weight:700;">Prep Hub</a></p>
+      </article>`;
+})();
 
 const ROUTES: RouteSEO[] = [
   // 0. VU Prep Hub (replaces the old /midterm-prep hub, 11 Dec 2026):
@@ -591,6 +629,19 @@ const ROUTES: RouteSEO[] = [
       "numberOfItems": ASSIGNMENT_STUDIOS.length
     },
     preRenderedHtml: assignmentsHubBodyHtml
+  },
+
+  // 2B-2. Assignment 2 Fall 2026 guide article (blog) — Article + FAQ
+  // schema; sitemap-main entry is generated from this route below.
+  {
+    path: 'assignments/assignment-2-fall-2026-guide',
+    title: ASSIGNMENT_2_GUIDE.seo.title,
+    description: ASSIGNMENT_2_GUIDE.seo.description,
+    canonical: 'https://study.mihora.tech/assignments/assignment-2-fall-2026-guide/',
+    keywords: ASSIGNMENT_2_GUIDE.seo.keywords,
+    lastmod: '2026-12-26',
+    extraJsonLd: [buildAssignment2GuideArticleJsonLd(), buildAssignment2GuideFaqJsonLd()],
+    preRenderedHtml: assignment2GuideBodyHtml
   },
 
   // 2C. Dedicated Past Papers Hub (Moaaz, Waqar Siddhu, Midterms & Finals)

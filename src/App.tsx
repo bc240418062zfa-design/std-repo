@@ -52,6 +52,7 @@ const VUDatesheetGuidePage = lazy(() => import('./pages/VUDatesheetGuidePage').t
 const VUCS619GuidePage = lazy(() => import('./pages/VUCS619GuidePage').then((m) => ({ default: m.VUCS619GuidePage })));
 const VUAssignmentGuidePage = lazy(() => import('./pages/VUAssignmentGuidePage').then((m) => ({ default: m.VUAssignmentGuidePage })));
 const AssignmentsHubPage = lazy(() => import('./pages/AssignmentsHubPage').then((m) => ({ default: m.AssignmentsHubPage })));
+const Assignment2GuidePage = lazy(() => import('./pages/Assignment2GuidePage').then((m) => ({ default: m.Assignment2GuidePage })));
 const AssignmentStudioPage = lazy(() => import('./pages/AssignmentStudioPage').then((m) => ({ default: m.AssignmentStudioPage })));
 const PastPapersPage = lazy(() => import('./pages/PastPapersPage').then((m) => ({ default: m.PastPapersPage })));
 const StudentOffersPage = lazy(() => import('./pages/StudentOffersPage').then((m) => ({ default: m.StudentOffersPage })));
@@ -155,6 +156,7 @@ export type AppPage =
   | 'cs619-guide' 
   | 'assignment-guide'
   | 'assignments'
+  | 'assignment-2-guide'
   | 'assignment-studio'
   | 'past-papers'
   | 'student-offers'
@@ -192,6 +194,7 @@ const pagePathMap: Record<AppPage, string> = {
   'cs619-guide': '/cs619-guide',
   'assignment-guide': '/vu-assignment-solution-2026',
   assignments: '/assignments/',
+  'assignment-2-guide': '/assignments/assignment-2-fall-2026-guide/',
   // Fallback only — studio navigation always passes /assignments/<slug>.
   'assignment-studio': '/assignments/',
   'past-papers': '/past-papers',
@@ -241,6 +244,9 @@ function getPageFromPath(): AppPage {
   if (pathname === '/datesheet-guide' || pathname === '/datesheet' || pathname === '/datesheet-maker') return 'datesheet-guide';
   if (pathname === '/cs619-guide' || pathname === '/cs619' || pathname === '/fyp') return 'cs619-guide';
   if (pathname === '/assignments') return 'assignments';
+  // Blog/guide article inside /assignments/ — must win over the studio
+  // slug check below (it is not a studio slug).
+  if (pathname === '/assignments/assignment-2-fall-2026-guide') return 'assignment-2-guide';
   if (pathname.startsWith('/assignments/')) {
     // Validated against the studio slug set, like /courses/<code>:
     // an unknown slug is a genuine 404, never the hub under a wrong URL.
@@ -1601,6 +1607,19 @@ export default function App() {
       };
     }
 
+    if (currentPage === 'assignment-2-guide') {
+      return {
+        items: [
+          homeCrumb,
+          { label: 'Assignment Studios', href: '/assignments/', onClick: () => handleNavigate('assignments') },
+          { label: 'Assignment 2 Fall 2026 Guide' }
+        ],
+        actionLabel: 'All Assignment Studios',
+        actionHref: '/assignments/',
+        onAction: () => handleNavigate('assignments')
+      };
+    }
+
     if (currentPage === 'assignment-studio' && selectedAssignmentSlug) {
       const studio = getAssignmentStudio(selectedAssignmentSlug);
       return {
@@ -2949,6 +2968,14 @@ export default function App() {
         {/* Page: Assignment Studios hub (/assignments) */}
         {currentPage === 'assignments' && (
           <AssignmentsHubPage onOpenAssignment={handleOpenAssignment} />
+        )}
+
+        {/* Page: Assignment 2 Fall 2026 guide article */}
+        {currentPage === 'assignment-2-guide' && (
+          <Assignment2GuidePage
+            onOpenAssignment={handleOpenAssignment}
+            onNavigateHub={handleNavigateAssignmentsHub}
+          />
         )}
 
         {/* Page: Assignment Studio (/assignments/<slug>) */}
