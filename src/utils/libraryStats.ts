@@ -463,6 +463,2722 @@ export function uniqueFilesForCourse(courseCode: string): number {
   return UNIQUE_FILES_BY_COURSE[courseCode.toUpperCase()] || 0;
 }
 
+// Unique files per course broken down by type — feeds the shared
+// course SEO builders (src/utils/courseSeo.ts) so titles/descriptions
+// only promise categories that exist for that course.
+export const UNIQUE_TYPE_COUNTS_BY_COURSE: Record<string, Record<string, number>> = {
+  "ACC301": {
+    "FINALTERM": 1,
+    "HANDOUT": 1
+  },
+  "ACC311": {
+    "ASSIGNMENT": 2,
+    "FINALTERM": 21,
+    "HANDOUT": 6,
+    "MCQFILE": 2,
+    "MIDTERM": 14,
+    "OTHER": 1,
+    "QUIZ": 1
+  },
+  "ACC501": {
+    "ASSIGNMENT": 3,
+    "FINALTERM": 36,
+    "HANDOUT": 6,
+    "MCQFILE": 6,
+    "MIDTERM": 9,
+    "OTHER": 10,
+    "QUIZ": 2
+  },
+  "BIF101": {
+    "FINALTERM": 9,
+    "HANDOUT": 5,
+    "MCQFILE": 13,
+    "MIDTERM": 8,
+    "OTHER": 11,
+    "QUIZ": 10
+  },
+  "BIF401": {
+    "ASSIGNMENT": 2,
+    "FINALTERM": 65,
+    "HANDOUT": 9,
+    "MCQFILE": 21,
+    "MIDTERM": 9,
+    "OTHER": 23,
+    "QUIZ": 27
+  },
+  "BIF402": {
+    "FINALTERM": 2
+  },
+  "BIF501": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 24,
+    "HANDOUT": 1,
+    "MCQFILE": 8,
+    "MIDTERM": 17,
+    "OTHER": 15,
+    "QUIZ": 7
+  },
+  "BIF601": {
+    "HANDOUT": 1,
+    "MCQFILE": 1,
+    "OTHER": 1
+  },
+  "BIF602": {
+    "HANDOUT": 1
+  },
+  "BIF604": {
+    "HANDOUT": 1,
+    "OTHER": 2,
+    "QUIZ": 2
+  },
+  "BIO101": {
+    "ASSIGNMENT": 2,
+    "FINALTERM": 9,
+    "HANDOUT": 12,
+    "MCQFILE": 3,
+    "MIDTERM": 5,
+    "OTHER": 4,
+    "QUIZ": 11
+  },
+  "BIO102": {
+    "HANDOUT": 1,
+    "MIDTERM": 1
+  },
+  "BIO201": {
+    "ASSIGNMENT": 2,
+    "FINALTERM": 44,
+    "HANDOUT": 4,
+    "MCQFILE": 9,
+    "MIDTERM": 19,
+    "OTHER": 11,
+    "QUIZ": 5
+  },
+  "BIO202": {
+    "ASSIGNMENT": 4,
+    "FINALTERM": 51,
+    "HANDOUT": 7,
+    "MCQFILE": 27,
+    "MIDTERM": 23,
+    "OTHER": 30,
+    "QUIZ": 30
+  },
+  "BIO203": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 29,
+    "HANDOUT": 8,
+    "MCQFILE": 4,
+    "MIDTERM": 14,
+    "OTHER": 12,
+    "QUIZ": 17
+  },
+  "BIO204": {
+    "ASSIGNMENT": 2,
+    "FINALTERM": 23,
+    "HANDOUT": 3,
+    "MCQFILE": 3,
+    "MIDTERM": 11,
+    "QUIZ": 6
+  },
+  "BIO301": {
+    "ASSIGNMENT": 6,
+    "FINALTERM": 30,
+    "HANDOUT": 6,
+    "MCQFILE": 12,
+    "MIDTERM": 16,
+    "OTHER": 37,
+    "QUIZ": 27
+  },
+  "BIO302": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 19,
+    "HANDOUT": 3,
+    "MCQFILE": 5,
+    "MIDTERM": 13,
+    "OTHER": 5,
+    "QUIZ": 7
+  },
+  "BIO303": {
+    "FINALTERM": 35,
+    "HANDOUT": 5,
+    "MCQFILE": 3,
+    "MIDTERM": 19,
+    "OTHER": 9,
+    "QUIZ": 16
+  },
+  "BIO401": {
+    "ASSIGNMENT": 4,
+    "FINALTERM": 14,
+    "HANDOUT": 8,
+    "MCQFILE": 14,
+    "MIDTERM": 8,
+    "OTHER": 24,
+    "QUIZ": 10
+  },
+  "BIO502": {
+    "FINALTERM": 1
+  },
+  "BIO503": {
+    "ASSIGNMENT": 2,
+    "FINALTERM": 22,
+    "HANDOUT": 5,
+    "MCQFILE": 4,
+    "MIDTERM": 9,
+    "OTHER": 6,
+    "QUIZ": 10
+  },
+  "BIO504": {
+    "ASSIGNMENT": 2,
+    "FINALTERM": 1,
+    "MCQFILE": 1,
+    "OTHER": 13,
+    "QUIZ": 1
+  },
+  "BIO505": {
+    "ASSIGNMENT": 4,
+    "FINALTERM": 12,
+    "HANDOUT": 6,
+    "MCQFILE": 10,
+    "MIDTERM": 9,
+    "OTHER": 18,
+    "QUIZ": 8
+  },
+  "BIO506": {
+    "ASSIGNMENT": 4,
+    "FINALTERM": 13,
+    "HANDOUT": 3,
+    "MCQFILE": 10,
+    "MIDTERM": 10,
+    "OTHER": 23,
+    "QUIZ": 6
+  },
+  "BIO731": {
+    "FINALTERM": 2
+  },
+  "BNK601": {
+    "FINALTERM": 3,
+    "HANDOUT": 2,
+    "MCQFILE": 1,
+    "MIDTERM": 2,
+    "OTHER": 2
+  },
+  "BNK603": {
+    "FINALTERM": 4,
+    "HANDOUT": 1,
+    "MCQFILE": 2
+  },
+  "BNK604": {
+    "HANDOUT": 1
+  },
+  "BNK610": {
+    "FINALTERM": 1,
+    "HANDOUT": 1,
+    "MCQFILE": 1
+  },
+  "BT101": {
+    "ASSIGNMENT": 4,
+    "FINALTERM": 45,
+    "HANDOUT": 8,
+    "MCQFILE": 27,
+    "MIDTERM": 29,
+    "OTHER": 21,
+    "QUIZ": 27
+  },
+  "BT102": {
+    "FINALTERM": 41,
+    "HANDOUT": 7,
+    "MCQFILE": 12,
+    "MIDTERM": 15,
+    "OTHER": 11,
+    "QUIZ": 29
+  },
+  "BT201": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 25,
+    "MCQFILE": 9,
+    "MIDTERM": 16,
+    "OTHER": 11,
+    "QUIZ": 14
+  },
+  "BT301": {
+    "FINALTERM": 21,
+    "HANDOUT": 6,
+    "MCQFILE": 22,
+    "MIDTERM": 14,
+    "OTHER": 17,
+    "QUIZ": 11
+  },
+  "BT302": {
+    "ASSIGNMENT": 2,
+    "FINALTERM": 29,
+    "HANDOUT": 10,
+    "MCQFILE": 11,
+    "MIDTERM": 12,
+    "OTHER": 13,
+    "QUIZ": 20
+  },
+  "BT401": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 51,
+    "HANDOUT": 3,
+    "MCQFILE": 20,
+    "MIDTERM": 11,
+    "OTHER": 13,
+    "QUIZ": 28
+  },
+  "BT402": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 21,
+    "MCQFILE": 3,
+    "OTHER": 1,
+    "QUIZ": 2
+  },
+  "BT403": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 17,
+    "HANDOUT": 2,
+    "MCQFILE": 1,
+    "MIDTERM": 8,
+    "OTHER": 7,
+    "QUIZ": 6
+  },
+  "BT404": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 12,
+    "HANDOUT": 3,
+    "MCQFILE": 1,
+    "MIDTERM": 4,
+    "QUIZ": 3
+  },
+  "BT405": {
+    "FINALTERM": 18,
+    "MCQFILE": 4,
+    "MIDTERM": 2,
+    "OTHER": 3,
+    "QUIZ": 2
+  },
+  "BT406": {
+    "ASSIGNMENT": 2,
+    "FINALTERM": 35,
+    "HANDOUT": 6,
+    "MCQFILE": 14,
+    "MIDTERM": 15,
+    "OTHER": 16,
+    "QUIZ": 34
+  },
+  "BT501": {
+    "ASSIGNMENT": 3,
+    "FINALTERM": 12,
+    "HANDOUT": 2,
+    "MCQFILE": 7,
+    "MIDTERM": 5,
+    "OTHER": 4,
+    "QUIZ": 5
+  },
+  "BT502": {
+    "HANDOUT": 3,
+    "OTHER": 3
+  },
+  "BT503": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 29,
+    "MCQFILE": 10,
+    "MIDTERM": 13,
+    "OTHER": 7,
+    "QUIZ": 29
+  },
+  "BT504": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 15,
+    "MCQFILE": 2,
+    "MIDTERM": 4,
+    "OTHER": 5,
+    "QUIZ": 7
+  },
+  "BT505": {
+    "ASSIGNMENT": 2,
+    "FINALTERM": 9,
+    "HANDOUT": 5,
+    "MCQFILE": 4,
+    "MIDTERM": 4,
+    "OTHER": 4,
+    "QUIZ": 8
+  },
+  "BT511": {
+    "ASSIGNMENT": 3,
+    "FINALTERM": 4,
+    "HANDOUT": 3,
+    "MCQFILE": 1,
+    "OTHER": 4,
+    "QUIZ": 3
+  },
+  "BT512": {
+    "ASSIGNMENT": 1,
+    "MCQFILE": 3,
+    "OTHER": 8,
+    "QUIZ": 1
+  },
+  "BT513": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 1,
+    "HANDOUT": 5,
+    "MCQFILE": 5,
+    "MIDTERM": 1,
+    "OTHER": 4
+  },
+  "BT514": {
+    "FINALTERM": 2,
+    "MCQFILE": 1,
+    "OTHER": 3,
+    "QUIZ": 1
+  },
+  "BT601": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 9,
+    "HANDOUT": 6,
+    "MCQFILE": 4,
+    "MIDTERM": 5,
+    "OTHER": 4,
+    "QUIZ": 6
+  },
+  "BT602": {
+    "FINALTERM": 2,
+    "HANDOUT": 1,
+    "OTHER": 1
+  },
+  "BT603": {
+    "FINALTERM": 12,
+    "HANDOUT": 1,
+    "MIDTERM": 6,
+    "OTHER": 1,
+    "QUIZ": 7
+  },
+  "BT604": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 18,
+    "MIDTERM": 4,
+    "OTHER": 1,
+    "QUIZ": 4
+  },
+  "BT605": {
+    "ASSIGNMENT": 2,
+    "FINALTERM": 22,
+    "HANDOUT": 3,
+    "MCQFILE": 4,
+    "MIDTERM": 2,
+    "OTHER": 5,
+    "QUIZ": 2
+  },
+  "BT611": {
+    "FINALTERM": 1,
+    "HANDOUT": 2,
+    "MCQFILE": 1,
+    "OTHER": 4,
+    "QUIZ": 1
+  },
+  "BT612": {
+    "FINALTERM": 1,
+    "HANDOUT": 3,
+    "MCQFILE": 4,
+    "OTHER": 1
+  },
+  "BT613": {
+    "FINALTERM": 2,
+    "MCQFILE": 1,
+    "MIDTERM": 3,
+    "OTHER": 1
+  },
+  "BT614": {
+    "FINALTERM": 3,
+    "MCQFILE": 2,
+    "OTHER": 4
+  },
+  "BT693": {
+    "QUIZ": 1
+  },
+  "BT732": {
+    "FINALTERM": 1
+  },
+  "BT734": {
+    "FINALTERM": 1
+  },
+  "BT735": {
+    "FINALTERM": 1
+  },
+  "CHE201": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 11,
+    "HANDOUT": 2,
+    "MCQFILE": 5,
+    "MIDTERM": 4,
+    "OTHER": 3,
+    "QUIZ": 4
+  },
+  "CHE301": {
+    "ASSIGNMENT": 3,
+    "FINALTERM": 12,
+    "HANDOUT": 3,
+    "MCQFILE": 4,
+    "MIDTERM": 6,
+    "OTHER": 7,
+    "QUIZ": 26
+  },
+  "CS000": {
+    "FINALTERM": 1,
+    "MCQFILE": 1,
+    "MIDTERM": 4,
+    "QUIZ": 1
+  },
+  "CS001": {
+    "ASSIGNMENT": 2,
+    "FINALTERM": 23,
+    "HANDOUT": 4,
+    "MIDTERM": 8,
+    "OTHER": 7,
+    "QUIZ": 1
+  },
+  "CS101": {
+    "ASSIGNMENT": 5,
+    "FINALTERM": 193,
+    "HANDOUT": 136,
+    "MCQFILE": 55,
+    "MIDTERM": 71,
+    "OTHER": 170,
+    "QUIZ": 86
+  },
+  "CS201": {
+    "ASSIGNMENT": 4,
+    "FINALTERM": 123,
+    "HANDOUT": 47,
+    "MCQFILE": 27,
+    "MIDTERM": 66,
+    "OTHER": 45,
+    "QUIZ": 56
+  },
+  "CS202": {
+    "FINALTERM": 16,
+    "HANDOUT": 4,
+    "MCQFILE": 6,
+    "MIDTERM": 16,
+    "OTHER": 13,
+    "QUIZ": 8
+  },
+  "CS204": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 8,
+    "HANDOUT": 2,
+    "MCQFILE": 5,
+    "MIDTERM": 3,
+    "OTHER": 7,
+    "QUIZ": 7
+  },
+  "CS205": {
+    "ASSIGNMENT": 3,
+    "FINALTERM": 9,
+    "HANDOUT": 11,
+    "MCQFILE": 5,
+    "MIDTERM": 18,
+    "OTHER": 29,
+    "QUIZ": 13
+  },
+  "CS206": {
+    "FINALTERM": 1,
+    "OTHER": 2
+  },
+  "CS301": {
+    "ASSIGNMENT": 5,
+    "FINALTERM": 105,
+    "HANDOUT": 62,
+    "MCQFILE": 18,
+    "MIDTERM": 60,
+    "OTHER": 23,
+    "QUIZ": 48
+  },
+  "CS302": {
+    "ASSIGNMENT": 4,
+    "FINALTERM": 105,
+    "HANDOUT": 61,
+    "MCQFILE": 69,
+    "MIDTERM": 30,
+    "OTHER": 37,
+    "QUIZ": 44
+  },
+  "CS304": {
+    "ASSIGNMENT": 15,
+    "FINALTERM": 105,
+    "HANDOUT": 15,
+    "MCQFILE": 15,
+    "MIDTERM": 37,
+    "OTHER": 30,
+    "QUIZ": 34
+  },
+  "CS310": {
+    "FINALTERM": 5,
+    "HANDOUT": 1,
+    "MIDTERM": 1
+  },
+  "CS311": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 3,
+    "HANDOUT": 5,
+    "MCQFILE": 2,
+    "MIDTERM": 10,
+    "OTHER": 4,
+    "QUIZ": 3
+  },
+  "CS312": {
+    "FINALTERM": 1,
+    "HANDOUT": 2,
+    "MIDTERM": 1
+  },
+  "CS314": {
+    "FINALTERM": 1,
+    "QUIZ": 1
+  },
+  "CS315": {
+    "FINALTERM": 1,
+    "HANDOUT": 2
+  },
+  "CS401": {
+    "ASSIGNMENT": 9,
+    "FINALTERM": 47,
+    "HANDOUT": 66,
+    "MCQFILE": 11,
+    "MIDTERM": 42,
+    "OTHER": 21,
+    "QUIZ": 35
+  },
+  "CS402": {
+    "ASSIGNMENT": 6,
+    "FINALTERM": 58,
+    "HANDOUT": 11,
+    "MCQFILE": 8,
+    "MIDTERM": 30,
+    "OTHER": 10,
+    "QUIZ": 29
+  },
+  "CS403": {
+    "ASSIGNMENT": 3,
+    "FINALTERM": 58,
+    "HANDOUT": 18,
+    "MCQFILE": 19,
+    "MIDTERM": 44,
+    "OTHER": 61,
+    "QUIZ": 25
+  },
+  "CS405": {
+    "FINALTERM": 2,
+    "HANDOUT": 3,
+    "MIDTERM": 2,
+    "OTHER": 4,
+    "QUIZ": 1
+  },
+  "CS407": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 1,
+    "HANDOUT": 2
+  },
+  "CS408": {
+    "ASSIGNMENT": 6,
+    "FINALTERM": 35,
+    "HANDOUT": 37,
+    "MCQFILE": 4,
+    "MIDTERM": 43,
+    "OTHER": 17,
+    "QUIZ": 30
+  },
+  "CS409": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 3,
+    "HANDOUT": 1,
+    "MIDTERM": 1,
+    "OTHER": 6,
+    "QUIZ": 3
+  },
+  "CS410": {
+    "FINALTERM": 6,
+    "HANDOUT": 2,
+    "MCQFILE": 1,
+    "OTHER": 4,
+    "QUIZ": 1
+  },
+  "CS411": {
+    "ASSIGNMENT": 6,
+    "FINALTERM": 35,
+    "HANDOUT": 12,
+    "MCQFILE": 6,
+    "MIDTERM": 36,
+    "OTHER": 11,
+    "QUIZ": 35
+  },
+  "CS420": {
+    "FINALTERM": 1,
+    "HANDOUT": 1,
+    "MIDTERM": 1,
+    "OTHER": 5,
+    "QUIZ": 2
+  },
+  "CS432": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 1,
+    "HANDOUT": 1,
+    "OTHER": 1
+  },
+  "CS435": {
+    "FINALTERM": 2,
+    "OTHER": 4,
+    "QUIZ": 1
+  },
+  "CS501": {
+    "ASSIGNMENT": 6,
+    "FINALTERM": 53,
+    "HANDOUT": 12,
+    "MCQFILE": 2,
+    "MIDTERM": 37,
+    "OTHER": 5,
+    "QUIZ": 25
+  },
+  "CS502": {
+    "ASSIGNMENT": 4,
+    "FINALTERM": 65,
+    "HANDOUT": 15,
+    "MCQFILE": 4,
+    "MIDTERM": 52,
+    "OTHER": 11,
+    "QUIZ": 30
+  },
+  "CS504": {
+    "ASSIGNMENT": 5,
+    "FINALTERM": 59,
+    "HANDOUT": 12,
+    "MCQFILE": 40,
+    "MIDTERM": 47,
+    "OTHER": 13,
+    "QUIZ": 31
+  },
+  "CS505": {
+    "FINALTERM": 2,
+    "HANDOUT": 1,
+    "MCQFILE": 1,
+    "MIDTERM": 1,
+    "OTHER": 1
+  },
+  "CS506": {
+    "ASSIGNMENT": 3,
+    "FINALTERM": 38,
+    "HANDOUT": 12,
+    "MCQFILE": 34,
+    "MIDTERM": 38,
+    "OTHER": 36,
+    "QUIZ": 17
+  },
+  "CS507": {
+    "ASSIGNMENT": 5,
+    "FINALTERM": 17,
+    "HANDOUT": 6,
+    "MCQFILE": 16,
+    "MIDTERM": 31,
+    "OTHER": 11,
+    "QUIZ": 12
+  },
+  "CS508": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 34,
+    "HANDOUT": 10,
+    "MCQFILE": 3,
+    "MIDTERM": 31,
+    "OTHER": 9,
+    "QUIZ": 8
+  },
+  "CS510": {
+    "FINALTERM": 7,
+    "MIDTERM": 6,
+    "OTHER": 4,
+    "QUIZ": 2
+  },
+  "CS511": {
+    "HANDOUT": 1,
+    "MIDTERM": 1
+  },
+  "CS521": {
+    "FINALTERM": 1,
+    "MIDTERM": 1
+  },
+  "CS601": {
+    "ASSIGNMENT": 10,
+    "FINALTERM": 49,
+    "HANDOUT": 60,
+    "MCQFILE": 11,
+    "MIDTERM": 49,
+    "OTHER": 13,
+    "QUIZ": 25
+  },
+  "CS602": {
+    "ASSIGNMENT": 3,
+    "FINALTERM": 45,
+    "HANDOUT": 5,
+    "MCQFILE": 29,
+    "MIDTERM": 37,
+    "OTHER": 10,
+    "QUIZ": 14
+  },
+  "CS603": {
+    "FINALTERM": 6,
+    "HANDOUT": 7,
+    "MCQFILE": 4,
+    "MIDTERM": 12
+  },
+  "CS604": {
+    "ASSIGNMENT": 4,
+    "FINALTERM": 57,
+    "HANDOUT": 8,
+    "MCQFILE": 32,
+    "MIDTERM": 49,
+    "OTHER": 68,
+    "QUIZ": 12
+  },
+  "CS605": {
+    "ASSIGNMENT": 3,
+    "FINALTERM": 46,
+    "HANDOUT": 7,
+    "MCQFILE": 5,
+    "MIDTERM": 31,
+    "OTHER": 6,
+    "QUIZ": 17
+  },
+  "CS606": {
+    "FINALTERM": 21,
+    "HANDOUT": 8,
+    "MCQFILE": 4,
+    "MIDTERM": 31,
+    "OTHER": 6,
+    "QUIZ": 2
+  },
+  "CS607": {
+    "ASSIGNMENT": 2,
+    "FINALTERM": 34,
+    "HANDOUT": 7,
+    "MCQFILE": 107,
+    "MIDTERM": 28,
+    "OTHER": 7,
+    "QUIZ": 17
+  },
+  "CS608": {
+    "FINALTERM": 2,
+    "HANDOUT": 3,
+    "MCQFILE": 1,
+    "OTHER": 2
+  },
+  "CS609": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 24,
+    "HANDOUT": 6,
+    "MCQFILE": 5,
+    "MIDTERM": 27,
+    "OTHER": 10,
+    "QUIZ": 10
+  },
+  "CS610": {
+    "ASSIGNMENT": 5,
+    "FINALTERM": 53,
+    "HANDOUT": 15,
+    "MCQFILE": 8,
+    "MIDTERM": 46,
+    "OTHER": 13,
+    "QUIZ": 12
+  },
+  "CS611": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 2,
+    "HANDOUT": 6,
+    "MCQFILE": 1,
+    "MIDTERM": 1,
+    "OTHER": 5,
+    "QUIZ": 1
+  },
+  "CS614": {
+    "ASSIGNMENT": 2,
+    "FINALTERM": 40,
+    "HANDOUT": 8,
+    "MCQFILE": 6,
+    "MIDTERM": 26,
+    "OTHER": 7,
+    "QUIZ": 22
+  },
+  "CS615": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 31,
+    "HANDOUT": 3,
+    "MCQFILE": 2,
+    "MIDTERM": 17,
+    "OTHER": 3,
+    "QUIZ": 12
+  },
+  "CS619": {
+    "FINALTERM": 2,
+    "HANDOUT": 1,
+    "OTHER": 5
+  },
+  "CS621": {
+    "HANDOUT": 1
+  },
+  "CS625": {
+    "FINALTERM": 2,
+    "HANDOUT": 2,
+    "MCQFILE": 4,
+    "MIDTERM": 5,
+    "OTHER": 3,
+    "QUIZ": 12
+  },
+  "CS627": {
+    "FINALTERM": 1,
+    "MCQFILE": 1
+  },
+  "CS636": {
+    "FINALTERM": 1,
+    "MIDTERM": 1
+  },
+  "CS708": {
+    "FINALTERM": 1
+  },
+  "CS713": {
+    "FINALTERM": 1
+  },
+  "CS718": {
+    "FINALTERM": 1
+  },
+  "DSTA630": {
+    "MCQFILE": 1
+  },
+  "ECE101": {
+    "HANDOUT": 1
+  },
+  "ECO401": {
+    "ASSIGNMENT": 9,
+    "FINALTERM": 48,
+    "HANDOUT": 15,
+    "MCQFILE": 41,
+    "MIDTERM": 35,
+    "OTHER": 14,
+    "QUIZ": 13
+  },
+  "ECO402": {
+    "ASSIGNMENT": 8,
+    "FINALTERM": 24,
+    "HANDOUT": 3,
+    "MCQFILE": 5,
+    "MIDTERM": 19,
+    "OTHER": 8,
+    "QUIZ": 4
+  },
+  "ECO403": {
+    "ASSIGNMENT": 4,
+    "FINALTERM": 13,
+    "HANDOUT": 4,
+    "MCQFILE": 32,
+    "MIDTERM": 13,
+    "OTHER": 2
+  },
+  "ECO404": {
+    "FINALTERM": 3,
+    "HANDOUT": 1,
+    "MIDTERM": 1
+  },
+  "ECO406": {
+    "FINALTERM": 1,
+    "HANDOUT": 1,
+    "MIDTERM": 2
+  },
+  "ECO501": {
+    "FINALTERM": 1,
+    "HANDOUT": 1,
+    "MIDTERM": 2
+  },
+  "ECO601": {
+    "ASSIGNMENT": 2,
+    "FINALTERM": 1,
+    "HANDOUT": 1,
+    "OTHER": 1
+  },
+  "ECO603": {
+    "HANDOUT": 1
+  },
+  "ECO606": {
+    "FINALTERM": 1,
+    "HANDOUT": 4,
+    "MIDTERM": 1,
+    "OTHER": 1,
+    "QUIZ": 3
+  },
+  "ECO607": {
+    "FINALTERM": 1,
+    "HANDOUT": 1,
+    "OTHER": 2,
+    "QUIZ": 1
+  },
+  "ECO610": {
+    "ASSIGNMENT": 2,
+    "FINALTERM": 2,
+    "MIDTERM": 1,
+    "OTHER": 1
+  },
+  "EDU101": {
+    "ASSIGNMENT": 3,
+    "FINALTERM": 30,
+    "HANDOUT": 13,
+    "MCQFILE": 10,
+    "MIDTERM": 22,
+    "OTHER": 22,
+    "QUIZ": 28
+  },
+  "EDU201": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 6,
+    "HANDOUT": 7,
+    "MCQFILE": 2,
+    "MIDTERM": 6,
+    "OTHER": 1,
+    "QUIZ": 15
+  },
+  "EDU205": {
+    "FINALTERM": 1,
+    "HANDOUT": 1
+  },
+  "EDU301": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 20,
+    "HANDOUT": 56,
+    "MCQFILE": 9,
+    "MIDTERM": 27,
+    "OTHER": 22,
+    "QUIZ": 22
+  },
+  "EDU302": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 5,
+    "HANDOUT": 5,
+    "MCQFILE": 2,
+    "MIDTERM": 10,
+    "OTHER": 6,
+    "QUIZ": 13
+  },
+  "EDU303": {
+    "FINALTERM": 8,
+    "HANDOUT": 2,
+    "MCQFILE": 6,
+    "MIDTERM": 2,
+    "OTHER": 1,
+    "QUIZ": 5
+  },
+  "EDU304": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 3,
+    "HANDOUT": 6,
+    "MIDTERM": 3,
+    "OTHER": 5,
+    "QUIZ": 12
+  },
+  "EDU305": {
+    "FINALTERM": 20,
+    "HANDOUT": 11,
+    "MCQFILE": 5,
+    "MIDTERM": 4,
+    "OTHER": 17,
+    "QUIZ": 40
+  },
+  "EDU306": {
+    "HANDOUT": 1
+  },
+  "EDU401": {
+    "ASSIGNMENT": 2,
+    "FINALTERM": 33,
+    "HANDOUT": 12,
+    "MCQFILE": 5,
+    "MIDTERM": 16,
+    "OTHER": 28,
+    "QUIZ": 52
+  },
+  "EDU402": {
+    "FINALTERM": 10,
+    "HANDOUT": 8,
+    "MCQFILE": 8,
+    "MIDTERM": 19,
+    "OTHER": 10,
+    "QUIZ": 24
+  },
+  "EDU403": {
+    "FINALTERM": 20,
+    "HANDOUT": 15,
+    "MCQFILE": 3,
+    "MIDTERM": 11,
+    "OTHER": 15,
+    "QUIZ": 27
+  },
+  "EDU404": {
+    "FINALTERM": 1,
+    "HANDOUT": 3
+  },
+  "EDU405": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 1,
+    "HANDOUT": 4,
+    "MIDTERM": 2,
+    "OTHER": 2,
+    "QUIZ": 2
+  },
+  "EDU406": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 31,
+    "HANDOUT": 17,
+    "MCQFILE": 9,
+    "MIDTERM": 28,
+    "OTHER": 31,
+    "QUIZ": 61
+  },
+  "EDU410": {
+    "FINALTERM": 21,
+    "HANDOUT": 28,
+    "MCQFILE": 4,
+    "MIDTERM": 12,
+    "OTHER": 15,
+    "QUIZ": 35
+  },
+  "EDU411": {
+    "FINALTERM": 2,
+    "HANDOUT": 1,
+    "OTHER": 4
+  },
+  "EDU430": {
+    "FINALTERM": 14,
+    "HANDOUT": 4,
+    "MCQFILE": 5,
+    "MIDTERM": 18,
+    "OTHER": 16,
+    "QUIZ": 20
+  },
+  "EDU431": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 8,
+    "HANDOUT": 6,
+    "MCQFILE": 6,
+    "MIDTERM": 11,
+    "OTHER": 6,
+    "QUIZ": 13
+  },
+  "EDU433": {
+    "FINALTERM": 8,
+    "HANDOUT": 5,
+    "MCQFILE": 5,
+    "MIDTERM": 13,
+    "OTHER": 12,
+    "QUIZ": 11
+  },
+  "EDU501": {
+    "FINALTERM": 16,
+    "HANDOUT": 11,
+    "MCQFILE": 1,
+    "MIDTERM": 16,
+    "OTHER": 16,
+    "QUIZ": 27
+  },
+  "EDU505": {
+    "FINALTERM": 6,
+    "HANDOUT": 6,
+    "MCQFILE": 3,
+    "MIDTERM": 2,
+    "OTHER": 6,
+    "QUIZ": 12
+  },
+  "EDU510": {
+    "FINALTERM": 1,
+    "HANDOUT": 2
+  },
+  "EDU512": {
+    "FINALTERM": 1,
+    "HANDOUT": 3,
+    "OTHER": 2,
+    "QUIZ": 2
+  },
+  "EDU514": {
+    "QUIZ": 2
+  },
+  "EDU515": {
+    "HANDOUT": 1,
+    "QUIZ": 2
+  },
+  "EDU516": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 16,
+    "HANDOUT": 10,
+    "MCQFILE": 9,
+    "MIDTERM": 12,
+    "OTHER": 18,
+    "QUIZ": 30
+  },
+  "EDU601": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 11,
+    "HANDOUT": 6,
+    "MCQFILE": 6,
+    "MIDTERM": 10,
+    "OTHER": 10,
+    "QUIZ": 16
+  },
+  "EDU602": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 7,
+    "HANDOUT": 5,
+    "MCQFILE": 3,
+    "MIDTERM": 18,
+    "OTHER": 8,
+    "QUIZ": 13
+  },
+  "EDU604": {
+    "FINALTERM": 1,
+    "HANDOUT": 4,
+    "MIDTERM": 1,
+    "OTHER": 2,
+    "QUIZ": 6
+  },
+  "EDU630": {
+    "FINALTERM": 1,
+    "OTHER": 2
+  },
+  "EDU654": {
+    "FINALTERM": 4,
+    "HANDOUT": 2,
+    "MCQFILE": 3,
+    "MIDTERM": 7,
+    "OTHER": 7,
+    "QUIZ": 9
+  },
+  "EDU702": {
+    "FINALTERM": 1,
+    "HANDOUT": 1
+  },
+  "EDU705": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 4,
+    "HANDOUT": 8,
+    "MCQFILE": 3,
+    "MIDTERM": 1,
+    "OTHER": 3,
+    "QUIZ": 13
+  },
+  "EDUA305": {
+    "HANDOUT": 1
+  },
+  "EDUA403": {
+    "HANDOUT": 1
+  },
+  "EDUA405": {
+    "HANDOUT": 1
+  },
+  "EDUA516": {
+    "HANDOUT": 1
+  },
+  "EDUA630": {
+    "OTHER": 10
+  },
+  "EFIN623": {
+    "OTHER": 1
+  },
+  "EMG525": {
+    "OTHER": 11
+  },
+  "ENG001": {
+    "FINALTERM": 19,
+    "HANDOUT": 5,
+    "MCQFILE": 5,
+    "MIDTERM": 17,
+    "OTHER": 6,
+    "QUIZ": 4
+  },
+  "ENG101": {
+    "FINALTERM": 18,
+    "HANDOUT": 12,
+    "MCQFILE": 6,
+    "MIDTERM": 22,
+    "OTHER": 7,
+    "QUIZ": 9
+  },
+  "ENG201": {
+    "FINALTERM": 36,
+    "HANDOUT": 13,
+    "MCQFILE": 10,
+    "MIDTERM": 15,
+    "OTHER": 16,
+    "QUIZ": 29
+  },
+  "ENG301": {
+    "FINALTERM": 31,
+    "HANDOUT": 4,
+    "MCQFILE": 4,
+    "MIDTERM": 7,
+    "OTHER": 10,
+    "QUIZ": 11
+  },
+  "ENG501": {
+    "ASSIGNMENT": 3,
+    "FINALTERM": 27,
+    "HANDOUT": 11,
+    "MCQFILE": 4,
+    "MIDTERM": 22,
+    "OTHER": 29,
+    "QUIZ": 28
+  },
+  "ENG502": {
+    "ASSIGNMENT": 5,
+    "FINALTERM": 32,
+    "HANDOUT": 8,
+    "MCQFILE": 7,
+    "MIDTERM": 20,
+    "OTHER": 27,
+    "QUIZ": 22
+  },
+  "ENG503": {
+    "ASSIGNMENT": 4,
+    "FINALTERM": 28,
+    "HANDOUT": 6,
+    "MCQFILE": 6,
+    "MIDTERM": 15,
+    "OTHER": 19,
+    "QUIZ": 49
+  },
+  "ENG504": {
+    "ASSIGNMENT": 6,
+    "FINALTERM": 34,
+    "HANDOUT": 13,
+    "MCQFILE": 10,
+    "MIDTERM": 16,
+    "OTHER": 12,
+    "QUIZ": 62
+  },
+  "ENG505": {
+    "FINALTERM": 23,
+    "HANDOUT": 4,
+    "MCQFILE": 3,
+    "MIDTERM": 19,
+    "OTHER": 20,
+    "QUIZ": 35
+  },
+  "ENG506": {
+    "ASSIGNMENT": 4,
+    "FINALTERM": 24,
+    "HANDOUT": 10,
+    "MCQFILE": 4,
+    "MIDTERM": 23,
+    "OTHER": 16,
+    "QUIZ": 36
+  },
+  "ENG507": {
+    "FINALTERM": 24,
+    "HANDOUT": 12,
+    "MCQFILE": 4,
+    "MIDTERM": 10,
+    "OTHER": 15,
+    "QUIZ": 31
+  },
+  "ENG508": {
+    "ASSIGNMENT": 4,
+    "FINALTERM": 34,
+    "HANDOUT": 16,
+    "MCQFILE": 9,
+    "MIDTERM": 11,
+    "OTHER": 13,
+    "QUIZ": 69
+  },
+  "ENG509": {
+    "ASSIGNMENT": 4,
+    "FINALTERM": 34,
+    "HANDOUT": 6,
+    "MCQFILE": 5,
+    "MIDTERM": 5,
+    "OTHER": 16,
+    "QUIZ": 52
+  },
+  "ENG510": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 22,
+    "HANDOUT": 9,
+    "MCQFILE": 6,
+    "MIDTERM": 8,
+    "OTHER": 18,
+    "QUIZ": 50
+  },
+  "ENG511": {
+    "ASSIGNMENT": 3,
+    "FINALTERM": 34,
+    "HANDOUT": 13,
+    "MCQFILE": 7,
+    "MIDTERM": 12,
+    "OTHER": 18,
+    "QUIZ": 41
+  },
+  "ENG512": {
+    "ASSIGNMENT": 4,
+    "FINALTERM": 34,
+    "HANDOUT": 10,
+    "MCQFILE": 10,
+    "MIDTERM": 8,
+    "OTHER": 24,
+    "QUIZ": 51
+  },
+  "ENG513": {
+    "ASSIGNMENT": 5,
+    "FINALTERM": 27,
+    "HANDOUT": 16,
+    "MCQFILE": 2,
+    "MIDTERM": 8,
+    "OTHER": 17,
+    "QUIZ": 58
+  },
+  "ENG514": {
+    "ASSIGNMENT": 4,
+    "FINALTERM": 23,
+    "HANDOUT": 9,
+    "MCQFILE": 5,
+    "MIDTERM": 9,
+    "OTHER": 7,
+    "QUIZ": 35
+  },
+  "ENG515": {
+    "ASSIGNMENT": 4,
+    "FINALTERM": 22,
+    "HANDOUT": 15,
+    "MCQFILE": 3,
+    "MIDTERM": 10,
+    "OTHER": 11,
+    "QUIZ": 52
+  },
+  "ENG516": {
+    "ASSIGNMENT": 2,
+    "FINALTERM": 24,
+    "HANDOUT": 16,
+    "MCQFILE": 8,
+    "MIDTERM": 12,
+    "OTHER": 10,
+    "QUIZ": 72
+  },
+  "ENG517": {
+    "ASSIGNMENT": 5,
+    "FINALTERM": 20,
+    "HANDOUT": 10,
+    "MCQFILE": 3,
+    "MIDTERM": 10,
+    "OTHER": 11,
+    "QUIZ": 60
+  },
+  "ENG518": {
+    "ASSIGNMENT": 2,
+    "FINALTERM": 29,
+    "HANDOUT": 9,
+    "MCQFILE": 4,
+    "MIDTERM": 9,
+    "OTHER": 14,
+    "QUIZ": 56
+  },
+  "ENG519": {
+    "ASSIGNMENT": 3,
+    "FINALTERM": 36,
+    "HANDOUT": 14,
+    "MCQFILE": 8,
+    "MIDTERM": 8,
+    "OTHER": 17,
+    "QUIZ": 39
+  },
+  "ENG520": {
+    "ASSIGNMENT": 3,
+    "FINALTERM": 23,
+    "HANDOUT": 9,
+    "MCQFILE": 9,
+    "MIDTERM": 8,
+    "OTHER": 26,
+    "QUIZ": 35
+  },
+  "ENG521": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 7,
+    "HANDOUT": 3,
+    "MCQFILE": 4,
+    "OTHER": 9,
+    "QUIZ": 3
+  },
+  "ENG522": {
+    "ASSIGNMENT": 5,
+    "FINALTERM": 28,
+    "HANDOUT": 13,
+    "MCQFILE": 8,
+    "MIDTERM": 11,
+    "OTHER": 17,
+    "QUIZ": 50
+  },
+  "ENG523": {
+    "ASSIGNMENT": 4,
+    "FINALTERM": 20,
+    "HANDOUT": 11,
+    "MCQFILE": 7,
+    "MIDTERM": 16,
+    "OTHER": 21,
+    "QUIZ": 67
+  },
+  "ENG524": {
+    "ASSIGNMENT": 4,
+    "FINALTERM": 26,
+    "HANDOUT": 11,
+    "MCQFILE": 5,
+    "MIDTERM": 14,
+    "OTHER": 17,
+    "QUIZ": 23
+  },
+  "ENG525": {
+    "ASSIGNMENT": 2,
+    "OTHER": 12
+  },
+  "ENG526": {
+    "FINALTERM": 2,
+    "HANDOUT": 1,
+    "MCQFILE": 1,
+    "OTHER": 9
+  },
+  "ENG527": {
+    "FINALTERM": 1,
+    "HANDOUT": 2,
+    "MIDTERM": 2,
+    "OTHER": 2
+  },
+  "ENG528": {
+    "FINALTERM": 2,
+    "HANDOUT": 1,
+    "MCQFILE": 1,
+    "OTHER": 11
+  },
+  "ENG529": {
+    "ASSIGNMENT": 4,
+    "FINALTERM": 23,
+    "HANDOUT": 10,
+    "MCQFILE": 12,
+    "MIDTERM": 11,
+    "OTHER": 14,
+    "QUIZ": 25
+  },
+  "ETH100": {
+    "FINALTERM": 1,
+    "HANDOUT": 2,
+    "OTHER": 1
+  },
+  "ETH201": {
+    "OTHER": 2
+  },
+  "FENG301": {
+    "OTHER": 1
+  },
+  "FIN611": {
+    "FINALTERM": 1,
+    "HANDOUT": 2,
+    "MCQFILE": 1,
+    "MIDTERM": 1,
+    "OTHER": 1
+  },
+  "FIN621": {
+    "FINALTERM": 2,
+    "HANDOUT": 1,
+    "MCQFILE": 3,
+    "MIDTERM": 1,
+    "OTHER": 1,
+    "QUIZ": 1
+  },
+  "FIN622": {
+    "FINALTERM": 4,
+    "HANDOUT": 2,
+    "MCQFILE": 1,
+    "OTHER": 2
+  },
+  "FIN623": {
+    "FINALTERM": 9,
+    "HANDOUT": 1,
+    "MCQFILE": 4,
+    "MIDTERM": 2,
+    "OTHER": 4
+  },
+  "FIN624": {
+    "FINALTERM": 3,
+    "OTHER": 2,
+    "QUIZ": 1
+  },
+  "FIN625": {
+    "FINALTERM": 1,
+    "HANDOUT": 2,
+    "QUIZ": 2
+  },
+  "FIN630": {
+    "FINALTERM": 9,
+    "HANDOUT": 3,
+    "MCQFILE": 1,
+    "MIDTERM": 2,
+    "QUIZ": 1
+  },
+  "FIN722": {
+    "FINALTERM": 1,
+    "OTHER": 5
+  },
+  "GENERAL": {
+    "FINALTERM": 39,
+    "HANDOUT": 23,
+    "MCQFILE": 8,
+    "MIDTERM": 14,
+    "OTHER": 233,
+    "QUIZ": 26
+  },
+  "GSC101": {
+    "FINALTERM": 6,
+    "HANDOUT": 3,
+    "MCQFILE": 3,
+    "MIDTERM": 7,
+    "OTHER": 1,
+    "QUIZ": 4
+  },
+  "HRM613": {
+    "FINALTERM": 1,
+    "HANDOUT": 1
+  },
+  "HRM617": {
+    "FINALTERM": 1,
+    "MIDTERM": 1,
+    "OTHER": 1
+  },
+  "HRM624": {
+    "FINALTERM": 1,
+    "HANDOUT": 1,
+    "MIDTERM": 1
+  },
+  "HRM627": {
+    "FINALTERM": 1,
+    "HANDOUT": 2,
+    "MIDTERM": 2
+  },
+  "ISL201": {
+    "ASSIGNMENT": 2,
+    "FINALTERM": 23,
+    "HANDOUT": 11,
+    "MCQFILE": 10,
+    "MIDTERM": 19,
+    "OTHER": 8,
+    "QUIZ": 8
+  },
+  "ISL202": {
+    "FINALTERM": 28,
+    "HANDOUT": 17,
+    "MCQFILE": 9,
+    "MIDTERM": 12,
+    "OTHER": 17,
+    "QUIZ": 22
+  },
+  "IT430": {
+    "ASSIGNMENT": 2,
+    "FINALTERM": 21,
+    "HANDOUT": 31,
+    "MCQFILE": 1,
+    "MIDTERM": 6,
+    "OTHER": 2,
+    "QUIZ": 1
+  },
+  "IT601": {
+    "FINALTERM": 2,
+    "MIDTERM": 1,
+    "OTHER": 1
+  },
+  "IT602": {
+    "FINALTERM": 1,
+    "MCQFILE": 1
+  },
+  "ITU430": {
+    "FINALTERM": 3
+  },
+  "MB501": {
+    "FINALTERM": 1,
+    "MCQFILE": 1,
+    "MIDTERM": 2,
+    "OTHER": 1
+  },
+  "MB502": {
+    "MCQFILE": 1
+  },
+  "MB504": {
+    "HANDOUT": 2
+  },
+  "MCD401": {
+    "FINALTERM": 1,
+    "HANDOUT": 3,
+    "MCQFILE": 1
+  },
+  "MCD403": {
+    "FINALTERM": 2,
+    "HANDOUT": 1,
+    "MCQFILE": 3,
+    "OTHER": 27,
+    "QUIZ": 1
+  },
+  "MCM000": {
+    "FINALTERM": 1,
+    "MIDTERM": 1,
+    "QUIZ": 2
+  },
+  "MCM101": {
+    "ASSIGNMENT": 3,
+    "FINALTERM": 18,
+    "HANDOUT": 4,
+    "MCQFILE": 64,
+    "MIDTERM": 15,
+    "OTHER": 11,
+    "QUIZ": 9
+  },
+  "MCM301": {
+    "ASSIGNMENT": 4,
+    "FINALTERM": 55,
+    "HANDOUT": 4,
+    "MCQFILE": 84,
+    "MIDTERM": 42,
+    "OTHER": 7,
+    "QUIZ": 10
+  },
+  "MCM304": {
+    "FINALTERM": 12,
+    "HANDOUT": 3,
+    "MCQFILE": 2,
+    "MIDTERM": 3,
+    "OTHER": 71,
+    "QUIZ": 3
+  },
+  "MCM310": {
+    "FINALTERM": 6,
+    "HANDOUT": 3,
+    "MIDTERM": 1,
+    "OTHER": 4,
+    "QUIZ": 6
+  },
+  "MCM311": {
+    "FINALTERM": 1,
+    "HANDOUT": 2,
+    "MIDTERM": 2,
+    "OTHER": 1
+  },
+  "MCM401": {
+    "FINALTERM": 7,
+    "HANDOUT": 3,
+    "MCQFILE": 2,
+    "MIDTERM": 3,
+    "OTHER": 5,
+    "QUIZ": 3
+  },
+  "MCM404": {
+    "FINALTERM": 1,
+    "HANDOUT": 1,
+    "MIDTERM": 1
+  },
+  "MCM411": {
+    "FINALTERM": 1,
+    "HANDOUT": 1,
+    "MIDTERM": 2
+  },
+  "MCM431": {
+    "FINALTERM": 3,
+    "HANDOUT": 1,
+    "OTHER": 1
+  },
+  "MCM501": {
+    "FINALTERM": 1,
+    "HANDOUT": 1,
+    "MIDTERM": 1,
+    "QUIZ": 2
+  },
+  "MCM511": {
+    "FINALTERM": 2,
+    "HANDOUT": 2,
+    "MIDTERM": 2,
+    "OTHER": 3
+  },
+  "MCM514": {
+    "FINALTERM": 2,
+    "MIDTERM": 1,
+    "OTHER": 1
+  },
+  "MCM517": {
+    "FINALTERM": 1,
+    "HANDOUT": 2,
+    "MCQFILE": 2,
+    "OTHER": 1
+  },
+  "MCM520": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 3,
+    "HANDOUT": 1,
+    "MIDTERM": 2,
+    "OTHER": 1,
+    "QUIZ": 2
+  },
+  "MCM531": {
+    "FINALTERM": 2,
+    "MIDTERM": 2,
+    "OTHER": 1
+  },
+  "MCM601": {
+    "FINALTERM": 3
+  },
+  "MCM604": {
+    "FINALTERM": 3,
+    "HANDOUT": 1,
+    "QUIZ": 1
+  },
+  "MCM610": {
+    "FINALTERM": 2,
+    "HANDOUT": 1,
+    "MIDTERM": 3,
+    "QUIZ": 5
+  },
+  "MCMP310": {
+    "QUIZ": 1
+  },
+  "MEDU402": {
+    "MIDTERM": 1
+  },
+  "MEDU406": {
+    "MIDTERM": 1
+  },
+  "MEDU430": {
+    "MIDTERM": 1
+  },
+  "MEDU601": {
+    "MIDTERM": 1
+  },
+  "MGMT614": {
+    "FINALTERM": 1,
+    "HANDOUT": 1,
+    "OTHER": 1
+  },
+  "MGMT615": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 2,
+    "MCQFILE": 1,
+    "OTHER": 1,
+    "QUIZ": 2
+  },
+  "MGMT617": {
+    "QUIZ": 1
+  },
+  "MGMT622": {
+    "FINALTERM": 2
+  },
+  "MGMT623": {
+    "FINALTERM": 2,
+    "HANDOUT": 3,
+    "MCQFILE": 2,
+    "MIDTERM": 8,
+    "OTHER": 5,
+    "QUIZ": 5
+  },
+  "MGMT625": {
+    "FINALTERM": 1,
+    "MCQFILE": 1
+  },
+  "MGMT627": {
+    "FINALTERM": 3,
+    "HANDOUT": 1,
+    "MIDTERM": 2,
+    "OTHER": 1
+  },
+  "MGMT628": {
+    "FINALTERM": 1,
+    "MIDTERM": 1,
+    "OTHER": 1
+  },
+  "MGMT630": {
+    "FINALTERM": 1,
+    "MIDTERM": 1,
+    "OTHER": 2
+  },
+  "MGMT631": {
+    "FINALTERM": 1,
+    "QUIZ": 3
+  },
+  "MGT101": {
+    "FINALTERM": 4,
+    "HANDOUT": 1,
+    "QUIZ": 13
+  },
+  "MGT111": {
+    "FINALTERM": 1,
+    "HANDOUT": 1
+  },
+  "MGT211": {
+    "FINALTERM": 27,
+    "HANDOUT": 8,
+    "MCQFILE": 4,
+    "MIDTERM": 6,
+    "OTHER": 11,
+    "QUIZ": 20
+  },
+  "MGT301": {
+    "FINALTERM": 26,
+    "HANDOUT": 50,
+    "MCQFILE": 5,
+    "MIDTERM": 5,
+    "OTHER": 6,
+    "QUIZ": 20
+  },
+  "MGT402": {
+    "FINALTERM": 6
+  },
+  "MGT411": {
+    "FINALTERM": 8
+  },
+  "MGT501": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 37,
+    "HANDOUT": 6,
+    "MCQFILE": 13,
+    "MIDTERM": 6,
+    "OTHER": 13,
+    "QUIZ": 16
+  },
+  "MGT502": {
+    "FINALTERM": 8,
+    "HANDOUT": 3,
+    "MCQFILE": 8,
+    "MIDTERM": 20,
+    "OTHER": 13,
+    "QUIZ": 12
+  },
+  "MGT503": {
+    "FINALTERM": 23,
+    "HANDOUT": 3,
+    "MCQFILE": 2,
+    "MIDTERM": 5,
+    "OTHER": 51,
+    "QUIZ": 10
+  },
+  "MGT510": {
+    "FINALTERM": 2,
+    "HANDOUT": 2,
+    "MCQFILE": 2,
+    "MIDTERM": 1,
+    "OTHER": 2,
+    "QUIZ": 6
+  },
+  "MGT602": {
+    "FINALTERM": 6,
+    "MCQFILE": 2,
+    "MIDTERM": 7,
+    "OTHER": 1,
+    "QUIZ": 4
+  },
+  "MGT604": {
+    "FINALTERM": 1
+  },
+  "MGT610": {
+    "FINALTERM": 12,
+    "QUIZ": 1
+  },
+  "MGT611": {
+    "FINALTERM": 7
+  },
+  "MGTE630": {
+    "FINALTERM": 2,
+    "HANDOUT": 1,
+    "OTHER": 2,
+    "QUIZ": 3
+  },
+  "MIC501": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 5,
+    "HANDOUT": 3,
+    "MCQFILE": 1,
+    "MIDTERM": 3,
+    "OTHER": 4,
+    "QUIZ": 9
+  },
+  "MKT501": {
+    "FINALTERM": 7,
+    "MCQFILE": 2,
+    "MIDTERM": 4
+  },
+  "MKT530": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 1,
+    "MCQFILE": 1
+  },
+  "MKT610": {
+    "FINALTERM": 6,
+    "OTHER": 1
+  },
+  "MKT621": {
+    "FINALTERM": 5
+  },
+  "MKT630": {
+    "FINALTERM": 1,
+    "MIDTERM": 1
+  },
+  "MTH001": {
+    "FINALTERM": 8,
+    "MIDTERM": 7,
+    "OTHER": 3
+  },
+  "MTH100": {
+    "FINALTERM": 10,
+    "HANDOUT": 4,
+    "MCQFILE": 2,
+    "MIDTERM": 1,
+    "QUIZ": 4
+  },
+  "MTH101": {
+    "FINALTERM": 11,
+    "HANDOUT": 36,
+    "MCQFILE": 1,
+    "MIDTERM": 5,
+    "OTHER": 3,
+    "QUIZ": 11
+  },
+  "MTH104": {
+    "FINALTERM": 3,
+    "HANDOUT": 1,
+    "OTHER": 3,
+    "QUIZ": 8
+  },
+  "MTH202": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 20,
+    "HANDOUT": 1,
+    "MCQFILE": 2,
+    "MIDTERM": 5,
+    "OTHER": 6,
+    "QUIZ": 13
+  },
+  "MTH301": {
+    "FINALTERM": 17,
+    "HANDOUT": 5,
+    "MCQFILE": 7,
+    "MIDTERM": 5,
+    "OTHER": 2,
+    "QUIZ": 3
+  },
+  "MTH401": {
+    "FINALTERM": 9,
+    "HANDOUT": 1,
+    "MCQFILE": 6,
+    "MIDTERM": 5,
+    "OTHER": 13,
+    "QUIZ": 16
+  },
+  "MTH501": {
+    "FINALTERM": 21,
+    "HANDOUT": 4,
+    "MCQFILE": 2,
+    "MIDTERM": 12,
+    "OTHER": 2,
+    "QUIZ": 10
+  },
+  "MTH601": {
+    "QUIZ": 11
+  },
+  "MTH603": {
+    "FINALTERM": 16,
+    "HANDOUT": 3,
+    "MCQFILE": 4,
+    "MIDTERM": 14,
+    "OTHER": 5,
+    "QUIZ": 14
+  },
+  "MTH622": {
+    "MCQFILE": 1,
+    "MIDTERM": 1,
+    "OTHER": 1,
+    "QUIZ": 3
+  },
+  "MTH631": {
+    "OTHER": 1
+  },
+  "MTH632": {
+    "OTHER": 2
+  },
+  "MTH634": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 17,
+    "HANDOUT": 2,
+    "MCQFILE": 3,
+    "MIDTERM": 2,
+    "OTHER": 4,
+    "QUIZ": 3
+  },
+  "MTH641": {
+    "MCQFILE": 1
+  },
+  "MTH644": {
+    "FINALTERM": 6,
+    "HANDOUT": 1,
+    "MIDTERM": 5,
+    "OTHER": 3,
+    "QUIZ": 1
+  },
+  "MTH645": {
+    "FINALTERM": 8,
+    "HANDOUT": 1,
+    "MIDTERM": 1,
+    "OTHER": 3,
+    "QUIZ": 5
+  },
+  "MTH646": {
+    "FINALTERM": 3,
+    "HANDOUT": 5,
+    "MCQFILE": 1,
+    "MIDTERM": 4,
+    "OTHER": 7,
+    "QUIZ": 3
+  },
+  "MTH647": {
+    "FINALTERM": 7,
+    "HANDOUT": 2,
+    "MCQFILE": 1,
+    "MIDTERM": 4,
+    "OTHER": 4,
+    "QUIZ": 2
+  },
+  "NTBT301": {
+    "MCQFILE": 2
+  },
+  "PAK301": {
+    "FINALTERM": 27,
+    "HANDOUT": 8,
+    "MCQFILE": 20,
+    "MIDTERM": 16,
+    "OTHER": 14,
+    "QUIZ": 7
+  },
+  "PAK302": {
+    "FINALTERM": 1,
+    "OTHER": 1
+  },
+  "PAK522": {
+    "HANDOUT": 1,
+    "QUIZ": 2
+  },
+  "PHY000": {
+    "FINALTERM": 2,
+    "HANDOUT": 1,
+    "MCQFILE": 1,
+    "OTHER": 4
+  },
+  "PHY101": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 62,
+    "HANDOUT": 17,
+    "MCQFILE": 6,
+    "MIDTERM": 10,
+    "OTHER": 6,
+    "QUIZ": 11
+  },
+  "PHY301": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 32,
+    "HANDOUT": 1,
+    "MCQFILE": 8,
+    "MIDTERM": 13,
+    "OTHER": 10
+  },
+  "PSY101": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 32,
+    "HANDOUT": 10,
+    "MCQFILE": 7,
+    "MIDTERM": 8,
+    "OTHER": 15,
+    "QUIZ": 24
+  },
+  "PSY401": {
+    "FINALTERM": 2,
+    "QUIZ": 3
+  },
+  "PSY402": {
+    "FINALTERM": 2,
+    "OTHER": 1,
+    "QUIZ": 1
+  },
+  "PSY403": {
+    "FINALTERM": 9,
+    "HANDOUT": 3,
+    "MCQFILE": 2,
+    "MIDTERM": 4,
+    "OTHER": 9,
+    "QUIZ": 15
+  },
+  "PSY404": {
+    "FINALTERM": 6,
+    "HANDOUT": 1,
+    "MCQFILE": 1,
+    "OTHER": 1,
+    "QUIZ": 9
+  },
+  "PSY405": {
+    "FINALTERM": 4,
+    "OTHER": 1,
+    "QUIZ": 1
+  },
+  "PSY406": {
+    "FINALTERM": 12,
+    "HANDOUT": 5,
+    "MCQFILE": 1,
+    "OTHER": 5,
+    "QUIZ": 14
+  },
+  "PSY407": {
+    "FINALTERM": 2,
+    "QUIZ": 2
+  },
+  "PSY408": {
+    "FINALTERM": 1,
+    "QUIZ": 1
+  },
+  "PSY502": {
+    "FINALTERM": 2,
+    "HANDOUT": 2,
+    "MCQFILE": 1,
+    "OTHER": 1,
+    "QUIZ": 2
+  },
+  "PSY504": {
+    "FINALTERM": 5,
+    "HANDOUT": 3,
+    "MIDTERM": 6,
+    "OTHER": 4,
+    "QUIZ": 12
+  },
+  "PSY505": {
+    "FINALTERM": 1,
+    "HANDOUT": 1,
+    "OTHER": 1,
+    "QUIZ": 1
+  },
+  "PSY510": {
+    "FINALTERM": 1,
+    "HANDOUT": 1,
+    "QUIZ": 2
+  },
+  "PSY511": {
+    "FINALTERM": 2,
+    "HANDOUT": 3,
+    "OTHER": 2,
+    "QUIZ": 6
+  },
+  "PSY512": {
+    "FINALTERM": 2,
+    "QUIZ": 1
+  },
+  "PSY513": {
+    "FINALTERM": 1,
+    "QUIZ": 1
+  },
+  "PSY515": {
+    "FINALTERM": 1,
+    "QUIZ": 1
+  },
+  "PSY516": {
+    "FINALTERM": 2,
+    "QUIZ": 1
+  },
+  "PSY610": {
+    "FINALTERM": 2,
+    "QUIZ": 1
+  },
+  "PSY611": {
+    "FINALTERM": 1,
+    "OTHER": 1,
+    "QUIZ": 2
+  },
+  "PSY631": {
+    "FINALTERM": 1,
+    "QUIZ": 4
+  },
+  "PSY632": {
+    "QUIZ": 1
+  },
+  "PSYP631": {
+    "FINALTERM": 1,
+    "OTHER": 1
+  },
+  "SOC101": {
+    "ASSIGNMENT": 3,
+    "FINALTERM": 57,
+    "HANDOUT": 25,
+    "MCQFILE": 8,
+    "MIDTERM": 12,
+    "OTHER": 22,
+    "QUIZ": 29
+  },
+  "SOC201": {
+    "FINALTERM": 2,
+    "OTHER": 2,
+    "QUIZ": 1
+  },
+  "SOC301": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 3,
+    "HANDOUT": 5,
+    "MCQFILE": 2,
+    "MIDTERM": 1,
+    "OTHER": 8,
+    "QUIZ": 5
+  },
+  "SOC302": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 2,
+    "HANDOUT": 1,
+    "MIDTERM": 2,
+    "OTHER": 1
+  },
+  "SOC401": {
+    "ASSIGNMENT": 2,
+    "FINALTERM": 18,
+    "HANDOUT": 18,
+    "MCQFILE": 4,
+    "MIDTERM": 11,
+    "OTHER": 23,
+    "QUIZ": 27
+  },
+  "SOC402": {
+    "FINALTERM": 1,
+    "HANDOUT": 1,
+    "MIDTERM": 1
+  },
+  "SOC403": {
+    "FINALTERM": 1,
+    "MIDTERM": 1,
+    "QUIZ": 1
+  },
+  "SOC404": {
+    "FINALTERM": 6,
+    "HANDOUT": 2,
+    "MIDTERM": 3,
+    "OTHER": 5
+  },
+  "SOC601": {
+    "FINALTERM": 2,
+    "HANDOUT": 1,
+    "MIDTERM": 1
+  },
+  "SOC602": {
+    "FINALTERM": 1,
+    "HANDOUT": 1
+  },
+  "SOC605": {
+    "FINALTERM": 1,
+    "HANDOUT": 1
+  },
+  "SOC608": {
+    "FINALTERM": 1,
+    "HANDOUT": 1
+  },
+  "SOC609": {
+    "FINALTERM": 1,
+    "HANDOUT": 1,
+    "MCQFILE": 1,
+    "OTHER": 3,
+    "QUIZ": 1
+  },
+  "SOC610": {
+    "ASSIGNMENT": 1,
+    "OTHER": 1
+  },
+  "STA000": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 1,
+    "OTHER": 1
+  },
+  "STA100": {
+    "FINALTERM": 8,
+    "HANDOUT": 1,
+    "MIDTERM": 4,
+    "OTHER": 37,
+    "QUIZ": 2
+  },
+  "STA301": {
+    "FINALTERM": 67,
+    "HANDOUT": 13,
+    "MCQFILE": 109,
+    "MIDTERM": 51,
+    "OTHER": 128,
+    "QUIZ": 15
+  },
+  "STA304": {
+    "FINALTERM": 1,
+    "MIDTERM": 1,
+    "OTHER": 1,
+    "QUIZ": 4
+  },
+  "STA404": {
+    "FINALTERM": 3,
+    "HANDOUT": 3,
+    "MCQFILE": 1,
+    "MIDTERM": 1,
+    "OTHER": 2,
+    "QUIZ": 2
+  },
+  "STA406": {
+    "FINALTERM": 2,
+    "HANDOUT": 2,
+    "MCQFILE": 2,
+    "MIDTERM": 2,
+    "OTHER": 3,
+    "QUIZ": 7
+  },
+  "STA408": {
+    "FINALTERM": 1,
+    "HANDOUT": 3,
+    "MCQFILE": 1,
+    "MIDTERM": 1,
+    "OTHER": 12,
+    "QUIZ": 2
+  },
+  "STA630": {
+    "ASSIGNMENT": 4,
+    "FINALTERM": 42,
+    "HANDOUT": 63,
+    "MCQFILE": 69,
+    "MIDTERM": 19,
+    "OTHER": 39,
+    "QUIZ": 35
+  },
+  "STA631": {
+    "OTHER": 1
+  },
+  "STA632": {
+    "FINALTERM": 2,
+    "HANDOUT": 2,
+    "MCQFILE": 1,
+    "QUIZ": 4
+  },
+  "STA641": {
+    "FINALTERM": 10,
+    "HANDOUT": 4,
+    "MCQFILE": 1,
+    "MIDTERM": 5,
+    "OTHER": 11,
+    "QUIZ": 13
+  },
+  "STA642": {
+    "FINALTERM": 6,
+    "HANDOUT": 5,
+    "MCQFILE": 1,
+    "MIDTERM": 1,
+    "OTHER": 3,
+    "QUIZ": 6
+  },
+  "STA730": {
+    "FINALTERM": 1
+  },
+  "STAT100": {
+    "MCQFILE": 1,
+    "MIDTERM": 1,
+    "QUIZ": 1
+  },
+  "STAT404": {
+    "QUIZ": 1
+  },
+  "STAT408": {
+    "HANDOUT": 3,
+    "OTHER": 2
+  },
+  "STAT730": {
+    "MCQFILE": 1,
+    "OTHER": 1
+  },
+  "URD101": {
+    "MIDTERM": 1,
+    "OTHER": 2,
+    "QUIZ": 1
+  },
+  "URDU101": {
+    "HANDOUT": 5,
+    "OTHER": 1,
+    "QUIZ": 10
+  },
+  "ZOO101": {
+    "FINALTERM": 6,
+    "HANDOUT": 11,
+    "MCQFILE": 18,
+    "MIDTERM": 4,
+    "OTHER": 7,
+    "QUIZ": 10
+  },
+  "ZOO102": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 8,
+    "HANDOUT": 2,
+    "MCQFILE": 4,
+    "MIDTERM": 2,
+    "OTHER": 6,
+    "QUIZ": 6
+  },
+  "ZOO103": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 11,
+    "HANDOUT": 4,
+    "MCQFILE": 9,
+    "MIDTERM": 6,
+    "OTHER": 12,
+    "QUIZ": 8
+  },
+  "ZOO111": {
+    "FINALTERM": 1
+  },
+  "ZOO201": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 19,
+    "HANDOUT": 7,
+    "MCQFILE": 10,
+    "MIDTERM": 12,
+    "OTHER": 24,
+    "QUIZ": 16
+  },
+  "ZOO202": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 8,
+    "HANDOUT": 8,
+    "MCQFILE": 3,
+    "MIDTERM": 11,
+    "OTHER": 5,
+    "QUIZ": 10
+  },
+  "ZOO203": {
+    "MCQFILE": 3,
+    "MIDTERM": 3
+  },
+  "ZOO301": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 13,
+    "HANDOUT": 12,
+    "MCQFILE": 9,
+    "MIDTERM": 3,
+    "OTHER": 20,
+    "QUIZ": 10
+  },
+  "ZOO302": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 8,
+    "HANDOUT": 5,
+    "MCQFILE": 2,
+    "MIDTERM": 9,
+    "OTHER": 7,
+    "QUIZ": 9
+  },
+  "ZOO307": {
+    "HANDOUT": 2,
+    "MCQFILE": 1,
+    "OTHER": 1,
+    "QUIZ": 2
+  },
+  "ZOO401": {
+    "MIDTERM": 1,
+    "OTHER": 1
+  },
+  "ZOO403": {
+    "ASSIGNMENT": 2,
+    "FINALTERM": 13,
+    "HANDOUT": 5,
+    "MCQFILE": 17,
+    "MIDTERM": 19,
+    "OTHER": 12,
+    "QUIZ": 27
+  },
+  "ZOO404": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 4,
+    "MCQFILE": 7,
+    "MIDTERM": 2,
+    "OTHER": 5,
+    "QUIZ": 8
+  },
+  "ZOO405": {
+    "FINALTERM": 2,
+    "HANDOUT": 1,
+    "MCQFILE": 3,
+    "MIDTERM": 2,
+    "QUIZ": 4
+  },
+  "ZOO501": {
+    "ASSIGNMENT": 2,
+    "FINALTERM": 46,
+    "HANDOUT": 6,
+    "MCQFILE": 19,
+    "MIDTERM": 23,
+    "OTHER": 23,
+    "QUIZ": 12
+  },
+  "ZOO502": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 38,
+    "HANDOUT": 4,
+    "MCQFILE": 12,
+    "MIDTERM": 11,
+    "OTHER": 11,
+    "QUIZ": 11
+  },
+  "ZOO503": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 26,
+    "HANDOUT": 7,
+    "MCQFILE": 16,
+    "MIDTERM": 22,
+    "OTHER": 29,
+    "QUIZ": 27
+  },
+  "ZOO504": {
+    "FINALTERM": 37,
+    "HANDOUT": 7,
+    "MCQFILE": 8,
+    "MIDTERM": 24,
+    "OTHER": 39,
+    "QUIZ": 18
+  },
+  "ZOO505": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 13,
+    "HANDOUT": 7,
+    "MCQFILE": 8,
+    "MIDTERM": 5,
+    "OTHER": 22,
+    "QUIZ": 3
+  },
+  "ZOO506": {
+    "FINALTERM": 14,
+    "HANDOUT": 4,
+    "MCQFILE": 10,
+    "MIDTERM": 10,
+    "OTHER": 58,
+    "QUIZ": 10
+  },
+  "ZOO507": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 12,
+    "HANDOUT": 9,
+    "MCQFILE": 22,
+    "MIDTERM": 28,
+    "OTHER": 599,
+    "QUIZ": 17
+  },
+  "ZOO509": {
+    "FINALTERM": 3,
+    "MCQFILE": 1,
+    "MIDTERM": 4,
+    "QUIZ": 2
+  },
+  "ZOO510": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 19,
+    "HANDOUT": 3,
+    "MCQFILE": 12,
+    "MIDTERM": 14,
+    "OTHER": 6,
+    "QUIZ": 17
+  },
+  "ZOO511": {
+    "ASSIGNMENT": 4,
+    "FINALTERM": 10,
+    "HANDOUT": 4,
+    "MCQFILE": 13,
+    "MIDTERM": 7,
+    "OTHER": 19,
+    "QUIZ": 9
+  },
+  "ZOO512": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 4,
+    "HANDOUT": 2,
+    "MCQFILE": 2,
+    "MIDTERM": 2,
+    "OTHER": 11,
+    "QUIZ": 3
+  },
+  "ZOO513": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 12,
+    "HANDOUT": 4,
+    "MCQFILE": 1,
+    "MIDTERM": 6,
+    "OTHER": 9,
+    "QUIZ": 3
+  },
+  "ZOO514": {
+    "FINALTERM": 8,
+    "HANDOUT": 6,
+    "MCQFILE": 1,
+    "MIDTERM": 3,
+    "OTHER": 4,
+    "QUIZ": 2
+  },
+  "ZOO515": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 5,
+    "HANDOUT": 7,
+    "MCQFILE": 5,
+    "MIDTERM": 7,
+    "OTHER": 12,
+    "QUIZ": 3
+  },
+  "ZOO516": {
+    "ASSIGNMENT": 1,
+    "HANDOUT": 1,
+    "OTHER": 7
+  },
+  "ZOO517": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 4,
+    "HANDOUT": 5,
+    "MCQFILE": 4,
+    "OTHER": 17
+  },
+  "ZOO518": {
+    "FINALTERM": 7,
+    "HANDOUT": 3,
+    "MCQFILE": 3,
+    "MIDTERM": 7,
+    "OTHER": 25,
+    "QUIZ": 12
+  },
+  "ZOO519": {
+    "ASSIGNMENT": 2,
+    "FINALTERM": 7,
+    "HANDOUT": 9,
+    "MCQFILE": 1,
+    "MIDTERM": 14,
+    "OTHER": 15,
+    "QUIZ": 5
+  },
+  "ZOO520": {
+    "FINALTERM": 2
+  },
+  "ZOO603": {
+    "ASSIGNMENT": 1,
+    "FINALTERM": 6,
+    "HANDOUT": 3,
+    "MCQFILE": 3,
+    "MIDTERM": 11,
+    "OTHER": 14,
+    "QUIZ": 12
+  },
+  "ZOO630": {
+    "OTHER": 4
+  }
+};
+
+// Course universe (src/data/courses.json) + honest per-feature coverage.
+export const COURSE_COUNT = 455;
+export const COURSES_WITH_UNIQUE_FILES = 411;
+export const ASSIGNMENT_STUDIO_COUNT = 23;
+export const STUDENT_OFFER_COUNT = 589;
+export const STUDENT_OFFER_CATEGORY_COUNT = 15;
+export const PREP_MIDTERM_MCQ_QUESTIONS = 107918;
+export const PREP_FINALTERM_MCQ_QUESTIONS = 53172;
+export const PREP_SUBJECTIVE_QUESTIONS = 12876;
+export const PREP_TOTAL_QUESTIONS = 173966;
+
 // Midterm Prep packs (src/data/midterm-prep-index.json). The full index
 // loads only with prep/course/midterm routes; counts are shell-safe.
 export const MIDTERM_PREP_PACK_COUNT = 975;
