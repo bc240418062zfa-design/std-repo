@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { DEMO_EXAM_QUESTION_COUNT_TOTAL, DEMO_EXAM_SUBJECT_COUNT } from '../components/demo-exam/stats';
 import { CONTACT_EMAILS } from '../config/contact';
 import { Code2, KeyRound, Gauge, Puzzle, ArrowRight, Zap, ShieldCheck, Package } from 'lucide-react';
 import { ScrollReveal } from '../components/MotionPrimitives';
@@ -193,7 +194,7 @@ export function ApiDocsPage({ onNavigateHome }: { onNavigateHome: () => void }) 
             Put VU MCQs in your<br /><span className="bg-gradient-to-r from-blue-600 via-violet-600 to-emerald-600 bg-clip-text text-transparent">own website or app</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-            269,224 midterm &amp; finalterm MCQs across 435 subjects. One API key, one script tag — a ready quiz with “Powered by MIHORA” credit built in.
+            {DEMO_EXAM_QUESTION_COUNT_TOTAL.toLocaleString()} midterm &amp; finalterm MCQs across {DEMO_EXAM_SUBJECT_COUNT} subjects. One API key, one script tag — a ready quiz with “Powered by MIHORA” credit built in.
           </p>
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
             <a href="#get-api-key" className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 px-7 py-3 text-base font-extrabold text-white shadow-lg shadow-blue-600/25 transition hover:opacity-90">
@@ -207,12 +208,16 @@ export function ApiDocsPage({ onNavigateHome }: { onNavigateHome: () => void }) 
         </section>
 
         <section className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="API at a glance">
-          {[['269,224','MCQs'],['435','Subjects'],['5,000/day','Free per key'],['1 tag','Widget embed']].map(([v,l])=>(
+          {[[DEMO_EXAM_QUESTION_COUNT_TOTAL.toLocaleString(),'MCQs'],[String(DEMO_EXAM_SUBJECT_COUNT),'Subjects'],['5,000/day','Free per key'],['1 tag','Widget embed']].map(([v,l])=>(
             <div key={l} className="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
               <strong className="block text-2xl font-black text-slate-900 dark:text-white sm:text-3xl">{v}</strong>
               <span className="text-[13px] font-semibold text-slate-500">{l}</span>
             </div>))}
         </section>
+
+        <p className="mt-4 text-center text-sm text-slate-600 dark:text-slate-300">
+          Machine-readable spec: <a className="font-bold text-blue-700 underline" href="/openapi.json">openapi.json</a> (OpenAPI 3.1 — import it into Postman, Insomnia or your code generator).
+        </p>
 
         <h2 id="get-api-key" className="mt-10 flex scroll-mt-24 items-center gap-2 text-xl font-bold"><KeyRound size={20} /> 1. Get a free API key</h2>
         <p className="mt-2 text-slate-700">

@@ -372,7 +372,7 @@ const ROUTES: RouteSEO[] = [
   {
     path: 'prep-hub',
     title: 'VU Prep Hub – Midterm & Finalterm Past Papers',
-    description: `VU Prep Hub 2026: ${midtermHubPacks} midterm packs and ${finaltermHubPacks} finalterm packs across ${groupedMidtermCourses.length} courses — verified MCQs with answer keys and subjective Q&As, free to read directly online, no login.`,
+    description: `VU Prep Hub 2026: ${midtermHubPacks} midterm packs and ${finaltermHubPacks} finalterm packs across ${groupedMidtermCourses.length} courses — solved MCQs and subjective Q&As to read online, free, no login.`,
     canonical: 'https://study.mihora.tech/prep-hub',
     keywords: 'vu prep hub, vu midterm preparation 2026, vu finalterm preparation 2026, vu midterm important mcqs, vu finalterm important mcqs, vu midterm important subjective solved, vu midterm question banks, acc311 midterm mcqs, cs101 midterm mcqs, cs201 midterm solved, mihora vu',
     extraJsonLd: {
@@ -597,7 +597,7 @@ const ROUTES: RouteSEO[] = [
   {
     path: 'past-papers',
     title: 'VU Solved Past Papers – Midterm & Finalterm',
-    description: `VU solved past papers 2026: Moaaz & Waqar Siddhu midterm and final term papers, repeat MCQs and subjective solutions for all ${allCoursesList.length} courses, free to download.`,
+    description: `VU solved past papers to download: Moaaz & Waqar Siddhu midterm and final term papers, repeat MCQs and subjective solutions by course, free.`,
     canonical: 'https://study.mihora.tech/past-papers',
     keywords: 'mihora vu, vu past papers, vu solved past papers, moaaz past papers, waqar siddhu past papers, vu midterm solved papers, vu final term solved papers, vu mcqs, virtual university solved papers',
     extraJsonLd: {
@@ -882,8 +882,8 @@ const ROUTES: RouteSEO[] = [
   // 2I. Dedicated Non-Branded Solved Subjective Questions Hub
   {
     path: 'vu-subjective-solved',
-    title: 'Solved VU Subjective Questions (2, 3 & 5 Marks)',
-    description: `Study high-yield solved 2, 3, and 5-mark Virtual University subjective short and long exam questions with 10-second memory hooks, examiner rubrics, and rapid cram sheets across all ${allCoursesList.length} courses.`,
+    title: 'VU Subjective Solved Q&As by Subject – 2, 3 & 5 Marks',
+    description: `Solved VU subjective short and long questions (2, 3 & 5 marks) in ${subjectiveSets.length} subject studios with memory hooks and marking keys, plus Prep Hub subjective packs by course.`,
     canonical: 'https://study.mihora.tech/vu-subjective-solved',
     keywords: 'vu short questions solved, vu long questions 5 marks solved, vu subjective solved papers, vu 2 marks 3 marks 5 marks questions, cs201 subjective solved, cs301 subjective solved, cs403 subjective solved, eng201 subjective, mgt301 subjective, pak301 subjective',
     extraJsonLd: {
@@ -1418,7 +1418,7 @@ for (const item of termCfg.items) {
         <p><a href="/${termCfg.base}/" style="color: #1d4ed8; font-weight: 700;">← All ${termCfg.label} Reviews</a></p>
         <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">${escOffer(name)} ${termCfg.label} Reviews</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
-          ${data.count} ${termCfg.label.toLowerCase()} paper ${data.count === 1 ? 'review' : 'reviews'} for ${escOffer(data.code)}, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs/" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.
+          ${data.count} ${termCfg.label.toLowerCase()} paper ${data.count === 1 ? 'review' : 'reviews'} for ${escOffer(data.code)}, shared by VU students after their paper — what came in the MCQs, short and long questions, in their own words. Papers differ by slot; repeated topics are the strongest signal. Prepare from the <a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a> and <a href="/mcqs/" style="color: #1d4ed8; font-weight: 700;">Demo Exam</a>.${data.count > 100 ? ` Showing the latest 100 of ${data.count} reviews on this page; open the page with JavaScript enabled to browse and search all ${data.count}.` : ''}
         </p>
         ${overviewHtml}
         ${reviewsHtml}
@@ -1585,6 +1585,48 @@ for (const course of allCoursesList) {
   });
 }
 
+
+// Faculty/category hubs (P1-8): one indexable hub per faculty listing
+// its courses with unique-file counts, linked from the course
+// directory. The 43 courses whose data faculty is the university name
+// itself are grouped as "More VU Courses" (display label only; course
+// data words are never altered).
+const facultySlug = (name: string) =>
+  name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const facultyGroups = new Map<string, typeof allCoursesList>();
+for (const course of allCoursesList) {
+  const label = course.faculty === 'Virtual University of Pakistan' ? 'More VU Courses' : course.faculty;
+  if (!facultyGroups.has(label)) facultyGroups.set(label, []);
+  facultyGroups.get(label)!.push(course);
+}
+for (const [faculty, coursesInFaculty] of [...facultyGroups.entries()].sort((a, b) => b[1].length - a[1].length)) {
+  const slug = facultySlug(faculty);
+  ROUTES.push({
+    path: `courses/faculty/${slug}`,
+    title: `${faculty} VU Courses – Past Papers & Handouts`,
+    description: `${coursesInFaculty.length} Virtual University ${faculty} courses on MIHORA VU: past papers, handouts PDF, Prep Hub packs and study guides where available. Free, no login.`.slice(0, 160),
+    canonical: `https://study.mihora.tech/courses/faculty/${slug}`,
+    lastmod: lastmodGroups.courses,
+    keywords: `vu ${faculty.toLowerCase()} courses, virtual university ${faculty.toLowerCase()} past papers, ${coursesInFaculty.slice(0, 8).map((c) => c.code.toLowerCase()).join(', ')}`,
+    extraJsonLd: {
+      "@type": "ItemList",
+      "@id": `https://study.mihora.tech/courses/faculty/${slug}#courses`,
+      "name": `${faculty} VU Courses`,
+      "numberOfItems": coursesInFaculty.length
+    },
+    preRenderedHtml: `
+      <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <p><a href="/courses/" style="color: #1d4ed8; font-weight: 700;">← All VU Courses</a></p>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">${escapeHtmlAttr(faculty)} — Virtual University Courses</h1>
+        <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">${coursesInFaculty.length} courses in this group. Open a course for its past papers, handouts, Prep Hub packs, study guide and reviews where available.</p>
+        <nav aria-label="${escapeHtmlAttr(faculty)} courses" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.5rem;margin-top:1rem;">
+          ${coursesInFaculty.map((c) => `<a href="/courses/${c.code.toLowerCase()}/" style="display:block;padding:.65rem .8rem;border:1px solid #e2e8f0;border-radius:10px;background:#fff;color:#0066ff;font-weight:700;text-decoration:none;font-size:.92rem;">${c.code} – ${escapeHtmlAttr(c.title)}<span style="display:block;color:#64748b;font-weight:500;font-size:.78rem;margin-top:.15rem;">${uniqueFilesByCourse[c.code.toUpperCase()] || 0} unique files</span></a>`).join('')}
+        </nav>
+      </div>
+    `
+  });
+}
+
 // Add Dedicated Shareable Route for Every Subject MCQ Set (/mcqs/<setId>)
 for (const set of mcqSets) {
   ROUTES.push({
@@ -1707,7 +1749,7 @@ for (const sub of subjectiveSets) {
         <div style="margin-top: 1.5rem; padding: 1.25rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">
           <h2 style="font-size: 1.2rem; font-weight: 700; color: #0f172a;">High-Yield Subjective Topics</h2>
           <ol style="color: #334155; line-height: 1.7; margin-top: 0.75rem; padding-left: 1.25rem;">
-            ${sub.questions.map(q => `<li><strong>[${q.marks} Marks]</strong> ${q.question}</li>`).join('')}
+            ${sub.questions.map(q => `<li><strong>[${q.marks} Marks]</strong> ${escapeHtmlAttr(q.question)}<br><em>Memory hook:</em> ${escapeHtmlAttr(q.quickHook)}<ul>${q.keyPoints.map((k) => `<li>${escapeHtmlAttr(k)}</li>`).join('')}</ul></li>`).join('')}
           </ol>
         </div>
       </div>
@@ -2776,7 +2818,7 @@ ${midtermUrlEntries.join('\n')}
 - [Student Discounts & Free Tools](https://study.mihora.tech/student-offers/): ${STUDENT_OFFERS.length} student offers across ${STUDENT_OFFER_CATEGORIES.length} categories — free software, AI tools, GitHub Student Pack offers, design apps, cloud hosting, learning, shopping and travel discounts claimable with a student email or ID on each provider's official website. Offer data last updated ${STUDENT_OFFERS_SYNCED} using the independent third-party directory studentoffers.co, which is not operated by MIHORA VU; always verify price and eligibility on the official provider site.
 
 ## Developer API
-- [VU MCQ API](https://study.mihora.tech/api/): Free Virtual University MCQ API + embeddable quiz widget — ${demoExamQuestionCount.toLocaleString()} MCQs, ${demoExamSubjectCount} subjects. One journey: sign up with email, verify OTP, set password, free API key (5,000 requests/day) issued instantly; manage/regenerate/revoke in the dashboard.
+- [VU MCQ API](https://study.mihora.tech/api/): Free Virtual University MCQ API + embeddable quiz widget. Machine-readable spec: https://study.mihora.tech/openapi.json — ${demoExamQuestionCount.toLocaleString()} MCQs, ${demoExamSubjectCount} subjects. One journey: sign up with email, verify OTP, set password, free API key (5,000 requests/day) issued instantly; manage/regenerate/revoke in the dashboard.
 
 ## Optional Deep Context
 - [Full Catalog Dossier (llms-full.txt)](https://study.mihora.tech/llms-full.txt): Complete list of demo-exam subjects, Subjective Fast-Learning sets, all ${allMidtermEntries.length} Midterm & Finalterm Prep packs, and top accredited VU courses.

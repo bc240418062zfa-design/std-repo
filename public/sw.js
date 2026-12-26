@@ -17,7 +17,9 @@ const KEEP = [SHELL_CACHE, ASSET_CACHE, DATA_CACHE];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(SHELL_CACHE).then((cache) => cache.add('/')).then(() => self.skipWaiting())
+    caches.open(SHELL_CACHE)
+      .then((cache) => cache.addAll(['/', '/offline.html']))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -50,13 +52,17 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(SHELL_CACHE).then((cache) => cache.put(request, copy));
+          // Never cache error responses (P1-16): a cached 404/500
+          // would keep serving the error after the site recovers.
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(SHELL_CACHE).then((cache) => cache.put(request, copy));
+          }
           return res;
         })
         .catch(async () => {
           const cached = await caches.match(request);
-          return cached || caches.match('/');
+          return cached || (await caches.match('/offline.html')) || caches.match('/');
         })
     );
     return;

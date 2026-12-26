@@ -51,11 +51,11 @@
 - [Student Discounts & Free Tools](https://study.mihora.tech/student-offers/): 589 student offers across 15 categories — free software, AI tools, GitHub Student Pack offers, design apps, cloud hosting, learning, shopping and travel discounts claimable with a student email or ID on each provider's official website. Offer data last updated 14 December 2026 using the independent third-party directory studentoffers.co, which is not operated by MIHORA VU; always verify price and eligibility on the official provider site.
 
 ## Developer API
-- [VU MCQ API](https://study.mihora.tech/api/): Free Virtual University MCQ API + embeddable quiz widget — 269,224 MCQs, 435 subjects. One journey: sign up with email, verify OTP, set password, free API key (5,000 requests/day) issued instantly; manage/regenerate/revoke in the dashboard.
+- [VU MCQ API](https://study.mihora.tech/api/): Free Virtual University MCQ API + embeddable quiz widget. Machine-readable spec: https://study.mihora.tech/openapi.json — 269,224 MCQs, 435 subjects. One journey: sign up with email, verify OTP, set password, free API key (5,000 requests/day) issued instantly; manage/regenerate/revoke in the dashboard.
 
 ## Optional Deep Context
 - [Full Catalog Dossier (llms-full.txt)](https://study.mihora.tech/llms-full.txt): Complete list of demo-exam subjects, Subjective Fast-Learning sets, all 975 Midterm & Finalterm Prep packs, and top accredited VU courses.
-- [XML Sitemap](https://study.mihora.tech/sitemap.xml): Full index of 16,881 canonical routes.
+- [XML Sitemap](https://study.mihora.tech/sitemap.xml): Full index of 16,909 canonical routes.
 - [Midterm Prep 2026 Sitemap](https://study.mihora.tech/sitemap-midterm.xml): Complete index of 975 full-text Objective MCQs and Solved Subjective Midterm Prep pages.
 - [Documents XML Sitemap](https://study.mihora.tech/sitemap-docs.xml): Index of 13,242 indexable /doc/<slug> document reader & download pages (thin/duplicate doc pages stay live for download but are noindex and excluded).
 
