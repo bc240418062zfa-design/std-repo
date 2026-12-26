@@ -9,7 +9,7 @@ import { CelestialPageHeader } from '../components/CelestialBackdrop';
 // (GA4 analytics, Cloudflare review submissions, no accounts/payments).
 // Effective date: 14 December 2026.
 
-export type LegalVariant = 'privacy-policy' | 'terms' | 'contact';
+export type LegalVariant = 'privacy-policy' | 'terms' | 'contact' | 'dmca';
 
 const CONTACT_EMAIL = CONTACT_EMAILS.legal;
 const EFFECTIVE = '26 December 2026';
@@ -134,6 +134,25 @@ const CONTACT: Section[] = [
   ]},
 ];
 
+const DMCA: Section[] = [
+  { title: '1. Our position', paragraphs: [
+    'MIHORA VU Study is an independent, non-commercial study archive and is not affiliated with Virtual University. Course handouts, lecture material and exam formats belong to their respective owners; solved papers and notes were compiled by student contributors for peer help. We respect intellectual property and act on valid takedown notices.',
+  ]},
+  { title: '2. Send a takedown notice', paragraphs: [
+    `Email ${CONTACT_EMAIL} with the subject "Copyright notice" and include: (a) identification of the copyrighted work; (b) the exact URL(s) on study.mihora.tech; (c) your name and contact email; (d) a good-faith statement that the use is not authorised by the owner, its agent, or the law; (e) a statement, under penalty of perjury where applicable, that the information is accurate and you are the owner or authorised to act for the owner; and (f) your physical or electronic signature. Notices missing these elements may not be actionable.`,
+  ]},
+  { title: '3. What happens next', paragraphs: [
+    'We acknowledge complete notices and aim to remove or disable access to the identified material within 7 days of a complete, valid notice, sooner where the claim is clear. Where material was user-submitted, we notify the submitter where contact details exist. The catalogue is updated so the same listing does not quietly return.',
+  ]},
+  { title: '4. Counter-notice', paragraphs: [
+    `If you believe your material was removed by mistake or misidentification, email ${CONTACT_EMAIL} identifying the removed material and its former URL, with a statement under penalty of perjury that you have a good-faith belief it was removed by mistake, your name, address, phone and email, and consent to the jurisdiction of the courts of the United States. We may restore the material after 10–14 business days unless the complainant informs us they have filed a court action.`,
+  ]},
+  { title: '5. Repeat infringers and bad-faith notices', paragraphs: [
+    'Submitters who repeatedly submit infringing material will have submissions rejected and may be blocked. Knowingly false or bad-faith notices may expose the sender to liability for damages; we may publish or forward such notices to the affected party and our hosting providers as evidence.',
+    `Designated contact: MIHORA VU Study, Attn: Copyright Notices, ${CONTACT_EMAIL} (email only; postal notices cannot be processed).`,
+  ]},
+];
+
 const VARIANTS: Record<LegalVariant, { icon: React.ReactNode; kicker: string; title: React.ReactNode; description: string; sections: Section[] }> = {
   'privacy-policy': {
     icon: <ShieldCheck className="w-4 h-4" />,
@@ -148,6 +167,13 @@ const VARIANTS: Record<LegalVariant, { icon: React.ReactNode; kicker: string; ti
     title: <>Terms of <span className="text-amber-300">Use</span></>,
     description: `The rules for using this free VU study website, its material, and student reviews. Effective ${EFFECTIVE}.`,
     sections: TERMS,
+  },
+  dmca: {
+    icon: <ShieldCheck className="w-4 h-4" />,
+    kicker: 'Legal & Copyright',
+    title: <>Copyright &amp; <span className="text-amber-300">DMCA</span></>,
+    description: 'How rights holders can request removal of material: what a valid notice contains, response times, counter-notice and repeat-infringer policy.',
+    sections: DMCA,
   },
   contact: {
     icon: <Mail className="w-4 h-4" />,
@@ -208,7 +234,7 @@ export const LegalPage: React.FC<{ variant: LegalVariant; onNavigateHome: () => 
         ))}
       </div>
       <div className="flex flex-wrap gap-3 pt-2">
-        {([['privacy-policy', '/privacy-policy', 'Privacy Policy'], ['terms', '/terms', 'Terms of Use'], ['contact', '/contact', 'Contact Us']] as const)
+        {([['privacy-policy', '/privacy-policy', 'Privacy Policy'], ['terms', '/terms', 'Terms of Use'], ['dmca', '/dmca', 'Copyright / DMCA'], ['contact', '/contact', 'Contact Us']] as const)
           .filter(([key]) => key !== variant)
           .map(([, href, label]) => (
             <a key={href} href={href} className="inline-flex items-center min-h-[44px] px-4 py-2.5 rounded-xl bg-white border border-[#DDD6C8] text-slate-800 font-semibold text-xs hover:bg-[#F3EFE6] transition-colors">

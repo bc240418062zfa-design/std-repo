@@ -227,7 +227,7 @@ function demoExamBannerHtml(courseCode: string, term: 'midterm' | 'finalterm'): 
   return `
         <section aria-label="Demo Exam" style="margin-top: 1.25rem; padding: 1.25rem; border-radius: 16px; background: linear-gradient(90deg, #1d4ed8, #1e40af, #0D1B2A); color: #ffffff; box-shadow: 0 10px 25px rgba(30,64,175,0.25); border: 2px solid rgba(252,211,77,0.7);">
           <p style="font-weight: 800; font-size: 1.05rem; margin: 0;">🎯 Demo Exam added — ${demoExamQuestionCount.toLocaleString()} MCQs, ${demoExamSubjectCount} subjects!</p>
-          <p style="color: #dbeafe; line-height: 1.6; margin: 0.4rem 0 0.9rem;">Real VUTES-style paper attend karna hai? ${escapeHtmlAttr(code)} samait har subject ka timed Demo Exam, Full Practice aur Instant Feedback — bilkul free.</p>
+          <p style="color: #dbeafe; line-height: 1.6; margin: 0.4rem 0 0.9rem;">VUTES-style paper attend karna hai? ${escapeHtmlAttr(code)} samait har subject ka timed Demo Exam, Full Practice aur Instant Feedback — bilkul free.</p>
           <a href="${href}" style="display: inline-block; padding: 0.8rem 1.4rem; background: #fcd34d; color: #0D1B2A; font-weight: 800; text-decoration: none; border-radius: 12px;">Demo Exam Attend Karein →</a>
         </section>`;
 }
@@ -642,13 +642,13 @@ const ROUTES: RouteSEO[] = [
   // subject in the demo exam.
   {
     path: 'mcqs',
-    title: 'VU Demo Exam — Practice MCQs Like the Real VUTES Paper | MIHORA VU',
-    description: `Sit a free VU demo exam in the real VUTES screens: login, conduct instructions, 28 timed MCQs sampled from ${demoExamSubjectCount} subjects, summary palette, Save and Flag, results review and dashboard.`,
+    title: 'VU Demo Exam — Practice MCQs Like a VUTES Paper (Unofficial Demo) | MIHORA VU',
+    description: `Sit a free VU demo exam in VUTES-style screens (unofficial demo): login, conduct instructions, 28 timed MCQs sampled from ${demoExamSubjectCount} subjects, summary palette, Save and Flag, results review and dashboard.`,
     canonical: 'https://study.mihora.tech/mcqs',
     keywords: 'vu demo exam, vutes demo, vu mcqs bank, vu live mids mcqs, vu online quiz practice, vu midterm solved mcqs, vu final term mcqs, cs201 midterm mcqs, eng101 midterm mcqs, pak301 midterm mcqs',
     preRenderedHtml: `
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2.25rem; font-weight: 800; color: #0f172a;">VU Demo Exam — Practice MCQs Like the Real VUTES Paper</h1>
+        <h1 style="font-size: 2.25rem; font-weight: 800; color: #0f172a;">VU Demo Exam — Practice MCQs Like a VUTES Paper (Unofficial Demo)</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
           Sit a timed 28-question paper in the same screens as the real VU exam software — login, conduct instructions, summary palette, Save and Flag — sampled fresh from ${demoExamSubjectCount} subjects (${demoExamQuestionCount.toLocaleString()} MCQs). Free, no sign-up.
         </p>
@@ -803,7 +803,7 @@ const ROUTES: RouteSEO[] = [
   {
     path: 'live-mids-mcqs',
     title: `VU Live Mids MCQs — Demo Exam & Midterm Quiz Bank | MIHORA VU`,
-    description: `Practise live VU Midterm MCQs in a timed demo exam that mirrors the real VUTES paper: pick your subject, 28 questions, 28 minutes, summary palette, instant results review.`,
+    description: `Practise live VU Midterm MCQs in a timed demo exam that mirrors the VUTES paper format (unofficial demo): pick your subject, 28 questions, 28 minutes, summary palette, instant results review.`,
     canonical: 'https://study.mihora.tech/live-mids-mcqs',
     keywords: 'vu live mids mcqs, vu live quiz bank, vu midterm mcqs quiz bank, vu current midterm papers, vu demo exam, vutes demo, vu midterm repeat mcqs',
     extraJsonLd: {
@@ -815,7 +815,7 @@ const ROUTES: RouteSEO[] = [
           "name": "How does the VU Live Mids MCQs Demo Exam help during ongoing midterm exams?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": `It lets you sit a timed 28-question paper in the real VUTES exam screens, sampled from verified Midterm MCQ packs, so you revise repeated midterm questions under real exam pressure before entering the exam lab.`
+            "text": `It lets you sit a timed 28-question paper in VUTES-style exam screens (unofficial demo), sampled from verified Midterm MCQ packs, so you revise repeated midterm questions under real exam pressure before entering the exam lab.`
           }
         }
       ]
@@ -824,7 +824,7 @@ const ROUTES: RouteSEO[] = [
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
         <h1 style="font-size: 2.25rem; font-weight: 900; color: #0f172a;">VU Live Mids MCQs — Demo Exam &amp; Midterm Quiz Bank</h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
-          Sit a timed demo exam in the real VUTES screens with live midterm MCQs: 28 questions, 28 minutes, summary palette, Save and Flag, then a full results review.
+          Sit a timed demo exam in VUTES-style screens (unofficial demo) with live midterm MCQs: 28 questions, 28 minutes, summary palette, Save and Flag, then a full results review.
         </p>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Live midterm demo exam by subject</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
@@ -1274,6 +1274,41 @@ const ROUTES: RouteSEO[] = [
     `
   },
   {
+    path: 'dmca',
+    title: 'Copyright & DMCA Takedown Policy | MIHORA VU Study',
+    description: 'How rights holders can request removal of material from study.mihora.tech: what a valid copyright notice must contain, response times, counter-notice and repeat-infringer policy.',
+    canonical: 'https://study.mihora.tech/dmca',
+    keywords: 'mihora vu dmca, copyright takedown study.mihora.tech, remove my material vu study site',
+    preRenderedHtml: `
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">Copyright &amp; DMCA Takedown Policy</h1>
+        <p style="color: #475569; line-height: 1.7;">MIHORA VU Study is an independent, non-commercial study archive and is not affiliated with Virtual University. Course handouts, lecture material and exam formats belong to their respective owners; solved papers and notes were compiled by student contributors for peer help. We respect intellectual property and act on valid takedown notices.</p>
+        <h2 style="font-size: 1.3rem; font-weight: 800; color: #0f172a; margin-top: 1.75rem;">Send a takedown notice</h2>
+        <p style="color: #475569; line-height: 1.7;">Email <a href="mailto:hr@mihora.tech">hr@mihora.tech</a> with subject "Copyright notice" and include: (a) identification of the copyrighted work; (b) the exact URL(s) on study.mihora.tech; (c) your name and contact email; (d) a good-faith statement that the use is not authorised by the owner, its agent, or the law; (e) a statement, under penalty of perjury where applicable, that the information is accurate and you are the owner or authorised to act for the owner; and (f) your physical or electronic signature. Notices missing these elements may not be actionable.</p>
+        <h2 style="font-size: 1.3rem; font-weight: 800; color: #0f172a; margin-top: 1.75rem;">What happens next</h2>
+        <p style="color: #475569; line-height: 1.7;">We acknowledge complete notices and aim to remove or disable access to the identified material within 7 days of a complete, valid notice, sooner where the claim is clear. Where material was user-submitted, we notify the submitter where contact details exist. The catalogue is updated so the same listing does not quietly return.</p>
+        <h2 style="font-size: 1.3rem; font-weight: 800; color: #0f172a; margin-top: 1.75rem;">Counter-notice</h2>
+        <p style="color: #475569; line-height: 1.7;">If you believe your material was removed by mistake or misidentification, email <a href="mailto:hr@mihora.tech">hr@mihora.tech</a> identifying the removed material and its former URL, with a statement under penalty of perjury that you have a good-faith belief it was removed by mistake, your name, address, phone and email, and consent to the jurisdiction of the courts of the United States. We may restore the material after 10–14 business days unless the complainant informs us they have filed a court action.</p>
+        <h2 style="font-size: 1.3rem; font-weight: 800; color: #0f172a; margin-top: 1.75rem;">Repeat infringers &amp; bad-faith notices</h2>
+        <p style="color: #475569; line-height: 1.7;">Submitters who repeatedly submit infringing material will have submissions rejected and may be blocked. Knowingly false or bad-faith notices may expose the sender to liability for damages; we may publish or forward such notices to the affected party and our hosting providers as evidence. Designated contact: MIHORA VU Study, Attn: Copyright Notices, <a href="mailto:hr@mihora.tech">hr@mihora.tech</a> (email only; postal notices cannot be processed). See also <a href="/terms/">Terms of Use</a> and <a href="/disclaimer/">Disclaimer</a>.</p>
+      </div>
+    `
+  },
+  {
+    path: 'search',
+    title: 'Search the VU Study Library | MIHORA VU',
+    description: 'Search MIHORA VU study files by course code or keyword — past papers, handouts, MCQs and assignment files, free with no sign-up.',
+    canonical: 'https://study.mihora.tech/',
+    robots: 'noindex, follow',
+    keywords: 'vu study search, search vu past papers, mihora vu search',
+    preRenderedHtml: `
+      <div style="max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">Search the VU Study Library</h1>
+        <p style="color: #475569; line-height: 1.7;">Search by course code (for example CS301) or keyword. Shareable searches use the <strong>?q=</strong> parameter, for example <a href="/?q=CS301%20midterm">/?q=CS301 midterm</a>. Open the <a href="/">study library</a> to search all files.</p>
+      </div>
+    `
+  },
+  {
     path: 'request',
     title: 'Request / Report a Problem | MIHORA VU Study',
     description: 'Request an assignment or GDB solution, report something not working, send a complaint, or contact the owner of MIHORA VU Study. No sign-in needed; attachment up to 2 MB.',
@@ -1448,15 +1483,17 @@ for (const course of allCoursesList) {
       "description": hasLibraryFiles
         ? `Study archive for ${course.code} (${course.title}) with ${uniqueFileCount} unique study files in the categories available for this course.`
         : `${course.code} (${course.title}) Midterm Prep 2026: ${courseMidterms.length} solved question banks (${courseMidtermTotal} questions) with verified answer keys and model answers, readable in full on-page.`,
+      // Provider is MIHORA VU Study (independent archive), never
+      // Virtual University, and no credential is awarded (P1-6).
       "provider": {
         "@type": "Organization",
-        "name": "Virtual University"
+        "name": "MIHORA VU Study",
+        "url": "https://study.mihora.tech/"
       },
-      "educationalCredentialAwarded": "Bachelor / Associate / Master Degree Credit",
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "PKR",
+        "priceCurrency": "USD",
         "category": "Free Educational Download"
       }
     },
@@ -1553,7 +1590,7 @@ for (const set of mcqSets) {
   ROUTES.push({
     path: `mcqs/${set.id}`,
     title: `${set.courseCode} ${set.termLabel} Demo Exam & MCQs | MIHORA VU`,
-    description: `Sit a timed ${set.courseCode} (${set.courseTitle}) ${set.termLabel} demo exam in the real VUTES screens: 28 MCQs sampled from the verified bank, 1 mark and 1 minute per question, summary palette, Save and Flag.`,
+    description: `Sit a timed ${set.courseCode} (${set.courseTitle}) ${set.termLabel} demo exam in VUTES-style screens (unofficial demo): 28 MCQs sampled from the verified bank, 1 mark and 1 minute per question, summary palette, Save and Flag.`,
     canonical: `https://study.mihora.tech/mcqs/${set.id}`,
     keywords: `mihora vu, ${set.courseCode} ${set.termLabel.toLowerCase()} mcqs, ${set.courseCode} solved mcqs, ${set.courseCode} quiz, ${set.courseTitle} mcqs`,
     extraJsonLd: {
@@ -1579,7 +1616,7 @@ for (const set of mcqSets) {
           ${set.courseCode} – ${set.courseTitle} (${set.termLabel} Demo Exam)
         </h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
-          Sit a timed ${set.courseCode} ${set.termLabel} demo exam in the real VUTES screens: 28 MCQs sampled from the verified bank, 28 minutes, summary palette, Save and Flag, then a full results review. <a href="/mcqs/" style="color: #1d4ed8; font-weight: 700;">All subjects — Demo Exam</a>
+          Sit a timed ${set.courseCode} ${set.termLabel} demo exam in VUTES-style screens (unofficial demo): 28 MCQs sampled from the verified bank, 28 minutes, summary palette, Save and Flag, then a full results review. <a href="/mcqs/" style="color: #1d4ed8; font-weight: 700;">All subjects — Demo Exam</a>
         </p>
         <div style="margin-top: 1.5rem; padding: 1.25rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">
           <h2 style="font-size: 1.2rem; font-weight: 700; color: #0f172a;">Sample Practice Questions</h2>
@@ -1608,7 +1645,7 @@ for (const set of mcqSets) {
       ROUTES.push({
         path: `mcqs/${slug}`,
         title: `${code} ${termLabel} Demo Exam & MCQs (${pool.toLocaleString()} Qs) | MIHORA VU`,
-        description: `Sit a timed ${code} (${title}) ${termLabel} demo exam in the real VUTES screens: 28 MCQs sampled from ${pool.toLocaleString()} verified ${termLabel} questions, or Full Practice and Instant Feedback with every MCQ. Free, no login.`,
+        description: `Sit a timed ${code} (${title}) ${termLabel} demo exam in VUTES-style screens (unofficial demo): 28 MCQs sampled from ${pool.toLocaleString()} verified ${termLabel} questions, or Full Practice and Instant Feedback with every MCQ. Free, no login.`,
         canonical: `https://study.mihora.tech/mcqs/${slug}`,
         keywords: `mihora vu, ${code.toLowerCase()} ${term} mcqs, ${code.toLowerCase()} demo exam, ${code.toLowerCase()} solved mcqs, ${title} mcqs`,
         extraJsonLd: {
@@ -1628,7 +1665,7 @@ for (const set of mcqSets) {
           ${escapeHtmlAttr(code)} – ${escapeHtmlAttr(title)} (${termLabel} Demo Exam)
         </h1>
         <p style="color: #475569; font-size: 1.05rem; line-height: 1.6;">
-          Sit a timed ${escapeHtmlAttr(code)} ${termLabel} demo exam in the real VUTES screens: 28 MCQs sampled from ${pool.toLocaleString()} verified ${termLabel} questions, 28 minutes, summary palette, Save and Flag, then a full results review. Full Practice and Instant Feedback cover every one of the ${pool.toLocaleString()} MCQs. <a href="/mcqs/" style="color: #1d4ed8; font-weight: 700;">All ${demoExamSubjectCount} subjects — Demo Exam</a> · <a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a>
+          Sit a timed ${escapeHtmlAttr(code)} ${termLabel} demo exam in VUTES-style screens (unofficial demo): 28 MCQs sampled from ${pool.toLocaleString()} verified ${termLabel} questions, 28 minutes, summary palette, Save and Flag, then a full results review. Full Practice and Instant Feedback cover every one of the ${pool.toLocaleString()} MCQs. <a href="/mcqs/" style="color: #1d4ed8; font-weight: 700;">All ${demoExamSubjectCount} subjects — Demo Exam</a> · <a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">Prep Hub packs</a>
         </p>
         ${demoExamBannerHtml(code, term)}
       </div>
@@ -2542,7 +2579,7 @@ export function prerenderAllRoutes() {
 
   // Generate Comprehensive XML Sitemap containing all core pages and ALL courses
   // NOTE: midterm doc pages are listed in sitemap-midterm.xml, not here (no duplicates across sitemaps).
-  const sitemapItems = ROUTES.filter((r) => !r.path.startsWith('midterm-prep/') && r.path !== 'api/dashboard' && r.path !== 'assignment-guide').map((r) => {
+  const sitemapItems = ROUTES.filter((r) => !r.path.startsWith('midterm-prep/') && r.path !== 'api/dashboard' && r.path !== 'assignment-guide' && r.path !== 'search').map((r) => {
     let priority = '0.85';
     let freq = 'weekly';
     if (r.path === '' || r.path === '/') {
@@ -2713,8 +2750,8 @@ ${midtermUrlEntries.join('\n')}
 - [CS619 Final Year Project Roadmap](https://study.mihora.tech/cs619-guide/): Proposal, IEEE 830 SRS, ERD design, and viva defense checklist.
 
 ## Live Exam Banks & Resource Breakdown (${uniqueResourceCount.toLocaleString()} Unique Study Files)
-- [VU MCQs Bank — Demo Exam](https://study.mihora.tech/vu-mcqs-bank/): The full MCQ bank as a timed demo exam in the real VUTES screens.
-- [Live Mids MCQs — Demo Exam](https://study.mihora.tech/live-mids-mcqs/): Live midterm MCQs as a timed demo exam in the real VUTES screens.
+- [VU MCQs Bank — Demo Exam](https://study.mihora.tech/vu-mcqs-bank/): The full MCQ bank as a timed demo exam in VUTES-style screens (unofficial demo).
+- [Live Mids MCQs — Demo Exam](https://study.mihora.tech/live-mids-mcqs/): Live midterm MCQs as a timed demo exam in VUTES-style screens (unofficial demo).
 - [VU Lecture Handouts PDF (${typeCounts.HANDOUT.toLocaleString()} Unique Files)](https://study.mihora.tech/vu-handouts-pdf/): Lecture handouts, highlighted short notes, and syllabus PDF books collected for VU courses.
 - [Solved Final-Term Past Papers (${typeCounts.FINALTERM.toLocaleString()} Unique Files)](https://study.mihora.tech/past-papers/): Moaaz, Waqar Siddhu, and student-shared solved final-term archives.
 - [Solved 2, 3 & 5-Mark Subjective Questions (${totalSubjectiveQuestions} Q&As in ${subjectiveSets.length} Subject Studios)](https://study.mihora.tech/vu-subjective-solved/): Fast-learning short & long answers with 10-second memory hooks and cram sheets.

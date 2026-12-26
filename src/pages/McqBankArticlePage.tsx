@@ -44,7 +44,7 @@ export function McqBankArticlePage() {
 
       <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
         {[
-          { icon: Clock3, title: 'Demo Exam', text: '28 MCQs · 28 minutes · real VUTES-style screens' },
+          { icon: Clock3, title: 'Demo Exam', text: '28 MCQs · 28 minutes · VUTES-style screens' },
           { icon: ListChecks, title: 'Full Practice', text: 'Every MCQ for your subject and term, untimed' },
           { icon: Zap, title: 'Instant Feedback', text: 'Tap an answer, see right or wrong immediately' },
         ].map((m) => (

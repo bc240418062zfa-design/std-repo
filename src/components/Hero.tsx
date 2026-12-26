@@ -605,7 +605,7 @@ export const Hero: React.FC<HeroProps> = ({
                         VU Demo Exam
                       </h2>
                       <p className="text-sm text-slate-300 leading-relaxed">
-                        Sit a timed 28-question paper in the real VUTES screens — login, instructions, summary palette, Save and Flag.
+                        Sit a timed 28-question paper in VUTES-style screens (unofficial demo) — login, instructions, summary palette, Save and Flag.
                       </p>
                     </div>
                   </div>

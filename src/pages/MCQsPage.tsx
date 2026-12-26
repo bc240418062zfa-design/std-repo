@@ -64,7 +64,7 @@ const DemoExamBanner: React.FC<{ courseCode: string }> = ({ courseCode }) => {
           <span className="shrink-0 rounded-xl bg-amber-300 text-[#0D1B2A] p-2"><GraduationCap className="h-6 w-6" aria-hidden="true" /></span>
           <div className="min-w-0">
             <p className="font-extrabold text-sm sm:text-base leading-snug">🎯 Demo Exam added — 269,224 MCQs, 435 subjects!</p>
-            <p className="text-xs sm:text-sm text-blue-100 leading-snug mt-0.5">Real VUTES-style paper attend karna hai? {courseCode} samait har subject ka timed Demo Exam, Full Practice aur Instant Feedback — bilkul free.</p>
+            <p className="text-xs sm:text-sm text-blue-100 leading-snug mt-0.5">VUTES-style paper attend karna hai? {courseCode} samait har subject ka timed Demo Exam, Full Practice aur Instant Feedback — bilkul free.</p>
           </div>
         </div>
         <a href="/mcqs/" onClick={() => trackPracticeMcqsClick('mcq-banner')} className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-300 px-5 font-extrabold text-sm text-[#0D1B2A] transition hover:bg-amber-200">
