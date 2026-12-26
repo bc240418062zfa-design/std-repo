@@ -196,6 +196,26 @@ export const AssignmentsHubPage: React.FC<AssignmentsHubPageProps> = ({ onOpenAs
         </p>
       </div>
 
+      <a
+        href="/assignments/assignment-2-fall-2026-guide/"
+        className="group mt-8 flex items-center gap-4 rounded-3xl border border-[#1D4ED8]/30 bg-[#1D4ED8]/5 p-5 text-left shadow-xs transition hover:border-[#1D4ED8] hover:shadow-lg dark:border-blue-400/30 dark:bg-blue-400/10 dark:hover:border-blue-400"
+      >
+        <BookOpen className="h-8 w-8 shrink-0 text-[#1D4ED8] dark:text-blue-300" aria-hidden="true" />
+        <span className="min-w-0">
+          <span className="block text-lg font-extrabold leading-snug text-slate-900 dark:text-white">
+            VU Assignment 2 Fall 2026 Current Solution Guide
+          </span>
+          <span className="mt-1 block text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            All 23 subjects by deadline (28–31 Dec 2026) — kaun sa studio kab due hai, aur
+            Assignment 2 solution ka sahi approach, ek hi guide mein.
+          </span>
+        </span>
+        <ArrowRight
+          className="ml-auto h-6 w-6 shrink-0 text-[#1D4ED8] transition-transform group-hover:translate-x-1 dark:text-blue-300"
+          aria-hidden="true"
+        />
+      </a>
+
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <label className="relative block w-full">
           <span className="sr-only">Search subjects</span>
