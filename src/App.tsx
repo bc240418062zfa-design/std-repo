@@ -2609,7 +2609,7 @@ export default function App() {
                       {
                         kicker: 'ASSIGNMENTS & GDB 2026',
                         title: '2026 Assignments, GDBs & Turnitin Guides',
-                        stat: `${resourceTypeCounts.assignment.toLocaleString()} Assignment/GDB Files · <19% Safe`,
+                        stat: `${resourceTypeCounts.assignment.toLocaleString()} Assignment/GDB Files · originality guidance`,
                         desc: 'Clean Dev-C++ code structure, MathType equation steps, 24-hour grace period calendar, and Turnitin originality defense.',
                         cta: 'Open 2026 Assignments Hub',
                         href: '/vu-assignment-solution-2026/',

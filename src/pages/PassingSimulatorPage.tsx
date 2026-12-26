@@ -384,7 +384,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
       <CelestialPageHeader
         kickerIcon={<Award className="w-4 h-4" />}
         kickerText="Virtual University Academic Simulation Engine"
-        badgeText="20% Two-Half Compliance Engine"
+        badgeText="20% Two-Half Planning Tool"
         title={
           <>
             Exam Passing Marks &amp;{' '}
@@ -395,7 +395,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
         }
         description={
           <>
-            Ground-truth simulator modeled on official Virtual University examination regulations: evaluate the <strong className="text-white">Two-Half 20% Evaluation Rule</strong>, calculate required Final Term scores, and download an executive Academic Intelligence Report in PDF.
+            Unofficial planning simulator based on the published two-half rule — always confirm against current VU regulations: evaluate the <strong className="text-white">Two-Half 20% Evaluation Rule</strong>, calculate required Final Term scores, and download an executive Academic Intelligence Report in PDF.
           </>
         }
       >
@@ -1213,7 +1213,7 @@ export const PassingSimulatorPage: React.FC<PassingSimulatorPageProps> = ({ onSe
         {/* Footer Actions */}
         <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#E5E0D5]">
           <div className="text-xs text-slate-500">
-            All calculations strictly verify Virtual University Two-Half examination assessment guidelines.
+            Planning estimate only — confirm your result against current official VU regulations.
           </div>
           <AnimatedButton
             type="button"

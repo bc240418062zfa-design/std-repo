@@ -25,16 +25,16 @@ type Session = { id: string; createdAt: string; current?: boolean; ua?: string }
 
 function getToken(): string {
   try {
-    return sessionStorage.getItem('mihora_session') || localStorage.getItem('mihora-api-session') || '';
+    return sessionStorage.getItem('mihora_session') || sessionStorage.getItem('mihora-api-session') || '';
   } catch { return ''; }
 }
 function setToken(t: string) {
   try { sessionStorage.setItem('mihora_session', t); } catch { /* private mode */ }
-  try { localStorage.setItem('mihora-api-session', t); } catch { /* private mode */ }
+  try { sessionStorage.setItem('mihora-api-session', t); } catch { /* private mode */ }
 }
 function clearToken() {
   try { sessionStorage.removeItem('mihora_session'); } catch { /* ignore */ }
-  try { localStorage.removeItem('mihora-api-session'); } catch { /* ignore */ }
+  try { sessionStorage.removeItem('mihora-api-session'); try { localStorage.removeItem('mihora-api-session'); try { localStorage.removeItem('mihora_session'); } catch { /* ignore */ }; } catch { /* ignore */ }; } catch { /* ignore */ }
 }
 
 async function call(path: string, body?: unknown) {

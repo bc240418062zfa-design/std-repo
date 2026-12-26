@@ -309,7 +309,7 @@ export const AssignmentsHubPage: React.FC<AssignmentsHubPageProps> = ({ onOpenAs
                       aria-hidden="true"
                     />
                     <dt className="sr-only">Variants</dt>
-                    <dd>many variants you can use — edit a little</dd>
+                    <dd>many variants to learn from — write your final answer in your own words</dd>
                   </div>
                 </dl>
                 <a

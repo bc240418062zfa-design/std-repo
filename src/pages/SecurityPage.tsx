@@ -28,8 +28,8 @@ export const SecurityPage: React.FC<{ onNavigateHome: () => void }> = ({ onNavig
       icon: <EyeOff className="w-5 h-5" />,
       iconColor: 'text-blue-700',
       glow: 'rgba(37, 99, 235, 0.08)',
-      title: 'No Accounts, No Personal Profiles',
-      desc: 'We never require student account registration, LMS credentials, university roll numbers, or payment details. We use Google Analytics to count visits in aggregate, and review submissions are stored on Cloudflare only after you choose to submit one — full details are in our Privacy Policy.'
+      title: 'No Student Account Needed',
+      desc: 'Study resources need no student account, LMS credentials, roll number, or payment. The optional developer MCQ API is separate: it uses email sign-in codes and API keys, and its session token is kept only for your browser session. We use Google Analytics to count visits in aggregate, and review submissions are stored on Cloudflare only after you choose to submit one — full details are in our Privacy Policy.'
     },
     {
       icon: <FileCheck2 className="w-5 h-5" />,
@@ -60,7 +60,7 @@ export const SecurityPage: React.FC<{ onNavigateHome: () => void }> = ({ onNavig
       <CelestialPageHeader
         kickerIcon={<ShieldCheck className="w-4 h-4" />}
         kickerText="Student Trust & Safety Guarantee"
-        badgeText="No Accounts · Verified Clean Files"
+        badgeText="No Student Account Needed · Verified Clean Files"
         title={
           <>
             Privacy, Security &amp;{' '}

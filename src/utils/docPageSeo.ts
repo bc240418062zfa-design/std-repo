@@ -31,9 +31,14 @@ export function docTypeLabel(type: string): string {
 }
 
 export function buildDocPageTitle(enriched: EnrichedDocMetadata): string {
-  const titleFull = `${enriched.displayName} (${enriched.courseCode} ${enriched.format}) | MIHORA VU`;
+  const name = (enriched.displayName || '').trim();
+  // Never render a bare "CS301 –" title: fall back to course + type + format.
+  if (name.length < 8) {
+    return `${enriched.courseCode} ${docTypeLabel(enriched.type)} ${enriched.format} – ${enriched.courseTitle} | MIHORA VU`.slice(0, 60).trimEnd();
+  }
+  const titleFull = `${name} (${enriched.courseCode} ${enriched.format}) | MIHORA VU`;
   if (titleFull.length <= 60) return titleFull;
-  const fallback = `${enriched.courseCode} – ${enriched.displayName}`;
+  const fallback = `${enriched.courseCode} – ${name}`;
   // Count one HTML entity as one visible character (the old .slice(0, 60)
   // counted "&amp;" as 5 chars) and cut at a word boundary, never mid-word.
   const units = fallback.match(/&[a-zA-Z0-9#]+;|./gs) ?? [];

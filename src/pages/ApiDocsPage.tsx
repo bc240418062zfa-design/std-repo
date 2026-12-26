@@ -96,7 +96,7 @@ function SignupForm() {
     setBusy(true); setMessage('');
     try {
       const data = await call('/v1/auth/verify-otp', { email: form.email, otp });
-      if (data.sessionToken) { try { localStorage.setItem('mihora-api-session', data.sessionToken); } catch { /* private mode */ } }
+      if (data.sessionToken) { try { sessionStorage.setItem('mihora-api-session', data.sessionToken); } catch { /* private mode */ } }
       setApiKey(data.key?.apiKey || ''); setStep('done');
     } catch (err) { setMessage(err instanceof Error ? err.message : 'Verification failed.'); }
     setBusy(false);
