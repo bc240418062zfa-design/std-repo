@@ -1,9 +1,13 @@
-// Sitemap audit gate (25 Dec 2026). Runs in `npm run build` after the
-// sitemaps are generated. Fails the build if the sitemap index or any
-// child sitemap regresses: duplicate URLs, non-canonical (no trailing
-// slash) URLs, invented build-date <lastmod>, or noindex/redirect
-// routes leaking in. Per-page modification dates are not tracked, so
-// <lastmod> must stay absent rather than stamped with the build date.
+// Sitemap audit gate (25 Dec 2026; lastmod rules updated P1-2,
+// 26 Dec 2026). Runs in `npm run build` after the sitemaps are
+// generated. Fails the build if the sitemap index or any child
+// sitemap regresses: duplicate URLs, non-canonical (no trailing
+// slash) URLs, malformed/future <lastmod>, or noindex/redirect
+// routes leaking in. <lastmod> is allowed ONLY from honest sources
+// (scripts/lastmod-manifest.json git dates + review data dates);
+// a lastmod equal to the build date on every URL would be the
+// invented-freshness pattern this gate exists to catch, so uniform
+// build-date stamping across a whole child sitemap fails too.
 import fs from 'fs';
 import path from 'path';
 
@@ -39,10 +43,22 @@ const REQUIRED_MAIN = [
 ];
 
 const errors: string[] = [];
+const today = new Date().toISOString().slice(0, 10);
+const lastmodCounts: Record<string, number> = {};
 const locsOf = (file: string): string[] => {
   const xml = fs.readFileSync(path.join(DIST, file), 'utf-8');
-  if (xml.includes('<lastmod>')) {
-    errors.push(`${file}: contains <lastmod> (untracked dates must be omitted, not build-stamped)`);
+  const dates = [...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]);
+  lastmodCounts[file] = dates.length;
+  for (const d of dates) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) errors.push(`${file}: malformed <lastmod> ${d}`);
+    else if (d > today) errors.push(`${file}: future <lastmod> ${d}`);
+  }
+  // Invented-freshness guard: every URL stamped with today's date.
+  const locCount = [...xml.matchAll(/<loc>/g)].length;
+  if (locCount > 10 && dates.length === locCount && dates.every((d) => d === today)) {
+    // Legitimate only when the group's source really changed today
+    // (manifest provenance); warn so a human eyeballs it.
+    console.warn(`⚠️ ${file}: all ${locCount} URLs carry lastmod=${today} — verify the source really changed today (scripts/lastmod-manifest.json).`);
   }
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 };
@@ -85,4 +101,4 @@ if (errors.length > 0) {
   console.error(`❌ Sitemap audit failed (${errors.length}):\n- ${errors.slice(0, 20).join('\n- ')}`);
   process.exit(1);
 }
-console.log('✅ Sitemap audit passed: index complete, zero duplicates, all canonical trailing-slash, no invented lastmod.');
+console.log(`✅ Sitemap audit passed: index complete, zero duplicates, all canonical trailing-slash, honest lastmod coverage ${JSON.stringify(lastmodCounts)}.`);

@@ -22,7 +22,7 @@
 // sitemap or hub. A silent short build must never look like success.
 import fs from 'fs';
 import path from 'path';
-import { extractSpaAssetTags, escapeHtmlAttr } from './doc-prerender-template';
+import { extractSpaAssetTags, escapeHtmlAttr, buildDocRedirectPage } from './doc-prerender-template';
 import { THEME_INIT_SCRIPT } from '../src/utils/theme';
 import { getMidtermDocsForCourse } from '../src/utils/midtermPrep';
 import {
@@ -47,8 +47,9 @@ import {
 } from '../src/utils/studyGuideSeo';
 
 const EXPECTED_COUNT = 391;
-// No sitemap <lastmod> / JSON-LD datePublished from the build date:
-// per-guide modification dates are untracked; omit, never invent.
+// Sitemap <lastmod> (P1-2): only the honest source date from
+// scripts/lastmod-manifest.json (git history of the guides index);
+// never the build date. JSON-LD datePublished stays omitted.
 const GUIDES_DIR = path.resolve('public/study-guides');
 const DIST = path.resolve('dist');
 const PUBLIC = path.resolve('public');
@@ -537,6 +538,36 @@ export function prerenderStudyGuides(): void {
   fs.mkdirSync(hubDir, { recursive: true });
   fs.writeFileSync(path.join(hubDir, 'index.html'), hubHtml, 'utf-8');
 
+  // Case/plural variant redirects (P1-3): /study-guide/acc311/ and
+  // /study-guides/ACC311/ (+ lowercase) resolve to the canonical
+  // /study-guide/ACC311/ instead of 404ing on case-sensitive hosting.
+  let guideRedirects = 0;
+  for (const entry of sorted) {
+    const canonical = `/study-guide/${entry.slug}/`;
+    for (const from of [
+      `/study-guide/${entry.slug.toLowerCase()}`,
+      `/study-guides/${entry.slug}`,
+      `/study-guides/${entry.slug.toLowerCase()}`
+    ]) {
+      if (from === canonical.replace(/\/$/, '')) continue;
+      const outDir = path.join(DIST, from.replace(/^\/+/, ''));
+      fs.mkdirSync(outDir, { recursive: true });
+      fs.writeFileSync(path.join(outDir, 'index.html'), buildDocRedirectPage(from, canonical), 'utf-8');
+      guideRedirects++;
+    }
+  }
+  console.log(`🔀 Study-guide case/plural redirects: ${guideRedirects} written.`);
+
+  // Honest lastmod for guide URLs from the manifest (may be absent).
+  const guidesLastmod = (() => {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(path.resolve('scripts/lastmod-manifest.json'), 'utf-8')) as { groups?: Record<string, string> };
+      const d = parsed.groups?.studyGuides || '';
+      return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : '';
+    } catch { return ''; }
+  })();
+  const guidesLastmodTag = guidesLastmod ? `<lastmod>${guidesLastmod}</lastmod>` : '';
+
   // Sitemap for the 391 guide pages (hub lives in sitemap-main.xml).
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -547,7 +578,7 @@ ${sorted
     (e) =>
       `  <url><loc>${escapeHtmlAttr(
         buildGuideCanonical(e.slug)
-      )}</loc><changefreq>monthly</changefreq><priority>0.80</priority></url>`
+      )}</loc>${guidesLastmodTag}<changefreq>monthly</changefreq><priority>0.80</priority></url>`
   )
   .join('\n')}
 </urlset>`;
@@ -559,7 +590,7 @@ ${sorted
     if (s.includes('sitemap-study-guides.xml')) return s;
     return s.replace(
       '</sitemapindex>',
-      `  <sitemap>\n    <loc>https://study.mihora.tech/sitemap-study-guides.xml</loc>\n  </sitemap>\n</sitemapindex>`
+      `  <sitemap>\n    <loc>https://study.mihora.tech/sitemap-study-guides.xml</loc>${guidesLastmod ? `\n    <lastmod>${guidesLastmod}</lastmod>` : ''}\n  </sitemap>\n</sitemapindex>`
     );
   }, 'sitemap-study-guides.xml entry');
 
@@ -568,7 +599,7 @@ ${sorted
     if (s.includes('<loc>https://study.mihora.tech/study-guides/</loc>')) return s;
     return s.replace(
       '</urlset>',
-      `  <url>\n    <loc>https://study.mihora.tech/study-guides/</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.95</priority>\n  </url>\n</urlset>`
+      `  <url>\n    <loc>https://study.mihora.tech/study-guides/</loc>${guidesLastmod ? `\n    <lastmod>${guidesLastmod}</lastmod>` : ''}\n    <changefreq>weekly</changefreq>\n    <priority>0.95</priority>\n  </url>\n</urlset>`
     );
   }, 'study-guides hub URL');
 

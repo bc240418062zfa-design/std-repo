@@ -90,7 +90,7 @@ const fullHtml = `<!doctype html>
     
     <!-- Primary High-Ranking Search Engine Title & Description (Targeting 'mihora vu' & 'vu assignment solution 2026') -->
     <title>MIHORA VU – VU Assignment Solution 2026 &amp; Past Papers</title>
-    <meta name="description" content="MIHORA VU Study Library: VU Assignment Solution 2026, ${UNIQUE_RESOURCES.toLocaleString()} unique solved past papers, handouts &amp; quizzes for all ${courses.length}+ Virtual University courses." />
+    <meta name="description" content="MIHORA VU Study Library: VU Assignment Solution 2026, ${UNIQUE_RESOURCES.toLocaleString()} unique study files — past papers, handouts &amp; quizzes for ${courses.length} Virtual University courses." />
     <meta name="author" content="MIHORA VU Study" />
     <meta name="publisher" content="MIHORA" />
     
@@ -109,7 +109,7 @@ const fullHtml = `<!doctype html>
     <meta property="og:site_name" content="MIHORA VU Study" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="MIHORA VU – VU Assignment Solution 2026 &amp; Past Papers" />
-    <meta property="og:description" content="${UNIQUE_RESOURCES.toLocaleString()} unique VU solved past papers, midterms, finals, handouts, MCQs &amp; 2026 assignment solution guides for all ${courses.length} courses." />
+    <meta property="og:description" content="${UNIQUE_RESOURCES.toLocaleString()} unique VU study files — midterms, finals, handouts, MCQs &amp; assignment guides for ${courses.length} courses." />
     <meta property="og:url" content="https://study.mihora.tech/" />
     <meta property="og:image" content="https://study.mihora.tech/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -119,7 +119,7 @@ const fullHtml = `<!doctype html>
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="MIHORA VU – VU Assignment Solution 2026 &amp; Past Papers" />
-    <meta name="twitter:description" content="${UNIQUE_RESOURCES.toLocaleString()} unique VU solved past papers, midterms, finals, handouts, MCQs &amp; 2026 assignment solution guides for all ${courses.length} courses." />
+    <meta name="twitter:description" content="${UNIQUE_RESOURCES.toLocaleString()} unique VU study files — midterms, finals, handouts, MCQs &amp; assignment guides for ${courses.length} courses." />
     <meta name="twitter:image" content="https://study.mihora.tech/og-cover.jpg" />
 
     <!-- Technical Webmaster & Indexing Directives -->
@@ -212,7 +212,7 @@ const fullHtml = `<!doctype html>
             "Virtual University Past Papers Library",
             "VU Assignment Solution 2026 Portal"
           ],
-          "description": "Comprehensive academic library for Virtual University containing ${UNIQUE_RESOURCES.toLocaleString()} unique past papers, lecture handouts, and 2026 assignment solutions for all ${courses.length}+ courses (${TOTAL_RESOURCES.toLocaleString()} catalog records).",
+          "description": "Comprehensive academic library for Virtual University containing ${UNIQUE_RESOURCES.toLocaleString()} unique study files — past papers, lecture handouts and assignment guides — for ${courses.length} courses (${TOTAL_RESOURCES.toLocaleString()} catalog records).",
           "publisher": {
             "@id": "https://study.mihora.tech/#organization"
           },
@@ -259,7 +259,7 @@ const fullHtml = `<!doctype html>
               "name": "Where can I get Moaaz and Waqar Siddhu solved midterm and final past papers?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "MIHORA VU hosts ${UNIQUE_RESOURCES.toLocaleString()} unique study files (${TOTAL_RESOURCES.toLocaleString()} catalog records) including complete Moaaz and Waqar Siddhu past paper collections for all ${courses.length} VU subjects, available via direct download without registration."
+                "text": "MIHORA VU hosts ${UNIQUE_RESOURCES.toLocaleString()} unique study files (${TOTAL_RESOURCES.toLocaleString()} catalog records) including Moaaz and Waqar Siddhu solved past papers where available, free to download without registration."
               }
             },
             {
@@ -361,7 +361,7 @@ const fullHtml = `<!doctype html>
           VU Solved Past Papers, Handouts &amp; Interactive Exam Practice
         </h1>
         <p style="font-size: 1.15rem; color: #475569; max-width: 850px; line-height: 1.6;">
-          MIHORA VU Study — the Virtual University study platform by MIHORA (mihora.tech), offering ${UNIQUE_RESOURCES.toLocaleString()} unique study files for all ${courses.length}+ Virtual University courses. Access <strong>VU Assignment Solution 2026 (Latest Session)</strong>, Moaaz &amp; Waqar Siddhu solved midterm &amp; final papers, lecture handouts, and quizzes with 100% direct high-speed links.
+          MIHORA VU Study — the Virtual University study platform by MIHORA (mihora.tech), offering ${UNIQUE_RESOURCES.toLocaleString()} unique study files for ${courses.length} Virtual University courses. Access <strong>VU Assignment Solution 2026 (Latest Session)</strong>, Moaaz &amp; Waqar Siddhu solved midterm &amp; final papers, lecture handouts, and quizzes — free direct downloads, no sign-up.
         </p>
         <p style="font-size: 1rem; color: #475569; max-width: 850px; line-height: 1.6; margin-top: 0.75rem;">
           Instant downloads for Virtual University solved papers (Moaaz &amp; Waqar Siddhu), official handouts, 2026 assignment guides, and interactive subject MCQ quizzes.
@@ -498,7 +498,7 @@ const fullHtml = `<!doctype html>
                 Where can I get Moaaz and Waqar Siddhu solved midterm and final past papers?
               </h3>
               <p style="color: #475569; line-height: 1.6; font-size: 0.95rem;">
-                MIHORA VU hosts ${UNIQUE_RESOURCES.toLocaleString()} unique study files (${TOTAL_RESOURCES.toLocaleString()} catalog records) including complete Moaaz and Waqar Siddhu past paper collections for all ${courses.length} VU subjects, available via direct download without registration.
+                MIHORA VU hosts ${UNIQUE_RESOURCES.toLocaleString()} unique study files (${TOTAL_RESOURCES.toLocaleString()} catalog records) including Moaaz and Waqar Siddhu solved past papers where available, free to download without registration.
               </p>
             </div>
             <div style="padding: 1.25rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;">

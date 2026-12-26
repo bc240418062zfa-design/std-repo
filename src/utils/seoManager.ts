@@ -5,7 +5,8 @@ import { getAllMidtermPrepEntries, getMidtermCoursesGrouped } from './midtermPre
 import { DEMO_EXAM_QUESTION_COUNT_TOTAL, DEMO_EXAM_SUBJECT_COUNT } from '../components/demo-exam/stats';
 import { MCQ_BANK_DESCRIPTION, MCQ_BANK_TITLE, buildMcqBankArticleJsonLd, buildMcqBankFaqJsonLd } from '../data/mcqBankArticle';
 import { ASSIGNMENT_STUDIOS, ASSIGNMENTS_HUB_SEO, assignmentStudioSeo, getAssignmentStudio } from '../data/assignments/meta';
-import { UNIQUE_RESOURCES_FALLBACK, UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK } from './libraryStats';
+import { UNIQUE_RESOURCES_FALLBACK, UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK, UNIQUE_FILES_BY_COURSE, UNIQUE_TYPE_COUNTS_BY_COURSE } from './libraryStats';
+import { buildCourseKeywords, buildCoursePageDescription, buildCoursePageTitle } from './courseSeo';
 import {
   buildDocJsonLdGraph,
   buildDocMetaDescription,
@@ -132,7 +133,7 @@ export function syncRouteSeo({
   // the runtime overwrites document.title on hydration, so a longer title
   // here would undo the prerender's ≤60-char titles in search results.
   let title = 'MIHORA VU – VU Assignment Solution 2026 & Past Papers';
-  let desc = `MIHORA VU Study Library: VU Assignment Solution 2026, ${totalResources.toLocaleString()} unique solved past papers, handouts & quizzes for all ${courses.length}+ Virtual University courses.`;
+  let desc = `MIHORA VU Study Library: VU Assignment Solution 2026, ${totalResources.toLocaleString()} unique study files — past papers, handouts & quizzes for ${courses.length} Virtual University courses.`;
   let keywords = 'vu past papers, vu mcqs bank, vu live mids mcqs, vu live quiz bank, vu solved handouts pdf, vu midterm solved papers, vu final term solved papers, vu assignment solution 2026, virtual university passing marks calculator, vu subjective solved questions, moaaz past papers, waqar siddhu past papers, mihora vu';
   let canonicalPath = '/';
   const breadcrumbs: Array<{ name: string; item: string }> = [
@@ -226,15 +227,16 @@ export function syncRouteSeo({
   } else if (page === 'home' && selectedCourseCode) {
     const match = courses.find((c) => c.code === selectedCourseCode);
     const titleSuffix = match ? ` – ${match.title}` : '';
-    // Keep titles ≤60 chars, mirroring the prerender: long official course
-    // titles drop the brand suffix so hydration never lengthens the title.
-    const coursePageTitleFull = `${selectedCourseCode}${titleSuffix} | MIHORA VU`;
-    title =
-      coursePageTitleFull.length > 60
-        ? `${selectedCourseCode}${titleSuffix}`
-        : coursePageTitleFull;
-    desc = `Verified ${selectedCourseCode}${match ? ` (${match.title})` : ''} Assignment 1 & 2 Solution 2026, GDB, solved midterm & final past papers, live MCQs, handouts PDF and subjective notes — free on MIHORA VU.`;
-    keywords = `${selectedCourseCode} assignment 1 solution 2026, ${selectedCourseCode} assignment 2 solution 2026, ${selectedCourseCode} assignment solution 2026, ${selectedCourseCode} gdb solution 2026, ${selectedCourseCode} past papers, ${selectedCourseCode} mcqs bank, ${selectedCourseCode} live mids mcqs, ${selectedCourseCode} handouts pdf, ${selectedCourseCode} midterm solved, ${selectedCourseCode} finalterm solved, ${selectedCourseCode} subjective`;
+    // Shared course SEO builders (P1-4) — identical to the prerender,
+    // intent-led title, only existing categories promised, ≤60/≤160.
+    const courseCounts = UNIQUE_TYPE_COUNTS_BY_COURSE[selectedCourseCode.toUpperCase()] || {};
+    const courseUniqueFiles = UNIQUE_FILES_BY_COURSE[selectedCourseCode.toUpperCase()] || 0;
+    const coursePrepQuestions = getAllMidtermPrepEntries()
+      .filter((e) => e.courseCode.toUpperCase() === selectedCourseCode.toUpperCase())
+      .reduce((n, e) => n + (e.itemCount || 0), 0);
+    title = buildCoursePageTitle(selectedCourseCode, match?.title || selectedCourseCode, courseCounts, coursePrepQuestions);
+    desc = buildCoursePageDescription(selectedCourseCode, match?.title || selectedCourseCode, courseCounts, courseUniqueFiles, coursePrepQuestions);
+    keywords = buildCourseKeywords(selectedCourseCode, courseCounts);
     canonicalPath = `/courses/${selectedCourseCode.toLowerCase()}`;
     breadcrumbs.push(
       { name: 'Courses', item: `${BASE_URL}/courses` },
@@ -258,8 +260,8 @@ export function syncRouteSeo({
       }
     });
   } else if (page === 'courses') {
-    title = `VU Course List – All ${courses.length}+ Subjects, Past Papers & Handouts`;
-    desc = `Complete Virtual University course list covering all ${courses.length} subject codes (CS, MTH, MGT, ENG, PAK, PSY, ZOO, EDU) with solved midterm papers, final term files, handouts PDF, and 2026 assignment guides.`;
+    title = `VU Course List – All ${courses.length} Subjects & Past Papers`;
+    desc = `Virtual University course list: all ${courses.length} subject codes with past papers, handouts PDF, Prep Hub packs and study guides where available. Free, no login.`;
     keywords = 'vu course list, virtual university all courses list, vu course codes, vu subjects directory, vu past papers list, vu assignment solution 2026';
     canonicalPath = '/courses';
     breadcrumbs.push({ name: `Courses (${courses.length})`, item: `${BASE_URL}/courses` });
