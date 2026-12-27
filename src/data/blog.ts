@@ -6,6 +6,7 @@
 
 import { ASSIGNMENT_2_GUIDE } from './assignment2Guide';
 import { VU_TOOLKIT_BLOG } from './vuToolkitBlog';
+import { SCHOLARSHIPS_BLOG } from './scholarshipsBlog';
 
 export interface BlogPost {
   slug: string;
@@ -35,6 +36,18 @@ export const BLOG_INTRO = [
 ] as const;
 
 export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: SCHOLARSHIPS_BLOG.slug,
+    title: SCHOLARSHIPS_BLOG.h1,
+    description: SCHOLARSHIPS_BLOG.description,
+    href: SCHOLARSHIPS_BLOG.canonicalPath,
+    category: SCHOLARSHIPS_BLOG.category,
+    author: SCHOLARSHIPS_BLOG.author,
+    datePublished: SCHOLARSHIPS_BLOG.datePublished,
+    datePublishedDisplay: '27 December 2026',
+    readingNote: '11 scholarships · January-February 2027 deadlines · documents aur consultant guide',
+    cta: 'Calendar parhen',
+  },
   {
     slug: VU_TOOLKIT_BLOG.slug,
     title: VU_TOOLKIT_BLOG.h1,
