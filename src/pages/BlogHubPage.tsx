@@ -30,6 +30,18 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ onOpenPost }) => {
         asaan alfaaz mein.
       </p>
 
+      <p className="mt-5 text-base leading-8 text-slate-600 dark:text-slate-300">
+        Start here: pehle{' '}
+        <a href="/blog/is-vu-toolkit-safe-legal-ethical/" onClick={postClick('is-vu-toolkit-safe-legal-ethical')} className="font-bold text-[#1D4ED8] underline decoration-2 underline-offset-2 hover:text-[#1E40AF] dark:text-blue-300">
+          VU Toolkit safety, legality and ethics investigation
+        </a>{' '}
+        parhen, phir{' '}
+        <a href="/blog/fully-funded-scholarships-2027-january-february-deadlines/" onClick={postClick('fully-funded-scholarships-2027-january-february-deadlines')} className="font-bold text-[#1D4ED8] underline decoration-2 underline-offset-2 hover:text-[#1E40AF] dark:text-blue-300">
+          fully funded scholarships 2027 deadline calendar
+        </a>{' '}
+        se apni applications plan karen.
+      </p>
+
       <ul className="mt-10 divide-y divide-[#E5E0D5] dark:divide-white/10">
         {BLOG_POSTS.map((post) => (
           <li key={post.slug} className="py-7 first:pt-0">

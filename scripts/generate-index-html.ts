@@ -413,6 +413,12 @@ const fullHtml = `<!doctype html>
           </div>
         </div>
 
+        <!-- Latest from the Blog (prerendered from App.tsx home section) -->
+        <section style="margin-top: 2rem;">
+          <h2 style="font-size: 1.4rem; font-weight: 800; color: #0f172a;">Latest from the Blog</h2>
+          <p style="color: #475569; line-height: 1.7; margin-top: 0.5rem;">Clear, practical guides for Virtual University students — safety, rules and real opportunities. Start with our investigation: <a href="/blog/is-vu-toolkit-safe-legal-ethical/" style="color: #1d4ed8; font-weight: 700;">is VU Toolkit safe, legal and ethical? Extension and App 2.0 explained</a>, or plan ahead with the <a href="/blog/fully-funded-scholarships-2027-january-february-deadlines/" style="color: #1d4ed8; font-weight: 700;">fully funded scholarships 2027 January–February deadline calendar</a>. More guides on the <a href="/blog/" style="color: #1d4ed8; font-weight: 700;">MIHORA VU Study blog</a>.</p>
+        </section>
+
         <!-- Hero course strip (prerendered marquee from Hero.tsx) -->
         <p style="margin-top: 1.5rem; font-size: 0.95rem; color: #475569; line-height: 2;">
           <strong style="color: #0f172a;">Top courses:</strong>

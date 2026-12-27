@@ -402,7 +402,7 @@ const assignment2GuideBodyHtml = (() => {
         ${g.marks.paras.map(para).join('')}
         <h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;margin-top:2.5rem;line-height:1.3;">${escapeHtmlAttr(g.faqHeading)}</h2>
         ${faqsHtml}
-        <p style="margin-top:2rem;line-height:2;color:#475569;">${escapeHtmlAttr(g.footer)} <a href="/assignments/" style="color:#1d4ed8;font-weight:700;">Tamam studios: Assignments Hub</a> · <a href="/vu-assignment-solution-2026/" style="color:#1d4ed8;font-weight:700;">Assignments 2026 &amp; Turnitin Guide</a> · <a href="/prep-hub/" style="color:#1d4ed8;font-weight:700;">Prep Hub</a></p>
+        <p style="margin-top:2rem;line-height:2;color:#475569;">${escapeHtmlAttr(g.footer)} <a href="/assignments/" style="color:#1d4ed8;font-weight:700;">Tamam studios: Assignments Hub</a> · <a href="/vu-assignment-solution-2026/" style="color:#1d4ed8;font-weight:700;">Assignments 2026 &amp; Turnitin Guide</a> · <a href="/prep-hub/" style="color:#1d4ed8;font-weight:700;">Prep Hub</a> · <a href="/blog/is-vu-toolkit-safe-legal-ethical/" style="color:#1d4ed8;font-weight:700;">Quiz bypass tools aur academic integrity: VU Toolkit investigation</a></p>
       </article>`;
 })();
 
@@ -412,6 +412,7 @@ const blogHubBodyHtml = `
       <div style="max-width:1152px;margin:2rem auto;padding:0 1.5rem 3rem;font-family:sans-serif;">
         <h1 style="font-size:2.25rem;font-weight:900;color:#0f172a;line-height:1.25;">Blog</h1>
         <p style="color:#475569;line-height:1.8;font-size:1.05rem;margin-top:0.75rem;">Virtual University students ke liye clear, practical guides — har post apni type ki, asaan alfaaz mein.</p>
+        <p style="color:#475569;line-height:1.8;font-size:1.05rem;margin-top:1rem;">Start here: pehle <a href="/blog/is-vu-toolkit-safe-legal-ethical/" style="color:#1d4ed8;font-weight:700;">VU Toolkit safety, legality and ethics investigation</a> parhen, phir <a href="/blog/fully-funded-scholarships-2027-january-february-deadlines/" style="color:#1d4ed8;font-weight:700;">fully funded scholarships 2027 deadline calendar</a> se apni applications plan karen.</p>
         <ul style="list-style:none;padding:0;margin-top:2rem;">
           ${BLOG_POSTS.map((post) => `<li style="padding:1.75rem 0;border-top:1px solid #e5e0d5;"><div style="color:#64748b;font-weight:600;font-size:0.92rem;">${escapeHtmlAttr(post.datePublishedDisplay)} · ${escapeHtmlAttr(post.category)}</div><a href="${post.href}" style="text-decoration:none;font-weight:800;color:#0f172a;font-size:1.4rem;display:block;margin-top:0.5rem;line-height:1.35;">${escapeHtmlAttr(post.title)}</a><div style="color:#475569;margin-top:0.5rem;line-height:1.7;max-width:820px;">${escapeHtmlAttr(post.description)}</div><a href="${post.href}" style="color:#1d4ed8;font-weight:700;display:inline-block;margin-top:0.75rem;">${escapeHtmlAttr(post.cta)}</a></li>`).join('')}
         </ul>
@@ -423,7 +424,8 @@ const blogHubBodyHtml = `
 const renderBlogMarkdownBodyHtml = (
   markdown: string,
   category: string,
-  author: string
+  author: string,
+  relatedLinksHtml = ''
 ): string => {
   const inlineHtml = (text: string): string =>
     parseInline(text)
@@ -479,6 +481,7 @@ const renderBlogMarkdownBodyHtml = (
       <article style="max-width:820px;margin:2rem auto;padding:0 1rem 3rem;font-family:sans-serif;">
         <p style="color:#64748b;font-weight:600;">${escapeHtmlAttr(category)} · 27 December 2026 · ${escapeHtmlAttr(author)}</p>
         ${blocksHtml}
+        ${relatedLinksHtml}
         <p style="margin-top:2.5rem;line-height:2;color:#475569;"><a href="/blog/" style="color:#1d4ed8;font-weight:700;">Tamam blog posts</a> · <a href="/prep-hub/" style="color:#1d4ed8;font-weight:700;">Prep Hub</a> · <a href="/mcqs/" style="color:#1d4ed8;font-weight:700;">Demo Exam</a></p>
       </article>`;
 };
@@ -486,7 +489,8 @@ const renderBlogMarkdownBodyHtml = (
 const vuToolkitBlogBodyHtml = renderBlogMarkdownBodyHtml(
   VU_TOOLKIT_BLOG_MARKDOWN,
   VU_TOOLKIT_BLOG.category,
-  VU_TOOLKIT_BLOG.author
+  VU_TOOLKIT_BLOG.author,
+  `<nav aria-label="Related reading" style="margin-top:2.5rem;border:1px solid #e5e0d5;border-radius:16px;background:#f8fafc;padding:1.25rem;"><h2 style="font-size:1.15rem;font-weight:800;color:#0f172a;">Related reading</h2><ul style="line-height:2;margin-top:0.5rem;padding-left:1.25rem;"><li><a href="/assignments/assignment-2-fall-2026-guide/" style="color:#1d4ed8;font-weight:700;">VU Assignment 2 Fall 2026 guide — apna kaam apne alfaaz mein</a></li><li><a href="/security/" style="color:#1d4ed8;font-weight:700;">Privacy, security and resource safety for VU students</a></li><li><a href="/prep-hub/" style="color:#1d4ed8;font-weight:700;">Prep Hub — exam preparation packs</a></li><li><a href="/mcqs/" style="color:#1d4ed8;font-weight:700;">Demo Exam — practise MCQs the honest way</a></li><li><a href="/blog/fully-funded-scholarships-2027-january-february-deadlines/" style="color:#1d4ed8;font-weight:700;">Fully funded scholarships 2027 deadline calendar</a></li></ul></nav>`
 );
 
 // Blog post 3 (Fully Funded Scholarships 2027 calendar): same renderer,
@@ -494,7 +498,8 @@ const vuToolkitBlogBodyHtml = renderBlogMarkdownBodyHtml(
 const scholarshipsBlogBodyHtml = renderBlogMarkdownBodyHtml(
   SCHOLARSHIPS_BLOG_MARKDOWN,
   SCHOLARSHIPS_BLOG.category,
-  SCHOLARSHIPS_BLOG.author
+  SCHOLARSHIPS_BLOG.author,
+  `<nav aria-label="Related reading" style="margin-top:2.5rem;border:1px solid #e5e0d5;border-radius:16px;background:#f8fafc;padding:1.25rem;"><h2 style="font-size:1.15rem;font-weight:800;color:#0f172a;">Related reading</h2><ul style="line-height:2;margin-top:0.5rem;padding-left:1.25rem;"><li><a href="/student-offers/" style="color:#1d4ed8;font-weight:700;">Student offers — free tools and discounts with your student email</a></li><li><a href="/handbook/" style="color:#1d4ed8;font-weight:700;">VU Student Handbook and FAQs</a></li><li><a href="/blog/is-vu-toolkit-safe-legal-ethical/" style="color:#1d4ed8;font-weight:700;">Is VU Toolkit safe, legal and ethical?</a></li></ul></nav>`
 );
 
 const ROUTES: RouteSEO[] = [
@@ -1220,6 +1225,8 @@ const ROUTES: RouteSEO[] = [
           <li style="color: #475569; line-height: 1.7;">Never reuse your LMS password on any other site, and never share it with anyone offering to "check" your assignments or results.</li>
           <li style="color: #475569; line-height: 1.7;">Assignment samples are for learning and personalisation; submitting an identical copy can earn zero marks, so always make the work your own.</li>
         </ul>
+        <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Browser extensions and LMS helper tools</h2>
+        <p style="color: #475569; line-height: 1.7; margin-top: 0.75rem;">Many students are offered browser extensions and apps that promise to bypass quiz controls, skip lectures or solve graded work inside VULMS. Before installing any of them, read our evidence-based investigation, <a href="/blog/is-vu-toolkit-safe-legal-ethical/">is VU Toolkit safe, legal and ethical?</a> — it checks the developer's own public claims against Virtual University discipline rules, HEC guidance and basic account-safety practice, so you can judge the risk to your grades and your LMS account yourself.</p>
         <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Questions and removal requests</h2>
         <p style="color: #475569; line-height: 1.7; margin-top: 0.75rem;">Privacy questions, review-removal requests and safety reports go to <a href="mailto:support@mihora.tech">support@mihora.tech</a> or through the <a href="/request/">request page</a>; legal and copyright notices go to <a href="mailto:hr@mihora.tech">hr@mihora.tech</a>. Including the exact page link helps us act quickly. See also <a href="/about/">About MIHORA VU Study</a> and the <a href="/disclaimer/">Academic Disclaimer</a>.</p>
       </div>
@@ -1271,7 +1278,7 @@ const ROUTES: RouteSEO[] = [
           ${STUDENT_OFFERS.length} student offers in one place for Virtual University and all students: free software, AI tools, GitHub Student Developer Pack offers, design apps, cloud hosting, learning platforms, shopping and travel discounts. Claim each offer on the official provider website with your student email or ID. Offer data last updated ${STUDENT_OFFERS_SYNCED} using the independent third-party directory studentoffers.co, which is not operated by MIHORA VU — offers change, so always verify on the official site.
         </p>
         <p style="margin-top: 1rem; color: #475569;">
-          Also free on MIHORA VU: <a href="/mcqs/" style="color: #1d4ed8; font-weight: 700;">Demo Exam — ${demoExamQuestionCount.toLocaleString()} MCQs</a> · <a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a> · <a href="/handbook/" style="color: #1d4ed8; font-weight: 700;">VU Handbook</a> · <a href="/courses/" style="color: #1d4ed8; font-weight: 700;">All ${allCoursesList.length} Courses</a>
+          Also free on MIHORA VU: <a href="/mcqs/" style="color: #1d4ed8; font-weight: 700;">Demo Exam — ${demoExamQuestionCount.toLocaleString()} MCQs</a> · <a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">Prep Hub</a> · <a href="/handbook/" style="color: #1d4ed8; font-weight: 700;">VU Handbook</a> · <a href="/courses/" style="color: #1d4ed8; font-weight: 700;">All ${allCoursesList.length} Courses</a> · <a href="/blog/fully-funded-scholarships-2027-january-february-deadlines/" style="color: #1d4ed8; font-weight: 700;">Fully funded scholarships 2027 deadlines</a>
         </p>
         ${studentOffersHtml}
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Student Offers — FAQs</h2>

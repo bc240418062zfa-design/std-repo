@@ -157,7 +157,8 @@ export const StudentOffersPage: React.FC = () => {
           <a href="/prep-hub/" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">Prep Hub solved packs</a> ·{' '}
           <a href="/past-papers/" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">Solved Past Papers</a> ·{' '}
           <a href="/handbook/" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">VU Handbook &amp; FAQs</a> ·{' '}
-          <a href="/courses/" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">All 455 Courses</a>
+          <a href="/courses/" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">All 455 Courses</a> ·{' '}
+          <a href="/blog/fully-funded-scholarships-2027-january-february-deadlines/" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">Fully funded scholarships 2027 deadlines</a>
         </p>
       </section>
 

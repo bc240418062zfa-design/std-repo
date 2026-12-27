@@ -157,6 +157,16 @@ export const SecurityPage: React.FC<{ onNavigateHome: () => void }> = ({ onNavig
         </p>
       </ScrollReveal>
 
+      {/* Browser extensions / LMS tools guidance */}
+      <ScrollReveal className="bg-white rounded-2xl border border-[#E5E0D5] p-6 sm:p-8 space-y-3 shadow-xs text-sm leading-7 text-slate-600">
+        <h2 className="text-lg font-bold text-slate-900">Browser Extensions and LMS Helper Tools</h2>
+        <p>
+          Many students are offered browser extensions and apps that promise to bypass quiz controls, skip lectures or solve graded work inside VULMS. Before installing any of them, read our evidence-based investigation,{' '}
+          <a href="/blog/is-vu-toolkit-safe-legal-ethical/" className="text-blue-700 font-semibold hover:underline">is VU Toolkit safe, legal and ethical?</a>
+          {' '}— it checks the developer's own public claims against Virtual University discipline rules, HEC guidance and basic account-safety practice, so you can judge the risk to your grades and your LMS account yourself.
+        </p>
+      </ScrollReveal>
+
       {/* Return to Library CTA */}
       <ScrollReveal
         direction="up"

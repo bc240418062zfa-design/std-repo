@@ -245,6 +245,13 @@ export const Assignment2GuidePage: React.FC<Assignment2GuidePageProps> = ({
             >
               Prep Hub
             </a>
+            {' · '}
+            <a
+              href="/blog/is-vu-toolkit-safe-legal-ethical/"
+              className="font-bold text-[#1D4ED8] underline decoration-2 underline-offset-2 hover:text-[#1E40AF] dark:text-blue-300"
+            >
+              Quiz bypass tools aur academic integrity: VU Toolkit investigation
+            </a>
           </span>
         </p>
       </footer>

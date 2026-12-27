@@ -186,7 +186,15 @@ export const ScholarshipsBlogPage: React.FC<ScholarshipsBlogPageProps> = ({ onNa
         );
       })}
 
-      <p className="mt-12 border-t border-[#E5E0D5] pt-6 dark:border-white/10">
+      <nav aria-label="Related reading" className="mt-12 rounded-2xl border border-[#E5E0D5] bg-slate-50 p-5 dark:border-white/10 dark:bg-white/5">
+        <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">Related reading</h2>
+        <ul className="mt-3 space-y-2 text-base leading-7">
+          <li><a href="/student-offers/" className="font-bold text-[#1D4ED8] underline decoration-2 underline-offset-2 hover:text-[#1E40AF] dark:text-blue-300">Student offers — free tools and discounts with your student email</a></li>
+          <li><a href="/handbook/" className="font-bold text-[#1D4ED8] underline decoration-2 underline-offset-2 hover:text-[#1E40AF] dark:text-blue-300">VU Student Handbook and FAQs</a></li>
+          <li><a href="/blog/is-vu-toolkit-safe-legal-ethical/" className="font-bold text-[#1D4ED8] underline decoration-2 underline-offset-2 hover:text-[#1E40AF] dark:text-blue-300">Is VU Toolkit safe, legal and ethical?</a></li>
+        </ul>
+      </nav>
+      <p className="mt-8">
         <a
           href="/blog/"
           onClick={blogClick}
