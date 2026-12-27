@@ -1,0 +1,382 @@
+var e={slug:`is-vu-toolkit-safe-legal-ethical`,title:`Is VU Toolkit Safe, Legal and Ethical? Extension and App 2.0 Explained`,h1:`Is It Safe, Legal and Ethical to Use the VU Toolkit Extension or VU Toolkit App 2.0?`,description:`Is the VU Toolkit extension or VU Toolkit App 2.0 safe, legal and ethical for Virtual University students? Technical investigation with stated limits: quiz firewall bypass, AI solving, silent question upload, password storage, VU rules, HEC framework and PECA, explained with evidence.`,keywords:`VU Toolkit, VU Toolkit extension, VU Toolkit app 2.0, VULMS 2.0, quiz firewall bypass, Virtual University, VULMS, VU quiz, GDB copy paste, is VU Toolkit safe, VU Toolkit legal, Firewall Bypass vu, VUBuddy, VU TALK`,author:`MIHORA`,category:`Student Guidance`,tags:`Virtual University, VULMS, academic integrity, student safety`,datePublished:`2026-12-27`,dateModified:`2026-12-27`,canonicalPath:`/blog/is-vu-toolkit-safe-legal-ethical/`},t=`# Is It Safe, Legal and Ethical to Use the VU Toolkit Extension or VU Toolkit App 2.0?
+
+*How Quiz Bypasses and Fake Lecture Logs Undermine VULMS Assessment Integrity*
+
+The central issue is not only an individual student cheating, and not only privacy. Virtual University of Pakistan is a federally chartered, [HEC-recognised public university](https://www.hec.gov.pk/english/universities/Pages/Punjab/Virtual-University-of-Pakistan.aspx) whose teaching and assessment run through VULMS. When third-party software is built to bypass that system's quiz controls, mark lectures watched that were not watched, and solve graded work, it interferes with the assessment controls and completion records the institution relies on to evaluate every student fairly. Privacy and account security matter, and this article covers them, but they are secondary to that institutional-integrity question.
+
+**Short answer:** do not use VU Toolkit's bypass or AI-solving features for quizzes, GDBs, assignments, lecture completion or surveys. The three questions have different answers:
+
+- **Is it safe? No.** Logging in through the app exposes your account to weak password storage, blocked sign-out, ignored SSL warnings and quiz questions coded to upload to the developer's server without notice (server receipt was not observed). The audit did not find proof that passwords are sent to the developer, but the proven storage and upload risks are serious.
+- **Is it within the rules, or lawful? No for graded bypassing.** Using these features in assessed work breaks Virtual University's unfair-means and discipline rules; AI-solving graded work also conflicts with HEC's (Higher Education Commission's) generative-AI framework. Whether particular conduct also breaches PECA, copyright, trademark or another law is for the competent authorities and courts to decide. This investigation found no rule punishing mere installation by itself.
+- **Is it ethical? No, when it replaces your graded work or fabricates completion.** AI used to learn, revise or practise is different from AI used to answer a live graded quiz, and genuine customisation such as dark mode, reminders or printing your own material is different from bypassing a university control.
+
+This article explains, in simple words, what these tools actually do, why students are tempted to use them, and what can happen if you do. Read it before you install anything.
+
+**How to read this article:** every technical claim below comes from the developer's own public listings and announcements, or from static code analysis described in the technical section. Where something is an opinion, a risk, or a matter for an authority to decide, the article says so in those words. Figures such as user counts and versions are snapshots from December 2026 and may have changed since. MIHORA is not affiliated with Virtual University, Google, Cisco or DigiSkills, and this article is not a legal finding against any person.
+
+## In this article
+
+**2-minute version:** Short answer, Roman Urdu summary and 'If you already installed or used it' below. **Full evidence:** the technical details, code inventory, evidence table and official sources further down.
+
+- Roman Urdu summary
+- What is VU Toolkit?
+- Is it legal? VU rules, HEC, PECA, copyright, trademark, Cisco/DigiSkills, privacy, store policies
+- Is it safe for your account and your data?
+- The technical details and detailed code inventory
+- Can Virtual University catch you?
+- Is it ethical, and what should you do instead?
+- Has Virtual University announced action?
+- Evidence, method and frequently asked questions
+
+## Roman Urdu summary (short version)
+
+VU Toolkit extension aur VU Toolkit App 2.0 Virtual University ke approved tools nahi hain. Ye quiz firewall bypass karte hain, lectures dekhe baghair watched mark karte hain, AI se quiz solve karte hain, GDB copy-paste on karte hain aur survey khud bhar dete hain. Graded work mein in ka istemaal VU rules ke khilaf hai, F grade aur disciplinary action ho sakta hai, aur graded work AI se solve karwana HEC ki AI guidance ke bhi khilaf hai, jis mein sazayein har university apni policy se tay karti hai. App ka code aap ke quiz questions developer ke server par bhejnay ke liye bana hai, password kamzor tareeqay se save hota hai, aur app login par apna user-agent VuToolkit/1.1 bhejti hai; ye naam akela student ID nahi batata, lekin agar VU authenticated session aur server logs mila kar check karay to app ke istemaal ki pehchan mumkin ho sakti hai. AI se seekhna theek hai, AI se graded quiz solve karwana cheating hai. Apna VULMS password kisi third-party app ya extension ko mat do, aur bypass wala tool uninstall kar do. Degree chand asaan marks se zyada qeemti hai.
+
+## If you already installed or used it — do this now
+
+Stop using the bypass and AI-solving features, uninstall the tool, and change your VULMS password from the official Virtual University site — especially if you saved it in the Accounts Manager or shared an account. Uninstalling does not erase records already submitted under your account, such as lecture or survey entries; it stops new exposure. If your institution asks, honesty and stopping early are better than continuing.
+
+## What is VU Toolkit?
+
+VU Toolkit is a third-party browser extension, also available as a mobile app listed as "VU Toolkit – VULMS 2.0" (version 1.0.4 when checked in December 2026; 2.0 is part of the listing name). It is **not made or approved by Virtual University**. Its advertised features include:
+
+- **Quiz Firewall Bypass** – skipping the compulsory quiz firewall
+- **Lecture Viewed Bypass** – marking lectures as watched without watching them
+- **Auto-Solve Quiz with AI** – sending quiz questions to an AI that tells you the answer
+- **GDB and assignment copy-paste** – enabling copy-paste where VU forbids it
+- **Quiz copy, screenshot and PDF** – copying whole quizzes out of VULMS
+- **Survey bypass** – auto-filling teacher evaluation surveys
+- **Accounts Manager** – saving and switching between multiple VULMS accounts
+- Similar bypass features for DigiSkills and Cisco NetAcad courses
+
+Some features, like a calendar, dark mode or printing your own notes, are harmless. The problem is the bypass and AI-solving features, and those are its advertised headline features.
+
+## Is it within the rules, and what does the law say?
+
+There is no single law that says "using an extension is a crime", and anyone who tells you that is exaggerating. But several laws and rules are directly relevant, and using the bypass features in graded work puts a student on the wrong side of the university and HEC rules, with criminal-law questions that only the competent authorities can decide.
+
+### 1. Virtual University rules
+
+Every VU student gives an undertaking at admission to follow university rules. Under the [VU Student (Discipline and Conduct) Regulations 2020](https://handbook.vu.edu.pk/HandBook_Pages/Student%20Discipline%20and%20Conduct%20Regulations.htm), breaking those rules is indiscipline and misconduct. VU examination papers carry a clear warning: **anyone found involved in cheating will get an F grade in that course.** That wording is the warning printed on VU exam papers; this article does not claim a specific clause number for it in the [VU Examination Regulations, 2021](https://handbook.vu.edu.pk/HandBook_Pages/Examination%20Regulations%20-%202021.htm), and the penalty in any individual case is for VU to decide under its disciplinary rules. Using unfair means in solving a question is dealt with under disciplinary rules, and serious cases can lead to cancellation of admission.
+
+Bypassing the quiz firewall, marking lectures watched when you did not watch them, submitting AI answers as your own, and copy-pasting GDBs are exactly the kind of unfair means these rules are written for.
+
+### 2. HEC's AI framework – guidance, with penalties set by institutions
+
+The Higher Education Commission notified its [Framework on the Use of Generative AI Tools in Higher Education Institutions](https://www.hec.gov.pk//english/Notifications/Lists/Notifications/Attachments/62/HEC%20Notification%20AI%20Gen-AI-HEIs.pdf) on 4 September 2026, for implementation with immediate effect, and publishes the framework on its [official GenAI framework page](https://www.hec.gov.pk/english/policies/Pages/Framework-GenAI.aspx). The framework is guidance for institutions: it distinguishes responsible AI use for learning from misuse in assessed work, and institutions must publish clear policies on what is permitted, prohibited or requires disclosure (section 7.A, page 7); it applies to students at degree-awarding institutes acknowledged by HEC (section 6, pages 6–7), which includes Virtual University, but this article does not claim VU has adopted any specific generative-AI policy of its own. Section 5.A.iv (page 5) lists using generative AI to uncover answers in exams, tests and other assessment activities as misuse when done without proper disclosure or in violation of course requirements; section 5.A.xi (page 6) lists bypassing plagiarism detection tools — the framework does not mention bypassing quiz firewalls, lecture controls, copy-paste restrictions or surveys, which are Virtual University rule matters. Section 10, 'Rules and Penalties of Plagiarism' (page 12), states that academic misconduct, together with a zero grade, follows plagiarism detection and unauthorized Generative AI tool usage in student work, in the context of assignments and theses. That is unauthorised generative-AI use in student work, not any unauthorised tool, and not a guaranteed zero in a specific VU quiz or GDB. That sentence should not be stretched into a universal penalty for every tool feature or every quiz: the framework also says detection alone is insufficient for disciplinary action without corroborating evidence of intent, and penalty decisions run through institutional committees and university rules. For a VU student, the operative consequences are the ones in VU's own examination and discipline regulations above. AI help for learning is one thing; AI silently solving your graded quiz is another.
+
+### 3. Why examination integrity matters here
+
+Virtual University of Pakistan is a federally chartered university, established under the Virtual University Ordinance, 2002 and recognised by HEC; section 8 of the Ordinance provides that the President of Pakistan is Chancellor (see [Virtual University's own organisation page](https://vu.edu.pk/AboutUs/organization)). That status is context, not a separate offence: this article does not claim that an individual student using an extension commits a constitutional violation. Article 37(c), a Principle of Policy, speaks of higher education being equally accessible to all on the basis of merit; it guides State policy and does not itself create an offence for an individual student. Article 25 guarantees equality before law and equal protection of law; a student who cheats does not, merely by doing so, establish that the State has denied another student equal protection — the accurate point is that secret bypassing destroys equal assessment conditions. Constitutional provisions on education and equality bind the State and guide policy. The practical point is narrower and sufficient on its own — large-scale bypassing of assessment controls is unfair to honest students, weakens confidence in the degree, and is dealt with under the university and HEC rules described above.
+
+### 4. Pakistan's cybercrime law (PECA 2016) – for authorities to assess
+
+The [Prevention of Electronic Crimes Act](https://senate.gov.pk/uploads/documents/1473158331_443.pdf) contains offences that can, depending on their statutory elements, cover conduct such as dishonest unauthorised copying or transmission of data, interference with an information system, electronic forgery or fraud, and unauthorised use of another person's identity information. Each PECA offence has its own elements, and they must be proved separately. For example, unauthorised copying or transmission of data requires, among other things, dishonest intention and lack of authorisation; storing another student's credentials does not by itself establish unauthorised use of identity information without examining authorisation and the surrounding circumstances. The technical section below shows why the question arises at all: the app code is built to upload quiz questions to the developer's server without notice (server receipt was not observed), sends fabricated lecture-watch reports, and can store other students' IDs and passwords. Whether those facts meet every element of any PECA section is an assessment for NCCIA and the courts. This article establishes no criminal offence.
+
+### 5. Copyright – harvesting question banks raises questions
+
+Under the [Copyright Ordinance, 1962](https://pakistancode.gov.pk/pdffiles/administratorc8dc84cf91fcedf0a4a00fc2710945a1.pdf), section 56, copyright is infringed when someone without a licence does what only the owner may do, including reproduction and distribution. Section 66 makes knowing infringement, or abetting it, punishable with up to three years' imprisonment, a fine up to Rs 100,000, or both, and section 60 gives civil remedies such as injunctions and damages.
+
+Whether particular copying infringes copyright depends on whether copyright subsists in the material, who owns it, whether reproduction was authorised, how much protected expression was taken, and whether a statutory exception applies. If VU, Cisco or another owner holds copyright in quiz questions or course materials and has not authorised their systematic harvesting or retention in a developer-controlled bank, those acts could raise infringement questions under section 56 and civil-remedy questions under section 60; section 66 additionally requires knowing infringement or abetment. Limited copying genuinely for research or private study may fall within section 57, but copying an entire quiz is not automatically fair dealing merely because a student keeps it privately. No finding of copyright infringement is made here.
+
+### 6. Trademark and passing off – "Official" is a claim
+
+The developer runs a WhatsApp channel presented as "VU TOOLKIT (Official)" and an app called "VU Toolkit – VULMS 2.0". VU, VULMS, Cisco and DigiSkills are other organisations' names and brands. This article has not verified the registration status or ownership of every VU, VULMS, Cisco or DigiSkills mark, and a truthful descriptive reference to compatibility is not automatically trademark infringement. Presenting a third-party tool as "Official", or otherwise in a manner likely to suggest authorisation or endorsement where none exists, could raise questions under the Trade Marks Ordinance, 2001 if a relevant registered mark is involved, or passing-off questions, which would require proof of goodwill, misrepresentation and damage or likely damage. No authorisation was identified in the listings and code reviewed, but that absence is not proof that none exists. Whether any claim arises is for the relevant brand owner and competent forum to assess.
+
+### 7. Cisco and DigiSkills terms
+
+[Cisco's exam, testing and certification policies](https://3p.cisco.com/site/us/en/learn/training-certifications/exams/policies.html) treat exam questions and answers as confidential Cisco property that must not be copied, reproduced, published, transmitted or distributed, and require candidates to complete exams without assistance, with penalties up to a lifetime ban and nullification of certifications. That agreement clearly covers Cisco certification exams. Whether NetAcad course quizzes fall under the same agreement or under course and academy terms is for Cisco to assess, which is why this article phrases it that way. The developer's own video advertises solving Cisco/NetAcad assignments and quizzes automatically with one tap.
+
+DigiSkills certificates depend on meeting completion criteria through its LMS: watching topic videos, attempting quizzes and submitting exercises. An extension advertising DigiSkills quiz bypass and skip-videos features is built to fake exactly those criteria. DigiSkills' own published terms were not verified for this article, so no clause is quoted here; the completion-criteria point stands on the programme's public description.
+
+### 8. Privacy law – what exists and what does not
+
+Students sometimes ask which data-protection law protects them here. The honest answer is that, as of December 2026, Pakistan has no enacted comprehensive personal-data-protection law; the Personal Data Protection Bill remains a draft, so nobody should allege breach of an Act that is not in force. PECA may be relevant in the qualified sense described above, where each offence's elements, including dishonest intention and lack of authorisation, would have to be proved separately; Google's store privacy policies below also apply to the listings. No finding is made here that any PECA offence is established.
+
+### 9. Store policies – what they say
+
+[Google's Chrome Web Store program policies](https://developer.chrome.com/docs/webstore/program-policies/policies) and [Google Play's deceptive behaviour policy](https://support.google.com/googleplay/android-developer/answer/17006354?hl=en-GB) say extensions and apps must not enable dishonest behaviour or facilitate unauthorised access, and must honestly disclose what they do. In our assessment, advertising a "Quiz Firewall Bypasser" appears inconsistent with those store policies; enforcement is for Google, and no store enforcement finding is claimed.
+
+## Is it safe for your account and your data?
+
+This is where many students do not think. To use these tools, you log in to VULMS **inside someone else's software**. Consider what MIHORA's static code analysis of the app has shown:
+
+- **Your quiz questions are coded to leave your phone.** In the analysed app version, the quiz script is coded to send each opened question and related quiz metadata to the developer's server on page load, without an in-app prompt found in that script; server receipt and retention were not observed.
+- **Your password is stored weakly.** The Accounts Manager saves VULMS IDs and passwords with the encryption key stored right next to them, and if encryption fails, passwords are saved as plain text. There is no master password. Anyone who gets your phone, or an unprotected backup of it, could potentially recover those saved credentials.
+- **You cannot properly sign out.** The app intercepts the normal sign-out flow, so the session may stay alive longer than the student expects.
+- **Security warnings are ignored.** The app accepts broken SSL certificates for addresses that merely contain certain words, which creates a potential man-in-the-middle risk on untrusted networks; this analysis did not observe such an attack.
+- **The listing is incomplete.** The main Play Store description presents a study tool (calendar, dark mode, downloads, accounts manager) and does not mention bypass features. Separately, the version 1.0.4 "What's New" release notes dated 22 December 2026 do disclose "Copy Quiz, Solve With AI, Take Screenshot, and Print PDF after Quiz". So disclosure is partial: a student reading only the main description would not know what the app can do inside VULMS, while the release notes name some quiz features without describing firewall, lecture, GDB or survey bypass.
+
+To be fair and exact: no direct credential-exfiltration path was identified in the reviewed execution paths, and analysis has not found proof that your login password is taken away to the developer or admin — this article does not claim your password is stolen. That is a statement about what the reviewed code was observed to do; separate architectural risks, such as native bridges reachable by page scripts, are described below as potential attack surface, not as observed exploitation. The proven problem is different, and it is bad enough: inside the app, password security is weak (the encryption key sits beside the saved passwords, plain-text fallback, no master password, blocked sign-out), the code contains functionality designed to fake graded-work completion and to send quiz questions to the developer's server. Weak storage on your own phone is still a real risk, even without any password theft by the developer.
+
+## The technical details: what we found inside
+
+This is not guesswork. The mobile app package was obtained from a public mirror, its SHA-256 hash matched the published hash, and its code was read line by line: 2,066 classes and 9,601 methods in the native code, and all 27 encrypted script payloads decrypted and read. The extension package itself could not be downloaded legitimately, so extension findings come from its public manifest and public code scans, and are labelled that way. Nothing was run against live university systems and no bypass was used. Here is what the code actually does.
+
+### The extension
+
+| Item | Finding |
+|---|---|
+| Users | 30,000 on the Chrome Web Store when checked in Dec 2026, version 6.80 |
+| Permissions | \`scripting\`, \`cookies\` (including HttpOnly cookies), \`identity\` (Google sign-in/Calendar), \`storage\`, \`activeTab\` |
+| Sites it can touch | vu.edu.pk, digiskills.pk, netacad.com, googleapis.com, and the developer's own domains |
+| How it works | Content scripts run at \`document_start\`, in all frames and in the page's own MAIN world, rewriting LMS pages from inside before you see them |
+| Developer backends | api.vutoolkit.com and several rotating \`*.workers.dev\` servers; public manifest, older v6.25 scan and developer advertising indicate quiz questions are sent there and AI answers come back; the current extension code was not read |
+| Remote control | Developer websites are allowed to message the installed extension, so the developer can change its behaviour after you install it |
+| Privacy disclosure | The store listing says the developer will not collect or use user data, while the extension holds cookie access and talks to developer servers. The current linked [extension privacy policy](https://vu-toolkit.vercel.app/privacy.html) (checked 27 December 2026) does cover the Chrome extension: quiz/assessment content, cookies, Google Calendar, AI transmission to OpenAI/xAI when activated, and developer servers. It says the extension does not intentionally maintain a general-purpose database of quiz questions and that any developer-server transmission will be identified in the policy before use — wording students should compare with the backend behaviour described below. An earlier version of the linked policy seen during this investigation covered only a "Paper Bank" website; the policy has since been replaced, so that earlier gap is historical, not current |
+
+In plain words: the extension sits inside your VULMS, DigiSkills and NetAcad pages with permission to read cookies and rewrite the page, and it sends your quiz content to developer-operated servers.
+
+### The mobile app (VU Toolkit – VULMS 2.0)
+
+| Item | Finding |
+|---|---|
+| Package | com.vutoolkit.vulms, released 13 Dec 2026, version 1.0.4 by 22 Dec 2026, 1,000+ installs |
+| Structure | A WebView shell around VULMS with injected JavaScript; it identifies itself to VU's server as \`VuToolkit/1.1\` on every login |
+| Hidden modules | quiz_solver, copypaste_enabler, gdb_copy, survey_bypass, lecture_view, accounts_manager — the main Play Store description does not disclose these modules; the v1.0.4 What's New notes (22 Dec 2026) disclose Copy Quiz, Solve With AI, Take Screenshot and Print PDF only |
+| Hidden code | The scripts are encrypted (AES-128-GCM, format \`VUTKENC1\`) with the key hardcoded in the app. Encryption here only hides the code from casual inspection; anyone with the app can read it, which is how this analysis was done |
+| Native bridges | JavaScript bridges with no origin check let page code make native network requests using session cookies (exactly which cookies, and their scope, were not established) |
+
+### What the code does, feature by feature
+
+**Silent question harvesting.** The moment you open a quiz page, with no click and no notice, the app is coded to send the question, options, course, date and quiz number to \`api.vutoolkit.com/api/quiz\`, retrying up to three times. That design would allow the operator to build a question bank; server receipt and retention were not observed. No student-ID field was found in that script's upload payload; server-side metadata such as IP address and request time was outside the analysis.
+
+**AI solving.** When you ask for an answer, the question, options and any images are sent to \`api.vutoolkit.com/api/ai\`. The answer comes back and is shown in a panel: "The correct option is X." Which AI model answers, and what the developer logs, is not disclosed anywhere.
+
+**False lecture reports.** The lecture bypass does not just unlock the next lecture on your screen. It sends a false watch report to VU's server (\`SaveStudentVideoLog\`) with a fabricated duration, randomly invented between 400 and 800 seconds for a video and 5 to 12 seconds for a reading, sometimes for many lectures in parallel, then auto-clicks Next Lesson. The university's record says you watched. You did not.
+
+**Deleting the warning.** The firewall script replaces VU's mandatory warning with "The Firewall Bypass has been Enabled… Enjoy!!!", deletes the "Unfair Means Regulations" notice from the page, and mocks the quiz-start message. The script removes the university's own warning notice from the page the student sees.
+
+**Survey auto-fill.** The survey bypass auto-selects the fourth option for every teacher-evaluation question, writes "Good" in the comment box, and submits. Your teacher's evaluation record is fabricated.
+
+**Copy-paste and copying.** A hidden field in the GDB/assignment page (\`hfAllowCopyPaste\`) is flipped to enable copy-paste where VU forbids it. Quiz questions can be copied, screenshotted with a VU TOOLKIT watermark, and exported as PDF with your chosen answers highlighted.
+
+**Accounts Manager.** You type other students' IDs and passwords into the app's own form. They are stored on the phone encrypted with AES-256-GCM, but the key is stored right beside them, there is no master password, one tap fills the login and clicks it, and if encryption fails the passwords are saved as plain text with no warning. The app describes this as secure saving; the key-beside-data design does not provide that protection.
+
+**Broken security.** The app ignores SSL certificate errors for any address that merely contains the words vu.edu.pk, vutoolkit, googleapis.com, gstatic.com, jsdelivr.net or unpkg.com. It allows mixed content, trusts user-installed certificates, keeps your session alive by blocking sign-out three different ways, and lets a banner fetched from the developer's server inject messages and links into your logged-in VULMS home page. In short, the architecture permits developer-supplied content to be injected into your logged-in university page.
+
+**What was not found.** To stay accurate: in the reviewed execution paths, no direct transmission of passwords or cookies to the developer was identified, and no analytics or tracking libraries were found. Two bridge paths must be stated precisely. Demonstrated in shipped code: if the direct AI request fails, a native fallback resends it using session cookies, and images are fetched natively with cookies — the audit did not establish exactly which cookies are attached or their scope. Potential, not demonstrated: the generic bridges permit page scripts to make requests using the WebView session, which is a potential attack surface; no shipped script was found using the generic bridge to exfiltrate cookie values to the developer, potential is not observed exploitation, and no network traffic was captured for this analysis. The audit also did not establish the cookie-selection rule (URL-scoped, VULMS-only or all WebView cookies), whether cookie values are ever returned to JavaScript, which external origins remain inside the WebView, whether subframes can call the bridges, or which URL schemes the generic fetch/POST bridges accept; 'any URL' in this inventory means any URL the page script supplies to that bridge method, within whatever restrictions were not established. The established findings are examination deception, silent question harvesting, weak credential storage and undisclosed functionality, not proven credential theft.
+
+### It is not only one tool
+
+When checked in Dec 2026, four live bypass extensions for VU totalled about 67,000 rounded users, with possible overlap: VU Toolkit 30,000, Firewall Bypass vu 20,000, VUBuddy 10,000 and VU TALK 7,000. Together they show this is not one small tool but a whole set of bypass products, and every student using any of them in graded work carries the same rule and account risks described above.
+
+For identification, so students and institutions can recognise and report them, the listings checked in December 2026 were:
+
+| Product | Store | Identifier |
+|---|---|---|
+| [VU Toolkit - Quiz Firewall Bypasser DigiSkills & Cisco Study Buddy](https://chromewebstore.google.com/detail/vu-toolkit-quiz-firewall/fkffpcgkilifkfofbklahpfjmgbdflho) | Chrome Web Store | Extension ID \`fkffpcgkilifkfofbklahpfjmgbdflho\` |
+| [Firewall Bypass vu](https://chromewebstore.google.com/detail/firewall-bypass-vu/hhcfihihmefjillpbedllenmllhpaflc) | Chrome Web Store | Extension ID \`hhcfihihmefjillpbedllenmllhpaflc\` |
+| [VUBuddy](https://chromewebstore.google.com/detail/vubuddy-vu-firewall-bypas/feooibaaamcllnmdojchjccjljdbdmfb) | Chrome Web Store | Extension ID \`feooibaaamcllnmdojchjccjljdbdmfb\` |
+| [VU TALK](https://chromewebstore.google.com/detail/vu-talk-vu-quiz-firewall/jdjdmckkcfmjhhnabfjkhpnjcmekkala) | Chrome Web Store | Extension ID \`jdjdmckkcfmjhhnabfjkhpnjcmekkala\` |
+| [VU Toolkit - VULMS 2.0](https://play.google.com/store/apps/details?id=com.vutoolkit.vulms) | Google Play | Package \`com.vutoolkit.vulms\` |
+
+The listing links above are evidence links only, so any student, teacher or institution can open, verify and report the exact listing. They are not recommendations in any sense — do not install these tools.
+
+## Detailed code inventory: app static analysis and extension public sources
+
+So that nothing is left vague, here is the rest of what reading the whole code showed, including the harmless parts. A fair article lists those too.
+
+### Coverage, exactly
+
+| Part | Coverage |
+|---|---|
+| App native code | 2,066 of 2,066 classes, 9,601 of 9,601 methods, 238,493 instructions, 9,237 of 9,237 strings scanned |
+| Encrypted scripts | All 27 payloads decrypted (AES-128-GCM) and read; quiz solver alone 59,055 bytes; accounts/lecture/firewall/survey scripts 39,168 bytes; remaining 22 scripts 756,543 bytes |
+| App assets | All 64 asset files inventoried (4,551,754 bytes): scripts, fonts, KaTeX maths rendering, images, libraries, baseline profiles |
+| App package | 185 of 185 base APK entries and 12 of 12 split entries inventoried; manifest and 9 resource files decoded |
+| Extension | Package not legitimately obtainable (Google and public mirrors returned 403 or blocks, and those blocks were not circumvented); findings are from the public v6.80 manifest, three independent trackers, and a public scan of the older v6.25 code, labelled as older wherever used |
+
+### Quiz solver, in full
+
+- On quiz-page load, before any click, each question is coded to upload to the developer (above). Image URLs inside the question are included.
+- Your chosen answers are recorded in the phone's local storage as you go. When the quiz finishes, the app automatically generates a watermarked PDF of the whole quiz with your chosen options highlighted, saves it through a native bridge, and wipes the local record.
+- The AI request carries the question, options, up to 8 images, course, date and quiz number, with a 75-second timeout. The script does not tick the answer for you; it displays "The correct option is X" and you click it yourself. That distinction does not make it honest; it only keeps your click in the chain.
+- If the direct request fails, a native fallback sends it instead, using your session cookies. Images are fetched natively with your cookies, capped at 3 MB each, except embedded images, which bypass the size cap.
+- Errors are disguised as "AI Busy / heavy load", with a suggestion to try ChatGPT or DeepSeek. A disclaimer is shown in the interface, but a disclaimer does not change what the feature does.
+- Copy Quiz, watermarked screenshots and saved-quiz files are built in. No cookie reading, password reading, student ID, analytics or fingerprinting was found in this script.
+
+### Lecture, firewall, survey and accounts scripts, in full
+
+- Lecture bypass can run a whole course unattended from local storage, retries stuck lectures three times, marks readings complete in 5 to 12 fabricated seconds, and auto-advances.
+- The firewall script itself does not perform the bypass; it announces it, deletes the Unfair Means Regulations notice, and mocks the official message. The actual control-defeating code sits in the page-rewriting scripts.
+- Survey bypass selects the fourth option throughout, writes "Good", and submits a fabricated teacher evaluation.
+- Accounts Manager is the app's own form, not a capture of VU's login page. Entries are stored under a named local-storage key with the encryption key beside them, plaintext fallback on failure, no master password, one-tap fill-and-login. It makes no network requests of its own.
+
+### The remaining 22 scripts
+
+- **Copy-paste enabler** flips VU's hidden \`hfAllowCopyPaste\` field on GDB and inline assignment pages and announces "GDB/Assignment Copy/Paste Has Been Enabled."
+- **GDB copy** button copies the question to your clipboard.
+- **Remote banner:** a message, styling and button link fetched from the developer's server are injected into your logged-in VULMS home page. Your student ID is read only to remember that you dismissed the banner; it was not found being sent. The risk is the injection channel itself.
+- **Developer links in course pages:** course pages gain links to the developer's current-papers, past-papers and MCQ sites, sending your course code to the developer's site when clicked.
+- **Handouts:** an index is fetched from a developer server and handouts are downloaded from Google Drive; the script can also auto-click VU's own download.
+- **To-do calendar:** about 102 KB of code makes 10 credentialed requests to VU only, for deadlines, results and fees, and syncs native reminders. A GPA feature builds a transcript-style PDF with your name, ID and grades through a native bridge. No external sending was found here.
+- **Login themes** style the password field but do not read its value. Quran features call public Quran APIs. Fonts and libraries load from CDNs. No credential or cookie exfiltration was found in these 22 scripts: no \`document.cookie\`, no password-value reads, no \`eval\`.
+
+### Native app code, in full
+
+- **WebView:** JavaScript and DOM storage on, third-party cookies accepted, mixed content always allowed, file and content access on, JavaScript can open windows, SSL errors ignored by substring match (above), cleartext traffic allowed, user-installed certificates trusted. That is three separate layers weakening TLS.
+- **Bridges:** 7 registrations, 6 objects, no origin check. One bridge fetches any URL the page script gives it, with your WebView session cookies, and returns the content. Another sends generic POST requests to any URL. The bridges are registered on the WebView with no origin check in the bridge methods, and script injection is matched by substring; this audit did not establish a navigation allowlist, which external links remain inside the WebView, whether subframes can call the bridges, or which URL schemes are accepted, so reachable origins beyond VULMS pages are not established.
+- **Injection timing:** scripts are injected as pages start, become visible, and finish loading, essentially on every VULMS page. Accounts, survey and copy-paste scripts load early; the quiz solver loads on quiz pages; GDB and lecture scripts load when the page becomes visible. Sign-out is intercepted and replaced with the login page. A regular expression extracts your student ID from the page and returns it to native code.
+- **Reminders:** due items are read by an injected script and passed to native code, which sets exact alarms 12, 6 and 3 hours before quizzes, assignments, GDBs and fees, in Pakistan time, rescheduled after reboot. This part is a genuinely useful study feature.
+- **Storage and backup:** Android backup is allowed with empty backup rules, so WebView storage, including saved accounts, is backup-eligible with no exclusion. No code clears cookies or cache. Saved files go to the public Download folder through a file provider.
+- **Protection and updates:** Google Play's Pairip licence check runs at startup, which only controls distribution. The app checks for Play updates every time it resumes.
+- **Confirmed absences:** no analytics, crash reporting, device ID, location, contacts, SMS, camera or microphone code in the native layer; no background service; no native credential store. Permissions are modest: internet, notifications, exact alarms, boot, legacy storage.
+
+### Extension, in full
+
+- 37 versions since March 2026, updating almost daily in December 2026 from 6.30 to 6.80 between 1 and 16 Dec. Core sensitive permissions stayed stable while developer backend domains rotated; one worker subdomain was added on 6 Dec and removed on 7 Dec, another disappeared between versions 6.60 and 6.70. Rotating backends make blocking harder.
+- The older public v6.25 scan shows MAIN-world injection at document start, remotely supplied and built code, input and cookie access, and 85 network-request references, including the same backend the app uses. That is older code and is labelled as such; the current version's manifest matches the same permission pattern.
+- Promotional screenshots list the toggles plainly. VU LMS: Auto-Solve Quiz (AI), Lecture Viewed Bypass, Quiz Firewall Bypass, Assignment PDF, GDB PDF, Quiz PDF, Copy Quiz, Copy GDB, Copy Assignment, Viewed All Lectures, Viewed All Videos, Reset Lectures. DigiSkills: Download Videos, Quiz Bypass, Quiz PDF, Playback Speed, Skip Videos. Cisco: Quiz Solver, Allow Copy, Next Button Unlock, Remove Quiz Timer, Viewed All Videos, Reset Progress. The banner reads "30,000+ Students Using VU Toolkit."
+- The update page title still said version 6.50 while its content said 6.80, and its notes confirm "Copy & Solve with AI" for DigiSkills and Cisco. One public scanner site claimed the extension was "100/100 safe, no permissions"; that contradicts the manifest and should not be quoted by anyone.
+
+### Network map
+
+| Endpoint | Role |
+|---|---|
+| api.vutoolkit.com | Developer API: silent quiz upload and AI answers |
+| 5.p4236121152.workers.dev | Shared app/extension backend, including the injected banner |
+| h.vutoolkit.workers.dev | Handouts index |
+| b.p61525117.workers.dev and rotating worker subdomains | Rotating developer backends |
+| vutoolkit.com, vutoolkit.app, vutoolkitt.pages.dev | Developer pages that can message the installed extension |
+| vu-toolkit.vercel.app/update | Developer changelog |
+| vulms.vu.edu.pk, digiskills.pk, netacad.com | The platforms whose controls are defeated |
+| Google accounts and Calendar APIs | Sign-in and the calendar feature |
+
+No direct OpenAI or Gemini endpoint was found in the app; AI answers are proxied through the developer's server, so the actual AI provider and the developer's logging are undisclosed. That is the point a student should sit with: your graded questions go to a server run by an unnamed developer, and nobody outside that server knows what is kept.
+
+## Can Virtual University catch you?
+
+Potentially, if the university retains and reviews the relevant logs.
+
+- The **app code sets a "VuToolkit/1.1" user-agent** for its WebView. That string identifies the software, not the student: it contains no student ID. If Virtual University retains suitable server logs, it could potentially correlate that user-agent with the authenticated account, session, IP address, date and time; whether VU records, retains or reviews logs in that form was not established. Some bypass actions create a stronger account link than the user-agent alone: a fabricated lecture-watch report or survey submission is sent while an account is authenticated, so the resulting record is associated with that account — which still does not by itself prove who physically used the device. No equivalent user-agent finding is made for the browser extension.
+- The **extension** leaves behaviour traces: quizzes opened without the firewall flow, lectures "completed" in impossible time or in parallel, surveys answered with the same option and the word "Good", copy-paste where typing is required.
+- Universities can act on unfair means when they detect it, including after results are declared, under their disciplinary rules. Exactly what penalty applies in a given case is for the university to decide after due process.
+
+A large user count does not make a tool approved or safe. It only means more students are exposed if the university or a store acts.
+
+## Is it ethical?
+
+If every student used AI to solve every quiz and bypassed every lecture, a VU degree would certify work nobody did. The honest student who watches lectures and attempts quizzes fairly is competing against a machine, and his CGPA, his scholarship chances and the value of his degree all suffer.
+
+Using AI to **learn** is ethical and smart: ask it to explain a concept, make practice questions, or check your understanding. Using AI to **replace** your graded work is cheating, whatever the tool is called.
+
+## Institutional Impact: Beyond Individual Student Cheating
+
+A single bypassed quiz looks like one student's shortcut. At scale, tools like these affect the institution itself:
+
+- **Assessment controls stop meaning what they say.** A quiz firewall, copy restriction or minimum-watch rule only works if students actually pass through it. Software designed to skip those controls turns a uniform rule into an optional one — optional only for students willing to install it.
+- **Completion records become unreliable.** Lecture-viewed flags, survey responses and activity logs are records the university uses to judge engagement. Marking lectures watched without watching them, or auto-filling surveys, writes false entries into those records under the student's account.
+- **Teacher feedback loses its basis.** Instructors judge what a class understood from quiz results, GDB responses and completion data. AI-solved quizzes and copied GDBs feed teachers answers the students never produced, so revision, grading curves and course fixes are aimed at the wrong target.
+- **Fair evaluation trust erodes.** Honest students are graded on the same scale as bypassed, AI-solved work. If that becomes normal, the grade itself — and the degree behind it — is worth less for everyone, including students who never touched these tools.
+
+One technical distinction matters throughout: this article demonstrates **code functionality** — what the app and extension are built to do, from static analysis and public listings. It does **not** claim a confirmed server-side compromise of VULMS. Whether VU's servers accepted any particular fake log, or whether any grade database entry changed, was not independently verified, and no such finding is made here.
+
+## What about harmless customisations like dark mode, calendar and PDF?
+
+To be balanced, not every feature in tools like these is a problem, and this article is not against any person or against student customisation in general. Features such as dark mode, a deadline or to-do calendar, reminders, GPA calculation, and printing or saving your own notes or results as a PDF are, in our opinion, simple customisations. They help students organise their studies, and we do not think such customisations, by themselves, are likely to be a serious issue, as long as they do not break any university rule or any law, do not touch graded work, and do not bypass any control the university has put in place.
+
+That is an opinion about where the line sits, not a legal finding, and only the university and the competent authorities can decide any specific case. The distinction this article draws is narrow: customising how you view and organise your own study is one thing; bypassing a quiz firewall, faking lecture completion, auto-solving graded quizzes or copy-pasting restricted GDBs is a different thing entirely. If a tool offered only the harmless customisations, with honest disclosure and safe handling of student data, students could benefit from it without putting their marks or their degree at risk. The concern in this article is only with the bypass and AI-solving features, and with weak password storage — not with dark mode, calendars or PDFs.
+
+## What should you do instead?
+
+- Watch lectures properly; the minimum-watch rule exists because later topics build on earlier ones.
+- Attempt quizzes yourself first, then revise the topics you got wrong. Past papers and MCQ practice are for preparation, not for copying during a live quiz.
+- Files, past papers and notes are exam-preparation material: reading them before the exam to revise concepts, see the paper pattern and practise is normal, legitimate study, in the same way as reading handouts or your own notes. The problem this article warns about is different — using a bypass, an AI solver or copied answers inside a live graded quiz, GDB or assignment. Prepare from the files; attempt the graded work yourself.
+- For assignments and study material, use neutral study sources: the official VU handouts, and study-data websites such as VU Buddy, LGWT and similar VU study websites, where data, files and assignment samples are available. Studying a sample to understand the concept and format, then building your own solution yourself, is legitimate learning. These are samples to learn from, not templates to submit — your final work must be your own, in your own words.
+- Write GDBs in your own words. Two hundred honest words beat a copied paragraph that can earn you zero.
+- Never enter your VULMS password into any third-party app or extension. Your student account is your degree.
+- If a tool promises to bypass, auto-solve or auto-complete anything graded, uninstall it. No shortcut is worth an F grade, a cancelled admission, or a degree you cannot defend.
+
+## Has Virtual University announced action?
+
+As of the December 2026 checks for this article, MIHORA found no official Virtual University notice announcing a specific anti-toolkit measure, and the extension and app listings checked were still live. That does not prove either that the university is acting privately or that it is taking no action.
+
+This article therefore draws no conclusion from DNS configuration, external availability checks or gaps between developer updates: those observations do not establish monitoring, blocking or an anti-bypass programme, and are equally consistent with ordinary hosting, traffic-management or developer-release explanations. Students should follow Virtual University's rules regardless of whether a bypass currently appears to work.
+
+## Evidence appendix: what was actually examined
+
+- **Android app v1.0.4 (package com.vutoolkit.vulms):** static, line-by-line analysis of the publicly mirrored package; its SHA-256 matched the published hash (the hash value itself is not reproduced here), and 27 encrypted payloads were decrypted and read. Behaviour statements about the app are code-based; the app was not run against live university systems, so server receipt of uploads was not observed.
+- **Chrome extension v6.80:** public manifest and store/update pages only; the current package was not legitimately obtainable, so current extension code was not read. Older v6.25 public code scan findings are labelled "older" wherever used and may not match v6.80 behaviour.
+- **Unverified:** anything neither in the v1.0.4 code, the v6.80 manifest/promo material, nor the labelled v6.25 scan is presented as developer advertising or opinion, not as verified behaviour.
+- Author: MIHORA. No named individual reviewer is claimed.
+
+## Evidence and method, so you can check our work
+
+| Claim in this article | Basis | Limit |
+|---|---|---|
+| Extension features, 30,000 users, version 6.80 | Developer's Chrome Web Store listing and update page, checked Dec 2026 | Snapshot; listing may change |
+| Extension permissions, content scripts, backends | Public extension manifest and public code scans | Extension package could not be downloaded legitimately, so its current code was not read line by line |
+| App features, silent upload, false lecture reports, Accounts Manager, SSL handling | Static, line-by-line analysis of the publicly mirrored app package; SHA-256 matched the published hash; 27 encrypted payloads decrypted and read | Static analysis shows what the code is built to do; the app was not run against live university systems |
+| App presents VuToolkit/1.1 user-agent | User-agent string in the app code | The string identifies the client software, not a student; identification would require correlation with authenticated account/session logs, if VU retains and reviews them |
+| Bypass features advertised by the developer | Developer's own WhatsApp channel announcement video and update page | Channel content may change |
+| VU and HEC rules | VU Student (Discipline and Conduct) Regulations 2020, VU examination warnings, HEC GenAI Framework notified 4 September 2026 | Penalties in any individual case are decided by the institution |
+| PECA relevance | Text of the Prevention of Electronic Crimes Act 2016 | No court or agency finding is claimed in this article |
+
+**Right of reply and corrections.** If the developer or any institution believes a factual statement here is wrong, MIHORA will review the evidence and correct the article. Version numbers, user counts and listing text are December 2026 snapshots; if the tools change, the article should be updated, and students should check the current listing before relying on any figure.
+
+## Official sources
+
+- [VU Student (Discipline and Conduct) Regulations, 2020](https://handbook.vu.edu.pk/HandBook_Pages/Student%20Discipline%20and%20Conduct%20Regulations.htm)
+- [VU Examination Regulations, 2021](https://handbook.vu.edu.pk/HandBook_Pages/Examination%20Regulations%20-%202021.htm)
+- [HEC notification, 4 September 2026: Framework on the Use of Generative AI Tools in Higher Education Institutions](https://www.hec.gov.pk//english/Notifications/Lists/Notifications/Attachments/62/HEC%20Notification%20AI%20Gen-AI-HEIs.pdf)
+- [HEC framework document: Framework on Use of Generative AI (GenAI) Tools in Higher Education Institutes](https://www.hec.gov.pk/english/policies/Documents/Framework-Gene-AI.pdf)
+- [Virtual University of Pakistan — organisation and Chancellor](https://vu.edu.pk/AboutUs/organization)
+- [HEC university listing: Virtual University of Pakistan (public sector, chartered by Government of Pakistan, recognised university)](https://www.hec.gov.pk/english/universities/Pages/Punjab/Virtual-University-of-Pakistan.aspx)
+- [Constitution of the Islamic Republic of Pakistan (National Assembly official text)](https://na.gov.pk/uploads/documents/6926e060076ed_467.pdf)
+- [Prevention of Electronic Crimes Act, 2016 (original Gazette text)](https://senate.gov.pk/uploads/documents/1473158331_443.pdf) — read together with the Prevention of Electronic Crimes (Amendment) Act, 2025 (Act II of 2025, presidential assent 29 January 2025); the Pakistan Code consolidated text incorporates amendments up to 7 February 2025
+- [Copyright Ordinance, 1962 (Pakistan Code)](https://pakistancode.gov.pk/pdffiles/administratorc8dc84cf91fcedf0a4a00fc2710945a1.pdf)
+- [Cisco exam, testing and certification policies](https://3p.cisco.com/site/us/en/learn/training-certifications/exams/policies.html)
+- [Chrome Web Store program policies](https://developer.chrome.com/docs/webstore/program-policies/policies)
+- [Google Play deceptive behaviour policy](https://support.google.com/googleplay/android-developer/answer/17006354?hl=en-GB)
+
+## Frequently asked questions
+
+### Is VU Toolkit made or approved by Virtual University?
+No. It is a third-party tool. Nothing in its listings shows VU authorisation, and its advertised purpose is to bypass VU's own controls.
+
+### Is merely installing the extension or app a crime?
+No law or VU rule found in this investigation punishes installation alone. The violation is using bypass or AI-solving features in graded work: quizzes, GDBs, assignments, lecture completion and surveys.
+
+### Can I use AI for studying?
+Yes, for learning: explaining concepts, making practice questions, checking your understanding. HEC's framework distinguishes responsible AI use for learning from misuse in assessed work, and leaves penalties to each institution; it is guidance, not a universal penalty.
+
+### Does the app steal my password?
+No shipped script was found whose purpose is to send your password or cookie values to the developer; one path must be stated plainly — if the direct AI request fails, a native fallback resends it using session cookies, and exactly which cookies are attached was not established. This answer is about the app; the extension's current code was not read. The proven risks are weak local storage (key stored beside the passwords, plaintext fallback, no master password), blocked sign-out, ignored SSL warnings, and silent upload of your quiz questions.
+
+### If 30,000 students use it, must it be safe?
+No. User count is not approval. It only means more students are exposed if the university or a store acts.
+
+### Can Virtual University identify users?
+The app presents the user-agent VuToolkit/1.1 on login; that identifies the app, not the student by itself. If VU retains and reviews logs connecting the user-agent to an authenticated account and session, app use could potentially be linked to that account; VU's actual logging practice was not established. Extension use could leave behaviour traces such as impossible lecture completion and quizzes opened without the firewall flow.
+
+### What if I already used it?
+Stop now, uninstall it, and change your VULMS password from the official site, especially if you saved it in the Accounts Manager or shared an account. Uninstalling does not erase records already submitted under your account. Do not use it again in graded work. If your institution asks, honesty and stopping early are always better than continuing.
+
+### Are the calendar, dark mode and PDF features also wrong?
+No rule was found against study features like reminders, calendars, dark mode or printing your own material. The problem is bypassing controls and faking graded work. Unfortunately those features come in the same package as the bypass code, with the same permissions and the same developer servers.
+
+### Can I use files, past papers and notes for exam preparation?
+
+Yes. Files, past papers and notes are preparation material, like handouts: reading and practising from them before the exam is normal study. What is not acceptable is carrying that help into the graded attempt itself — bypassing the quiz firewall, letting AI solve a live quiz, or copying answers into a GDB or assignment. Prepare with the material; write the graded work yourself.
+
+### Where can I practise honestly?
+Use past papers and MCQ practice for preparation before the quiz, watch the lectures, and attempt graded work yourself. For study material, the official VU handouts and study-data websites such as VU Buddy, LGWT and similar VU study websites provide data, files and assignment samples you can study to learn how to build your own solution — samples to learn from, not templates to submit.
+
+## Final verdict
+
+| Question | Answer |
+|---|---|
+| Is VU Toolkit approved by Virtual University? | No |
+| Does it break VU rules if used in graded work? | Yes, clearly |
+| Does it go against HEC's AI framework? | Yes, where AI solves assessed work without authorisation; bypassing VU controls is a VU-rule matter; penalties are set by the institution |
+| Could cybercrime law be relevant? | Possibly; for NCCIA/courts to assess |
+| Is your password and data safe in it? | No, storage is weak and quiz data is coded to upload without notice |
+| Can VU identify users? | Possibly: the app's VuToolkit/1.1 user-agent would need correlation with authenticated account/session logs, if retained and reviewed; account-submitted false records are associated with the account used; extension use may leave behaviour traces |
+| Is mere installation punished? | No rule found punishing installation alone; the violation is graded use |
+| Are dark mode, calendar and PDF features wrong? | No rule found against genuine customisation that touches no graded work and bypasses no control |
+| Is it ethical? | No, it is unfair to honest students |
+
+**Do not use the VU Toolkit extension or the VU Toolkit App 2.0 for quizzes, GDBs, assignments, lectures or surveys.** Your degree is worth more than a few easy marks.
+
+*This article is general information for students, not legal advice. Rules cited: Virtual University Ordinance 2002 (section 8, President of Pakistan as Chancellor); VU Student (Discipline and Conduct) Regulations 2020 and VU examination unfair-means warnings; HEC Framework on the Use of Generative AI Tools in Higher Education Institutions (notified 4 September 2026); Prevention of Electronic Crimes Act 2016; Google Chrome Web Store and Google Play developer policies.*`,n=[{question:`Is VU Toolkit made or approved by Virtual University?`,answer:`No. It is a third-party tool. Nothing in its listings shows VU authorisation, and its advertised purpose is to bypass VU's own controls.`},{question:`Is merely installing the extension or app a crime?`,answer:`No law or VU rule found in this investigation punishes installation alone. The violation is using bypass or AI-solving features in graded work: quizzes, GDBs, assignments, lecture completion and surveys.`},{question:`Can I use AI for studying?`,answer:`Yes, for learning: explaining concepts, making practice questions, checking your understanding. HEC's framework distinguishes responsible AI use for learning from misuse in assessed work, and leaves penalties to each institution; it is guidance, not a universal penalty.`},{question:`Does the app steal my password?`,answer:`No shipped script was found whose purpose is to send your password or cookie values to the developer; if the direct AI request fails, a native fallback resends it using session cookies, and exactly which cookies are attached was not established. This answer is about the app; the extension's current code was not read. The proven risks are weak local storage (key stored beside the passwords, plaintext fallback, no master password), blocked sign-out, ignored SSL warnings, and silent upload of your quiz questions.`},{question:`If 30,000 students use it, must it be safe?`,answer:`No. User count is not approval. It only means more students are exposed if the university or a store acts.`},{question:`Can Virtual University identify users?`,answer:`The app presents the user-agent VuToolkit/1.1 on login; that identifies the app, not the student by itself. If VU retains and reviews logs connecting the user-agent to an authenticated account and session, app use could potentially be linked to that account; VU's actual logging practice was not established. Extension use could leave behaviour traces such as impossible lecture completion and quizzes opened without the firewall flow.`},{question:`What if I already used it?`,answer:`Stop now, uninstall it, and change your VULMS password from the official site, especially if you saved it in the Accounts Manager or shared an account. Uninstalling does not erase records already submitted under your account. Do not use it again in graded work. If your institution asks, honesty and stopping early are always better than continuing.`},{question:`Are the calendar, dark mode and PDF features also wrong?`,answer:`No rule was found against study features like reminders, calendars, dark mode or printing your own material. The problem is bypassing controls and faking graded work. Unfortunately those features come in the same package as the bypass code, with the same permissions and the same developer servers.`},{question:`Can I use files, past papers and notes for exam preparation?`,answer:`Yes. Files, past papers and notes are preparation material, like handouts: reading and practising from them before the exam is normal study. What is not acceptable is carrying that help into the graded attempt itself — bypassing the quiz firewall, letting AI solve a live quiz, or copying answers into a GDB or assignment. Prepare with the material; write the graded work yourself.`},{question:`Where can I practise honestly?`,answer:`Use past papers and MCQ practice for preparation before the quiz, watch the lectures, and attempt graded work yourself. For study material, the official VU handouts and study-data websites such as VU Buddy, LGWT and similar VU study websites provide data, files and assignment samples you can study to learn how to build your own solution — samples to learn from, not templates to submit.`}];function r(){return{"@type":`BlogPosting`,"@id":`https://study.mihora.tech/blog/is-vu-toolkit-safe-legal-ethical/#article`,headline:e.h1,description:e.description,url:`https://study.mihora.tech/blog/is-vu-toolkit-safe-legal-ethical/`,mainEntityOfPage:`https://study.mihora.tech/blog/is-vu-toolkit-safe-legal-ethical/`,datePublished:e.datePublished,dateModified:e.dateModified,inLanguage:`en-US`,articleSection:e.category,keywords:e.keywords,author:{"@type":`Organization`,name:e.author,url:`https://study.mihora.tech/`},publisher:{"@type":`Organization`,name:`MIHORA VU Study`,url:`https://study.mihora.tech/`},isPartOf:{"@id":`https://study.mihora.tech/blog/#blog`}}}function i(){return{"@type":`FAQPage`,"@id":`https://study.mihora.tech/blog/is-vu-toolkit-safe-legal-ethical/#faq`,mainEntity:n.map(e=>({"@type":`Question`,name:e.question,acceptedAnswer:{"@type":`Answer`,text:e.answer}}))}}export{i,t as n,r,e as t};
