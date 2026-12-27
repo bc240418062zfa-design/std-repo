@@ -7,6 +7,7 @@ import { MCQ_BANK_DESCRIPTION, MCQ_BANK_FAQS, MCQ_BANK_POPULAR_SUBJECTS, MCQ_BAN
 import { subjectiveSets } from '../src/data/subjective/index';
 import { ASSIGNMENT_STUDIOS, ASSIGNMENTS_HUB_SEO, assignmentStudioSeo } from '../src/data/assignments/meta';
 import { ASSIGNMENT_2_GUIDE, buildAssignment2GuideArticleJsonLd, buildAssignment2GuideFaqJsonLd } from '../src/data/assignment2Guide';
+import { BLOG_INTRO, BLOG_POSTS, BLOG_SEO, buildBlogItemListJsonLd, buildBlogJsonLd } from '../src/data/blog';
 import {
   buildSlimDocPage,
   buildDocRedirectPage,
@@ -402,6 +403,19 @@ const assignment2GuideBodyHtml = (() => {
       </article>`;
 })();
 
+// Blog hub (/blog/): prerendered body from the same data module the
+// React page renders, so crawlers/no-JS see the full post list.
+const blogHubBodyHtml = `
+      <div style="max-width:900px;margin:2rem auto;padding:0 1rem 3rem;font-family:sans-serif;">
+        <h1 style="font-size:2.25rem;font-weight:900;color:#0f172a;line-height:1.25;">VU Blog — Current Assignment Guides &amp; Study Tips</h1>
+        ${BLOG_INTRO.map((para) => `<p style="color:#334155;line-height:1.8;font-size:1.05rem;margin-top:1rem;">${escapeHtmlAttr(para)}</p>`).join('')}
+        <h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;margin-top:2.5rem;">Latest Posts</h2>
+        <ul style="list-style:none;padding:0;margin-top:1rem;display:grid;gap:1rem;">
+          ${BLOG_POSTS.map((post) => `<li style="padding:1.5rem;border:1px solid #e2e8f0;border-radius:16px;background:#ffffff;"><div style="color:#64748b;font-weight:600;font-size:0.92rem;">${escapeHtmlAttr(post.category)} · ${escapeHtmlAttr(post.datePublishedDisplay)} · ${escapeHtmlAttr(post.author)}</div><a href="${post.href}" style="text-decoration:none;font-weight:800;color:#1d4ed8;font-size:1.25rem;display:block;margin-top:0.6rem;line-height:1.4;">${escapeHtmlAttr(post.title)}</a><div style="color:#475569;margin-top:0.6rem;line-height:1.7;">${escapeHtmlAttr(post.description)}</div><div style="color:#64748b;font-size:0.92rem;font-weight:700;margin-top:0.6rem;">${escapeHtmlAttr(post.readingNote)}</div></li>`).join('')}
+        </ul>
+        <p style="margin-top:2rem;line-height:2;color:#475569;">Current assignment studios: <a href="/assignments/" style="color:#1d4ed8;font-weight:700;">Tamam studios: Assignments Hub</a> · <a href="/prep-hub/" style="color:#1d4ed8;font-weight:700;">Prep Hub</a> · <a href="/mcqs/" style="color:#1d4ed8;font-weight:700;">Demo Exam</a></p>
+      </div>`;
+
 const ROUTES: RouteSEO[] = [
   // 0. VU Prep Hub (replaces the old /midterm-prep hub, 11 Dec 2026):
   //    Midterm and Finalterm packs in two separate sections, with
@@ -642,6 +656,19 @@ const ROUTES: RouteSEO[] = [
     lastmod: '2026-12-26',
     extraJsonLd: [buildAssignment2GuideArticleJsonLd(), buildAssignment2GuideFaqJsonLd()],
     preRenderedHtml: assignment2GuideBodyHtml
+  },
+
+  // 2B-3. Blog hub — Blog + ItemList schema; sitemap-main entry is
+  // generated from this route below.
+  {
+    path: 'blog',
+    title: BLOG_SEO.title,
+    description: BLOG_SEO.description,
+    canonical: 'https://study.mihora.tech/blog/',
+    keywords: BLOG_SEO.keywords,
+    lastmod: '2026-12-27',
+    extraJsonLd: [buildBlogJsonLd(), buildBlogItemListJsonLd()],
+    preRenderedHtml: blogHubBodyHtml
   },
 
   // 2C. Dedicated Past Papers Hub (Moaaz, Waqar Siddhu, Midterms & Finals)
@@ -2488,6 +2515,13 @@ export function prerenderAllRoutes() {
         { name: 'Subjective Fast-Learning', item: 'https://study.mihora.tech/subjective' },
         { name: route.path.split('/')[1]?.toUpperCase() || 'Subjective', item: route.canonical }
       );
+    } else if (route.path === 'blog') {
+      routeBreadcrumbs.push({ name: 'Blog', item: route.canonical });
+    } else if (route.path === 'assignments/assignment-2-fall-2026-guide') {
+      routeBreadcrumbs.push(
+        { name: 'Blog', item: 'https://study.mihora.tech/blog/' },
+        { name: 'Assignment 2 Fall 2026 Guide', item: route.canonical }
+      );
     } else if (route.path === 'assignments') {
       routeBreadcrumbs.push({ name: 'Assignment Studios', item: route.canonical });
     } else if (route.path.startsWith('assignments/')) {
@@ -2613,6 +2647,7 @@ export function prerenderAllRoutes() {
             <a href="/mcqs/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
             <a href="/subjective/" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective</a>
             <a href="/assignments/" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments</a>
+            <a href="/blog/" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Blog</a>
             <a href="/past-papers/" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
             <a href="/handbook/" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
             <a href="/simulator/" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
@@ -2628,6 +2663,7 @@ export function prerenderAllRoutes() {
         <p style="font-size: 0.9rem; color: #cbd5e1;">
           <a href="/about/" style="color: #cbd5e1; text-decoration: none;">About MIHORA VU Study</a> &middot;
           <a href="/prep-hub/" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
+          <a href="/blog/" style="color: #cbd5e1; text-decoration: none;">Blog</a> &middot;
           <a href="/mcqs/" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
           <a href="/subjective/" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
           <a href="/sitemap/" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
@@ -2678,6 +2714,9 @@ export function prerenderAllRoutes() {
     if (r.path === '' || r.path === '/') {
       priority = '1.00';
       freq = 'daily';
+    } else if (r.path === 'blog') {
+      priority = '0.95';
+      freq = 'weekly';
     } else if (r.path === 'assignments') {
       priority = '0.99';
       freq = 'daily';
@@ -2829,6 +2868,7 @@ ${midtermUrlEntries.join('\n')}
 - [Subjective Fast-Learning Studio](https://study.mihora.tech/subjective/): Structured 2, 3, and 5-mark subjective preparation with 10-second memory hooks, examiner rubrics, cram sheets for the subjects listed there.
 - [Solved Past Papers Hub](https://study.mihora.tech/past-papers/): Curated Moaaz, Waqar Siddhu, and student exam memory archives.
 - [Assignment Studios — Fall 2026 Assignment 2](https://study.mihora.tech/assignments/): Guided studios for ${ASSIGNMENT_STUDIOS.length} subjects (${ASSIGNMENT_STUDIOS.map((st) => st.code).join(', ')}) — understand the question, customize your own variant, export your document.
+- [VU Blog](https://study.mihora.tech/blog/): Current assignment guides and Virtual University study tips by MIHORA Team, including the VU Assignment 2 Fall 2026 Current Solution Guide (https://study.mihora.tech/assignments/assignment-2-fall-2026-guide/) for 23 subjects.
 
 ## Midterm & Finalterm Prep 2026 — ${allMidtermEntries.length} Solved Question Banks (${(totalMidtermMcqs + totalFinaltermMcqs + totalMidtermSubj).toLocaleString()} Questions)
 - [Prep Hub](https://study.mihora.tech/prep-hub/): ${allMidtermEntries.length} solved packs across ${groupedMidtermCourses.length} courses — ${totalMidtermMcqs.toLocaleString()} Midterm MCQs, ${totalFinaltermMcqs.toLocaleString()} Finalterm MCQs and ${totalMidtermSubj.toLocaleString()} Subjective Q&As with model answers, readable in full directly on-page, free, no login.

@@ -179,6 +179,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'home', label: 'Library', href: '/' },
     { id: 'courses', label: 'Courses', href: '/courses/' },
     { id: 'assignments', label: 'Assignments', href: '/assignments/' },
+    { id: 'blog', label: 'Blog', href: '/blog/' },
     { id: 'prep-hub', label: 'Prep Hub', href: '/prep-hub/' },
     { id: 'midterm-reviews', label: 'Reviews', href: '/midterm-reviews/' }
   ];
@@ -195,6 +196,13 @@ export const Navbar: React.FC<NavbarProps> = ({
   ];
 
   const toolsItems = [
+    {
+      id: 'blog',
+      href: '/blog/',
+      icon: <BookOpen className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />,
+      title: 'VU Blog',
+      desc: 'Current assignment guides & study tips'
+    },
     {
       id: 'assignments',
       href: '/assignments/',
@@ -306,7 +314,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               (link.id === 'prep-hub' && currentPage === 'midterm-doc') ||
               (link.id === 'study-guides' && currentPage === 'study-guide') ||
               (link.id === 'courses' && currentPage === 'course') ||
-              (link.id === 'assignments' && currentPage === 'assignment-studio');
+              (link.id === 'assignments' && currentPage === 'assignment-studio') ||
+              (link.id === 'blog' && currentPage === 'assignment-2-guide');
             return (
               <motion.a
                 key={link.id}
@@ -624,7 +633,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               (link.id === 'prep-hub' && currentPage === 'midterm-doc') ||
               (link.id === 'study-guides' && currentPage === 'study-guide') ||
               (link.id === 'courses' && currentPage === 'course') ||
-              (link.id === 'assignments' && currentPage === 'assignment-studio');
+              (link.id === 'assignments' && currentPage === 'assignment-studio') ||
+              (link.id === 'blog' && currentPage === 'assignment-2-guide');
             return (
               <a
                 key={link.id}
@@ -757,6 +767,23 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <FileText className="w-4 h-4 text-emerald-700" />
                       <span>Assignments</span>
                     </span>
+                  </a>
+
+                  <a
+                    href="/blog/"
+                    onClick={(e) => handleNavClick('blog', e)}
+                    aria-current={(currentPage === 'blog' || currentPage === 'assignment-2-guide') ? 'page' : undefined}
+                    className={`w-full min-h-[44px] px-3 py-2.5 rounded-lg text-sm font-medium flex items-center justify-between transition-colors ${
+                      currentPage === 'blog' || currentPage === 'assignment-2-guide'
+                        ? 'bg-blue-50 text-blue-800 font-semibold shadow-[inset_3px_0_0_#1D4ED8]'
+                        : 'text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    <span className="flex items-center gap-3">
+                      <BookOpen className="w-4 h-4 text-blue-700" />
+                      <span>Blog</span>
+                    </span>
+                    <span className="text-xs font-mono text-slate-500">Guides</span>
                   </a>
 
                   <a
