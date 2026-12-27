@@ -437,6 +437,8 @@ const vuToolkitBlogBodyHtml = (() => {
     text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   const blocksHtml = parseMarkdownBlocks(VU_TOOLKIT_BLOG_MARKDOWN)
     .map((block) => {
+      if (block.type === 'image')
+        return `<figure style="margin:1.5rem 0;"><img src="${escapeHtmlAttr(block.src)}" alt="${escapeHtmlAttr(block.alt)}" loading="lazy" style="max-width:100%;height:auto;border-radius:14px;border:1px solid #e2e8f0;" /></figure>`;
       if (block.type === 'heading') {
         if (block.level === 1)
           return `<h1 style="font-size:2.2rem;font-weight:900;color:#0f172a;line-height:1.25;margin-top:1rem;">${inlineHtml(block.text)}</h1>`;
