@@ -7,7 +7,7 @@ import { MCQ_BANK_DESCRIPTION, MCQ_BANK_FAQS, MCQ_BANK_POPULAR_SUBJECTS, MCQ_BAN
 import { subjectiveSets } from '../src/data/subjective/index';
 import { ASSIGNMENT_STUDIOS, ASSIGNMENTS_HUB_SEO, assignmentStudioSeo } from '../src/data/assignments/meta';
 import { ASSIGNMENT_2_GUIDE, buildAssignment2GuideArticleJsonLd, buildAssignment2GuideFaqJsonLd } from '../src/data/assignment2Guide';
-import { BLOG_INTRO, BLOG_POSTS, BLOG_SEO, buildBlogItemListJsonLd, buildBlogJsonLd } from '../src/data/blog';
+import { BLOG_POSTS, BLOG_SEO, buildBlogItemListJsonLd, buildBlogJsonLd } from '../src/data/blog';
 import { VU_TOOLKIT_BLOG, VU_TOOLKIT_BLOG_MARKDOWN, buildVuToolkitBlogArticleJsonLd, buildVuToolkitBlogFaqJsonLd } from '../src/data/vuToolkitBlog';
 import { parseInline, parseMarkdownBlocks } from '../src/utils/markdown';
 import {
@@ -405,22 +405,17 @@ const assignment2GuideBodyHtml = (() => {
       </article>`;
 })();
 
-// Blog hub (/blog/): prerendered body from the same data module the
-// React page renders, so crawlers/no-JS see the full post list.
+// Blog hub (/blog/): prerendered body matching the simple clean list
+// the React page renders, so crawlers/no-JS see the same post list.
 const blogHubBodyHtml = `
-      <div style="max-width:900px;margin:2rem auto;padding:0 1rem 3rem;font-family:sans-serif;">
-        <h1 style="font-size:2.25rem;font-weight:900;color:#0f172a;line-height:1.25;">VU Blog — Current Assignment Guides &amp; Study Tips</h1>
-        ${BLOG_INTRO.map((para) => `<p style="color:#334155;line-height:1.8;font-size:1.05rem;margin-top:1rem;">${escapeHtmlAttr(para)}</p>`).join('')}
-        <h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;margin-top:2.5rem;">Latest Posts</h2>
-        <ul style="list-style:none;padding:0;margin-top:1rem;display:grid;gap:1rem;">
-          ${BLOG_POSTS.map((post) => `<li style="padding:1.5rem;border:1px solid #e2e8f0;border-radius:16px;background:#ffffff;"><div style="color:#64748b;font-weight:600;font-size:0.92rem;">${escapeHtmlAttr(post.category)} · ${escapeHtmlAttr(post.datePublishedDisplay)} · ${escapeHtmlAttr(post.author)}</div><a href="${post.href}" style="text-decoration:none;font-weight:800;color:#1d4ed8;font-size:1.25rem;display:block;margin-top:0.6rem;line-height:1.4;">${escapeHtmlAttr(post.title)}</a><div style="color:#475569;margin-top:0.6rem;line-height:1.7;">${escapeHtmlAttr(post.description)}</div><div style="color:#64748b;font-size:0.92rem;font-weight:700;margin-top:0.6rem;">${escapeHtmlAttr(post.readingNote)}</div></li>`).join('')}
+      <div style="max-width:820px;margin:2rem auto;padding:0 1rem 3rem;font-family:sans-serif;">
+        <h1 style="font-size:2.25rem;font-weight:900;color:#0f172a;line-height:1.25;">Blog</h1>
+        <p style="color:#475569;line-height:1.8;font-size:1.05rem;margin-top:0.75rem;">Virtual University students ke liye clear, practical guides — har post apni type ki, asaan alfaaz mein.</p>
+        <ul style="list-style:none;padding:0;margin-top:2rem;">
+          ${BLOG_POSTS.map((post) => `<li style="padding:1.75rem 0;border-top:1px solid #e5e0d5;"><div style="color:#64748b;font-weight:600;font-size:0.92rem;">${escapeHtmlAttr(post.datePublishedDisplay)} · ${escapeHtmlAttr(post.category)}</div><a href="${post.href}" style="text-decoration:none;font-weight:800;color:#0f172a;font-size:1.4rem;display:block;margin-top:0.5rem;line-height:1.35;">${escapeHtmlAttr(post.title)}</a><div style="color:#475569;margin-top:0.5rem;line-height:1.7;">${escapeHtmlAttr(post.description)}</div><a href="${post.href}" style="color:#1d4ed8;font-weight:700;display:inline-block;margin-top:0.75rem;">${escapeHtmlAttr(post.cta)}</a></li>`).join('')}
         </ul>
-        <p style="margin-top:2rem;line-height:2;color:#475569;">Current assignment studios: <a href="/assignments/" style="color:#1d4ed8;font-weight:700;">Tamam studios: Assignments Hub</a> · <a href="/prep-hub/" style="color:#1d4ed8;font-weight:700;">Prep Hub</a> · <a href="/mcqs/" style="color:#1d4ed8;font-weight:700;">Demo Exam</a></p>
       </div>`;
 
-// Blog post 2 (Is VU Toolkit Safe, Legal and Ethical?): prerendered body
-// rendered from the same verbatim markdown the React page renders, so
-// crawlers/no-JS see the full article, tables included.
 const vuToolkitBlogBodyHtml = (() => {
   const inlineHtml = (text: string): string =>
     parseInline(text)
