@@ -9,6 +9,7 @@ import { ASSIGNMENT_STUDIOS, ASSIGNMENTS_HUB_SEO, assignmentStudioSeo } from '..
 import { ASSIGNMENT_2_GUIDE, buildAssignment2GuideArticleJsonLd, buildAssignment2GuideFaqJsonLd } from '../src/data/assignment2Guide';
 import { BLOG_POSTS, BLOG_SEO, buildBlogItemListJsonLd, buildBlogJsonLd } from '../src/data/blog';
 import { VU_TOOLKIT_BLOG, VU_TOOLKIT_BLOG_MARKDOWN, buildVuToolkitBlogArticleJsonLd, buildVuToolkitBlogFaqJsonLd } from '../src/data/vuToolkitBlog';
+import { SCHOLARSHIPS_BLOG, SCHOLARSHIPS_BLOG_MARKDOWN, buildScholarshipsBlogArticleJsonLd, buildScholarshipsBlogFaqJsonLd } from '../src/data/scholarshipsBlog';
 import { parseInline, parseMarkdownBlocks } from '../src/utils/markdown';
 import {
   buildSlimDocPage,
@@ -419,7 +420,11 @@ const blogHubBodyHtml = `
 // Blog post 2 (Is VU Toolkit Safe, Legal and Ethical?): prerendered body
 // rendered from the same verbatim markdown the React page renders, so
 // crawlers/no-JS see the full article, tables included.
-const vuToolkitBlogBodyHtml = (() => {
+const renderBlogMarkdownBodyHtml = (
+  markdown: string,
+  category: string,
+  author: string
+): string => {
   const inlineHtml = (text: string): string =>
     parseInline(text)
       .map((token) => {
@@ -435,7 +440,7 @@ const vuToolkitBlogBodyHtml = (() => {
       .join('');
   const slugify = (text: string): string =>
     text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-  const blocksHtml = parseMarkdownBlocks(VU_TOOLKIT_BLOG_MARKDOWN)
+  const blocksHtml = parseMarkdownBlocks(markdown)
     .map((block) => {
       if (block.type === 'image')
         return `<figure style="margin:1.5rem 0;"><img src="${escapeHtmlAttr(block.src)}" alt="${escapeHtmlAttr(block.alt)}" loading="lazy" style="max-width:100%;height:auto;border-radius:14px;border:1px solid #e2e8f0;" /></figure>`;
@@ -472,11 +477,25 @@ const vuToolkitBlogBodyHtml = (() => {
     .join('');
   return `
       <article style="max-width:820px;margin:2rem auto;padding:0 1rem 3rem;font-family:sans-serif;">
-        <p style="color:#64748b;font-weight:600;">${escapeHtmlAttr(VU_TOOLKIT_BLOG.category)} · 27 December 2026 · ${escapeHtmlAttr(VU_TOOLKIT_BLOG.author)}</p>
+        <p style="color:#64748b;font-weight:600;">${escapeHtmlAttr(category)} · 27 December 2026 · ${escapeHtmlAttr(author)}</p>
         ${blocksHtml}
         <p style="margin-top:2.5rem;line-height:2;color:#475569;"><a href="/blog/" style="color:#1d4ed8;font-weight:700;">Tamam blog posts</a> · <a href="/prep-hub/" style="color:#1d4ed8;font-weight:700;">Prep Hub</a> · <a href="/mcqs/" style="color:#1d4ed8;font-weight:700;">Demo Exam</a></p>
       </article>`;
-})();
+};
+
+const vuToolkitBlogBodyHtml = renderBlogMarkdownBodyHtml(
+  VU_TOOLKIT_BLOG_MARKDOWN,
+  VU_TOOLKIT_BLOG.category,
+  VU_TOOLKIT_BLOG.author
+);
+
+// Blog post 3 (Fully Funded Scholarships 2027 calendar): same renderer,
+// same verbatim markdown as the React page.
+const scholarshipsBlogBodyHtml = renderBlogMarkdownBodyHtml(
+  SCHOLARSHIPS_BLOG_MARKDOWN,
+  SCHOLARSHIPS_BLOG.category,
+  SCHOLARSHIPS_BLOG.author
+);
 
 const ROUTES: RouteSEO[] = [
   // 0. VU Prep Hub (replaces the old /midterm-prep hub, 11 Dec 2026):
@@ -744,6 +763,20 @@ const ROUTES: RouteSEO[] = [
     lastmod: '2026-12-27',
     extraJsonLd: [buildVuToolkitBlogArticleJsonLd(), buildVuToolkitBlogFaqJsonLd()],
     preRenderedHtml: vuToolkitBlogBodyHtml
+  },
+
+  // 2B-5. Blog post 3 — Fully Funded Scholarships 2027 January-February
+  // Deadline Calendar. BlogPosting + FAQPage schema; sitemap-main entry
+  // generated below.
+  {
+    path: 'blog/fully-funded-scholarships-2027-january-february-deadlines',
+    title: SCHOLARSHIPS_BLOG.title,
+    description: SCHOLARSHIPS_BLOG.description,
+    canonical: 'https://study.mihora.tech/blog/fully-funded-scholarships-2027-january-february-deadlines/',
+    keywords: SCHOLARSHIPS_BLOG.keywords,
+    lastmod: '2026-12-27',
+    extraJsonLd: [buildScholarshipsBlogArticleJsonLd(), buildScholarshipsBlogFaqJsonLd()],
+    preRenderedHtml: scholarshipsBlogBodyHtml
   },
 
   // 2C. Dedicated Past Papers Hub (Moaaz, Waqar Siddhu, Midterms & Finals)
@@ -2596,6 +2629,11 @@ export function prerenderAllRoutes() {
       routeBreadcrumbs.push(
         { name: 'Blog', item: 'https://study.mihora.tech/blog/' },
         { name: 'Is VU Toolkit Safe, Legal and Ethical?', item: route.canonical }
+      );
+    } else if (route.path === 'blog/fully-funded-scholarships-2027-january-february-deadlines') {
+      routeBreadcrumbs.push(
+        { name: 'Blog', item: 'https://study.mihora.tech/blog/' },
+        { name: 'Fully Funded Scholarships 2027', item: route.canonical }
       );
     } else if (route.path === 'assignments/assignment-2-fall-2026-guide') {
       routeBreadcrumbs.push(
