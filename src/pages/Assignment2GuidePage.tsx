@@ -187,6 +187,7 @@ export const Assignment2GuidePage: React.FC<Assignment2GuidePageProps> = ({
         <div className="mt-5 space-y-3">
           {guide.faqs.map((faq) => (
             <details
+              open
               key={faq.question}
               className="rounded-2xl border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-white/10 dark:bg-white/5"
             >
