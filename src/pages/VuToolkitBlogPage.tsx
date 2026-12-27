@@ -186,7 +186,17 @@ export const VuToolkitBlogPage: React.FC<VuToolkitBlogPageProps> = ({ onNavigate
         );
       })}
 
-      <p className="mt-12 border-t border-[#E5E0D5] pt-6 dark:border-white/10">
+      <nav aria-label="Related reading" className="mt-12 rounded-2xl border border-[#E5E0D5] bg-slate-50 p-5 dark:border-white/10 dark:bg-white/5">
+        <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">Related reading</h2>
+        <ul className="mt-3 space-y-2 text-base leading-7">
+          <li><a href="/assignments/assignment-2-fall-2026-guide/" className="font-bold text-[#1D4ED8] underline decoration-2 underline-offset-2 hover:text-[#1E40AF] dark:text-blue-300">VU Assignment 2 Fall 2026 guide — apna kaam apne alfaaz mein</a></li>
+          <li><a href="/security/" className="font-bold text-[#1D4ED8] underline decoration-2 underline-offset-2 hover:text-[#1E40AF] dark:text-blue-300">Privacy, security and resource safety for VU students</a></li>
+          <li><a href="/prep-hub/" className="font-bold text-[#1D4ED8] underline decoration-2 underline-offset-2 hover:text-[#1E40AF] dark:text-blue-300">Prep Hub — exam preparation packs</a></li>
+          <li><a href="/mcqs/" className="font-bold text-[#1D4ED8] underline decoration-2 underline-offset-2 hover:text-[#1E40AF] dark:text-blue-300">Demo Exam — practise MCQs the honest way</a></li>
+          <li><a href="/blog/fully-funded-scholarships-2027-january-february-deadlines/" className="font-bold text-[#1D4ED8] underline decoration-2 underline-offset-2 hover:text-[#1E40AF] dark:text-blue-300">Fully funded scholarships 2027 deadline calendar</a></li>
+        </ul>
+      </nav>
+      <p className="mt-8">
         <a
           href="/blog/"
           onClick={blogClick}

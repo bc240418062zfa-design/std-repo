@@ -2538,6 +2538,53 @@ export default function App() {
                   </div>
                 </section>
 
+                {/* Latest from the Blog — contextual links to new posts */}
+                <section data-reveal aria-labelledby="latest-blog-heading" className="mt-12 sm:mt-16 space-y-5">
+                  <ScrollReveal direction="up" distance={18} className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                    <div>
+                      <div className="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700">
+                        Student Guidance Blog
+                      </div>
+                      <h2 id="latest-blog-heading" className="section-title mt-0.5">
+                        Latest from the Blog
+                      </h2>
+                    </div>
+                    <p className="text-xs sm:text-sm text-slate-500 max-w-md">
+                      Clear, practical guides for Virtual University students — safety, rules and real opportunities.
+                    </p>
+                  </ScrollReveal>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                    <a
+                      href="/blog/is-vu-toolkit-safe-legal-ethical/"
+                      onClick={(e) => { e.preventDefault(); handleNavigate('blog-vu-toolkit'); }}
+                      className="group block rounded-2xl border border-[#E5E0D5] bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-[#1D4ED8] hover:shadow-lg dark:border-white/10 dark:bg-white/5"
+                    >
+                      <p className="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700">Student Guidance · 27 December 2026</p>
+                      <h3 className="mt-2 text-base font-bold text-slate-950 group-hover:text-blue-700 transition-colors">
+                        Is VU Toolkit safe, legal and ethical? Extension and App 2.0 explained
+                      </h3>
+                      <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                        Quiz firewall bypass, AI solving and lecture-skip claims checked against VU rules, HEC guidance and the developer's own public proofs.
+                      </p>
+                      <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-blue-700">Read the investigation <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" /></span>
+                    </a>
+                    <a
+                      href="/blog/fully-funded-scholarships-2027-january-february-deadlines/"
+                      onClick={(e) => { e.preventDefault(); handleNavigate('blog-scholarships'); }}
+                      className="group block rounded-2xl border border-[#E5E0D5] bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-[#1D4ED8] hover:shadow-lg dark:border-white/10 dark:bg-white/5"
+                    >
+                      <p className="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700">Scholarships · 27 December 2026</p>
+                      <h3 className="mt-2 text-base font-bold text-slate-950 group-hover:text-blue-700 transition-colors">
+                        Fully funded scholarships 2027: January–February deadline calendar
+                      </h3>
+                      <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                        11 scholarships with apply steps, requirements, documents tables and whether you need a consultant — official sources only.
+                      </p>
+                      <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-blue-700">See deadlines <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" /></span>
+                    </a>
+                  </div>
+                </section>
+
                 {/* Direct Exam & Policy Quick Answers (AEO Briefing) */}
                 <section data-reveal aria-labelledby="aeo-briefing-heading" className="mt-12 space-y-5">
                   <ScrollReveal direction="up" distance={18} className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
