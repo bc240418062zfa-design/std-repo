@@ -408,7 +408,7 @@ const assignment2GuideBodyHtml = (() => {
 // Blog hub (/blog/): prerendered body from the same data module the
 // React page renders, so crawlers/no-JS see the full post list.
 const blogHubBodyHtml = `
-      <div style="max-width:900px;margin:2rem auto;padding:0 1rem 3rem;font-family:sans-serif;">
+      <div style="max-width:1280px;margin:2rem auto;padding:0 2rem 3rem;font-family:sans-serif;">
         <h1 style="font-size:2.25rem;font-weight:900;color:#0f172a;line-height:1.25;">VU Blog — Current Assignment Guides &amp; Study Tips</h1>
         ${BLOG_INTRO.map((para) => `<p style="color:#334155;line-height:1.8;font-size:1.05rem;margin-top:1rem;">${escapeHtmlAttr(para)}</p>`).join('')}
         <h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;margin-top:2.5rem;">Latest Posts</h2>

@@ -32,13 +32,13 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({
   };
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-4 pb-16 pt-8 sm:px-6 sm:pt-12">
-      <header>
+    <div className="mx-auto w-full max-w-7xl px-4 pb-16 pt-6 sm:px-6 sm:pt-10 lg:px-8">
+      <header className="max-w-3xl">
         <p className="inline-flex items-center gap-2 rounded-full bg-[#1D4ED8]/10 px-3 py-1 text-sm font-bold text-[#1D4ED8] dark:bg-blue-400/15 dark:text-blue-300">
           <PenLine className="h-4 w-4" aria-hidden="true" />
           MIHORA VU Study Blog
         </p>
-        <h1 className="mt-4 text-3xl font-black leading-tight tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+        <h1 className="mt-4 text-3xl font-black leading-tight tracking-tight text-slate-900 dark:text-white sm:text-5xl">
           VU Blog — Current Assignment Guides &amp; Study Tips
         </h1>
         {BLOG_INTRO.map((para) => (
@@ -60,10 +60,10 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({
           Latest Posts
         </h2>
 
-        <ul className="mt-6 space-y-5">
+        <ul className="mt-6 grid gap-5 md:grid-cols-2 lg:gap-6">
           {BLOG_POSTS.map((post) => (
             <li key={post.slug}>
-              <article className="rounded-3xl border border-[#E5E0D5] bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:border-[#1D4ED8] hover:shadow-lg dark:border-white/10 dark:bg-white/5 dark:hover:border-blue-400 sm:p-8">
+              <article className="flex h-full flex-col rounded-3xl border border-[#E5E0D5] bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-[#1D4ED8] hover:shadow-lg dark:border-white/10 dark:bg-white/5 dark:hover:border-blue-400 sm:p-7">
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold text-slate-500 dark:text-slate-400">
                   <span className="rounded-lg bg-[#1D4ED8]/10 px-2.5 py-1 text-sm font-bold text-[#1D4ED8] dark:bg-blue-400/15 dark:text-blue-300">
                     {post.category}
@@ -90,7 +90,7 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({
                 <p className="mt-3 text-sm font-bold text-slate-500 dark:text-slate-400">
                   {post.readingNote}
                 </p>
-                <p className="mt-5">
+                <p className="mt-auto pt-5">
                   <a
                     href={post.href}
                     onClick={postClick(post.slug)}
