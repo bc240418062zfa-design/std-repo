@@ -3,7 +3,7 @@ import { ArrowRight, BookOpen, CalendarDays, FileText, PenLine } from 'lucide-re
 import { BLOG_INTRO, BLOG_POSTS } from '../data/blog';
 
 interface BlogHubPageProps {
-  onOpenPost?: () => void;
+  onOpenPost?: (slug: string) => void;
   onNavigateAssignments?: () => void;
 }
 
@@ -17,10 +17,10 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({
   onOpenPost,
   onNavigateAssignments,
 }) => {
-  const postClick = (event: React.MouseEvent) => {
+  const postClick = (slug: string) => (event: React.MouseEvent) => {
     if (onOpenPost) {
       event.preventDefault();
-      onOpenPost();
+      onOpenPost(slug);
     }
   };
 
@@ -78,7 +78,7 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({
                 <h3 className="mt-4 text-xl font-extrabold leading-snug text-slate-900 dark:text-white sm:text-2xl">
                   <a
                     href={post.href}
-                    onClick={postClick}
+                    onClick={postClick(post.slug)}
                     className="transition-colors hover:text-[#1D4ED8] dark:hover:text-blue-300"
                   >
                     {post.title}
@@ -93,10 +93,10 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({
                 <p className="mt-5">
                   <a
                     href={post.href}
-                    onClick={postClick}
+                    onClick={postClick(post.slug)}
                     className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#1D4ED8] px-5 py-3 text-base font-bold text-white shadow-sm transition-colors hover:bg-[#1E40AF] dark:bg-blue-600 dark:hover:bg-blue-500"
                   >
-                    Guide parhen
+                    {post.cta}
                     <ArrowRight className="h-5 w-5" aria-hidden="true" />
                   </a>
                 </p>

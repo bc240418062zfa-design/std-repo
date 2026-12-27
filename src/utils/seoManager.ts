@@ -7,6 +7,7 @@ import { MCQ_BANK_DESCRIPTION, MCQ_BANK_TITLE, buildMcqBankArticleJsonLd, buildM
 import { ASSIGNMENT_STUDIOS, ASSIGNMENTS_HUB_SEO, assignmentStudioSeo, getAssignmentStudio } from '../data/assignments/meta';
 import { ASSIGNMENT_2_GUIDE, buildAssignment2GuideArticleJsonLd, buildAssignment2GuideFaqJsonLd } from '../data/assignment2Guide';
 import { BLOG_SEO, buildBlogItemListJsonLd, buildBlogJsonLd } from '../data/blog';
+import { VU_TOOLKIT_BLOG, buildVuToolkitBlogArticleJsonLd, buildVuToolkitBlogFaqJsonLd } from '../data/vuToolkitBlog';
 import { UNIQUE_RESOURCES_FALLBACK, UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK, UNIQUE_FILES_BY_COURSE, UNIQUE_TYPE_COUNTS_BY_COURSE } from './libraryStats';
 import { buildCourseKeywords, buildCoursePageDescription, buildCoursePageTitle } from './courseSeo';
 import {
@@ -444,6 +445,16 @@ export function syncRouteSeo({
       { name: 'Assignment 2 Fall 2026 Guide', item: `${BASE_URL}${canonicalPath}` }
     );
     graphNodes.push(buildAssignment2GuideArticleJsonLd(), buildAssignment2GuideFaqJsonLd());
+  } else if (page === 'blog-vu-toolkit') {
+    title = VU_TOOLKIT_BLOG.title;
+    desc = VU_TOOLKIT_BLOG.description;
+    keywords = VU_TOOLKIT_BLOG.keywords;
+    canonicalPath = VU_TOOLKIT_BLOG.canonicalPath;
+    breadcrumbs.push(
+      { name: 'Blog', item: `${BASE_URL}/blog/` },
+      { name: 'Is VU Toolkit Safe, Legal and Ethical?', item: `${BASE_URL}${canonicalPath}` }
+    );
+    graphNodes.push(buildVuToolkitBlogArticleJsonLd(), buildVuToolkitBlogFaqJsonLd());
   } else if (page === 'assignment-guide') {
     title = 'VU Assignment Guide 2026 – Turnitin, Grace Period & Formatting';
     desc = 'VU assignment guide 2026: Turnitin similarity under 19%, the 24-hour grace period, MathType equation formatting, allowed file formats and GDB word limits.';

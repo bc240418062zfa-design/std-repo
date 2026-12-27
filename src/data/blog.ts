@@ -5,6 +5,7 @@
 // are never duplicated or altered here.
 
 import { ASSIGNMENT_2_GUIDE } from './assignment2Guide';
+import { VU_TOOLKIT_BLOG } from './vuToolkitBlog';
 
 export interface BlogPost {
   slug: string;
@@ -16,6 +17,7 @@ export interface BlogPost {
   datePublished: string;
   datePublishedDisplay: string;
   readingNote: string;
+  cta: string;
 }
 
 export const BLOG_SEO = {
@@ -34,6 +36,18 @@ export const BLOG_INTRO = [
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: VU_TOOLKIT_BLOG.slug,
+    title: VU_TOOLKIT_BLOG.h1,
+    description: VU_TOOLKIT_BLOG.description,
+    href: VU_TOOLKIT_BLOG.canonicalPath,
+    category: VU_TOOLKIT_BLOG.category,
+    author: VU_TOOLKIT_BLOG.author,
+    datePublished: VU_TOOLKIT_BLOG.datePublished,
+    datePublishedDisplay: '27 December 2026',
+    readingNote: 'Extension aur App 2.0 ki mukammal tehqeeq — safety, qanoon aur akhlaq',
+    cta: 'Post parhen',
+  },
+  {
     slug: 'assignment-2-fall-2026-guide',
     title: ASSIGNMENT_2_GUIDE.h1,
     description: ASSIGNMENT_2_GUIDE.seo.description,
@@ -43,6 +57,7 @@ export const BLOG_POSTS: BlogPost[] = [
     datePublished: '2026-12-26',
     datePublishedDisplay: '26 December 2026',
     readingNote: '23 subjects · Deadlines 28–31 December 2026',
+    cta: 'Guide parhen',
   },
 ];
 
