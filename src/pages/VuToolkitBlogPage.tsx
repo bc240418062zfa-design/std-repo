@@ -80,6 +80,18 @@ export const VuToolkitBlogPage: React.FC<VuToolkitBlogPageProps> = ({ onNavigate
       </header>
 
       {blocks.map((block, index) => {
+        if (block.type === 'image') {
+          return (
+            <figure key={index} className="mt-6">
+              <img
+                src={block.src}
+                alt={block.alt}
+                loading="lazy"
+                className="mx-auto h-auto max-w-full rounded-2xl border border-[#E5E0D5] dark:border-white/10"
+              />
+            </figure>
+          );
+        }
         if (block.type === 'heading') {
           if (block.level === 1) {
             return (

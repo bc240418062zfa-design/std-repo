@@ -6,6 +6,7 @@
 
 export type MarkdownBlock =
   | { type: 'heading'; level: 1 | 2 | 3; text: string }
+  | { type: 'image'; alt: string; src: string }
   | { type: 'paragraph'; text: string }
   | { type: 'list'; items: string[] }
   | { type: 'table'; header: string[]; rows: string[][] };
@@ -35,6 +36,12 @@ export function parseMarkdownBlocks(markdown: string): MarkdownBlock[] {
   while (i < lines.length) {
     const line = lines[i];
     if (!line.trim()) {
+      i += 1;
+      continue;
+    }
+    const image = line.trim().match(/^!\[([^\]]*)\]\((\/[^)\s]+)\)$/);
+    if (image) {
+      blocks.push({ type: 'image', alt: image[1], src: image[2] });
       i += 1;
       continue;
     }
@@ -74,6 +81,7 @@ export function parseMarkdownBlocks(markdown: string): MarkdownBlock[] {
       i < lines.length &&
       lines[i].trim() &&
       !/^(#{1,3})\s+/.test(lines[i]) &&
+      !/^!\[[^\]]*\]\(\/[^)\s]+\)$/.test(lines[i].trim()) &&
       !/^-\s+/.test(lines[i]) &&
       !lines[i].trimStart().startsWith('|')
     ) {
