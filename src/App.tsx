@@ -53,6 +53,7 @@ const VUCS619GuidePage = lazy(() => import('./pages/VUCS619GuidePage').then((m) 
 const VUAssignmentGuidePage = lazy(() => import('./pages/VUAssignmentGuidePage').then((m) => ({ default: m.VUAssignmentGuidePage })));
 const AssignmentsHubPage = lazy(() => import('./pages/AssignmentsHubPage').then((m) => ({ default: m.AssignmentsHubPage })));
 const Assignment2GuidePage = lazy(() => import('./pages/Assignment2GuidePage').then((m) => ({ default: m.Assignment2GuidePage })));
+const BlogHubPage = lazy(() => import('./pages/BlogHubPage').then((m) => ({ default: m.BlogHubPage })));
 const AssignmentStudioPage = lazy(() => import('./pages/AssignmentStudioPage').then((m) => ({ default: m.AssignmentStudioPage })));
 const PastPapersPage = lazy(() => import('./pages/PastPapersPage').then((m) => ({ default: m.PastPapersPage })));
 const StudentOffersPage = lazy(() => import('./pages/StudentOffersPage').then((m) => ({ default: m.StudentOffersPage })));
@@ -157,6 +158,7 @@ export type AppPage =
   | 'assignment-guide'
   | 'assignments'
   | 'assignment-2-guide'
+  | 'blog'
   | 'assignment-studio'
   | 'past-papers'
   | 'student-offers'
@@ -195,6 +197,7 @@ const pagePathMap: Record<AppPage, string> = {
   'assignment-guide': '/vu-assignment-solution-2026',
   assignments: '/assignments/',
   'assignment-2-guide': '/assignments/assignment-2-fall-2026-guide/',
+  blog: '/blog/',
   // Fallback only — studio navigation always passes /assignments/<slug>.
   'assignment-studio': '/assignments/',
   'past-papers': '/past-papers',
@@ -243,6 +246,7 @@ function getPageFromPath(): AppPage {
   if (pathname === '/gpa-calculator' || pathname === '/cgpa-calculator' || pathname === '/gpa') return 'gpa-calculator';
   if (pathname === '/datesheet-guide' || pathname === '/datesheet' || pathname === '/datesheet-maker') return 'datesheet-guide';
   if (pathname === '/cs619-guide' || pathname === '/cs619' || pathname === '/fyp') return 'cs619-guide';
+  if (pathname === '/blog') return 'blog';
   if (pathname === '/assignments') return 'assignments';
   // Blog/guide article inside /assignments/ — must win over the studio
   // slug check below (it is not a studio slug).
@@ -314,6 +318,7 @@ function getPageFromPath(): AppPage {
   if (hash === '#datesheet' || hash === '#datesheet-guide') return 'datesheet-guide';
   if (hash === '#cs619' || hash === '#cs619-guide') return 'cs619-guide';
   if (hash === '#assignments') return 'assignments';
+  if (hash === '#blog') return 'blog';
   if (hash === '#assignment-guide' || hash === '#assignment-2026') return 'assignment-guide';
   if (hash === '#past-papers' || hash === '#pastpapers') return 'past-papers';
   if (hash === '#mcqs' || hash === '#mcq' || hash === '#quiz') return 'mcqs';
@@ -1607,11 +1612,20 @@ export default function App() {
       };
     }
 
+    if (currentPage === 'blog') {
+      return {
+        items: [homeCrumb, { label: 'Blog' }],
+        actionLabel: 'Assignment Studios',
+        actionHref: '/assignments/',
+        onAction: () => handleNavigate('assignments')
+      };
+    }
+
     if (currentPage === 'assignment-2-guide') {
       return {
         items: [
           homeCrumb,
-          { label: 'Assignment Studios', href: '/assignments/', onClick: () => handleNavigate('assignments') },
+          { label: 'Blog', href: '/blog/', onClick: () => handleNavigate('blog') },
           { label: 'Assignment 2 Fall 2026 Guide' }
         ],
         actionLabel: 'All Assignment Studios',
@@ -2978,6 +2992,14 @@ export default function App() {
           />
         )}
 
+        {/* Page: Blog hub (/blog/) */}
+        {currentPage === 'blog' && (
+          <BlogHubPage
+            onOpenPost={() => handleNavigate('assignment-2-guide')}
+            onNavigateAssignments={handleNavigateAssignmentsHub}
+          />
+        )}
+
         {/* Page: Assignment Studio (/assignments/<slug>) */}
         {currentPage === 'assignment-studio' && selectedAssignmentSlug && (
           <AssignmentStudioPage
@@ -3390,6 +3412,18 @@ export default function App() {
                       className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
                     >
                       Assignment Studios — Fall 2026
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/blog/"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavigate('blog');
+                      }}
+                      className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
+                    >
+                      VU Blog — Assignment Guides
                     </a>
                   </li>
                   <li>

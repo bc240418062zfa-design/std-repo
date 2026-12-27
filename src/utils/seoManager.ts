@@ -6,6 +6,7 @@ import { DEMO_EXAM_QUESTION_COUNT_TOTAL, DEMO_EXAM_SUBJECT_COUNT } from '../comp
 import { MCQ_BANK_DESCRIPTION, MCQ_BANK_TITLE, buildMcqBankArticleJsonLd, buildMcqBankFaqJsonLd } from '../data/mcqBankArticle';
 import { ASSIGNMENT_STUDIOS, ASSIGNMENTS_HUB_SEO, assignmentStudioSeo, getAssignmentStudio } from '../data/assignments/meta';
 import { ASSIGNMENT_2_GUIDE, buildAssignment2GuideArticleJsonLd, buildAssignment2GuideFaqJsonLd } from '../data/assignment2Guide';
+import { BLOG_SEO, buildBlogItemListJsonLd, buildBlogJsonLd } from '../data/blog';
 import { UNIQUE_RESOURCES_FALLBACK, UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK, UNIQUE_FILES_BY_COURSE, UNIQUE_TYPE_COUNTS_BY_COURSE } from './libraryStats';
 import { buildCourseKeywords, buildCoursePageDescription, buildCoursePageTitle } from './courseSeo';
 import {
@@ -426,13 +427,20 @@ export function syncRouteSeo({
       inLanguage: 'en-US',
       url: `${BASE_URL}${canonicalPath}`
     });
+  } else if (page === 'blog') {
+    title = BLOG_SEO.title;
+    desc = BLOG_SEO.description;
+    keywords = BLOG_SEO.keywords;
+    canonicalPath = BLOG_SEO.canonicalPath;
+    breadcrumbs.push({ name: 'Blog', item: `${BASE_URL}/blog/` });
+    graphNodes.push(buildBlogJsonLd(), buildBlogItemListJsonLd());
   } else if (page === 'assignment-2-guide') {
     title = ASSIGNMENT_2_GUIDE.seo.title;
     desc = ASSIGNMENT_2_GUIDE.seo.description;
     keywords = ASSIGNMENT_2_GUIDE.seo.keywords;
     canonicalPath = ASSIGNMENT_2_GUIDE.seo.canonicalPath;
     breadcrumbs.push(
-      { name: 'Assignment Studios', item: `${BASE_URL}/assignments/` },
+      { name: 'Blog', item: `${BASE_URL}/blog/` },
       { name: 'Assignment 2 Fall 2026 Guide', item: `${BASE_URL}${canonicalPath}` }
     );
     graphNodes.push(buildAssignment2GuideArticleJsonLd(), buildAssignment2GuideFaqJsonLd());

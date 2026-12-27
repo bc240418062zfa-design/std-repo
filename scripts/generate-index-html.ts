@@ -348,6 +348,7 @@ const fullHtml = `<!doctype html>
             <a href="/past-papers/" style="color: #475569; text-decoration: none; white-space: nowrap;">Past Papers</a>
             <a href="/courses/" style="color: #475569; text-decoration: none; white-space: nowrap;">Courses</a>
             <a href="/assignments/" style="color: #475569; text-decoration: none; white-space: nowrap;">Assignments</a>
+            <a href="/blog/" style="color: #475569; text-decoration: none; white-space: nowrap;">Blog</a>
             <a href="/handbook/" style="color: #475569; text-decoration: none; white-space: nowrap;">Handbook</a>
           </span>
           <a href="/courses/" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; min-height: 44px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff; color: #1e293b; font-size: 12px; font-weight: 600; text-decoration: none;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>Menu</a>
@@ -546,6 +547,7 @@ const fullHtml = `<!doctype html>
         <p style="font-size: 0.9rem; color: #cbd5e1;">
           <a href="/about/" style="color: #cbd5e1; text-decoration: none;">About MIHORA VU Study</a> ·
           <a href="/prep-hub/" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> ·
+          <a href="/blog/" style="color: #cbd5e1; text-decoration: none;">Blog</a> ·
           <a href="/mcqs/" style="color: #cbd5e1; text-decoration: none;">Demo Exam</a> ·
           <a href="/subjective/" style="color: #cbd5e1; text-decoration: none;">Subjective</a> ·
           <a href="/sitemap/" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> ·

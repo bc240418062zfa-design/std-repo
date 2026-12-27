@@ -140,6 +140,16 @@ export const SitemapPage: React.FC<SitemapPageProps> = ({ courses, onSelectCours
       spotlight: 'rgba(16, 185, 129, 0.08)'
     },
     {
+      id: 'blog',
+      title: 'VU Blog — Current Assignment Guides',
+      description: 'Current assignment guides and Virtual University study tips by MIHORA Team, with direct links to live assignment studios.',
+      icon: BookOpen,
+      iconBg: 'bg-blue-50 text-blue-700',
+      hoverBorder: 'hover:border-blue-700',
+      hoverText: 'group-hover:text-blue-700',
+      spotlight: 'rgba(29, 78, 216, 0.08)'
+    },
+    {
       id: 'handbook',
       title: 'VU Student Handbook & Rules',
       description: 'Official student guide covering datesheet creation, 20% two-half rule, reschedule fee, CGPA probation, and VULMS services.',

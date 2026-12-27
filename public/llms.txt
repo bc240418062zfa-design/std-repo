@@ -11,6 +11,7 @@
 - [Subjective Fast-Learning Studio](https://study.mihora.tech/subjective/): Structured 2, 3, and 5-mark subjective preparation with 10-second memory hooks, examiner rubrics, cram sheets for the subjects listed there.
 - [Solved Past Papers Hub](https://study.mihora.tech/past-papers/): Curated Moaaz, Waqar Siddhu, and student exam memory archives.
 - [Assignment Studios — Fall 2026 Assignment 2](https://study.mihora.tech/assignments/): Guided studios for 23 subjects (CS304, CS407, CS502, CS508, CS601, CS614, CS627, CS205, CS301, CS304P, CS403, CS403P, CS406, CS202, CS306, PAK522, CS504, CS521, CS605, CS615, CS625, CS636, ZOO513P) — understand the question, customize your own variant, export your document.
+- [VU Blog](https://study.mihora.tech/blog/): Current assignment guides and Virtual University study tips by MIHORA Team, including the VU Assignment 2 Fall 2026 Current Solution Guide (https://study.mihora.tech/assignments/assignment-2-fall-2026-guide/) for 23 subjects.
 
 ## Midterm & Finalterm Prep 2026 — 975 Solved Question Banks (173,966 Questions)
 - [Prep Hub](https://study.mihora.tech/prep-hub/): 975 solved packs across 382 courses — 107,918 Midterm MCQs, 53,172 Finalterm MCQs and 12,876 Subjective Q&As with model answers, readable in full directly on-page, free, no login.
@@ -55,7 +56,7 @@
 
 ## Optional Deep Context
 - [Full Catalog Dossier (llms-full.txt)](https://study.mihora.tech/llms-full.txt): Complete list of demo-exam subjects, Subjective Fast-Learning sets, all 975 Midterm & Finalterm Prep packs, and top accredited VU courses.
-- [XML Sitemap](https://study.mihora.tech/sitemap.xml): Full index of 16,909 canonical routes.
+- [XML Sitemap](https://study.mihora.tech/sitemap.xml): Full index of 16,911 canonical routes.
 - [Midterm Prep 2026 Sitemap](https://study.mihora.tech/sitemap-midterm.xml): Complete index of 975 full-text Objective MCQs and Solved Subjective Midterm Prep pages.
 - [Documents XML Sitemap](https://study.mihora.tech/sitemap-docs.xml): Index of 13,242 indexable /doc/<slug> document reader & download pages (thin/duplicate doc pages stay live for download but are noindex and excluded).
 
