@@ -61,7 +61,9 @@ export const VuToolkitBlogPage: React.FC<VuToolkitBlogPageProps> = ({ onNavigate
   };
 
   return (
-    <article className="mx-auto w-full max-w-3xl px-4 pb-16 pt-8 sm:px-6 sm:pt-12">
+    <article className="mx-auto w-full max-w-7xl px-4 pb-16 pt-6 sm:px-6 sm:pt-10 lg:px-8">
+      <div className="grid gap-10 xl:grid-cols-[minmax(0,780px)_300px] xl:justify-between">
+      <div className="mx-auto w-full min-w-0 max-w-[780px] xl:mx-0">
       <header>
         <p className="inline-flex items-center gap-2 rounded-full bg-[#1D4ED8]/10 px-3 py-1 text-sm font-bold text-[#1D4ED8] dark:bg-blue-400/15 dark:text-blue-300">
           <ShieldCheck className="h-4 w-4" aria-hidden="true" />
@@ -94,7 +96,7 @@ export const VuToolkitBlogPage: React.FC<VuToolkitBlogPageProps> = ({ onNavigate
               <h2
                 key={index}
                 id={slugify(block.text)}
-                className="mt-12 scroll-mt-24 text-2xl font-extrabold leading-snug text-slate-900 dark:text-white"
+                className="mt-9 scroll-mt-24 text-[22px] sm:mt-12 sm:text-2xl font-extrabold leading-snug text-slate-900 dark:text-white"
               >
                 {renderInline(block.text)}
               </h2>
@@ -165,7 +167,7 @@ export const VuToolkitBlogPage: React.FC<VuToolkitBlogPageProps> = ({ onNavigate
         return (
           <p
             key={index}
-            className="mt-5 text-base leading-8 text-slate-700 dark:text-slate-200 sm:text-lg sm:leading-9"
+            className="mt-4 text-base leading-7 text-slate-700 dark:text-slate-200 sm:mt-5 sm:text-lg sm:leading-8"
           >
             {renderInline(block.text)}
           </p>
@@ -182,6 +184,27 @@ export const VuToolkitBlogPage: React.FC<VuToolkitBlogPageProps> = ({ onNavigate
           Tamam blog posts
         </a>
       </p>
+      </div>
+      <aside className="hidden xl:block">
+        <div className="sticky top-28 space-y-5">
+          <nav aria-label="Article contents" className="rounded-3xl border border-[#E5E0D5] bg-slate-50 p-5 dark:border-white/10 dark:bg-white/5">
+            <p className="text-sm font-extrabold uppercase tracking-wide text-slate-500 dark:text-slate-400">In this article</p>
+            <ul className="mt-3 space-y-2">
+              {blocks.flatMap((b) => (b.type === 'heading' && b.level === 2 ? [b] : [])).map((b) => (
+                <li key={b.text}>
+                  <a href={`#${slugify(b.text)}`} className="text-sm font-semibold leading-6 text-slate-700 underline-offset-2 hover:text-[#1D4ED8] hover:underline dark:text-slate-200 dark:hover:text-blue-300">{b.text}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="rounded-3xl border border-[#E5E0D5] p-5 dark:border-white/10">
+            <p className="text-base font-extrabold text-slate-900 dark:text-white">More from the blog</p>
+            <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Current assignment guides and study tips for Virtual University students.</p>
+            <a href="/blog/" onClick={blogClick} className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#1D4ED8] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#1E40AF] dark:bg-blue-600 dark:hover:bg-blue-500">Tamam blog posts</a>
+          </div>
+        </div>
+      </aside>
+      </div>
     </article>
   );
 };
