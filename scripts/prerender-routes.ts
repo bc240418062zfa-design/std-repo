@@ -8,6 +8,8 @@ import { subjectiveSets } from '../src/data/subjective/index';
 import { ASSIGNMENT_STUDIOS, ASSIGNMENTS_HUB_SEO, assignmentStudioSeo } from '../src/data/assignments/meta';
 import { ASSIGNMENT_2_GUIDE, buildAssignment2GuideArticleJsonLd, buildAssignment2GuideFaqJsonLd } from '../src/data/assignment2Guide';
 import { BLOG_INTRO, BLOG_POSTS, BLOG_SEO, buildBlogItemListJsonLd, buildBlogJsonLd } from '../src/data/blog';
+import { VU_TOOLKIT_BLOG, VU_TOOLKIT_BLOG_MARKDOWN, buildVuToolkitBlogArticleJsonLd, buildVuToolkitBlogFaqJsonLd } from '../src/data/vuToolkitBlog';
+import { parseInline, parseMarkdownBlocks } from '../src/utils/markdown';
 import {
   buildSlimDocPage,
   buildDocRedirectPage,
@@ -416,6 +418,66 @@ const blogHubBodyHtml = `
         <p style="margin-top:2rem;line-height:2;color:#475569;">Current assignment studios: <a href="/assignments/" style="color:#1d4ed8;font-weight:700;">Tamam studios: Assignments Hub</a> · <a href="/prep-hub/" style="color:#1d4ed8;font-weight:700;">Prep Hub</a> · <a href="/mcqs/" style="color:#1d4ed8;font-weight:700;">Demo Exam</a></p>
       </div>`;
 
+// Blog post 2 (Is VU Toolkit Safe, Legal and Ethical?): prerendered body
+// rendered from the same verbatim markdown the React page renders, so
+// crawlers/no-JS see the full article, tables included.
+const vuToolkitBlogBodyHtml = (() => {
+  const inlineHtml = (text: string): string =>
+    parseInline(text)
+      .map((token) => {
+        const escaped = escapeHtmlAttr(token.text);
+        if (token.type === 'link')
+          return `<a href="${escapeHtmlAttr(token.href)}" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:600;text-decoration:underline;text-underline-offset:2px;">${escaped}</a>`;
+        if (token.type === 'bold') return `<strong>${escaped}</strong>`;
+        if (token.type === 'italic') return `<em>${escaped}</em>`;
+        if (token.type === 'code')
+          return `<code style="background:#f1f5f9;padding:0.1rem 0.35rem;border-radius:6px;font-size:0.92em;">${escaped}</code>`;
+        return escaped;
+      })
+      .join('');
+  const slugify = (text: string): string =>
+    text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const blocksHtml = parseMarkdownBlocks(VU_TOOLKIT_BLOG_MARKDOWN)
+    .map((block) => {
+      if (block.type === 'heading') {
+        if (block.level === 1)
+          return `<h1 style="font-size:2.2rem;font-weight:900;color:#0f172a;line-height:1.25;margin-top:1rem;">${inlineHtml(block.text)}</h1>`;
+        if (block.level === 2)
+          return `<h2 id="${slugify(block.text)}" style="font-size:1.6rem;font-weight:800;color:#0f172a;margin-top:2.5rem;line-height:1.3;">${inlineHtml(block.text)}</h2>`;
+        return `<h3 id="${slugify(block.text)}" style="font-size:1.25rem;font-weight:800;color:#0f172a;margin-top:2rem;line-height:1.35;">${inlineHtml(block.text)}</h3>`;
+      }
+      if (block.type === 'list')
+        return `<ul style="color:#334155;line-height:1.8;font-size:1.05rem;padding-left:1.5rem;margin-top:0.75rem;">${block.items
+          .map((item) => `<li style="margin-top:0.4rem;">${inlineHtml(item)}</li>`)
+          .join('')}</ul>`;
+      if (block.type === 'table')
+        return `<div style="overflow-x:auto;margin-top:1.25rem;border:1px solid #e2e8f0;border-radius:14px;"><table style="width:100%;min-width:520px;border-collapse:collapse;text-align:left;font-size:1rem;"><thead><tr style="background:#f8fafc;">${block.header
+          .map(
+            (cell) =>
+              `<th scope="col" style="border-bottom:1px solid #e2e8f0;padding:0.75rem 1rem;font-weight:800;color:#0f172a;">${inlineHtml(cell)}</th>`
+          )
+          .join('')}</tr></thead><tbody>${block.rows
+          .map(
+            (row) =>
+              `<tr>${row
+                .map(
+                  (cell) =>
+                    `<td style="border-bottom:1px solid #e2e8f0;padding:0.75rem 1rem;vertical-align:top;line-height:1.65;color:#334155;">${inlineHtml(cell)}</td>`
+                )
+                .join('')}</tr>`
+          )
+          .join('')}</tbody></table></div>`;
+      return `<p style="color:#334155;line-height:1.8;font-size:1.05rem;margin-top:1rem;">${inlineHtml(block.text)}</p>`;
+    })
+    .join('');
+  return `
+      <article style="max-width:820px;margin:2rem auto;padding:0 1rem 3rem;font-family:sans-serif;">
+        <p style="color:#64748b;font-weight:600;">${escapeHtmlAttr(VU_TOOLKIT_BLOG.category)} · 27 December 2026 · ${escapeHtmlAttr(VU_TOOLKIT_BLOG.author)}</p>
+        ${blocksHtml}
+        <p style="margin-top:2.5rem;line-height:2;color:#475569;"><a href="/blog/" style="color:#1d4ed8;font-weight:700;">Tamam blog posts</a> · <a href="/prep-hub/" style="color:#1d4ed8;font-weight:700;">Prep Hub</a> · <a href="/mcqs/" style="color:#1d4ed8;font-weight:700;">Demo Exam</a></p>
+      </article>`;
+})();
+
 const ROUTES: RouteSEO[] = [
   // 0. VU Prep Hub (replaces the old /midterm-prep hub, 11 Dec 2026):
   //    Midterm and Finalterm packs in two separate sections, with
@@ -669,6 +731,19 @@ const ROUTES: RouteSEO[] = [
     lastmod: '2026-12-27',
     extraJsonLd: [buildBlogJsonLd(), buildBlogItemListJsonLd()],
     preRenderedHtml: blogHubBodyHtml
+  },
+
+  // 2B-4. Blog post 2 — Is VU Toolkit Safe, Legal and Ethical?
+  // BlogPosting + FAQPage schema; sitemap-main entry generated below.
+  {
+    path: 'blog/is-vu-toolkit-safe-legal-ethical',
+    title: VU_TOOLKIT_BLOG.title,
+    description: VU_TOOLKIT_BLOG.description,
+    canonical: 'https://study.mihora.tech/blog/is-vu-toolkit-safe-legal-ethical/',
+    keywords: VU_TOOLKIT_BLOG.keywords,
+    lastmod: '2026-12-27',
+    extraJsonLd: [buildVuToolkitBlogArticleJsonLd(), buildVuToolkitBlogFaqJsonLd()],
+    preRenderedHtml: vuToolkitBlogBodyHtml
   },
 
   // 2C. Dedicated Past Papers Hub (Moaaz, Waqar Siddhu, Midterms & Finals)
@@ -2517,6 +2592,11 @@ export function prerenderAllRoutes() {
       );
     } else if (route.path === 'blog') {
       routeBreadcrumbs.push({ name: 'Blog', item: route.canonical });
+    } else if (route.path === 'blog/is-vu-toolkit-safe-legal-ethical') {
+      routeBreadcrumbs.push(
+        { name: 'Blog', item: 'https://study.mihora.tech/blog/' },
+        { name: 'Is VU Toolkit Safe, Legal and Ethical?', item: route.canonical }
+      );
     } else if (route.path === 'assignments/assignment-2-fall-2026-guide') {
       routeBreadcrumbs.push(
         { name: 'Blog', item: 'https://study.mihora.tech/blog/' },

@@ -54,6 +54,7 @@ const VUAssignmentGuidePage = lazy(() => import('./pages/VUAssignmentGuidePage')
 const AssignmentsHubPage = lazy(() => import('./pages/AssignmentsHubPage').then((m) => ({ default: m.AssignmentsHubPage })));
 const Assignment2GuidePage = lazy(() => import('./pages/Assignment2GuidePage').then((m) => ({ default: m.Assignment2GuidePage })));
 const BlogHubPage = lazy(() => import('./pages/BlogHubPage').then((m) => ({ default: m.BlogHubPage })));
+const VuToolkitBlogPage = lazy(() => import('./pages/VuToolkitBlogPage').then((m) => ({ default: m.VuToolkitBlogPage })));
 const AssignmentStudioPage = lazy(() => import('./pages/AssignmentStudioPage').then((m) => ({ default: m.AssignmentStudioPage })));
 const PastPapersPage = lazy(() => import('./pages/PastPapersPage').then((m) => ({ default: m.PastPapersPage })));
 const StudentOffersPage = lazy(() => import('./pages/StudentOffersPage').then((m) => ({ default: m.StudentOffersPage })));
@@ -159,6 +160,7 @@ export type AppPage =
   | 'assignments'
   | 'assignment-2-guide'
   | 'blog'
+  | 'blog-vu-toolkit'
   | 'assignment-studio'
   | 'past-papers'
   | 'student-offers'
@@ -198,6 +200,7 @@ const pagePathMap: Record<AppPage, string> = {
   assignments: '/assignments/',
   'assignment-2-guide': '/assignments/assignment-2-fall-2026-guide/',
   blog: '/blog/',
+  'blog-vu-toolkit': '/blog/is-vu-toolkit-safe-legal-ethical/',
   // Fallback only — studio navigation always passes /assignments/<slug>.
   'assignment-studio': '/assignments/',
   'past-papers': '/past-papers',
@@ -247,6 +250,7 @@ function getPageFromPath(): AppPage {
   if (pathname === '/datesheet-guide' || pathname === '/datesheet' || pathname === '/datesheet-maker') return 'datesheet-guide';
   if (pathname === '/cs619-guide' || pathname === '/cs619' || pathname === '/fyp') return 'cs619-guide';
   if (pathname === '/blog') return 'blog';
+  if (pathname === '/blog/is-vu-toolkit-safe-legal-ethical') return 'blog-vu-toolkit';
   if (pathname === '/assignments') return 'assignments';
   // Blog/guide article inside /assignments/ — must win over the studio
   // slug check below (it is not a studio slug).
@@ -1634,6 +1638,19 @@ export default function App() {
       };
     }
 
+    if (currentPage === 'blog-vu-toolkit') {
+      return {
+        items: [
+          homeCrumb,
+          { label: 'Blog', href: '/blog/', onClick: () => handleNavigate('blog') },
+          { label: 'Is VU Toolkit Safe, Legal and Ethical?' }
+        ],
+        actionLabel: 'All Blog Posts',
+        actionHref: '/blog/',
+        onAction: () => handleNavigate('blog')
+      };
+    }
+
     if (currentPage === 'assignment-studio' && selectedAssignmentSlug) {
       const studio = getAssignmentStudio(selectedAssignmentSlug);
       return {
@@ -2995,9 +3012,18 @@ export default function App() {
         {/* Page: Blog hub (/blog/) */}
         {currentPage === 'blog' && (
           <BlogHubPage
-            onOpenPost={() => handleNavigate('assignment-2-guide')}
+            onOpenPost={(slug) =>
+              handleNavigate(
+                slug === 'is-vu-toolkit-safe-legal-ethical' ? 'blog-vu-toolkit' : 'assignment-2-guide'
+              )
+            }
             onNavigateAssignments={handleNavigateAssignmentsHub}
           />
+        )}
+
+        {/* Page: Blog post — Is VU Toolkit Safe, Legal and Ethical? */}
+        {currentPage === 'blog-vu-toolkit' && (
+          <VuToolkitBlogPage onNavigateBlog={() => handleNavigate('blog')} />
         )}
 
         {/* Page: Assignment Studio (/assignments/<slug>) */}
