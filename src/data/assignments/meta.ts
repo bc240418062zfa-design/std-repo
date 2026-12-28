@@ -244,6 +244,13 @@ export const ASSIGNMENT_STUDIOS: AssignmentMeta[] = [
     route: '/assignments/cs521-assignment-2-fall-2026/', slug: 'cs521-assignment-2-fall-2026',
   },
   {
+    code: 'CS401', fullName: 'Computer Architecture and Assembly Language Programming', title: 'CS401 Computer Architecture and Assembly Language Programming',
+    assignmentNo: 2, semester: 'Fall 2026', marks: 20,
+    dueDateDisplay: '28 Dec 2026', dueDateIso: '2026-12-28',
+    subtitle: 'Fill in the blanks: compare storedCode with enteredCode using repe cmpsb — segment registers, SI/DI pointers and the result flag',
+    route: '/assignments/cs401-assignment-2-fall-2026/', slug: 'cs401-assignment-2-fall-2026',
+  },
+  {
     code: 'CS306', fullName: 'Programming Using Python', title: 'CS306 Programming Using Python',
     assignmentNo: 2, semester: 'Fall 2026', marks: 20,
     dueDateDisplay: '30 Dec 2026', dueDateIso: '2026-12-30',

@@ -20,14 +20,14 @@ export interface Assignment2GuideGroup {
 export const ASSIGNMENT_2_GUIDE = {
   "seo": {
     "title": "VU Assignment 2 Fall 2026 Current Solution Guide | Virtual University Assignment Studios",
-    "description": "Virtual University Assignment 2 Fall 2026 current solution guide for 23 subjects. Study the verified sample, understand the final term assignment solution approach, and write your Assignment 2 solution in your own words before the 28-31 Dec 2026 deadlines.",
+    "description": "Virtual University Assignment 2 Fall 2026 current solution guide for 24 subjects. Study the verified sample, understand the final term assignment solution approach, and write your Assignment 2 solution in your own words before the 28-31 Dec 2026 deadlines.",
     "canonicalPath": "/assignments/assignment-2-fall-2026-guide/",
     "keywords": "vu assignment 2 fall 2026, virtual university assignment 2 solution, current assignment solution, vu current assignment, final term assignment solution, assignment 2 solution fall 2026, vu assignment studios, mihora vu study"
   },
   "h1": "VU Assignment 2 Fall 2026 Current Solution Guide — Virtual University Assignment Studios",
   "intro": [
     "Virtual University of Pakistan ke students ke liye Fall 2026 ka current assignment season apne aakhri dinon mein hai. Agar aap apni current assignment ki tayyari kar rahe hain aur Assignment 2 solution ka sahi approach samajhna chahte hain, to ye guide aap ke liye hai. Is page par un tamam subjects ki mukammal list hai jin ke liye MIHORA VU Study par guided assignment studios live hain — har studio mein exact question, verified sample solution ko parh kar samajhne ki sahulat, aur apne naam aur VU ID ke saath apna kaam tayyar karne ka asaan tareeqa.",
-    "Ye final term assignment solution guide 23 subjects ko cover karti hai, jin ki deadlines 28 December 2026 se 31 December 2026 tak hain. Har subject ke saath us ke studio ka direct link diya gaya hai taake aap seedha apne subject ke page par ja saken."
+    "Ye final term assignment solution guide 24 subjects ko cover karti hai, jin ki deadlines 28 December 2026 se 31 December 2026 tak hain. Har subject ke saath us ke studio ka direct link diya gaya hai taake aap seedha apne subject ke page par ja saken."
   ],
   "how": {
     "heading": "Assignment Studio Kya Hai Aur Kaise Kaam Karta Hai?",
@@ -87,6 +87,13 @@ export const ASSIGNMENT_2_GUIDE = {
           "fullName": "Data Warehousing",
           "slug": "cs614-assignment-2-fall-2026",
           "description": "Inverted Index Construction, Bitmap Indexing aur Run-Length Encoding.",
+          "marks": 20
+        },
+        {
+          "code": "CS401",
+          "fullName": "Computer Architecture and Assembly Language Programming",
+          "slug": "cs401-assignment-2-fall-2026",
+          "description": "Fill in the blanks: storedCode aur enteredCode ka repe cmpsb se byte-by-byte comparison.",
           "marks": 20
         },
         {
@@ -252,7 +259,7 @@ export const ASSIGNMENT_2_GUIDE = {
     },
     {
       "question": "Mera subject is list mein nahi hai, kya karoon?",
-      "answer": "Ye guide un 23 subjects ki hai jin ke studios is waqt live hain. Tamam live studios ki taaza list Assignments Hub par milti hai. Agar aap ka subject wahan nahi, to apne course page par past papers aur study material se tayyari karen."
+      "answer": "Ye guide un 24 subjects ki hai jin ke studios is waqt live hain. Tamam live studios ki taaza list Assignments Hub par milti hai. Agar aap ka subject wahan nahi, to apne course page par past papers aur study material se tayyari karen."
     },
     {
       "question": "Kya MIHORA VU Study Virtual University se affiliated hai?",
@@ -268,7 +275,7 @@ export function buildAssignment2GuideArticleJsonLd(): Record<string, unknown> {
     '@id': 'https://study.mihora.tech/assignments/assignment-2-fall-2026-guide/#article',
     headline: ASSIGNMENT_2_GUIDE.h1,
     description:
-      'Virtual University Assignment 2 Fall 2026 current solution guide for 23 subjects with direct studio links and 28-31 Dec 2026 deadlines.',
+      'Virtual University Assignment 2 Fall 2026 current solution guide for 24 subjects with direct studio links and 28-31 Dec 2026 deadlines.',
     author: { '@type': 'Organization', name: 'MIHORA VU Study', url: 'https://study.mihora.tech/' },
     publisher: { '@type': 'Organization', name: 'MIHORA VU Study', url: 'https://study.mihora.tech/' },
     datePublished: '2026-12-26',

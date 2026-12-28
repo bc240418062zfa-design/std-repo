@@ -17,7 +17,8 @@ const CHILDREN = [
   'sitemap-main.xml',
   'sitemap-midterm.xml',
   'sitemap-docs.xml',
-  'sitemap-study-guides.xml'
+  'sitemap-study-guides.xml',
+  'sitemap-subjective.xml'
 ];
 // Routes that must never appear: noindex sign-in page, canonical-
 // elsewhere alias, and redirect-only hub.

@@ -3515,6 +3515,14 @@ export default function App() {
                   </li>
                   <li>
                     <a
+                      href="/subjective-bank/"
+                      className="inline-flex min-h-[44px] items-center py-1.5 hover:text-white transition-colors font-medium text-amber-300"
+                    >
+                      Subjective Bank — 48,724 Solved Questions
+                    </a>
+                  </li>
+                  <li>
+                    <a
                       href="/vu-assignment-solution-2026/"
                       onClick={(e) => {
                         e.preventDefault();

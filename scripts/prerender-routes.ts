@@ -179,6 +179,15 @@ try {
   for (const g of parsedGuides) studyGuideCodes.add(g.code.toUpperCase());
 } catch { /* cross-links simply omit the guide link */ }
 
+// Subjective Bank codes (for course cross-links, 28 Dec 2026).
+const subjectiveBankCodes = new Set<string>();
+try {
+  const parsedBank = JSON.parse(
+    fs.readFileSync(path.resolve('src/data/subjective-bank-index.json'), 'utf-8')
+  ) as { subjects: Array<{ subject: string }> };
+  for (const s of parsedBank.subjects) subjectiveBankCodes.add(s.subject.toUpperCase());
+} catch { /* cross-links simply omit the bank link */ }
+
 const docSlugIndex = getDocSlugIndex();
 const docsByCourse = new Map<string, DocSlugEntry[]>();
 for (const entry of docSlugIndex.entries) {
@@ -366,7 +375,7 @@ const assignmentsHubBodyHtml = `
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem;margin-top:1.5rem;">
           ${ASSIGNMENT_STUDIOS.map((s) => `<div style="padding:1.25rem;border:1px solid #e2e8f0;border-radius:12px;background:#ffffff;"><a href="/assignments/${s.slug}/" style="text-decoration:none;font-weight:800;color:#1d4ed8;font-size:1.05rem;display:block;">${escapeHtmlAttr(s.code)} ${escapeHtmlAttr(s.fullName)}</a><div style="color:#475569;font-size:0.92rem;margin-top:0.4rem;line-height:1.5;">${escapeHtmlAttr(s.subtitle)}</div><div style="color:#64748b;font-size:0.85rem;margin-top:0.5rem;">Assignment 2 · ${s.marks} marks · Due ${escapeHtmlAttr(s.dueDateDisplay)} · many variants to learn from — write your final answer in your own words</div></div>`).join('')}
         </div>
-        <p style="margin-top:1.5rem;line-height:2;"><a href="/assignments/assignment-2-fall-2026-guide/" style="color:#1d4ed8;font-weight:700;">VU Assignment 2 Fall 2026 Current Solution Guide — all 23 subjects by deadline</a> · <a href="/vu-assignment-solution-2026/" style="color:#1d4ed8;font-weight:700;">Assignments 2026 &amp; Turnitin Guide</a> · <a href="/prep-hub/" style="color:#1d4ed8;font-weight:700;">Prep Hub</a> · <a href="/mcqs/" style="color:#1d4ed8;font-weight:700;">Demo Exam</a></p>
+        <p style="margin-top:1.5rem;line-height:2;"><a href="/assignments/assignment-2-fall-2026-guide/" style="color:#1d4ed8;font-weight:700;">VU Assignment 2 Fall 2026 Current Solution Guide — all 24 subjects by deadline</a> · <a href="/vu-assignment-solution-2026/" style="color:#1d4ed8;font-weight:700;">Assignments 2026 &amp; Turnitin Guide</a> · <a href="/prep-hub/" style="color:#1d4ed8;font-weight:700;">Prep Hub</a> · <a href="/mcqs/" style="color:#1d4ed8;font-weight:700;">Demo Exam</a></p>
       </div>`;
 
 
@@ -389,7 +398,7 @@ const assignment2GuideBodyHtml = (() => {
   return `
       <article style="max-width:820px;margin:2rem auto;padding:0 1rem 3rem;font-family:sans-serif;">
         <h1 style="font-size:2.2rem;font-weight:900;color:#0f172a;line-height:1.25;">${escapeHtmlAttr(g.h1)}</h1>
-        <p style="color:#64748b;font-weight:600;margin-top:0.75rem;">Deadlines: 28–31 December 2026 · 23 subjects · MIHORA VU Study</p>
+        <p style="color:#64748b;font-weight:600;margin-top:0.75rem;">Deadlines: 28–31 December 2026 · 24 subjects · MIHORA VU Study</p>
         ${g.intro.map(para).join('')}
         <p style="margin-top:1.25rem;"><a href="/assignments/" style="display:inline-block;padding:0.8rem 1.4rem;background:#1d4ed8;color:#ffffff;font-weight:800;text-decoration:none;border-radius:12px;">Tamam studios ek hi jagah: Assignments Hub</a></p>
         <h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;margin-top:2.5rem;line-height:1.3;">${escapeHtmlAttr(g.how.heading)}</h2>
@@ -900,7 +909,7 @@ const ROUTES: RouteSEO[] = [
           Active-recall flash decks, 10-second memory hooks, examiner key points, and rapid cram sheets for 2, 3, and 5-mark Virtual University subjective exams.
         </p>
         <p style="margin-top: 0.75rem; color: #475569; font-size: 0.95rem;">
-          Also: <a href="/vu-subjective-solved/" style="color: #1d4ed8; font-weight: 700;">Solved VU Subjective Questions (2, 3 &amp; 5 Marks) – growing solved subjective collection (selected courses)</a> · <a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">Prep Hub – ${allMidtermEntries.length} solved packs</a>
+          Also: <a href="/subjective-bank/" style="color: #b45309; font-weight: 800;">Subjective Bank — 48,724 solved 3 &amp; 5-mark questions across 435 subjects, lecture-wise with full answers</a> · <a href="/vu-subjective-solved/" style="color: #1d4ed8; font-weight: 700;">Solved VU Subjective Questions (2, 3 &amp; 5 Marks) – growing solved subjective collection (selected courses)</a> · <a href="/prep-hub/" style="color: #1d4ed8; font-weight: 700;">Prep Hub – ${allMidtermEntries.length} solved packs</a>
         </p>
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 2rem;">Subjective studios by course</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
@@ -1677,6 +1686,7 @@ for (const course of allCoursesList) {
   if (finaltermReviewsIndex.items.some((it) => it.code.toUpperCase() === codeUpper)) crossLinks.push([`/finalterm-reviews/${course.code.toLowerCase()}/`, `${course.code} Finalterm Reviews`]);
   if (demoExamCodes.has(codeUpper)) crossLinks.push([`/mcqs/${course.code.toLowerCase()}-midterm/`, `${course.code} Demo Exam`]);
   if (courseStudio) crossLinks.push([`/assignments/${courseStudio.slug}/`, `${course.code} Assignment 2 Studio`]);
+  if (subjectiveBankCodes.has(codeUpper)) crossLinks.push([`/subjective-bank/${course.code.toLowerCase()}/`, `${course.code} Solved Subjective Questions (3 & 5 Marks)`]);
   crossLinks.push(['/prep-hub/', 'Prep Hub Solved Packs'], ['/courses/', 'All VU Courses']);
   const crossLinksHtml = `
         <nav aria-label="More for ${course.code}" style="margin-top: 1.5rem; padding: 1.25rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;">
@@ -2799,6 +2809,7 @@ export function prerenderAllRoutes() {
             <a href="/prep-hub/" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Prep Hub (${allMidtermEntries.length})</a>
             <a href="/mcqs/" style="color: #1d4ed8; text-decoration: none; font-weight: 600;">MCQs</a>
             <a href="/subjective/" style="color: #b45309; text-decoration: none; font-weight: 600;">Subjective</a>
+            <a href="/subjective-bank/" style="color: #b45309; text-decoration: none; font-weight: 700;">Subjective Bank</a>
             <a href="/assignments/" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments</a>
             <a href="/blog/" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Blog</a>
             <a href="/past-papers/" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
@@ -2819,6 +2830,7 @@ export function prerenderAllRoutes() {
           <a href="/blog/" style="color: #cbd5e1; text-decoration: none;">Blog</a> &middot;
           <a href="/mcqs/" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
           <a href="/subjective/" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
+          <a href="/subjective-bank/" style="color: #cbd5e1; text-decoration: none;">Subjective Bank</a> &middot;
           <a href="/sitemap/" style="color: #cbd5e1; text-decoration: none;">Sitemap</a> &middot;
           <a href="/security/" style="color: #cbd5e1; text-decoration: none;">Privacy &amp; Safety</a> &middot;
           <a href="/disclaimer/" style="color: #cbd5e1; text-decoration: none;">Disclaimer</a> &middot;
@@ -3021,7 +3033,7 @@ ${midtermUrlEntries.join('\n')}
 - [Subjective Fast-Learning Studio](https://study.mihora.tech/subjective/): Structured 2, 3, and 5-mark subjective preparation with 10-second memory hooks, examiner rubrics, cram sheets for the subjects listed there.
 - [Solved Past Papers Hub](https://study.mihora.tech/past-papers/): Curated Moaaz, Waqar Siddhu, and student exam memory archives.
 - [Assignment Studios — Fall 2026 Assignment 2](https://study.mihora.tech/assignments/): Guided studios for ${ASSIGNMENT_STUDIOS.length} subjects (${ASSIGNMENT_STUDIOS.map((st) => st.code).join(', ')}) — understand the question, customize your own variant, export your document.
-- [VU Blog](https://study.mihora.tech/blog/): Current assignment guides and Virtual University study tips by MIHORA Team, including the VU Assignment 2 Fall 2026 Current Solution Guide (https://study.mihora.tech/assignments/assignment-2-fall-2026-guide/) for 23 subjects.
+- [VU Blog](https://study.mihora.tech/blog/): Current assignment guides and Virtual University study tips by MIHORA Team, including the VU Assignment 2 Fall 2026 Current Solution Guide (https://study.mihora.tech/assignments/assignment-2-fall-2026-guide/) for 24 subjects.
 
 ## Midterm & Finalterm Prep 2026 — ${allMidtermEntries.length} Solved Question Banks (${(totalMidtermMcqs + totalFinaltermMcqs + totalMidtermSubj).toLocaleString()} Questions)
 - [Prep Hub](https://study.mihora.tech/prep-hub/): ${allMidtermEntries.length} solved packs across ${groupedMidtermCourses.length} courses — ${totalMidtermMcqs.toLocaleString()} Midterm MCQs, ${totalFinaltermMcqs.toLocaleString()} Finalterm MCQs and ${totalMidtermSubj.toLocaleString()} Subjective Q&As with model answers, readable in full directly on-page, free, no login.

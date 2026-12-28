@@ -82,7 +82,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'MIHORA Team',
     datePublished: '2026-12-26',
     datePublishedDisplay: '26 December 2026',
-    readingNote: '23 subjects · Deadlines 28–31 December 2026',
+    readingNote: '24 subjects · Deadlines 28–31 December 2026',
     cta: 'Guide parhen',
   },
 ];
