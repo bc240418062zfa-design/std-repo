@@ -10,6 +10,7 @@ import { BLOG_SEO, buildBlogItemListJsonLd, buildBlogJsonLd } from '../data/blog
 import { VU_TOOLKIT_BLOG, buildVuToolkitBlogArticleJsonLd, buildVuToolkitBlogFaqJsonLd } from '../data/vuToolkitBlog';
 import { SCHOLARSHIPS_BLOG, buildScholarshipsBlogArticleJsonLd, buildScholarshipsBlogFaqJsonLd } from '../data/scholarshipsBlog';
 import { TURKIYE_BLOG, buildTurkiyeBlogArticleJsonLd, buildTurkiyeBlogFaqJsonLd } from '../data/turkiyeBlog';
+import { RESEARCH_PAPERS, RESEARCH_SEO, buildResearchHubJsonLd, buildScholarlyArticleJsonLd } from '../data/researchPapers';
 import { UNIQUE_RESOURCES_FALLBACK, UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK, UNIQUE_FILES_BY_COURSE, UNIQUE_TYPE_COUNTS_BY_COURSE } from './libraryStats';
 import { buildCourseKeywords, buildCoursePageDescription, buildCoursePageTitle } from './courseSeo';
 import {
@@ -477,6 +478,15 @@ export function syncRouteSeo({
       { name: 'Türkiye Bursları 2027 Guide', item: `${BASE_URL}${canonicalPath}` }
     );
     graphNodes.push(buildTurkiyeBlogArticleJsonLd(), buildTurkiyeBlogFaqJsonLd());
+  } else if (page === 'research') {
+    title = RESEARCH_SEO.title; desc = RESEARCH_SEO.description; keywords = RESEARCH_SEO.keywords; canonicalPath = RESEARCH_SEO.canonicalPath;
+    breadcrumbs.push({ name: 'Research', item: `${BASE_URL}/research/` });
+    graphNodes.push(buildResearchHubJsonLd());
+  } else if (page === 'research-paper-1' || page === 'research-paper-2') {
+    const paper = RESEARCH_PAPERS[page === 'research-paper-1' ? 0 : 1];
+    title = paper.seoTitle; desc = paper.description; keywords = paper.keywords; canonicalPath = paper.canonicalPath;
+    breadcrumbs.push({ name: 'Research', item: `${BASE_URL}/research/` }, { name: page === 'research-paper-1' ? 'Measuring Before Claiming' : 'Assessment Controls Case Study', item: `${BASE_URL}${canonicalPath}` });
+    graphNodes.push(buildScholarlyArticleJsonLd(paper));
   } else if (page === 'assignment-guide') {
     title = 'VU Assignment Guide 2026 – Turnitin, Grace Period & Formatting';
     desc = 'VU assignment guide 2026: Turnitin similarity under 19%, the 24-hour grace period, MathType equation formatting, allowed file formats and GDB word limits.';

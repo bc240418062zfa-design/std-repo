@@ -11,6 +11,7 @@ import { BLOG_POSTS, BLOG_SEO, buildBlogItemListJsonLd, buildBlogJsonLd } from '
 import { VU_TOOLKIT_BLOG, VU_TOOLKIT_BLOG_MARKDOWN, buildVuToolkitBlogArticleJsonLd, buildVuToolkitBlogFaqJsonLd } from '../src/data/vuToolkitBlog';
 import { SCHOLARSHIPS_BLOG, SCHOLARSHIPS_BLOG_MARKDOWN, buildScholarshipsBlogArticleJsonLd, buildScholarshipsBlogFaqJsonLd } from '../src/data/scholarshipsBlog';
 import { TURKIYE_BLOG, TURKIYE_BLOG_MARKDOWN, buildTurkiyeBlogArticleJsonLd, buildTurkiyeBlogFaqJsonLd } from '../src/data/turkiyeBlog';
+import { RESEARCH_AUTHOR, RESEARCH_PAPERS, RESEARCH_SEO, buildResearchHubJsonLd, buildScholarlyArticleJsonLd } from '../src/data/researchPapers';
 import { parseInline, parseMarkdownBlocks } from '../src/utils/markdown';
 import {
   buildSlimDocPage,
@@ -422,7 +423,7 @@ const blogHubBodyHtml = `
       <div style="max-width:1152px;margin:2rem auto;padding:0 1.5rem 3rem;font-family:sans-serif;">
         <h1 style="font-size:2.25rem;font-weight:900;color:#0f172a;line-height:1.25;">Blog</h1>
         <p style="color:#475569;line-height:1.8;font-size:1.05rem;margin-top:0.75rem;">Virtual University students ke liye clear, practical guides — har post apni type ki, asaan alfaaz mein.</p>
-        <p style="color:#475569;line-height:1.8;font-size:1.05rem;margin-top:1rem;">Start here: pehle <a href="/blog/is-vu-toolkit-safe-legal-ethical/" style="color:#1d4ed8;font-weight:700;">VU Toolkit safety, legality and ethics investigation</a> parhen, phir <a href="/blog/fully-funded-scholarships-2027-january-february-deadlines/" style="color:#1d4ed8;font-weight:700;">fully funded scholarships 2027 deadline calendar</a> se apni applications plan karen.</p>
+        <p style="color:#475569;line-height:1.8;font-size:1.05rem;margin-top:1rem;">Start here: pehle <a href="/blog/is-vu-toolkit-safe-legal-ethical/" style="color:#1d4ed8;font-weight:700;">VU Toolkit safety, legality and ethics investigation</a> parhen, phir <a href="/blog/fully-funded-scholarships-2027-january-february-deadlines/" style="color:#1d4ed8;font-weight:700;">fully funded scholarships 2027 deadline calendar</a> se apni applications plan karen. Detailed studies: <a href="/research/" style="color:#1d4ed8;font-weight:700;">MIHORA Research — independent papers</a>.</p>
         <ul style="list-style:none;padding:0;margin-top:2rem;">
           ${BLOG_POSTS.map((post) => `<li style="padding:1.75rem 0;border-top:1px solid #e5e0d5;"><div style="color:#64748b;font-weight:600;font-size:0.92rem;">${escapeHtmlAttr(post.datePublishedDisplay)} · ${escapeHtmlAttr(post.category)}</div><a href="${post.href}" style="text-decoration:none;font-weight:800;color:#0f172a;font-size:1.4rem;display:block;margin-top:0.5rem;line-height:1.35;">${escapeHtmlAttr(post.title)}</a><div style="color:#475569;margin-top:0.5rem;line-height:1.7;max-width:820px;">${escapeHtmlAttr(post.description)}</div><a href="${post.href}" style="color:#1d4ed8;font-weight:700;display:inline-block;margin-top:0.75rem;">${escapeHtmlAttr(post.cta)}</a></li>`).join('')}
         </ul>
@@ -468,6 +469,10 @@ const renderBlogMarkdownBodyHtml = (
         return `<ul style="color:#334155;line-height:1.8;font-size:1.05rem;padding-left:1.5rem;margin-top:0.75rem;">${block.items
           .map((item) => `<li style="margin-top:0.4rem;">${inlineHtml(item)}</li>`)
           .join('')}</ul>`;
+      if (block.type === 'ordered-list')
+        return `<ol style="color:#334155;line-height:1.8;font-size:1.05rem;padding-left:1.5rem;margin-top:0.75rem;">${block.items.map((item) => `<li style="margin-top:0.4rem;">${inlineHtml(item)}</li>`).join('')}</ol>`;
+      if (block.type === 'blockquote')
+        return `<blockquote style="border-left:4px solid #1d4ed8;background:#f8fafc;padding:0.75rem 1rem;margin-top:1rem;color:#334155;line-height:1.8;font-size:1.05rem;overflow-x:auto;">${inlineHtml(block.text)}</blockquote>`;
       if (block.type === 'table')
         return `<div style="overflow-x:auto;margin-top:1.25rem;border:1px solid #e2e8f0;border-radius:14px;"><table style="width:100%;min-width:520px;border-collapse:collapse;text-align:left;font-size:1rem;"><thead><tr style="background:#f8fafc;">${block.header
           .map(
@@ -520,6 +525,24 @@ const scholarshipsBlogBodyHtml = renderBlogMarkdownBodyHtml(
   SCHOLARSHIPS_BLOG.author,
   `<nav aria-label="Related reading" style="margin-top:2.5rem;border:1px solid #e5e0d5;border-radius:16px;background:#f8fafc;padding:1.25rem;"><h2 style="font-size:1.15rem;font-weight:800;color:#0f172a;">Related reading</h2><ul style="line-height:2;margin-top:0.5rem;padding-left:1.25rem;"><li><a href="/student-offers/" style="color:#1d4ed8;font-weight:700;">Student offers — free tools and discounts with your student email</a></li><li><a href="/handbook/" style="color:#1d4ed8;font-weight:700;">VU Student Handbook and FAQs</a></li><li><a href="/blog/turkiye-burslari-2027-complete-guide/" style="color:#1d4ed8;font-weight:700;">Türkiye Bursları 2027 complete guide — dates, requirements and documents</a></li></ul></nav>`
 );
+
+const researchHubBodyHtml = `
+      <div style="max-width:1152px;margin:2rem auto;padding:0 1.5rem 3rem;font-family:sans-serif;background:#ffffff;">
+        <p style="color:#1d4ed8;font-weight:800;">Independent research</p>
+        <h1 style="font-size:2.5rem;font-weight:900;color:#0f172a;line-height:1.2;margin-top:0.5rem;">Research</h1>
+        <p style="color:#475569;line-height:1.8;font-size:1.05rem;margin-top:1rem;max-width:820px;">Detailed, evidence-first studies by ${escapeHtmlAttr(RESEARCH_AUTHOR.name)}, ${escapeHtmlAttr(RESEARCH_AUTHOR.role)}. Independent research papers — not official Virtual University publications, and not peer reviewed.</p>
+        <ul style="list-style:none;padding:0;margin-top:2rem;">
+          ${RESEARCH_PAPERS.map((p) => `<li style="padding:1.75rem 0;border-top:1px solid #e2e8f0;"><div style="color:#64748b;font-weight:600;font-size:0.92rem;">28 December 2026 · Version ${escapeHtmlAttr(p.version)} · ${p.wordCount.toLocaleString()} words · ${escapeHtmlAttr(RESEARCH_AUTHOR.name)} — independent researcher</div><a href="${p.canonicalPath}" style="text-decoration:none;font-weight:800;color:#0f172a;font-size:1.4rem;display:block;margin-top:0.5rem;line-height:1.35;">${escapeHtmlAttr(p.title)}</a><div style="color:#475569;margin-top:0.5rem;line-height:1.7;max-width:820px;">${escapeHtmlAttr(p.description)}</div><a href="${p.canonicalPath}" style="color:#1d4ed8;font-weight:700;display:inline-block;margin-top:0.75rem;">Read the full paper</a></li>`).join('')}
+        </ul>
+        <nav aria-label="Related reading" style="margin-top:2rem;border:1px solid #e2e8f0;border-radius:16px;background:#f8fafc;padding:1.25rem;"><h2 style="font-size:1.15rem;font-weight:800;color:#0f172a;">Related reading</h2><ul style="line-height:2;margin-top:0.5rem;padding-left:1.25rem;"><li><a href="/blog/is-vu-toolkit-safe-legal-ethical/" style="color:#1d4ed8;font-weight:700;">Is VU Toolkit safe, legal and ethical?</a></li><li><a href="/mcqs/" style="color:#1d4ed8;font-weight:700;">Demo Exam</a></li><li><a href="/subjective/" style="color:#1d4ed8;font-weight:700;">Subjective Bank</a></li><li><a href="/blog/" style="color:#1d4ed8;font-weight:700;">Blog</a></li></ul></nav>
+      </div>`;
+const researchPaperBodyHtml = RESEARCH_PAPERS.map((p) => renderBlogMarkdownBodyHtml(
+  p.markdown,
+  'Scholarly article · not peer reviewed',
+  `${RESEARCH_AUTHOR.name} — independent researcher`,
+  `<nav aria-label="Related research" style="margin-top:2.5rem;border:1px solid #e2e8f0;border-radius:16px;background:#f8fafc;padding:1.25rem;"><h2 style="font-size:1.15rem;font-weight:800;color:#0f172a;">Related research</h2><ul style="line-height:2;margin-top:0.5rem;padding-left:1.25rem;"><li><a href="/research/" style="color:#1d4ed8;font-weight:700;">All MIHORA research papers</a></li>${RESEARCH_PAPERS.filter((o) => o.slug !== p.slug).map((o) => `<li><a href="${o.canonicalPath}" style="color:#1d4ed8;font-weight:700;">${escapeHtmlAttr(o.title)}</a></li>`).join('')}<li><a href="/blog/is-vu-toolkit-safe-legal-ethical/" style="color:#1d4ed8;font-weight:700;">Is VU Toolkit safe, legal and ethical?</a></li><li><a href="/prep-hub/" style="color:#1d4ed8;font-weight:700;">Prep Hub</a></li></ul></nav>`,
+  '28 December 2026'
+));
 
 const ROUTES: RouteSEO[] = [
   // 0. VU Prep Hub (replaces the old /midterm-prep hub, 11 Dec 2026):
@@ -814,6 +837,38 @@ const ROUTES: RouteSEO[] = [
     lastmod: '2026-12-28',
     extraJsonLd: [buildTurkiyeBlogArticleJsonLd(), buildTurkiyeBlogFaqJsonLd()],
     preRenderedHtml: turkiyeBlogBodyHtml
+  },
+
+  // 2B-7. Research hub + two ScholarlyArticle papers (28 Dec 2026).
+  {
+    path: 'research',
+    title: RESEARCH_SEO.title,
+    description: RESEARCH_SEO.description,
+    canonical: 'https://study.mihora.tech/research/',
+    keywords: RESEARCH_SEO.keywords,
+    lastmod: '2026-12-28',
+    extraJsonLd: [buildResearchHubJsonLd()],
+    preRenderedHtml: researchHubBodyHtml
+  },
+  {
+    path: 'research/measuring-before-claiming-open-practice-bank',
+    title: RESEARCH_PAPERS[0].seoTitle,
+    description: RESEARCH_PAPERS[0].description,
+    canonical: 'https://study.mihora.tech/research/measuring-before-claiming-open-practice-bank/',
+    keywords: RESEARCH_PAPERS[0].keywords,
+    lastmod: '2026-12-28',
+    extraJsonLd: [buildScholarlyArticleJsonLd(RESEARCH_PAPERS[0])],
+    preRenderedHtml: researchPaperBodyHtml[0]
+  },
+  {
+    path: 'research/third-party-software-assessment-controls-case-study',
+    title: RESEARCH_PAPERS[1].seoTitle,
+    description: RESEARCH_PAPERS[1].description,
+    canonical: 'https://study.mihora.tech/research/third-party-software-assessment-controls-case-study/',
+    keywords: RESEARCH_PAPERS[1].keywords,
+    lastmod: '2026-12-28',
+    extraJsonLd: [buildScholarlyArticleJsonLd(RESEARCH_PAPERS[1])],
+    preRenderedHtml: researchPaperBodyHtml[1]
   },
 
   // 2C. Dedicated Past Papers Hub (Moaaz, Waqar Siddhu, Midterms & Finals)
@@ -2680,6 +2735,12 @@ export function prerenderAllRoutes() {
         { name: 'Blog', item: 'https://study.mihora.tech/blog/' },
         { name: 'Türkiye Bursları 2027 Guide', item: route.canonical }
       );
+    } else if (route.path === 'research') {
+      routeBreadcrumbs.push({ name: 'Research', item: route.canonical });
+    } else if (route.path === 'research/measuring-before-claiming-open-practice-bank') {
+      routeBreadcrumbs.push({ name: 'Research', item: 'https://study.mihora.tech/research/' }, { name: 'Measuring Before Claiming', item: route.canonical });
+    } else if (route.path === 'research/third-party-software-assessment-controls-case-study') {
+      routeBreadcrumbs.push({ name: 'Research', item: 'https://study.mihora.tech/research/' }, { name: 'Assessment Controls Case Study', item: route.canonical });
     } else if (route.path === 'assignments/assignment-2-fall-2026-guide') {
       routeBreadcrumbs.push(
         { name: 'Blog', item: 'https://study.mihora.tech/blog/' },
@@ -2828,6 +2889,7 @@ export function prerenderAllRoutes() {
           <a href="/about/" style="color: #cbd5e1; text-decoration: none;">About MIHORA VU Study</a> &middot;
           <a href="/prep-hub/" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
           <a href="/blog/" style="color: #cbd5e1; text-decoration: none;">Blog</a> &middot;
+          <a href="/research/" style="color: #cbd5e1; text-decoration: none;">Research</a> &middot;
           <a href="/mcqs/" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
           <a href="/subjective/" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
           <a href="/subjective-bank/" style="color: #cbd5e1; text-decoration: none;">Subjective Bank</a> &middot;
@@ -3033,6 +3095,7 @@ ${midtermUrlEntries.join('\n')}
 - [Subjective Fast-Learning Studio](https://study.mihora.tech/subjective/): Structured 2, 3, and 5-mark subjective preparation with 10-second memory hooks, examiner rubrics, cram sheets for the subjects listed there.
 - [Solved Past Papers Hub](https://study.mihora.tech/past-papers/): Curated Moaaz, Waqar Siddhu, and student exam memory archives.
 - [Assignment Studios — Fall 2026 Assignment 2](https://study.mihora.tech/assignments/): Guided studios for ${ASSIGNMENT_STUDIOS.length} subjects (${ASSIGNMENT_STUDIOS.map((st) => st.code).join(', ')}) — understand the question, customize your own variant, export your document.
+- [MIHORA Research](https://study.mihora.tech/research/): Independent research papers by Muhammad Matti Ul Hasnain, independent researcher — Measuring Before Claiming (https://study.mihora.tech/research/measuring-before-claiming-open-practice-bank/) and Third-Party Software and Assessment Controls case study (https://study.mihora.tech/research/third-party-software-assessment-controls-case-study/). Not peer reviewed; not official Virtual University publications.
 - [VU Blog](https://study.mihora.tech/blog/): Current assignment guides and Virtual University study tips by MIHORA Team, including the VU Assignment 2 Fall 2026 Current Solution Guide (https://study.mihora.tech/assignments/assignment-2-fall-2026-guide/) for 24 subjects.
 
 ## Midterm & Finalterm Prep 2026 — ${allMidtermEntries.length} Solved Question Banks (${(totalMidtermMcqs + totalFinaltermMcqs + totalMidtermSubj).toLocaleString()} Questions)

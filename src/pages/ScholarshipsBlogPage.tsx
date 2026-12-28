@@ -138,6 +138,12 @@ export const ScholarshipsBlogPage: React.FC<ScholarshipsBlogPageProps> = ({ onNa
             </ul>
           );
         }
+        if (block.type === 'ordered-list') {
+          return (<ol key={index} className="mt-3 list-decimal space-y-2 pl-6 text-base leading-8 text-slate-700 dark:text-slate-200">{block.items.map((item, i) => (<li key={i}>{renderInline(item)}</li>))}</ol>);
+        }
+        if (block.type === 'blockquote') {
+          return (<blockquote key={index} className="mt-4 border-l-4 border-[#1D4ED8] bg-slate-50 px-4 py-3 text-base leading-8 text-slate-700 dark:bg-white/5 dark:text-slate-200">{renderInline(block.text)}</blockquote>);
+        }
         if (block.type === 'table') {
           return (
             <div
