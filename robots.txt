@@ -17,6 +17,8 @@ Allow: /.well-known/tdmrep.json
 Allow: /openapi.json
 Disallow: /midterm-data/
 Disallow: /demo-exam-data/
+Disallow: /subjective-bank-data/
+Disallow: /subjective-bank/full-archive-download/
 Disallow: /midterm-reviews-data/
 Disallow: /finalterm-reviews-data/
 Disallow: /data-files.json
@@ -47,6 +49,8 @@ Allow: /.well-known/tdmrep.json
 Allow: /openapi.json
 Disallow: /midterm-data/
 Disallow: /demo-exam-data/
+Disallow: /subjective-bank-data/
+Disallow: /subjective-bank/full-archive-download/
 Disallow: /midterm-reviews-data/
 Disallow: /finalterm-reviews-data/
 Disallow: /data-files.json
@@ -74,3 +78,4 @@ Sitemap: https://study.mihora.tech/sitemap-main.xml
 Sitemap: https://study.mihora.tech/sitemap-midterm.xml
 Sitemap: https://study.mihora.tech/sitemap-study-guides.xml
 Sitemap: https://study.mihora.tech/sitemap-docs.xml
+Sitemap: https://study.mihora.tech/sitemap-subjective.xml
