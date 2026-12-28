@@ -10,6 +10,15 @@ import { BLOG_SEO, buildBlogItemListJsonLd, buildBlogJsonLd } from '../data/blog
 import { VU_TOOLKIT_BLOG, buildVuToolkitBlogArticleJsonLd, buildVuToolkitBlogFaqJsonLd } from '../data/vuToolkitBlog';
 import { SCHOLARSHIPS_BLOG, buildScholarshipsBlogArticleJsonLd, buildScholarshipsBlogFaqJsonLd } from '../data/scholarshipsBlog';
 import { TURKIYE_BLOG, buildTurkiyeBlogArticleJsonLd, buildTurkiyeBlogFaqJsonLd } from '../data/turkiyeBlog';
+import {
+  RESEARCH_MEASURING,
+  RESEARCH_MEASURING_ABSTRACT,
+  RESEARCH_SEO,
+  RESEARCH_TOOLKIT,
+  RESEARCH_TOOLKIT_ABSTRACT,
+  buildResearchHubJsonLd,
+  buildResearchPaperJsonLd
+} from '../data/research';
 import { UNIQUE_RESOURCES_FALLBACK, UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK, UNIQUE_FILES_BY_COURSE, UNIQUE_TYPE_COUNTS_BY_COURSE } from './libraryStats';
 import { buildCourseKeywords, buildCoursePageDescription, buildCoursePageTitle } from './courseSeo';
 import {
@@ -477,6 +486,32 @@ export function syncRouteSeo({
       { name: 'Türkiye Bursları 2027 Guide', item: `${BASE_URL}${canonicalPath}` }
     );
     graphNodes.push(buildTurkiyeBlogArticleJsonLd(), buildTurkiyeBlogFaqJsonLd());
+  } else if (page === 'research') {
+    title = RESEARCH_SEO.title;
+    desc = RESEARCH_SEO.description;
+    keywords = RESEARCH_SEO.keywords;
+    canonicalPath = RESEARCH_SEO.canonicalPath;
+    breadcrumbs.push({ name: 'Research', item: `${BASE_URL}/research/` });
+    graphNodes.push(...buildResearchHubJsonLd());
+  } else if (page === 'research-measuring' || page === 'research-toolkit') {
+    const paper = page === 'research-measuring' ? RESEARCH_MEASURING : RESEARCH_TOOLKIT;
+    const abstract =
+      page === 'research-measuring' ? RESEARCH_MEASURING_ABSTRACT : RESEARCH_TOOLKIT_ABSTRACT;
+    title = paper.title;
+    desc = paper.description;
+    keywords = paper.keywords;
+    canonicalPath = paper.canonicalPath;
+    breadcrumbs.push(
+      { name: 'Research', item: `${BASE_URL}/research/` },
+      {
+        name:
+          page === 'research-measuring'
+            ? 'Measuring Before Claiming'
+            : 'Third-Party Software & Assessment Controls',
+        item: `${BASE_URL}${canonicalPath}`
+      }
+    );
+    graphNodes.push(buildResearchPaperJsonLd(paper, abstract));
   } else if (page === 'assignment-guide') {
     title = 'VU Assignment Guide 2026 – Turnitin, Grace Period & Formatting';
     desc = 'VU assignment guide 2026: Turnitin similarity under 19%, the 24-hour grace period, MathType equation formatting, allowed file formats and GDB word limits.';
