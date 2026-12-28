@@ -7,6 +7,7 @@
 import { ASSIGNMENT_2_GUIDE } from './assignment2Guide';
 import { VU_TOOLKIT_BLOG } from './vuToolkitBlog';
 import { SCHOLARSHIPS_BLOG } from './scholarshipsBlog';
+import { TURKIYE_BLOG } from './turkiyeBlog';
 
 export interface BlogPost {
   slug: string;
@@ -36,6 +37,18 @@ export const BLOG_INTRO = [
 ] as const;
 
 export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: TURKIYE_BLOG.slug,
+    title: TURKIYE_BLOG.h1,
+    description: TURKIYE_BLOG.description,
+    href: TURKIYE_BLOG.canonicalPath,
+    category: TURKIYE_BLOG.category,
+    author: TURKIYE_BLOG.author,
+    datePublished: TURKIYE_BLOG.datePublished,
+    datePublishedDisplay: '28 December 2026',
+    readingNote: 'Applications 10 January – 20 February 2027 · requirements, documents aur consultant guide',
+    cta: 'Guide parhen',
+  },
   {
     slug: SCHOLARSHIPS_BLOG.slug,
     title: SCHOLARSHIPS_BLOG.h1,

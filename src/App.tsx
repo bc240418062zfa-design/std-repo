@@ -56,6 +56,7 @@ const Assignment2GuidePage = lazy(() => import('./pages/Assignment2GuidePage').t
 const BlogHubPage = lazy(() => import('./pages/BlogHubPage').then((m) => ({ default: m.BlogHubPage })));
 const VuToolkitBlogPage = lazy(() => import('./pages/VuToolkitBlogPage').then((m) => ({ default: m.VuToolkitBlogPage })));
 const ScholarshipsBlogPage = lazy(() => import('./pages/ScholarshipsBlogPage').then((m) => ({ default: m.ScholarshipsBlogPage })));
+const TurkiyeBlogPage = lazy(() => import('./pages/TurkiyeBlogPage').then((m) => ({ default: m.TurkiyeBlogPage })));
 const AssignmentStudioPage = lazy(() => import('./pages/AssignmentStudioPage').then((m) => ({ default: m.AssignmentStudioPage })));
 const PastPapersPage = lazy(() => import('./pages/PastPapersPage').then((m) => ({ default: m.PastPapersPage })));
 const StudentOffersPage = lazy(() => import('./pages/StudentOffersPage').then((m) => ({ default: m.StudentOffersPage })));
@@ -163,6 +164,7 @@ export type AppPage =
   | 'blog'
   | 'blog-vu-toolkit'
   | 'blog-scholarships'
+  | 'blog-turkiye'
   | 'assignment-studio'
   | 'past-papers'
   | 'student-offers'
@@ -204,6 +206,7 @@ const pagePathMap: Record<AppPage, string> = {
   blog: '/blog/',
   'blog-vu-toolkit': '/blog/is-vu-toolkit-safe-legal-ethical/',
   'blog-scholarships': '/blog/fully-funded-scholarships-2027-january-february-deadlines/',
+  'blog-turkiye': '/blog/turkiye-burslari-2027-complete-guide/',
   // Fallback only — studio navigation always passes /assignments/<slug>.
   'assignment-studio': '/assignments/',
   'past-papers': '/past-papers',
@@ -255,6 +258,7 @@ function getPageFromPath(): AppPage {
   if (pathname === '/blog') return 'blog';
   if (pathname === '/blog/is-vu-toolkit-safe-legal-ethical') return 'blog-vu-toolkit';
   if (pathname === '/blog/fully-funded-scholarships-2027-january-february-deadlines') return 'blog-scholarships';
+  if (pathname === '/blog/turkiye-burslari-2027-complete-guide') return 'blog-turkiye';
   if (pathname === '/assignments') return 'assignments';
   // Blog/guide article inside /assignments/ — must win over the studio
   // slug check below (it is not a studio slug).
@@ -1668,6 +1672,19 @@ export default function App() {
       };
     }
 
+    if (currentPage === 'blog-turkiye') {
+      return {
+        items: [
+          homeCrumb,
+          { label: 'Blog', href: '/blog/', onClick: () => handleNavigate('blog') },
+          { label: 'Türkiye Bursları 2027 Guide' }
+        ],
+        actionLabel: 'All Blog Posts',
+        actionHref: '/blog/',
+        onAction: () => handleNavigate('blog')
+      };
+    }
+
     if (currentPage === 'assignment-studio' && selectedAssignmentSlug) {
       const studio = getAssignmentStudio(selectedAssignmentSlug);
       return {
@@ -2555,18 +2572,18 @@ export default function App() {
                   </ScrollReveal>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
                     <a
-                      href="/blog/is-vu-toolkit-safe-legal-ethical/"
-                      onClick={(e) => { e.preventDefault(); handleNavigate('blog-vu-toolkit'); }}
+                      href="/blog/turkiye-burslari-2027-complete-guide/"
+                      onClick={(e) => { e.preventDefault(); handleNavigate('blog-turkiye'); }}
                       className="group block rounded-2xl border border-[#E5E0D5] bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-[#1D4ED8] hover:shadow-lg dark:border-white/10 dark:bg-white/5"
                     >
-                      <p className="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700">Student Guidance · 27 December 2026</p>
+                      <p className="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700">Scholarships · 28 December 2026</p>
                       <h3 className="mt-2 text-base font-bold text-slate-950 group-hover:text-blue-700 transition-colors">
-                        Is VU Toolkit safe, legal and ethical? Extension and App 2.0 explained
+                        Türkiye Bursları 2027: complete guide — dates, requirements, documents
                       </h3>
                       <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
-                        Quiz firewall bypass, AI solving and lecture-skip claims checked against VU rules, HEC guidance and the developer's own public proofs.
+                        Applications 10 January – 20 February 2027: eligibility, stipend, documents table, TBBS steps and whether a consultant is needed — official sources only.
                       </p>
-                      <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-blue-700">Read the investigation <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" /></span>
+                      <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-blue-700">Read the guide <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" /></span>
                     </a>
                     <a
                       href="/blog/fully-funded-scholarships-2027-january-february-deadlines/"
@@ -3082,7 +3099,9 @@ export default function App() {
                   ? 'blog-vu-toolkit'
                   : slug === 'fully-funded-scholarships-2027-january-february-deadlines'
                     ? 'blog-scholarships'
-                    : 'assignment-2-guide'
+                    : slug === 'turkiye-burslari-2027-complete-guide'
+                      ? 'blog-turkiye'
+                      : 'assignment-2-guide'
               )
             }
             onNavigateAssignments={handleNavigateAssignmentsHub}
@@ -3097,6 +3116,11 @@ export default function App() {
         {/* Page: Blog post — Fully Funded Scholarships 2027 calendar */}
         {currentPage === 'blog-scholarships' && (
           <ScholarshipsBlogPage onNavigateBlog={() => handleNavigate('blog')} />
+        )}
+
+        {/* Page: Blog post — Türkiye Bursları 2027 complete guide */}
+        {currentPage === 'blog-turkiye' && (
+          <TurkiyeBlogPage onNavigateBlog={() => handleNavigate('blog')} />
         )}
 
         {/* Page: Assignment Studio (/assignments/<slug>) */}
