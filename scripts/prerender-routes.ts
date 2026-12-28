@@ -11,6 +11,19 @@ import { BLOG_POSTS, BLOG_SEO, buildBlogItemListJsonLd, buildBlogJsonLd } from '
 import { VU_TOOLKIT_BLOG, VU_TOOLKIT_BLOG_MARKDOWN, buildVuToolkitBlogArticleJsonLd, buildVuToolkitBlogFaqJsonLd } from '../src/data/vuToolkitBlog';
 import { SCHOLARSHIPS_BLOG, SCHOLARSHIPS_BLOG_MARKDOWN, buildScholarshipsBlogArticleJsonLd, buildScholarshipsBlogFaqJsonLd } from '../src/data/scholarshipsBlog';
 import { TURKIYE_BLOG, TURKIYE_BLOG_MARKDOWN, buildTurkiyeBlogArticleJsonLd, buildTurkiyeBlogFaqJsonLd } from '../src/data/turkiyeBlog';
+import {
+  RESEARCH_FAQS,
+  RESEARCH_MEASURING,
+  RESEARCH_MEASURING_ABSTRACT,
+  RESEARCH_MEASURING_MARKDOWN,
+  RESEARCH_PAPERS,
+  RESEARCH_SEO,
+  RESEARCH_TOOLKIT,
+  RESEARCH_TOOLKIT_ABSTRACT,
+  RESEARCH_TOOLKIT_MARKDOWN,
+  buildResearchHubJsonLd,
+  buildResearchPaperJsonLd
+} from '../src/data/research';
 import { parseInline, parseMarkdownBlocks } from '../src/utils/markdown';
 import {
   buildSlimDocPage,
@@ -426,6 +439,15 @@ const blogHubBodyHtml = `
         <ul style="list-style:none;padding:0;margin-top:2rem;">
           ${BLOG_POSTS.map((post) => `<li style="padding:1.75rem 0;border-top:1px solid #e5e0d5;"><div style="color:#64748b;font-weight:600;font-size:0.92rem;">${escapeHtmlAttr(post.datePublishedDisplay)} · ${escapeHtmlAttr(post.category)}</div><a href="${post.href}" style="text-decoration:none;font-weight:800;color:#0f172a;font-size:1.4rem;display:block;margin-top:0.5rem;line-height:1.35;">${escapeHtmlAttr(post.title)}</a><div style="color:#475569;margin-top:0.5rem;line-height:1.7;max-width:820px;">${escapeHtmlAttr(post.description)}</div><a href="${post.href}" style="color:#1d4ed8;font-weight:700;display:inline-block;margin-top:0.75rem;">${escapeHtmlAttr(post.cta)}</a></li>`).join('')}
         </ul>
+        <section style="margin-top:2.5rem;border:1px solid #e5e0d5;border-radius:16px;background:#f8fafc;padding:1.25rem;">
+          <h2 style="font-size:1.4rem;font-weight:800;color:#0f172a;">MIHORA Research papers</h2>
+          <p style="color:#475569;line-height:1.8;margin-top:0.5rem;">Detailed research by Muhammad Matti Ul Hasnain, independent researcher and founder-engineer of MIHORA — measured before claimed, limitations named plainly.</p>
+          <ul style="line-height:2;margin-top:0.5rem;padding-left:1.25rem;">
+            <li><a href="/research/measuring-before-claiming-open-practice-bank/" style="color:#1d4ed8;font-weight:700;">Measuring Before Claiming: a 317,948-item open practice bank census</a></li>
+            <li><a href="/research/third-party-software-assessment-controls-case-study/" style="color:#1d4ed8;font-weight:700;">Third-Party Software and Assessment Controls: a static-analysis case study</a></li>
+            <li><a href="/research/" style="color:#1d4ed8;font-weight:700;">All MIHORA research papers</a></li>
+          </ul>
+        </section>
       </div>`;
 
 // Blog post 2 (Is VU Toolkit Safe, Legal and Ethical?): prerendered body
@@ -436,14 +458,17 @@ const renderBlogMarkdownBodyHtml = (
   category: string,
   author: string,
   relatedLinksHtml = '',
-  dateDisplay = '27 December 2026'
+  dateDisplay = '27 December 2026',
+  footerLinksHtml = '<a href="/blog/" style="color:#1d4ed8;font-weight:700;">Tamam blog posts</a> · <a href="/prep-hub/" style="color:#1d4ed8;font-weight:700;">Prep Hub</a> · <a href="/mcqs/" style="color:#1d4ed8;font-weight:700;">Demo Exam</a>'
 ): string => {
   const inlineHtml = (text: string): string =>
     parseInline(text)
       .map((token) => {
         const escaped = escapeHtmlAttr(token.text);
-        if (token.type === 'link')
-          return `<a href="${escapeHtmlAttr(token.href)}" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:600;text-decoration:underline;text-underline-offset:2px;">${escaped}</a>`;
+        if (token.type === 'link') {
+          const internal = token.href.startsWith('https://study.mihora.tech');
+          return `<a href="${escapeHtmlAttr(token.href)}"${internal ? '' : ' target="_blank" rel="noopener noreferrer"'} style="color:#1d4ed8;font-weight:600;text-decoration:underline;text-underline-offset:2px;">${escaped}</a>`;
+        }
         if (token.type === 'bold') return `<strong>${escaped}</strong>`;
         if (token.type === 'italic') return `<em>${escaped}</em>`;
         if (token.type === 'code')
@@ -493,7 +518,7 @@ const renderBlogMarkdownBodyHtml = (
         <p style="color:#64748b;font-weight:600;">${escapeHtmlAttr(category)} · ${escapeHtmlAttr(dateDisplay)} · ${escapeHtmlAttr(author)}</p>
         ${blocksHtml}
         ${relatedLinksHtml}
-        <p style="margin-top:2.5rem;line-height:2;color:#475569;"><a href="/blog/" style="color:#1d4ed8;font-weight:700;">Tamam blog posts</a> · <a href="/prep-hub/" style="color:#1d4ed8;font-weight:700;">Prep Hub</a> · <a href="/mcqs/" style="color:#1d4ed8;font-weight:700;">Demo Exam</a></p>
+        <p style="margin-top:2.5rem;line-height:2;color:#475569;">${footerLinksHtml}</p>
       </article>`;
 };
 
@@ -519,6 +544,48 @@ const scholarshipsBlogBodyHtml = renderBlogMarkdownBodyHtml(
   SCHOLARSHIPS_BLOG.category,
   SCHOLARSHIPS_BLOG.author,
   `<nav aria-label="Related reading" style="margin-top:2.5rem;border:1px solid #e5e0d5;border-radius:16px;background:#f8fafc;padding:1.25rem;"><h2 style="font-size:1.15rem;font-weight:800;color:#0f172a;">Related reading</h2><ul style="line-height:2;margin-top:0.5rem;padding-left:1.25rem;"><li><a href="/student-offers/" style="color:#1d4ed8;font-weight:700;">Student offers — free tools and discounts with your student email</a></li><li><a href="/handbook/" style="color:#1d4ed8;font-weight:700;">VU Student Handbook and FAQs</a></li><li><a href="/blog/turkiye-burslari-2027-complete-guide/" style="color:#1d4ed8;font-weight:700;">Türkiye Bursları 2027 complete guide — dates, requirements and documents</a></li></ul></nav>`
+);
+
+// Research hub (/research/): canonical home of MIHORA papers (owner
+// order 28 Dec 2026 — study only, not mihora.tech). Prerendered body
+// from the same data module the React page renders.
+const researchHubBodyHtml = `
+      <div style="max-width:1152px;margin:2rem auto;padding:0 1.5rem 3rem;font-family:sans-serif;">
+        <p style="color:#1d4ed8;font-weight:800;">MIHORA Research</p>
+        <h1 style="font-size:2.25rem;font-weight:900;color:#0f172a;line-height:1.25;margin-top:0.75rem;">Research, measured before claimed</h1>
+        <p style="color:#475569;line-height:1.8;font-size:1.05rem;margin-top:1rem;max-width:820px;">Detailed research papers by Muhammad Matti Ul Hasnain, independent researcher and founder-engineer of MIHORA. Every number is measured from primary data, every method is stated in full, and limitations are named plainly. Nothing here is presented as peer reviewed unless it is.</p>
+        <ul style="list-style:none;padding:0;margin-top:2rem;">
+          ${RESEARCH_PAPERS.map((paper) => `<li style="padding:1.75rem 0;border-top:1px solid #e5e0d5;"><div style="color:#64748b;font-weight:600;font-size:0.92rem;text-transform:uppercase;">${escapeHtmlAttr(paper.category)} · 28 December 2026 · Version ${escapeHtmlAttr(paper.version)} · ${paper.wordCount.toLocaleString()} words · Not peer reviewed</div><a href="${paper.canonicalPath}" style="text-decoration:none;font-weight:800;color:#0f172a;font-size:1.4rem;display:block;margin-top:0.5rem;line-height:1.35;">${escapeHtmlAttr(paper.h1)}</a><div style="color:#475569;margin-top:0.5rem;line-height:1.7;max-width:820px;">${escapeHtmlAttr(paper.description)}</div><a href="${paper.canonicalPath}" style="color:#1d4ed8;font-weight:700;display:inline-block;margin-top:0.75rem;">Read the paper</a></li>`).join('')}
+        </ul>
+        <section style="max-width:820px;margin-top:2.5rem;">
+          <h2 style="font-size:1.6rem;font-weight:800;color:#0f172a;">About this research</h2>
+          ${RESEARCH_FAQS.map((faq) => `<h3 style="font-size:1.15rem;font-weight:800;color:#0f172a;margin-top:1.5rem;">${escapeHtmlAttr(faq.question)}</h3><p style="color:#475569;line-height:1.8;margin-top:0.35rem;">${escapeHtmlAttr(faq.answer)}</p>`).join('')}
+        </section>
+        <p style="color:#475569;line-height:1.8;margin-top:2.5rem;max-width:820px;"><strong style="color:#0f172a;">AI-assistance disclosure:</strong> these papers were drafted with AI assistance under the author's direction, from primary data and evidence stated in each paper. Related reading: <a href="/blog/is-vu-toolkit-safe-legal-ethical/" style="color:#1d4ed8;font-weight:700;">Is VU Toolkit safe, legal and ethical?</a> · <a href="/blog/" style="color:#1d4ed8;font-weight:700;">MIHORA VU Study Blog</a> · <a href="/mcqs/" style="color:#1d4ed8;font-weight:700;">Demo Exam</a></p>
+      </div>`;
+
+const researchRelatedHtml = (otherPath: string, otherTitle: string): string =>
+  `<nav aria-label="Related reading" style="margin-top:2.5rem;border:1px solid #e5e0d5;border-radius:16px;background:#f8fafc;padding:1.25rem;"><h2 style="font-size:1.15rem;font-weight:800;color:#0f172a;">Related reading</h2><ul style="line-height:2;margin-top:0.5rem;padding-left:1.25rem;"><li><a href="${otherPath}" style="color:#1d4ed8;font-weight:700;">${otherTitle}</a></li><li><a href="/research/" style="color:#1d4ed8;font-weight:700;">All MIHORA research papers</a></li><li><a href="/blog/is-vu-toolkit-safe-legal-ethical/" style="color:#1d4ed8;font-weight:700;">Is VU Toolkit safe, legal and ethical? (public summary)</a></li><li><a href="/blog/" style="color:#1d4ed8;font-weight:700;">MIHORA VU Study Blog</a></li><li><a href="/mcqs/" style="color:#1d4ed8;font-weight:700;">Demo Exam — practise MCQs</a></li></ul></nav>`;
+
+const researchFooterHtml =
+  '<a href="/research/" style="color:#1d4ed8;font-weight:700;">All research papers</a> · <a href="/blog/" style="color:#1d4ed8;font-weight:700;">MIHORA VU Study Blog</a> · <a href="/mcqs/" style="color:#1d4ed8;font-weight:700;">Demo Exam</a>';
+
+const researchMeasuringBodyHtml = renderBlogMarkdownBodyHtml(
+  RESEARCH_MEASURING_MARKDOWN,
+  `MIHORA Research · ${RESEARCH_MEASURING.category} · Not peer reviewed`,
+  'Muhammad Matti Ul Hasnain, independent researcher and founder-engineer of MIHORA',
+  researchRelatedHtml(RESEARCH_TOOLKIT.canonicalPath, RESEARCH_TOOLKIT.h1),
+  '28 December 2026',
+  researchFooterHtml
+);
+
+const researchToolkitBodyHtml = renderBlogMarkdownBodyHtml(
+  RESEARCH_TOOLKIT_MARKDOWN,
+  `MIHORA Research · ${RESEARCH_TOOLKIT.category} · Not peer reviewed`,
+  'Muhammad Matti Ul Hasnain, independent researcher and founder-engineer of MIHORA',
+  researchRelatedHtml(RESEARCH_MEASURING.canonicalPath, RESEARCH_MEASURING.h1),
+  '28 December 2026',
+  researchFooterHtml
 );
 
 const ROUTES: RouteSEO[] = [
@@ -814,6 +881,45 @@ const ROUTES: RouteSEO[] = [
     lastmod: '2026-12-28',
     extraJsonLd: [buildTurkiyeBlogArticleJsonLd(), buildTurkiyeBlogFaqJsonLd()],
     preRenderedHtml: turkiyeBlogBodyHtml
+  },
+
+  // 2B-7. Research hub — CollectionPage + ItemList + FAQPage schema;
+  // canonical home of MIHORA papers (study only, 28 Dec 2026).
+  {
+    path: 'research',
+    title: RESEARCH_SEO.title,
+    description: RESEARCH_SEO.description,
+    canonical: 'https://study.mihora.tech/research/',
+    keywords: RESEARCH_SEO.keywords,
+    lastmod: '2026-12-28',
+    extraJsonLd: buildResearchHubJsonLd(),
+    preRenderedHtml: researchHubBodyHtml
+  },
+
+  // 2B-8. Research paper 1 — ScholarlyArticle schema, per-paper
+  // canonical study URL; sitemap-main entry generated below.
+  {
+    path: 'research/measuring-before-claiming-open-practice-bank',
+    title: RESEARCH_MEASURING.title,
+    description: RESEARCH_MEASURING.description,
+    canonical: 'https://study.mihora.tech/research/measuring-before-claiming-open-practice-bank/',
+    keywords: RESEARCH_MEASURING.keywords,
+    lastmod: '2026-12-28',
+    extraJsonLd: [buildResearchPaperJsonLd(RESEARCH_MEASURING, RESEARCH_MEASURING_ABSTRACT)],
+    preRenderedHtml: researchMeasuringBodyHtml
+  },
+
+  // 2B-9. Research paper 2 — ScholarlyArticle schema, per-paper
+  // canonical study URL; sitemap-main entry generated below.
+  {
+    path: 'research/third-party-software-assessment-controls-case-study',
+    title: RESEARCH_TOOLKIT.title,
+    description: RESEARCH_TOOLKIT.description,
+    canonical: 'https://study.mihora.tech/research/third-party-software-assessment-controls-case-study/',
+    keywords: RESEARCH_TOOLKIT.keywords,
+    lastmod: '2026-12-28',
+    extraJsonLd: [buildResearchPaperJsonLd(RESEARCH_TOOLKIT, RESEARCH_TOOLKIT_ABSTRACT)],
+    preRenderedHtml: researchToolkitBodyHtml
   },
 
   // 2C. Dedicated Past Papers Hub (Moaaz, Waqar Siddhu, Midterms & Finals)
@@ -2680,6 +2786,18 @@ export function prerenderAllRoutes() {
         { name: 'Blog', item: 'https://study.mihora.tech/blog/' },
         { name: 'Türkiye Bursları 2027 Guide', item: route.canonical }
       );
+    } else if (route.path === 'research') {
+      routeBreadcrumbs.push({ name: 'Research', item: route.canonical });
+    } else if (route.path === 'research/measuring-before-claiming-open-practice-bank') {
+      routeBreadcrumbs.push(
+        { name: 'Research', item: 'https://study.mihora.tech/research/' },
+        { name: 'Measuring Before Claiming', item: route.canonical }
+      );
+    } else if (route.path === 'research/third-party-software-assessment-controls-case-study') {
+      routeBreadcrumbs.push(
+        { name: 'Research', item: 'https://study.mihora.tech/research/' },
+        { name: 'Third-Party Software & Assessment Controls', item: route.canonical }
+      );
     } else if (route.path === 'assignments/assignment-2-fall-2026-guide') {
       routeBreadcrumbs.push(
         { name: 'Blog', item: 'https://study.mihora.tech/blog/' },
@@ -2812,6 +2930,7 @@ export function prerenderAllRoutes() {
             <a href="/subjective-bank/" style="color: #b45309; text-decoration: none; font-weight: 700;">Subjective Bank</a>
             <a href="/assignments/" style="color: #059669; text-decoration: none; font-weight: 700;">Assignments</a>
             <a href="/blog/" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Blog</a>
+            <a href="/research/" style="color: #1d4ed8; text-decoration: none; font-weight: 700;">Research</a>
             <a href="/past-papers/" style="color: #475569; text-decoration: none; font-weight: 600;">Past Papers</a>
             <a href="/handbook/" style="color: #475569; text-decoration: none; font-weight: 600;">VU Handbook</a>
             <a href="/simulator/" style="color: #475569; text-decoration: none; font-weight: 600;">Passing Simulator</a>
@@ -2828,6 +2947,7 @@ export function prerenderAllRoutes() {
           <a href="/about/" style="color: #cbd5e1; text-decoration: none;">About MIHORA VU Study</a> &middot;
           <a href="/prep-hub/" style="color: #cbd5e1; text-decoration: none;">Prep Hub</a> &middot;
           <a href="/blog/" style="color: #cbd5e1; text-decoration: none;">Blog</a> &middot;
+          <a href="/research/" style="color: #cbd5e1; text-decoration: none;">Research</a> &middot;
           <a href="/mcqs/" style="color: #cbd5e1; text-decoration: none;">MCQs</a> &middot;
           <a href="/subjective/" style="color: #cbd5e1; text-decoration: none;">Subjective</a> &middot;
           <a href="/subjective-bank/" style="color: #cbd5e1; text-decoration: none;">Subjective Bank</a> &middot;
@@ -2879,9 +2999,12 @@ export function prerenderAllRoutes() {
     if (r.path === '' || r.path === '/') {
       priority = '1.00';
       freq = 'daily';
-    } else if (r.path === 'blog') {
+    } else if (r.path === 'blog' || r.path === 'research') {
       priority = '0.95';
       freq = 'weekly';
+    } else if (r.path.startsWith('research/')) {
+      priority = '0.90';
+      freq = 'monthly';
     } else if (r.path === 'assignments') {
       priority = '0.99';
       freq = 'daily';
@@ -3034,6 +3157,7 @@ ${midtermUrlEntries.join('\n')}
 - [Solved Past Papers Hub](https://study.mihora.tech/past-papers/): Curated Moaaz, Waqar Siddhu, and student exam memory archives.
 - [Assignment Studios — Fall 2026 Assignment 2](https://study.mihora.tech/assignments/): Guided studios for ${ASSIGNMENT_STUDIOS.length} subjects (${ASSIGNMENT_STUDIOS.map((st) => st.code).join(', ')}) — understand the question, customize your own variant, export your document.
 - [VU Blog](https://study.mihora.tech/blog/): Current assignment guides and Virtual University study tips by MIHORA Team, including the VU Assignment 2 Fall 2026 Current Solution Guide (https://study.mihora.tech/assignments/assignment-2-fall-2026-guide/) for 24 subjects.
+- [MIHORA Research](https://study.mihora.tech/research/): Canonical detailed research papers by Muhammad Matti Ul Hasnain, independent researcher and founder-engineer of MIHORA (not peer reviewed): Measuring Before Claiming (https://study.mihora.tech/research/measuring-before-claiming-open-practice-bank/) and Third-Party Software and Assessment Controls (https://study.mihora.tech/research/third-party-software-assessment-controls-case-study/).
 
 ## Midterm & Finalterm Prep 2026 — ${allMidtermEntries.length} Solved Question Banks (${(totalMidtermMcqs + totalFinaltermMcqs + totalMidtermSubj).toLocaleString()} Questions)
 - [Prep Hub](https://study.mihora.tech/prep-hub/): ${allMidtermEntries.length} solved packs across ${groupedMidtermCourses.length} courses — ${totalMidtermMcqs.toLocaleString()} Midterm MCQs, ${totalFinaltermMcqs.toLocaleString()} Finalterm MCQs and ${totalMidtermSubj.toLocaleString()} Subjective Q&As with model answers, readable in full directly on-page, free, no login.

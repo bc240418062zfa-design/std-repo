@@ -77,6 +77,33 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ onOpenPost }) => {
           </li>
         ))}
       </ul>
+
+      <section aria-labelledby="blog-research" className="mt-4 rounded-2xl border border-[#E5E0D5] bg-slate-50 p-5 dark:border-white/10 dark:bg-white/5 sm:p-6">
+        <h2 id="blog-research" className="text-xl font-extrabold text-slate-900 dark:text-white">
+          MIHORA Research papers
+        </h2>
+        <p className="mt-2 text-base leading-8 text-slate-600 dark:text-slate-300">
+          Detailed research by Muhammad Matti Ul Hasnain, independent researcher and
+          founder-engineer of MIHORA — measured before claimed, limitations named plainly.
+        </p>
+        <ul className="mt-3 space-y-2 text-base leading-7">
+          <li>
+            <a href="/research/measuring-before-claiming-open-practice-bank/" className="font-bold text-[#1D4ED8] underline decoration-2 underline-offset-2 hover:text-[#1E40AF] dark:text-blue-300">
+              Measuring Before Claiming: a 317,948-item open practice bank census
+            </a>
+          </li>
+          <li>
+            <a href="/research/third-party-software-assessment-controls-case-study/" className="font-bold text-[#1D4ED8] underline decoration-2 underline-offset-2 hover:text-[#1E40AF] dark:text-blue-300">
+              Third-Party Software and Assessment Controls: a static-analysis case study
+            </a>
+          </li>
+          <li>
+            <a href="/research/" className="font-bold text-[#1D4ED8] underline decoration-2 underline-offset-2 hover:text-[#1E40AF] dark:text-blue-300">
+              All MIHORA research papers
+            </a>
+          </li>
+        </ul>
+      </section>
     </div>
   );
 };

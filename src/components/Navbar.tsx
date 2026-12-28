@@ -169,7 +169,10 @@ export const Navbar: React.FC<NavbarProps> = ({
     'study-guides',
     'study-guide',
     'subjective',
-    'handbook'
+    'handbook',
+    'research',
+    'research-measuring',
+    'research-toolkit'
   ].includes(currentPage);
 
   // Simplified primary nav (mihora 24 Dec: navigation too difficult):
@@ -202,6 +205,13 @@ export const Navbar: React.FC<NavbarProps> = ({
       icon: <BookOpen className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />,
       title: 'VU Blog',
       desc: 'Current assignment guides & study tips'
+    },
+    {
+      id: 'research',
+      href: '/research/',
+      icon: <BookOpen className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />,
+      title: 'MIHORA Research',
+      desc: 'Detailed research papers — measured before claimed'
     },
     {
       id: 'assignments',

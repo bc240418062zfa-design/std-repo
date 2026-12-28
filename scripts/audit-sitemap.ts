@@ -40,7 +40,10 @@ const REQUIRED_MAIN = [
   `${BASE}/midterm-reviews/`,
   `${BASE}/finalterm-reviews/`,
   `${BASE}/handbook/`,
-  `${BASE}/api/`
+  `${BASE}/api/`,
+  `${BASE}/research/`,
+  `${BASE}/research/measuring-before-claiming-open-practice-bank/`,
+  `${BASE}/research/third-party-software-assessment-controls-case-study/`
 ];
 
 const errors: string[] = [];
