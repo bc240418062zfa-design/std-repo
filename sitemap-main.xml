@@ -62,6 +62,24 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://study.mihora.tech/research/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://study.mihora.tech/research/measuring-before-claiming-open-practice-bank/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://study.mihora.tech/research/third-party-software-assessment-controls-case-study/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://study.mihora.tech/past-papers/</loc>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
