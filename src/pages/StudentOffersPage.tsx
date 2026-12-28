@@ -158,7 +158,8 @@ export const StudentOffersPage: React.FC = () => {
           <a href="/past-papers/" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">Solved Past Papers</a> ·{' '}
           <a href="/handbook/" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">VU Handbook &amp; FAQs</a> ·{' '}
           <a href="/courses/" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">All 455 Courses</a> ·{' '}
-          <a href="/blog/fully-funded-scholarships-2027-january-february-deadlines/" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">Fully funded scholarships 2027 deadlines</a>
+          <a href="/blog/fully-funded-scholarships-2027-january-february-deadlines/" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">Fully funded scholarships 2027 deadlines</a> ·{' '}
+          <a href="/blog/turkiye-burslari-2027-complete-guide/" className="inline-flex min-h-[44px] items-center px-1 -mx-1 font-semibold text-blue-700 hover:underline">Türkiye Bursları 2027 complete guide</a>
         </p>
       </section>
 

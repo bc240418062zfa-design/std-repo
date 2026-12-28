@@ -10,6 +10,7 @@ import { ASSIGNMENT_2_GUIDE, buildAssignment2GuideArticleJsonLd, buildAssignment
 import { BLOG_POSTS, BLOG_SEO, buildBlogItemListJsonLd, buildBlogJsonLd } from '../src/data/blog';
 import { VU_TOOLKIT_BLOG, VU_TOOLKIT_BLOG_MARKDOWN, buildVuToolkitBlogArticleJsonLd, buildVuToolkitBlogFaqJsonLd } from '../src/data/vuToolkitBlog';
 import { SCHOLARSHIPS_BLOG, SCHOLARSHIPS_BLOG_MARKDOWN, buildScholarshipsBlogArticleJsonLd, buildScholarshipsBlogFaqJsonLd } from '../src/data/scholarshipsBlog';
+import { TURKIYE_BLOG, TURKIYE_BLOG_MARKDOWN, buildTurkiyeBlogArticleJsonLd, buildTurkiyeBlogFaqJsonLd } from '../src/data/turkiyeBlog';
 import { parseInline, parseMarkdownBlocks } from '../src/utils/markdown';
 import {
   buildSlimDocPage,
@@ -425,7 +426,8 @@ const renderBlogMarkdownBodyHtml = (
   markdown: string,
   category: string,
   author: string,
-  relatedLinksHtml = ''
+  relatedLinksHtml = '',
+  dateDisplay = '27 December 2026'
 ): string => {
   const inlineHtml = (text: string): string =>
     parseInline(text)
@@ -479,7 +481,7 @@ const renderBlogMarkdownBodyHtml = (
     .join('');
   return `
       <article style="max-width:820px;margin:2rem auto;padding:0 1rem 3rem;font-family:sans-serif;">
-        <p style="color:#64748b;font-weight:600;">${escapeHtmlAttr(category)} · 27 December 2026 · ${escapeHtmlAttr(author)}</p>
+        <p style="color:#64748b;font-weight:600;">${escapeHtmlAttr(category)} · ${escapeHtmlAttr(dateDisplay)} · ${escapeHtmlAttr(author)}</p>
         ${blocksHtml}
         ${relatedLinksHtml}
         <p style="margin-top:2.5rem;line-height:2;color:#475569;"><a href="/blog/" style="color:#1d4ed8;font-weight:700;">Tamam blog posts</a> · <a href="/prep-hub/" style="color:#1d4ed8;font-weight:700;">Prep Hub</a> · <a href="/mcqs/" style="color:#1d4ed8;font-weight:700;">Demo Exam</a></p>
@@ -495,11 +497,19 @@ const vuToolkitBlogBodyHtml = renderBlogMarkdownBodyHtml(
 
 // Blog post 3 (Fully Funded Scholarships 2027 calendar): same renderer,
 // same verbatim markdown as the React page.
+const turkiyeBlogBodyHtml = renderBlogMarkdownBodyHtml(
+  TURKIYE_BLOG_MARKDOWN,
+  TURKIYE_BLOG.category,
+  TURKIYE_BLOG.author,
+  `<nav aria-label="Related reading" style="margin-top:2.5rem;border:1px solid #e5e0d5;border-radius:16px;background:#f8fafc;padding:1.25rem;"><h2 style="font-size:1.15rem;font-weight:800;color:#0f172a;">Related reading</h2><ul style="line-height:2;margin-top:0.5rem;padding-left:1.25rem;"><li><a href="/blog/fully-funded-scholarships-2027-january-february-deadlines/" style="color:#1d4ed8;font-weight:700;">Fully funded scholarships 2027: January–February deadline calendar</a></li><li><a href="/student-offers/" style="color:#1d4ed8;font-weight:700;">Student offers — free tools and discounts with your student email</a></li><li><a href="/blog/is-vu-toolkit-safe-legal-ethical/" style="color:#1d4ed8;font-weight:700;">Is VU Toolkit safe, legal and ethical?</a></li></ul></nav>`,
+  '28 December 2026'
+);
+
 const scholarshipsBlogBodyHtml = renderBlogMarkdownBodyHtml(
   SCHOLARSHIPS_BLOG_MARKDOWN,
   SCHOLARSHIPS_BLOG.category,
   SCHOLARSHIPS_BLOG.author,
-  `<nav aria-label="Related reading" style="margin-top:2.5rem;border:1px solid #e5e0d5;border-radius:16px;background:#f8fafc;padding:1.25rem;"><h2 style="font-size:1.15rem;font-weight:800;color:#0f172a;">Related reading</h2><ul style="line-height:2;margin-top:0.5rem;padding-left:1.25rem;"><li><a href="/student-offers/" style="color:#1d4ed8;font-weight:700;">Student offers — free tools and discounts with your student email</a></li><li><a href="/handbook/" style="color:#1d4ed8;font-weight:700;">VU Student Handbook and FAQs</a></li><li><a href="/blog/is-vu-toolkit-safe-legal-ethical/" style="color:#1d4ed8;font-weight:700;">Is VU Toolkit safe, legal and ethical?</a></li></ul></nav>`
+  `<nav aria-label="Related reading" style="margin-top:2.5rem;border:1px solid #e5e0d5;border-radius:16px;background:#f8fafc;padding:1.25rem;"><h2 style="font-size:1.15rem;font-weight:800;color:#0f172a;">Related reading</h2><ul style="line-height:2;margin-top:0.5rem;padding-left:1.25rem;"><li><a href="/student-offers/" style="color:#1d4ed8;font-weight:700;">Student offers — free tools and discounts with your student email</a></li><li><a href="/handbook/" style="color:#1d4ed8;font-weight:700;">VU Student Handbook and FAQs</a></li><li><a href="/blog/turkiye-burslari-2027-complete-guide/" style="color:#1d4ed8;font-weight:700;">Türkiye Bursları 2027 complete guide — dates, requirements and documents</a></li></ul></nav>`
 );
 
 const ROUTES: RouteSEO[] = [
@@ -782,6 +792,19 @@ const ROUTES: RouteSEO[] = [
     lastmod: '2026-12-27',
     extraJsonLd: [buildScholarshipsBlogArticleJsonLd(), buildScholarshipsBlogFaqJsonLd()],
     preRenderedHtml: scholarshipsBlogBodyHtml
+  },
+
+  // 2B-6. Blog post 4 — Türkiye Bursları 2027 complete guide.
+  // BlogPosting + FAQPage schema; sitemap-main entry generated below.
+  {
+    path: 'blog/turkiye-burslari-2027-complete-guide',
+    title: TURKIYE_BLOG.title,
+    description: TURKIYE_BLOG.description,
+    canonical: 'https://study.mihora.tech/blog/turkiye-burslari-2027-complete-guide/',
+    keywords: TURKIYE_BLOG.keywords,
+    lastmod: '2026-12-28',
+    extraJsonLd: [buildTurkiyeBlogArticleJsonLd(), buildTurkiyeBlogFaqJsonLd()],
+    preRenderedHtml: turkiyeBlogBodyHtml
   },
 
   // 2C. Dedicated Past Papers Hub (Moaaz, Waqar Siddhu, Midterms & Finals)
@@ -2641,6 +2664,11 @@ export function prerenderAllRoutes() {
       routeBreadcrumbs.push(
         { name: 'Blog', item: 'https://study.mihora.tech/blog/' },
         { name: 'Fully Funded Scholarships 2027', item: route.canonical }
+      );
+    } else if (route.path === 'blog/turkiye-burslari-2027-complete-guide') {
+      routeBreadcrumbs.push(
+        { name: 'Blog', item: 'https://study.mihora.tech/blog/' },
+        { name: 'Türkiye Bursları 2027 Guide', item: route.canonical }
       );
     } else if (route.path === 'assignments/assignment-2-fall-2026-guide') {
       routeBreadcrumbs.push(

@@ -117,7 +117,7 @@ DAAD (German Academic Exchange Service) EPOS scholarships have no single deadlin
 
 ## Türkiye Bursları, Türkiye — applications 10 January to 20 February 2027
 
-Türkiye Bursları is one of the most generous fully funded routes for Pakistan — tuition, monthly stipend, accommodation, airfare and a Turkish language course — and 166 Pakistani students won it in 2025. Applications for 2027 run from 10 January to 20 February 2027 on the official portal, free of charge. Official source: [Türkiye Bursları calendar](https://turkiyeburslari.gov.tr/calendar).
+Türkiye Bursları is one of the most generous fully funded routes for Pakistan — tuition, monthly stipend, accommodation, airfare and a Turkish language course — and 166 Pakistani students won it in 2025. Applications for 2027 run from 10 January to 20 February 2027 on the official portal, free of charge. Official source: [Türkiye Bursları calendar](https://turkiyeburslari.gov.tr/calendar). Full eligibility, documents table and step-by-step application are in our [Türkiye Bursları 2027 complete guide](/blog/turkiye-burslari-2027-complete-guide/).
 
 - **How to apply:** Create your account on the Türkiye Bursları portal when the window opens, choose programmes, and submit before 20 February 2027.
 - **Requirements:** Academic level for Bachelor, Master or PhD, with the minimum grades the portal states for each level.
