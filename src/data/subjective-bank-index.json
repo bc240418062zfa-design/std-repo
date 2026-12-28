@@ -1,0 +1,3053 @@
+{
+  "total_subjects": 435,
+  "grand_total": 48724,
+  "grand_total_3_mark": 26493,
+  "grand_total_5_mark": 22231,
+  "subjects": [
+    {
+      "subject": "ACC311",
+      "title": "Fundamentals of Auditing",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "ACC501",
+      "title": "Business Finance",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "BIF101",
+      "title": "Introduction to Bioinformatics",
+      "total": 105,
+      "marks_3": 63,
+      "marks_5": 42
+    },
+    {
+      "subject": "BIF401",
+      "title": "Bioinformatics-I",
+      "total": 125,
+      "marks_3": 75,
+      "marks_5": 50
+    },
+    {
+      "subject": "BIF402",
+      "title": "Ethical and Legal Issues in Bioinformatics",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "BIF501",
+      "title": "Bioinformatics II",
+      "total": 68,
+      "marks_3": 34,
+      "marks_5": 34
+    },
+    {
+      "subject": "BIF601",
+      "title": "Bioinformatics Computing I",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "BIF602",
+      "title": "Bioinformatics Computing II",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "BIF604",
+      "title": "Bioinformatics: NGS, Microarray, R, Cytoscape and Python",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "BIO101",
+      "title": "Introduction to Molecular and Cellular Biology",
+      "total": 52,
+      "marks_3": 26,
+      "marks_5": 26
+    },
+    {
+      "subject": "BIO102",
+      "title": "General Chemistry",
+      "total": 56,
+      "marks_3": 28,
+      "marks_5": 28
+    },
+    {
+      "subject": "BIO201",
+      "title": "Cell Biology",
+      "total": 32,
+      "marks_3": 16,
+      "marks_5": 16
+    },
+    {
+      "subject": "BIO202",
+      "title": "Biochemistry-I",
+      "total": 36,
+      "marks_3": 18,
+      "marks_5": 18
+    },
+    {
+      "subject": "BIO203",
+      "title": "Molecular Biology Techniques / Essentials of Genetics",
+      "total": 32,
+      "marks_3": 16,
+      "marks_5": 16
+    },
+    {
+      "subject": "BIO204",
+      "title": "Advances in Fermentation Technology",
+      "total": 40,
+      "marks_3": 20,
+      "marks_5": 20
+    },
+    {
+      "subject": "BIO301",
+      "title": "Essentials of Genetics",
+      "total": 40,
+      "marks_3": 20,
+      "marks_5": 20
+    },
+    {
+      "subject": "BIO302",
+      "title": "Molecular Biology",
+      "total": 96,
+      "marks_3": 48,
+      "marks_5": 48
+    },
+    {
+      "subject": "BIO303",
+      "title": "Biochemistry-II",
+      "total": 96,
+      "marks_3": 48,
+      "marks_5": 48
+    },
+    {
+      "subject": "BIO401",
+      "title": "Biostatistics",
+      "total": 96,
+      "marks_3": 48,
+      "marks_5": 48
+    },
+    {
+      "subject": "BIO502",
+      "title": "Genomics",
+      "total": 96,
+      "marks_3": 48,
+      "marks_5": 48
+    },
+    {
+      "subject": "BIO503",
+      "title": "Biological Physics",
+      "total": 68,
+      "marks_3": 34,
+      "marks_5": 34
+    },
+    {
+      "subject": "BIO504",
+      "title": "Biochemistry-I",
+      "total": 68,
+      "marks_3": 34,
+      "marks_5": 34
+    },
+    {
+      "subject": "BIO504T",
+      "title": "Biochemistry-I",
+      "total": 68,
+      "marks_3": 34,
+      "marks_5": 34
+    },
+    {
+      "subject": "BIO505",
+      "title": "Essentials of Genetics",
+      "total": 56,
+      "marks_3": 28,
+      "marks_5": 28
+    },
+    {
+      "subject": "BIO505T",
+      "title": "Essentials of Genetics (Theory)",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "BIO506",
+      "title": "Biochemistry II",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "BIO506T",
+      "title": "Biochemistry II (Theory)",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "BIO5101",
+      "title": "Introduction to Biotechnology",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "BNK601",
+      "title": "Banking Laws & Practices",
+      "total": 169,
+      "marks_3": 79,
+      "marks_5": 90
+    },
+    {
+      "subject": "BNK603",
+      "title": "Consumer Banking",
+      "total": 161,
+      "marks_3": 83,
+      "marks_5": 78
+    },
+    {
+      "subject": "BNK610",
+      "title": "Islamic Banking Practices",
+      "total": 31,
+      "marks_3": 15,
+      "marks_5": 16
+    },
+    {
+      "subject": "BNK611",
+      "title": "Economic Ideology of Islam",
+      "total": 55,
+      "marks_3": 27,
+      "marks_5": 28
+    },
+    {
+      "subject": "BT101",
+      "title": "Ecology, Biodiversity & Evolution-I",
+      "total": 56,
+      "marks_3": 28,
+      "marks_5": 28
+    },
+    {
+      "subject": "BT102",
+      "title": "Microbiology",
+      "total": 52,
+      "marks_3": 26,
+      "marks_5": 26
+    },
+    {
+      "subject": "BT201",
+      "title": "Ecology, Biodiversity & Evolution-II",
+      "total": 40,
+      "marks_3": 20,
+      "marks_5": 20
+    },
+    {
+      "subject": "BT301",
+      "title": "Introduction to Biotechnology",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "BT302",
+      "title": "Immunology",
+      "total": 44,
+      "marks_3": 22,
+      "marks_5": 22
+    },
+    {
+      "subject": "BT401",
+      "title": "Genetic Resources and Conservation",
+      "total": 40,
+      "marks_3": 20,
+      "marks_5": 20
+    },
+    {
+      "subject": "BT402",
+      "title": "Microbial Biotechnology",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "BT403",
+      "title": "Agricultural Biotechnology",
+      "total": 40,
+      "marks_3": 20,
+      "marks_5": 20
+    },
+    {
+      "subject": "BT404",
+      "title": "Food Biotechnology",
+      "total": 52,
+      "marks_3": 26,
+      "marks_5": 26
+    },
+    {
+      "subject": "BT405",
+      "title": "Nanobiotechnology",
+      "total": 32,
+      "marks_3": 16,
+      "marks_5": 16
+    },
+    {
+      "subject": "BT406",
+      "title": "Research Methodology & Skill Enhancement",
+      "total": 44,
+      "marks_3": 22,
+      "marks_5": 22
+    },
+    {
+      "subject": "BT501",
+      "title": "Health Biotechnology",
+      "total": 36,
+      "marks_3": 18,
+      "marks_5": 18
+    },
+    {
+      "subject": "BT503",
+      "title": "Environmental Biotechnology",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "BT504",
+      "title": "Genomics and Proteomics",
+      "total": 36,
+      "marks_3": 18,
+      "marks_5": 18
+    },
+    {
+      "subject": "BT505",
+      "title": "Biosensors",
+      "total": 32,
+      "marks_3": 16,
+      "marks_5": 16
+    },
+    {
+      "subject": "BT511",
+      "title": "Modern Biotechnology (Principles & Applications)",
+      "total": 32,
+      "marks_3": 16,
+      "marks_5": 16
+    },
+    {
+      "subject": "BT511T",
+      "title": "Introduction to Biotechnology (Theory)",
+      "total": 40,
+      "marks_3": 20,
+      "marks_5": 20
+    },
+    {
+      "subject": "BT512",
+      "title": "Microbial Biotechnology (Practical)",
+      "total": 28,
+      "marks_3": 14,
+      "marks_5": 14
+    },
+    {
+      "subject": "BT513",
+      "title": "Biochemical Engineering",
+      "total": 44,
+      "marks_3": 22,
+      "marks_5": 22
+    },
+    {
+      "subject": "BT514",
+      "title": "Analytical Chemistry",
+      "total": 40,
+      "marks_3": 20,
+      "marks_5": 20
+    },
+    {
+      "subject": "BT601",
+      "title": "Virology",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "BT603",
+      "title": "Fermentation Technology",
+      "total": 32,
+      "marks_3": 16,
+      "marks_5": 16
+    },
+    {
+      "subject": "BT604",
+      "title": "Industrial Biotechnology",
+      "total": 44,
+      "marks_3": 22,
+      "marks_5": 22
+    },
+    {
+      "subject": "BT605",
+      "title": "Biosafety & Bioethics",
+      "total": 44,
+      "marks_3": 22,
+      "marks_5": 22
+    },
+    {
+      "subject": "BT611",
+      "title": "Food Biotechnology",
+      "total": 76,
+      "marks_3": 38,
+      "marks_5": 38
+    },
+    {
+      "subject": "BT612",
+      "title": "Fermentation Technology (Advances in Fermentation Technology)",
+      "total": 44,
+      "marks_3": 22,
+      "marks_5": 22
+    },
+    {
+      "subject": "BT612T",
+      "title": "Fermentation Technology",
+      "total": 32,
+      "marks_3": 16,
+      "marks_5": 16
+    },
+    {
+      "subject": "BT613",
+      "title": "Agricultural Biotechnology",
+      "total": 28,
+      "marks_3": 14,
+      "marks_5": 14
+    },
+    {
+      "subject": "BT614",
+      "title": "Industrial Biotechnology (Practical)",
+      "total": 20,
+      "marks_3": 10,
+      "marks_5": 10
+    },
+    {
+      "subject": "BT693",
+      "title": "Fermentation Technology (source quiz labelled BT603)",
+      "total": 24,
+      "marks_3": 12,
+      "marks_5": 12
+    },
+    {
+      "subject": "CHE201",
+      "title": "Physical Chemistry",
+      "total": 44,
+      "marks_3": 22,
+      "marks_5": 22
+    },
+    {
+      "subject": "CHE301",
+      "title": "Analytical Chemistry and Instrumentation",
+      "total": 52,
+      "marks_3": 26,
+      "marks_5": 26
+    },
+    {
+      "subject": "CS001",
+      "title": "Computer Proficiency License",
+      "total": 30,
+      "marks_3": 18,
+      "marks_5": 12
+    },
+    {
+      "subject": "CS101",
+      "title": "Introduction to Computing",
+      "total": 75,
+      "marks_3": 45,
+      "marks_5": 30
+    },
+    {
+      "subject": "CS201",
+      "title": "Introduction to Programming",
+      "total": 300,
+      "marks_3": 298,
+      "marks_5": 2
+    },
+    {
+      "subject": "CS201P",
+      "title": "Introduction to Programming Lab (C++)",
+      "total": 75,
+      "marks_3": 45,
+      "marks_5": 30
+    },
+    {
+      "subject": "CS202",
+      "title": "Fundamentals of Front End Development",
+      "total": 75,
+      "marks_3": 45,
+      "marks_5": 30
+    },
+    {
+      "subject": "CS204",
+      "title": "Cyber Law",
+      "total": 75,
+      "marks_3": 45,
+      "marks_5": 30
+    },
+    {
+      "subject": "CS205",
+      "title": "Information Security",
+      "total": 60,
+      "marks_3": 36,
+      "marks_5": 24
+    },
+    {
+      "subject": "CS206",
+      "title": "Introduction to Network Design and Analysis",
+      "total": 65,
+      "marks_3": 39,
+      "marks_5": 26
+    },
+    {
+      "subject": "CS301",
+      "title": "Data Structures",
+      "total": 80,
+      "marks_3": 48,
+      "marks_5": 32
+    },
+    {
+      "subject": "CS301P",
+      "title": "Data Structures (Practical)",
+      "total": 64,
+      "marks_3": 32,
+      "marks_5": 32
+    },
+    {
+      "subject": "CS302",
+      "title": "Digital Logic and Design",
+      "total": 180,
+      "marks_3": 90,
+      "marks_5": 90
+    },
+    {
+      "subject": "CS302P",
+      "title": "Digital Logic Design (Practical)",
+      "total": 64,
+      "marks_3": 32,
+      "marks_5": 32
+    },
+    {
+      "subject": "CS304",
+      "title": "Object Oriented Programming",
+      "total": 180,
+      "marks_3": 90,
+      "marks_5": 90
+    },
+    {
+      "subject": "CS304P",
+      "title": "Object Oriented Programming (Practical)",
+      "total": 64,
+      "marks_3": 32,
+      "marks_5": 32
+    },
+    {
+      "subject": "CS306",
+      "title": "Introduction to Programming (Python)",
+      "total": 56,
+      "marks_3": 28,
+      "marks_5": 28
+    },
+    {
+      "subject": "CS310",
+      "title": "Web Programming (PHP)",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "CS311",
+      "title": "Introduction to Web Services Development",
+      "total": 76,
+      "marks_3": 38,
+      "marks_5": 38
+    },
+    {
+      "subject": "CS312",
+      "title": "Database Modeling and Design",
+      "total": 96,
+      "marks_3": 48,
+      "marks_5": 48
+    },
+    {
+      "subject": "CS314",
+      "title": "Introduction to Cellular Networks",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "CS315",
+      "title": "Network Security",
+      "total": 84,
+      "marks_3": 42,
+      "marks_5": 42
+    },
+    {
+      "subject": "CS401",
+      "title": "Computer Architecture and Assembly Language Programming",
+      "total": 68,
+      "marks_3": 34,
+      "marks_5": 34
+    },
+    {
+      "subject": "CS401P",
+      "title": "Computer Architecture and Assembly Language Programming (Practical)",
+      "total": 64,
+      "marks_3": 32,
+      "marks_5": 32
+    },
+    {
+      "subject": "CS402",
+      "title": "Theory of Automata",
+      "total": 180,
+      "marks_3": 90,
+      "marks_5": 90
+    },
+    {
+      "subject": "CS403",
+      "title": "Database Management Systems",
+      "total": 180,
+      "marks_3": 90,
+      "marks_5": 90
+    },
+    {
+      "subject": "CS403P",
+      "title": "Database Management Systems (Practical)",
+      "total": 64,
+      "marks_3": 32,
+      "marks_5": 32
+    },
+    {
+      "subject": "CS405",
+      "title": "Database Programming using Oracle 11g",
+      "total": 98,
+      "marks_3": 59,
+      "marks_5": 39
+    },
+    {
+      "subject": "CS406",
+      "title": "Web-based Database Applications",
+      "total": 81,
+      "marks_3": 50,
+      "marks_5": 31
+    },
+    {
+      "subject": "CS407",
+      "title": "Routing and Switching",
+      "total": 137,
+      "marks_3": 83,
+      "marks_5": 54
+    },
+    {
+      "subject": "CS408",
+      "title": "Human Computer Interaction",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "CS409",
+      "title": "Introduction to Database Administration",
+      "total": 125,
+      "marks_3": 75,
+      "marks_5": 50
+    },
+    {
+      "subject": "CS410",
+      "title": "Windows Programming",
+      "total": 145,
+      "marks_3": 89,
+      "marks_5": 56
+    },
+    {
+      "subject": "CS411",
+      "title": "Visual Programming",
+      "total": 222,
+      "marks_3": 133,
+      "marks_5": 89
+    },
+    {
+      "subject": "CS420",
+      "title": "Mobile Web Development for Portable Devices",
+      "total": 65,
+      "marks_3": 39,
+      "marks_5": 26
+    },
+    {
+      "subject": "CS432",
+      "title": "Network Modeling and Simulation",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "CS435",
+      "title": "Cloud Computing",
+      "total": 52,
+      "marks_3": 26,
+      "marks_5": 26
+    },
+    {
+      "subject": "CS441",
+      "title": "Big Data Analytics",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "CS442",
+      "title": "Introduction to Data Science",
+      "total": 52,
+      "marks_3": 26,
+      "marks_5": 26
+    },
+    {
+      "subject": "CS501",
+      "title": "Advance Computer Architecture",
+      "total": 52,
+      "marks_3": 26,
+      "marks_5": 26
+    },
+    {
+      "subject": "CS502",
+      "title": "Design and Analysis of Algorithms",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "CS504",
+      "title": "Software Engineering – I",
+      "total": 56,
+      "marks_3": 28,
+      "marks_5": 28
+    },
+    {
+      "subject": "CS505",
+      "title": "Virtualization and Cloud Computing",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "CS505P",
+      "title": "Virtual Systems and Services (Practical)",
+      "total": 24,
+      "marks_3": 12,
+      "marks_5": 12
+    },
+    {
+      "subject": "CS506",
+      "title": "Web Design and Development",
+      "total": 36,
+      "marks_3": 18,
+      "marks_5": 18
+    },
+    {
+      "subject": "CS507",
+      "title": "Information Systems",
+      "total": 36,
+      "marks_3": 18,
+      "marks_5": 18
+    },
+    {
+      "subject": "CS508",
+      "title": "Modern Programming Languages",
+      "total": 44,
+      "marks_3": 22,
+      "marks_5": 22
+    },
+    {
+      "subject": "CS510",
+      "title": "Software Requirements and Specification",
+      "total": 40,
+      "marks_3": 20,
+      "marks_5": 20
+    },
+    {
+      "subject": "CS511",
+      "title": "Web Systems and Technologies",
+      "total": 20,
+      "marks_3": 10,
+      "marks_5": 10
+    },
+    {
+      "subject": "CS521",
+      "title": "Web Systems and Technologies",
+      "total": 36,
+      "marks_3": 18,
+      "marks_5": 18
+    },
+    {
+      "subject": "CS525",
+      "title": "Professional Practices",
+      "total": 32,
+      "marks_3": 16,
+      "marks_5": 16
+    },
+    {
+      "subject": "CS601",
+      "title": "Data Communication",
+      "total": 84,
+      "marks_3": 42,
+      "marks_5": 42
+    },
+    {
+      "subject": "CS602",
+      "title": "Computer Graphics",
+      "total": 180,
+      "marks_3": 90,
+      "marks_5": 90
+    },
+    {
+      "subject": "CS603",
+      "title": "Software Architecture and Design",
+      "total": 88,
+      "marks_3": 44,
+      "marks_5": 44
+    },
+    {
+      "subject": "CS604",
+      "title": "Operating System",
+      "total": 182,
+      "marks_3": 91,
+      "marks_5": 91
+    },
+    {
+      "subject": "CS604P",
+      "title": "Operating System Lab",
+      "total": 64,
+      "marks_3": 32,
+      "marks_5": 32
+    },
+    {
+      "subject": "CS605",
+      "title": "Software Engineering-II",
+      "total": 180,
+      "marks_3": 90,
+      "marks_5": 90
+    },
+    {
+      "subject": "CS606",
+      "title": "Compiler Construction",
+      "total": 180,
+      "marks_3": 90,
+      "marks_5": 90
+    },
+    {
+      "subject": "CS607",
+      "title": "Artificial Intelligence",
+      "total": 54,
+      "marks_3": 27,
+      "marks_5": 27
+    },
+    {
+      "subject": "CS607P",
+      "title": "Artificial Intelligence Lab",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "CS608",
+      "title": "Software Verification and Validation",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "CS609",
+      "title": "System Programming",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "CS610",
+      "title": "Computer Networks",
+      "total": 180,
+      "marks_3": 90,
+      "marks_5": 90
+    },
+    {
+      "subject": "CS610P",
+      "title": "Computer Networks Lab",
+      "total": 64,
+      "marks_3": 32,
+      "marks_5": 32
+    },
+    {
+      "subject": "CS611",
+      "title": "Software Quality Engineering",
+      "total": 40,
+      "marks_3": 20,
+      "marks_5": 20
+    },
+    {
+      "subject": "CS614",
+      "title": "Data Warehousing",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "CS615",
+      "title": "Software Project Management",
+      "total": 172,
+      "marks_3": 86,
+      "marks_5": 86
+    },
+    {
+      "subject": "CS619",
+      "title": "Final Project",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "CS620",
+      "title": "Modelling and Simulation",
+      "total": 52,
+      "marks_3": 26,
+      "marks_5": 26
+    },
+    {
+      "subject": "CS621",
+      "title": "Parallel and Distributed Computing",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "CS625",
+      "title": "Professional Practices",
+      "total": 64,
+      "marks_3": 32,
+      "marks_5": 32
+    },
+    {
+      "subject": "CS627",
+      "title": "Cyber Security",
+      "total": 56,
+      "marks_3": 28,
+      "marks_5": 28
+    },
+    {
+      "subject": "CS636",
+      "title": "Formal Methods",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "CS701",
+      "title": "Theory of Computation",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "CS703",
+      "title": "Advanced Operating Systems",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "CS704",
+      "title": "Advanced Computer Architecture-II",
+      "total": 224,
+      "marks_3": 135,
+      "marks_5": 89
+    },
+    {
+      "subject": "DSTA630",
+      "title": "Research Methods",
+      "total": 40,
+      "marks_3": 24,
+      "marks_5": 16
+    },
+    {
+      "subject": "ECO302",
+      "title": "Principles of Microeconomics",
+      "total": 70,
+      "marks_3": 35,
+      "marks_5": 35
+    },
+    {
+      "subject": "ECO401",
+      "title": "Introduction to Economics",
+      "total": 213,
+      "marks_3": 127,
+      "marks_5": 86
+    },
+    {
+      "subject": "ECO402",
+      "title": "Microeconomics",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "ECO403",
+      "title": "Macroeconomics",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "ECO404",
+      "title": "Managerial Economics",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "ECO406",
+      "title": "Fundamentals of Mathematical Economics",
+      "total": 30,
+      "marks_3": 20,
+      "marks_5": 10
+    },
+    {
+      "subject": "ECO501",
+      "title": "Development Economics",
+      "total": 223,
+      "marks_3": 133,
+      "marks_5": 90
+    },
+    {
+      "subject": "ECO603",
+      "title": "International Economics",
+      "total": 218,
+      "marks_3": 129,
+      "marks_5": 89
+    },
+    {
+      "subject": "ECO606",
+      "title": "Mathematical Economics I",
+      "total": 223,
+      "marks_3": 133,
+      "marks_5": 90
+    },
+    {
+      "subject": "ECO607",
+      "title": "Mathematical Economics II",
+      "total": 220,
+      "marks_3": 132,
+      "marks_5": 88
+    },
+    {
+      "subject": "ECO610",
+      "title": "Issues in Pakistan Economy",
+      "total": 140,
+      "marks_3": 73,
+      "marks_5": 67
+    },
+    {
+      "subject": "EDU101",
+      "title": "Foundations of Education",
+      "total": 220,
+      "marks_3": 132,
+      "marks_5": 88
+    },
+    {
+      "subject": "EDU201",
+      "title": "Learning Theories",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "EDU301",
+      "title": "General Methods of Teaching",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "EDU302",
+      "title": "Human Development and Learning",
+      "total": 75,
+      "marks_3": 45,
+      "marks_5": 30
+    },
+    {
+      "subject": "EDU303",
+      "title": "Child Development",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "EDU304",
+      "title": "Introduction to Guidance and Counselling",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "EDU305",
+      "title": "Classroom Management",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "EDU401",
+      "title": "Contemporary Issues and Trends in Education",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "EDU402",
+      "title": "Curriculum Development",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "EDU403",
+      "title": "Art, Craft and Calligraphy",
+      "total": 75,
+      "marks_3": 45,
+      "marks_5": 30
+    },
+    {
+      "subject": "EDU404",
+      "title": "Classroom Testing and Evaluation",
+      "total": 150,
+      "marks_3": 90,
+      "marks_5": 60
+    },
+    {
+      "subject": "EDU405",
+      "title": "Classroom Assessment",
+      "total": 210,
+      "marks_3": 126,
+      "marks_5": 84
+    },
+    {
+      "subject": "EDU406",
+      "title": "Critical Thinking and Reflective Practices",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "EDU407",
+      "title": "Research Methods in Education",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "EDU410",
+      "title": "Teaching of Literacy Skills",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "EDU411",
+      "title": "Teaching of Urdu",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "EDU430",
+      "title": "ICT in Education",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "EDU431",
+      "title": "Test Development and Evaluation",
+      "total": 128,
+      "marks_3": 64,
+      "marks_5": 64
+    },
+    {
+      "subject": "EDU433",
+      "title": "Professionalism in Teaching",
+      "total": 222,
+      "marks_3": 132,
+      "marks_5": 90
+    },
+    {
+      "subject": "EDU501",
+      "title": "School, Community and Teacher",
+      "total": 224,
+      "marks_3": 134,
+      "marks_5": 90
+    },
+    {
+      "subject": "EDU505",
+      "title": "Educational Development in Pakistan",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "EDU512",
+      "title": "Teaching of Islamic Studies",
+      "total": 220,
+      "marks_3": 130,
+      "marks_5": 90
+    },
+    {
+      "subject": "EDU514",
+      "title": "Teaching of Social Studies",
+      "total": 30,
+      "marks_3": 18,
+      "marks_5": 12
+    },
+    {
+      "subject": "EDU515",
+      "title": "Teaching of Geography",
+      "total": 222,
+      "marks_3": 132,
+      "marks_5": 90
+    },
+    {
+      "subject": "EDU516",
+      "title": "Teaching of English",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "EDU601",
+      "title": "Philosophy of Education",
+      "total": 245,
+      "marks_3": 147,
+      "marks_5": 98
+    },
+    {
+      "subject": "EDU602",
+      "title": "Educational Leadership and Management",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "EDU604",
+      "title": "Comparative Education",
+      "total": 164,
+      "marks_3": 82,
+      "marks_5": 82
+    },
+    {
+      "subject": "EDU630",
+      "title": "Research Project",
+      "total": 24,
+      "marks_3": 12,
+      "marks_5": 12
+    },
+    {
+      "subject": "EDU654",
+      "title": "Addressing Problems of Learning through Pedagogy & Technology",
+      "total": 176,
+      "marks_3": 88,
+      "marks_5": 88
+    },
+    {
+      "subject": "EDU705",
+      "title": "Writing for Research",
+      "total": 104,
+      "marks_3": 52,
+      "marks_5": 52
+    },
+    {
+      "subject": "ENG001",
+      "title": "Elementary English",
+      "total": 114,
+      "marks_3": 60,
+      "marks_5": 54
+    },
+    {
+      "subject": "ENG101",
+      "title": "English Comprehension",
+      "total": 177,
+      "marks_3": 89,
+      "marks_5": 88
+    },
+    {
+      "subject": "ENG201",
+      "title": "Business and Technical English",
+      "total": 177,
+      "marks_3": 89,
+      "marks_5": 88
+    },
+    {
+      "subject": "ENG301",
+      "title": "Business Communication",
+      "total": 165,
+      "marks_3": 89,
+      "marks_5": 76
+    },
+    {
+      "subject": "ENG401",
+      "title": "Introduction to Literature: Short Story and Poetry",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "ENG501",
+      "title": "History of English Language",
+      "total": 160,
+      "marks_3": 80,
+      "marks_5": 80
+    },
+    {
+      "subject": "ENG502",
+      "title": "Introduction to Linguistics",
+      "total": 180,
+      "marks_3": 90,
+      "marks_5": 90
+    },
+    {
+      "subject": "ENG503",
+      "title": "Introduction to ELT",
+      "total": 160,
+      "marks_3": 80,
+      "marks_5": 80
+    },
+    {
+      "subject": "ENG504",
+      "title": "Second Language Acquisition",
+      "total": 176,
+      "marks_3": 90,
+      "marks_5": 86
+    },
+    {
+      "subject": "ENG505",
+      "title": "Language Learning Theories",
+      "total": 160,
+      "marks_3": 80,
+      "marks_5": 80
+    },
+    {
+      "subject": "ENG506",
+      "title": "World Englishes",
+      "total": 180,
+      "marks_3": 90,
+      "marks_5": 90
+    },
+    {
+      "subject": "ENG507",
+      "title": "Phonetics and Phonology",
+      "total": 167,
+      "marks_3": 84,
+      "marks_5": 83
+    },
+    {
+      "subject": "ENG508",
+      "title": "Semantics and Pragmatics",
+      "total": 172,
+      "marks_3": 86,
+      "marks_5": 86
+    },
+    {
+      "subject": "ENG509",
+      "title": "Morphology and Syntax",
+      "total": 180,
+      "marks_3": 90,
+      "marks_5": 90
+    },
+    {
+      "subject": "ENG510",
+      "title": "Sociolinguistics",
+      "total": 160,
+      "marks_3": 80,
+      "marks_5": 80
+    },
+    {
+      "subject": "ENG511",
+      "title": "Introduction to Psycholinguistics",
+      "total": 180,
+      "marks_3": 90,
+      "marks_5": 90
+    },
+    {
+      "subject": "ENG512",
+      "title": "Bilingualism",
+      "total": 200,
+      "marks_3": 100,
+      "marks_5": 100
+    },
+    {
+      "subject": "ENG513",
+      "title": "Language Teaching Methods",
+      "total": 164,
+      "marks_3": 82,
+      "marks_5": 82
+    },
+    {
+      "subject": "ENG514",
+      "title": "Teaching Listening and Speaking Skills",
+      "total": 180,
+      "marks_3": 90,
+      "marks_5": 90
+    },
+    {
+      "subject": "ENG515",
+      "title": "Teaching of Reading and Writing Skills",
+      "total": 180,
+      "marks_3": 90,
+      "marks_5": 90
+    },
+    {
+      "subject": "ENG516",
+      "title": "Teaching of Business Communication",
+      "total": 202,
+      "marks_3": 115,
+      "marks_5": 87
+    },
+    {
+      "subject": "ENG517",
+      "title": "Computer Assisted Language Learning",
+      "total": 157,
+      "marks_3": 91,
+      "marks_5": 66
+    },
+    {
+      "subject": "ENG518",
+      "title": "Research Methodology",
+      "total": 136,
+      "marks_3": 75,
+      "marks_5": 61
+    },
+    {
+      "subject": "ENG519",
+      "title": "Curriculum Design",
+      "total": 164,
+      "marks_3": 93,
+      "marks_5": 71
+    },
+    {
+      "subject": "ENG520",
+      "title": "Testing and Evaluation",
+      "total": 168,
+      "marks_3": 96,
+      "marks_5": 72
+    },
+    {
+      "subject": "ENG521",
+      "title": "Language Classroom Management",
+      "total": 174,
+      "marks_3": 102,
+      "marks_5": 72
+    },
+    {
+      "subject": "ENG522",
+      "title": "Applied Linguistics",
+      "total": 103,
+      "marks_3": 56,
+      "marks_5": 47
+    },
+    {
+      "subject": "ENG523",
+      "title": "Discourse Analysis",
+      "total": 112,
+      "marks_3": 54,
+      "marks_5": 58
+    },
+    {
+      "subject": "ENG524",
+      "title": "Critical Discourse Analysis",
+      "total": 45,
+      "marks_3": 27,
+      "marks_5": 18
+    },
+    {
+      "subject": "ENG527",
+      "title": "Language and Gender",
+      "total": 223,
+      "marks_3": 133,
+      "marks_5": 90
+    },
+    {
+      "subject": "ENG529",
+      "title": "Technology in Language Teaching",
+      "total": 75,
+      "marks_3": 45,
+      "marks_5": 30
+    },
+    {
+      "subject": "ETH100",
+      "title": "Effective Citizenship",
+      "total": 70,
+      "marks_3": 42,
+      "marks_5": 28
+    },
+    {
+      "subject": "ETH202",
+      "title": "Ethics (for Non-Muslims)",
+      "total": 149,
+      "marks_3": 89,
+      "marks_5": 60
+    },
+    {
+      "subject": "FIN611",
+      "title": "Advanced Financial Accounting",
+      "total": 215,
+      "marks_3": 127,
+      "marks_5": 88
+    },
+    {
+      "subject": "FIN621",
+      "title": "Financial Statement Analysis",
+      "total": 215,
+      "marks_3": 127,
+      "marks_5": 88
+    },
+    {
+      "subject": "FIN622",
+      "title": "Corporate Finance",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "FIN623",
+      "title": "Taxation Management",
+      "total": 84,
+      "marks_3": 42,
+      "marks_5": 42
+    },
+    {
+      "subject": "FIN624",
+      "title": "Islamic Banking and Finance / Islamic Mode of Financing",
+      "total": 56,
+      "marks_3": 28,
+      "marks_5": 28
+    },
+    {
+      "subject": "FIN625",
+      "title": "Credit Analysis & Risk Management",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "FIN630",
+      "title": "Investment Analysis & Portfolio Management",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "FIN722",
+      "title": "Corporate Finance (Final Term Solved Papers / Mega Index)",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "GSC101",
+      "title": "General Science",
+      "total": 64,
+      "marks_3": 32,
+      "marks_5": 32
+    },
+    {
+      "subject": "GSC201",
+      "title": "Teaching of General Science",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "HRM613",
+      "title": "Performance Management",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "HRM617",
+      "title": "Training and Development",
+      "total": 72,
+      "marks_3": 36,
+      "marks_5": 36
+    },
+    {
+      "subject": "HRM624",
+      "title": "Conflict Management",
+      "total": 80,
+      "marks_3": 40,
+      "marks_5": 40
+    },
+    {
+      "subject": "HRM627",
+      "title": "Human Resource Development",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "ISL201",
+      "title": "Islamic Studies",
+      "total": 64,
+      "marks_3": 32,
+      "marks_5": 32
+    },
+    {
+      "subject": "ISL202",
+      "title": "Islamic Studies",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "IT430",
+      "title": "E-Commerce",
+      "total": 72,
+      "marks_3": 36,
+      "marks_5": 36
+    },
+    {
+      "subject": "IT601",
+      "title": "System and Network Administration",
+      "total": 72,
+      "marks_3": 36,
+      "marks_5": 36
+    },
+    {
+      "subject": "IT601P",
+      "title": "System and Network Administration (Practical)",
+      "total": 40,
+      "marks_3": 20,
+      "marks_5": 20
+    },
+    {
+      "subject": "IT602",
+      "title": "Information Technology Infrastructure",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "MB501",
+      "title": "Cell Biology",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "MB501T",
+      "title": "Cell Biology (Theory)",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "MB502",
+      "title": "Molecular Biology",
+      "total": 40,
+      "marks_3": 20,
+      "marks_5": 20
+    },
+    {
+      "subject": "MB504",
+      "title": "Methods in Molecular Biology",
+      "total": 32,
+      "marks_3": 16,
+      "marks_5": 16
+    },
+    {
+      "subject": "MB504T",
+      "title": "Methods in Molecular Biology (Theory)",
+      "total": 52,
+      "marks_3": 26,
+      "marks_5": 26
+    },
+    {
+      "subject": "MCD401",
+      "title": "Camera Basics, Principles and Practices",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "MCD403",
+      "title": "Music Production",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "MCD504",
+      "title": "Acting & Performance",
+      "total": 202,
+      "marks_3": 92,
+      "marks_5": 110
+    },
+    {
+      "subject": "MCM101",
+      "title": "Introduction to Mass Communication",
+      "total": 162,
+      "marks_3": 72,
+      "marks_5": 90
+    },
+    {
+      "subject": "MCM301",
+      "title": "Communication Skills",
+      "total": 149,
+      "marks_3": 69,
+      "marks_5": 80
+    },
+    {
+      "subject": "MCM304",
+      "title": "Mass Media in Pakistan",
+      "total": 162,
+      "marks_3": 72,
+      "marks_5": 90
+    },
+    {
+      "subject": "MCM310",
+      "title": "Journalistic Writing",
+      "total": 169,
+      "marks_3": 79,
+      "marks_5": 90
+    },
+    {
+      "subject": "MCM311",
+      "title": "Reporting and Sub-Editing",
+      "total": 154,
+      "marks_3": 64,
+      "marks_5": 90
+    },
+    {
+      "subject": "MCM401",
+      "title": "Fundamentals of Public Relations",
+      "total": 171,
+      "marks_3": 81,
+      "marks_5": 90
+    },
+    {
+      "subject": "MCM404",
+      "title": "Globalization of Media",
+      "total": 165,
+      "marks_3": 75,
+      "marks_5": 90
+    },
+    {
+      "subject": "MCM411",
+      "title": "Introduction to Broadcasting",
+      "total": 226,
+      "marks_3": 136,
+      "marks_5": 90
+    },
+    {
+      "subject": "MCM431",
+      "title": "Development Communication",
+      "total": 91,
+      "marks_3": 54,
+      "marks_5": 37
+    },
+    {
+      "subject": "MCM501",
+      "title": "Advertising for Print and Electronic Media",
+      "total": 229,
+      "marks_3": 138,
+      "marks_5": 91
+    },
+    {
+      "subject": "MCM511",
+      "title": "Theories of Communication",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "MCM516",
+      "title": "TV News Reporting and Production",
+      "total": 231,
+      "marks_3": 140,
+      "marks_5": 91
+    },
+    {
+      "subject": "MCM517",
+      "title": "Online Journalism",
+      "total": 88,
+      "marks_3": 54,
+      "marks_5": 34
+    },
+    {
+      "subject": "MCM520",
+      "title": "Contemporary Mass Media",
+      "total": 132,
+      "marks_3": 79,
+      "marks_5": 53
+    },
+    {
+      "subject": "MCM531",
+      "title": "Community Journalism",
+      "total": 79,
+      "marks_3": 48,
+      "marks_5": 31
+    },
+    {
+      "subject": "MCM601",
+      "title": "Media Management",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "MCM604",
+      "title": "International Communication",
+      "total": 180,
+      "marks_3": 90,
+      "marks_5": 90
+    },
+    {
+      "subject": "MCM610",
+      "title": "Media Ethics and Laws",
+      "total": 156,
+      "marks_3": 78,
+      "marks_5": 78
+    },
+    {
+      "subject": "MEDU402",
+      "title": "Curriculum Development (EDU402)",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "MGMT611",
+      "title": "Human Relations",
+      "total": 168,
+      "marks_3": 84,
+      "marks_5": 84
+    },
+    {
+      "subject": "MGMT615",
+      "title": "Transportation and Logistics Management",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "MGMT617",
+      "title": "Production Planning and Inventory Control",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "MGMT622",
+      "title": "Management Skills",
+      "total": 178,
+      "marks_3": 90,
+      "marks_5": 88
+    },
+    {
+      "subject": "MGMT623",
+      "title": "Leadership and Team Management",
+      "total": 224,
+      "marks_3": 134,
+      "marks_5": 90
+    },
+    {
+      "subject": "MGMT625",
+      "title": "Change Management",
+      "total": 220,
+      "marks_3": 132,
+      "marks_5": 88
+    },
+    {
+      "subject": "MGMT627",
+      "title": "Project Management",
+      "total": 224,
+      "marks_3": 134,
+      "marks_5": 90
+    },
+    {
+      "subject": "MGMT628",
+      "title": "Organizational Development",
+      "total": 145,
+      "marks_3": 87,
+      "marks_5": 58
+    },
+    {
+      "subject": "MGMT629",
+      "title": "Crisis Management",
+      "total": 55,
+      "marks_3": 33,
+      "marks_5": 22
+    },
+    {
+      "subject": "MGT101",
+      "title": "Financial Accounting",
+      "total": 90,
+      "marks_3": 54,
+      "marks_5": 36
+    },
+    {
+      "subject": "MGT111",
+      "title": "Introduction to Public Administration",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "MGT201",
+      "title": "Financial Management",
+      "total": 50,
+      "marks_3": 30,
+      "marks_5": 20
+    },
+    {
+      "subject": "MGT211",
+      "title": "Introduction to Business",
+      "total": 139,
+      "marks_3": 70,
+      "marks_5": 69
+    },
+    {
+      "subject": "MGT301",
+      "title": "Principles of Marketing",
+      "total": 156,
+      "marks_3": 78,
+      "marks_5": 78
+    },
+    {
+      "subject": "MGT401",
+      "title": "Financial Accounting II",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "MGT402",
+      "title": "Cost & Management Accounting",
+      "total": 223,
+      "marks_3": 134,
+      "marks_5": 89
+    },
+    {
+      "subject": "MGT404",
+      "title": "Managerial Accounting",
+      "total": 192,
+      "marks_3": 96,
+      "marks_5": 96
+    },
+    {
+      "subject": "MGT411",
+      "title": "Money & Banking",
+      "total": 221,
+      "marks_3": 133,
+      "marks_5": 88
+    },
+    {
+      "subject": "MGT501",
+      "title": "Human Resource Management",
+      "total": 223,
+      "marks_3": 133,
+      "marks_5": 90
+    },
+    {
+      "subject": "MGT502",
+      "title": "Organizational Behavior",
+      "total": 223,
+      "marks_3": 135,
+      "marks_5": 88
+    },
+    {
+      "subject": "MGT503",
+      "title": "Principles of Management",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "MGT504",
+      "title": "Organization Theory & Design",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "MGT510",
+      "title": "Total Quality Management",
+      "total": 225,
+      "marks_3": 135,
+      "marks_5": 90
+    },
+    {
+      "subject": "MGT520",
+      "title": "International Business",
+      "total": 215,
+      "marks_3": 128,
+      "marks_5": 87
+    },
+    {
+      "subject": "MGT522",
+      "title": "Introduction to Public Policy",
+      "total": 1110,
+      "marks_3": 666,
+      "marks_5": 444
+    },
+    {
+      "subject": "MGT601",
+      "title": "SME Management",
+      "total": 221,
+      "marks_3": 132,
+      "marks_5": 89
+    },
+    {
+      "subject": "MGT602",
+      "title": "Entrepreneurship",
+      "total": 223,
+      "marks_3": 133,
+      "marks_5": 90
+    },
+    {
+      "subject": "MGT603",
+      "title": "Strategic Management",
+      "total": 217,
+      "marks_3": 130,
+      "marks_5": 87
+    },
+    {
+      "subject": "MGT604",
+      "title": "Management of Financial Institutions",
+      "total": 171,
+      "marks_3": 90,
+      "marks_5": 81
+    },
+    {
+      "subject": "MGT610",
+      "title": "Business Ethics",
+      "total": 171,
+      "marks_3": 86,
+      "marks_5": 85
+    },
+    {
+      "subject": "MGT611",
+      "title": "Business and Labour Laws",
+      "total": 173,
+      "marks_3": 87,
+      "marks_5": 86
+    },
+    {
+      "subject": "MGT613",
+      "title": "Production and Operations Management",
+      "total": 175,
+      "marks_3": 90,
+      "marks_5": 85
+    },
+    {
+      "subject": "MGT621",
+      "title": "Administrative Law & Accountability",
+      "total": 177,
+      "marks_3": 87,
+      "marks_5": 90
+    },
+    {
+      "subject": "MGT625",
+      "title": "Change Management",
+      "total": 171,
+      "marks_3": 87,
+      "marks_5": 84
+    },
+    {
+      "subject": "MGT627",
+      "title": "Project Management",
+      "total": 168,
+      "marks_3": 90,
+      "marks_5": 78
+    },
+    {
+      "subject": "MGT705",
+      "title": "Advanced Cost and Management Accounting",
+      "total": 164,
+      "marks_3": 82,
+      "marks_5": 82
+    },
+    {
+      "subject": "MGT713",
+      "title": "Production and Operations Management",
+      "total": 54,
+      "marks_3": 27,
+      "marks_5": 27
+    },
+    {
+      "subject": "MGTE630",
+      "title": "Knowledge Management in Education",
+      "total": 72,
+      "marks_3": 36,
+      "marks_5": 36
+    },
+    {
+      "subject": "MIC501",
+      "title": "Microbiology (Practical)",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "MKT501",
+      "title": "Marketing Management",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "MKT530",
+      "title": "Consumer Behavior",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "MKT610",
+      "title": "Customer Relationship Management",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "MKT621",
+      "title": "Advertising and Promotion",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "MKT630",
+      "title": "International Marketing",
+      "total": 66,
+      "marks_3": 33,
+      "marks_5": 33
+    },
+    {
+      "subject": "MTH001",
+      "title": "Elementary Mathematics",
+      "total": 44,
+      "marks_3": 22,
+      "marks_5": 22
+    },
+    {
+      "subject": "MTH100",
+      "title": "General Mathematics",
+      "total": 56,
+      "marks_3": 28,
+      "marks_5": 28
+    },
+    {
+      "subject": "MTH101",
+      "title": "Calculus and Analytical Geometry",
+      "total": 179,
+      "marks_3": 89,
+      "marks_5": 90
+    },
+    {
+      "subject": "MTH102",
+      "title": "Basic Algebra and Trigonometry",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "MTH104",
+      "title": "Sets and Logic",
+      "total": 83,
+      "marks_3": 43,
+      "marks_5": 40
+    },
+    {
+      "subject": "MTH201",
+      "title": "Multivariable Calculus",
+      "total": 154,
+      "marks_3": 77,
+      "marks_5": 77
+    },
+    {
+      "subject": "MTH202",
+      "title": "Discrete Mathematics",
+      "total": 175,
+      "marks_3": 90,
+      "marks_5": 85
+    },
+    {
+      "subject": "MTH301",
+      "title": "Calculus II",
+      "total": 175,
+      "marks_3": 89,
+      "marks_5": 86
+    },
+    {
+      "subject": "MTH302",
+      "title": "Business Mathematics & Statistics",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "MTH304",
+      "title": "Statics",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "MTH401",
+      "title": "Differential Equations",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "MTH403",
+      "title": "Calculus and Analytical Geometry-II",
+      "total": 32,
+      "marks_3": 16,
+      "marks_5": 16
+    },
+    {
+      "subject": "MTH404",
+      "title": "Dynamics",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "MTH405",
+      "title": "Mathematical Methods",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "MTH501",
+      "title": "Linear Algebra",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "MTH5101",
+      "title": "Calculus I (Single-Variable Calculus)",
+      "total": 36,
+      "marks_3": 18,
+      "marks_5": 18
+    },
+    {
+      "subject": "MTH5102",
+      "title": "Calculus II (Calculus Volume 2)",
+      "total": 100,
+      "marks_3": 60,
+      "marks_5": 40
+    },
+    {
+      "subject": "MTH601",
+      "title": "Operations Research",
+      "total": 120,
+      "marks_3": 72,
+      "marks_5": 48
+    },
+    {
+      "subject": "MTH603",
+      "title": "Numerical Analysis",
+      "total": 100,
+      "marks_3": 60,
+      "marks_5": 40
+    },
+    {
+      "subject": "MTH621",
+      "title": "Real Analysis I",
+      "total": 120,
+      "marks_3": 72,
+      "marks_5": 48
+    },
+    {
+      "subject": "MTH622",
+      "title": "Vectors and Classical Mechanics",
+      "total": 514,
+      "marks_3": 257,
+      "marks_5": 257
+    },
+    {
+      "subject": "MTH623",
+      "title": "Tensor Analysis",
+      "total": 115,
+      "marks_3": 69,
+      "marks_5": 46
+    },
+    {
+      "subject": "MTH631",
+      "title": "Real Analysis II",
+      "total": 105,
+      "marks_3": 63,
+      "marks_5": 42
+    },
+    {
+      "subject": "MTH632",
+      "title": "Complex Analysis (Complex Variables and Applications)",
+      "total": 155,
+      "marks_3": 93,
+      "marks_5": 62
+    },
+    {
+      "subject": "MTH633",
+      "title": "Group Theory",
+      "total": 40,
+      "marks_3": 20,
+      "marks_5": 20
+    },
+    {
+      "subject": "MTH634",
+      "title": "Topology",
+      "total": 40,
+      "marks_3": 20,
+      "marks_5": 20
+    },
+    {
+      "subject": "MTH641",
+      "title": "Functional Analysis",
+      "total": 40,
+      "marks_3": 20,
+      "marks_5": 20
+    },
+    {
+      "subject": "MTH642",
+      "title": "Fluid Mechanics",
+      "total": 40,
+      "marks_3": 20,
+      "marks_5": 20
+    },
+    {
+      "subject": "MTH643",
+      "title": "Introduction to MATLAB",
+      "total": 40,
+      "marks_3": 20,
+      "marks_5": 20
+    },
+    {
+      "subject": "MTH644",
+      "title": "Measure Theory",
+      "total": 40,
+      "marks_3": 20,
+      "marks_5": 20
+    },
+    {
+      "subject": "MTH645",
+      "title": "Fuzzy Logic and Applications",
+      "total": 40,
+      "marks_3": 20,
+      "marks_5": 20
+    },
+    {
+      "subject": "MTH646",
+      "title": "Partial Differential Equations",
+      "total": 40,
+      "marks_3": 20,
+      "marks_5": 20
+    },
+    {
+      "subject": "MTH647",
+      "title": "Methods in Mathematical Physics",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "NTBT301",
+      "title": "Introduction to Biotechnology (BT301)",
+      "total": 40,
+      "marks_3": 20,
+      "marks_5": 20
+    },
+    {
+      "subject": "PAK301",
+      "title": "Pakistan Studies",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "PAK302",
+      "title": "Pakistan Studies",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "PAK522",
+      "title": "Ideology and Constitution of Pakistan",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "PHY101",
+      "title": "Physics",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "PHY301",
+      "title": "Circuit Theory",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "PSC201",
+      "title": "International Relations",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "PSC401",
+      "title": "Public International Law",
+      "total": 170,
+      "marks_3": 80,
+      "marks_5": 90
+    },
+    {
+      "subject": "PSY101",
+      "title": "Introduction to Psychology",
+      "total": 178,
+      "marks_3": 88,
+      "marks_5": 90
+    },
+    {
+      "subject": "PSY401",
+      "title": "Clinical Psychology",
+      "total": 165,
+      "marks_3": 75,
+      "marks_5": 90
+    },
+    {
+      "subject": "PSY402",
+      "title": "Experimental Psychology",
+      "total": 58,
+      "marks_3": 28,
+      "marks_5": 30
+    },
+    {
+      "subject": "PSY403",
+      "title": "Social Psychology",
+      "total": 36,
+      "marks_3": 18,
+      "marks_5": 18
+    },
+    {
+      "subject": "PSY404",
+      "title": "Abnormal Psychology",
+      "total": 178,
+      "marks_3": 88,
+      "marks_5": 90
+    },
+    {
+      "subject": "PSY405",
+      "title": "Personality Psychology",
+      "total": 168,
+      "marks_3": 78,
+      "marks_5": 90
+    },
+    {
+      "subject": "PSY406",
+      "title": "Educational Psychology",
+      "total": 176,
+      "marks_3": 86,
+      "marks_5": 90
+    },
+    {
+      "subject": "PSY407",
+      "title": "Sport Psychology",
+      "total": 214,
+      "marks_3": 125,
+      "marks_5": 89
+    },
+    {
+      "subject": "PSY408",
+      "title": "Health Psychology",
+      "total": 219,
+      "marks_3": 132,
+      "marks_5": 87
+    },
+    {
+      "subject": "PSY409",
+      "title": "Positive Psychology",
+      "total": 213,
+      "marks_3": 125,
+      "marks_5": 88
+    },
+    {
+      "subject": "PSY502",
+      "title": "History & Systems of Psychology",
+      "total": 109,
+      "marks_3": 65,
+      "marks_5": 44
+    },
+    {
+      "subject": "PSY504",
+      "title": "Cognitive Psychology",
+      "total": 196,
+      "marks_3": 111,
+      "marks_5": 85
+    },
+    {
+      "subject": "PSY505",
+      "title": "Developmental Psychology",
+      "total": 74,
+      "marks_3": 44,
+      "marks_5": 30
+    },
+    {
+      "subject": "PSY510",
+      "title": "Organizational Psychology",
+      "total": 221,
+      "marks_3": 134,
+      "marks_5": 87
+    },
+    {
+      "subject": "PSY511",
+      "title": "Environmental Psychology",
+      "total": 212,
+      "marks_3": 131,
+      "marks_5": 81
+    },
+    {
+      "subject": "PSY512",
+      "title": "Gender Issues in Psychology",
+      "total": 177,
+      "marks_3": 89,
+      "marks_5": 88
+    },
+    {
+      "subject": "PSY513",
+      "title": "Forensic Psychology",
+      "total": 177,
+      "marks_3": 87,
+      "marks_5": 90
+    },
+    {
+      "subject": "PSY515",
+      "title": "Cross-Cultural Psychology",
+      "total": 119,
+      "marks_3": 59,
+      "marks_5": 60
+    },
+    {
+      "subject": "PSY516",
+      "title": "Statistics in Psychology",
+      "total": 179,
+      "marks_3": 90,
+      "marks_5": 89
+    },
+    {
+      "subject": "PSY610",
+      "title": "Neurological Bases of Behavior",
+      "total": 156,
+      "marks_3": 71,
+      "marks_5": 85
+    },
+    {
+      "subject": "PSY611",
+      "title": "Ethical Issues in Psychology",
+      "total": 131,
+      "marks_3": 65,
+      "marks_5": 66
+    },
+    {
+      "subject": "PSY631",
+      "title": "Psychological Testing & Measurements",
+      "total": 175,
+      "marks_3": 85,
+      "marks_5": 90
+    },
+    {
+      "subject": "PSY632",
+      "title": "Theory and Practice of Counseling",
+      "total": 172,
+      "marks_3": 82,
+      "marks_5": 90
+    },
+    {
+      "subject": "PSYCH406",
+      "title": "Educational Psychology",
+      "total": 180,
+      "marks_3": 90,
+      "marks_5": 90
+    },
+    {
+      "subject": "PSYP402",
+      "title": "Experimental Psychology",
+      "total": 120,
+      "marks_3": 60,
+      "marks_5": 60
+    },
+    {
+      "subject": "PSYP610",
+      "title": "Neurological Bases of Behavior",
+      "total": 180,
+      "marks_3": 90,
+      "marks_5": 90
+    },
+    {
+      "subject": "PSYP631",
+      "title": "Psychological Testing and Measurements",
+      "total": 173,
+      "marks_3": 89,
+      "marks_5": 84
+    },
+    {
+      "subject": "SE601",
+      "title": "Software Construction and Development (Practical)",
+      "total": 64,
+      "marks_3": 32,
+      "marks_5": 32
+    },
+    {
+      "subject": "SE602",
+      "title": "Software Re-engineering",
+      "total": 60,
+      "marks_3": 30,
+      "marks_5": 30
+    },
+    {
+      "subject": "SOC101",
+      "title": "Introduction to Sociology",
+      "total": 178,
+      "marks_3": 90,
+      "marks_5": 88
+    },
+    {
+      "subject": "SOC201",
+      "title": "Social Statistics",
+      "total": 180,
+      "marks_3": 90,
+      "marks_5": 90
+    },
+    {
+      "subject": "SOC301",
+      "title": "Introduction to Social Work",
+      "total": 90,
+      "marks_3": 45,
+      "marks_5": 45
+    },
+    {
+      "subject": "SOC401",
+      "title": "Cultural Anthropology",
+      "total": 84,
+      "marks_3": 42,
+      "marks_5": 42
+    },
+    {
+      "subject": "SOC402",
+      "title": "Sociological Perspectives",
+      "total": 90,
+      "marks_3": 45,
+      "marks_5": 45
+    },
+    {
+      "subject": "SOC403",
+      "title": "Gender Studies",
+      "total": 78,
+      "marks_3": 39,
+      "marks_5": 39
+    },
+    {
+      "subject": "SOC404",
+      "title": "Pakistani Society and Culture",
+      "total": 78,
+      "marks_3": 39,
+      "marks_5": 39
+    },
+    {
+      "subject": "SOC602",
+      "title": "Sociology of Education",
+      "total": 66,
+      "marks_3": 33,
+      "marks_5": 33
+    },
+    {
+      "subject": "SOC609",
+      "title": "Qualitative Research Methods",
+      "total": 72,
+      "marks_3": 36,
+      "marks_5": 36
+    },
+    {
+      "subject": "SOC615",
+      "title": "Environmental Sociology",
+      "total": 90,
+      "marks_3": 45,
+      "marks_5": 45
+    },
+    {
+      "subject": "STA100",
+      "title": "General Mathematics and Biostatistics",
+      "total": 56,
+      "marks_3": 28,
+      "marks_5": 28
+    },
+    {
+      "subject": "STA301",
+      "title": "Statistics and Probability",
+      "total": 56,
+      "marks_3": 28,
+      "marks_5": 28
+    },
+    {
+      "subject": "STA304",
+      "title": "Applied Statistics",
+      "total": 36,
+      "marks_3": 18,
+      "marks_5": 18
+    },
+    {
+      "subject": "STA404",
+      "title": "Regression and Correlation Analysis",
+      "total": 28,
+      "marks_3": 14,
+      "marks_5": 14
+    },
+    {
+      "subject": "STA406",
+      "title": "Statistical Inference",
+      "total": 36,
+      "marks_3": 18,
+      "marks_5": 18
+    },
+    {
+      "subject": "STA408",
+      "title": "Design and Analysis of Experiments",
+      "total": 28,
+      "marks_3": 14,
+      "marks_5": 14
+    },
+    {
+      "subject": "STA621",
+      "title": "Time Series Analysis",
+      "total": 44,
+      "marks_3": 22,
+      "marks_5": 22
+    },
+    {
+      "subject": "STA630",
+      "title": "Research Methods",
+      "total": 44,
+      "marks_3": 22,
+      "marks_5": 22
+    },
+    {
+      "subject": "STA632",
+      "title": "Sampling Techniques",
+      "total": 40,
+      "marks_3": 20,
+      "marks_5": 20
+    },
+    {
+      "subject": "STA641",
+      "title": "Statistical Packages and Their Applications",
+      "total": 40,
+      "marks_3": 20,
+      "marks_5": 20
+    },
+    {
+      "subject": "STA642",
+      "title": "Probability Distributions",
+      "total": 40,
+      "marks_3": 20,
+      "marks_5": 20
+    },
+    {
+      "subject": "STAT404",
+      "title": "Regression and Correlation Analysis",
+      "total": 36,
+      "marks_3": 18,
+      "marks_5": 18
+    },
+    {
+      "subject": "STAT730",
+      "title": "Research Methods and Data Analysis",
+      "total": 40,
+      "marks_3": 20,
+      "marks_5": 20
+    },
+    {
+      "subject": "URD101",
+      "title": "Urdu",
+      "total": 40,
+      "marks_3": 20,
+      "marks_5": 20
+    },
+    {
+      "subject": "URDU101",
+      "title": "Urdu",
+      "total": 40,
+      "marks_3": 20,
+      "marks_5": 20
+    },
+    {
+      "subject": "ZOO101",
+      "title": "Biological Techniques",
+      "total": 44,
+      "marks_3": 22,
+      "marks_5": 22
+    },
+    {
+      "subject": "ZOO102",
+      "title": "Principles of Animal Life-I",
+      "total": 112,
+      "marks_3": 56,
+      "marks_5": 56
+    },
+    {
+      "subject": "ZOO103",
+      "title": "Principles of Systematics",
+      "total": 72,
+      "marks_3": 36,
+      "marks_5": 36
+    },
+    {
+      "subject": "ZOO201",
+      "title": "Animal Diversity: Invertebrates",
+      "total": 112,
+      "marks_3": 56,
+      "marks_5": 56
+    },
+    {
+      "subject": "ZOO202",
+      "title": "Animal Diversity: Chordates",
+      "total": 96,
+      "marks_3": 48,
+      "marks_5": 48
+    },
+    {
+      "subject": "ZOO203",
+      "title": "Principles of Animal Life-II",
+      "total": 128,
+      "marks_3": 64,
+      "marks_5": 64
+    },
+    {
+      "subject": "ZOO301",
+      "title": "Animal Form & Function-I",
+      "total": 112,
+      "marks_3": 56,
+      "marks_5": 56
+    },
+    {
+      "subject": "ZOO302",
+      "title": "Animal Form & Function-II",
+      "total": 104,
+      "marks_3": 52,
+      "marks_5": 52
+    },
+    {
+      "subject": "ZOO307",
+      "title": "Environmental Biology",
+      "total": 96,
+      "marks_3": 48,
+      "marks_5": 48
+    },
+    {
+      "subject": "ZOO403",
+      "title": "Animal Behavior",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "ZOO404",
+      "title": "Animal Physiology",
+      "total": 56,
+      "marks_3": 28,
+      "marks_5": 28
+    },
+    {
+      "subject": "ZOO405",
+      "title": "Ecology",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "ZOO501",
+      "title": "Developmental Biology",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "ZOO501P",
+      "title": "Developmental Biology (Practical/Official Handout)",
+      "total": 44,
+      "marks_3": 22,
+      "marks_5": 22
+    },
+    {
+      "subject": "ZOO501T",
+      "title": "Developmental Biology (Theory)",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "ZOO502",
+      "title": "Animal Physiology and Behavior",
+      "total": 76,
+      "marks_3": 38,
+      "marks_5": 38
+    },
+    {
+      "subject": "ZOO503",
+      "title": "Zoogeography and Paleontology",
+      "total": 56,
+      "marks_3": 28,
+      "marks_5": 28
+    },
+    {
+      "subject": "ZOO504",
+      "title": "Wildlife",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "ZOO505",
+      "title": "Cell and Molecular Biology",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "ZOO506",
+      "title": "Applied Entomology and Pest Management",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "ZOO507",
+      "title": "Principles of Animal Ecology",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "ZOO509",
+      "title": "Applied Ecology (Mega-Index Detailed)",
+      "total": 32,
+      "marks_3": 16,
+      "marks_5": 16
+    },
+    {
+      "subject": "ZOO510",
+      "title": "Economic Zoology",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "ZOO511",
+      "title": "Principles of Systematics (Practical)",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "ZOO511T",
+      "title": "Principles of Systematics",
+      "total": 48,
+      "marks_3": 24,
+      "marks_5": 24
+    },
+    {
+      "subject": "ZOO512",
+      "title": "Animal Diversity: Invertebrates and Wildlife Nutrition",
+      "total": 50,
+      "marks_3": 30,
+      "marks_5": 20
+    },
+    {
+      "subject": "ZOO513",
+      "title": "Animal Diversity: Chordates",
+      "total": 60,
+      "marks_3": 36,
+      "marks_5": 24
+    },
+    {
+      "subject": "ZOO514",
+      "title": "Practical Zoology — Biomolecules, Tissues and Animal Species",
+      "total": 30,
+      "marks_3": 18,
+      "marks_5": 12
+    },
+    {
+      "subject": "ZOO515",
+      "title": "Biological Techniques",
+      "total": 70,
+      "marks_3": 42,
+      "marks_5": 28
+    },
+    {
+      "subject": "ZOO516",
+      "title": "Animal Form and Function-I (Practical)",
+      "total": 40,
+      "marks_3": 24,
+      "marks_5": 16
+    },
+    {
+      "subject": "ZOO517",
+      "title": "Animal Form and Function-II",
+      "total": 70,
+      "marks_3": 42,
+      "marks_5": 28
+    },
+    {
+      "subject": "ZOO518",
+      "title": "Applied Entomology and Pest Management",
+      "total": 60,
+      "marks_3": 36,
+      "marks_5": 24
+    },
+    {
+      "subject": "ZOO518T",
+      "title": "Applied Entomology and Pest Management (Theory)",
+      "total": 60,
+      "marks_3": 36,
+      "marks_5": 24
+    },
+    {
+      "subject": "ZOO519",
+      "title": "Animal Physiology",
+      "total": 512,
+      "marks_3": 256,
+      "marks_5": 256
+    },
+    {
+      "subject": "ZOO603",
+      "title": "Principles of Fish Biology",
+      "total": 280,
+      "marks_3": 140,
+      "marks_5": 140
+    }
+  ]
+}
