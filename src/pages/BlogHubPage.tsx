@@ -42,6 +42,10 @@ export const BlogHubPage: React.FC<BlogHubPageProps> = ({ onOpenPost }) => {
         se apni applications plan karen.
       </p>
 
+      <p className="mt-4 text-base leading-8 text-slate-600 dark:text-slate-300">
+        Detailed studies alag section mein hain:{' '}
+        <a href="/research/" className="font-bold text-[#1D4ED8] underline decoration-2 underline-offset-2 hover:text-[#1E40AF] dark:text-blue-300">MIHORA Research — independent papers</a>.
+      </p>
       <ul className="mt-10 divide-y divide-[#E5E0D5] dark:divide-white/10">
         {BLOG_POSTS.map((post) => (
           <li key={post.slug} className="py-7 first:pt-0">

@@ -57,6 +57,9 @@ const BlogHubPage = lazy(() => import('./pages/BlogHubPage').then((m) => ({ defa
 const VuToolkitBlogPage = lazy(() => import('./pages/VuToolkitBlogPage').then((m) => ({ default: m.VuToolkitBlogPage })));
 const ScholarshipsBlogPage = lazy(() => import('./pages/ScholarshipsBlogPage').then((m) => ({ default: m.ScholarshipsBlogPage })));
 const TurkiyeBlogPage = lazy(() => import('./pages/TurkiyeBlogPage').then((m) => ({ default: m.TurkiyeBlogPage })));
+const ResearchHubPage = lazy(() => import('./pages/ResearchPages').then((m) => ({ default: m.ResearchHubPage })));
+const ResearchPaperPage = lazy(() => import('./pages/ResearchPages').then((m) => ({ default: m.ResearchPaperPage })));
+import { RESEARCH_PAPERS } from './data/researchPapers';
 const AssignmentStudioPage = lazy(() => import('./pages/AssignmentStudioPage').then((m) => ({ default: m.AssignmentStudioPage })));
 const PastPapersPage = lazy(() => import('./pages/PastPapersPage').then((m) => ({ default: m.PastPapersPage })));
 const StudentOffersPage = lazy(() => import('./pages/StudentOffersPage').then((m) => ({ default: m.StudentOffersPage })));
@@ -165,6 +168,9 @@ export type AppPage =
   | 'blog-vu-toolkit'
   | 'blog-scholarships'
   | 'blog-turkiye'
+  | 'research'
+  | 'research-paper-1'
+  | 'research-paper-2'
   | 'assignment-studio'
   | 'past-papers'
   | 'student-offers'
@@ -207,6 +213,9 @@ const pagePathMap: Record<AppPage, string> = {
   'blog-vu-toolkit': '/blog/is-vu-toolkit-safe-legal-ethical/',
   'blog-scholarships': '/blog/fully-funded-scholarships-2027-january-february-deadlines/',
   'blog-turkiye': '/blog/turkiye-burslari-2027-complete-guide/',
+  research: '/research/',
+  'research-paper-1': '/research/measuring-before-claiming-open-practice-bank/',
+  'research-paper-2': '/research/third-party-software-assessment-controls-case-study/',
   // Fallback only — studio navigation always passes /assignments/<slug>.
   'assignment-studio': '/assignments/',
   'past-papers': '/past-papers',
@@ -259,6 +268,9 @@ function getPageFromPath(): AppPage {
   if (pathname === '/blog/is-vu-toolkit-safe-legal-ethical') return 'blog-vu-toolkit';
   if (pathname === '/blog/fully-funded-scholarships-2027-january-february-deadlines') return 'blog-scholarships';
   if (pathname === '/blog/turkiye-burslari-2027-complete-guide') return 'blog-turkiye';
+  if (pathname === '/research') return 'research';
+  if (pathname === '/research/measuring-before-claiming-open-practice-bank') return 'research-paper-1';
+  if (pathname === '/research/third-party-software-assessment-controls-case-study') return 'research-paper-2';
   if (pathname === '/assignments') return 'assignments';
   // Blog/guide article inside /assignments/ — must win over the studio
   // slug check below (it is not a studio slug).
@@ -1685,6 +1697,12 @@ export default function App() {
       };
     }
 
+    if (currentPage === 'research') {
+      return { items: [homeCrumb, { label: 'Research' }], actionLabel: 'Blog', actionHref: '/blog/', onAction: () => handleNavigate('blog') };
+    }
+    if (currentPage === 'research-paper-1' || currentPage === 'research-paper-2') {
+      return { items: [homeCrumb, { label: 'Research', href: '/research/', onClick: () => handleNavigate('research') }, { label: currentPage === 'research-paper-1' ? 'Measuring Before Claiming' : 'Assessment Controls Case Study' }], actionLabel: 'All Research', actionHref: '/research/', onAction: () => handleNavigate('research') };
+    }
     if (currentPage === 'assignment-studio' && selectedAssignmentSlug) {
       const studio = getAssignmentStudio(selectedAssignmentSlug);
       return {
@@ -3123,6 +3141,16 @@ export default function App() {
           <TurkiyeBlogPage onNavigateBlog={() => handleNavigate('blog')} />
         )}
 
+        {currentPage === 'research' && (
+          <ResearchHubPage onOpenPaper={(slug) => handleNavigate(slug === RESEARCH_PAPERS[0].slug ? 'research-paper-1' : 'research-paper-2')} />
+        )}
+        {currentPage === 'research-paper-1' && (
+          <ResearchPaperPage paper={RESEARCH_PAPERS[0]} onNavigateResearch={() => handleNavigate('research')} />
+        )}
+        {currentPage === 'research-paper-2' && (
+          <ResearchPaperPage paper={RESEARCH_PAPERS[1]} onNavigateResearch={() => handleNavigate('research')} />
+        )}
+
         {/* Page: Assignment Studio (/assignments/<slug>) */}
         {currentPage === 'assignment-studio' && selectedAssignmentSlug && (
           <AssignmentStudioPage
@@ -3555,6 +3583,11 @@ export default function App() {
                       className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors"
                     >
                       VU Blog — Assignment Guides
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/research/" onClick={(e) => { e.preventDefault(); handleNavigate('research'); }} className="inline-flex items-center min-h-[44px] py-1.5 hover:text-white transition-colors">
+                      Research — Independent MIHORA Studies
                     </a>
                   </li>
                   <li>

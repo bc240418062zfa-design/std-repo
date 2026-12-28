@@ -9,6 +9,8 @@ export type MarkdownBlock =
   | { type: 'image'; alt: string; src: string }
   | { type: 'paragraph'; text: string }
   | { type: 'list'; items: string[] }
+  | { type: 'ordered-list'; items: string[] }
+  | { type: 'blockquote'; text: string }
   | { type: 'table'; header: string[]; rows: string[][] };
 
 export type InlineToken =
@@ -66,6 +68,18 @@ export function parseMarkdownBlocks(markdown: string): MarkdownBlock[] {
       blocks.push({ type: 'table', header, rows });
       continue;
     }
+    if (/^>\s?/.test(line)) {
+      const quote: string[] = [];
+      while (i < lines.length && /^>\s?/.test(lines[i])) { quote.push(lines[i].replace(/^>\s?/, '').trim()); i += 1; }
+      blocks.push({ type: 'blockquote', text: quote.join(' ') });
+      continue;
+    }
+    if (/^\d+\.\s+/.test(line)) {
+      const items: string[] = [];
+      while (i < lines.length && /^\d+\.\s+/.test(lines[i])) { items.push(lines[i].replace(/^\d+\.\s+/, '').trim()); i += 1; }
+      blocks.push({ type: 'ordered-list', items });
+      continue;
+    }
     if (/^-\s+/.test(line)) {
       const items: string[] = [];
       while (i < lines.length && /^-\s+/.test(lines[i])) {
@@ -83,6 +97,8 @@ export function parseMarkdownBlocks(markdown: string): MarkdownBlock[] {
       !/^(#{1,3})\s+/.test(lines[i]) &&
       !/^!\[[^\]]*\]\(\/[^)\s]+\)$/.test(lines[i].trim()) &&
       !/^-\s+/.test(lines[i]) &&
+      !/^\d+\.\s+/.test(lines[i]) &&
+      !/^>\s?/.test(lines[i]) &&
       !lines[i].trimStart().startsWith('|')
     ) {
       para.push(lines[i].trim());
