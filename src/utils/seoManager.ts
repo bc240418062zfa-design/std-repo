@@ -8,6 +8,8 @@ import { ASSIGNMENT_STUDIOS, ASSIGNMENTS_HUB_SEO, assignmentStudioSeo, getAssign
 import { ASSIGNMENT_2_GUIDE, buildAssignment2GuideArticleJsonLd, buildAssignment2GuideFaqJsonLd } from '../data/assignment2Guide';
 import { BLOG_SEO, buildBlogItemListJsonLd, buildBlogJsonLd } from '../data/blog';
 import { VU_TOOLKIT_BLOG, buildVuToolkitBlogArticleJsonLd, buildVuToolkitBlogFaqJsonLd } from '../data/vuToolkitBlog';
+import { SCHOLARSHIPS_BLOG, buildScholarshipsBlogArticleJsonLd, buildScholarshipsBlogFaqJsonLd } from '../data/scholarshipsBlog';
+import { TURKIYE_BLOG, buildTurkiyeBlogArticleJsonLd, buildTurkiyeBlogFaqJsonLd } from '../data/turkiyeBlog';
 import { UNIQUE_RESOURCES_FALLBACK, UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK, UNIQUE_FILES_BY_COURSE, UNIQUE_TYPE_COUNTS_BY_COURSE } from './libraryStats';
 import { buildCourseKeywords, buildCoursePageDescription, buildCoursePageTitle } from './courseSeo';
 import {
@@ -455,6 +457,26 @@ export function syncRouteSeo({
       { name: 'Is VU Toolkit Safe, Legal and Ethical?', item: `${BASE_URL}${canonicalPath}` }
     );
     graphNodes.push(buildVuToolkitBlogArticleJsonLd(), buildVuToolkitBlogFaqJsonLd());
+  } else if (page === 'blog-scholarships') {
+    title = SCHOLARSHIPS_BLOG.title;
+    desc = SCHOLARSHIPS_BLOG.description;
+    keywords = SCHOLARSHIPS_BLOG.keywords;
+    canonicalPath = SCHOLARSHIPS_BLOG.canonicalPath;
+    breadcrumbs.push(
+      { name: 'Blog', item: `${BASE_URL}/blog/` },
+      { name: 'Fully Funded Scholarships 2027', item: `${BASE_URL}${canonicalPath}` }
+    );
+    graphNodes.push(buildScholarshipsBlogArticleJsonLd(), buildScholarshipsBlogFaqJsonLd());
+  } else if (page === 'blog-turkiye') {
+    title = TURKIYE_BLOG.title;
+    desc = TURKIYE_BLOG.description;
+    keywords = TURKIYE_BLOG.keywords;
+    canonicalPath = TURKIYE_BLOG.canonicalPath;
+    breadcrumbs.push(
+      { name: 'Blog', item: `${BASE_URL}/blog/` },
+      { name: 'Türkiye Bursları 2027 Guide', item: `${BASE_URL}${canonicalPath}` }
+    );
+    graphNodes.push(buildTurkiyeBlogArticleJsonLd(), buildTurkiyeBlogFaqJsonLd());
   } else if (page === 'assignment-guide') {
     title = 'VU Assignment Guide 2026 – Turnitin, Grace Period & Formatting';
     desc = 'VU assignment guide 2026: Turnitin similarity under 19%, the 24-hour grace period, MathType equation formatting, allowed file formats and GDB word limits.';
