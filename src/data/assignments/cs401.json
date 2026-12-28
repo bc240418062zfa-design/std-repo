@@ -1,0 +1,126 @@
+{
+  "code": "CS401",
+  "fullName": "Computer Architecture and Assembly Language Programming",
+  "assignmentNo": 2,
+  "semester": "Fall 2026",
+  "marks": 20,
+  "dueDate": "28 Dec 2026",
+  "route": "/assignments/cs401-assignment-2-fall-2026/",
+  "subtitle": "Fill in the blanks: compare storedCode with enteredCode using repe cmpsb — segment registers, SI/DI pointers and the result flag",
+  "sampleNotice": "Fill in the blanks only. The assignment file asks for the missing parts of the given assembly program — submit only the 10 answers, in order, with your own name and student ID. Do not add explanations, extra code or notes; identical submissions can receive zero marks.",
+  "questionSections": [
+    {
+      "title": "Question Statement",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "CS401 Computer Architecture and Assembly Language Programming — Assignment No. 2 (Fall 2026), 20 marks, due 28 Dec 2026. The assignment gives an assembly-language program skeleton that compares a stored code (storedCode) with a code entered by the user (enteredCode), byte by byte, and records the outcome in result. Ten blanks are left in the program. Fill in each blank with the correct instruction or operand so the comparison works: set up the segment registers, point SI at the stored code and DI at the entered code, load the comparison count, clear the direction flag, repeat the byte comparison while the bytes are equal, jump to comparison_done when a mismatch is found, and set result when the codes match."
+        },
+        {
+          "type": "code",
+          "language": "asm",
+          "text": "1.  push ds\n2.  pop es\n3.  mov si, ____________\n4.  mov di, ____________\n5.  mov cx, ____________\n6.  cld\n7-8. ____________ ____________\n9.  ____________ comparison_done\n10. mov byte ____________, 1"
+        },
+        {
+          "type": "para",
+          "text": "Instruction from the assignment file: fill in the blanks only. Where the question already prints part of an instruction, do not repeat the printed fragment in your submission — write only the 10 answers, in order."
+        }
+      ]
+    },
+    {
+      "title": "How the Comparison Works",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "push ds / pop es copies the data segment into ES, because string instructions read the destination through ES:DI while the source is read through DS:SI.",
+            "SI points to storedCode and DI points to enteredCode, the two strings being compared.",
+            "CX holds 5, the number of bytes (characters) to compare, and cld clears the direction flag so SI and DI move forward.",
+            "repe cmpsb compares byte by byte, repeating while the bytes are equal and CX has not reached zero.",
+            "jne comparison_done leaves the match path as soon as a byte differs; if all 5 bytes match, mov byte [result], 1 records the successful match."
+          ]
+        }
+      ]
+    }
+  ],
+  "solutionSections": [
+    {
+      "title": "Answers — Fill in the Blanks (in order)",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "push ds",
+            "pop es",
+            "mov si, storedCode",
+            "mov di, enteredCode",
+            "mov cx, 5",
+            "cld",
+            "repe",
+            "cmpsb",
+            "jne comparison_done",
+            "mov byte [result], 1"
+          ]
+        }
+      ]
+    }
+  ],
+  "keyAnswers": {
+    "answers": [
+      "push ds",
+      "pop es",
+      "mov si, storedCode",
+      "mov di, enteredCode",
+      "mov cx, 5",
+      "cld",
+      "repe",
+      "cmpsb",
+      "jne comparison_done",
+      "mov byte [result], 1"
+    ],
+    "blankPortions": [
+      "storedCode",
+      "enteredCode",
+      "5",
+      "repe",
+      "cmpsb",
+      "jne",
+      "[result]"
+    ]
+  },
+  "checklist": [
+    "Replace the name and student ID placeholders with your own details.",
+    "Submit only the 10 answers, in order — fill in the blanks only, no explanations or extra code.",
+    "Check the blank portions: storedCode, enteredCode, 5, repe, cmpsb, jne, [result].",
+    "Do not repeat fragments already printed in the question.",
+    "Submit before 28 Dec 2026."
+  ],
+  "variants": [
+    "Navy Classic",
+    "Slate Formal",
+    "Teal Modern",
+    "Maroon Academic",
+    "Forest Clean",
+    "Indigo Banner",
+    "Charcoal Minimal",
+    "Burgundy Serif",
+    "Ocean Light",
+    "Plum Elegant",
+    "Graphite Plain",
+    "Royal Blue",
+    "Emerald Fresh",
+    "Crimson Formal",
+    "Midnight Calm"
+  ],
+  "interactive": {
+    "type": "guidance-checklist",
+    "items": [
+      "ES set from DS (push ds, pop es)",
+      "SI = storedCode and DI = enteredCode",
+      "CX = 5 and direction flag cleared (cld)",
+      "repe cmpsb compares all 5 bytes",
+      "jne comparison_done on mismatch; [result] set to 1 on match"
+    ]
+  }
+}

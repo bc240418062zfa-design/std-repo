@@ -3171,7 +3171,7 @@ export const UNIQUE_TYPE_COUNTS_BY_COURSE: Record<string, Record<string, number>
 // Course universe (src/data/courses.json) + honest per-feature coverage.
 export const COURSE_COUNT = 455;
 export const COURSES_WITH_UNIQUE_FILES = 411;
-export const ASSIGNMENT_STUDIO_COUNT = 23;
+export const ASSIGNMENT_STUDIO_COUNT = 24;
 export const STUDENT_OFFER_COUNT = 589;
 export const STUDENT_OFFER_CATEGORY_COUNT = 15;
 export const PREP_MIDTERM_MCQ_QUESTIONS = 107918;

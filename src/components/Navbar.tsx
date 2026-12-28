@@ -225,6 +225,16 @@ export const Navbar: React.FC<NavbarProps> = ({
       desc: 'Subject guides for midterm and finalterm'
     },
     {
+      // Static plain-HTML pages (scripts/subjective-bank-routes.ts):
+      // plain full-load link, never SPA-intercepted.
+      id: 'subjective-bank',
+      href: '/subjective-bank/',
+      external: true,
+      icon: <FileText className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />,
+      title: 'Subjective Bank',
+      desc: '48,724 solved 3 & 5-mark questions, 435 subjects'
+    },
+    {
       id: 'subjective',
       href: '/subjective/',
       icon: <FileText className="w-4 h-4 text-slate-700 shrink-0 mt-0.5" />,
@@ -388,7 +398,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       transition={{ delay: idx * 0.025 }}
                       whileHover={{ x: 3 }}
                       href={item.href}
-                      onClick={(e) => handleNavClick(item.id, e)}
+                      onClick={(e) => { if ((item as { external?: boolean }).external) { setToolsDropdownOpen(false); return; } handleNavClick(item.id, e); }}
                       aria-current={
                         currentPage === item.id ||
                         (item.id === 'assignments' && currentPage === 'assignment-studio')
@@ -817,6 +827,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                     </span>
                     <span className="text-xs font-mono text-slate-500 tabular-nums">
                       {TOTAL_SUB_QS} Qs
+                    </span>
+                  </a>
+
+                  <a
+                    href="/subjective-bank/"
+                    className="w-full min-h-[44px] px-3 py-2.5 rounded-lg text-sm font-medium flex items-center justify-between transition-colors text-slate-700 hover:bg-slate-50"
+                  >
+                    <span className="flex items-center gap-3">
+                      <FileText className="w-4 h-4 text-amber-700" />
+                      <span>Subjective Bank</span>
+                    </span>
+                    <span className="text-xs font-mono text-slate-500 tabular-nums">
+                      48,724 Qs
                     </span>
                   </a>
 

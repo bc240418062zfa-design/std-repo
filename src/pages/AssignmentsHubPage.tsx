@@ -206,7 +206,7 @@ export const AssignmentsHubPage: React.FC<AssignmentsHubPageProps> = ({ onOpenAs
             VU Assignment 2 Fall 2026 Current Solution Guide
           </span>
           <span className="mt-1 block text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            All 23 subjects by deadline (28–31 Dec 2026) — kaun sa studio kab due hai, aur
+            All 24 subjects by deadline (28–31 Dec 2026) — kaun sa studio kab due hai, aur
             Assignment 2 solution ka sahi approach, ek hi guide mein.
           </span>
         </span>

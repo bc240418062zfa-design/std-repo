@@ -56,7 +56,7 @@ export const Assignment2GuidePage: React.FC<Assignment2GuidePageProps> = ({
             Deadlines: 28–31 December 2026
           </span>
           <span aria-hidden="true">·</span>
-          <span>23 subjects</span>
+          <span>24 subjects</span>
           <span aria-hidden="true">·</span>
           <span>MIHORA VU Study</span>
         </p>
