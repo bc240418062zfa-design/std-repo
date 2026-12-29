@@ -57,6 +57,7 @@ const BlogHubPage = lazy(() => import('./pages/BlogHubPage').then((m) => ({ defa
 const VuToolkitBlogPage = lazy(() => import('./pages/VuToolkitBlogPage').then((m) => ({ default: m.VuToolkitBlogPage })));
 const ScholarshipsBlogPage = lazy(() => import('./pages/ScholarshipsBlogPage').then((m) => ({ default: m.ScholarshipsBlogPage })));
 const TurkiyeBlogPage = lazy(() => import('./pages/TurkiyeBlogPage').then((m) => ({ default: m.TurkiyeBlogPage })));
+const ErasmusBlogPage = lazy(() => import('./pages/ErasmusBlogPage').then((m) => ({ default: m.ErasmusBlogPage })));
 const ResearchHubPage = lazy(() => import('./pages/ResearchPages').then((m) => ({ default: m.ResearchHubPage })));
 const ResearchPaperPage = lazy(() => import('./pages/ResearchPages').then((m) => ({ default: m.ResearchPaperPage })));
 import { RESEARCH_PAPERS } from './data/researchPapers';
@@ -168,6 +169,7 @@ export type AppPage =
   | 'blog-vu-toolkit'
   | 'blog-scholarships'
   | 'blog-turkiye'
+  | 'blog-erasmus'
   | 'research'
   | 'research-paper-1'
   | 'research-paper-2'
@@ -213,6 +215,7 @@ const pagePathMap: Record<AppPage, string> = {
   'blog-vu-toolkit': '/blog/is-vu-toolkit-safe-legal-ethical/',
   'blog-scholarships': '/blog/fully-funded-scholarships-2027-january-february-deadlines/',
   'blog-turkiye': '/blog/turkiye-burslari-2027-complete-guide/',
+  'blog-erasmus': '/blog/erasmus-mundus-joint-masters-2027-complete-guide/',
   research: '/research/',
   'research-paper-1': '/research/measuring-before-claiming-open-practice-bank/',
   'research-paper-2': '/research/third-party-software-assessment-controls-case-study/',
@@ -268,6 +271,7 @@ function getPageFromPath(): AppPage {
   if (pathname === '/blog/is-vu-toolkit-safe-legal-ethical') return 'blog-vu-toolkit';
   if (pathname === '/blog/fully-funded-scholarships-2027-january-february-deadlines') return 'blog-scholarships';
   if (pathname === '/blog/turkiye-burslari-2027-complete-guide') return 'blog-turkiye';
+  if (pathname === '/blog/erasmus-mundus-joint-masters-2027-complete-guide') return 'blog-erasmus';
   if (pathname === '/research') return 'research';
   if (pathname === '/research/measuring-before-claiming-open-practice-bank') return 'research-paper-1';
   if (pathname === '/research/third-party-software-assessment-controls-case-study') return 'research-paper-2';
@@ -1697,6 +1701,19 @@ export default function App() {
       };
     }
 
+    if (currentPage === 'blog-erasmus') {
+      return {
+        items: [
+          homeCrumb,
+          { label: 'Blog', href: '/blog/', onClick: () => handleNavigate('blog') },
+          { label: 'Erasmus Mundus 2027 Guide' }
+        ],
+        actionLabel: 'All Blog Posts',
+        actionHref: '/blog/',
+        onAction: () => handleNavigate('blog')
+      };
+    }
+
     if (currentPage === 'research') {
       return { items: [homeCrumb, { label: 'Research' }], actionLabel: 'Blog', actionHref: '/blog/', onAction: () => handleNavigate('blog') };
     }
@@ -2590,6 +2607,20 @@ export default function App() {
                   </ScrollReveal>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
                     <a
+                      href="/blog/erasmus-mundus-joint-masters-2027-complete-guide/"
+                      onClick={(e) => { e.preventDefault(); handleNavigate('blog-erasmus'); }}
+                      className="group block rounded-2xl border border-[#E5E0D5] bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-[#1D4ED8] hover:shadow-lg dark:border-white/10 dark:bg-white/5"
+                    >
+                      <p className="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700">Scholarships · 29 December 2026</p>
+                      <h3 className="mt-2 text-base font-bold text-slate-950 group-hover:text-blue-700 transition-colors">
+                        Erasmus Mundus Joint Masters 2027: complete guide — €1,400 monthly scholarship
+                      </h3>
+                      <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                        January 2027 deadlines, eligibility, documents table, English and MOI rules, and whether a consultant is needed — official sources only.
+                      </p>
+                      <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-blue-700">Read the guide <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" /></span>
+                    </a>
+                    <a
                       href="/blog/turkiye-burslari-2027-complete-guide/"
                       onClick={(e) => { e.preventDefault(); handleNavigate('blog-turkiye'); }}
                       className="group block rounded-2xl border border-[#E5E0D5] bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-[#1D4ED8] hover:shadow-lg dark:border-white/10 dark:bg-white/5"
@@ -2602,20 +2633,6 @@ export default function App() {
                         Applications 10 January – 20 February 2027: eligibility, stipend, documents table, TBBS steps and whether a consultant is needed — official sources only.
                       </p>
                       <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-blue-700">Read the guide <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" /></span>
-                    </a>
-                    <a
-                      href="/blog/fully-funded-scholarships-2027-january-february-deadlines/"
-                      onClick={(e) => { e.preventDefault(); handleNavigate('blog-scholarships'); }}
-                      className="group block rounded-2xl border border-[#E5E0D5] bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-[#1D4ED8] hover:shadow-lg dark:border-white/10 dark:bg-white/5"
-                    >
-                      <p className="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700">Scholarships · 27 December 2026</p>
-                      <h3 className="mt-2 text-base font-bold text-slate-950 group-hover:text-blue-700 transition-colors">
-                        Fully funded scholarships 2027: January–February deadline calendar
-                      </h3>
-                      <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
-                        11 scholarships with apply steps, requirements, documents tables and whether you need a consultant — official sources only.
-                      </p>
-                      <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-blue-700">See deadlines <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" /></span>
                     </a>
                   </div>
                 </section>
@@ -3119,6 +3136,8 @@ export default function App() {
                     ? 'blog-scholarships'
                     : slug === 'turkiye-burslari-2027-complete-guide'
                       ? 'blog-turkiye'
+                      : slug === 'erasmus-mundus-joint-masters-2027-complete-guide'
+                        ? 'blog-erasmus'
                       : 'assignment-2-guide'
               )
             }
@@ -3139,6 +3158,11 @@ export default function App() {
         {/* Page: Blog post — Türkiye Bursları 2027 complete guide */}
         {currentPage === 'blog-turkiye' && (
           <TurkiyeBlogPage onNavigateBlog={() => handleNavigate('blog')} />
+        )}
+
+        {/* Page: Blog post — Erasmus Mundus Joint Masters 2027 complete guide */}
+        {currentPage === 'blog-erasmus' && (
+          <ErasmusBlogPage onNavigateBlog={() => handleNavigate('blog')} />
         )}
 
         {currentPage === 'research' && (

@@ -10,6 +10,7 @@ import { BLOG_SEO, buildBlogItemListJsonLd, buildBlogJsonLd } from '../data/blog
 import { VU_TOOLKIT_BLOG, buildVuToolkitBlogArticleJsonLd, buildVuToolkitBlogFaqJsonLd } from '../data/vuToolkitBlog';
 import { SCHOLARSHIPS_BLOG, buildScholarshipsBlogArticleJsonLd, buildScholarshipsBlogFaqJsonLd } from '../data/scholarshipsBlog';
 import { TURKIYE_BLOG, buildTurkiyeBlogArticleJsonLd, buildTurkiyeBlogFaqJsonLd } from '../data/turkiyeBlog';
+import { ERASMUS_BLOG, buildErasmusBlogArticleJsonLd, buildErasmusBlogFaqJsonLd } from '../data/erasmusBlog';
 import { RESEARCH_PAPERS, RESEARCH_SEO, buildResearchHubJsonLd, buildScholarlyArticleJsonLd } from '../data/researchPapers';
 import { UNIQUE_RESOURCES_FALLBACK, UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK, UNIQUE_FILES_BY_COURSE, UNIQUE_TYPE_COUNTS_BY_COURSE } from './libraryStats';
 import { buildCourseKeywords, buildCoursePageDescription, buildCoursePageTitle } from './courseSeo';
@@ -478,6 +479,16 @@ export function syncRouteSeo({
       { name: 'Türkiye Bursları 2027 Guide', item: `${BASE_URL}${canonicalPath}` }
     );
     graphNodes.push(buildTurkiyeBlogArticleJsonLd(), buildTurkiyeBlogFaqJsonLd());
+  } else if (page === 'blog-erasmus') {
+    title = ERASMUS_BLOG.title;
+    desc = ERASMUS_BLOG.description;
+    keywords = ERASMUS_BLOG.keywords;
+    canonicalPath = ERASMUS_BLOG.canonicalPath;
+    breadcrumbs.push(
+      { name: 'Blog', item: `${BASE_URL}/blog/` },
+      { name: 'Erasmus Mundus 2027 Guide', item: `${BASE_URL}${canonicalPath}` }
+    );
+    graphNodes.push(buildErasmusBlogArticleJsonLd(), buildErasmusBlogFaqJsonLd());
   } else if (page === 'research') {
     title = RESEARCH_SEO.title; desc = RESEARCH_SEO.description; keywords = RESEARCH_SEO.keywords; canonicalPath = RESEARCH_SEO.canonicalPath;
     breadcrumbs.push({ name: 'Research', item: `${BASE_URL}/research/` });

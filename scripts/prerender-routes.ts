@@ -11,6 +11,7 @@ import { BLOG_POSTS, BLOG_SEO, buildBlogItemListJsonLd, buildBlogJsonLd } from '
 import { VU_TOOLKIT_BLOG, VU_TOOLKIT_BLOG_MARKDOWN, buildVuToolkitBlogArticleJsonLd, buildVuToolkitBlogFaqJsonLd } from '../src/data/vuToolkitBlog';
 import { SCHOLARSHIPS_BLOG, SCHOLARSHIPS_BLOG_MARKDOWN, buildScholarshipsBlogArticleJsonLd, buildScholarshipsBlogFaqJsonLd } from '../src/data/scholarshipsBlog';
 import { TURKIYE_BLOG, TURKIYE_BLOG_MARKDOWN, buildTurkiyeBlogArticleJsonLd, buildTurkiyeBlogFaqJsonLd } from '../src/data/turkiyeBlog';
+import { ERASMUS_BLOG, ERASMUS_BLOG_MARKDOWN, buildErasmusBlogArticleJsonLd, buildErasmusBlogFaqJsonLd } from '../src/data/erasmusBlog';
 import { RESEARCH_AUTHOR, RESEARCH_PAPERS, RESEARCH_SEO, buildResearchHubJsonLd, buildScholarlyArticleJsonLd } from '../src/data/researchPapers';
 import { parseInline, parseMarkdownBlocks } from '../src/utils/markdown';
 import {
@@ -515,15 +516,25 @@ const turkiyeBlogBodyHtml = renderBlogMarkdownBodyHtml(
   TURKIYE_BLOG_MARKDOWN,
   TURKIYE_BLOG.category,
   TURKIYE_BLOG.author,
-  `<nav aria-label="Related reading" style="margin-top:2.5rem;border:1px solid #e5e0d5;border-radius:16px;background:#f8fafc;padding:1.25rem;"><h2 style="font-size:1.15rem;font-weight:800;color:#0f172a;">Related reading</h2><ul style="line-height:2;margin-top:0.5rem;padding-left:1.25rem;"><li><a href="/blog/fully-funded-scholarships-2027-january-february-deadlines/" style="color:#1d4ed8;font-weight:700;">Fully funded scholarships 2027: January–February deadline calendar</a></li><li><a href="/student-offers/" style="color:#1d4ed8;font-weight:700;">Student offers — free tools and discounts with your student email</a></li><li><a href="/blog/is-vu-toolkit-safe-legal-ethical/" style="color:#1d4ed8;font-weight:700;">Is VU Toolkit safe, legal and ethical?</a></li></ul></nav>`,
+  `<nav aria-label="Related reading" style="margin-top:2.5rem;border:1px solid #e5e0d5;border-radius:16px;background:#f8fafc;padding:1.25rem;"><h2 style="font-size:1.15rem;font-weight:800;color:#0f172a;">Related reading</h2><ul style="line-height:2;margin-top:0.5rem;padding-left:1.25rem;"><li><a href="/blog/fully-funded-scholarships-2027-january-february-deadlines/" style="color:#1d4ed8;font-weight:700;">Fully funded scholarships 2027: January–February deadline calendar</a></li><li><a href="/student-offers/" style="color:#1d4ed8;font-weight:700;">Student offers — free tools and discounts with your student email</a></li><li><a href="/blog/erasmus-mundus-joint-masters-2027-complete-guide/" style="color:#1d4ed8;font-weight:700;">Erasmus Mundus Joint Masters 2027 complete guide — €1,400 monthly scholarship</a></li><li><a href="/blog/is-vu-toolkit-safe-legal-ethical/" style="color:#1d4ed8;font-weight:700;">Is VU Toolkit safe, legal and ethical?</a></li></ul></nav>`,
   '28 December 2026'
+);
+
+// Blog post 5 (Erasmus Mundus Joint Masters 2027 complete guide):
+// same renderer, same verbatim markdown as the React page.
+const erasmusBlogBodyHtml = renderBlogMarkdownBodyHtml(
+  ERASMUS_BLOG_MARKDOWN,
+  ERASMUS_BLOG.category,
+  ERASMUS_BLOG.author,
+  `<nav aria-label="Related reading" style="margin-top:2.5rem;border:1px solid #e5e0d5;border-radius:16px;background:#f8fafc;padding:1.25rem;"><h2 style="font-size:1.15rem;font-weight:800;color:#0f172a;">Related reading</h2><ul style="line-height:2;margin-top:0.5rem;padding-left:1.25rem;"><li><a href="/blog/fully-funded-scholarships-2027-january-february-deadlines/" style="color:#1d4ed8;font-weight:700;">Fully funded scholarships 2027: January–February deadline calendar</a></li><li><a href="/blog/turkiye-burslari-2027-complete-guide/" style="color:#1d4ed8;font-weight:700;">Türkiye Bursları 2027 complete guide — dates, requirements and documents</a></li><li><a href="/student-offers/" style="color:#1d4ed8;font-weight:700;">Student offers — free tools and discounts with your student email</a></li></ul></nav>`,
+  '29 December 2026'
 );
 
 const scholarshipsBlogBodyHtml = renderBlogMarkdownBodyHtml(
   SCHOLARSHIPS_BLOG_MARKDOWN,
   SCHOLARSHIPS_BLOG.category,
   SCHOLARSHIPS_BLOG.author,
-  `<nav aria-label="Related reading" style="margin-top:2.5rem;border:1px solid #e5e0d5;border-radius:16px;background:#f8fafc;padding:1.25rem;"><h2 style="font-size:1.15rem;font-weight:800;color:#0f172a;">Related reading</h2><ul style="line-height:2;margin-top:0.5rem;padding-left:1.25rem;"><li><a href="/student-offers/" style="color:#1d4ed8;font-weight:700;">Student offers — free tools and discounts with your student email</a></li><li><a href="/handbook/" style="color:#1d4ed8;font-weight:700;">VU Student Handbook and FAQs</a></li><li><a href="/blog/turkiye-burslari-2027-complete-guide/" style="color:#1d4ed8;font-weight:700;">Türkiye Bursları 2027 complete guide — dates, requirements and documents</a></li></ul></nav>`
+  `<nav aria-label="Related reading" style="margin-top:2.5rem;border:1px solid #e5e0d5;border-radius:16px;background:#f8fafc;padding:1.25rem;"><h2 style="font-size:1.15rem;font-weight:800;color:#0f172a;">Related reading</h2><ul style="line-height:2;margin-top:0.5rem;padding-left:1.25rem;"><li><a href="/student-offers/" style="color:#1d4ed8;font-weight:700;">Student offers — free tools and discounts with your student email</a></li><li><a href="/handbook/" style="color:#1d4ed8;font-weight:700;">VU Student Handbook and FAQs</a></li><li><a href="/blog/turkiye-burslari-2027-complete-guide/" style="color:#1d4ed8;font-weight:700;">Türkiye Bursları 2027 complete guide — dates, requirements and documents</a></li><li><a href="/blog/erasmus-mundus-joint-masters-2027-complete-guide/" style="color:#1d4ed8;font-weight:700;">Erasmus Mundus Joint Masters 2027 complete guide — €1,400 monthly scholarship</a></li></ul></nav>`
 );
 
 const researchHubBodyHtml = `
@@ -837,6 +848,19 @@ const ROUTES: RouteSEO[] = [
     lastmod: '2026-12-28',
     extraJsonLd: [buildTurkiyeBlogArticleJsonLd(), buildTurkiyeBlogFaqJsonLd()],
     preRenderedHtml: turkiyeBlogBodyHtml
+  },
+
+  // 2B-6B. Blog post 5 — Erasmus Mundus Joint Masters 2027 complete guide.
+  // BlogPosting + FAQPage schema; sitemap-main entry generated below.
+  {
+    path: 'blog/erasmus-mundus-joint-masters-2027-complete-guide',
+    title: ERASMUS_BLOG.title,
+    description: ERASMUS_BLOG.description,
+    canonical: 'https://study.mihora.tech/blog/erasmus-mundus-joint-masters-2027-complete-guide/',
+    keywords: ERASMUS_BLOG.keywords,
+    lastmod: '2026-12-29',
+    extraJsonLd: [buildErasmusBlogArticleJsonLd(), buildErasmusBlogFaqJsonLd()],
+    preRenderedHtml: erasmusBlogBodyHtml
   },
 
   // 2B-7. Research hub + two ScholarlyArticle papers (28 Dec 2026).
@@ -2734,6 +2758,11 @@ export function prerenderAllRoutes() {
       routeBreadcrumbs.push(
         { name: 'Blog', item: 'https://study.mihora.tech/blog/' },
         { name: 'Türkiye Bursları 2027 Guide', item: route.canonical }
+      );
+    } else if (route.path === 'blog/erasmus-mundus-joint-masters-2027-complete-guide') {
+      routeBreadcrumbs.push(
+        { name: 'Blog', item: 'https://study.mihora.tech/blog/' },
+        { name: 'Erasmus Mundus 2027 Guide', item: route.canonical }
       );
     } else if (route.path === 'research') {
       routeBreadcrumbs.push({ name: 'Research', item: route.canonical });

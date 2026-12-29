@@ -169,6 +169,8 @@ Evaluation runs March–April 2027, interviews April–June, results are announc
 - [Joint scholarship programmes](https://www.turkiyeburslari.gov.tr/partneredprograms)
 
 Dates, documents and rules were checked against these official pages on 28 December 2026. If the programme updates a date or amount, the official page wins over this guide. Corrections are welcome through the contact page. More student guides are on the [MIHORA VU Study blog](/blog/), including the [fully funded scholarships 2027 deadline calendar](/blog/fully-funded-scholarships-2027-january-february-deadlines/) and [student offers with your student email](/student-offers/).
+
+Comparing Europe as well? Our [Erasmus Mundus Joint Masters 2027 complete guide](/blog/erasmus-mundus-joint-masters-2027-complete-guide/) covers the €1,400 monthly scholarship, January deadlines and required documents.
 `;
 
 export const TURKIYE_BLOG_FAQS = [
