@@ -8,6 +8,7 @@ import { ASSIGNMENT_2_GUIDE } from './assignment2Guide';
 import { VU_TOOLKIT_BLOG } from './vuToolkitBlog';
 import { SCHOLARSHIPS_BLOG } from './scholarshipsBlog';
 import { TURKIYE_BLOG } from './turkiyeBlog';
+import { ERASMUS_BLOG } from './erasmusBlog';
 
 export interface BlogPost {
   slug: string;
@@ -37,6 +38,18 @@ export const BLOG_INTRO = [
 ] as const;
 
 export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: ERASMUS_BLOG.slug,
+    title: ERASMUS_BLOG.h1,
+    description: ERASMUS_BLOG.description,
+    href: ERASMUS_BLOG.canonicalPath,
+    category: ERASMUS_BLOG.category,
+    author: ERASMUS_BLOG.author,
+    datePublished: ERASMUS_BLOG.datePublished,
+    datePublishedDisplay: '29 December 2026',
+    readingNote: '€1,400/month · January 2027 deadlines · documents aur consultant guide',
+    cta: 'Guide parhen',
+  },
   {
     slug: TURKIYE_BLOG.slug,
     title: TURKIYE_BLOG.h1,
