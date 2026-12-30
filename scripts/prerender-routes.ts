@@ -12,6 +12,7 @@ import { VU_TOOLKIT_BLOG, VU_TOOLKIT_BLOG_MARKDOWN, buildVuToolkitBlogArticleJso
 import { SCHOLARSHIPS_BLOG, SCHOLARSHIPS_BLOG_MARKDOWN, buildScholarshipsBlogArticleJsonLd, buildScholarshipsBlogFaqJsonLd } from '../src/data/scholarshipsBlog';
 import { TURKIYE_BLOG, TURKIYE_BLOG_MARKDOWN, buildTurkiyeBlogArticleJsonLd, buildTurkiyeBlogFaqJsonLd } from '../src/data/turkiyeBlog';
 import { ERASMUS_BLOG, ERASMUS_BLOG_MARKDOWN, buildErasmusBlogArticleJsonLd, buildErasmusBlogFaqJsonLd } from '../src/data/erasmusBlog';
+import { ENGLISH_TESTS_BLOG, ENGLISH_TESTS_BLOG_MARKDOWN, buildEnglishTestsBlogArticleJsonLd, buildEnglishTestsBlogFaqJsonLd } from '../src/data/englishTestsBlog';
 import { RESEARCH_AUTHOR, RESEARCH_PAPERS, RESEARCH_SEO, buildResearchHubJsonLd, buildScholarlyArticleJsonLd } from '../src/data/researchPapers';
 import { parseInline, parseMarkdownBlocks } from '../src/utils/markdown';
 import {
@@ -526,15 +527,25 @@ const erasmusBlogBodyHtml = renderBlogMarkdownBodyHtml(
   ERASMUS_BLOG_MARKDOWN,
   ERASMUS_BLOG.category,
   ERASMUS_BLOG.author,
-  `<nav aria-label="Related reading" style="margin-top:2.5rem;border:1px solid #e5e0d5;border-radius:16px;background:#f8fafc;padding:1.25rem;"><h2 style="font-size:1.15rem;font-weight:800;color:#0f172a;">Related reading</h2><ul style="line-height:2;margin-top:0.5rem;padding-left:1.25rem;"><li><a href="/blog/fully-funded-scholarships-2027-january-february-deadlines/" style="color:#1d4ed8;font-weight:700;">Fully funded scholarships 2027: January–February deadline calendar</a></li><li><a href="/blog/turkiye-burslari-2027-complete-guide/" style="color:#1d4ed8;font-weight:700;">Türkiye Bursları 2027 complete guide — dates, requirements and documents</a></li><li><a href="/student-offers/" style="color:#1d4ed8;font-weight:700;">Student offers — free tools and discounts with your student email</a></li></ul></nav>`,
+  `<nav aria-label="Related reading" style="margin-top:2.5rem;border:1px solid #e5e0d5;border-radius:16px;background:#f8fafc;padding:1.25rem;"><h2 style="font-size:1.15rem;font-weight:800;color:#0f172a;">Related reading</h2><ul style="line-height:2;margin-top:0.5rem;padding-left:1.25rem;"><li><a href="/blog/fully-funded-scholarships-2027-january-february-deadlines/" style="color:#1d4ed8;font-weight:700;">Fully funded scholarships 2027: January–February deadline calendar</a></li><li><a href="/blog/turkiye-burslari-2027-complete-guide/" style="color:#1d4ed8;font-weight:700;">Türkiye Bursları 2027 complete guide — dates, requirements and documents</a></li><li><a href="/student-offers/" style="color:#1d4ed8;font-weight:700;">Student offers — free tools and discounts with your student email</a></li><li><a href="/blog/ielts-vs-pte-vs-duolingo-pakistan-2027/" style="color:#1d4ed8;font-weight:700;">IELTS vs PTE vs Duolingo in Pakistan 2027 — fees, acceptance and which test to book</a></li></ul></nav>`,
   '29 December 2026'
+);
+
+// Blog post 6 (IELTS vs PTE vs Duolingo in Pakistan 2027): same
+// renderer, same verbatim markdown as the React page.
+const englishTestsBlogBodyHtml = renderBlogMarkdownBodyHtml(
+  ENGLISH_TESTS_BLOG_MARKDOWN,
+  ENGLISH_TESTS_BLOG.category,
+  ENGLISH_TESTS_BLOG.author,
+  `<nav aria-label="Related reading" style="margin-top:2.5rem;border:1px solid #e5e0d5;border-radius:16px;background:#f8fafc;padding:1.25rem;"><h2 style="font-size:1.15rem;font-weight:800;color:#0f172a;">Related reading</h2><ul style="line-height:2;margin-top:0.5rem;padding-left:1.25rem;"><li><a href="/blog/fully-funded-scholarships-2027-january-february-deadlines/" style="color:#1d4ed8;font-weight:700;">Fully funded scholarships 2027: January–February deadline calendar</a></li><li><a href="/blog/erasmus-mundus-joint-masters-2027-complete-guide/" style="color:#1d4ed8;font-weight:700;">Erasmus Mundus Joint Masters 2027 complete guide — €1,400 monthly scholarship</a></li><li><a href="/student-offers/" style="color:#1d4ed8;font-weight:700;">Student offers — free tools and discounts with your student email</a></li></ul></nav>`,
+  '30 December 2026'
 );
 
 const scholarshipsBlogBodyHtml = renderBlogMarkdownBodyHtml(
   SCHOLARSHIPS_BLOG_MARKDOWN,
   SCHOLARSHIPS_BLOG.category,
   SCHOLARSHIPS_BLOG.author,
-  `<nav aria-label="Related reading" style="margin-top:2.5rem;border:1px solid #e5e0d5;border-radius:16px;background:#f8fafc;padding:1.25rem;"><h2 style="font-size:1.15rem;font-weight:800;color:#0f172a;">Related reading</h2><ul style="line-height:2;margin-top:0.5rem;padding-left:1.25rem;"><li><a href="/student-offers/" style="color:#1d4ed8;font-weight:700;">Student offers — free tools and discounts with your student email</a></li><li><a href="/handbook/" style="color:#1d4ed8;font-weight:700;">VU Student Handbook and FAQs</a></li><li><a href="/blog/turkiye-burslari-2027-complete-guide/" style="color:#1d4ed8;font-weight:700;">Türkiye Bursları 2027 complete guide — dates, requirements and documents</a></li><li><a href="/blog/erasmus-mundus-joint-masters-2027-complete-guide/" style="color:#1d4ed8;font-weight:700;">Erasmus Mundus Joint Masters 2027 complete guide — €1,400 monthly scholarship</a></li></ul></nav>`
+  `<nav aria-label="Related reading" style="margin-top:2.5rem;border:1px solid #e5e0d5;border-radius:16px;background:#f8fafc;padding:1.25rem;"><h2 style="font-size:1.15rem;font-weight:800;color:#0f172a;">Related reading</h2><ul style="line-height:2;margin-top:0.5rem;padding-left:1.25rem;"><li><a href="/student-offers/" style="color:#1d4ed8;font-weight:700;">Student offers — free tools and discounts with your student email</a></li><li><a href="/handbook/" style="color:#1d4ed8;font-weight:700;">VU Student Handbook and FAQs</a></li><li><a href="/blog/turkiye-burslari-2027-complete-guide/" style="color:#1d4ed8;font-weight:700;">Türkiye Bursları 2027 complete guide — dates, requirements and documents</a></li><li><a href="/blog/erasmus-mundus-joint-masters-2027-complete-guide/" style="color:#1d4ed8;font-weight:700;">Erasmus Mundus Joint Masters 2027 complete guide — €1,400 monthly scholarship</a></li><li><a href="/blog/ielts-vs-pte-vs-duolingo-pakistan-2027/" style="color:#1d4ed8;font-weight:700;">IELTS vs PTE vs Duolingo in Pakistan 2027 — fees, acceptance and which test to book</a></li></ul></nav>`
 );
 
 const researchHubBodyHtml = `
@@ -861,6 +872,19 @@ const ROUTES: RouteSEO[] = [
     lastmod: '2026-12-29',
     extraJsonLd: [buildErasmusBlogArticleJsonLd(), buildErasmusBlogFaqJsonLd()],
     preRenderedHtml: erasmusBlogBodyHtml
+  },
+
+  // 2B-6C. Blog post 6 — IELTS vs PTE vs Duolingo in Pakistan 2027.
+  // BlogPosting + FAQPage schema; sitemap-main entry generated below.
+  {
+    path: 'blog/ielts-vs-pte-vs-duolingo-pakistan-2027',
+    title: ENGLISH_TESTS_BLOG.title,
+    description: ENGLISH_TESTS_BLOG.description,
+    canonical: 'https://study.mihora.tech/blog/ielts-vs-pte-vs-duolingo-pakistan-2027/',
+    keywords: ENGLISH_TESTS_BLOG.keywords,
+    lastmod: '2026-12-30',
+    extraJsonLd: [buildEnglishTestsBlogArticleJsonLd(), buildEnglishTestsBlogFaqJsonLd()],
+    preRenderedHtml: englishTestsBlogBodyHtml
   },
 
   // 2B-7. Research hub + two ScholarlyArticle papers (28 Dec 2026).
@@ -2763,6 +2787,11 @@ export function prerenderAllRoutes() {
       routeBreadcrumbs.push(
         { name: 'Blog', item: 'https://study.mihora.tech/blog/' },
         { name: 'Erasmus Mundus 2027 Guide', item: route.canonical }
+      );
+    } else if (route.path === 'blog/ielts-vs-pte-vs-duolingo-pakistan-2027') {
+      routeBreadcrumbs.push(
+        { name: 'Blog', item: 'https://study.mihora.tech/blog/' },
+        { name: 'IELTS vs PTE vs Duolingo 2027', item: route.canonical }
       );
     } else if (route.path === 'research') {
       routeBreadcrumbs.push({ name: 'Research', item: route.canonical });

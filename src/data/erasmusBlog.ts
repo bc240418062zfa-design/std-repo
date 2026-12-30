@@ -182,7 +182,7 @@ Yes, if you graduate before the programme starts. The European Commission states
 - [Mundus Journalism — admissions](https://mundusjournalism.com/admissions)
 - [Mundus Journalism — application process](https://mundusjournalism.com/admissions/application-process)
 
-Amounts, dates, documents and rules were checked against these official pages on 29 December 2026. If a programme updates a deadline or amount, its official page wins over this guide. Corrections are welcome through the contact page. More student guides are on the [MIHORA VU Study blog](/blog/), including the [fully funded scholarships 2027 deadline calendar](/blog/fully-funded-scholarships-2027-january-february-deadlines/), the [Türkiye Bursları 2027 complete guide](/blog/turkiye-burslari-2027-complete-guide/) and [student offers with your student email](/student-offers/).
+Amounts, dates, documents and rules were checked against these official pages on 29 December 2026. If a programme updates a deadline or amount, its official page wins over this guide. Corrections are welcome through the contact page. More student guides are on the [MIHORA VU Study blog](/blog/), including the [fully funded scholarships 2027 deadline calendar](/blog/fully-funded-scholarships-2027-january-february-deadlines/), the [Türkiye Bursları 2027 complete guide](/blog/turkiye-burslari-2027-complete-guide/), [IELTS vs PTE vs Duolingo in Pakistan 2027](/blog/ielts-vs-pte-vs-duolingo-pakistan-2027/) and [student offers with your student email](/student-offers/).
 `;
 
 export const ERASMUS_BLOG_FAQS = [

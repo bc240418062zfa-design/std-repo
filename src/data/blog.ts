@@ -9,6 +9,7 @@ import { VU_TOOLKIT_BLOG } from './vuToolkitBlog';
 import { SCHOLARSHIPS_BLOG } from './scholarshipsBlog';
 import { TURKIYE_BLOG } from './turkiyeBlog';
 import { ERASMUS_BLOG } from './erasmusBlog';
+import { ENGLISH_TESTS_BLOG } from './englishTestsBlog';
 
 export interface BlogPost {
   slug: string;
@@ -38,6 +39,18 @@ export const BLOG_INTRO = [
 ] as const;
 
 export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: ENGLISH_TESTS_BLOG.slug,
+    title: ENGLISH_TESTS_BLOG.h1,
+    description: ENGLISH_TESTS_BLOG.description,
+    href: ENGLISH_TESTS_BLOG.canonicalPath,
+    category: ENGLISH_TESTS_BLOG.category,
+    author: ENGLISH_TESTS_BLOG.author,
+    datePublished: ENGLISH_TESTS_BLOG.datePublished,
+    datePublishedDisplay: '30 December 2026',
+    readingNote: 'IELTS PKR 75,600–76,240 · PTE US$240 · Australia, UK aur Canada acceptance rules',
+    cta: 'Guide parhen',
+  },
   {
     slug: ERASMUS_BLOG.slug,
     title: ERASMUS_BLOG.h1,

@@ -214,7 +214,7 @@ Türkiye Bursları until 20 February 2027, Brunei until 15 February 2027, and Wo
 
 Deadlines and rules were checked against these official pages on 27 December 2026. If a funder updates a date, the official page wins over this calendar. Corrections are welcome through the contact page. More student guides are on the [MIHORA VU Study blog](/blog/), including the [Assignment 2 Fall 2026 guide](/assignments/assignment-2-fall-2026-guide/) for Virtual University students.
 
-For Europe specifically, our [Erasmus Mundus Joint Masters 2027 complete guide](/blog/erasmus-mundus-joint-masters-2027-complete-guide/) explains the €1,400 monthly scholarship, January deadlines, documents and English rules in detail.
+For Europe specifically, our [Erasmus Mundus Joint Masters 2027 complete guide](/blog/erasmus-mundus-joint-masters-2027-complete-guide/) explains the €1,400 monthly scholarship, January deadlines, documents and English rules in detail. Before booking any English test for these scholarships, compare [IELTS vs PTE vs Duolingo in Pakistan 2027](/blog/ielts-vs-pte-vs-duolingo-pakistan-2027/) — fees, acceptance by destination and which version each route actually accepts.
 `;
 
 export const SCHOLARSHIPS_BLOG_FAQS = [
