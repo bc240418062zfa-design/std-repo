@@ -11,6 +11,7 @@ import { VU_TOOLKIT_BLOG, buildVuToolkitBlogArticleJsonLd, buildVuToolkitBlogFaq
 import { SCHOLARSHIPS_BLOG, buildScholarshipsBlogArticleJsonLd, buildScholarshipsBlogFaqJsonLd } from '../data/scholarshipsBlog';
 import { TURKIYE_BLOG, buildTurkiyeBlogArticleJsonLd, buildTurkiyeBlogFaqJsonLd } from '../data/turkiyeBlog';
 import { ERASMUS_BLOG, buildErasmusBlogArticleJsonLd, buildErasmusBlogFaqJsonLd } from '../data/erasmusBlog';
+import { ENGLISH_TESTS_BLOG, buildEnglishTestsBlogArticleJsonLd, buildEnglishTestsBlogFaqJsonLd } from '../data/englishTestsBlog';
 import { RESEARCH_PAPERS, RESEARCH_SEO, buildResearchHubJsonLd, buildScholarlyArticleJsonLd } from '../data/researchPapers';
 import { UNIQUE_RESOURCES_FALLBACK, UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK, UNIQUE_FILES_BY_COURSE, UNIQUE_TYPE_COUNTS_BY_COURSE } from './libraryStats';
 import { buildCourseKeywords, buildCoursePageDescription, buildCoursePageTitle } from './courseSeo';
@@ -489,6 +490,16 @@ export function syncRouteSeo({
       { name: 'Erasmus Mundus 2027 Guide', item: `${BASE_URL}${canonicalPath}` }
     );
     graphNodes.push(buildErasmusBlogArticleJsonLd(), buildErasmusBlogFaqJsonLd());
+  } else if (page === 'blog-english-tests') {
+    title = ENGLISH_TESTS_BLOG.title;
+    desc = ENGLISH_TESTS_BLOG.description;
+    keywords = ENGLISH_TESTS_BLOG.keywords;
+    canonicalPath = ENGLISH_TESTS_BLOG.canonicalPath;
+    breadcrumbs.push(
+      { name: 'Blog', item: `${BASE_URL}/blog/` },
+      { name: 'IELTS vs PTE vs Duolingo 2027', item: `${BASE_URL}${canonicalPath}` }
+    );
+    graphNodes.push(buildEnglishTestsBlogArticleJsonLd(), buildEnglishTestsBlogFaqJsonLd());
   } else if (page === 'research') {
     title = RESEARCH_SEO.title; desc = RESEARCH_SEO.description; keywords = RESEARCH_SEO.keywords; canonicalPath = RESEARCH_SEO.canonicalPath;
     breadcrumbs.push({ name: 'Research', item: `${BASE_URL}/research/` });
