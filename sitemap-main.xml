@@ -74,6 +74,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://study.mihora.tech/blog/chinese-government-scholarship-csc-2027-28-hec-guide/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://study.mihora.tech/research/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
@@ -1741,7 +1747,7 @@
   </url>
   <url>
     <loc>https://study.mihora.tech/midterm-reviews/hrm624/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -2716,7 +2722,7 @@
   </url>
   <url>
     <loc>https://study.mihora.tech/midterm-reviews/se601/</loc>
-    <lastmod>2026-08-05</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
