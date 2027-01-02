@@ -12,6 +12,7 @@ import { SCHOLARSHIPS_BLOG, buildScholarshipsBlogArticleJsonLd, buildScholarship
 import { TURKIYE_BLOG, buildTurkiyeBlogArticleJsonLd, buildTurkiyeBlogFaqJsonLd } from '../data/turkiyeBlog';
 import { ERASMUS_BLOG, buildErasmusBlogArticleJsonLd, buildErasmusBlogFaqJsonLd } from '../data/erasmusBlog';
 import { ENGLISH_TESTS_BLOG, buildEnglishTestsBlogArticleJsonLd, buildEnglishTestsBlogFaqJsonLd } from '../data/englishTestsBlog';
+import { CSC_BLOG, buildCscBlogArticleJsonLd, buildCscBlogFaqJsonLd } from '../data/cscBlog';
 import { RESEARCH_PAPERS, RESEARCH_SEO, buildResearchHubJsonLd, buildScholarlyArticleJsonLd } from '../data/researchPapers';
 import { UNIQUE_RESOURCES_FALLBACK, UNIQUE_RESOURCE_TYPE_COUNTS_FALLBACK, UNIQUE_FILES_BY_COURSE, UNIQUE_TYPE_COUNTS_BY_COURSE } from './libraryStats';
 import { buildCourseKeywords, buildCoursePageDescription, buildCoursePageTitle } from './courseSeo';
@@ -500,6 +501,16 @@ export function syncRouteSeo({
       { name: 'IELTS vs PTE vs Duolingo 2027', item: `${BASE_URL}${canonicalPath}` }
     );
     graphNodes.push(buildEnglishTestsBlogArticleJsonLd(), buildEnglishTestsBlogFaqJsonLd());
+  } else if (page === 'blog-csc') {
+    title = CSC_BLOG.title;
+    desc = CSC_BLOG.description;
+    keywords = CSC_BLOG.keywords;
+    canonicalPath = CSC_BLOG.canonicalPath;
+    breadcrumbs.push(
+      { name: 'Blog', item: `${BASE_URL}/blog/` },
+      { name: 'CSC Scholarship 2027-28 via HEC', item: `${BASE_URL}${canonicalPath}` }
+    );
+    graphNodes.push(buildCscBlogArticleJsonLd(), buildCscBlogFaqJsonLd());
   } else if (page === 'research') {
     title = RESEARCH_SEO.title; desc = RESEARCH_SEO.description; keywords = RESEARCH_SEO.keywords; canonicalPath = RESEARCH_SEO.canonicalPath;
     breadcrumbs.push({ name: 'Research', item: `${BASE_URL}/research/` });

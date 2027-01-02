@@ -59,6 +59,7 @@ const ScholarshipsBlogPage = lazy(() => import('./pages/ScholarshipsBlogPage').t
 const TurkiyeBlogPage = lazy(() => import('./pages/TurkiyeBlogPage').then((m) => ({ default: m.TurkiyeBlogPage })));
 const ErasmusBlogPage = lazy(() => import('./pages/ErasmusBlogPage').then((m) => ({ default: m.ErasmusBlogPage })));
 const EnglishTestsBlogPage = lazy(() => import('./pages/EnglishTestsBlogPage').then((m) => ({ default: m.EnglishTestsBlogPage })));
+const CscBlogPage = lazy(() => import('./pages/CscBlogPage').then((m) => ({ default: m.CscBlogPage })));
 const ResearchHubPage = lazy(() => import('./pages/ResearchPages').then((m) => ({ default: m.ResearchHubPage })));
 const ResearchPaperPage = lazy(() => import('./pages/ResearchPages').then((m) => ({ default: m.ResearchPaperPage })));
 import { RESEARCH_PAPERS } from './data/researchPapers';
@@ -172,6 +173,7 @@ export type AppPage =
   | 'blog-turkiye'
   | 'blog-erasmus'
   | 'blog-english-tests'
+  | 'blog-csc'
   | 'research'
   | 'research-paper-1'
   | 'research-paper-2'
@@ -219,6 +221,7 @@ const pagePathMap: Record<AppPage, string> = {
   'blog-turkiye': '/blog/turkiye-burslari-2027-complete-guide/',
   'blog-erasmus': '/blog/erasmus-mundus-joint-masters-2027-complete-guide/',
   'blog-english-tests': '/blog/ielts-vs-pte-vs-duolingo-pakistan-2027/',
+  'blog-csc': '/blog/chinese-government-scholarship-csc-2027-28-hec-guide/',
   research: '/research/',
   'research-paper-1': '/research/measuring-before-claiming-open-practice-bank/',
   'research-paper-2': '/research/third-party-software-assessment-controls-case-study/',
@@ -276,6 +279,7 @@ function getPageFromPath(): AppPage {
   if (pathname === '/blog/turkiye-burslari-2027-complete-guide') return 'blog-turkiye';
   if (pathname === '/blog/erasmus-mundus-joint-masters-2027-complete-guide') return 'blog-erasmus';
   if (pathname === '/blog/ielts-vs-pte-vs-duolingo-pakistan-2027') return 'blog-english-tests';
+  if (pathname === '/blog/chinese-government-scholarship-csc-2027-28-hec-guide') return 'blog-csc';
   if (pathname === '/research') return 'research';
   if (pathname === '/research/measuring-before-claiming-open-practice-bank') return 'research-paper-1';
   if (pathname === '/research/third-party-software-assessment-controls-case-study') return 'research-paper-2';
@@ -1731,6 +1735,19 @@ export default function App() {
       };
     }
 
+    if (currentPage === 'blog-csc') {
+      return {
+        items: [
+          homeCrumb,
+          { label: 'Blog', href: '/blog/', onClick: () => handleNavigate('blog') },
+          { label: 'CSC Scholarship 2027-28 via HEC' }
+        ],
+        actionLabel: 'All Blog Posts',
+        actionHref: '/blog/',
+        onAction: () => handleNavigate('blog')
+      };
+    }
+
     if (currentPage === 'research') {
       return { items: [homeCrumb, { label: 'Research' }], actionLabel: 'Blog', actionHref: '/blog/', onAction: () => handleNavigate('blog') };
     }
@@ -2624,6 +2641,20 @@ export default function App() {
                   </ScrollReveal>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
                     <a
+                      href="/blog/chinese-government-scholarship-csc-2027-28-hec-guide/"
+                      onClick={(e) => { e.preventDefault(); handleNavigate('blog-csc'); }}
+                      className="group block rounded-2xl border border-[#E5E0D5] bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-[#1D4ED8] hover:shadow-lg dark:border-white/10 dark:bg-white/5"
+                    >
+                      <p className="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700">Scholarships · 31 December 2026</p>
+                      <h3 className="mt-2 text-base font-bold text-slate-950 group-hover:text-blue-700 transition-colors">
+                        Chinese Government Scholarship (CSC) 2027-28 via HEC: 61 seats, 5 January deadline
+                      </h3>
+                      <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                        25 Bachelor's, 21 Master's, 15 PhD seats — dono portals (Type A, agency 5861), USAT/HAT aur CSCA rules, documents table aur step-by-step guide.
+                      </p>
+                      <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-blue-700">Read the guide <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" /></span>
+                    </a>
+                    <a
                       href="/blog/ielts-vs-pte-vs-duolingo-pakistan-2027/"
                       onClick={(e) => { e.preventDefault(); handleNavigate('blog-english-tests'); }}
                       className="group block rounded-2xl border border-[#E5E0D5] bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-[#1D4ED8] hover:shadow-lg dark:border-white/10 dark:bg-white/5"
@@ -2634,20 +2665,6 @@ export default function App() {
                       </h3>
                       <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
                         IELTS PKR 75,600–76,240 by city, PTE US$240, results, validity and Australia, UK and Canada acceptance rules — official sources only.
-                      </p>
-                      <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-blue-700">Read the guide <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" /></span>
-                    </a>
-                    <a
-                      href="/blog/erasmus-mundus-joint-masters-2027-complete-guide/"
-                      onClick={(e) => { e.preventDefault(); handleNavigate('blog-erasmus'); }}
-                      className="group block rounded-2xl border border-[#E5E0D5] bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-[#1D4ED8] hover:shadow-lg dark:border-white/10 dark:bg-white/5"
-                    >
-                      <p className="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700">Scholarships · 29 December 2026</p>
-                      <h3 className="mt-2 text-base font-bold text-slate-950 group-hover:text-blue-700 transition-colors">
-                        Erasmus Mundus Joint Masters 2027: complete guide — €1,400 monthly scholarship
-                      </h3>
-                      <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
-                        January 2027 deadlines, eligibility, documents table, English and MOI rules, and whether a consultant is needed — official sources only.
                       </p>
                       <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-blue-700">Read the guide <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" /></span>
                     </a>
@@ -3157,6 +3174,8 @@ export default function App() {
                         ? 'blog-erasmus'
                         : slug === 'ielts-vs-pte-vs-duolingo-pakistan-2027'
                           ? 'blog-english-tests'
+                          : slug === 'chinese-government-scholarship-csc-2027-28-hec-guide'
+                            ? 'blog-csc'
                       : 'assignment-2-guide'
               )
             }
@@ -3187,6 +3206,11 @@ export default function App() {
         {/* Page: Blog post — IELTS vs PTE vs Duolingo in Pakistan 2027 */}
         {currentPage === 'blog-english-tests' && (
           <EnglishTestsBlogPage onNavigateBlog={() => handleNavigate('blog')} />
+        )}
+
+        {/* Page: Blog post — Chinese Government Scholarship (CSC) 2027-28 via HEC */}
+        {currentPage === 'blog-csc' && (
+          <CscBlogPage onNavigateBlog={() => handleNavigate('blog')} />
         )}
 
         {currentPage === 'research' && (

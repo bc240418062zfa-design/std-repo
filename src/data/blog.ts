@@ -10,6 +10,7 @@ import { SCHOLARSHIPS_BLOG } from './scholarshipsBlog';
 import { TURKIYE_BLOG } from './turkiyeBlog';
 import { ERASMUS_BLOG } from './erasmusBlog';
 import { ENGLISH_TESTS_BLOG } from './englishTestsBlog';
+import { CSC_BLOG } from './cscBlog';
 
 export interface BlogPost {
   slug: string;
@@ -39,6 +40,18 @@ export const BLOG_INTRO = [
 ] as const;
 
 export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: CSC_BLOG.slug,
+    title: CSC_BLOG.h1,
+    description: CSC_BLOG.description,
+    href: CSC_BLOG.canonicalPath,
+    category: CSC_BLOG.category,
+    author: CSC_BLOG.author,
+    datePublished: CSC_BLOG.datePublished,
+    datePublishedDisplay: '2 January 2027',
+    readingNote: '61 seats · 5 January 2027 deadline · dono portals, documents aur tests guide',
+    cta: 'Guide parhen',
+  },
   {
     slug: ENGLISH_TESTS_BLOG.slug,
     title: ENGLISH_TESTS_BLOG.h1,
