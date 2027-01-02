@@ -31,7 +31,7 @@ const SOURCES: Record<string, string[]> = {
   // Homepage shell + generated index.
   home: ['scripts/generate-index-html.ts', 'src/data/resources.json'],
   // Handbook / FAQ pages.
-  handbook: ['src/data/handbookFaqs.ts'],
+  handbook: ['src/data/handbook.ts', 'src/pages/StudentHandbookPage.tsx'],
   // Assignment studios hub + studio pages (metadata source).
   assignments: ['src/data/assignments/meta.ts'],
   // Student offers directory (data module; sync date also on-page).

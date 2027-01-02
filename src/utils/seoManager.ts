@@ -529,9 +529,9 @@ export function syncRouteSeo({
       { name: 'Assignment Guide 2026', item: `${BASE_URL}${canonicalPath}` }
     );
   } else if (page === 'handbook') {
-    title = 'VU Student Handbook 2026 – FAQs, Rules & Grading';
-    desc = 'Virtual University Student Handbook 2026: 34 Q&As on the 20% passing rule, paper rechecking (PKR 500), grading, scholarships, datesheet & rescheduling.';
-    keywords = 'vu student handbook, handbook vu edu pk guide, virtual university student handbook, vu 20 percent passing rule, vu paper rechecking fee 500, vu merit scholarship cgpa, vu grading scale, vu paper reschedule fee';
+    title = 'VU Student Handbook — Admission, Fee, Exams, Grading & Degree Guide';
+    desc = 'Virtual University student handbook in Roman Urdu: admission, programs, fee model, VULMS, course selection, assignments, datesheet, grading, scholarships, freeze, FYP, degree aur official sources.';
+    keywords = 'vu student handbook, virtual university handbook, vu admission guide, vu fee structure, vulms login, vu course selection, vu datesheet, vu grading gpa cgpa, vu scholarships, vu semester freeze, vu degree transcript';
     canonicalPath = '/handbook';
     breadcrumbs.push({ name: 'VU Handbook', item: `${BASE_URL}/handbook` });
   } else if (page === 'simulator') {
