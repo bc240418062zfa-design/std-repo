@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { mcqSets } from '../src/data/mcqs/index';
-import { TOP_VU_FAQS, buildHandbookFaqJsonLd } from '../src/data/handbookFaqs';
+import { HANDBOOK_UNIVERSITIES, buildHandbookJsonLd } from '../src/data/handbook';
 import { STUDENT_OFFERS, STUDENT_OFFER_CATEGORIES, STUDENT_OFFERS_SYNCED } from '../src/data/studentOffers';
 import { MCQ_BANK_DESCRIPTION, MCQ_BANK_FAQS, MCQ_BANK_POPULAR_SUBJECTS, MCQ_BANK_SECTIONS, MCQ_BANK_TITLE, buildMcqBankArticleJsonLd, buildMcqBankFaqJsonLd } from '../src/data/mcqBankArticle';
 import { subjectiveSets } from '../src/data/subjective/index';
@@ -43,18 +43,27 @@ import {
   getPastPaperDocLinks
 } from '../src/utils/midtermPrep';
 
-// Handbook FAQ body for the prerendered page: every FAQ from the canonical
-// data module, words verbatim (mirrors the runtime accordion content), so
-// crawlers see the full Q&A set instead of only the intro paragraph.
-const handbookFaqsHtml = TOP_VU_FAQS.map((faq) => `
-        <section style="margin-top: 1.75rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
-          <h2 style="font-size: 1.15rem; font-weight: 800; color: #0f172a; margin: 0;">${escapeHtmlAttr(faq.question)}</h2>
-          <p style="color: #64748b; font-style: italic; margin-top: 0.35rem;">${escapeHtmlAttr(faq.urduQuestion)}</p>
-          <p style="color: #1e293b; line-height: 1.65; margin-top: 0.5rem;"><strong>Answer:</strong> ${escapeHtmlAttr(faq.shortAnswer)}</p>
-          <ul style="color: #334155; line-height: 1.65; margin-top: 0.5rem; padding-left: 1.25rem;">
-            ${faq.detailedPoints.map((point) => `<li>${escapeHtmlAttr(point)}</li>`).join('')}
-          </ul>${faq.actionAdvice ? `
-          <p style="color: #78350f; line-height: 1.65; margin-top: 0.5rem;"><strong>Student Action Tip / Mashwara:</strong> ${escapeHtmlAttr(faq.actionAdvice)}</p>` : ''}
+// Handbook body for the prerendered page: full registry text (every
+// university, section, table and FAQ) so crawlers see the same content the
+// runtime page renders, from the same data module.
+const handbookBodyHtml = HANDBOOK_UNIVERSITIES.map((u) => `
+        <section id="${escapeHtmlAttr(u.anchor)}">
+          <h2 style="font-size: 1.6rem; font-weight: 900; color: #0f172a; margin-top: 2rem;">${escapeHtmlAttr(u.name)} (${escapeHtmlAttr(u.shortName)}) Handbook</h2>
+          <p style="color: #64748b; font-size: 0.95rem;">Last updated: ${escapeHtmlAttr(u.lastUpdated)}</p>
+          <p style="color: #1e293b; line-height: 1.7;">${escapeHtmlAttr(u.intro)}</p>
+          <nav aria-label="${escapeHtmlAttr(u.shortName)} handbook contents"><ol style="line-height: 2;">${u.sections.map((sec) => `<li><a href="#${escapeHtmlAttr(sec.id)}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(sec.title)}</a></li>`).join('')}<li><a href="#${escapeHtmlAttr(u.anchor)}-faqs" style="color: #1d4ed8; font-weight: 700;">Aam sawalat (FAQs)</a></li></ol></nav>
+          ${u.sections.map((sec) => `
+          <section id="${escapeHtmlAttr(sec.id)}" style="margin-top: 1.75rem; padding: 1.25rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
+            <h3 style="font-size: 1.25rem; font-weight: 800; color: #0f172a; margin: 0;">${escapeHtmlAttr(sec.title)}</h3>
+            <p style="color: #1e293b; line-height: 1.7; margin-top: 0.75rem;"><strong>Direct jawab:</strong> ${escapeHtmlAttr(sec.directAnswer)}</p>
+            <ul style="color: #334155; line-height: 1.7; padding-left: 1.25rem;">${sec.points.map((point) => `<li>${escapeHtmlAttr(point)}</li>`).join('')}</ul>
+            ${sec.table ? `<div style="overflow-x: auto;"><table style="border-collapse: collapse; width: 100%; font-size: 0.95rem;"><thead><tr>${sec.table.head.map((h) => `<th style="border: 1px solid #e2e8f0; padding: 0.5rem; text-align: left; background: #0f172a; color: #ffffff;">${escapeHtmlAttr(h)}</th>`).join('')}</tr></thead><tbody>${sec.table.rows.map((row) => `<tr>${row.map((cell) => `<td style="border: 1px solid #e2e8f0; padding: 0.5rem; vertical-align: top;">${escapeHtmlAttr(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
+            <p style="line-height: 2;">${sec.links.map((l) => `<a href="${escapeHtmlAttr(l.href)}" style="color: #1d4ed8; font-weight: 700;">${escapeHtmlAttr(l.label)}</a>`).join(' · ')}</p>
+          </section>`).join('')}
+          <section id="${escapeHtmlAttr(u.anchor)}-faqs" style="margin-top: 1.75rem;">
+            <h3 style="font-size: 1.25rem; font-weight: 800; color: #0f172a;">${escapeHtmlAttr(u.shortName)} Aam Sawalat — FAQs</h3>
+            ${u.faqs.map((faq) => `<h4 style="font-size: 1.05rem; font-weight: 800; color: #0f172a; margin-top: 1.25rem;">${escapeHtmlAttr(faq.question)}</h4><p style="color: #1e293b; line-height: 1.7;">${escapeHtmlAttr(faq.answer)}</p><p><a href="#${escapeHtmlAttr(faq.sectionId)}" style="color: #1d4ed8; font-weight: 700;">Tafseel is section mein parhein</a></p>`).join('')}
+          </section>
         </section>`).join('');
 
 interface RouteSEO {
@@ -1268,21 +1277,18 @@ const ROUTES: RouteSEO[] = [
   // 3. VU Student Handbook & FAQs
   {
     path: 'handbook',
-    title: 'VU Student Handbook 2026 – FAQs, Rules & Grading',
-    description: 'Virtual University Student Handbook 2026: 34 Q&As on the 20% passing rule, paper rechecking (PKR 500), grading, scholarships, datesheet & rescheduling.',
+    title: 'VU Student Handbook — Admission, Fee, Exams, Grading & Degree Guide',
+    description: 'Virtual University student handbook in Roman Urdu: admission, programs, fee model, VULMS, course selection, assignments, datesheet, grading, scholarships, freeze, FYP, degree aur official sources — direct jawab har section mein.',
     canonical: 'https://study.mihora.tech/handbook',
-    keywords: 'mihora vu, vu student handbook, handbook vu edu pk guide, virtual university student handbook, VU 20 percent rule, vu passing rules, vu paper rechecking fee 500, vu merit scholarship cgpa, vu grading scheme, vu date sheet schedule, vu academic probation, vu fee installment, vu paper reschedule fee',
-    extraJsonLd: buildHandbookFaqJsonLd(),
+    keywords: 'vu student handbook, virtual university handbook, vu admission guide, vu fee structure, vulms login, vu course selection, vu datesheet, vu grading gpa cgpa, vu scholarships, vu semester freeze, vu degree transcript, handbook vu edu pk guide',
+    extraJsonLd: buildHandbookJsonLd(),
     preRenderedHtml: `
       <div style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; font-family: sans-serif;">
-        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">Virtual University Academic Handbook &amp; 34 Essential Student FAQs (2026)</h1>
+        <h1 style="font-size: 2rem; font-weight: 900; color: #0f172a;">University Student Handbook — Admission Se Degree Tak</h1>
         <p style="color: #475569; font-size: 1.1rem; line-height: 1.6;">
-          This VU student handbook covers the authoritative academic policies of Virtual University: The 20% Two-Half evaluation rule, paper rechecking (PKR 500), merit &amp; need-based scholarships, official A+ to F grading scheme, Zero Semester &amp; credit transfer rules, 24-hour assignment grace period, fee installments, and missed paper rescheduling (PKR 2,000).
+          Har university ka handbook apne section mein hai. Dates, fee aur rules ki final tasdeeq hamesha official university website se karein; ye guide samajhne ke liye hai, official website nahi.
         </p>
-        <p style="margin-top: 0.75rem; color: #475569; font-size: 0.95rem;">
-          Related guides: <a href="/datesheet-guide/" style="color: #1d4ed8; font-weight: 700;">VU Datesheet Maker &amp; Seat Booking Guide 2026</a> · <a href="/cs619-guide/" style="color: #1d4ed8; font-weight: 700;">CS619 Final Year Project (FYP) Guide</a> · <a href="/vu-assignment-solution-2026/" style="color: #1d4ed8; font-weight: 700;">VU Assignment Solution 2026</a>
-        </p>
-              ${handbookFaqsHtml}
+        ${handbookBodyHtml}
       </div>
     `
   },
